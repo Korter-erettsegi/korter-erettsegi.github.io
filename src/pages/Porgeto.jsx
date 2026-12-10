@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { loadLexika, SUBJECTS, LEVELS, CATEGORIES, shuffle, uniqueInOrder } from '../data.js';
 import { useAsync } from '../useAsync.js';
+import { useHero } from '../hero.jsx';
+
+const SKILL_OF = { fogalom: 'fogalom', 'évszám': 'kronologia', 'személy': 'ismeret', 'topográfia': 'topografia' };
 
 const CAT_LABEL = Object.fromEntries(CATEGORIES.map(([k, , one]) => [k, one]));
 const REVERSE_ASK = {
@@ -88,15 +91,16 @@ export default function Porgeto() {
 
   const toggleCat = (k) => setCats((c) => (c.includes(k) ? c.filter((x) => x !== k) : [...c, k]));
 
+  const [auto, setAuto] = useState(true);
+
   const start = () => {
-    const picked = [];
-    for (const it of shuffle(playable)) {
-      const q = makeQuestion(it, pool);
-      if (q) picked.push(q);
-      if (picked.length === rounds) break;
-    }
-    if (!picked.length) return;
-    setGame({ qs: picked, i: 0, score: 0, right: 0, answered: null, startedAt: Date.now(), wrong: [], done: false });
+    const activeCats = cats.filter((c) => playable.some((i) => i.c === c));
+    if (!activeCats.length) return;
+    setGame({
+      pool, playable, cats: activeCats, rounds: Math.min(rounds, playable.length), auto,
+      qs: [], used: [], i: 0, phase: 'spin', rot: 0, landed: null,
+      score: 0, right: 0, answered: null, wrong: [], done: false,
+    });
   };
 
   if (game) return <Game game={game} setGame={setGame} onRestart={start} />;
@@ -107,8 +111,9 @@ export default function Porgeto() {
     <div className="container page">
       <h1>Pörgető</h1>
       <p className="lead">
-        Gyors kvíz az érettségi követelmények lexikáiból. Minden jó válasszal előrébb futsz, a gyors válasz több
-        pontot ér. A válaszok után elolvashatod a magyarázatot. Billentyűzettel az 1–4 gombokkal is válaszolhatsz.
+        Pörgesd meg a kereket, és válaszolj a kidobott évszámra, fogalomra, személyre vagy topográfiai névre!
+        Minden jó válasszal előrébb futsz, a gyors válasz több pontot ér, és a hősöd aranyat kap.
+        Billentyűzettel az 1–4 gombokkal is válaszolhatsz.
       </p>
 
       <div className="panel">
@@ -148,6 +153,10 @@ export default function Porgeto() {
           ))}
         </div>
 
+        <label className="check mt">
+          <input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} /> A kerék magától pörög a következő kérdés előtt
+        </label>
+
         <div className="row gap center-v mt">
           <button className="btn btn-primary btn-lg" onClick={start} disabled={lex.loading || playable.length < 4}>▶ Rajt</button>
           <span className="muted">{lex.loading ? 'Betöltés…' : `${playable.length} elem a játékban`}</span>
@@ -158,16 +167,103 @@ export default function Porgeto() {
   );
 }
 
+const WHEEL_COLORS = { fogalom: '#2f5d9b', 'évszám': '#d99a1e', 'személy': '#3f8f5a', 'topográfia': '#b9473a' };
+
+// A kerék szeletei: a választott kategóriák ismételve, hogy legalább 8 szelet legyen
+function wheelSlices(cats) {
+  const out = [];
+  while (out.length < 8) out.push(...cats);
+  return out.slice(0, Math.max(8, cats.length));
+}
+
+function Wheel({ cats, rot, spinning, landed }) {
+  const slices = wheelSlices(cats);
+  const n = slices.length;
+  const r = 140;
+  const seg = (2 * Math.PI) / n;
+  return (
+    <div className="wheel-wrap">
+      <div className="wheel-pointer">▼</div>
+      <svg viewBox="-150 -150 300 300" className="wheel" style={{ transform: `rotate(${rot}deg)`, transition: spinning ? 'transform 2.6s cubic-bezier(.17,.67,.2,1)' : 'none' }}>
+        {slices.map((c, k) => {
+          const a0 = k * seg - Math.PI / 2;
+          const a1 = a0 + seg;
+          const mid = (a0 + a1) / 2;
+          const large = seg > Math.PI ? 1 : 0;
+          const d = `M0 0 L${r * Math.cos(a0)} ${r * Math.sin(a0)} A${r} ${r} 0 ${large} 1 ${r * Math.cos(a1)} ${r * Math.sin(a1)} Z`;
+          const tx = 88 * Math.cos(mid);
+          const ty = 88 * Math.sin(mid);
+          let deg = (mid * 180) / Math.PI;
+          if (deg > 90 && deg < 270) deg += 180; // a bal oldali feliratok ne álljanak fejjel lefelé
+          return (
+            <g key={k}>
+              <path d={d} fill={WHEEL_COLORS[c]} stroke="#fff" strokeWidth="2" opacity={landed && !spinning && landed.k !== k ? 0.45 : 1} />
+              <text x={tx} y={ty} fill="#fff" fontSize="15" fontWeight="700" textAnchor="middle" dominantBaseline="middle"
+                transform={`rotate(${deg} ${tx} ${ty})`}>{CAT_LABEL[c]}</text>
+            </g>
+          );
+        })}
+        <circle r="22" fill="#fff" stroke="#ddd" strokeWidth="2" />
+        <text y="1" textAnchor="middle" dominantBaseline="middle" fontSize="18">🎯</text>
+      </svg>
+    </div>
+  );
+}
+
 function Game({ game, setGame, onRestart }) {
-  const q = game.qs[game.i];
+  const q = game.phase === 'question' ? game.qs[game.i] : null;
+  const hero = useHero();
   const askedAt = useRef(Date.now());
-  useEffect(() => { askedAt.current = Date.now(); }, [game.i]);
+  useEffect(() => { askedAt.current = Date.now(); }, [game.i, game.phase]);
+
+  // Pörgetés: véletlen kategória, a kerék arra a szeletre áll be, utána jön a kérdés
+  const spin = useCallback(() => {
+    if (game.phase !== 'spin' || game.spinning) return;
+    const usedSet = new Set(game.used);
+    const avail = game.cats.filter((c) => game.playable.some((i) => i.c === c && !usedSet.has(i.id)));
+    if (!avail.length) { setGame((g) => ({ ...g, done: true })); return; }
+    const cat = avail[Math.floor(Math.random() * avail.length)];
+    const slices = wheelSlices(game.cats);
+    const options = slices.map((c, k) => (c === cat ? k : -1)).filter((k) => k >= 0);
+    const k = options[Math.floor(Math.random() * options.length)];
+    const segDeg = 360 / slices.length;
+    const jitter = (Math.random() - 0.5) * segDeg * 0.6;
+    const target = 360 - (k * segDeg + segDeg / 2) + jitter;
+    const base = game.rot - (game.rot % 360);
+    const rot = base + 360 * 5 + ((target % 360) + 360) % 360;
+    setGame((g) => ({ ...g, spinning: true, rot, landed: { k, cat } }));
+    setTimeout(() => {
+      setGame((g) => {
+        const used = new Set(g.used);
+        let question = null;
+        for (const it of shuffle(g.playable.filter((i) => i.c === cat && !used.has(i.id)))) {
+          used.add(it.id);
+          question = makeQuestion(it, g.pool);
+          if (question) break;
+        }
+        if (!question) return { ...g, spinning: false, used: [...used] };
+        return { ...g, spinning: false, phase: 'question', used: [...used], qs: [...g.qs.slice(0, g.i), question] };
+      });
+    }, 2800);
+  }, [game, setGame]);
+
+  useEffect(() => {
+    if (game.phase === 'spin' && !game.spinning && game.auto && !game.done) {
+      const id = setTimeout(spin, game.i === 0 ? 400 : 700);
+      return () => clearTimeout(id);
+    }
+  }, [game.phase, game.spinning, game.auto, game.done, game.i, spin]);
 
   const answer = useCallback((opt) => {
-    if (game.answered || game.done) return;
+    if (!q || game.answered || game.done) return;
     const ok = opt === q.correct;
     const secs = (Date.now() - askedAt.current) / 1000;
     const gain = ok ? 100 + Math.max(0, Math.round(50 - secs * 5)) : 0;
+    if (ok && hero?.avatar) {
+      hero.reward(1, 'porgeto', SKILL_OF[q.item.c] || 'ismeret').then((r) => {
+        if (r?.coins) setGame((g) => ({ ...g, gold: (g.gold || 0) + r.coins, answered: g.answered ? { ...g.answered, coins: r.coins } : g.answered }));
+      });
+    }
     setGame((g) => ({
       ...g,
       answered: { opt, ok, gain },
@@ -175,41 +271,47 @@ function Game({ game, setGame, onRestart }) {
       right: g.right + (ok ? 1 : 0),
       wrong: ok ? g.wrong : [...g.wrong, q],
     }));
-  }, [game.answered, game.done, q, setGame]);
+  }, [game.answered, game.done, q, setGame, hero]);
 
   const next = useCallback(() => {
     setGame((g) => {
-      if (g.i + 1 >= g.qs.length) {
+      if (g.i + 1 >= g.rounds) {
         try {
           const best = Number(localStorage.getItem('kortar-porgeto-best') || 0);
           if (g.score > best) localStorage.setItem('kortar-porgeto-best', String(g.score));
         } catch { /* nincs tárhely */ }
         return { ...g, done: true };
       }
-      return { ...g, i: g.i + 1, answered: null };
+      return { ...g, i: g.i + 1, answered: null, phase: 'spin' };
     });
   }, [setGame]);
 
   useEffect(() => {
     const onKey = (e) => {
       if (game.done) return;
+      if (game.phase === 'spin') {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spin(); }
+        return;
+      }
       const n = Number(e.key);
-      if (!game.answered && n >= 1 && n <= 4) answer(q.options[n - 1]);
+      if (q && !game.answered && n >= 1 && n <= 4) answer(q.options[n - 1]);
       else if (game.answered && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); next(); }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [game, q, answer, next]);
+  }, [game, q, answer, next, spin]);
 
   if (game.done) {
-    const pct = Math.round((game.right / game.qs.length) * 100);
+    const asked = game.qs.filter((x, idx) => idx < game.i || game.answered).length || 1;
+    const pct = Math.round((game.right / asked) * 100);
     return (
       <div className="container page narrow">
         <h1>Célba értél! 🏁</h1>
         <div className="stat-row">
           <div className="stat"><b>{game.score}</b><span>pont</span></div>
-          <div className="stat"><b>{game.right}/{game.qs.length}</b><span>helyes</span></div>
+          <div className="stat"><b>{game.right}/{asked}</b><span>helyes</span></div>
           <div className="stat"><b>{pct}%</b><span>pontosság</span></div>
+          {game.gold > 0 && <div className="stat"><b>🪙 {game.gold}</b><span>arany a hősödnek</span></div>}
         </div>
         <div className="row gap mt">
           <button className="btn btn-primary" onClick={onRestart}>Új futam ugyanezzel</button>
@@ -236,11 +338,24 @@ function Game({ game, setGame, onRestart }) {
   return (
     <div className="container page narrow">
       <div className="row space center-v">
-        <span className="muted">{game.i + 1}. kérdés / {game.qs.length}</span>
+        <span className="muted">{game.i + 1}. kérdés / {game.rounds}</span>
         <span className="score">{game.score} pont</span>
       </div>
-      <Track pos={game.right} total={game.qs.length} />
+      <Track pos={game.right} total={game.rounds} />
 
+      {game.phase === 'spin' && (
+        <div className="quiz-card center">
+          <Wheel cats={game.cats} rot={game.rot} spinning={game.spinning} landed={game.landed} />
+          {game.spinning ? (
+            <p className="spin-msg">Pörög a kerék…</p>
+          ) : game.landed ? (
+            <p className="spin-msg">A kerék kidobta: <b>{CAT_LABEL[game.landed.cat]}</b></p>
+          ) : null}
+          {!game.spinning && !game.auto && <button className="btn btn-primary btn-lg" onClick={spin}>🎡 Pörgetés</button>}
+        </div>
+      )}
+
+      {q && (
       <div className="quiz-card">
         <div className="row gap center-v">
           <span className="badge">{CAT_LABEL[q.item.c]}</span>
@@ -266,14 +381,15 @@ function Game({ game, setGame, onRestart }) {
         </div>
         {a && (
           <div className={a.ok ? 'feedback ok' : 'feedback bad'}>
-            <b>{a.ok ? `Helyes! +${a.gain} pont` : 'Nem ez a helyes válasz.'}</b>
+            <b>{a.ok ? `Helyes! +${a.gain} pont${a.coins ? ` · +${a.coins} 🪙` : ''}` : 'Nem ez a helyes válasz.'}</b>
             <div className="mt-s"><b>{q.item.t}</b>{q.item.e ? ` – ${q.item.e}` : ''}: {q.item.x}</div>
             <button className="btn btn-primary mt-s" onClick={next} autoFocus>
-              {game.i + 1 >= game.qs.length ? 'Eredmény' : 'Következő'} ↵
+              {game.i + 1 >= game.rounds ? 'Eredmény' : 'Pörgetés'} ↵
             </button>
           </div>
         )}
       </div>
+      )}
       <button className="btn btn-ghost mt" onClick={() => setGame(null)}>Kilépés</button>
     </div>
   );

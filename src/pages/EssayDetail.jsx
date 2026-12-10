@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { loadEsszek, ESSAY_KINDS, LEVELS, normalize, wordCount } from '../data.js';
 import { useAsync } from '../useAsync.js';
+import { useHero } from '../hero.jsx';
 
 const GLOSS = [
   ['ido', 'Idő (évszámok)'],
@@ -156,6 +157,24 @@ function Sample({ e }) {
   );
 }
 
+function HeroClaim({ e, wc }) {
+  const hero = useHero();
+  const key = `kortar-essay-claim-${e.id}`;
+  const [claimed, setClaimed] = useState(() => { try { return !!localStorage.getItem(key); } catch { return false; } });
+  if (!hero?.avatar) return null;
+  const need = e.kind === 'rovid' ? 120 : 250;
+  if (claimed) return <div className="tip">✔ Ezért az esszéért már megkaptad az aranyat. Mutasd meg a tanárodnak is!</div>;
+  return (
+    <div className="claim">
+      <span>{wc < need ? `Még ${need - wc} szó, és a hősöd jutalmat kap ✍️` : 'Kész az esszéd? A hősöd jutalmat kap érte!'}</span>
+      <button className="btn btn-primary btn-sm" disabled={wc < need} onClick={async () => {
+        const r = await hero.reward(e.kind === 'rovid' ? 5 : 10, 'essze', 'forras');
+        if (r) { try { localStorage.setItem(key, '1'); } catch { /* nincs tárhely */ } setClaimed(true); }
+      }}>Kész vagyok 🪙</button>
+    </div>
+  );
+}
+
 function Writer({ e, text, setText, showGloss, setShowGloss }) {
   const wc = wordCount(text);
   return (
@@ -185,6 +204,7 @@ function Writer({ e, text, setText, showGloss, setShowGloss }) {
         </div>
         {showGloss && <Glossary e={e} text={text} />}
       </div>
+      <HeroClaim e={e} wc={wc} />
       {e.intro_tip && <div className="tip"><b>Bevezetés:</b> {e.intro_tip}</div>}
       {e.closing_tip && <div className="tip"><b>Befejezés:</b> {e.closing_tip}</div>}
     </div>

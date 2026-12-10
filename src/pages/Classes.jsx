@@ -58,8 +58,14 @@ export default function Classes() {
     if (error) alert(error.message); else { if (open === c.id) setOpen(null); refresh(); }
   };
 
+  const resetPin = async (m) => {
+    if (!confirm(`Törlöd ${m.nickname} PIN-kódját? A következő belépéskor újat választhat, a hőse megmarad.`)) return;
+    const { error } = await supabase.rpc('reset_member_pin', { p_member: m.id });
+    if (error) alert(error.message); else alert('Kész. A diák a következő belépéskor új PIN-t választ.');
+  };
+
   const kickMember = async (m) => {
-    if (!confirm(`Törlöd a listáról: ${m.nickname}?`)) return;
+    if (!confirm(`Törlöd ${m.nickname} diákot? A hőse is törlődik.`)) return;
     await supabase.from('class_members').delete().eq('id', m.id);
     refresh();
   };
@@ -125,7 +131,8 @@ export default function Classes() {
                 <span className="muted small">
                   utoljára: {new Date(m.last_seen).toLocaleString('hu-HU', { dateStyle: 'short', timeStyle: 'short' })} · {m.visits} belépés
                 </span>
-                <button className="icon-btn danger" title="Törlés a listáról" onClick={() => kickMember(m)}>✕</button>
+                <button className="btn btn-sm btn-ghost" title="Elfelejtett PIN" onClick={() => resetPin(m)}>PIN törlése</button>
+                <button className="icon-btn danger" title="Diák törlése (a hősével együtt)" onClick={() => kickMember(m)}>✕</button>
               </li>
             ))}
           </ul>

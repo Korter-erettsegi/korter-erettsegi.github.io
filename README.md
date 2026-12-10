@@ -40,6 +40,10 @@ Webalkalmazás a történelem- és földrajzérettségire készülő diákoknak.
 **SQL Editor**-ban futtasd le a `supabase/02_osztalyok.sql` fájlt. Utána a tanári felületen
 létrehozhatod az osztályokat; mindegyik kap egy belépési kódot a diákoknak.
 
+### 1c. Történelmi hősök és diák-PIN
+**SQL Editor**-ban futtasd le a `supabase/03_hosok.sql` fájlt. Ettől kezdve a diákok
+osztálykód + becenév + 4 jegyű PIN-nel lépnek be, és hőst választhatnak.
+
 ### 2. Kulcsok
 A `src/config.js` fájlban: `SUPABASE_URL` és `SUPABASE_ANON_KEY` (Project Settings → API Keys,
 *publishable / anon* kulcs). Ezek nyilvánosak. A *secret / service_role* kulcs soha ne kerüljön ide.
@@ -58,7 +62,6 @@ npm run dev
 ```
 
 ## Tervezett következő szakaszok
-- osztályok és diákfiókok (becenév + kód)
 - érettségi típusú feladatok a tananyagokhoz, tanári jóváhagyással
 - élő osztályverseny kivetítővel
 - szabadulószobák

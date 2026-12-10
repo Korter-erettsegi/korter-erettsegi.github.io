@@ -1,11 +1,13 @@
 import { createContext, lazy, Suspense, useContext, useEffect, useState } from 'react';
 import { NavLink, Navigate, Route, Routes, Link, useLocation } from 'react-router-dom';
-import { getStudent, clearStudent, joinClass } from './student.js';
+import { getStudent, clearStudent, checkStudent } from './student.js';
+import { HeroProvider, HeroBadge, Toasts } from './hero.jsx';
 import Landing from './pages/Landing.jsx';
 import { supabase, hasBackend } from './supabase.js';
 import Home from './pages/Home.jsx';
 import Materials from './pages/Materials.jsx';
 const MaterialDetail = lazy(() => import('./pages/MaterialDetail.jsx'));
+const Hero = lazy(() => import('./pages/Hero.jsx'));
 const Lexikon = lazy(() => import('./pages/Lexikon.jsx'));
 const Porgeto = lazy(() => import('./pages/Porgeto.jsx'));
 import Essays from './pages/Essays.jsx';
@@ -25,8 +27,9 @@ function AuthProvider({ children }) {
   useEffect(() => {
     const s = getStudent();
     if (!s || !supabase) return;
-    joinClass(s.code, s.nickname).then(setStudent).catch((e) => {
-      if (/Nincs ilyen osztálykód/.test(e.message)) { clearStudent(); setStudent(null); }
+    checkStudent(s.token).then((res) => {
+      if (res === null) { clearStudent(); setStudent(null); }
+      else if (res) setStudent(res);
     });
   }, []);
 
@@ -59,6 +62,7 @@ function AuthProvider({ children }) {
 // ---------- Elrendezés ----------
 const NAV = [
   ['/', 'Kezdőlap', true],
+  ['/hos', 'Hősöm'],
   ['/tananyagok', 'Tananyagok'],
   ['/kovetelmenyek', 'Követelmények'],
   ['/porgeto', 'Pörgető'],
@@ -106,6 +110,7 @@ function Header() {
             {dark ? '☀' : '☾'}
           </button>
           {isTeacher && <Link to="/tanar" className="btn btn-primary btn-sm">Tanári felület</Link>}
+          {student && !isTeacher && <HeroBadge />}
           {student && !isTeacher && (
             <span className="student-chip" title={student.className}>
               👤 {student.nickname}
@@ -171,6 +176,7 @@ function AppRoutes() {
       <Route path="/porgeto" element={<Porgeto />} />
       <Route path="/esszemuhely" element={<Essays />} />
       <Route path="/esszemuhely/:id" element={<EssayDetail />} />
+      <Route path="/hos" element={<Hero />} />
       <Route path="/tanar" element={<Teacher />} />
       <Route path="/tanar/uj" element={<MaterialEditor />} />
       <Route path="/tanar/szerkeszt/:id" element={<MaterialEditor />} />
@@ -182,6 +188,7 @@ function AppRoutes() {
 export default function App() {
   return (
     <AuthProvider>
+      <HeroProvider>
       <ScrollTop />
       <Header />
       <main>
@@ -190,6 +197,8 @@ export default function App() {
         </Suspense>
       </main>
       <Footer />
+      <Toasts />
+      </HeroProvider>
     </AuthProvider>
   );
 }
