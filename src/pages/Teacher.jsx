@@ -4,6 +4,7 @@ import { supabase, hasBackend } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { useAsync } from '../useAsync.js';
 import { SUBJECTS, normalize } from '../data.js';
+import Classes from './Classes.jsx';
 
 function Login() {
   const [email, setEmail] = useState('');
@@ -147,6 +148,7 @@ function Dashboard() {
           </table>
         </div>
       )}
+      <Classes />
       <SetPassword />
     </div>
   );

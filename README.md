@@ -2,7 +2,7 @@
 
 Webalkalmazás a történelem- és földrajzérettségire készülő diákoknak.
 
-**Diákoknak (belépés nélkül):**
+**Diákoknak (osztálykód + becenév belépéssel):**
 - **Tananyagok** – a tanár által feltöltött összefoglalók, PDF-ek, diák (PPTX), Word-dokumentumok, képek
 - **Követelmények** – 3198 fogalom, évszám, személy és topográfiai név magyarázattal (közép/emelt)
 - **Pörgető** – kvízjáték a követelmények lexikáiból
@@ -35,6 +35,10 @@ Webalkalmazás a történelem- és földrajzérettségire készülő diákoknak.
    ```
 5. **Authentication → URL Configuration → Site URL**: a GitHub Pages címe
    (pl. `https://FELHASZNALONEV.github.io/kortar/`) – az elfelejtett jelszó levélhez kell.
+
+### 1b. Osztályok
+**SQL Editor**-ban futtasd le a `supabase/02_osztalyok.sql` fájlt. Utána a tanári felületen
+létrehozhatod az osztályokat; mindegyik kap egy belépési kódot a diákoknak.
 
 ### 2. Kulcsok
 A `src/config.js` fájlban: `SUPABASE_URL` és `SUPABASE_ANON_KEY` (Project Settings → API Keys,

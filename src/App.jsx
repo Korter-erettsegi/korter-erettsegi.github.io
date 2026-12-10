@@ -1,5 +1,7 @@
 import { createContext, lazy, Suspense, useContext, useEffect, useState } from 'react';
-import { NavLink, Route, Routes, Link, useLocation } from 'react-router-dom';
+import { NavLink, Navigate, Route, Routes, Link, useLocation } from 'react-router-dom';
+import { getStudent, clearStudent, joinClass } from './student.js';
+import Landing from './pages/Landing.jsx';
 import { supabase, hasBackend } from './supabase.js';
 import Home from './pages/Home.jsx';
 import Materials from './pages/Materials.jsx';
@@ -12,11 +14,21 @@ const Teacher = lazy(() => import('./pages/Teacher.jsx'));
 const MaterialEditor = lazy(() => import('./pages/MaterialEditor.jsx'));
 
 // ---------- Bejelentkezési állapot ----------
-const AuthCtx = createContext({ session: null, isTeacher: false, ready: false });
+const AuthCtx = createContext({ session: null, isTeacher: false, ready: false, student: null, setStudent: () => {} });
 export const useAuth = () => useContext(AuthCtx);
 
 function AuthProvider({ children }) {
   const [state, setState] = useState({ session: null, isTeacher: false, ready: !hasBackend });
+  const [student, setStudent] = useState(getStudent);
+
+  // A tárolt osztálykód még érvényes-e (pl. a tanár lezárta-e az osztályt)
+  useEffect(() => {
+    const s = getStudent();
+    if (!s || !supabase) return;
+    joinClass(s.code, s.nickname).then(setStudent).catch((e) => {
+      if (/Nincs ilyen osztálykód/.test(e.message)) { clearStudent(); setStudent(null); }
+    });
+  }, []);
 
   useEffect(() => {
     if (!supabase) return;
@@ -36,7 +48,12 @@ function AuthProvider({ children }) {
     return () => sub.subscription.unsubscribe();
   }, []);
 
-  return <AuthCtx.Provider value={state}>{children}</AuthCtx.Provider>;
+  const logoutStudent = () => { clearStudent(); setStudent(null); };
+  return (
+    <AuthCtx.Provider value={{ ...state, student, setStudent, logoutStudent }}>
+      {children}
+    </AuthCtx.Provider>
+  );
 }
 
 // ---------- Elrendezés ----------
@@ -62,7 +79,8 @@ function useTheme() {
 function Header() {
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useTheme();
-  const { isTeacher } = useAuth();
+  const { isTeacher, student, logoutStudent } = useAuth();
+  const inside = isTeacher || student;
   const loc = useLocation();
   useEffect(() => { setOpen(false); }, [loc.pathname]);
 
@@ -73,17 +91,28 @@ function Header() {
           <img src="./logo-128.png" alt="" width="34" height="34" />
           <span>KorTér</span>
         </Link>
-        <nav className={open ? 'nav open' : 'nav'}>
-          {NAV.map(([to, label, end]) => (
-            <NavLink key={to} to={to} end={end}>{label}</NavLink>
-          ))}
-        </nav>
+        {inside && (
+          <nav className={open ? 'nav open' : 'nav'}>
+            {NAV.map(([to, label, end]) => (
+              <NavLink key={to} to={to} end={end}>{label}</NavLink>
+            ))}
+            {student && !isTeacher && (
+              <button className="nav-logout" onClick={logoutStudent}>Kilépés ({student.nickname})</button>
+            )}
+          </nav>
+        )}
         <div className="topbar-actions">
           <button className="icon-btn" onClick={() => setDark(!dark)} title="Világos / sötét mód" aria-label="Világos / sötét mód">
             {dark ? '☀' : '☾'}
           </button>
-          <Link to="/tanar" className="btn btn-primary btn-sm">{isTeacher ? 'Tanári felület' : 'Tanári belépés'}</Link>
-          <button className="icon-btn menu-btn" onClick={() => setOpen(!open)} aria-label="Menü">☰</button>
+          {isTeacher && <Link to="/tanar" className="btn btn-primary btn-sm">Tanári felület</Link>}
+          {student && !isTeacher && (
+            <span className="student-chip" title={student.className}>
+              👤 {student.nickname}
+              <button className="btn btn-sm btn-ghost" onClick={logoutStudent}>Kilépés</button>
+            </span>
+          )}
+          {inside && <button className="icon-btn menu-btn" onClick={() => setOpen(!open)} aria-label="Menü">☰</button>}
         </div>
       </div>
     </header>
@@ -91,9 +120,11 @@ function Header() {
 }
 
 function Footer() {
+  const { isTeacher } = useAuth();
   return (
     <footer className="footer">
       <div className="container footer-inner">
+        {!isTeacher && <Link to="/tanar">Tanári belépés</Link>}
         <span>KorTér · érettségi felkészítő történelemből és földrajzból</span>
         <span>A lexikon és az esszék magyarázatai MI segítségével készültek, tanári ellenőrzésük folyamatos.</span>
         <a href="https://www.oktatas.hu/kozneveles/erettsegi/feladatsorok" target="_blank" rel="noreferrer">
@@ -119,6 +150,35 @@ function NotFound() {
   );
 }
 
+function AppRoutes() {
+  const { isTeacher, student, ready } = useAuth();
+  if (!isTeacher && !student) {
+    // Belépés nélkül csak a nyitólap és a tanári belépés érhető el
+    return (
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/tanar/*" element={ready ? <Teacher /> : null} />
+        <Route path="*" element={ready ? <Navigate to="/" replace /> : null} />
+      </Routes>
+    );
+  }
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/tananyagok" element={<Materials />} />
+      <Route path="/tananyagok/:id" element={<MaterialDetail />} />
+      <Route path="/kovetelmenyek" element={<Lexikon />} />
+      <Route path="/porgeto" element={<Porgeto />} />
+      <Route path="/esszemuhely" element={<Essays />} />
+      <Route path="/esszemuhely/:id" element={<EssayDetail />} />
+      <Route path="/tanar" element={<Teacher />} />
+      <Route path="/tanar/uj" element={<MaterialEditor />} />
+      <Route path="/tanar/szerkeszt/:id" element={<MaterialEditor />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+}
+
 export default function App() {
   return (
     <AuthProvider>
@@ -126,19 +186,7 @@ export default function App() {
       <Header />
       <main>
         <Suspense fallback={<div className="container page"><p className="muted">Betöltés…</p></div>}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/tananyagok" element={<Materials />} />
-          <Route path="/tananyagok/:id" element={<MaterialDetail />} />
-          <Route path="/kovetelmenyek" element={<Lexikon />} />
-          <Route path="/porgeto" element={<Porgeto />} />
-          <Route path="/esszemuhely" element={<Essays />} />
-          <Route path="/esszemuhely/:id" element={<EssayDetail />} />
-          <Route path="/tanar" element={<Teacher />} />
-          <Route path="/tanar/uj" element={<MaterialEditor />} />
-          <Route path="/tanar/szerkeszt/:id" element={<MaterialEditor />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <AppRoutes />
         </Suspense>
       </main>
       <Footer />

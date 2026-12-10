@@ -59,7 +59,7 @@ export default function Materials() {
   return (
     <div className="container page">
       <h1>Tananyagok</h1>
-      <p className="lead">Az órai összefoglalók, diák, dokumentumok és képek. Belépés nélkül is elérhetők.</p>
+      <p className="lead">Az órai összefoglalók, diák, dokumentumok és képek.</p>
 
       <div className="toolbar">
         <div className="seg">

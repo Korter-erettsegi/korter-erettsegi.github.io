@@ -2,15 +2,17 @@ import { Link } from 'react-router-dom';
 import { supabase, hasBackend } from '../supabase.js';
 import { useAsync } from '../useAsync.js';
 import { MaterialCard } from './Materials.jsx';
+import { useAuth } from '../App.jsx';
 
 const FEATURES = [
-  ['📚', 'Tananyagok', 'A tanár által feltöltött összefoglalók, diák, dokumentumok és képek, belépés nélkül.', '/tananyagok'],
+  ['📚', 'Tananyagok', 'A tanár által feltöltött összefoglalók, diák, dokumentumok és képek.', '/tananyagok'],
   ['📖', 'Követelmények', 'Több mint 3000 fogalom, évszám, személy és topográfiai név rövid magyarázattal.', '/kovetelmenyek'],
   ['🎯', 'Pörgető', 'Gyors kvízjáték a követelmények lexikáiból, kategóriánként és témakörönként.', '/porgeto'],
   ['✍️', 'Esszéműhely', '120 esszéfeladat forrásokkal, szószedettel, javítókulccsal és jelölt mintaesszével.', '/esszemuhely'],
 ];
 
 export default function Home() {
+  const { student } = useAuth();
   const latest = useAsync(async () => {
     if (!supabase) return [];
     const { data, error } = await supabase
@@ -28,10 +30,10 @@ export default function Home() {
       <section className="hero">
         <img src="./logo.png" alt="KorTér logó" className="hero-logo" />
         <div>
-          <h1>Felkészülés a történelem- és földrajzérettségire</h1>
+          <h1>{student ? `Szia, ${student.nickname}!` : 'Felkészülés a történelem- és földrajzérettségire'}</h1>
           <p className="lead">
             Összefoglalók és órai anyagok, a vizsgakövetelmények magyarázatai, gyakorló játék és
-            esszéírás egy helyen. A tananyagokat a tanár tölti fel, a diákok belépés nélkül érik el.
+            esszéírás egy helyen.
           </p>
           <div className="row gap">
             <Link className="btn btn-primary" to="/tananyagok">Tananyagok böngészése</Link>

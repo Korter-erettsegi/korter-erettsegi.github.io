@@ -1,0 +1,136 @@
+import { useState } from 'react';
+import { supabase } from '../supabase.js';
+import { useAsync } from '../useAsync.js';
+
+// Könnyen olvasható kód: nincs benne 0/O, 1/I/L
+const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function newCode() {
+  const a = new Uint32Array(6);
+  crypto.getRandomValues(a);
+  return Array.from(a, (n) => ALPHABET[n % ALPHABET.length]).join('');
+}
+
+export default function Classes() {
+  const [reload, setReload] = useState(0);
+  const [name, setName] = useState('');
+  const [open, setOpen] = useState(null);
+  const [msg, setMsg] = useState(null);
+
+  const list = useAsync(async () => {
+    const { data, error } = await supabase
+      .from('classes')
+      .select('id,name,code,active,created_at,class_members(count)')
+      .order('created_at');
+    if (error) throw error;
+    return data;
+  }, [reload]);
+
+  const members = useAsync(async () => {
+    if (!open) return [];
+    const { data, error } = await supabase
+      .from('class_members').select('id,nickname,first_seen,last_seen,visits')
+      .eq('class_id', open).order('last_seen', { ascending: false });
+    if (error) throw error;
+    return data;
+  }, [open, reload]);
+
+  const refresh = () => setReload((r) => r + 1);
+
+  const create = async (e) => {
+    e.preventDefault();
+    if (!name.trim()) return;
+    setMsg(null);
+    for (let i = 0; i < 5; i++) {
+      const { error } = await supabase.from('classes').insert({ name: name.trim(), code: newCode() });
+      if (!error) { setName(''); refresh(); return; }
+      if (!/duplicate|unique/i.test(error.message)) { setMsg(error.message); return; }
+    }
+  };
+
+  const update = async (c, patch) => {
+    const { error } = await supabase.from('classes').update(patch).eq('id', c.id);
+    if (error) alert(error.message); else refresh();
+  };
+
+  const remove = async (c) => {
+    if (!confirm(`Törlöd a(z) „${c.name}” osztályt? A diákok ezzel a kóddal többé nem tudnak belépni.`)) return;
+    const { error } = await supabase.from('classes').delete().eq('id', c.id);
+    if (error) alert(error.message); else { if (open === c.id) setOpen(null); refresh(); }
+  };
+
+  const kickMember = async (m) => {
+    if (!confirm(`Törlöd a listáról: ${m.nickname}?`)) return;
+    await supabase.from('class_members').delete().eq('id', m.id);
+    refresh();
+  };
+
+  return (
+    <section className="panel">
+      <h2 className="h3">Osztályok és belépési kódok</h2>
+      <p className="muted small">
+        A diákok az osztálykóddal és egy becenévvel lépnek be. Ha egy osztályt lezársz, a kódja nem működik,
+        és a már belépett diákokat is kilépteti.
+      </p>
+      {list.error && (
+        <div className="notice error">
+          {list.error.message}. Ha „relation does not exist” a hiba, futtasd le a Supabase-ben a <code>02_osztalyok.sql</code> fájlt.
+        </div>
+      )}
+      <form className="row gap wrap mb" onSubmit={create}>
+        <input className="input grow" placeholder="Új osztály neve, pl. 12.E esti" value={name} onChange={(e) => setName(e.target.value)} />
+        <button className="btn btn-primary">＋ Osztály létrehozása</button>
+      </form>
+      {msg && <div className="notice error">{msg}</div>}
+      {list.data && list.data.length === 0 && <p className="muted">Még nincs osztály.</p>}
+      {list.data && list.data.length > 0 && (
+        <div className="table-wrap">
+          <table className="table">
+            <thead><tr><th>Osztály</th><th>Kód</th><th>Diákok</th><th>Állapot</th><th></th></tr></thead>
+            <tbody>
+              {list.data.map((c) => (
+                <tr key={c.id}>
+                  <td><b>{c.name}</b></td>
+                  <td>
+                    <span className="class-code">{c.code}</span>
+                    <button className="icon-btn" title="Másolás" onClick={() => navigator.clipboard?.writeText(c.code)}>⧉</button>
+                  </td>
+                  <td>
+                    <button className="btn btn-sm btn-ghost" onClick={() => setOpen(open === c.id ? null : c.id)}>
+                      {c.class_members?.[0]?.count ?? 0} fő {open === c.id ? '▲' : '▼'}
+                    </button>
+                  </td>
+                  <td>
+                    <button className={c.active ? 'pill pill-ok' : 'pill'} onClick={() => update(c, { active: !c.active })} title="Kattintásra vált">
+                      {c.active ? 'Nyitva' : 'Lezárva'}
+                    </button>
+                  </td>
+                  <td className="row gap">
+                    <button className="btn btn-sm" onClick={() => { if (confirm('Új kódot generálsz? A régi kód azonnal érvénytelen lesz, a diákoknak újra be kell lépniük.')) update(c, { code: newCode() }); }}>Új kód</button>
+                    <button className="btn btn-sm btn-danger" onClick={() => remove(c)}>Törlés</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {open && members.data && (
+        <div className="members">
+          <h3 className="h3">Belépett diákok</h3>
+          {members.data.length === 0 && <p className="muted small">Még senki nem lépett be.</p>}
+          <ul className="member-list">
+            {members.data.map((m) => (
+              <li key={m.id}>
+                <b>{m.nickname}</b>
+                <span className="muted small">
+                  utoljára: {new Date(m.last_seen).toLocaleString('hu-HU', { dateStyle: 'short', timeStyle: 'short' })} · {m.visits} belépés
+                </span>
+                <button className="icon-btn danger" title="Törlés a listáról" onClick={() => kickMember(m)}>✕</button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  );
+}

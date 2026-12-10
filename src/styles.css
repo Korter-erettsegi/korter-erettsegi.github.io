@@ -269,3 +269,25 @@ details > summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
 /* --- lábléc --- */
 .footer { border-top: 1px solid var(--border); padding: 20px 0; font-size: .84rem; color: var(--muted); }
 .footer-inner { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
+/* --- nyitólap (belépés előtt) --- */
+.landing { max-width: 520px; margin: 0 auto; padding: 40px 20px 56px; text-align: center; }
+.landing-logo { width: 170px; filter: drop-shadow(0 6px 16px rgb(0 0 0 / .12)); }
+.landing h1 { font-size: 2.6rem; margin: 14px 0 2px; }
+.landing-tag { font-weight: 600; color: var(--muted); margin-bottom: 14px; }
+.landing-lead { color: var(--muted); margin-bottom: 26px; }
+.landing-card { text-align: left; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; box-shadow: var(--shadow); }
+.landing-card h2 { margin-bottom: 4px; }
+.code-input { font-size: 1.25rem; letter-spacing: .2em; font-weight: 700; text-transform: uppercase; }
+.full { width: 100%; }
+.student-chip { display: inline-flex; align-items: center; gap: 4px; font-size: .9rem; font-weight: 600; }
+.nav-logout { display: none; font: inherit; background: none; border: 0; color: var(--bad); text-align: left; padding: 6px 11px; cursor: pointer; }
+@media (max-width: 860px) {
+  .nav-logout { display: block; }
+  .student-chip { display: none; }
+}
+.class-code { font-family: ui-monospace, Consolas, monospace; font-weight: 700; letter-spacing: .12em; font-size: 1.05rem; }
+.members { margin-top: 10px; }
+.member-list { list-style: none; padding: 0; margin: 0; }
+.member-list li { display: flex; gap: 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.member-list li .muted { flex: 1; }
