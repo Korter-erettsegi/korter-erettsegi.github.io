@@ -98,6 +98,13 @@ drop policy if exists "files: tanar ir" on public.material_files;
 create policy "files: tanar ir" on public.material_files
   for all using (public.is_teacher()) with check (public.is_teacher());
 
+-- ---------- Táblaszintű jogok (az újabb Supabase-projektek nem adják meg maguktól) ----------
+grant usage on schema public to anon, authenticated;
+grant select on public.materials, public.material_files to anon, authenticated;
+grant insert, update, delete on public.materials, public.material_files to authenticated;
+grant select on public.teachers to authenticated;
+grant execute on function public.is_teacher() to anon, authenticated;
+
 -- ---------- Fájltárhely ----------
 -- Nyilvános olvasású tároló: a fájlok véletlenszerű (kitalálhatatlan) útvonalon
 -- érhetők el; feltölteni, módosítani, törölni csak tanár tud.
