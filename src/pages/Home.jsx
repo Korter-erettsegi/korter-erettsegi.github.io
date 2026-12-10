@@ -1,0 +1,75 @@
+import { Link } from 'react-router-dom';
+import { supabase, hasBackend } from '../supabase.js';
+import { useAsync } from '../useAsync.js';
+import { MaterialCard } from './Materials.jsx';
+
+const FEATURES = [
+  ['📚', 'Tananyagok', 'A tanár által feltöltött összefoglalók, diák, dokumentumok és képek, belépés nélkül.', '/tananyagok'],
+  ['📖', 'Követelmények', 'Több mint 3000 fogalom, évszám, személy és topográfiai név rövid magyarázattal.', '/kovetelmenyek'],
+  ['🎯', 'Pörgető', 'Gyors kvízjáték a követelmények lexikáiból, kategóriánként és témakörönként.', '/porgeto'],
+  ['✍️', 'Esszéműhely', '120 esszéfeladat forrásokkal, szószedettel, javítókulccsal és jelölt mintaesszével.', '/esszemuhely'],
+];
+
+export default function Home() {
+  const latest = useAsync(async () => {
+    if (!supabase) return [];
+    const { data, error } = await supabase
+      .from('materials')
+      .select('id,title,subject,topic,level,summary,updated_at,status')
+      .eq('status', 'published')
+      .order('updated_at', { ascending: false })
+      .limit(6);
+    if (error) throw error;
+    return data;
+  }, []);
+
+  return (
+    <div className="container page">
+      <section className="hero">
+        <img src="./logo.png" alt="KorTér logó" className="hero-logo" />
+        <div>
+          <h1>Felkészülés a történelem- és földrajzérettségire</h1>
+          <p className="lead">
+            Összefoglalók és órai anyagok, a vizsgakövetelmények magyarázatai, gyakorló játék és
+            esszéírás egy helyen. A tananyagokat a tanár tölti fel, a diákok belépés nélkül érik el.
+          </p>
+          <div className="row gap">
+            <Link className="btn btn-primary" to="/tananyagok">Tananyagok böngészése</Link>
+            <Link className="btn" to="/porgeto">Pörgető játék</Link>
+            <Link className="btn" to="/esszemuhely">Esszéműhely</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="feature-grid">
+        {FEATURES.map(([icon, title, text, to]) => (
+          <Link key={to} to={to} className="feature">
+            <span className="feature-icon" aria-hidden="true">{icon}</span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </Link>
+        ))}
+      </section>
+
+      <section>
+        <div className="section-head">
+          <h2>Legújabb tananyagok</h2>
+          <Link to="/tananyagok">Összes</Link>
+        </div>
+        {!hasBackend && (
+          <div className="notice">A tárhely még nincs beállítva, ezért a tananyagok egyelőre nem érhetők el.</div>
+        )}
+        {hasBackend && latest.loading && <p className="muted">Betöltés…</p>}
+        {latest.error && <div className="notice error">Hiba a betöltéskor: {latest.error.message}</div>}
+        {latest.data && latest.data.length === 0 && (
+          <div className="empty">Még nincs közzétett tananyag.</div>
+        )}
+        {latest.data && latest.data.length > 0 && (
+          <div className="card-grid">
+            {latest.data.map((m) => <MaterialCard key={m.id} m={m} />)}
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}

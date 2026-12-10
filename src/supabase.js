@@ -1,0 +1,13 @@
+import { createClient } from '@supabase/supabase-js';
+import { SUPABASE_URL, SUPABASE_ANON_KEY, STORAGE_BUCKET } from './config.js';
+
+export const hasBackend = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
+
+export const supabase = hasBackend
+  ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true } })
+  : null;
+
+export function fileUrl(path) {
+  if (!supabase) return '#';
+  return supabase.storage.from(STORAGE_BUCKET).getPublicUrl(path).data.publicUrl;
+}

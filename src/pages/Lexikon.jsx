@@ -1,0 +1,121 @@
+import { useEffect, useMemo, useState } from 'react';
+import { loadLexika, SUBJECTS, LEVELS, CATEGORIES, normalize, uniqueInOrder } from '../data.js';
+import { useAsync } from '../useAsync.js';
+
+const PAGE = 150;
+
+export default function Lexikon() {
+  const lex = useAsync(loadLexika, []);
+  const [subject, setSubject] = useState('tortenelem');
+  const [level, setLevel] = useState('kozos');
+  const [cat, setCat] = useState('fogalom');
+  const [topic, setTopic] = useState('');
+  const [q, setQ] = useState('');
+  const [limit, setLimit] = useState(PAGE);
+
+  const base = useMemo(
+    () => (lex.data || []).filter((i) => i.s === subject && (level === 'kozos' || i.l === level)),
+    [lex.data, subject, level]
+  );
+  const counts = useMemo(() => {
+    const c = {};
+    base.forEach((i) => (c[i.c] = (c[i.c] || 0) + 1));
+    return c;
+  }, [base]);
+  const topics = useMemo(() => uniqueInOrder(base.map((i) => i.tk)), [base]);
+
+  useEffect(() => { setTopic(''); }, [subject]);
+  useEffect(() => { setLimit(PAGE); }, [subject, level, cat, topic, q]);
+
+  const items = useMemo(() => {
+    const nq = normalize(q);
+    return base.filter(
+      (i) =>
+        (nq ? true : i.c === cat) &&
+        (!topic || i.tk === topic) &&
+        (!nq || normalize(`${i.t} ${i.e || ''} ${i.x}`).includes(nq))
+    );
+  }, [base, cat, topic, q]);
+
+  const shown = items.slice(0, limit);
+  let lastTk = null;
+  let lastTm = null;
+
+  return (
+    <div className="container page">
+      <h1>Érettségi követelmények magyarázatokkal</h1>
+      <p className="lead">
+        A történelem és a földrajz érettségi követelményrendszerének fogalmai, évszámai, személyei és topográfiai
+        nevei rövid magyarázattal. Történelemből a középszint a kerettanterv témakörönkénti lexikáit, az emelt szint
+        a vizsgakövetelmény többletelemeit jelenti.
+      </p>
+      <p className="small">
+        <a href="https://www.oktatas.hu/pub_bin/dload/kozoktatas/erettsegi/vizsgakovetelmenyek2024/tortenelem_2024_e.pdf" target="_blank" rel="noreferrer">Történelem részletes vizsgakövetelmény (OH)</a>
+        {' · '}
+        <a href="https://www.oktatas.hu/pub_bin/dload/kozoktatas/erettsegi/vizsgakovetelmenyek2024/foldrajz_2024_e.pdf" target="_blank" rel="noreferrer">Földrajz részletes vizsgakövetelmény (OH)</a>
+      </p>
+
+      <div className="toolbar">
+        <div className="seg">
+          {Object.entries(SUBJECTS).map(([k, v]) => (
+            <button key={k} className={subject === k ? 'on' : ''} onClick={() => setSubject(k)}>{v}</button>
+          ))}
+        </div>
+        <div className="seg">
+          {Object.entries(LEVELS).map(([k, v]) => (
+            <button key={k} className={level === k ? 'on' : ''} onClick={() => setLevel(k)}>{v}</button>
+          ))}
+        </div>
+      </div>
+      <div className="toolbar">
+        <div className="seg wrap">
+          {CATEGORIES.map(([k, label]) => (
+            <button key={k} className={cat === k && !q ? 'on' : ''} disabled={!counts[k]} onClick={() => { setCat(k); setQ(''); }}>
+              {label} <span className="count">{counts[k] || 0}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="toolbar">
+        <select className="input" value={topic} onChange={(e) => setTopic(e.target.value)}>
+          <option value="">Minden témakör</option>
+          {topics.map((t) => <option key={t} value={t}>{t}</option>)}
+        </select>
+        <input className="input grow" placeholder="Keresés (minden kategóriában)" value={q} onChange={(e) => setQ(e.target.value)} />
+      </div>
+
+      {lex.loading && <p className="muted">Betöltés…</p>}
+      {lex.error && <div className="notice error">{lex.error.message}</div>}
+      {lex.data && <p className="muted small">{items.length} elem</p>}
+
+      <div className="lex-list">
+        {shown.map((i) => {
+          const headTk = i.tk !== lastTk ? i.tk : null;
+          const headTm = i.tm !== lastTm || headTk ? i.tm : null;
+          lastTk = i.tk;
+          lastTm = i.tm;
+          return (
+            <div key={i.id}>
+              {headTk && <h2 className="group-title">{i.tk}</h2>}
+              {headTm && <div className="eyebrow">{i.tm}</div>}
+              <div className="lex-item">
+                <div className="lex-term">
+                  {i.t}
+                  {i.e && <span className="lex-event"> – {i.e}</span>}
+                  {q && <span className="badge badge-sm">{i.c}</span>}
+                  {i.l === 'emelt' && level === 'kozos' && <span className="badge badge-sm">emelt</span>}
+                </div>
+                <div className="lex-desc">{i.x}</div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      {items.length > limit && (
+        <div className="center">
+          <button className="btn" onClick={() => setLimit(limit + PAGE)}>Továbbiak ({items.length - limit})</button>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,102 @@
+import { Link, useParams } from 'react-router-dom';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import { supabase, fileUrl } from '../supabase.js';
+import { useAsync } from '../useAsync.js';
+import { SUBJECTS, LEVELS } from '../data.js';
+import { useAuth } from '../App.jsx';
+
+export function fileKind(f) {
+  const m = f.mime || '';
+  const n = (f.name || '').toLowerCase();
+  if (m.startsWith('image/')) return 'image';
+  if (m === 'application/pdf' || n.endsWith('.pdf')) return 'pdf';
+  if (m.startsWith('video/')) return 'video';
+  if (m.startsWith('audio/')) return 'audio';
+  if (/\.(pptx?|docx?|xlsx?)$/.test(n)) return 'office';
+  return 'other';
+}
+
+export function formatSize(b) {
+  if (!b && b !== 0) return '';
+  if (b < 1024) return `${b} B`;
+  if (b < 1024 * 1024) return `${(b / 1024).toFixed(0)} kB`;
+  return `${(b / 1024 / 1024).toFixed(1)} MB`;
+}
+
+const ICONS = { office: '📊', pdf: '📄', image: '🖼️', video: '🎬', audio: '🔊', other: '📎' };
+
+function FileBlock({ f }) {
+  const url = fileUrl(f.path);
+  const kind = fileKind(f);
+  return (
+    <figure className="file-block">
+      {kind === 'image' && <img src={url} alt={f.name} loading="lazy" />}
+      {kind === 'pdf' && <iframe src={url} title={f.name} className="pdf-frame" />}
+      {kind === 'video' && <video src={url} controls preload="metadata" />}
+      {kind === 'audio' && <audio src={url} controls preload="none" />}
+      {kind === 'office' && (
+        <iframe
+          src={`https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(url)}`}
+          title={f.name}
+          className="pdf-frame"
+        />
+      )}
+      <figcaption>
+        <span>{ICONS[kind]} {f.name} <span className="muted small">{formatSize(f.size)}</span></span>
+        <a className="btn btn-sm" href={url} target="_blank" rel="noreferrer" download={f.name}>Letöltés</a>
+      </figcaption>
+    </figure>
+  );
+}
+
+export default function MaterialDetail() {
+  const { id } = useParams();
+  const { isTeacher } = useAuth();
+  const res = useAsync(async () => {
+    if (!supabase) return null;
+    const [{ data: m, error }, { data: files, error: e2 }] = await Promise.all([
+      supabase.from('materials').select('*').eq('id', id).maybeSingle(),
+      supabase.from('material_files').select('*').eq('material_id', id).order('sort').order('created_at'),
+    ]);
+    if (error) throw error;
+    if (e2) throw e2;
+    return m ? { ...m, files: files || [] } : null;
+  }, [id, isTeacher]);
+
+  if (res.loading) return <div className="container page"><p className="muted">Betöltés…</p></div>;
+  if (res.error) return <div className="container page"><div className="notice error">Hiba: {res.error.message}</div></div>;
+  const m = res.data;
+  if (!m) return (
+    <div className="container page">
+      <h1>Nem található tananyag</h1>
+      <p><Link to="/tananyagok">Vissza a tananyagokhoz</Link></p>
+    </div>
+  );
+
+  return (
+    <div className="container page narrow">
+      <p><Link to="/tananyagok">← Tananyagok</Link></p>
+      <div className="badges">
+        <span className={`badge subj-${m.subject}`}>{SUBJECTS[m.subject]}</span>
+        {m.level !== 'kozos' && <span className="badge">{LEVELS[m.level]}</span>}
+        {m.status === 'draft' && <span className="badge badge-warn">Piszkozat – a diákok nem látják</span>}
+      </div>
+      <h1>{m.title}</h1>
+      {m.topic && <p className="muted">{m.topic}</p>}
+      {isTeacher && <p><Link className="btn btn-sm" to={`/tanar/szerkeszt/${m.id}`}>Szerkesztés</Link></p>}
+      {m.summary && <p className="lead">{m.summary}</p>}
+      {m.body && (
+        <article className="prose">
+          <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.body}</ReactMarkdown>
+        </article>
+      )}
+      {m.files.length > 0 && (
+        <section>
+          <h2>Csatolt anyagok</h2>
+          {m.files.map((f) => <FileBlock key={f.id} f={f} />)}
+        </section>
+      )}
+    </div>
+  );
+}
