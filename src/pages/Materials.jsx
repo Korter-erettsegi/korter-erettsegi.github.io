@@ -39,7 +39,8 @@ export default function Materials() {
 
   const filtered = useMemo(() => {
     const nq = normalize(q);
-    return (list.data || []).filter(
+    const nat = (a, b) => (a || '').localeCompare(b || '', 'hu', { numeric: true });
+    return [...(list.data || [])].sort((a, b) => nat(a.subject, b.subject) || nat(a.topic, b.topic) || nat(a.title, b.title)).filter(
       (m) =>
         (!subject || m.subject === subject) &&
         (!nq || normalize(`${m.title} ${m.topic} ${m.summary}`).includes(nq))

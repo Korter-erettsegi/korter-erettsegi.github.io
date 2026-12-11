@@ -6,6 +6,7 @@ import { useAsync } from '../useAsync.js';
 import { SUBJECTS, normalize } from '../data.js';
 import Classes from './Classes.jsx';
 import HeroAdmin from './HeroAdmin.jsx';
+import BulkUpload from './BulkUpload.jsx';
 
 function Login() {
   const [email, setEmail] = useState('');
@@ -111,6 +112,8 @@ function Dashboard() {
         <Link to="/tanar/uj" className="btn btn-primary">＋ Új tananyag</Link>
         <input className="input grow" placeholder="Keresés" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
+
+      <BulkUpload onDone={() => setReload((r) => r + 1)} />
 
       {list.loading && <p className="muted">Betöltés…</p>}
       {list.error && <div className="notice error">{list.error.message}</div>}

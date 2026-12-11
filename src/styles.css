@@ -371,3 +371,6 @@ button.figure-card { cursor: pointer; }
 .toast-ok { background: var(--ok); color: #fff; }
 .toast-bad { background: var(--bad); color: #fff; }
 @keyframes toastin { from { transform: translateY(10px); opacity: 0 } to { transform: none; opacity: 1 } }
+.bulk-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
+.bulk-list li { display: flex; align-items: center; gap: 10px; }
+.nowrap { white-space: nowrap; }
