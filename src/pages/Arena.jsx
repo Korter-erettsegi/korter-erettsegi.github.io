@@ -117,9 +117,22 @@ export function ArenaList() {
   );
 }
 
+const MAP_ERA = {
+  okor: ['1. Az ókor'], istvan: ['2. A középkor'], kozepkor: ['2. A középkor'], ketresz: ['3. A kora újkor'], haromresz: ['3. A kora újkor'],
+  habsburg: ['3. A kora újkor', '4. Az újkor'], monarchia: ['4. Az újkor'], becsi: ['5. A világháborúk kora'], hideghaboru: ['6. A hidegháború kora'], ma: ['7. A jelenkor'],
+};
+const MAP_TITLE = {
+  hex: 'Aréna', okor: 'Harc Pannoniáért', istvan: 'Szent István vármegyéi', kozepkor: 'A Magyar Királyság', ketresz: 'Ferdinánd vagy János?', haromresz: 'A hódoltság kora',
+  habsburg: 'A Habsburg Birodalom', monarchia: 'A Monarchia', becsi: 'A bécsi döntések', hideghaboru: 'A szovjet blokk', ma: 'Vármegyék csatája',
+};
+
 function NewArena({ teacher, cls, onCreated }) {
   const lex = useAsync(loadLexika, []);
-  const [s, setS] = useState({ title: 'Aréna', subject: 'tortenelem', cats: ['kronologia', 'évszám', 'fogalom', 'személy'], eras: [], level: 'vegyes', mode: 'time', minutes: 8, target: 200, stake: 10, seconds: 20 });
+  const maps = useAsync(async () => {
+    const { data } = await supabase.rpc('arena_map_list_get');
+    return data || [];
+  }, []);
+  const [s, setS] = useState({ map: 'hex', title: 'Aréna', subject: 'tortenelem', cats: ['kronologia', 'évszám', 'fogalom', 'személy'], eras: [], level: 'vegyes', mode: 'time', minutes: 8, target: 200, stake: 10, seconds: 20 });
   const [busy, setBusy] = useState(false);
   const eras = useMemo(() => uniqueInOrder((lex.data || []).filter((x) => s.subject === 'mind' || x.s === s.subject).map((x) => x.tk)), [lex.data, s.subject]);
   const set = (k, v) => setS((x) => ({ ...x, [k]: v }));
@@ -141,6 +154,19 @@ function NewArena({ teacher, cls, onCreated }) {
       <div className="arena-form">
         <label className="field-label">A meccs neve</label>
         <input className="input" value={s.title} maxLength={50} onChange={(e) => set('title', e.target.value)} />
+
+        <label className="field-label">Csatatér</label>
+        <div className="map-pick">
+          {(maps.data || [{ id: 'hex', name: 'Kárpát-medence várai', period: 'Hatszögtérkép', tiles: 32 }]).map((m) => (
+            <button key={m.id} type="button" className={`map-card${s.map === m.id ? ' active' : ''}`}
+              onClick={() => setS((x) => ({ ...x, map: m.id, title: x.title === 'Aréna' || Object.values(MAP_TITLE).includes(x.title) ? (MAP_TITLE[m.id] || x.title) : x.title, eras: MAP_ERA[m.id] && x.subject !== 'foldrajz' ? MAP_ERA[m.id] : x.eras }))}>
+              <span className="map-thumb">{m.id === 'hex' ? <MiniHex /> : <GeoMap mapId={m.id} tiles={[]} players={[]} small />}</span>
+              <b>{m.name}</b>
+              <span className="small muted">{m.period} · {m.tiles} terület</span>
+            </button>
+          ))}
+        </div>
+        <p className="small muted">A térkép kiválasztásakor a kérdések korszakát is beállítom hozzá – lent módosíthatod.</p>
 
         <label className="field-label">Tantárgy</label>
         <div className="seg">
@@ -195,12 +221,11 @@ const hexPts = (x, y, rr = R - 1.5) => Array.from({ length: 6 }, (_, i) => {
   const a = (Math.PI / 180) * (60 * i - 30);
   return `${(x + rr * Math.cos(a)).toFixed(1)},${(y + rr * Math.sin(a)).toFixed(1)}`;
 }).join(' ');
-const NB = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]];
 
 function HexMap({ tiles, players, me, onPick, targets, flash }) {
   const colorOf = useMemo(() => Object.fromEntries((players || []).map((p) => [p.id, COLORS[p.color % COLORS.length]])), [players]);
   const nameOf = useMemo(() => Object.fromEntries((players || []).map((p) => [p.id, p.nickname])), [players]);
-  const xs = tiles.map((t) => hexXY(t.q, t.r));
+  const xs = tiles.map((t) => [t.x, t.y]);
   const minX = Math.min(...xs.map((p) => p[0])) - R - 6, maxX = Math.max(...xs.map((p) => p[0])) + R + 6;
   const minY = Math.min(...xs.map((p) => p[1])) - R - 6, maxY = Math.max(...xs.map((p) => p[1])) + R + 6;
   return (
@@ -210,7 +235,7 @@ function HexMap({ tiles, players, me, onPick, targets, flash }) {
       </defs>
       <rect x={minX} y={minY} width={maxX - minX} height={maxY - minY} fill="url(#hm-water)" />
       {tiles.map((t) => {
-        const [x, y] = hexXY(t.q, t.r);
+        const [x, y] = [t.x, t.y];
         const own = t.owner;
         const isMine = own && own === me;
         const can = targets?.has(t.tile);
@@ -226,6 +251,72 @@ function HexMap({ tiles, players, me, onPick, targets, flash }) {
         );
       })}
     </svg>
+  );
+}
+
+// Valódi történelmi térkép (előre vetített SVG-útvonalak, public/map/arena/*.json)
+const geoCache = {};
+function useGeo(id) {
+  const [g, setG] = useState(geoCache[id] || null);
+  useEffect(() => {
+    if (!id || id === 'hex' || geoCache[id]) { setG(geoCache[id] || null); return; }
+    fetch(`./map/arena/${id}.json`).then((r) => r.json()).then((d) => { geoCache[id] = d; setG(d); }).catch(() => setG(null));
+  }, [id]);
+  return g;
+}
+
+function GeoMap({ mapId, tiles, players, me, onPick, targets, flash, small }) {
+  const geo = useGeo(mapId);
+  const colorOf = useMemo(() => Object.fromEntries((players || []).map((p) => [p.id, COLORS[p.color % COLORS.length]])), [players]);
+  const nameOf = useMemo(() => Object.fromEntries((players || []).map((p) => [p.id, p.nickname])), [players]);
+  const byTile = useMemo(() => new Map((tiles || []).map((t) => [t.tile, t])), [tiles]);
+  if (!geo) return <div className="geomap-loading">Térkép betöltése…</div>;
+  const fs = (a) => Math.max(7, Math.min(15, Math.sqrt(a) / 8.5));
+  return (
+    <div className="geomap-wrap">
+      <svg className="geomap" viewBox={`0 0 ${geo.w} ${geo.h}`} role="img" aria-label={geo.name}>
+        <defs>
+          <filter id="gm-shadow" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="2" stdDeviation="3" floodOpacity=".25" /></filter>
+        </defs>
+        <rect width={geo.w} height={geo.h} fill="#cfe3f0" />
+        <path d={geo.outline} fill="#fff" filter="url(#gm-shadow)" />
+        {geo.tiles.map((f) => {
+          const t = byTile.get(f.tile) || {};
+          const own = t.owner;
+          const can = targets?.has(f.tile);
+          const fill = own ? colorOf[own] : (geo.zones[f.zone]?.color || '#eee');
+          return (
+            <path key={f.tile} d={f.d} className={`geo-tile${can ? ' can' : ''}${flash === f.tile ? ' flash' : ''}${own && own === me ? ' mine' : ''}`}
+              fill={fill} fillOpacity={own ? 0.82 : 1} stroke={can ? '#ffb400' : '#6f604a'} strokeWidth={can ? 2.6 : 0.8}
+              onClick={() => can && onPick?.(f.tile)}>
+              <title>{f.name}{own ? ` – ${nameOf[own]}` : ''}</title>
+            </path>
+          );
+        })}
+        {geo.lakes.map((d, i) => <path key={`l${i}`} d={d} fill="#9cc9ea" pointerEvents="none" />)}
+        {geo.rivers.map((r, i) => <path key={`r${i}`} d={r.d} fill="none" stroke="#5a9fd6" strokeWidth={Math.max(0.7, 2.6 - r.w * 0.25)} strokeLinecap="round" pointerEvents="none" opacity=".85" />)}
+        {!small && geo.tiles.map((f) => {
+          const t = byTile.get(f.tile) || {};
+          const own = t.owner;
+          const size = fs(f.a);
+          return (
+            <g key={`t${f.tile}`} pointerEvents="none" className="geo-label">
+              <text x={f.x} y={f.y} textAnchor="middle" fontSize={size} fontWeight="700" fill={own ? '#fff' : '#3a2e1e'} stroke={own ? 'rgba(0,0,0,.35)' : 'rgba(255,255,255,.8)'} strokeWidth="2.4" paintOrder="stroke">{f.name}</text>
+              {own && <text x={f.x} y={f.y + size + 2} textAnchor="middle" fontSize={size * 0.85} fill="#fff" stroke="rgba(0,0,0,.35)" strokeWidth="2" paintOrder="stroke">{own === me ? '🏰 ' : ''}{nameOf[own]}</text>}
+              {!own && targets?.has(f.tile) && <text x={f.x} y={f.y + size + 3} textAnchor="middle" fontSize={size}>⚔️</text>}
+            </g>
+          );
+        })}
+      </svg>
+      {!small && (
+        <div className="geo-legend">
+          <b>{geo.name}</b> <span className="muted">· {geo.period}</span>
+          <div className="geo-zones">
+            {Object.entries(geo.zones).map(([k, z]) => <span key={k}><i style={{ background: z.color }} />{z.name}</span>)}
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -280,10 +371,10 @@ export function ArenaGame() {
   const targets = useMemo(() => {
     if (!st || st.state !== 'running' || !me || ask) return new Set();
     const mine = st.tiles.filter((t) => t.owner === me);
-    const byQR = new Map(st.tiles.map((t) => [`${t.q},${t.r}`, t]));
+    const byTile = new Map(st.tiles.map((t) => [t.tile, t]));
     const out = new Set();
     if (mine.length) {
-      mine.forEach((t) => NB.forEach(([dq, dr]) => { const n = byQR.get(`${t.q + dq},${t.r + dr}`); if (n && n.owner !== me) out.add(n.tile); }));
+      mine.forEach((t) => (t.nb || []).forEach((k) => { const n = byTile.get(k); if (n && n.owner !== me) out.add(n.tile); }));
     } else {
       const free = st.tiles.filter((t) => !t.owner);
       (free.length ? free : st.tiles).forEach((t) => out.add(t.tile));
@@ -378,7 +469,9 @@ export function ArenaGame() {
       {st.state !== 'lobby' && (
         <div className="arena-board">
           <div className="card arena-map-card">
-            <HexMap tiles={st.tiles} players={st.players} me={me} targets={targets} onPick={pick} flash={flash} />
+            {st.map && st.map !== 'hex'
+              ? <GeoMap mapId={st.map} tiles={st.tiles} players={st.players} me={me} targets={targets} onPick={pick} flash={flash} />
+              : <HexMap tiles={st.tiles} players={st.players} me={me} targets={targets} onPick={pick} flash={flash} />}
             {st.state === 'running' && me && !ask && <p className="small muted center">Kattints egy ⚔️ mezőre a területed mellett!</p>}
             {st.state === 'running' && st.teacher && <p className="small muted center">Kivetítőn is mutathatod: a térkép élőben frissül.</p>}
           </div>
