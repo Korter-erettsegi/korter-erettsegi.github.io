@@ -19,11 +19,27 @@ const CATS = [
 ];
 const LEVELS = [['konnyu', 'Könnyű (középszint)'], ['vegyes', 'Vegyes'], ['nehez', 'Nehéz (emelt szint)']];
 
-// diák: token; tanár: p_token = null (a bejelentkezése igazolja)
-async function call(fn, args = {}) {
+// A tanár saját játékosa osztályonként (token), és melyik meccsben játszik vele
+const TT_KEY = 'kortar-tanar-jatekos';
+const TA_KEY = 'kortar-tanar-arena';
+const readJ = (k) => { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch { return {}; } };
+const writeJ = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* nincs tárhely */ } };
+export async function teacherToken(classId) {
+  const m = readJ(TT_KEY);
+  if (m[classId]) return m[classId];
+  const { data, error } = await supabase.rpc('teacher_arena_token', { p_class: classId });
+  if (error) throw new Error(error.message);
+  writeJ(TT_KEY, { ...m, [classId]: data });
+  return data;
+}
+const rememberArena = (arenaId, tok) => writeJ(TA_KEY, { ...readJ(TA_KEY), [arenaId]: tok });
+const arenaToken = (arenaId) => readJ(TA_KEY)[arenaId] || null;
+
+// diák: token; tanár: a saját játékos-tokenje, vagy p_token = null (nézői/vezetői mód)
+async function call(fn, args = {}, tok) {
   if (!supabase) throw new Error('A tárhely nincs beállítva.');
   const st = getStudent();
-  const { data, error } = await supabase.rpc(fn, { p_token: st?.token ?? null, ...args });
+  const { data, error } = await supabase.rpc(fn, { p_token: tok !== undefined ? tok : (st?.token ?? null), ...args });
   if (error) {
     if (/Could not find the function|does not exist/i.test(error.message)) throw new Error('Az Aréna még nincs bekapcsolva (a tanárnak le kell futtatnia a 08_birodalom_arena.sql fájlt).');
     throw new Error(error.message);
@@ -54,17 +70,35 @@ export function ArenaList() {
   const [showNew, setShowNew] = useState(false);
   const [lexMsg, setLexMsg] = useState('');
   useEffect(() => { if (teacher) ensureLexikon(setLexMsg); }, [teacher]);
+  // tanár: játékosként (saját tokennel) vagy csak vezetőként
+  const [play, setPlay] = useState(() => localStorage.getItem('kortar-tanar-jatszik') !== '0');
+  const [tok, setTok] = useState(undefined);
+  useEffect(() => {
+    if (!teacher || !cls) { setTok(undefined); return; }
+    try { localStorage.setItem('kortar-tanar-jatszik', play ? '1' : '0'); } catch { /* nincs tárhely */ }
+    if (!play) { setTok(null); return; }
+    teacherToken(cls).then(setTok).catch((e) => { setErr(e.message); setTok(null); });
+  }, [teacher, cls, play]);
+  const ready = !teacher || (cls && tok !== undefined);
+  const myTok = teacher ? tok : undefined;
+  const challenges = useAsync(async () => {
+    if (!ready || (teacher && !tok)) return [];
+    return call('arena_my_challenges', {}, myTok);
+  }, [ready, tok, list?.length]);
 
   const load = useCallback(async () => {
-    if (teacher && !cls) return;
-    try { setList(await call('arena_list', { p_class: teacher ? cls : null })); setErr(''); }
+    if (!ready) return;
+    try { setList(await call('arena_list', { p_class: teacher ? cls : null }, myTok)); setErr(''); }
     catch (e) { setErr(e.message); }
-  }, [teacher, cls]);
+  }, [teacher, cls, ready, myTok]);
   useEffect(() => { load(); const id = setInterval(load, 5000); return () => clearInterval(id); }, [load]);
 
   const join = async (a) => {
-    try { if (!a.joined && !teacher) await call('arena_join', { p_arena: a.id }); nav(`/arena/${a.id}`); }
-    catch (e) { toast(e.message, 'bad'); }
+    try {
+      if (!a.joined && (!teacher || tok) && a.state !== 'end') await call('arena_join', { p_arena: a.id }, myTok);
+      if (teacher && tok) rememberArena(a.id, tok);
+      nav(`/arena/${a.id}`);
+    } catch (e) { toast(e.message, 'bad'); }
   };
 
   return (
@@ -80,16 +114,33 @@ export function ArenaList() {
 
       <div className="row gap wrap" style={{ alignItems: 'center', marginBottom: 14 }}>
         {teacher && (
-          <select className="input" value={cls} onChange={(e) => setCls(e.target.value)}>
-            {(classes.data || []).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-          </select>
+          <>
+            <select className="input" value={cls} onChange={(e) => setCls(e.target.value)}>
+              {(classes.data || []).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+            </select>
+            <div className="seg">
+              <button className={play ? 'active' : ''} onClick={() => setPlay(true)}>🎮 Én is játszom</button>
+              <button className={!play ? 'active' : ''} onClick={() => setPlay(false)}>📺 Csak vezetem (kivetítő)</button>
+            </div>
+          </>
         )}
         <button className="btn btn-primary" onClick={() => setShowNew((x) => !x)}>{showNew ? 'Mégse' : '＋ Új meccs'}</button>
         {!teacher && <Link className="btn" to="/birodalom">🏰 Birodalmam</Link>}
       </div>
 
       {lexMsg && <p className="muted">{lexMsg}</p>}
-      {showNew && <NewArena teacher={teacher} cls={cls} onCreated={(id) => nav(`/arena/${id}`)} />}
+      {(challenges.data || []).length > 0 && (
+        <div className="arena-challenges">
+          {challenges.data.map((c) => (
+            <div key={c.id} className="arena-challenge">
+              <span className="arena-ch-icon">⚔️</span>
+              <span><b>{c.from}</b> kihívott: „{c.title}” {Number(c.stake) ? `· tét: ${c.stake} 🪙` : '· ingyenes'}</span>
+              <button className="btn btn-primary btn-sm" onClick={() => join({ id: c.id, joined: false, state: 'lobby' })}>Elfogadom!</button>
+            </div>
+          ))}
+        </div>
+      )}
+      {showNew && ready && <NewArena teacher={teacher} cls={cls} tok={myTok} onCreated={(id) => { if (teacher && tok) rememberArena(id, tok); nav(`/arena/${id}`); }} />}
       {err && <p className="error">{err}</p>}
 
       <h2>Meccsek</h2>
@@ -98,8 +149,9 @@ export function ArenaList() {
         {(list || []).map((a) => (
           <div key={a.id} className={`card arena-item state-${a.state}`}>
             <div>
-              <h3>{a.title} <span className={`badge badge-${a.state}`}>{a.state === 'lobby' ? 'Várakozik' : a.state === 'running' ? 'Folyik' : 'Véget ért'}</span></h3>
+              <h3>{a.title} {a.invited && a.state === 'lobby' && !a.joined && <span className="badge badge-hot">⚔️ Kihívtak!</span>} <span className={`badge badge-${a.state}`}>{a.state === 'lobby' ? 'Várakozik' : a.state === 'running' ? 'Folyik' : 'Véget ért'}</span></h3>
               <p className="small muted">{describe(a.settings)}</p>
+              {(a.host_name || a.invited_names?.length > 0) && <p className="small">{a.host_name && <>🛡️ {a.host_name}</>}{a.invited_names?.length > 0 && <> · kihívottak: {a.invited_names.join(', ')}</>}</p>}
               <p className="small">👥 {a.players} játékos · 💰 kassza: {a.pot} 🪙
                 {a.result?.winners?.length > 0 && <> · 🏆 {a.result.winners.map((w) => w.nickname).join(', ')}</>}</p>
             </div>
@@ -107,7 +159,7 @@ export function ArenaList() {
               {a.state === 'end'
                 ? <Link className="btn btn-sm" to={`/arena/${a.id}`}>Eredmény</Link>
                 : <button className="btn btn-primary btn-sm" onClick={() => join(a)}>
-                    {teacher ? 'Megnyitás' : a.joined ? 'Vissza a meccsbe' : a.state === 'lobby' ? (a.settings.stake ? `Belépés (${a.settings.stake} 🪙)` : 'Belépés (ingyenes)') : 'Beszállás'}
+                    {teacher && !tok ? 'Megnyitás' : a.joined ? 'Vissza a meccsbe' : a.state === 'lobby' ? (a.settings.stake ? `Belépés (${a.settings.stake} 🪙)` : 'Belépés (ingyenes)') : 'Beszállás'}
                   </button>}
             </div>
           </div>
@@ -123,11 +175,15 @@ const MAP_ERA = {
 };
 const MAP_TITLE = {
   hex: 'Aréna', okor: 'Harc Pannoniáért', istvan: 'Szent István vármegyéi', kozepkor: 'A Magyar Királyság', ketresz: 'Ferdinánd vagy János?', haromresz: 'A hódoltság kora',
-  habsburg: 'A Habsburg Birodalom', monarchia: 'A Monarchia', becsi: 'A bécsi döntések', hideghaboru: 'A szovjet blokk', ma: 'Vármegyék csatája',
+  habsburg: 'A Habsburg Birodalom', monarchia: 'A Monarchia', becsi: 'A bécsi döntések', hideghaboru: 'A szovjet blokk', ma: 'Megyék csatája',
 };
 
-function NewArena({ teacher, cls, onCreated }) {
+function NewArena({ teacher, cls, tok, onCreated }) {
   const lex = useAsync(loadLexika, []);
+  const roster = useAsync(async () => {
+    try { return await call('class_roster', { p_class: teacher ? cls : null }, tok); } catch { return []; }
+  }, [cls, tok]);
+  const [invite, setInvite] = useState([]);
   const maps = useAsync(async () => {
     const { data } = await supabase.rpc('arena_map_list_get');
     return data || [];
@@ -143,7 +199,8 @@ function NewArena({ teacher, cls, onCreated }) {
     setBusy(true);
     try {
       const body = { ...s, cats: s.cats.filter((c) => cats.some((x) => x[0] === c)) };
-      const id = await call('arena_create', { p_class: teacher ? cls : null, p_settings: body });
+      const id = await call('arena_create', { p_class: teacher ? cls : null, p_settings: body }, tok);
+      if (invite.length) await call('arena_invite', { p_arena: id, p_members: invite }, tok);
       onCreated(id);
     } catch (e) { toast(e.message, 'bad'); }
     finally { setBusy(false); }
@@ -201,6 +258,18 @@ function NewArena({ teacher, cls, onCreated }) {
             : <label className="arena-num">Pontcél <input className="input" type="number" min="50" max="1000" step="10" value={s.target} onChange={(e) => set('target', +e.target.value)} /> pont</label>}
           <label className="arena-num">Idő kérdésenként <input className="input" type="number" min="10" max="60" value={s.seconds} onChange={(e) => set('seconds', +e.target.value)} /> mp</label>
         </div>
+
+        <label className="field-label">Kit hívsz ki? <span className="muted small">(ha senkit sem jelölsz: bárki beléphet)</span></label>
+        <div className="chips">
+          {(roster.data || []).map((r) => (
+            <button key={r.id} type="button" className={`chip${invite.includes(r.id) ? ' active' : ''}`}
+              onClick={() => setInvite((x) => (x.includes(r.id) ? x.filter((y) => y !== r.id) : [...x, r.id]))}>
+              {r.recent ? '🟢 ' : ''}{r.teacher ? '🎓 ' : ''}{r.nickname}{r.level ? ` · ${r.level}. szint` : ''}
+            </button>
+          ))}
+          {roster.data?.length === 0 && <span className="small muted">Még nincs más az osztályban.</span>}
+        </div>
+        {invite.length > 0 && <p className="small">⚔️ {invite.length} játékost hívsz ki – a kezdőlapjukon és az Arénában is megjelenik a kihívás.</p>}
 
         <label className="field-label">Tét (arany / fő)</label>
         <div className="row gap" style={{ alignItems: 'center' }}>
@@ -335,6 +404,8 @@ function MiniHex() {
 // ---------- A meccs ----------
 export function ArenaGame() {
   const { id } = useParams();
+  const { isTeacher, student } = useAuth();
+  const [tok, setTok] = useState(() => (isTeacher && !student ? arenaToken(id) : undefined));
   const hero = useHero();
   const [st, setSt] = useState(null);
   const [err, setErr] = useState('');
@@ -347,13 +418,13 @@ export function ArenaGame() {
 
   const load = useCallback(async () => {
     try {
-      const s = await call('arena_state', { p_arena: id });
+      const s = await call('arena_state', { p_arena: id }, tok);
       skew.current = Date.parse(s.now) - Date.now();
       setSt(s);
       if (s.ask && !ask) setAsk({ ...s.ask, at: Date.now() - (((s.settings.seconds || 20) - s.ask.left) * 1000) });
       setErr('');
     } catch (e) { setErr(e.message); }
-  }, [id, ask]);
+  }, [id, ask, tok]);
   useEffect(() => { load(); const t = setInterval(load, 1500); return () => clearInterval(t); }, [load]);
 
   // visszaszámláló a kérdésre
@@ -386,7 +457,7 @@ export function ArenaGame() {
     if (busy) return;
     setBusy(true); setRes(null);
     try {
-      const q = await call('arena_ask', { p_arena: id, p_tile: tile });
+      const q = await call('arena_ask', { p_arena: id, p_tile: tile }, tok);
       setAsk({ ...q, at: Date.now() });
     } catch (e) { toast(e.message, 'bad'); }
     finally { setBusy(false); }
@@ -395,7 +466,7 @@ export function ArenaGame() {
     if (busy || !ask) return;
     setBusy(true);
     try {
-      const r = await call('arena_answer', { p_arena: id, p_choice: i });
+      const r = await call('arena_answer', { p_arena: id, p_choice: i }, tok);
       setRes({ ...r, picked: i, ask });
       if (r.ok) setFlash(ask.tile);
       setTimeout(() => { setRes(null); setAsk(null); setFlash(null); load(); }, r.ok ? 1300 : 2200);
@@ -405,8 +476,21 @@ export function ArenaGame() {
   // lejárt idő → automatikusan rossz válasz
   useEffect(() => { if (ask && !res && left <= 0 && Date.now() - ask.at > 1500) answer(-1); }, [left]);
 
+  // A tanár vezetői nézetből beszállhat játékosként
+  const teacherJoin = async () => {
+    try {
+      const { data: cls, error } = await supabase.rpc('arena_class_of', { p_arena: id });
+      if (error || !cls) throw new Error(error?.message || 'Nem található az osztály.');
+      const t = await teacherToken(cls);
+      await call('arena_join', { p_arena: id }, t);
+      rememberArena(id, t);
+      setTok(t);
+      toast('Beszálltál a meccsbe! ⚔️', 'ok');
+    } catch (e) { toast(e.message, 'bad'); }
+  };
+
   const control = async (fn, okMsg) => {
-    try { await call(fn, { p_arena: id }); if (okMsg) toast(okMsg, 'ok'); load(); hero?.refresh?.(); }
+    try { await call(fn, { p_arena: id }, tok); if (okMsg) toast(okMsg, 'ok'); load(); hero?.refresh?.(); }
     catch (e) { toast(e.message, 'bad'); }
   };
 
@@ -443,6 +527,7 @@ export function ArenaGame() {
           <p className="small muted">Legalább 2 játékos kell. Tét: {st.settings.stake} arany fejenként.</p>
           <div className="row gap wrap">
             {!st.teacher && !me && <button className="btn btn-primary" onClick={() => control('arena_join', 'Beléptél!')}>Belépés ({st.settings.stake} 🪙)</button>}
+            {st.teacher && <button className="btn btn-primary" onClick={teacherJoin}>🎮 Beszállok én is</button>}
             {(st.host || st.teacher) && <button className="btn btn-primary" disabled={st.players.length < 2} onClick={() => control('arena_start')}>▶ Indítás</button>}
             {me && !st.host && <button className="btn" onClick={() => control('arena_leave', 'Kiléptél, a tét visszajár.')}>Kilépés</button>}
             {(st.host || st.teacher) && <button className="btn" onClick={() => { if (confirm('Törlöd a meccset? Mindenki visszakapja a tétjét.')) control('arena_end'); }}>Meccs törlése</button>}
@@ -488,6 +573,7 @@ export function ArenaGame() {
               </div>
             ))}
             <p className="small muted">Szabad mező: +10 · ellenfél mezője: +15 (ő −5)</p>
+            {st.teacher && st.state === 'running' && <button className="btn btn-sm btn-primary" onClick={teacherJoin}>🎮 Beszállok én is</button>}
             {(st.host || st.teacher) && st.state === 'running' && <button className="btn btn-sm" onClick={() => { if (confirm('Lezárod most a meccset?')) control('arena_end'); }}>Meccs lezárása</button>}
           </aside>
         </div>
