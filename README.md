@@ -6,6 +6,8 @@ Webalkalmazás a történelem- és földrajzérettségire készülő diákoknak.
 - **Tananyagok** – a tanár által feltöltött összefoglalók, PDF-ek, diák (PPTX), Word-dokumentumok, képek
 - **Követelmények** – 3198 fogalom, évszám, személy és topográfiai név magyarázattal (közép/emelt)
 - **Pörgető** – kvízjáték a követelmények lexikáiból
+- **Feladatok és élő játék** – a tanár egy feltöltött tananyagból MI-vel kvízt készít, élő (Kahoot-szerű) játékként indítja, tesztként vagy gyakorlásra kiadja; az eredményeket kérdésenként is látja
+- **Mentor** – MI-asszisztens, amely a Követelmények szócikkeire építve magyarázza el a fogalmakat
 - **Időutazó földgömb** – forgatható gömb idősávval: a történelmi évszámok helyükön, korabeli (vázlatos) határokkal; földtörténeti mód a földrajz 4.8 témaköréhez
 - **Esszéműhely** – 120 esszéfeladat forrásokkal, szószedettel, javítókulccsal, jelölt mintaesszével, időmérővel
 
@@ -50,6 +52,16 @@ osztálykód + becenév + 4 jegyű PIN-nel lépnek be, és hőst választhatnak.
 kerül (alapból: Tananyagok, Magyarázó lapok, Illusztrált tanulólapok, Feladatlapok; új mappa is
 felvehető). A régi anyagok a „Tananyagok” mappába kerülnek; a tanári felület táblázatában
 soronként áthelyezhetők.
+
+### 1e. Kvízek, élő játék és a Mentor (MI-asszisztens)
+1. **SQL Editor**-ban futtasd le a `supabase/05_kviz_ai.sql` fájlt.
+2. Kérj egy ingyenes Gemini API-kulcsot: https://aistudio.google.com/apikey → *Create API key*.
+3. Supabase → **Edge Functions → Secrets** → új titok: `GEMINI_API_KEY` = a kulcs.
+   (Nem kötelező: `GEMINI_MODEL`, alapból `gemini-2.5-flash`.)
+4. Supabase → **Edge Functions → Deploy a new function → Via Editor**, a neve legyen `kortar-ai`,
+   a kódja a `supabase/functions/kortar-ai/index.ts` fájl tartalma → *Deploy*.
+5. A függvény beállításainál kapcsold **ki** a JWT-ellenőrzést (*Verify JWT* / *Enforce JWT verification*):
+   a diákok nem Supabase-felhasználók, a függvény maga ellenőrzi, ki hívja. Napi keret: diák 60, tanár 300 MI-kérés.
 
 ### 2. Kulcsok
 A `src/config.js` fájlban: `SUPABASE_URL` és `SUPABASE_ANON_KEY` (Project Settings → API Keys,
