@@ -95,7 +95,7 @@ const NAV = [
   ['/kovetelmenyek', 'Követelmények'],
   ['/porgeto', 'Pörgető'],
   ['/foldgomb', 'Földgömb'],
-  ['/esszemuhely', 'Esszéműhely'],
+  ['/esszemuhely', 'Esszék'],
 ];
 
 function useTheme() {
