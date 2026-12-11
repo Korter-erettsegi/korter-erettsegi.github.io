@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { feature } from 'topojson-client';
-import Globe from '../globe/Globe.jsx';
+import MapView from '../globe/MapView.jsx';
 import Timeline, { makeScale } from '../globe/Timeline.jsx';
 import { HISTORY_GEO, HISTORY_ERAS } from '../globe/historyGeo.js';
+import { HISTORY_PLACES } from '../globe/historyPlaces.js';
 import { GEO_ERAS, GEO_PERIODS, GEO_EVENTS } from '../globe/geologyEvents.js';
 import { loadLexika, LEVELS } from '../data.js';
 import { useAsync } from '../useAsync.js';
@@ -53,6 +54,10 @@ export default function Foldgomb() {
   const [selId, setSelId] = useState(null);
   const [playing, setPlaying] = useState(false);
   const [features, setFeatures] = useState(null);
+  const [showPlaces, setShowPlaces] = useState(true);
+  const [proj, setProj] = useState('globe');
+  const [showCities, setShowCities] = useState(true);
+  const [place, setPlace] = useState(null);
   const [snapErr, setSnapErr] = useState(null);
   const lex = useAsync(loadLexika, []);
 
@@ -156,7 +161,22 @@ export default function Foldgomb() {
     return out;
   }, [sel, events]);
 
-  const pick = (id) => { if (events.some((e) => e.id === id)) { setPlaying(false); setSelId(id); } };
+  // A korszak topográfiai fogalmai (Követelmények) mint kapcsolható réteg
+  const places = useMemo(() => {
+    if (mode !== 'tort' || !showPlaces || !sel || !lex.data) return [];
+    return lex.data
+      .filter((x) => x.s === 'tortenelem' && x.c === 'topográfia' && x.tk === sel.tk && HISTORY_PLACES[x.id]
+        && (level === 'all' || x.l === 'kozep'))
+      .map((x) => ({ id: x.id, lat: HISTORY_PLACES[x.id][0], lon: HISTORY_PLACES[x.id][1], kind: 'place',
+        label: x.t, title: `📍 ${x.t}`, text: x.x, level: x.l }));
+  }, [mode, showPlaces, sel?.tk, lex.data, level]);
+  useEffect(() => { setPlace(null); }, [sel?.tk, mode]);
+
+  const pick = (id) => {
+    const pl = places.find((p) => p.id === id);
+    if (pl) { setPlace(pl); return; }
+    if (events.some((e) => e.id === id)) { setPlaying(false); setPlace(null); setSelId(id); }
+  };
 
   const bands = mode === 'tort'
     ? HISTORY_ERAS.map((e, i) => ({ ...e, color: HIST_COLORS[i] }))
@@ -172,7 +192,7 @@ export default function Foldgomb() {
       <div className="row space center-v wrap gap">
         <div>
           <h1>Időutazó földgömb</h1>
-          <p className="lead">Húzd az idősávot, és nézd meg, hol és mikor történt, ami az érettségihez kell.</p>
+          <p className="lead">Húzd az idősávot, és nézd meg a domborzati térképen, hol és mikor történt, ami az érettségihez kell.</p>
         </div>
         <div className="seg" role="tablist">
           <button className={mode === 'tort' ? 'on' : ''} onClick={() => { setMode('tort'); setSelId(null); setPlaying(false); }}>🏛️ Történelem</button>
@@ -190,6 +210,14 @@ export default function Foldgomb() {
           <button className={scope === 'hu' ? 'on' : ''} onClick={() => setScope('hu')}>{mode === 'tort' ? 'Magyar' : 'Magyarország'}</button>
           <button className={scope === 'world' ? 'on' : ''} onClick={() => setScope('world')}>{mode === 'tort' ? 'Egyetemes' : 'Világ'}</button>
         </div>
+        <div className="seg seg-sm">
+          <button className={proj === 'globe' ? 'on' : ''} onClick={() => setProj('globe')}>🌍 Gömb</button>
+          <button className={proj === 'mercator' ? 'on' : ''} onClick={() => setProj('mercator')}>🗺️ Térkép</button>
+        </div>
+        <label className="check small"><input type="checkbox" checked={showCities} onChange={(e) => setShowCities(e.target.checked)} /> 🏙️ Mai városok</label>
+        {mode === 'tort' && (
+          <label className="check small"><input type="checkbox" checked={showPlaces} onChange={(e) => setShowPlaces(e.target.checked)} /> 📍 Helyszínek (topográfia)</label>
+        )}
         <div className="row gap center-v">
           <button className="btn btn-sm" onClick={() => step(-1)} disabled={idx <= 0} aria-label="Előző esemény">◀</button>
           <button className="btn btn-sm btn-primary" onClick={() => setPlaying(!playing)}>{playing ? '❚❚ Megállít' : '▶ Lejátszás'}</button>
@@ -203,11 +231,13 @@ export default function Foldgomb() {
 
       <div className="globe-layout">
         <div className="globe-col">
-          <Globe
+          <MapView
+            projection={proj}
+            showCities={showCities}
             features={mode === 'tort' ? features : null}
-            markers={markers}
+            markers={[...places, ...markers]}
             focus={focusEv ? [focusEv.lat, focusEv.lon] : null}
-            focusZoom={!focusEv || mode !== 'tort' ? 1 : inCarpathian(focusEv.lat, focusEv.lon) ? 2.3 : inEurope(focusEv.lat, focusEv.lon) ? 1.6 : 1}
+            focusZoom={!focusEv || mode !== 'tort' ? 1.7 : inCarpathian(focusEv.lat, focusEv.lon) ? 5.2 : inEurope(focusEv.lat, focusEv.lon) ? 4 : 3}
             highlightAt={sel && sel.lat != null && mode === 'tort' ? [sel.lat, sel.lon] : null}
             onPick={pick}
           />
@@ -216,6 +246,7 @@ export default function Foldgomb() {
               <>
                 <span><i className="dot sel" /> kiválasztott esemény</span>
                 <span><i className="dot era" /> a korszak többi eseménye</span>
+                {showPlaces && <span><i className="dot place" /> helyszín ({places.length}) – kattints rá</span>}
                 <span>Határok: {snap ? `${yearLabel(snap.year)} körül` : 'Kr. e. 3000 előtt nincs'} · vázlatos</span>
                 {snapErr && <span className="bad">{snapErr}</span>}
               </>
@@ -243,6 +274,16 @@ export default function Foldgomb() {
               {sel.lexTerm && sel.lexText && (
                 <div className="globe-lex">
                   <b>{sel.lexTerm}</b>: {sel.lexText}
+                </div>
+              )}
+              {place && (
+                <div className="globe-place">
+                  <div className="row space center-v">
+                    <b>📍 {place.label}</b>
+                    <button className="icon-btn" onClick={() => setPlace(null)} aria-label="Bezárás">✕</button>
+                  </div>
+                  <div className="muted small">Topográfia · {LEVELS[place.level]}</div>
+                  <p>{place.text}</p>
                 </div>
               )}
               {sel.lat == null && <p className="muted small">Ez korszakot jelöl, nem egy helyhez kötött eseményt.</p>}
@@ -281,7 +322,7 @@ export default function Foldgomb() {
         <span><i className="tl-key world" /> {mode === 'tort' ? 'egyetemes történelem' : 'világ'}</span>
       </div>
       <p className="muted small">
-        A gömböt egérrel vagy ujjal forgathatod, görgővel nagyíthatsz. A ◀ ▶ gombokkal vagy a nyílbillentyűkkel
+        A térképet egérrel vagy ujjal mozgathatod, görgővel vagy két ujjal nagyíthatsz, a ⛶ gombbal teljes képernyőre válthatsz. A ◀ ▶ gombokkal vagy a nyílbillentyűkkel
         eseményről eseményre léphetsz. Az események a Követelmények évszámai{mode === 'geo' ? ' és földtörténeti fogalmai' : ''}.
         {mode === 'tort' && <> A történelmi határok forrása: <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noreferrer">historical-basemaps</a> (GPL-3.0), vázlatos, egyszerűsített rajz.</>}
       </p>
