@@ -68,6 +68,7 @@ async function gemini(system: string, contents: any[], opts: { json?: any; tempe
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const msg = data?.error?.message || res.statusText;
+    console.error('Gemini hiba', res.status, msg);
     if (res.status === 429) throw new Error('Az MI most túlterhelt vagy elfogyott a napi keret. Próbáld újra pár perc múlva.');
     throw new Error(`MI-hiba: ${msg}`);
   }
@@ -212,7 +213,10 @@ Deno.serve(async (req) => {
   try { body = await req.json(); } catch { return fail('Hibás kérés.'); }
   try {
     const who = await whoIs(req, body);
-    if (!who) return fail('Lépj be újra.', 401);
+    if (!who) {
+      console.warn('401: ismeretlen hívó', { hasAuth: Boolean(req.headers.get('Authorization')), hasToken: Boolean(body?.token) });
+      return fail('Lépj be újra.', 401);
+    }
     if (body.action === 'quiz' && who.kind !== 'teacher') return fail('Kvízt csak tanár készíthet.', 403);
     const { data: ok } = await admin.rpc('ai_bump', { p_who: `${who.kind}:${who.id}`, p_limit: LIMITS[who.kind] });
     if (ok === false) return fail('Mára elérted az MI-kérdések napi keretét. Holnap újra kérdezhetsz!', 429);
@@ -220,6 +224,7 @@ Deno.serve(async (req) => {
     if (body.action === 'quiz') return json(await quiz(body));
     return fail('Ismeretlen művelet.');
   } catch (e) {
+    console.error('500:', body?.action, e instanceof Error ? e.message : e);
     return fail(e instanceof Error ? e.message : 'Ismeretlen hiba.', 500);
   }
 });
