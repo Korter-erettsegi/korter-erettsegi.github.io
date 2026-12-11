@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { feature } from 'topojson-client';
-import Globe from '../globe/Globe.jsx';
+import MapView from '../globe/MapView.jsx';
 import Timeline, { makeScale } from '../globe/Timeline.jsx';
 import { HISTORY_GEO, HISTORY_ERAS } from '../globe/historyGeo.js';
 import { HISTORY_PLACES } from '../globe/historyPlaces.js';
@@ -55,6 +55,8 @@ export default function Foldgomb() {
   const [playing, setPlaying] = useState(false);
   const [features, setFeatures] = useState(null);
   const [showPlaces, setShowPlaces] = useState(true);
+  const [proj, setProj] = useState('globe');
+  const [showCities, setShowCities] = useState(true);
   const [place, setPlace] = useState(null);
   const [snapErr, setSnapErr] = useState(null);
   const lex = useAsync(loadLexika, []);
@@ -190,7 +192,7 @@ export default function Foldgomb() {
       <div className="row space center-v wrap gap">
         <div>
           <h1>Időutazó földgömb</h1>
-          <p className="lead">Húzd az idősávot, és nézd meg, hol és mikor történt, ami az érettségihez kell.</p>
+          <p className="lead">Húzd az idősávot, és nézd meg a domborzati térképen, hol és mikor történt, ami az érettségihez kell.</p>
         </div>
         <div className="seg" role="tablist">
           <button className={mode === 'tort' ? 'on' : ''} onClick={() => { setMode('tort'); setSelId(null); setPlaying(false); }}>🏛️ Történelem</button>
@@ -208,6 +210,11 @@ export default function Foldgomb() {
           <button className={scope === 'hu' ? 'on' : ''} onClick={() => setScope('hu')}>{mode === 'tort' ? 'Magyar' : 'Magyarország'}</button>
           <button className={scope === 'world' ? 'on' : ''} onClick={() => setScope('world')}>{mode === 'tort' ? 'Egyetemes' : 'Világ'}</button>
         </div>
+        <div className="seg seg-sm">
+          <button className={proj === 'globe' ? 'on' : ''} onClick={() => setProj('globe')}>🌍 Gömb</button>
+          <button className={proj === 'mercator' ? 'on' : ''} onClick={() => setProj('mercator')}>🗺️ Térkép</button>
+        </div>
+        <label className="check small"><input type="checkbox" checked={showCities} onChange={(e) => setShowCities(e.target.checked)} /> 🏙️ Mai városok</label>
         {mode === 'tort' && (
           <label className="check small"><input type="checkbox" checked={showPlaces} onChange={(e) => setShowPlaces(e.target.checked)} /> 📍 Helyszínek (topográfia)</label>
         )}
@@ -224,11 +231,13 @@ export default function Foldgomb() {
 
       <div className="globe-layout">
         <div className="globe-col">
-          <Globe
+          <MapView
+            projection={proj}
+            showCities={showCities}
             features={mode === 'tort' ? features : null}
             markers={[...places, ...markers]}
             focus={focusEv ? [focusEv.lat, focusEv.lon] : null}
-            focusZoom={!focusEv || mode !== 'tort' ? 1 : inCarpathian(focusEv.lat, focusEv.lon) ? 2.3 : inEurope(focusEv.lat, focusEv.lon) ? 1.6 : 1}
+            focusZoom={!focusEv || mode !== 'tort' ? 1.7 : inCarpathian(focusEv.lat, focusEv.lon) ? 5.2 : inEurope(focusEv.lat, focusEv.lon) ? 4 : 3}
             highlightAt={sel && sel.lat != null && mode === 'tort' ? [sel.lat, sel.lon] : null}
             onPick={pick}
           />
@@ -313,7 +322,7 @@ export default function Foldgomb() {
         <span><i className="tl-key world" /> {mode === 'tort' ? 'egyetemes történelem' : 'világ'}</span>
       </div>
       <p className="muted small">
-        A gömböt egérrel vagy ujjal forgathatod, görgővel nagyíthatsz. A ◀ ▶ gombokkal vagy a nyílbillentyűkkel
+        A térképet egérrel vagy ujjal mozgathatod, görgővel vagy két ujjal nagyíthatsz, a ⛶ gombbal teljes képernyőre válthatsz. A ◀ ▶ gombokkal vagy a nyílbillentyűkkel
         eseményről eseményre léphetsz. Az események a Követelmények évszámai{mode === 'geo' ? ' és földtörténeti fogalmai' : ''}.
         {mode === 'tort' && <> A történelmi határok forrása: <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noreferrer">historical-basemaps</a> (GPL-3.0), vázlatos, egyszerűsített rajz.</>}
       </p>
