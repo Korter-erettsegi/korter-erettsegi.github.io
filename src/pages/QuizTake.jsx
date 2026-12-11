@@ -97,6 +97,7 @@ export default function QuizTake() {
       </div>
 
       <div className="panel take">
+        {q.img && <img className="q-figure" src={q.img} alt="Ábra a kérdéshez" />}
         <h2 className="take-q">{q.q}</h2>
         <div className="take-opts">
           {q.o.map((o, k) => {

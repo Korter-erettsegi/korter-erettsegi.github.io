@@ -2,6 +2,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { srpc } from '../ai.js';
+import { supabase } from '../supabase.js';
+import { useAuth } from '../App.jsx';
+import { useAsync } from '../useAsync.js';
 import { useHero, toast } from '../hero.jsx';
 import { EmpireMap, CastleBadge, ERAS, ROLES, SOCIETY, CASTLE_AT, TERRAIN, terrain, canPlace } from '../empireArt.jsx';
 
@@ -10,6 +13,88 @@ const CASTLE_NAMES = ['Palánkvár', 'Kővár', 'Várkastély', 'Bástyás erőd
 function mapSize(n) { return Math.min(9, 5 + 2 * Math.floor(n / 6)); }
 
 export default function Empire() {
+  const { isTeacher, student } = useAuth();
+  if (isTeacher && !student) return <TeacherEmpires />;
+  return <StudentEmpire />;
+}
+
+// ---------- Tanári nézet: az osztály birodalmai ----------
+const DEMO = {
+  name: 'Bemutató birodalom', role: 'nemes', era: 3, castles: [{ name: 'Első vár', level: 3 }], pop: 30,
+  buildings: [{ id: 'jobbagytelek', x: 0, y: 3 }, { id: 'jobbagytelek', x: 1, y: 4 }, { id: 'malom', x: 1, y: 0 }, { id: 'kolostor', x: 3, y: 1 },
+    { id: 'katedralis', x: 3, y: 2 }, { id: 'vályogház', x: 1, y: 1 }, { id: 'ercbanya', x: 4, y: 4 }, { id: 'cehmuhely', x: 1, y: 3 }],
+};
+const DEMO_CAT = [
+  { id: 'jobbagytelek', kind: 'farm', era: 3 }, { id: 'malom', kind: 'mill', era: 3 }, { id: 'kolostor', kind: 'monastery', era: 3 },
+  { id: 'katedralis', kind: 'cathedral', era: 3 }, { id: 'vályogház', kind: 'house', era: 1 }, { id: 'ercbanya', kind: 'mine', era: 3 },
+  { id: 'cehmuhely', kind: 'workshop', era: 3 },
+];
+
+function TeacherEmpires() {
+  const [cls, setCls] = useState('');
+  const [view, setView] = useState(null);
+  const [err, setErr] = useState('');
+  const classes = useAsync(async () => {
+    const { data } = await supabase.from('classes').select('id,name').order('name');
+    return data || [];
+  }, []);
+  useEffect(() => { if (!cls && classes.data?.length) setCls(classes.data[0].id); }, [classes.data]);
+  const list = useAsync(async () => {
+    if (!cls) return [];
+    const { data, error } = await supabase.rpc('empire_class_t', { p_class: cls });
+    if (error) throw error;
+    return data || [];
+  }, [cls]);
+  const open = async (r) => {
+    setErr('');
+    const { data, error } = await supabase.rpc('empire_view', { p_member: r.member_id });
+    if (error) setErr(error.message); else setView({ ...data, nickname: r.nickname });
+  };
+  const shown = view || DEMO;
+  const sz = view ? mapSize(view.buildings.length) : 5;
+  return (
+    <div className="container page emp-page">
+      <section className={`emp-head era-${shown.era}`}>
+        <div className="emp-head-main">
+          <p className="emp-kicker">🏰 Birodalom · tanári nézet</p>
+          <h1>{view ? `${view.name} – ${view.nickname}` : 'Az osztály birodalmai'}</h1>
+          <p style={{ margin: 0 }}>{view ? `${ROLES[view.role]?.icon} ${ROLES[view.role]?.name} · ${ERAS[view.era - 1]?.name} · 🪙 ${view.coins} · 👥 ${view.pop}` : 'A diákok a hősükkel alapítanak birodalmat; itt látod, ki hol tart. Kattints egy sorra a birodalma térképéért.'}</p>
+        </div>
+        <div className="emp-head-actions">
+          <select className="input" value={cls} onChange={(e) => { setCls(e.target.value); setView(null); }}>
+            {(classes.data || []).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          </select>
+          {view && <button className="btn" onClick={() => setView(null)}>Bemutató térkép</button>}
+        </div>
+      </section>
+      {err && <p className="error">{err}</p>}
+      <div className="emp-grid">
+        <div className="card emp-map-wrap">
+          <EmpireMap size={sz} era={shown.era} role={shown.role} castleLevel={shown.castles[0].level} buildings={shown.buildings}
+            catalog={view ? view.catalog : DEMO_CAT} pop={shown.pop} />
+          {!view && <p className="small muted">Bemutató: így néz ki egy középkori birodalom folyóparti malommal, ércbányával a hegyvidéken és jobbágytelkekkel.</p>}
+        </div>
+        <aside className="card emp-panel">
+          <h3>🏆 Rangsor</h3>
+          {list.loading && <p className="muted">Betöltés…</p>}
+          {list.error && <p className="error">{/function|Could not find/i.test(String(list.error.message)) ? 'A Birodalom adatbázisa még nincs bekapcsolva.' : String(list.error.message)}</p>}
+          {list.data?.length === 0 && <p className="muted small">Ebben az osztályban még senki sem alapított birodalmat. A diákok a „Birodalom” menüben kezdhetik el (ehhez hős kell).</p>}
+          <div className="emp-tlist">
+            {(list.data || []).map((r, i) => (
+              <button key={r.member_id} className={`emp-trow${view?.nickname === r.nickname ? ' active' : ''}`} onClick={() => open(r)}>
+                <CastleBadge level={r.castle_max} era={r.era} role={r.role} size={46} />
+                <span><b>{i + 1}. {r.nickname}</b><span className="small muted"> · {r.name}</span><br />
+                  <span className="small">{ROLES[r.role]?.icon} {ERAS[r.era - 1]?.short} · 🏰 {r.castles} · 🏗️ {r.buildings} · 🗺️ {r.provinces} · ✅ {r.total_correct ?? 0}</span></span>
+              </button>
+            ))}
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+function StudentEmpire() {
   const hero = useHero();
   const [emp, setEmp] = useState(null);
   const [err, setErr] = useState('');

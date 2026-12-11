@@ -119,7 +119,11 @@ async function explain(body: any) {
     role: m.role === 'assistant' ? 'model' : 'user',
     parts: [{ text: (i === msgs.length - 1 && ctx ? `Kapcsolódó szócikkek a KorTér Követelményekből:\n${ctx}\n\nKérdés: ` : '') + String(m.content || '').slice(0, 2000) }],
   }));
-  return { answer: await gemini(MENTOR, contents, { temperature: 0.5, maxTokens: 900 }) };
+  const name = typeof body.mentor_name === 'string' ? body.mentor_name.replace(/[^\p{L}\p{N} .'-]/gu, '').trim().slice(0, 24) : '';
+  const system = name && name !== 'Mentor'
+    ? MENTOR.replace('Te vagy a „Mentor"', `Te vagy „${name}" (a diák így nevezett el)`)
+    : MENTOR;
+  return { answer: await gemini(system, contents, { temperature: 0.5, maxTokens: 900 }) };
 }
 
 // ---------- Tananyag szövegének és fájljainak összegyűjtése ----------
@@ -139,29 +143,86 @@ function officeText(buf: Uint8Array, mime: string, name: string): string {
   }
 }
 
+const publicUrl = (path: string) => `${SUPABASE_URL}/storage/v1/object/public/tananyag/${path.split('/').map(encodeURIComponent).join('/')}`;
+
+// Fájlok beolvasása: szöveg kinyerése (Word, PowerPoint, txt), a PDF és a kép közvetlenül megy az MI-nek.
+// images: a képfájlok listája sorrendben (az ábraelemzéshez ezekre hivatkozik az MI a sorszámukkal)
+async function collectFiles(files: { path: string; name?: string; mime?: string; size?: number }[], budgetStart = 18 * 1024 * 1024) {
+  const parts: any[] = [];
+  const images: { url: string; name: string }[] = [];
+  let text = '';
+  let budget = budgetStart;
+  for (const f of files || []) {
+    if (!f?.path || typeof f.path !== 'string' || f.path.includes('..')) continue;
+    const mime = (f.mime || '').toLowerCase();
+    const isOffice = /officedocument\.(wordprocessingml|presentationml)/.test(mime) || /\.(docx|pptx)$/i.test(f.name || f.path);
+    const isText = mime.startsWith('text/') || /\.(md|txt)$/i.test(f.name || f.path);
+    if (!INLINE.includes(mime) && !isOffice && !isText) continue;
+    if ((f.size || 0) > budget) continue;
+    const url = publicUrl(f.path);
+    const r = await fetch(url);
+    if (!r.ok) continue;
+    const buf = new Uint8Array(await r.arrayBuffer());
+    if (buf.length > budget) continue;
+    budget -= buf.length;
+    if (isOffice) text += `\n\n--- ${f.name || f.path} ---\n${officeText(buf, mime, f.name || '')}`;
+    else if (isText) text += `\n\n--- ${f.name || f.path} ---\n${new TextDecoder().decode(buf)}`;
+    else {
+      if (mime.startsWith('image/')) {
+        parts.push({ text: `[${images.length + 1}. kép: ${f.name || ''}]` });
+        images.push({ url, name: f.name || '' });
+      }
+      parts.push({ inline_data: { mime_type: mime, data: encodeBase64(buf) } });
+    }
+  }
+  return { parts, images, text };
+}
+
 async function materialParts(materialId: string) {
   const { data: m } = await admin.from('materials').select('id,title,subject,topic,body').eq('id', materialId).maybeSingle();
   if (!m) throw new Error('Nincs ilyen tananyag.');
   const { data: files } = await admin.from('material_files').select('path,name,mime,size').eq('material_id', materialId).order('sort');
-  const parts: any[] = [];
-  let text = `Tananyag címe: ${m.title}\nTémakör: ${m.topic || '–'}\n\n${m.body || ''}`;
-  let budget = 18 * 1024 * 1024;
-  for (const f of files || []) {
-    const mime = (f.mime || '').toLowerCase();
-    const isOffice = /officedocument\.(wordprocessingml|presentationml)/.test(mime) || /\.(docx|pptx)$/i.test(f.name || '');
-    const isText = mime.startsWith('text/') || /\.(md|txt)$/i.test(f.name || '');
-    if (!INLINE.includes(mime) && !isOffice && !isText) continue;
-    if ((f.size || 0) > budget) continue;
-    const url = `${SUPABASE_URL}/storage/v1/object/public/tananyag/${f.path.split('/').map(encodeURIComponent).join('/')}`;
-    const r = await fetch(url);
-    if (!r.ok) continue;
-    const buf = new Uint8Array(await r.arrayBuffer());
-    budget -= buf.length;
-    if (isOffice) text += `\n\n--- ${f.name} ---\n${officeText(buf, mime, f.name)}`;
-    else if (isText) text += `\n\n--- ${f.name} ---\n${new TextDecoder().decode(buf)}`;
-    else parts.push({ inline_data: { mime_type: mime, data: encodeBase64(buf) } });
+  const got = await collectFiles(files || []);
+  const text = `Tananyag címe: ${m.title}\nTémakör: ${m.topic || '–'}\n\n${m.body || ''}${got.text}`;
+  return { meta: m, parts: got.parts, images: got.images, text: text.slice(0, 60000) };
+}
+
+async function gatherInput(body: any) {
+  let parts: any[] = [];
+  let images: { url: string; name: string }[] = [];
+  let text = '';
+  let title = '';
+  if (body.material_id) {
+    const mp = await materialParts(body.material_id);
+    parts = mp.parts; images = mp.images; text = mp.text; title = mp.meta.title;
   }
-  return { meta: m, parts, text: text.slice(0, 60000) };
+  if (Array.isArray(body.files) && body.files.length) {
+    const got = await collectFiles(body.files.slice(0, 10).map((f: any) => ({ path: String(f.path || ''), name: String(f.name || ''), mime: String(f.mime || ''), size: Number(f.size) || 0 })));
+    // a képek sorszámozását folytatjuk
+    let k = images.length;
+    for (const p of got.parts) {
+      if (p.text && /^\[\d+\. kép/.test(p.text)) { k += 1; parts.push({ text: p.text.replace(/^\[\d+\./, `[${k}.`) }); }
+      else parts.push(p);
+    }
+    images = images.concat(got.images);
+    text += got.text;
+  }
+  if (typeof body.text === 'string' && body.text.trim()) text += `\n\n${body.text.slice(0, 40000)}`;
+  return { parts, images, text, title };
+}
+
+// Csonka JSON megmentése: ha a válasz a végén elvágódott, az utolsó teljes kérdésig olvassuk
+function parseLoose(raw: string): any {
+  try { return JSON.parse(raw); } catch { /* javítjuk */ }
+  const cleaned = raw.replace(/^```(?:json)?/i, '').replace(/```\s*$/, '').trim();
+  try { return JSON.parse(cleaned); } catch { /* tovább */ }
+  const cut = cleaned.lastIndexOf('},');
+  if (cut > 0) {
+    for (const tail of [']}', ']}]}', '}]}']) {
+      try { return JSON.parse(cleaned.slice(0, cut + 1) + tail); } catch { /* következő */ }
+    }
+  }
+  throw new Error('Az MI válasza nem volt értelmezhető. Próbáld újra kevesebb kérdéssel.');
 }
 
 // ---------- Kvízkészítés ----------
@@ -178,6 +239,7 @@ const QUIZ_SCHEMA = {
           o: { type: 'ARRAY', items: { type: 'STRING' } },
           c: { type: 'INTEGER' },
           e: { type: 'STRING' },
+          img: { type: 'INTEGER' },
         },
         required: ['q', 'o', 'c', 'e'],
       },
@@ -189,40 +251,124 @@ const QUIZ_SCHEMA = {
 async function quiz(body: any) {
   const count = Math.max(3, Math.min(30, Number(body.count) || 10));
   const level = body.level === 'emelt' ? 'emelt szintű' : 'középszintű';
+  const abra = body.mode === 'abra';
   const focus = typeof body.focus === 'string' && body.focus.trim() ? `\nKülön figyelj erre: ${body.focus.trim().slice(0, 300)}` : '';
-  let parts: any[] = [];
-  let text = '';
-  let title = 'Kvíz';
-  if (body.material_id) {
-    const mp = await materialParts(body.material_id);
-    parts = mp.parts; text = mp.text; title = mp.meta.title;
+  const inp = await gatherInput(body);
+  if (!inp.parts.length && inp.text.replace(/\s/g, '').length < 80) {
+    throw new Error('A tananyagban nincs elég feldolgozható szöveg vagy fájl (PDF, kép, Word, PowerPoint). Tölts fel fájlt, vagy illessz be szöveget.');
   }
-  if (typeof body.text === 'string' && body.text.trim()) text += `\n\n${body.text.slice(0, 40000)}`;
-  if (!parts.length && text.replace(/\s/g, '').length < 80) {
-    throw new Error('A tananyagban nincs elég feldolgozható szöveg vagy fájl (PDF, kép, Word, PowerPoint). Illessz be szöveget is.');
+  if (abra && !inp.images.length) {
+    throw new Error('Ábraelemzéshez kép kell (JPG, PNG vagy WebP): tölts fel egy ábrát, térképet, képet vagy illusztrált tanulólapot. PDF oldalait nem tudom külön képként megmutatni.');
   }
-  const system = `Magyar érettségire felkészítő tanár vagy. A megadott tananyagból feleletválasztós kvízt készítesz
+  const system = `Magyar érettségire felkészítő tanár vagy. A megadott tananyagból feleletválasztós ${abra ? 'ÁBRAELEMZŐ ' : ''}kvízt készítesz
 technikumi diákoknak, ${level} nehézségben. Szabályok:
 - Pontosan ${count} kérdés, mindegyikhez pontosan 4 válaszlehetőség, ebből pontosan egy helyes (c = a helyes 0-tól számozott sorszáma).
 - Csak olyat kérdezz, ami a tananyagból egyértelműen kiderül; ne találj ki adatot.
-- Vegyes kérdéstípusok: fogalom, évszám és sorrend, ok–okozat, személy, helyszín, (ha van) ábra vagy kép értelmezése.
+${abra
+    ? `- MINDEN kérdés egy megadott képről/ábráról szóljon (térkép, grafikon, karikatúra, fotó, illusztráció): mit ábrázol, mit lehet leolvasni róla, milyen korhoz, eseményhez, folyamathoz köthető, mi a jelentése. Az img mezőbe írd a kép sorszámát (1-től: „[1. kép]”, „[2. kép]” …). A kérdés szövegében hivatkozz rá így: „Az ábra alapján…”.`
+    : '- Vegyes kérdéstípusok: fogalom, évszám és sorrend, ok–okozat, személy, helyszín, (ha van) ábra vagy kép értelmezése. Ha egy kérdés egy képről szól, az img mezőbe írd a kép sorszámát (1-től), különben hagyd ki.'}
 - A rossz válaszok legyenek hihetőek, de egyértelműen rosszak. A helyes válasz helye változzon kérdésről kérdésre.
-- Kérdés legfeljebb 120, válasz legfeljebb 60 karakter (élő játékban telefonon olvassák).
+- Kérdés legfeljebb 140, válasz legfeljebb 60 karakter (élő játékban telefonon olvassák).
 - e: egy-két mondatos magyarázat, miért az a helyes válasz.
 - title: rövid, beszédes cím a kvíznek.${focus}`;
-  const contents = [{ role: 'user', parts: [...parts, { text: `TANANYAG:\n${text}\n\nKészítsd el a kvízt.` }] }];
-  const raw = await gemini(system, contents, { json: QUIZ_SCHEMA, temperature: 0.6, maxTokens: 8000 });
-  let out: any;
-  try { out = JSON.parse(raw); } catch { throw new Error('Az MI válasza nem volt értelmezhető. Próbáld újra.'); }
+  const contents = [{ role: 'user', parts: [...inp.parts, { text: `TANANYAG:\n${inp.text.slice(0, 60000)}\n\nKészítsd el a kvízt.` }] }];
+  const raw = await gemini(system, contents, { json: QUIZ_SCHEMA, temperature: 0.6, maxTokens: 16000 });
+  const out = parseLoose(raw);
   const questions = (out.questions || [])
     .filter((q: any) => q && q.q && Array.isArray(q.o) && q.o.length >= 2)
     .map((q: any) => {
       const o = q.o.slice(0, 4).map((x: any) => String(x).trim());
       const c = Math.max(0, Math.min(o.length - 1, Number(q.c) || 0));
-      return { q: String(q.q).trim(), o, c, e: String(q.e || '').trim(), t: 20 };
+      const ii = Number(q.img);
+      const img = Number.isFinite(ii) && ii >= 1 && ii <= inp.images.length ? inp.images[ii - 1].url : (abra && inp.images.length === 1 ? inp.images[0].url : undefined);
+      return { q: String(q.q).trim(), o, c, e: String(q.e || '').trim(), t: img ? 30 : 20, ...(img ? { img } : {}) };
     });
   if (!questions.length) throw new Error('Nem sikerült kérdéseket készíteni. Próbáld újra.');
-  return { title: out.title || title, questions };
+  return { title: out.title || inp.title || 'Kvíz', questions };
+}
+
+// ---------- Forráselemzés: kérdések javítókulccsal ----------
+const SRC_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    title: { type: 'STRING' },
+    intro: { type: 'STRING' },
+    body: { type: 'STRING' },
+    questions: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: { q: { type: 'STRING' }, points: { type: 'INTEGER' }, key: { type: 'STRING' } },
+        required: ['q', 'points', 'key'],
+      },
+    },
+  },
+  required: ['title', 'intro', 'questions'],
+};
+
+async function sourceQuestions(body: any) {
+  const count = Math.max(2, Math.min(12, Number(body.count) || 5));
+  const level = body.level === 'emelt' ? 'emelt szintű' : 'középszintű';
+  const kind = body.kind === 'kerdessor' ? 'kerdessor' : 'forras';
+  const inp = await gatherInput(body);
+  if (typeof body.body === 'string' && body.body.trim()) inp.text = `FORRÁS SZÖVEGE:\n${body.body.slice(0, 20000)}\n\n${inp.text}`;
+  if (!inp.parts.length && inp.text.replace(/\s/g, '').length < 60) throw new Error('Adj meg forrásszöveget, tölts fel képet vagy válassz tananyagot.');
+  const system = `Magyar történelem- és földrajzérettségire felkészítő tanár vagy. ${kind === 'forras'
+    ? 'A megadott forrás(ok)hoz (szöveg, kép, térkép, grafikon, karikatúra) érettségi típusú forráselemző feladatot készítesz.'
+    : 'A megadott tananyagból nyílt végű kérdéssort (feladatlapot) készítesz, mint egy érettségi írásbeli rövid feladata.'}
+Szabályok (${level}):
+- Pontosan ${count} kérdés, a forrás(ok) alapján megválaszolható, egyre nehezedő sorrendben: információ kiolvasása, fogalom, ok–okozat, összefüggés, értékelés.
+- Mindegyik kérdéshez pontszám (1–4) és javítókulcs (key): a teljes értékű válasz lényege, elfogadható változatok, mi ér részpontot.
+- intro: rövid feladatleírás a diáknak (pl. „Olvassa el a forrást, és válaszoljon a kérdésekre!”).
+- body: ${kind === 'forras' ? 'ha a forrás szöveges, add vissza a szöveget változatlanul (legfeljebb 2500 karakter); ha kép, írj 1–2 mondatos leírást a forrásról (cím, keletkezés)' : 'a tananyag legfontosabb, a kérdésekhez szükséges részletének rövid kivonata (legfeljebb 2000 karakter)'}.
+- title: rövid cím. Ne találj ki adatot, ami nincs a forrásban vagy a tananyagban.`;
+  const contents = [{ role: 'user', parts: [...inp.parts, { text: `${inp.text.slice(0, 60000)}\n\nKészítsd el a feladatot.` }] }];
+  const out = parseLoose(await gemini(system, contents, { json: SRC_SCHEMA, temperature: 0.5, maxTokens: 8000 }));
+  return {
+    title: out.title || inp.title || 'Forráselemzés',
+    intro: out.intro || '',
+    body: out.body || '',
+    images: inp.images,
+    questions: (out.questions || []).filter((q: any) => q?.q).map((q: any) => ({ q: String(q.q).trim(), points: Math.max(1, Math.min(10, Number(q.points) || 2)), key: String(q.key || '').trim() })),
+  };
+}
+
+const CHECK_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    items: { type: 'ARRAY', items: { type: 'OBJECT', properties: { points: { type: 'NUMBER' }, feedback: { type: 'STRING' } }, required: ['points', 'feedback'] } },
+    summary: { type: 'STRING' },
+  },
+  required: ['items', 'summary'],
+};
+
+async function sourceCheck(body: any, who: { kind: string; id: string }) {
+  const { data: src } = await admin.from('sources').select('*').eq('id', body.source_id).maybeSingle();
+  if (!src || (!src.published && who.kind !== 'teacher')) throw new Error('Nincs ilyen forrás.');
+  const { data: k } = await admin.from('source_keys').select('keys').eq('source_id', src.id).maybeSingle();
+  const keys: string[] = k?.keys || [];
+  const qs: any[] = src.questions || [];
+  const answers: string[] = Array.isArray(body.answers) ? body.answers.map((a: any) => String(a || '').slice(0, 3000)) : [];
+  const imgs = await collectFiles((src.images || []).map((i: any) => ({ path: i.path, name: i.name, mime: i.mime || (/\.png$/i.test(i.path) ? 'image/png' : /\.webp$/i.test(i.path) ? 'image/webp' : 'image/jpeg') })), 8 * 1024 * 1024);
+  const task = qs.map((q, i) => `${i + 1}. kérdés (${q.points || 1} pont): ${q.q}\nJavítókulcs: ${keys[i] || '(nincs megadva – szakmai tudásod alapján értékelj)'}\nA diák válasza: ${answers[i] || '(üres)'}`).join('\n\n');
+  const system = `Érettségi javító tanár vagy. A diák forráselemző feladatra adott válaszait értékeled a javítókulcs alapján, igazságosan, a magyar érettségi gyakorlata szerint.
+- Minden kérdésre adj pontot 0 és a kérdés pontszáma között (fél pont is lehet), és rövid, tegező, bátorító visszajelzést (1–2 mondat): mi volt jó, mi hiányzik.
+- Tartalmilag helyes, de másként megfogalmazott válasz is teljes értékű. Üres válasz 0 pont.
+- summary: 1–2 mondatos összegzés, mit gyakoroljon még a diák.`;
+  const contents = [{ role: 'user', parts: [...imgs.parts, { text: `FORRÁS: ${src.title}\n${src.body || ''}\n\n${task}` }] }];
+  const out = parseLoose(await gemini(system, contents, { json: CHECK_SCHEMA, temperature: 0.2, maxTokens: 4000 }));
+  const items = qs.map((q, i) => {
+    const it = (out.items || [])[i] || {};
+    const max = Number(q.points) || 1;
+    return { points: Math.max(0, Math.min(max, Math.round((Number(it.points) || 0) * 2) / 2)), max, feedback: String(it.feedback || '') };
+  });
+  const score = items.reduce((a, b) => a + b.points, 0);
+  const max = items.reduce((a, b) => a + b.max, 0);
+  const result = { items, summary: String(out.summary || '') };
+  if (who.kind === 'student') {
+    await admin.from('source_attempts').insert({ source_id: src.id, member_id: who.id, answers, result, score, max });
+  }
+  return { result, score, max, keys };
 }
 
 // ---------- Belépési pont ----------
@@ -237,11 +383,13 @@ Deno.serve(async (req) => {
       console.warn('401: ismeretlen hívó', { hasAuth: Boolean(req.headers.get('Authorization')), hasToken: Boolean(body?.token) });
       return fail('Lépj be újra.', 401);
     }
-    if (body.action === 'quiz' && who.kind !== 'teacher') return fail('Kvízt csak tanár készíthet.', 403);
+    if ((body.action === 'quiz' || body.action === 'source_questions') && who.kind !== 'teacher') return fail('Ezt csak tanár készítheti.', 403);
     const { data: ok } = await admin.rpc('ai_bump', { p_who: `${who.kind}:${who.id}`, p_limit: LIMITS[who.kind] });
     if (ok === false) return fail('Mára elérted az MI-kérdések napi keretét. Holnap újra kérdezhetsz!', 429);
     if (body.action === 'explain') return json(await explain(body));
     if (body.action === 'quiz') return json(await quiz(body));
+    if (body.action === 'source_questions') return json(await sourceQuestions(body));
+    if (body.action === 'source_check') return json(await sourceCheck(body, who));
     return fail('Ismeretlen művelet.');
   } catch (e) {
     console.error('500:', body?.action, e instanceof Error ? e.message : e);

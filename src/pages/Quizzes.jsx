@@ -4,6 +4,7 @@ import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { useAsync } from '../useAsync.js';
 import { askAI, ANSWER_STYLES } from '../ai.js';
+import { uploadFiles } from '../upload.js';
 import { SUBJECTS } from '../data.js';
 
 const emptyQ = () => ({ q: '', o: ['', '', '', ''], c: 0, e: '', t: 20 });
@@ -108,7 +109,8 @@ export function QuizEditor() {
   const [dirty, setDirty] = useState(false);
 
   // generálás
-  const [gen, setGen] = useState({ material: params.get('anyag') || '', text: '', count: 10, level: 'kozep', focus: '', mode: 'append' });
+  const [gen, setGen] = useState({ material: params.get('anyag') || '', text: '', count: 10, level: 'kozep', focus: '', mode: 'append', kind: params.get('tipus') === 'abra' ? 'abra' : 'mc', files: [] });
+  const [upBusy, setUpBusy] = useState(false);
   const [genBusy, setGenBusy] = useState(false);
 
   const materials = useAsync(async () => {
@@ -148,8 +150,8 @@ export function QuizEditor() {
   };
 
   const generate = async () => {
-    if (!gen.material && gen.text.trim().length < 80) {
-      setMsg({ err: true, text: 'Válassz tananyagot, vagy illessz be legalább néhány mondatnyi szöveget.' });
+    if (!gen.material && !gen.files.length && gen.text.trim().length < 80) {
+      setMsg({ err: true, text: 'Válassz tananyagot, tölts fel fájlt, vagy illessz be legalább néhány mondatnyi szöveget.' });
       return;
     }
     setGenBusy(true);
@@ -157,6 +159,7 @@ export function QuizEditor() {
     try {
       const res = await askAI({
         action: 'quiz', material_id: gen.material || null, text: gen.text, count: gen.count, level: gen.level, focus: gen.focus,
+        mode: gen.kind, files: gen.files.map(({ path, name, mime, size }) => ({ path, name, mime, size })),
       });
       upd({
         title: quiz.title || res.title,
@@ -185,7 +188,7 @@ export function QuizEditor() {
     // üres válaszlehetőségek kihagyása (a helyes sorszám igazítása)
     const questions = quiz.questions.map((q) => {
       const keep = q.o.map((x, i) => [x.trim(), i]).filter(([x]) => x);
-      return { q: q.q.trim(), o: keep.map(([x]) => x), c: keep.findIndex(([, i]) => i === q.c), e: (q.e || '').trim(), t: q.t || 20 };
+      return { q: q.q.trim(), o: keep.map(([x]) => x), c: keep.findIndex(([, i]) => i === q.c), e: (q.e || '').trim(), t: q.t || 20, ...(q.img ? { img: q.img } : {}) };
     });
     const payload = { title: quiz.title.trim(), subject: quiz.subject, topic: quiz.topic?.trim() || null, material_id: quiz.material_id || null, questions };
     const res = isNew
@@ -230,8 +233,34 @@ export function QuizEditor() {
 
       <details className="panel gen-panel" open={quiz.questions.length === 0}>
         <summary><b>✨ Kérdések készítése MI-vel egy tananyagból</b></summary>
-        <p className="muted small">Az MI elolvassa a tananyag szövegét és a csatolt fájlokat (PDF, kép, illusztrált tanulólap, Word, PowerPoint), és feleletválasztós kérdéseket készít belőlük. Mentés előtt mindig nézd át őket!</p>
-        <label className="field-label">Tananyag</label>
+        <p className="muted small">Az MI elolvassa a tananyag szövegét és a csatolt fájlokat (PDF, kép, illusztrált tanulólap, Word, PowerPoint), és feleletválasztós kérdéseket készít belőlük – teszthez, gyakorló kvízhez vagy élő (Kahoot-típusú) osztályjátékhoz. Mentés előtt mindig nézd át őket!</p>
+        <label className="field-label">Feladat típusa</label>
+        <div className="seg">
+          <button type="button" className={gen.kind === 'mc' ? 'active' : ''} onClick={() => setGen({ ...gen, kind: 'mc' })}>🧩 Feleletválasztós kvíz</button>
+          <button type="button" className={gen.kind === 'abra' ? 'active' : ''} onClick={() => setGen({ ...gen, kind: 'abra' })}>🖼️ Ábraelemzés</button>
+          <Link className="seg-link" to={`/tanar/forras/uj${gen.material ? `?anyag=${gen.material}` : ''}`}>📜 Nyílt kérdéssor / forráselemzés →</Link>
+        </div>
+        {gen.kind === 'abra' && <p className="small muted">Ábraelemzéshez kép kell (térkép, grafikon, karikatúra, fotó, illusztrált tanulólap – JPG/PNG/WebP). Minden kérdés mellett megjelenik a kép.</p>}
+        <label className="field-label">Fájl feltöltése közvetlenül (nem kötelező)</label>
+        <div className="row gap wrap center-v">
+          <label className="btn btn-sm">
+            {upBusy ? 'Feltöltés…' : '⬆ Fájl(ok) kiválasztása'}
+            <input type="file" multiple hidden accept=".pdf,.docx,.pptx,.txt,image/*" disabled={upBusy} onChange={async (e) => {
+              const fl = e.target.files; e.target.value = '';
+              setUpBusy(true); setMsg(null);
+              try { const up = await uploadFiles(fl, 'ai-feltoltes'); setGen((g) => ({ ...g, files: [...g.files, ...up] })); }
+              catch (err) { setMsg({ err: true, text: err.message }); }
+              finally { setUpBusy(false); }
+            }} />
+          </label>
+          {gen.files.map((f, k) => (
+            <span key={f.path} className="chip">
+              {/^image\//.test(f.mime) ? <img src={f.url} alt="" className="gen-thumb" /> : '📄'} {f.name}
+              <button type="button" className="icon-btn" onClick={() => setGen((g) => ({ ...g, files: g.files.filter((_, j) => j !== k) }))} aria-label="Eltávolítás">✕</button>
+            </span>
+          ))}
+        </div>
+        <label className="field-label">Tananyag a könyvtárból</label>
         <select className="input" value={gen.material} onChange={(e) => setGen({ ...gen, material: e.target.value })}>
           <option value="">– nincs, csak a beillesztett szövegből –</option>
           {(materials.data || []).map((m) => <option key={m.id} value={m.id}>{m.title}{m.topic ? ` · ${m.topic}` : ''}</option>)}
@@ -282,6 +311,12 @@ export function QuizEditor() {
               <button className="icon-btn danger" onClick={() => upd({ questions: quiz.questions.filter((_, j) => j !== i) })} aria-label="Törlés">🗑</button>
             </div>
           </div>
+          {q.img && (
+            <div className="qimg">
+              <img src={q.img} alt="A kérdéshez tartozó ábra" />
+              <button type="button" className="btn btn-sm" onClick={() => updQ(i, { img: undefined })}>Kép eltávolítása</button>
+            </div>
+          )}
           <textarea className="input" rows={2} value={q.q} onChange={(e) => updQ(i, { q: e.target.value })} placeholder="A kérdés szövege" />
           <div className="qopts">
             {[0, 1, 2, 3].map((k) => (
