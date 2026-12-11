@@ -23,6 +23,9 @@ const QuizTake = lazy(() => import('./pages/QuizTake.jsx'));
 const GamePlay = lazy(() => import('./pages/GamePlay.jsx'));
 const Mentor = lazy(() => import('./Mentor.jsx'));
 const Progress = lazy(() => import('./pages/Progress.jsx'));
+const Empire = lazy(() => import('./pages/Empire.jsx'));
+const ArenaList = lazy(() => import('./pages/Arena.jsx').then((m) => ({ default: m.ArenaList })));
+const ArenaGame = lazy(() => import('./pages/Arena.jsx').then((m) => ({ default: m.ArenaGame })));
 
 // ---------- Bejelentkezési állapot ----------
 const AuthCtx = createContext({ session: null, isTeacher: false, ready: false, student: null, setStudent: () => {} });
@@ -80,8 +83,9 @@ function AuthProvider({ children }) {
 
 // ---------- Elrendezés ----------
 const NAV = [
-  ['/', 'Kezdőlap', true],
   ['/hos', 'Hősöm'],
+  ['/birodalom', 'Birodalom'],
+  ['/arena', 'Aréna'],
   ['/feladatok', 'Feladatok'],
   ['/tananyagok', 'Tananyagok'],
   ['/kovetelmenyek', 'Követelmények'],
@@ -200,6 +204,9 @@ function AppRoutes() {
       <Route path="/esszemuhely" element={<Essays />} />
       <Route path="/esszemuhely/:id" element={<EssayDetail />} />
       <Route path="/hos" element={<Hero />} />
+      <Route path="/birodalom" element={<Empire />} />
+      <Route path="/arena" element={<ArenaList />} />
+      <Route path="/arena/:id" element={<ArenaGame />} />
       <Route path="/tanar" element={<Teacher />} />
       <Route path="/tanar/uj" element={<MaterialEditor />} />
       <Route path="/tanar/szerkeszt/:id" element={<MaterialEditor />} />
