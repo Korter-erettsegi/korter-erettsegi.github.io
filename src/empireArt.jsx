@@ -60,6 +60,27 @@ const PAL = {
   5: { wall: ['#c0664a', '#a2523a', '#86432f'], roof: '#55606e', ground: ['#7aa95a', '#6b9a4f'], dirt: '#9c8f7a' },
   6: { wall: ['#dfe6ec', '#c2ccd6', '#a6b2be'], roof: '#5e7c96', ground: ['#78ad62', '#69a055'], dirt: '#a9a9a1' },
 };
+// Földrajzi réteg (a szerverrel azonos szabály): folyópart, hegyvidék, síkság
+export const CASTLE_AT = [2, 2];
+export function terrain(x, y) {
+  if (y === 0) return 'viz';
+  if (x >= 3 && y >= 3 && x + y >= 8 && x + y <= 9) return 'hegy';
+  return 'sik';
+}
+export const TERRAIN = {
+  viz: { name: 'Folyópart', icon: '🌊', text: 'Víz az öntözéshez, a malomhoz és a hajózáshoz. Csatorna, malom és kikötő csak itt épülhet.' },
+  hegy: { name: 'Hegyvidék', icon: '⛰️', text: 'Ércek és kőszén lelőhelye. Ide csak bánya kerülhet (ércbánya a középkortól, szénbánya az ipari kortól).' },
+  sik: { name: 'Síkság', icon: '🌾', text: 'Termékeny talaj és könnyű közlekedés: itt épül a legtöbb lakóház, műhely és középület.' },
+};
+export function canPlace(b, x, y, buildings) {
+  const t = terrain(x, y);
+  if (['csatorna', 'malom', 'kikoto'].includes(b.id) && t !== 'viz') return 'Csak folyóparton (víz kell)';
+  if (b.kind === 'mine' && t !== 'hegy') return 'Csak hegyvidéken (érc, szén)';
+  if (b.kind !== 'mine' && t === 'hegy') return 'Hegyvidékre csak bánya kerülhet';
+  if (['gyar', 'eromu'].includes(b.id) && !(buildings || []).some((x2) => x2.id === 'szenbanya')) return 'Előbb szénbánya kell (energia)';
+  return null;
+}
+
 const WINTER = (() => { const m = new Date().getMonth(); return m === 11 || m <= 1; })();
 
 // izometrikus doboz: (cx, cy) a talppont, w = szélesség (mezőben), h = magasság (px)
@@ -256,6 +277,13 @@ function Building({ kind, era, cx, cy, color }) {
       parts.push(<ellipse key="d" cx={cx} cy={cy - 28} rx="10" ry="10" fill="#3e7a6f" />);
       for (let i = 0; i < 4; i += 1) parts.push(<rect key={`c${i}`} x={cx + 3 + i * 6} y={cy - 16 + i * 3} width="2.5" height="14" fill="#fff" opacity=".7" />);
       break;
+    case 'mine':
+      parts.push(<polygon key="m" points={`${cx - 24},${cy} ${cx - 6},${cy - 26} ${cx + 4},${cy - 14} ${cx + 12},${cy - 22} ${cx + 26},${cy}`} fill="#8d8173" />);
+      parts.push(<path key="e" d={`M${cx - 4} ${cy} v-8 a5 5 0 0 1 10 0 v8 z`} fill="#2b2420" />);
+      parts.push(<path key="t" d={`M${cx - 8} ${cy - 10} l14 0 M${cx - 6} ${cy - 10} l0 10 M${cx + 6} ${cy - 10} l0 10`} stroke="#6b4a2b" strokeWidth="1.6" />);
+      parts.push(<rect key="c" x={cx + 10} y={cy - 6} width="9" height="5" fill={era >= 5 ? '#222' : '#9a6b3a'} />);
+      if (era >= 5) parts.push(smoke(cx + 18, cy - 30, 's'));
+      break;
     default:
       parts.push(box(cx, cy, 0.5, 12, wall, 'a'));
   }
@@ -349,7 +377,7 @@ export function EmpireMap({ size, era, role, castleLevel, buildings, catalog, se
     (buildings || []).forEach((b) => { m[`${b.x},${b.y}`] = b; });
     return m;
   }, [buildings]);
-  const mid = Math.floor(size / 2);
+  const [midX, midY] = CASTLE_AT;
   const pad = 2; // erdő / folyó sáv a szélén
   const full = size + pad * 2;
   const ox = full * (W / 2) + 10, oy = 60;
@@ -363,7 +391,7 @@ export function EmpireMap({ size, era, role, castleLevel, buildings, catalog, se
       const inside = gx >= 0 && gy >= 0 && gx < size && gy < size;
       if (inside) continue;
       const [x, y] = pos(gx, gy);
-      const river = gy === -2;
+      const river = gy === -1 || gy === -2;
       const k = (gx * 7 + gy * 13 + 99) % 5;
       scenery.push({ x, y, river, k, gx, gy });
     }
@@ -402,18 +430,31 @@ export function EmpireMap({ size, era, role, castleLevel, buildings, catalog, se
         const [x, y] = pos(gx, gy);
         const pts = `${x},${y} ${x + W / 2},${y + H / 2} ${x},${y + H} ${x - W / 2},${y + H / 2}`;
         const isSel = selected && selected[0] === gx && selected[1] === gy;
-        const isCastle = gx === mid && gy === mid;
-        const fill = WINTER ? shade(p.ground[(gx + gy) % 2], 38) : p.ground[(gx + gy) % 2];
+        const isCastle = gx === midX && gy === midY;
+        const tr = terrain(gx, gy);
+        const base = tr === 'hegy' ? '#a59a86' : p.ground[(gx + gy) % 2];
+        const fill = shade(base, (tr === 'viz' ? 22 : 0) + (WINTER ? (tr === 'hegy' ? 25 : 38) : 0));
+        const hasB = at[`${gx},${gy}`];
         return (
           <g key={`t${gx}-${gy}`} className={`emp-tile${isCastle ? ' is-castle' : ''}`} onClick={() => onTile && onTile(gx, gy)}>
+            <title>{TERRAIN[tr].name}</title>
             <polygon points={pts} fill={fill} stroke={isSel ? '#ffd23f' : 'rgba(0,0,0,.08)'} strokeWidth={isSel ? 3 : 1} />
+            {tr === 'viz' && <path d={`M${x - W / 2 + 4} ${y + H / 2 + 2} L${x - 2} ${y + 3}`} stroke="#e8d9a6" strokeWidth="5" strokeLinecap="round" opacity=".8" pointerEvents="none" />}
+            {tr === 'hegy' && !hasB && (
+              <g pointerEvents="none">
+                <polygon points={`${x - 26},${y + H / 2 + 8} ${x - 8},${y + 2} ${x + 2},${y + 12} ${x + 12},${y - 2} ${x + 28},${y + H / 2 + 8}`} fill="#8d8173" />
+                <polygon points={`${x - 8},${y + 2} ${x - 2},${y + 8} ${x - 13},${y + 10}`} fill={WINTER ? '#fff' : '#d8d2c6'} />
+                <polygon points={`${x + 12},${y - 2} ${x + 18},${y + 5} ${x + 6},${y + 6}`} fill={WINTER ? '#fff' : '#d8d2c6'} />
+                {era >= 3 && <text x={x + 14} y={y + H / 2 + 6} fontSize="12">{era >= 5 ? '⚫' : '⛏️'}</text>}
+              </g>
+            )}
           </g>
         );
       })}
       {/* utak a vártól */}
       {(() => {
-        const [cx0, cy0] = pos(mid, mid);
-        const [ax, ay] = pos(mid, 0); const [bx, by] = pos(mid, size - 1); const [lx, ly] = pos(0, mid); const [rx, ry] = pos(size - 1, mid);
+        const [cx0, cy0] = pos(midX, midY);
+        const [ax, ay] = pos(midX, 0); const [bx, by] = pos(midX, size - 1); const [lx, ly] = pos(0, midY); const [rx, ry] = pos(size - 1, midY);
         return (
           <g opacity=".7" pointerEvents="none">
             <path d={`M${ax} ${ay + H / 2} L${bx} ${by + H / 2}`} stroke={p.dirt} strokeWidth="5" strokeLinecap="round" />
@@ -427,7 +468,7 @@ export function EmpireMap({ size, era, role, castleLevel, buildings, catalog, se
         const [x, y] = pos(gx, gy);
         const cy = y + H / 2 + 6;
         const sc = `translate(${x} ${cy}) scale(${K}) translate(${-x} ${-cy})`;
-        if (gx === mid && gy === mid) return <g key={`c${gx}`} pointerEvents="none" transform={sc}><Castle level={castleLevel} era={era} cx={x} cy={cy} color={color} /></g>;
+        if (gx === midX && gy === midY) return <g key={`c${gx}`} pointerEvents="none" transform={sc}><Castle level={castleLevel} era={era} cx={x} cy={cy} color={color} /></g>;
         const b = at[`${gx},${gy}`];
         if (!b || !kinds[b.id]) return null;
         return <g key={`b${gx}-${gy}`} pointerEvents="none" transform={sc}><Building kind={kinds[b.id].kind} era={Math.max(kinds[b.id].era, Math.min(era, kinds[b.id].era + 1))} cx={x} cy={cy} color={color} /></g>;
@@ -437,8 +478,8 @@ export function EmpireMap({ size, era, role, castleLevel, buildings, catalog, se
         {Array.from({ length: people }, (_, i) => {
           const gr = groups[i % groups.length];
           const horiz = i % 2 === 0;
-          const [sx, sy] = horiz ? pos(0, mid) : pos(mid, 0);
-          const [ex, ey] = horiz ? pos(size - 1, mid) : pos(mid, size - 1);
+          const [sx, sy] = horiz ? pos(0, midY) : pos(midX, 0);
+          const [ex, ey] = horiz ? pos(size - 1, midY) : pos(midX, size - 1);
           const dur = 14 + (i * 7) % 11;
           return (
             <g key={`p${i}`} className="emp-person" style={{ '--sx': `${sx}px`, '--sy': `${sy + H / 2 + (i % 3) * 3 - 3}px`, '--ex': `${ex}px`, '--ey': `${ey + H / 2 + (i % 3) * 3 - 3}px`, animationDuration: `${dur}s`, animationDelay: `${-i * 2.3}s` }}>

@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { srpc } from '../ai.js';
 import { useHero, toast } from '../hero.jsx';
-import { EmpireMap, CastleBadge, ERAS, ROLES, SOCIETY } from '../empireArt.jsx';
+import { EmpireMap, CastleBadge, ERAS, ROLES, SOCIETY, CASTLE_AT, TERRAIN, terrain, canPlace } from '../empireArt.jsx';
 
 const CASTLE_NAMES = ['Palánkvár', 'Kővár', 'Várkastély', 'Bástyás erőd', 'Városerőd'];
 
@@ -60,10 +60,10 @@ export default function Empire() {
   const era = ERAS[emp.era - 1];
   const role = ROLES[emp.role];
   const size = mapSize(emp.buildings.length);
-  const mid = Math.floor(size / 2);
   const castle = emp.castles[castleIdx] || emp.castles[0];
   const selBuilding = sel && emp.buildings.find((b) => b.x === sel[0] && b.y === sel[1]);
-  const selIsCastle = sel && sel[0] === mid && sel[1] === mid;
+  const selIsCastle = sel && sel[0] === CASTLE_AT[0] && sel[1] === CASTLE_AT[1];
+  const selTerrain = sel && TERRAIN[terrain(sel[0], sel[1])];
   const catalog = emp.catalog || [];
   const byId = Object.fromEntries(catalog.map((b) => [b.id, b]));
   const canBuild = catalog.filter((b) => b.era <= emp.era && (!b.role || b.role === emp.role));
@@ -136,13 +136,16 @@ export default function Empire() {
             {sel && !selIsCastle && !selBuilding && (
               <>
                 <h3>Építés ide</h3>
+                <p className="small emp-terrain">{selTerrain.icon} <b>{selTerrain.name}</b> – {selTerrain.text}</p>
                 {castleIdx > 0 && <p className="small muted">A további várak körül egyelőre nem lehet építeni.</p>}
                 <div className="emp-build-list">
-                  {canBuild.map((b) => (
-                    <button key={b.id} className="emp-build" disabled={busy || castleIdx > 0 || emp.coins < b.cost}
+                  {canBuild.map((b) => ({ b, why: canPlace(b, sel[0], sel[1], emp.buildings) }))
+                    .sort((a, c) => (a.why ? 1 : 0) - (c.why ? 1 : 0))
+                    .map(({ b, why }) => (
+                    <button key={b.id} className="emp-build" disabled={busy || castleIdx > 0 || emp.coins < b.cost || !!why}
                       onClick={() => act('empire_build', { p_building: b.id, p_x: sel[0], p_y: sel[1] }, `Felépült: ${b.name} 🏗️`)}
-                      title={b.info}>
-                      <span className="emp-build-name">{b.name}</span>
+                      title={why || b.info}>
+                      <span className="emp-build-name">{b.name}{why && <span className="emp-why">{why}</span>}</span>
                       <span className="emp-build-meta">{b.cost} 🪙 · 👥{b.pop} · 📦{b.income}</span>
                     </button>
                   ))}
@@ -202,6 +205,25 @@ export default function Empire() {
           ))}
         </div>
         {emp.era < 6 && emp.era >= 3 && <p className="small"><b>Tudtad?</b> Magyarországon az 1848-as áprilisi törvények szüntették meg a jobbágyságot – az ipari korban a jobbágyaidból szabad parasztok lesznek.</p>}
+      </section>
+
+      <section className="card emp-society">
+        <h2>🗺️ Földrajz: hová mit építhetsz?</h2>
+        <p className="muted small">A települések helyét a természeti adottságok döntik el – ezt a földrajzérettségin telepítő tényezőknek hívjuk.</p>
+        <div className="emp-groups">
+          {Object.entries(TERRAIN).map(([k, t]) => (
+            <div key={k} className="emp-group"><span style={{ fontSize: '1.4rem' }}>{t.icon}</span><div><b>{t.name}</b><p className="small">{t.text}</p></div></div>
+          ))}
+          <div className="emp-group"><span style={{ fontSize: '1.4rem' }}>🏭</span><div><b>Ipar</b><p className="small">A gyárhoz és az erőműhöz energia kell: előbb szénbányát nyiss. A nehézipar a szén- és vasérclelőhelyek közelébe települt.</p></div></div>
+        </div>
+        <p className="small"><b>Tudtad?</b> {[
+          'Az első civilizációk a nagy folyók (Nílus, Tigris, Eufrátesz, Indus, Sárga-folyó) völgyében jöttek létre: az áradások termékeny iszapot hoztak, de a víz elosztásához közös munka és szervezés kellett.',
+          'A görög poliszok a tagolt, hegyes tájon és a tengerparton alakultak ki; a kevés termőföld miatt a tengeri kereskedelem és a gyarmatosítás vált fontossá.',
+          'A középkori Magyarország gazdagságát a felvidéki bányavárosok (Körmöcbánya, Selmecbánya) arany- és ezüsttermelése adta.',
+          'A földrajzi felfedezések után a gazdaság súlypontja a Földközi-tengerről az Atlanti-óceán partjára került.',
+          'Az ipari forradalom Angliában indult, ahol egymás közelében volt kőszén, vasérc és hajózható víz.',
+          'Ma a tudás és a közlekedés a legfontosabb telepítő tényező: a high-tech ipar egyetemek és repülőterek közelébe települ.',
+        ][emp.era - 1]}</p>
       </section>
 
       {cls?.length > 0 && (

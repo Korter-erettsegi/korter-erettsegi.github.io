@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { ensureLexikon } from '../lexikonSync.js';
 import { Link } from 'react-router-dom';
 import { supabase, hasBackend } from '../supabase.js';
 import { useAuth } from '../App.jsx';
@@ -209,6 +210,7 @@ function Dashboard() {
 
 export default function Teacher() {
   const { session, isTeacher, ready } = useAuth();
+  useEffect(() => { if (isTeacher) ensureLexikon().catch(() => {}); }, [isTeacher]);
   if (!hasBackend) {
     return (
       <div className="container page narrow">

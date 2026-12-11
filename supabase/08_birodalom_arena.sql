@@ -1,6 +1,6 @@
 -- =====================================================================
 -- KorTér – 8. lépés: Birodalom (várak, épületek, korszakok) és Aréna (területfoglaló játék téttel)
--- Előfeltétel: 03_hosok.sql (avatars), 08b_lexikon.sql (a kérdésekhez)
+-- Előfeltétel: 03_hosok.sql (avatars). A kérdésbankot (lexikon) a tanár böngészője tölti fel az első Aréna-látogatáskor.
 -- Többször is lefuttatható, nem töröl adatot.
 -- =====================================================================
 
@@ -58,6 +58,8 @@ insert into public.empire_buildings (id, era, name, kind, cost, pop, income, rol
   ('manufaktura', 4, 'Manufaktúra', 'workshop', 130, 6, 7, null, 'Munkamegosztáson alapuló kézi üzem – a gyáripar előfutára.'),
   ('kikoto', 4, 'Kikötő', 'harbor', 150, 4, 8, null, 'A földrajzi felfedezések után a világkereskedelem központjai a kikötővárosok lettek.'),
   ('kastely', 4, 'Barokk kastély', 'palace', 160, 4, 6, 'nemes', 'A 18. században a főnemesek fényűző kastélyokat építettek, például Fertődön.'),
+  ('ercbanya', 3, 'Ércbánya', 'mine', 90, 3, 6, null, 'A bányák a hegyvidékeken nyíltak: a Felvidék ércei (arany, ezüst, réz) a középkori Magyar Királyság gazdagságának alapjai voltak.'),
+  ('szenbanya', 5, 'Szénbánya', 'mine', 140, 5, 9, null, 'Az ipari forradalom fő energiaforrása a kőszén volt; a gyárak a szénmezők közelébe települtek (pl. Pécs, Tatabánya).'),
   ('gyar', 5, 'Gyár', 'factory', 180, 10, 10, null, 'Gépi nagyüzem gőzgéppel: itt jelent meg a munkásság mint új társadalmi csoport.'),
   ('vasut', 5, 'Vasútállomás', 'station', 160, 2, 8, null, 'Az első magyar vasútvonal 1846-ban nyílt Pest és Vác között.'),
   ('bank', 5, 'Bank', 'bank', 170, 1, 10, 'polgar', 'A tőke gyűjtése és hitelezése tette lehetővé a nagy beruházásokat.'),
@@ -82,8 +84,11 @@ create table if not exists public.empires (
   updated_at timestamptz not null default now()
 );
 alter table public.empires enable row level security;
-drop policy if exists "empires: tanar" on public.empires;
-create policy "empires: tanar" on public.empires for select using (public.is_teacher());
+do $$ begin
+  if not exists (select 1 from pg_policies where tablename = 'empires' and policyname = 'empires: tanar') then
+    create policy "empires: tanar" on public.empires for select using (public.is_teacher());
+  end if;
+end $$;
 grant select on public.empires to authenticated;
 grant all on public.empires to service_role;
 
@@ -96,6 +101,14 @@ create or replace function public._era_gate(p_era int) returns json language sql
     when 5 then json_build_object('correct', 500, 'cost', 350)
     when 6 then json_build_object('correct', 800, 'cost', 500)
     else null end;
+$$;
+
+-- Földrajzi réteg: a mező domborzata (a vár mindig a (2,2) mezőn áll)
+--   viz  = folyópart (y = 0): itt lehet csatorna, malom, kikötő
+--   hegy = hegyvidék (x, y >= 3 és x + y = 8 vagy 9): csak bánya épülhet ide
+--   sik  = minden más
+create or replace function public._empire_terrain(p_x int, p_y int) returns text language sql immutable as $$
+  select case when p_y = 0 then 'viz' when p_x >= 3 and p_y >= 3 and p_x + p_y between 8 and 9 then 'hegy' else 'sik' end;
 $$;
 
 create or replace function public._empire_json(e public.empires, a public.avatars) returns json
@@ -155,7 +168,20 @@ begin
   if b.role is not null and b.role <> e.role then raise exception 'Ezt az épületet más szerep építheti.'; end if;
   sz := least(9, 5 + 2 * (jsonb_array_length(e.buildings) / 6));
   if p_x < 0 or p_y < 0 or p_x >= sz or p_y >= sz then raise exception 'Ez a mező még nem a tiéd.'; end if;
-  if p_x = sz / 2 and p_y = sz / 2 then raise exception 'Itt áll a várad.'; end if;
+  if p_x = 2 and p_y = 2 then raise exception 'Itt áll a várad.'; end if;
+  -- földrajzi feltételek
+  if b.id in ('csatorna', 'malom', 'kikoto') and public._empire_terrain(p_x, p_y) <> 'viz' then
+    raise exception '% csak folyóparton épülhet: víz kell hozzá.', b.name;
+  end if;
+  if b.kind = 'mine' and public._empire_terrain(p_x, p_y) <> 'hegy' then
+    raise exception 'Bánya csak a hegyvidéken nyitható: ott van az érc és a szén.';
+  end if;
+  if b.kind <> 'mine' and public._empire_terrain(p_x, p_y) = 'hegy' then
+    raise exception 'A hegyvidékre csak bánya épülhet.';
+  end if;
+  if b.id in ('gyar', 'eromu') and not exists (select 1 from jsonb_array_elements(e.buildings) x where x->>'id' = 'szenbanya') then
+    raise exception 'A gyárhoz energia kell: előbb nyiss szénbányát a hegyvidéken!';
+  end if;
   if exists (select 1 from jsonb_array_elements(e.buildings) x where (x->>'x')::int = p_x and (x->>'y')::int = p_y) then
     raise exception 'Ez a mező már foglalt.';
   end if;
@@ -335,6 +361,7 @@ create table if not exists public.arena_players (
   stake     int not null default 0,
   correct   int not null default 0,
   wrong     int not null default 0,
+  gone      boolean not null default false,   -- kilépett a váróteremből
   joined_at timestamptz not null default now(),
   unique (arena_id, member_id)
 );
@@ -359,8 +386,11 @@ alter table public.arenas enable row level security;
 alter table public.arena_players enable row level security;
 alter table public.arena_tiles enable row level security;
 alter table public.arena_asks enable row level security;
-drop policy if exists "arenas: tanar" on public.arenas;
-create policy "arenas: tanar" on public.arenas for select using (public.is_teacher());
+do $$ begin
+  if not exists (select 1 from pg_policies where tablename = 'arenas' and policyname = 'arenas: tanar') then
+    create policy "arenas: tanar" on public.arenas for select using (public.is_teacher());
+  end if;
+end $$;
 grant select on public.arenas to authenticated;
 grant all on public.arenas, public.arena_players, public.arena_tiles, public.arena_asks to service_role;
 
@@ -455,7 +485,7 @@ create or replace function public._arena_join_row(a public.arenas, m public.clas
 language plpgsql security definer set search_path = public as $$
 declare av public.avatars%rowtype; st int := coalesce((a.settings->>'stake')::int, 0); col int;
 begin
-  if exists (select 1 from public.arena_players where arena_id = a.id and member_id = m.id) then return; end if;
+  if exists (select 1 from public.arena_players where arena_id = a.id and member_id = m.id and not gone) then return; end if;
   select * into av from public.avatars where member_id = m.id for update;
   if st > 0 then
     if not found then raise exception 'A téthez hős kell: előbb hozd létre a hősödet.'; end if;
@@ -465,7 +495,8 @@ begin
   end if;
   select coalesce(max(color) + 1, 0) into col from public.arena_players where arena_id = a.id;
   insert into public.arena_players (arena_id, member_id, nickname, hero, color, stake)
-  values (a.id, m.id, m.nickname, av.name, col % 12, st);
+  values (a.id, m.id, m.nickname, av.name, col % 12, st)
+  on conflict (arena_id, member_id) do update set gone = false, stake = excluded.stake, joined_at = now();
   update public.arenas set pot = pot + st where id = a.id;
 end $$;
 
@@ -506,8 +537,8 @@ begin
   else if not public.is_teacher() then raise exception 'Lépj be újra.'; end if; cls := p_class; end if;
   return coalesce((select json_agg(r order by r.state = 'end', r.created_at desc) from (
     select a.id, a.title, a.state, a.settings, a.pot, a.created_at, a.ends_at, a.result,
-           (select count(*) from public.arena_players p where p.arena_id = a.id) as players,
-           exists (select 1 from public.arena_players p where p.arena_id = a.id and p.member_id = me) as joined,
+           (select count(*) from public.arena_players p where p.arena_id = a.id and not p.gone) as players,
+           exists (select 1 from public.arena_players p where p.arena_id = a.id and p.member_id = me and not p.gone) as joined,
            a.host_member = me as host
       from public.arenas a
      where a.class_id = cls and (a.state <> 'end' or a.finished_at > now() - interval '3 days')
@@ -531,14 +562,14 @@ declare c record; p public.arena_players%rowtype; av public.avatars%rowtype;
 begin
   select * into c from public._arena_caller(p_token, p_arena);
   if (c.a).state <> 'lobby' then raise exception 'Elindult meccsből nem lehet kilépni.'; end if;
-  select * into p from public.arena_players where arena_id = p_arena and member_id = (c.m).id;
+  select * into p from public.arena_players where arena_id = p_arena and member_id = (c.m).id and not gone;
   if not found then return; end if;
   if p.stake > 0 then
     select * into av from public.avatars where member_id = p.member_id for update;
     av.coins := av.coins + p.stake; perform public._save_avatar(av);
     update public.arenas set pot = pot - p.stake where id = p_arena;
   end if;
-  delete from public.arena_players where id = p.id;
+  update public.arena_players set gone = true, stake = 0 where id = p.id;
 end $$;
 
 -- Kezdőmezők: a térkép szélein, egymástól távol
@@ -549,9 +580,9 @@ begin
   select * into c from public._arena_caller(p_token, p_arena);
   if not c.teacher and (c.a).host_member is distinct from (c.m).id then raise exception 'Csak a meccs létrehozója indíthatja.'; end if;
   if (c.a).state <> 'lobby' then raise exception 'A meccs már elindult.'; end if;
-  select count(*) into n from public.arena_players where arena_id = p_arena;
+  select count(*) into n from public.arena_players where arena_id = p_arena and not gone;
   if n < 2 then raise exception 'Legalább 2 játékos kell.'; end if;
-  for p in select id from public.arena_players where arena_id = p_arena order by joined_at loop
+  for p in select id from public.arena_players where arena_id = p_arena and not gone order by joined_at loop
     i := i + 1;
     if i <= array_length(starts, 1) then
       update public.arena_tiles set owner = p.id where arena_id = p_arena and tile = starts[i];
@@ -569,20 +600,20 @@ declare a public.arenas%rowtype; top int; winners uuid[]; share int; rest int; p
 begin
   select * into a from public.arenas where id = p_arena for update;
   if a.state = 'end' then return; end if;
-  select max(score) into top from public.arena_players where arena_id = a.id;
-  select count(*) into n from public.arena_players where arena_id = a.id;
+  select max(score) into top from public.arena_players where arena_id = a.id and not gone;
+  select count(*) into n from public.arena_players where arena_id = a.id and not gone;
   if coalesce(top, 0) = 0 or n < 2 then
     -- senki sem szerzett pontot: mindenki visszakapja a tétjét
-    for p in select * from public.arena_players where arena_id = a.id and stake > 0 loop
+    for p in select * from public.arena_players where arena_id = a.id and stake > 0 and not gone loop
       select * into av from public.avatars where member_id = p.member_id for update;
       if found then av.coins := av.coins + p.stake; perform public._save_avatar(av); end if;
     end loop;
     update public.arenas set state = 'end', finished_at = now(),
       result = jsonb_build_object('refund', true, 'winners', '[]'::jsonb) where id = a.id;
-    delete from public.arena_asks where arena_id = a.id;
+    update public.arena_asks set open = false where arena_id = a.id;
     return;
   end if;
-  select array_agg(id order by joined_at) into winners from public.arena_players where arena_id = a.id and score = top;
+  select array_agg(id order by joined_at) into winners from public.arena_players where arena_id = a.id and score = top and not gone;
   share := a.pot / array_length(winners, 1);
   rest := a.pot - share * array_length(winners, 1);
   for p in select * from public.arena_players where id = any(winners) order by joined_at loop
@@ -599,7 +630,7 @@ begin
                                              from public.arena_players where id = any(winners)),
                                 'share', share, 'pot', a.pot, 'top', top)
    where id = a.id;
-  delete from public.arena_asks where arena_id = a.id;
+  update public.arena_asks set open = false where arena_id = a.id;
 end $$;
 
 create or replace function public.arena_end(p_token uuid, p_arena uuid) returns void
@@ -609,7 +640,7 @@ begin
   select * into c from public._arena_caller(p_token, p_arena);
   if not c.teacher and (c.a).host_member is distinct from (c.m).id then raise exception 'Csak a meccs létrehozója zárhatja le.'; end if;
   if (c.a).state = 'lobby' then
-    for p in select * from public.arena_players where arena_id = p_arena and stake > 0 loop
+    for p in select * from public.arena_players where arena_id = p_arena and stake > 0 and not gone loop
       select * into av from public.avatars where member_id = p.member_id for update;
       if found then av.coins := av.coins + p.stake; perform public._save_avatar(av); end if;
     end loop;
@@ -631,7 +662,7 @@ begin
     select * into a from public.arenas where id = p_arena;
   end if;
   if not c.teacher then
-    select * into me from public.arena_players where arena_id = a.id and member_id = (c.m).id;
+    select * into me from public.arena_players where arena_id = a.id and member_id = (c.m).id and not gone;
     select * into ask from public.arena_asks where player_id = me.id and open;
   end if;
   lim := (a.settings->>'seconds')::int;
@@ -643,7 +674,7 @@ begin
     'players', coalesce((select json_agg(json_build_object('id', p.id, 'nickname', p.nickname, 'hero', p.hero, 'color', p.color,
                  'score', p.score, 'correct', p.correct, 'wrong', p.wrong,
                  'tiles', (select count(*) from public.arena_tiles t where t.arena_id = a.id and t.owner = p.id))
-                 order by p.score desc, p.joined_at) from public.arena_players p where p.arena_id = a.id), '[]'::json),
+                 order by p.score desc, p.joined_at) from public.arena_players p where p.arena_id = a.id and not p.gone), '[]'::json),
     'tiles', (select json_agg(json_build_object('tile', m2.tile, 'q', m2.q, 'r', m2.r, 'name', m2.name, 'owner', t.owner) order by m2.tile)
                 from public.arena_map m2 join public.arena_tiles t on t.tile = m2.tile and t.arena_id = a.id),
     'ask', case when ask.player_id is null then null else json_build_object(
@@ -669,7 +700,7 @@ begin
   if c.teacher then raise exception 'A tanár nem játszik.'; end if;
   perform public.arena_state(p_token, p_arena);  -- lejárt idő ellenőrzése
   if (select state from public.arenas where id = p_arena) <> 'running' then raise exception 'A meccs nem fut.'; end if;
-  select * into me from public.arena_players where arena_id = p_arena and member_id = (c.m).id;
+  select * into me from public.arena_players where arena_id = p_arena and member_id = (c.m).id and not gone;
   if not found then raise exception 'Nem vagy ennek a meccsnek a játékosa.'; end if;
   select * into prev from public.arena_asks where player_id = me.id;
   if found and prev.open and now() - prev.asked_at < make_interval(secs => ((c.a).settings->>'seconds')::int + 2) then
@@ -701,7 +732,7 @@ begin
   select * into c from public._arena_caller(p_token, p_arena);
   perform 1 from public.arenas where id = p_arena for update;   -- a foglalások sorban történnek
   if (select state from public.arenas where id = p_arena) <> 'running' then raise exception 'A meccs már véget ért.'; end if;
-  select * into me from public.arena_players where arena_id = p_arena and member_id = (c.m).id;
+  select * into me from public.arena_players where arena_id = p_arena and member_id = (c.m).id and not gone;
   select * into ask from public.arena_asks where player_id = me.id and open for update;
   if not found then raise exception 'Nincs nyitott kérdésed.'; end if;
   lim := ((c.a).settings->>'seconds')::int;
@@ -728,7 +759,7 @@ begin
 end $$;
 
 -- ---------- Jogosultságok ----------
-revoke all on function public._era_gate(int), public._empire_json(public.empires, public.avatars), public._arena_q(jsonb),
+revoke all on function public._era_gate(int), public._empire_terrain(int, int), public._empire_json(public.empires, public.avatars), public._arena_q(jsonb),
   public._arena_caller(uuid, uuid), public._arena_join_row(public.arenas, public.class_members),
   public._arena_finish(uuid), public._arena_adjacent(uuid, uuid, int) from public, anon, authenticated;
 grant execute on function public.empire_get(uuid), public.empire_create(uuid, text, text), public.empire_build(uuid, text, int, int),
@@ -738,3 +769,24 @@ grant execute on function public.empire_get(uuid), public.empire_create(uuid, te
   public.arena_leave(uuid, uuid), public.arena_start(uuid, uuid), public.arena_end(uuid, uuid),
   public.arena_state(uuid, uuid), public.arena_ask(uuid, uuid, int), public.arena_answer(uuid, uuid, int)
   to anon, authenticated;
+
+-- ---------- Kérdésbank feltöltése a böngészőből (a tanár első Aréna-látogatásakor magától lefut) ----------
+create or replace function public.lexikon_count() returns int
+language sql stable security definer set search_path = public as $$ select count(*)::int from public.lexikon $$;
+
+create or replace function public.lexikon_import(p_rows jsonb) returns int
+language plpgsql security definer set search_path = public as $$
+declare n int;
+begin
+  if not public.is_teacher() then raise exception 'Csak tanár töltheti fel a kérdésbankot.'; end if;
+  insert into public.lexikon (id, s, c, l, tk, t, e, x, y)
+  select id, s, c, l, tk, t, e, x, y from jsonb_to_recordset(p_rows)
+    as r(id text, s text, c text, l text, tk text, t text, e text, x text, y int)
+  on conflict (id) do update set s = excluded.s, c = excluded.c, l = excluded.l, tk = excluded.tk,
+    t = excluded.t, e = excluded.e, x = excluded.x, y = excluded.y;
+  get diagnostics n = row_count;
+  return n;
+end $$;
+grant execute on function public.lexikon_count() to anon, authenticated;
+revoke all on function public.lexikon_import(jsonb) from public, anon;
+grant execute on function public.lexikon_import(jsonb) to authenticated;

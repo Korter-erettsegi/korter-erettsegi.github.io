@@ -7,6 +7,7 @@ import { useAuth } from '../App.jsx';
 import { useAsync } from '../useAsync.js';
 import { loadLexika, uniqueInOrder } from '../data.js';
 import { toast, useHero } from '../hero.jsx';
+import { ensureLexikon } from '../lexikonSync.js';
 
 export const COLORS = ['#e74c3c', '#2e86de', '#27ae60', '#f39c12', '#8e44ad', '#16a085', '#d35400', '#c2185b', '#5d6d7e', '#7cb342', '#00838f', '#6d4c41'];
 const CATS = [
@@ -33,7 +34,7 @@ async function call(fn, args = {}) {
 function describe(s) {
   const cats = (s.cats || []).map((c) => CATS.find((x) => x[0] === c)?.[1]).filter(Boolean).join(', ') || 'minden téma';
   const goal = s.mode === 'points' ? `${s.target} pontig` : `${s.minutes} perc`;
-  return `${cats} · ${LEVELS.find((l) => l[0] === s.level)?.[1] || ''} · ${goal} · tét: ${s.stake} 🪙`;
+  return `${cats} · ${LEVELS.find((l) => l[0] === s.level)?.[1] || ''} · ${goal} · ${s.stake ? `tét: ${s.stake} 🪙` : 'ingyenes'}`;
 }
 
 // ---------- Lista és új meccs ----------
@@ -51,6 +52,8 @@ export function ArenaList() {
   const [list, setList] = useState(null);
   const [err, setErr] = useState('');
   const [showNew, setShowNew] = useState(false);
+  const [lexMsg, setLexMsg] = useState('');
+  useEffect(() => { if (teacher) ensureLexikon(setLexMsg); }, [teacher]);
 
   const load = useCallback(async () => {
     if (teacher && !cls) return;
@@ -85,6 +88,7 @@ export function ArenaList() {
         {!teacher && <Link className="btn" to="/birodalom">🏰 Birodalmam</Link>}
       </div>
 
+      {lexMsg && <p className="muted">{lexMsg}</p>}
       {showNew && <NewArena teacher={teacher} cls={cls} onCreated={(id) => nav(`/arena/${id}`)} />}
       {err && <p className="error">{err}</p>}
 
@@ -103,7 +107,7 @@ export function ArenaList() {
               {a.state === 'end'
                 ? <Link className="btn btn-sm" to={`/arena/${a.id}`}>Eredmény</Link>
                 : <button className="btn btn-primary btn-sm" onClick={() => join(a)}>
-                    {teacher ? 'Megnyitás' : a.joined ? 'Vissza a meccsbe' : a.state === 'lobby' ? `Belépés (${a.settings.stake} 🪙)` : 'Beszállás'}
+                    {teacher ? 'Megnyitás' : a.joined ? 'Vissza a meccsbe' : a.state === 'lobby' ? (a.settings.stake ? `Belépés (${a.settings.stake} 🪙)` : 'Belépés (ingyenes)') : 'Beszállás'}
                   </button>}
             </div>
           </div>
@@ -175,9 +179,9 @@ function NewArena({ teacher, cls, onCreated }) {
         <label className="field-label">Tét (arany / fő)</label>
         <div className="row gap" style={{ alignItems: 'center' }}>
           <input type="range" min="0" max="50" step="5" value={s.stake} onChange={(e) => set('stake', +e.target.value)} />
-          <b>{s.stake} 🪙</b>
+          <b>{s.stake ? `${s.stake} 🪙` : 'Ingyenes meccs'}</b>
         </div>
-        <p className="small muted">Mindenki ennyit tesz be a kasszába; a győztes viszi az egészet. Ha senki sem szerez pontot, mindenki visszakapja.</p>
+        <p className="small muted">Mindenki ennyit tesz be a kasszába (legfeljebb 50); a győztes viszi az egészet, és új tartományt kap. 0 = ingyenes meccs: nincs tét, a győztes tartományt akkor is kap.</p>
         <button className="btn btn-primary" disabled={busy || !s.cats.length} onClick={create}>Meccs létrehozása</button>
       </div>
     </div>
