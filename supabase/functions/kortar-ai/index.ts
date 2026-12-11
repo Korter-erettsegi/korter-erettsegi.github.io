@@ -37,7 +37,9 @@ function secretKey(): string {
 }
 const SERVICE_KEY = secretKey();
 const GEMINI_KEY = Deno.env.get('GEMINI_API_KEY') ?? '';
-const MODEL = Deno.env.get('GEMINI_MODEL') || 'gemini-2.5-flash';
+// Ha egy modellt a Google kivezet, a következővel próbálkozik
+const MODELS = [Deno.env.get('GEMINI_MODEL'), 'gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-flash-lite-latest', 'gemini-flash-latest']
+  .filter((m, i, a): m is string => Boolean(m) && a.indexOf(m) === i);
 const admin = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } });
 
 const LIMITS = { student: 60, teacher: 300 }; // kérés / nap
@@ -63,26 +65,33 @@ async function whoIs(req: Request, body: any): Promise<{ kind: 'teacher' | 'stud
 // ---------- Gemini ----------
 async function gemini(system: string, contents: any[], opts: { json?: any; temperature?: number; maxTokens?: number } = {}) {
   if (!GEMINI_KEY) throw new Error('A GEMINI_API_KEY nincs beállítva a Supabase titkos beállításai között.');
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_KEY },
-    body: JSON.stringify({
-      system_instruction: { parts: [{ text: system }] },
-      contents,
-      generationConfig: {
-        temperature: opts.temperature ?? 0.4,
-        maxOutputTokens: opts.maxTokens ?? 1200,
-        ...(opts.json ? { responseMimeType: 'application/json', responseSchema: opts.json } : {}),
-      },
-    }),
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
+  let data: any = {};
+  let lastErr = '';
+  for (const model of MODELS) {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_KEY },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: system }] },
+        contents,
+        generationConfig: {
+          temperature: opts.temperature ?? 0.4,
+          maxOutputTokens: Math.max(opts.maxTokens ?? 1200, 2048),
+          ...(opts.json ? { responseMimeType: 'application/json', responseSchema: opts.json } : {}),
+        },
+      }),
+    });
+    data = await res.json().catch(() => ({}));
+    if (res.ok) break;
     const msg = data?.error?.message || res.statusText;
-    console.error('Gemini hiba', res.status, msg);
+    console.error('Gemini hiba', model, res.status, msg);
     if (res.status === 429) throw new Error('Az MI most túlterhelt vagy elfogyott a napi keret. Próbáld újra pár perc múlva.');
+    lastErr = msg;
+    // kivezetett / ismeretlen modell → próbáljuk a következőt
+    if (res.status === 404 || /no longer available|not found|not supported/i.test(msg)) { data = null; continue; }
     throw new Error(`MI-hiba: ${msg}`);
   }
+  if (!data) throw new Error(`MI-hiba: ${lastErr}`);
   const text = (data?.candidates?.[0]?.content?.parts || []).map((p: any) => p.text || '').join('');
   if (!text) throw new Error('Az MI nem adott választ. Fogalmazd meg másképp a kérdést.');
   return text;
