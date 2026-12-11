@@ -8,6 +8,7 @@ const FEATURES = [
   ['📚', 'Tananyagok', 'Mappákba rendezve: összefoglalók, magyarázó lapok, illusztrált tanulólapok, feladatlapok.', '/tananyagok'],
   ['📖', 'Követelmények', 'Több mint 3000 fogalom, évszám, személy és topográfiai név rövid magyarázattal.', '/kovetelmenyek'],
   ['🎯', 'Pörgető', 'Gyors kvízjáték a követelmények lexikáiból, kategóriánként és témakörönként.', '/porgeto'],
+  ['🌍', 'Időutazó földgömb', 'Forgatható gömb idősávval: a történelem évszámai és a földtörténet eseményei a helyükön.', '/foldgomb'],
   ['✍️', 'Esszéműhely', '120 esszéfeladat forrásokkal, szószedettel, javítókulccsal és jelölt mintaesszével.', '/esszemuhely'],
 ];
 

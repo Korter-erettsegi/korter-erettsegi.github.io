@@ -6,6 +6,7 @@ Webalkalmazás a történelem- és földrajzérettségire készülő diákoknak.
 - **Tananyagok** – a tanár által feltöltött összefoglalók, PDF-ek, diák (PPTX), Word-dokumentumok, képek
 - **Követelmények** – 3198 fogalom, évszám, személy és topográfiai név magyarázattal (közép/emelt)
 - **Pörgető** – kvízjáték a követelmények lexikáiból
+- **Időutazó földgömb** – forgatható gömb idősávval: a történelmi évszámok helyükön, korabeli (vázlatos) határokkal; földtörténeti mód a földrajz 4.8 témaköréhez
 - **Esszéműhely** – 120 esszéfeladat forrásokkal, szószedettel, javítókulccsal, jelölt mintaesszével, időmérővel
 
 **Tanárnak (belépéssel):**
