@@ -1,4 +1,4 @@
-// Földtörténeti események a földrajz érettségi 3.1.5, 4.8 és 7.2 témaköréhez.
+// Földtörténeti események a földrajzérettségi 3.1.5, 4.8 és 7.2 témaköréhez.
 // ma: millió évvel ezelőtt (kezdet), maEnd: vége (ha szakasz). A hely a képződmény MAI helye.
 // lex: a Követelmények (lexika.json) kapcsolódó szócikke, amelynek magyarázata is megjelenik.
 // l: 'kozep' | 'emelt'; hu: magyarországi vonatkozás.

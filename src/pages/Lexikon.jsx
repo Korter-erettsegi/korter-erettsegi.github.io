@@ -45,7 +45,7 @@ export default function Lexikon() {
     <div className="container page">
       <h1>Érettségi követelmények magyarázatokkal</h1>
       <p className="lead">
-        A történelem és a földrajz érettségi követelményrendszerének fogalmai, évszámai, személyei és topográfiai
+        A történelem- és a földrajzérettségi követelményrendszerének fogalmai, évszámai, személyei és topográfiai
         nevei rövid magyarázattal. Történelemből a középszint a kerettanterv témakörönkénti lexikáit, az emelt szint
         a vizsgakövetelmény többletelemeit jelenti.
       </p>
