@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../App.jsx';
 import { useAsync } from '../useAsync.js';
 import { srpc } from '../ai.js';
@@ -18,13 +18,15 @@ function dueText(a) {
 export default function Tasks() {
   const { student, isTeacher } = useAuth();
   const navigate = useNavigate();
-  const [pin, setPin] = useState('');
+  const [params] = useSearchParams();
+  const [pin, setPin] = useState((params.get('pin') || '').replace(/\D/g, '').slice(0, 6));
+  const autoJoined = useRef(false);
   const [joinErr, setJoinErr] = useState(null);
   const [busy, setBusy] = useState(false);
   const list = useAsync(() => (student ? srpc('quiz_my_assignments') : Promise.resolve([])), [student?.token]);
 
   const join = async (e) => {
-    e.preventDefault();
+    e?.preventDefault();
     setBusy(true); setJoinErr(null);
     try {
       const r = await srpc('game_join', { p_pin: pin.replace(/\D/g, '') });
@@ -32,6 +34,11 @@ export default function Tasks() {
     } catch (er) { setJoinErr(er.message); }
     setBusy(false);
   };
+
+  // Játéklinkről (QR-kód) érkezve egyből belépünk
+  useEffect(() => {
+    if (student && pin.length === 6 && params.get('pin') && !autoJoined.current) { autoJoined.current = true; join(); }
+  }, [student]);
 
   if (isTeacher && !student) {
     return (

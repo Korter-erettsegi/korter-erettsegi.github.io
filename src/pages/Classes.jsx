@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { supabase } from '../supabase.js';
 import { useAsync } from '../useAsync.js';
+import { JoinLinkModal, classLink } from '../JoinLink.jsx';
 
 // Könnyen olvasható kód: nincs benne 0/O, 1/I/L
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -15,6 +16,7 @@ export default function Classes() {
   const [name, setName] = useState('');
   const [open, setOpen] = useState(null);
   const [msg, setMsg] = useState(null);
+  const [linkFor, setLinkFor] = useState(null);
 
   const list = useAsync(async () => {
     const { data, error } = await supabase
@@ -99,6 +101,7 @@ export default function Classes() {
                   <td>
                     <span className="class-code">{c.code}</span>
                     <button className="icon-btn" title="Másolás" onClick={() => navigator.clipboard?.writeText(c.code)}>⧉</button>
+                    <button className="btn btn-sm" onClick={() => setLinkFor(c)} title="Tanulói link és QR-kód">🔗 Tanulói link</button>
                   </td>
                   <td>
                     <button className="btn btn-sm btn-ghost" onClick={() => setOpen(open === c.id ? null : c.id)}>
@@ -119,6 +122,14 @@ export default function Classes() {
             </tbody>
           </table>
         </div>
+      )}
+      {linkFor && (
+        <JoinLinkModal
+          title={`Tanulói link – ${linkFor.name}`}
+          url={classLink(linkFor.code)}
+          note="A link megnyitásakor az osztálykód már ki van töltve: a diáknak csak a becenevét és a PIN-kódját kell megadnia. Küldd el a linket (pl. KRÉTA-üzenetben vagy e-mailben), vagy vetítsd ki a QR-kódot."
+          onClose={() => setLinkFor(null)}
+        />
       )}
       {open && members.data && (
         <div className="members">
