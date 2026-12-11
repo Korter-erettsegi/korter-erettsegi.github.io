@@ -3,6 +3,7 @@ import { supabase, hasBackend } from '../supabase.js';
 import { useAsync } from '../useAsync.js';
 import { MaterialCard } from './Materials.jsx';
 import { useAuth } from '../App.jsx';
+import { isChristmasSeason, Snow, GlowingTree, SantaHand } from '../Christmas.jsx';
 
 const FEATURES = [
   ['📚', 'Tananyagok', 'Mappákba rendezve: összefoglalók, magyarázó lapok, illusztrált tanulólapok, feladatlapok.', '/tananyagok'],
@@ -26,12 +27,16 @@ export default function Home() {
     return data;
   }, []);
 
+  const xmas = isChristmasSeason();
   return (
-    <div className="container page">
-      <section className="hero">
+    <div className={`container page${xmas ? ' xmas-page' : ''}`}>
+      {xmas && <SantaHand />}
+      <section className={`hero${xmas ? ' xmas-hero' : ''}`}>
+        {xmas && <Snow />}
         <img src="./logo.png" alt="KorTér logó" className="hero-logo" />
-        <div>
-          <h1>{student ? `Szia, ${student.nickname}!` : 'Felkészülés a történelem- és földrajzérettségire'}</h1>
+        <div className="hero-text">
+          {xmas && <p className="xmas-greet">🎄 Boldog karácsonyt és eredményes felkészülést!</p>}
+          <h1>{student ? `Szia, ${student.nickname}!` : 'Felkészülés az érettségire történelemből és földrajzból'}</h1>
           <p className="lead">
             Összefoglalók és órai anyagok, a vizsgakövetelmények magyarázatai, gyakorló játék és
             esszéírás egy helyen.
@@ -42,6 +47,7 @@ export default function Home() {
             <Link className="btn" to="/esszemuhely">Esszéműhely</Link>
           </div>
         </div>
+        {xmas && <GlowingTree />}
       </section>
 
       <section className="feature-grid">

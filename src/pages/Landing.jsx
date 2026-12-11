@@ -1,3 +1,4 @@
+import { isChristmasSeason, SantaHand, GlowingTree, Snow } from '../Christmas.jsx';
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { joinClass } from '../student.js';
@@ -34,8 +35,16 @@ export default function Landing() {
   };
 
   return (
-    <div className="landing">
-      <img src="./logo.png" alt="KorTér logó" className="landing-logo" />
+    <div className={`landing${isChristmasSeason() ? ' xmas-landing' : ''}`}>
+      {isChristmasSeason() && <SantaHand />}
+      {isChristmasSeason() ? (
+        <div className="xmas-landing-top">
+          <Snow count={28} />
+          <img src="./logo.png" alt="KorTér logó" className="landing-logo" />
+          <GlowingTree />
+        </div>
+      ) : <img src="./logo.png" alt="KorTér logó" className="landing-logo" />}
+      {isChristmasSeason() && <p className="xmas-greet xmas-greet-land">🎄 Boldog karácsonyt és eredményes felkészülést!</p>}
       <h1>KorTér</h1>
       <p className="landing-tag">Érettségi felkészítő történelemből és földrajzból</p>
       <p className="landing-lead">
