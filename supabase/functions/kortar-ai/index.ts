@@ -24,7 +24,18 @@ const json = (body: unknown, status = 200) =>
 const fail = (msg: string, status = 400) => json({ error: msg }, status);
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
-const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+// Régi (service_role) vagy új (sb_secret_…) titkos kulcs – amelyiket a Supabase biztosítja
+function secretKey(): string {
+  const legacy = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  if (legacy) return legacy;
+  try {
+    const keys = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') || '{}');
+    return keys.default || Object.values(keys)[0] as string || '';
+  } catch {
+    return '';
+  }
+}
+const SERVICE_KEY = secretKey();
 const GEMINI_KEY = Deno.env.get('GEMINI_API_KEY') ?? '';
 const MODEL = Deno.env.get('GEMINI_MODEL') || 'gemini-2.5-flash';
 const admin = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } });
