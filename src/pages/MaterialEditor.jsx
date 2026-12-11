@@ -5,11 +5,11 @@ import remarkGfm from 'remark-gfm';
 import { supabase, fileUrl } from '../supabase.js';
 import { STORAGE_BUCKET } from '../config.js';
 import { useAuth } from '../App.jsx';
-import { loadLexika, SUBJECTS, LEVELS, uniqueInOrder } from '../data.js';
+import { loadLexika, SUBJECTS, LEVELS, uniqueInOrder, FOLDERS, DEFAULT_FOLDER } from '../data.js';
 import { useAsync } from '../useAsync.js';
 import { fileKind, formatSize } from './MaterialDetail.jsx';
 
-const EMPTY = { title: '', subject: 'tortenelem', topic: '', level: 'kozos', summary: '', body: '', status: 'draft' };
+const EMPTY = { title: '', subject: 'tortenelem', topic: '', level: 'kozos', summary: '', body: '', status: 'draft', folder: DEFAULT_FOLDER };
 const MAX_MB = 50;
 
 function safeName(name) {
@@ -83,10 +83,19 @@ export default function MaterialEditor() {
     const payload = {
       title: rec.title.trim(), subject: rec.subject, topic: rec.topic?.trim() || null, level: rec.level,
       summary: rec.summary?.trim() || null, body: rec.body || null, status: rec.status,
+      folder: rec.folder?.trim() || DEFAULT_FOLDER,
     };
-    let res;
-    if (m.id) res = await supabase.from('materials').update(payload).eq('id', m.id).select().single();
-    else res = await supabase.from('materials').insert(payload).select().single();
+    const write = (p) => (m.id
+      ? supabase.from('materials').update(p).eq('id', m.id).select().single()
+      : supabase.from('materials').insert(p).select().single());
+    let res = await write(payload);
+    let noFolder = false;
+    if (res.error && /folder/.test(res.error.message || '')) {
+      // a 04_mappak.sql még nincs lefuttatva: mentés mappa nélkül
+      const { folder: _f, ...rest } = payload;
+      res = await write(rest);
+      noFolder = true;
+    }
     setSaving(false);
     if (res.error) {
       setMsg({ err: true, text: `Mentési hiba: ${res.error.message}` });
@@ -94,7 +103,8 @@ export default function MaterialEditor() {
     }
     setM(res.data);
     setDirty(false);
-    setMsg({ text: res.data.status === 'published' ? 'Mentve, közzétéve.' : 'Mentve piszkozatként.' });
+    setMsg({ err: noFolder, text: (res.data.status === 'published' ? 'Mentve, közzétéve.' : 'Mentve piszkozatként.')
+      + (noFolder ? ' A mappa nem mentődött: futtasd le a supabase/04_mappak.sql fájlt a Supabase SQL Editorban.' : '') });
     if (!m.id) nav(`/tanar/szerkeszt/${res.data.id}`, { replace: true });
     return res.data.id;
   };
@@ -208,6 +218,10 @@ export default function MaterialEditor() {
               </select>
             </div>
           </div>
+
+          <label className="field-label">Mappa</label>
+          <input className="input" list="folders" value={m.folder || ''} onChange={set('folder')} placeholder="Válassz a listából, vagy írj be új mappanevet" />
+          <datalist id="folders">{FOLDERS.map(([n]) => <option key={n} value={n} />)}</datalist>
 
           <label className="field-label">Témakör</label>
           <input className="input" list="topics" value={m.topic || ''} onChange={set('topic')} placeholder="Válassz a listából, vagy írj be sajátot" />

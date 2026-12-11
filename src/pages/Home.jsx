@@ -5,7 +5,7 @@ import { MaterialCard } from './Materials.jsx';
 import { useAuth } from '../App.jsx';
 
 const FEATURES = [
-  ['📚', 'Tananyagok', 'A tanár által feltöltött összefoglalók, diák, dokumentumok és képek.', '/tananyagok'],
+  ['📚', 'Tananyagok', 'Mappákba rendezve: összefoglalók, magyarázó lapok, illusztrált tanulólapok, feladatlapok.', '/tananyagok'],
   ['📖', 'Követelmények', 'Több mint 3000 fogalom, évszám, személy és topográfiai név rövid magyarázattal.', '/kovetelmenyek'],
   ['🎯', 'Pörgető', 'Gyors kvízjáték a követelmények lexikáiból, kategóriánként és témakörönként.', '/porgeto'],
   ['✍️', 'Esszéműhely', '120 esszéfeladat forrásokkal, szószedettel, javítókulccsal és jelölt mintaesszével.', '/esszemuhely'],
@@ -17,7 +17,7 @@ export default function Home() {
     if (!supabase) return [];
     const { data, error } = await supabase
       .from('materials')
-      .select('id,title,subject,topic,level,summary,updated_at,status')
+      .select('id,title,subject,topic,level,summary,updated_at,status,material_files(path,mime,sort)')
       .eq('status', 'published')
       .order('updated_at', { ascending: false })
       .limit(6);

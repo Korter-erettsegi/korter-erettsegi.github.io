@@ -47,3 +47,35 @@ export function shuffle(a) {
   }
   return arr;
 }
+
+// ---------- Mappák a tananyagokhoz ----------
+// Az alapmappák sorrendje; a tanár bármilyen új mappanevet is beírhat.
+export const FOLDERS = [
+  ['Tananyagok', '📚', 'Órai összefoglalók, diák, dokumentumok'],
+  ['Magyarázó lapok', '💡', 'Egy-egy fogalom, folyamat vagy összefüggés magyarázata'],
+  ['Illusztrált tanulólapok', '🖼️', 'Rajzos, egyoldalas összefoglaló lapok egy-egy témáról'],
+  ['Feladatlapok', '✏️', 'Gyakorló- és érettségi típusú feladatok'],
+];
+export const DEFAULT_FOLDER = 'Tananyagok';
+export const folderIcon = (name) => (FOLDERS.find(([n]) => n === name) || [])[1] || '📁';
+export const folderOf = (m) => (m.folder && m.folder.trim()) || DEFAULT_FOLDER;
+
+export function sortFolders(names) {
+  const preset = FOLDERS.map(([n]) => n);
+  return [...new Set(names)].sort((a, b) => {
+    const ia = preset.indexOf(a), ib = preset.indexOf(b);
+    if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    return a.localeCompare(b, 'hu', { numeric: true });
+  });
+}
+
+// Ha a 04_mappak.sql még nincs lefuttatva, a „folder" oszlop nem létezik:
+// ilyenkor nélküle kérdezünk újra, és minden anyag az alapmappába kerül.
+export async function withFolderFallback(run) {
+  const res = await run(true);
+  if (res.error && /folder/.test(res.error.message || '')) {
+    const again = await run(false);
+    return { ...again, noFolderColumn: true };
+  }
+  return res;
+}

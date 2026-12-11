@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { supabase } from '../supabase.js';
 import { STORAGE_BUCKET } from '../config.js';
-import { SUBJECTS } from '../data.js';
+import { SUBJECTS, FOLDERS, DEFAULT_FOLDER } from '../data.js';
 
 // Fájlnévből olvasható cím: "1._Az_ókor_és_kultúrája.pdf" → "1. Az ókor és kultúrája"
 export function titleFromFile(name) {
@@ -27,6 +27,7 @@ export default function BulkUpload({ onDone }) {
   const [rows, setRows] = useState([]);
   const [topic, setTopic] = useState('Témakör-összefoglalók');
   const [subject, setSubject] = useState('tortenelem');
+  const [folder, setFolder] = useState(DEFAULT_FOLDER);
   const [publish, setPublish] = useState(true);
   const [busy, setBusy] = useState(false);
   const [drag, setDrag] = useState(false);
@@ -45,9 +46,13 @@ export default function BulkUpload({ onDone }) {
       if (row.state === 'kész ✓') continue;
       if (row.file.size > 50 * 1024 * 1024) { set(i, { state: 'túl nagy (max. 50 MB)' }); continue; }
       set(i, { state: 'feltöltés…' });
-      const { data: m, error } = await supabase.from('materials')
-        .insert({ title: row.title.trim() || row.file.name, subject, topic: topic.trim() || null, level: 'kozos', status: publish ? 'published' : 'draft' })
-        .select().single();
+      const rec = { title: row.title.trim() || row.file.name, subject, topic: topic.trim() || null, level: 'kozos', status: publish ? 'published' : 'draft', folder: folder.trim() || DEFAULT_FOLDER };
+      let { data: m, error } = await supabase.from('materials').insert(rec).select().single();
+      if (error && /folder/.test(error.message || '')) {
+        // a 04_mappak.sql még nincs lefuttatva: feltöltés mappa nélkül
+        const { folder: _f, ...rest } = rec;
+        ({ data: m, error } = await supabase.from('materials').insert(rest).select().single());
+      }
       if (error) { set(i, { state: `hiba: ${error.message}` }); continue; }
       const path = `${m.id}/${crypto.randomUUID().slice(0, 8)}-${safeName(row.file.name)}`;
       const up = await supabase.storage.from(STORAGE_BUCKET).upload(path, row.file, { contentType: row.file.type || undefined });
@@ -87,6 +92,11 @@ export default function BulkUpload({ onDone }) {
               <select className="input" value={subject} onChange={(e) => setSubject(e.target.value)}>
                 {Object.entries(SUBJECTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
+            </div>
+            <div>
+              <label className="field-label">Mappa</label>
+              <input className="input" list="bulk-folders" value={folder} onChange={(e) => setFolder(e.target.value)} />
+              <datalist id="bulk-folders">{FOLDERS.map(([n]) => <option key={n} value={n} />)}</datalist>
             </div>
             <div className="grow">
               <label className="field-label">Témakör (csoport a listában)</label>
