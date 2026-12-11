@@ -10,6 +10,7 @@ const MaterialDetail = lazy(() => import('./pages/MaterialDetail.jsx'));
 const Hero = lazy(() => import('./pages/Hero.jsx'));
 const Lexikon = lazy(() => import('./pages/Lexikon.jsx'));
 const Porgeto = lazy(() => import('./pages/Porgeto.jsx'));
+const Foldgomb = lazy(() => import('./pages/Foldgomb.jsx'));
 import Essays from './pages/Essays.jsx';
 const EssayDetail = lazy(() => import('./pages/EssayDetail.jsx'));
 const Teacher = lazy(() => import('./pages/Teacher.jsx'));
@@ -66,6 +67,7 @@ const NAV = [
   ['/tananyagok', 'Tananyagok'],
   ['/kovetelmenyek', 'Követelmények'],
   ['/porgeto', 'Pörgető'],
+  ['/foldgomb', 'Földgömb'],
   ['/esszemuhely', 'Esszéműhely'],
 ];
 
@@ -174,6 +176,7 @@ function AppRoutes() {
       <Route path="/tananyagok/:id" element={<MaterialDetail />} />
       <Route path="/kovetelmenyek" element={<Lexikon />} />
       <Route path="/porgeto" element={<Porgeto />} />
+      <Route path="/foldgomb" element={<Foldgomb />} />
       <Route path="/esszemuhely" element={<Essays />} />
       <Route path="/esszemuhely/:id" element={<EssayDetail />} />
       <Route path="/hos" element={<Hero />} />
