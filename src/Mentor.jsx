@@ -1,0 +1,129 @@
+import { useEffect, useRef, useState } from 'react';
+import { askAI, mdToHtml } from './ai.js';
+import { loadLexika, normalize, SUBJECTS, LEVELS } from './data.js';
+
+// A kérdéshez illő szócikkek a Követelményekből – ezekre építve válaszol az MI
+async function lexContext(question) {
+  try {
+    const lex = await loadLexika();
+    const nq = normalize(question);
+    const words = nq.split(/[^a-z0-9áéíóöőúüű]+/).filter((w) => w.length >= 4);
+    const scored = [];
+    for (const x of lex) {
+      const t = normalize(x.t || '');
+      if (!t) continue;
+      let s = 0;
+      if (t.length >= 3 && nq.includes(t)) s += 10 + t.length / 10;
+      for (const w of words) if (t.includes(w)) s += 2;
+      if (s > 0) scored.push([s, x]);
+    }
+    scored.sort((a, b) => b[0] - a[0]);
+    return scored.slice(0, 6).map(([, x]) =>
+      `• ${x.t}${x.e ? ` – ${x.e}` : ''} (${SUBJECTS[x.s] || x.s}, ${LEVELS[x.l] || x.l}${x.tk ? `, ${x.tk}` : ''}): ${x.x}`).join('\n');
+  } catch {
+    return '';
+  }
+}
+
+const STARTERS = [
+  'Mi az a hűbériség? Magyarázd el egyszerűen!',
+  'Miért szakadt három részre Magyarország?',
+  'Hogyan alakul ki a monszun?',
+  'Mi a különbség az időjárás és az éghajlat között?',
+];
+
+export default function Mentor() {
+  const [open, setOpen] = useState(false);
+  const [msgs, setMsgs] = useState([]);
+  const [input, setInput] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(null);
+  const listRef = useRef(null);
+  const inputRef = useRef(null);
+
+  const send = async (text) => {
+    const q = (text ?? input).trim();
+    if (!q || busy) return;
+    setInput('');
+    setErr(null);
+    const next = [...msgs, { role: 'user', content: q }];
+    setMsgs(next);
+    setBusy(true);
+    try {
+      const context = await lexContext(q);
+      const { answer } = await askAI({ action: 'explain', messages: next, context });
+      setMsgs([...next, { role: 'assistant', content: answer }]);
+    } catch (e) {
+      setErr(e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  // Más oldalakról is kérdezhetünk (pl. Követelmények: „Magyarázd el”)
+  useEffect(() => {
+    const onAsk = (e) => { setOpen(true); send(e.detail?.question); };
+    window.addEventListener('kortar-ask', onAsk);
+    return () => window.removeEventListener('kortar-ask', onAsk);
+  });
+
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
+  }, [msgs, busy, open]);
+  useEffect(() => { if (open) setTimeout(() => inputRef.current?.focus(), 50); }, [open]);
+
+  return (
+    <>
+      {!open && (
+        <button className="mentor-fab" onClick={() => setOpen(true)} aria-label="Mentor: kérdezz a tananyagról">
+          <span aria-hidden="true">🦉</span><b>Mentor</b>
+        </button>
+      )}
+      {open && (
+        <section className="mentor-panel" aria-label="Mentor asszisztens">
+          <header className="mentor-head">
+            <span className="mentor-ava" aria-hidden="true">🦉</span>
+            <div>
+              <b>Mentor</b>
+              <div className="small muted">Fogalmakat magyarázok történelemből és földrajzból</div>
+            </div>
+            <span className="grow" />
+            {msgs.length > 0 && <button className="icon-btn" title="Új beszélgetés" onClick={() => { setMsgs([]); setErr(null); }}>↺</button>}
+            <button className="icon-btn" onClick={() => setOpen(false)} aria-label="Bezárás">✕</button>
+          </header>
+          <div className="mentor-list" ref={listRef}>
+            {msgs.length === 0 && (
+              <div className="mentor-hello">
+                <p>Szia! Kérdezz bármit, amit nem értesz a tananyagból: egy fogalmat, egy eseményt vagy egy folyamatot. A Követelmények szócikkeire építve válaszolok.</p>
+                <div className="mentor-starters">
+                  {STARTERS.map((s) => <button key={s} className="chip" onClick={() => send(s)}>{s}</button>)}
+                </div>
+              </div>
+            )}
+            {msgs.map((m, i) => (
+              m.role === 'user'
+                ? <div key={i} className="mentor-msg me">{m.content}</div>
+                : <div key={i} className="mentor-msg bot" dangerouslySetInnerHTML={{ __html: mdToHtml(m.content) }} />
+            ))}
+            {busy && <div className="mentor-msg bot typing"><span /><span /><span /></div>}
+            {err && <div className="notice error small">{err}</div>}
+          </div>
+          <form className="mentor-input" onSubmit={(e) => { e.preventDefault(); send(); }}>
+            <textarea
+              ref={inputRef}
+              className="input"
+              rows={2}
+              value={input}
+              placeholder="Pl. Mi az a reformkor?"
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } }}
+              maxLength={1500}
+            />
+            <button className="btn btn-primary" disabled={busy || !input.trim()}>Küldés</button>
+          </form>
+          <div className="mentor-foot small muted">Az MI is tévedhet: a fontos adatokat ellenőrizd a Követelményekben.</div>
+        </section>
+      )}
+    </>
+  );
+}

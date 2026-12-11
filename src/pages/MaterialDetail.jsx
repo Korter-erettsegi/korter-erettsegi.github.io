@@ -84,7 +84,12 @@ export default function MaterialDetail() {
       </div>
       <h1>{m.title}</h1>
       {m.topic && <p className="muted">{m.topic}</p>}
-      {isTeacher && <p><Link className="btn btn-sm" to={`/tanar/szerkeszt/${m.id}`}>Szerkesztés</Link></p>}
+      {isTeacher && (
+        <p className="row gap">
+          <Link className="btn btn-sm" to={`/tanar/szerkeszt/${m.id}`}>Szerkesztés</Link>
+          <Link className="btn btn-sm btn-primary" to={`/tanar/kviz/uj?anyag=${m.id}`}>🧩 Kvíz ebből (MI)</Link>
+        </p>
+      )}
       {m.summary && <p className="lead">{m.summary}</p>}
       {m.body && (
         <article className="prose">

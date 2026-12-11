@@ -106,6 +106,13 @@ export default function Lexikon() {
                   {i.l === 'emelt' && level === 'kozos' && <span className="badge badge-sm">emelt</span>}
                 </div>
                 <div className="lex-desc">{i.x}</div>
+                <button
+                  className="lex-ask"
+                  title="A Mentor másképp, példákkal is elmagyarázza"
+                  onClick={() => window.dispatchEvent(new CustomEvent('kortar-ask', {
+                    detail: { question: `Magyarázd el másképp, egy példával: „${i.t}${i.e ? ` – ${i.e}` : ''}”` },
+                  }))}
+                >🦉 Magyarázd el</button>
               </div>
             </div>
           );

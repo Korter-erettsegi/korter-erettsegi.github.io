@@ -132,6 +132,7 @@ function Dashboard() {
 
       <div className="row gap wrap mb">
         <Link to="/tanar/uj" className="btn btn-primary">＋ Új tananyag</Link>
+        <Link to="/tanar/kvizek" className="btn">🧩 Kvízek és élő játék</Link>
         <input className="input grow" placeholder="Keresés" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
 

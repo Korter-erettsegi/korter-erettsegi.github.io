@@ -15,6 +15,13 @@ import Essays from './pages/Essays.jsx';
 const EssayDetail = lazy(() => import('./pages/EssayDetail.jsx'));
 const Teacher = lazy(() => import('./pages/Teacher.jsx'));
 const MaterialEditor = lazy(() => import('./pages/MaterialEditor.jsx'));
+const QuizList = lazy(() => import('./pages/Quizzes.jsx').then((m) => ({ default: m.QuizList })));
+const QuizEditor = lazy(() => import('./pages/Quizzes.jsx').then((m) => ({ default: m.QuizEditor })));
+const GameHost = lazy(() => import('./pages/GameHost.jsx'));
+const Tasks = lazy(() => import('./pages/Tasks.jsx'));
+const QuizTake = lazy(() => import('./pages/QuizTake.jsx'));
+const GamePlay = lazy(() => import('./pages/GamePlay.jsx'));
+const Mentor = lazy(() => import('./Mentor.jsx'));
 
 // ---------- Bejelentkezési állapot ----------
 const AuthCtx = createContext({ session: null, isTeacher: false, ready: false, student: null, setStudent: () => {} });
@@ -64,6 +71,7 @@ function AuthProvider({ children }) {
 const NAV = [
   ['/', 'Kezdőlap', true],
   ['/hos', 'Hősöm'],
+  ['/feladatok', 'Feladatok'],
   ['/tananyagok', 'Tananyagok'],
   ['/kovetelmenyek', 'Követelmények'],
   ['/porgeto', 'Pörgető'],
@@ -183,9 +191,23 @@ function AppRoutes() {
       <Route path="/tanar" element={<Teacher />} />
       <Route path="/tanar/uj" element={<MaterialEditor />} />
       <Route path="/tanar/szerkeszt/:id" element={<MaterialEditor />} />
+      <Route path="/tanar/kvizek" element={<QuizList />} />
+      <Route path="/tanar/kviz/:id" element={<QuizEditor />} />
+      <Route path="/tanar/jatek/:id" element={<GameHost />} />
+      <Route path="/feladatok" element={<Tasks />} />
+      <Route path="/feladatok/:id" element={<QuizTake />} />
+      <Route path="/jatek/:id" element={<GamePlay />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
+}
+
+// A Mentor asszisztens csak belépés után látszik, és a kivetítős játéknézetben nem
+function MentorSlot() {
+  const { isTeacher, student } = useAuth();
+  const { pathname } = useLocation();
+  if (!(isTeacher || student) || /^\/(tanar\/jatek|jatek)\//.test(pathname)) return null;
+  return <Suspense fallback={null}><Mentor /></Suspense>;
 }
 
 export default function App() {
@@ -200,6 +222,7 @@ export default function App() {
         </Suspense>
       </main>
       <Footer />
+      <MentorSlot />
       <Toasts />
       </HeroProvider>
     </AuthProvider>
