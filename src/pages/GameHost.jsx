@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { ANSWER_STYLES } from '../ai.js';
+import { QrImage, gameLink } from '../JoinLink.jsx';
 
 // Tanári kivetítő nézet az élő játékhoz
 export default function GameHost() {
@@ -95,7 +96,10 @@ export default function GameHost() {
         <div className="gh-lobby">
           <div className="gh-join">
             <div>Lépj be a <b>KorTérbe</b> ({joinUrl.replace(/^https?:\/\//, '')}), nyisd meg a <b>Feladatok</b> oldalt, és írd be:</div>
-            <div className="gh-bigpin">{game.pin}</div>
+            <div className="gh-joinrow">
+              <div className="gh-bigpin">{game.pin}</div>
+              <div className="gh-qr"><QrImage url={gameLink(game.pin)} size={170} /><span className="small">vagy olvasd be</span></div>
+            </div>
           </div>
           <div className="gh-players">
             <h2>{players.length} játékos</h2>

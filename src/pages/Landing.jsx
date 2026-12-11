@@ -1,10 +1,15 @@
 import { useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { joinClass } from '../student.js';
 import { useAuth } from '../App.jsx';
 
 export default function Landing() {
   const { setStudent } = useAuth();
-  const [code, setCode] = useState('');
+  const [params] = useSearchParams();
+  const navigate = useNavigate();
+  const linkCode = (params.get('kod') || '').toUpperCase().slice(0, 16);
+  const back = params.get('vissza'); // pl. játéklinkről érkezett, belépés után oda visszük
+  const [code, setCode] = useState(linkCode);
   const [nick, setNick] = useState('');
   const [pin, setPin] = useState('');
   const [busy, setBusy] = useState(false);
@@ -19,6 +24,8 @@ export default function Landing() {
     setBusy(true);
     try {
       setStudent(await joinClass(code, nick, pin));
+      if (back && back.startsWith('/')) navigate(back, { replace: true });
+      else if (linkCode) navigate('/', { replace: true });
     } catch (ex) {
       setErr(ex.message);
     } finally {
@@ -39,6 +46,7 @@ export default function Landing() {
 
       <form className="landing-card" onSubmit={submit}>
         <h2>Diák belépés</h2>
+        {back && <div className="notice small">Lépj be, és utána egyből a játékba viszünk. 🎮</div>}
         <label className="field-label" htmlFor="code">Osztálykód</label>
         <input
           id="code" className="input code-input" value={code} autoComplete="off" autoCapitalize="characters"
@@ -47,7 +55,7 @@ export default function Landing() {
         <label className="field-label" htmlFor="nick">Becenév</label>
         <input
           id="nick" className="input" value={nick} autoComplete="nickname" maxLength={30}
-          onChange={(e) => setNick(e.target.value)} placeholder="ne a teljes neved"
+          onChange={(e) => setNick(e.target.value)} placeholder="ne a teljes neved" autoFocus={Boolean(linkCode)}
         />
         <label className="field-label" htmlFor="pin">PIN-kód (4 számjegy)</label>
         <input

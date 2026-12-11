@@ -167,13 +167,14 @@ function NotFound() {
 
 function AppRoutes() {
   const { isTeacher, student, ready } = useAuth();
+  const loc = useLocation();
   if (!isTeacher && !student) {
     // Belépés nélkül csak a nyitólap és a tanári belépés érhető el
     return (
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/tanar/*" element={ready ? <Teacher /> : null} />
-        <Route path="*" element={ready ? <Navigate to="/" replace /> : null} />
+        <Route path="*" element={ready ? <Navigate to={`/?vissza=${encodeURIComponent(loc.pathname + loc.search)}`} replace /> : null} />
       </Routes>
     );
   }
