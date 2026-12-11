@@ -629,3 +629,77 @@ ol.gp-top { display: block; background: rgb(255 255 255 / .12); padding: 10px 18
 .progress-table th.sortable:hover { color: var(--primary); }
 .progress-table td { white-space: nowrap; }
 .lvl { display: inline-block; min-width: 2.2em; text-align: center; font-weight: 700; background: var(--accent); color: var(--accent-fg); border-radius: 99px; padding: 1px 8px; }
+
+/* ===== Karácsonyi kezdőlap (dec. 1. – jan. 6.) ===== */
+.xmas-page { position: relative; }
+.xmas-hero {
+  position: relative; overflow: hidden; grid-template-columns: 150px minmax(0, 1fr) 210px;
+  padding: 28px 30px; margin-bottom: 26px; border-radius: 22px; color: #fdf7ea;
+  background:
+    radial-gradient(ellipse at 85% 60%, rgba(255, 220, 120, .22), transparent 55%),
+    radial-gradient(ellipse at 10% 0%, rgba(200, 30, 40, .45), transparent 60%),
+    linear-gradient(135deg, #0d3b2a 0%, #12482f 45%, #5c0f16 100%);
+  box-shadow: 0 18px 40px -18px rgba(10, 40, 25, .6), inset 0 0 0 1px rgba(255, 230, 160, .18);
+}
+.xmas-hero::after { /* hóbucka az alján */
+  content: ''; position: absolute; left: -5%; right: -5%; bottom: -34px; height: 60px;
+  background: #f7f7f2; border-radius: 50%; opacity: .9; pointer-events: none;
+}
+.xmas-hero > * { position: relative; z-index: 1; }
+.xmas-hero h1 { color: #fff; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
+.xmas-hero .lead { color: #f3e9d6; }
+.xmas-hero .btn:not(.btn-primary) { background: rgba(255, 255, 255, .92); color: #12482f; border-color: transparent; }
+.xmas-hero .btn-primary { background: #c8202b; border-color: #c8202b; color: #fff; box-shadow: 0 6px 16px -6px rgba(200, 32, 43, .8); }
+.xmas-hero .btn-primary:hover { background: #a9161f; }
+.xmas-hero .hero-logo { filter: drop-shadow(0 6px 18px rgba(255, 220, 140, .35)); }
+.xmas-greet { margin: 0 0 6px; font-weight: 700; letter-spacing: .02em; color: #ffd76a; }
+.xmas-tree { width: 210px; height: auto; display: block; }
+.xmas-tree-halo { animation: xmas-halo 3.2s ease-in-out infinite; transform-origin: center; }
+.xmas-light { animation: xmas-twinkle 2.4s ease-in-out infinite; }
+.xmas-star { animation: xmas-star 2.8s ease-in-out infinite; transform-origin: 100px 30px; }
+@keyframes xmas-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes xmas-halo { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+@keyframes xmas-star { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.12) rotate(6deg); } }
+
+.xmas-snow { position: absolute; inset: 0; pointer-events: none; z-index: 0 !important; }
+.xmas-snow span {
+  position: absolute; top: -10px; border-radius: 50%; background: #fff;
+  animation-name: xmas-fall; animation-timing-function: linear; animation-iteration-count: infinite;
+}
+@keyframes xmas-fall { to { transform: translate(var(--drift), 340px); } }
+
+/* A Mikulás keze a lap jobb széléről nyúl be */
+.xmas-hand {
+  position: fixed; right: 0; top: 64px; width: 230px; z-index: 30; pointer-events: none;
+  transform-origin: 100% 20%; animation: xmas-hand-in 1.4s cubic-bezier(.2, .9, .3, 1.2) .4s both;
+  filter: drop-shadow(-6px 10px 12px rgba(0, 0, 0, .25));
+}
+.xmas-hand svg { width: 100%; height: auto; display: block; }
+.xmas-bauble { transform-origin: 88px 102px; animation: xmas-swing 3.6s ease-in-out 1.8s infinite; }
+@keyframes xmas-hand-in { from { transform: translateX(110%); } to { transform: translateX(0); } }
+@keyframes xmas-swing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+
+.xmas-page .feature { border-top: 3px solid #c8202b; }
+.xmas-page .feature:nth-child(even) { border-top-color: #1b7a46; }
+
+@media (max-width: 900px) {
+  .xmas-hero { grid-template-columns: 110px minmax(0, 1fr); }
+  .xmas-hero .xmas-tree { grid-column: 1 / -1; width: 120px; margin: 0 auto; }
+  .xmas-hand { width: 110px; top: 58px; }
+}
+@media (max-width: 640px) {
+  .xmas-hero { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; }
+  .xmas-hand { width: 84px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow, .xmas-light, .xmas-star, .xmas-tree-halo, .xmas-bauble, .xmas-hand { animation: none !important; }
+}
+.xmas-landing-top {
+  position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 18px;
+  padding: 18px 26px 26px; border-radius: 22px; margin-bottom: 14px;
+  background: radial-gradient(ellipse at 70% 60%, rgba(255, 220, 120, .25), transparent 60%), linear-gradient(135deg, #0d3b2a, #12482f 50%, #5c0f16);
+}
+.xmas-landing-top > img, .xmas-landing-top > svg { position: relative; z-index: 1; }
+.xmas-landing-top .landing-logo { margin: 0; filter: drop-shadow(0 6px 18px rgba(255, 220, 140, .35)); }
+.xmas-landing-top .xmas-tree { width: 130px; }
+.xmas-greet-land { color: #b3121c; text-align: center; }
