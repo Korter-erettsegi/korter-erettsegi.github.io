@@ -14,9 +14,9 @@ function palette() {
   const dark = document.documentElement.dataset.theme === 'dark';
   return dark
     ? { ocean: '#17263a', oceanEdge: '#0d1724', land: '#3a4250', grat: 'rgba(255,255,255,.06)', border: 'rgba(235,225,205,.55)',
-        label: '#f2ead8', halo: 'rgba(13,23,36,.85)', sel: '#ffb347', era: '#e9d9b5', extra: '#7fd1c1', polyL: 40, polyS: 32, polyA: .62, dark }
+        label: '#f2ead8', halo: 'rgba(13,23,36,.85)', sel: '#ffb347', era: '#e9d9b5', extra: '#7fd1c1', place: '#c9b6ff', polyL: 40, polyS: 32, polyA: .62, dark }
     : { ocean: '#cfe0ea', oceanEdge: '#9fbccc', land: '#e7dfcf', grat: 'rgba(30,50,80,.07)', border: 'rgba(40,40,50,.5)',
-        label: '#1c2433', halo: 'rgba(250,247,240,.85)', sel: '#b4441c', era: '#2b3e63', extra: '#1d7a6b', polyL: 74, polyS: 48, polyA: .62, dark };
+        label: '#1c2433', halo: 'rgba(250,247,240,.85)', sel: '#b4441c', era: '#2b3e63', extra: '#1d7a6b', place: '#5b3b8c', polyL: 74, polyS: 48, polyA: .62, dark };
 }
 
 function hue(s) {
@@ -94,6 +94,27 @@ export default function Globe({ features, markers, focus, focusZoom = 1, onPick,
     ctx.beginPath(); path(GRATICULE); ctx.strokeStyle = P.grat; ctx.lineWidth = 1; ctx.stroke();
     ctx.beginPath(); path(LAND); ctx.fillStyle = P.land; ctx.fill();
 
+    // jelölőfeliratok helyének lefoglalása (elsőbbséget kapnak az államnevekkel szemben)
+    const order = { place: 0, era: 1, extra: 2, sel: 3 };
+    const labelBoxes = [];
+    const placeLabel = new Set();
+    const free = (b) => !labelBoxes.some((o) => !(b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3]));
+    [...(markers || [])].sort((a, b) => order[b.kind] - order[a.kind]).forEach((mk) => {
+      // a kiválasztott és a kiemelt jelölők felirata elsőbbséget kap: ezek kerülnek először a foglalt helyek közé
+      if (!mk.label || mk.kind === 'era') return;
+      const ll = [mk.lon, mk.lat];
+      if (geoDistance(ll, [-rot.current[0], -rot.current[1]]) > Math.PI / 2 - 0.02) return;
+      const p = projection(ll);
+      if (!p) return;
+      if (mk.kind === 'place') {
+        ctx.font = '600 10.5px "Plus Jakarta Sans", system-ui, sans-serif';
+        const box = [p[0] + 5, p[1] - 7, p[0] + 9 + ctx.measureText(mk.label).width, p[1] + 7];
+        if (free(box)) { labelBoxes.push(box); placeLabel.add(mk.id); }
+        return;
+      }
+      ctx.font = mk.kind === 'sel' ? '700 12.5px "Plus Jakarta Sans", system-ui, sans-serif' : '600 11px "Plus Jakarta Sans", system-ui, sans-serif';
+      labelBoxes.push([p[0] - 8, p[1] - 8, p[0] + 12 + ctx.measureText(mk.label).width, p[1] + 8]);
+    });
     // történelmi államok
     if (meta.length) {
       meta.forEach((m, i) => {
@@ -111,7 +132,7 @@ export default function Globe({ features, markers, focus, focusZoom = 1, onPick,
       }
       // feliratok: csak magyarul ismert, elég nagy és látható területek, ütközés nélkül
       const center = [-rot.current[0], -rot.current[1]];
-      const boxes = [];
+      const boxes = labelBoxes;
       ctx.font = '600 11px "Plus Jakarta Sans", system-ui, sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       [...meta].filter((m) => m.hu).sort((a, b) => b.a - a.a).forEach((m) => {
@@ -131,7 +152,6 @@ export default function Globe({ features, markers, focus, focusZoom = 1, onPick,
 
     // jelölők
     const center = [-rot.current[0], -rot.current[1]];
-    const order = { era: 0, extra: 1, sel: 2 };
     [...(markers || [])].sort((a, b) => order[a.kind] - order[b.kind]).forEach((mk) => {
       const ll = [mk.lon, mk.lat];
       if (geoDistance(ll, center) > Math.PI / 2 - 0.02) return;
@@ -146,6 +166,17 @@ export default function Globe({ features, markers, focus, focusZoom = 1, onPick,
       } else if (mk.kind === 'extra') {
         ctx.beginPath(); ctx.arc(p[0], p[1], 5, 0, Math.PI * 2);
         ctx.fillStyle = P.extra; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#fff'; ctx.stroke();
+      } else if (mk.kind === 'place') {
+        ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = P.place; ctx.fillRect(-3, -3, 6, 6);
+        ctx.lineWidth = 1; ctx.strokeStyle = P.halo; ctx.strokeRect(-3, -3, 6, 6); ctx.restore();
+        ctx.font = '600 10.5px "Plus Jakarta Sans", system-ui, sans-serif';
+        if (placeLabel.has(mk.id)) {
+          ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+          ctx.lineWidth = 3; ctx.strokeStyle = P.halo; ctx.strokeText(mk.label, p[0] + 7, p[1]);
+          ctx.fillStyle = P.place; ctx.fillText(mk.label, p[0] + 7, p[1]);
+        }
+        return;
       } else {
         ctx.beginPath(); ctx.arc(p[0], p[1], 3.2, 0, Math.PI * 2);
         ctx.fillStyle = P.era; ctx.globalAlpha = 0.75; ctx.fill(); ctx.globalAlpha = 1;
@@ -207,7 +238,7 @@ export default function Globe({ features, markers, focus, focusZoom = 1, onPick,
     if (!ll || geoDistance(ll, [-rot.current[0], -rot.current[1]]) > Math.PI / 2) { setTip(null); return; }
     const near = (markers || []).find((mk) => {
       const p = projection([mk.lon, mk.lat]);
-      return p && Math.hypot(p[0] - x, p[1] - y) < 9 && geoDistance([mk.lon, mk.lat], [-rot.current[0], -rot.current[1]]) < Math.PI / 2;
+      return p && Math.hypot(p[0] - x, p[1] - y) < (mk.kind === 'place' ? 7 : 9) && geoDistance([mk.lon, mk.lat], [-rot.current[0], -rot.current[1]]) < Math.PI / 2;
     });
     if (near) { setTip({ x, y, text: near.title || near.label, marker: near }); return; }
     const hit = meta.find((m) => m.raw && geoContains(m.f, ll));

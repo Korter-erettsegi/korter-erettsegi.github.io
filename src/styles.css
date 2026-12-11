@@ -453,3 +453,8 @@ button.figure-card { cursor: pointer; }
 }
 .tl-ticks { overflow: hidden; }
 @media (max-width: 600px) { .tl-ticks span { font-size: .6rem; } .tl-band span { font-size: .62rem; } }
+
+.dot.place { background: #5b3b8c; border-radius: 1px; transform: rotate(45deg) scale(.8); }
+[data-theme='dark'] .dot.place { background: #c9b6ff; }
+.globe-place { border: 1px solid var(--border); border-left: 4px solid #5b3b8c; border-radius: 8px; padding: 8px 10px; margin: 8px 0; background: var(--card); }
+.globe-place p { margin: 4px 0 0; font-size: .92rem; }
