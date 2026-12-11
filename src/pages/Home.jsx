@@ -3,6 +3,7 @@ import { supabase, hasBackend } from '../supabase.js';
 import { useAsync } from '../useAsync.js';
 import { MaterialCard } from './Materials.jsx';
 import { useAuth } from '../App.jsx';
+import { useEffect, useState } from 'react';
 import { isChristmasSeason, Snow, GlowingTree, SantaHand } from '../Christmas.jsx';
 
 const FEATURES = [
@@ -31,6 +32,11 @@ export default function Home() {
   }, []);
 
   const xmas = isChristmasSeason();
+  const [challenges, setChallenges] = useState([]);
+  useEffect(() => {
+    if (!student || !supabase) return;
+    supabase.rpc('arena_my_challenges', { p_token: student.token }).then(({ data }) => setChallenges(data || []));
+  }, [student?.token]);
   return (
     <div className={`container page${xmas ? ' xmas-page' : ''}`}>
       {xmas && <SantaHand />}
@@ -52,6 +58,18 @@ export default function Home() {
         </div>
         {xmas && <GlowingTree />}
       </section>
+
+      {challenges.length > 0 && (
+        <div className="arena-challenges">
+          {challenges.map((c) => (
+            <Link key={c.id} to="/arena" className="arena-challenge">
+              <span className="arena-ch-icon">⚔️</span>
+              <span><b>{c.from}</b> kihívott az Arénában: „{c.title}”{Number(c.stake) ? ` · tét: ${c.stake} 🪙` : ''}</span>
+              <span className="btn btn-primary btn-sm">Megnézem</span>
+            </Link>
+          ))}
+        </div>
+      )}
 
       <section className="feature-grid">
         {FEATURES.map(([icon, title, text, to]) => (
