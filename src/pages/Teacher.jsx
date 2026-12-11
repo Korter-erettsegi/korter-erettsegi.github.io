@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { supabase, hasBackend } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { useAsync } from '../useAsync.js';
-import { SUBJECTS, normalize } from '../data.js';
+import { SUBJECTS, normalize, FOLDERS, folderOf, folderIcon, sortFolders, withFolderFallback } from '../data.js';
 import Classes from './Classes.jsx';
 import HeroAdmin from './HeroAdmin.jsx';
 import BulkUpload from './BulkUpload.jsx';
@@ -74,20 +74,42 @@ function SetPassword() {
 function Dashboard() {
   const { session } = useAuth();
   const [q, setQ] = useState('');
+  const [folder, setFolder] = useState('');
   const [reload, setReload] = useState(0);
+  const [noFolderCol, setNoFolderCol] = useState(false);
   const list = useAsync(async () => {
-    const { data, error } = await supabase
+    const cols = 'id,title,subject,topic,level,status,updated_at,material_files(count)';
+    const res = await withFolderFallback((withFolder) => supabase
       .from('materials')
-      .select('id,title,subject,topic,level,status,updated_at,material_files(count)')
-      .order('updated_at', { ascending: false });
-    if (error) throw error;
-    return data;
+      .select(withFolder ? `${cols},folder` : cols)
+      .order('updated_at', { ascending: false }));
+    if (res.error) throw res.error;
+    setNoFolderCol(Boolean(res.noFolderColumn));
+    return res.data;
   }, [reload]);
+
+  const folderNames = useMemo(
+    () => sortFolders([...FOLDERS.map(([n]) => n), ...(list.data || []).map(folderOf)]),
+    [list.data]
+  );
 
   const items = useMemo(() => {
     const nq = normalize(q);
-    return (list.data || []).filter((m) => !nq || normalize(`${m.title} ${m.topic}`).includes(nq));
-  }, [list.data, q]);
+    return (list.data || []).filter((m) =>
+      (!folder || folderOf(m) === folder) && (!nq || normalize(`${m.title} ${m.topic}`).includes(nq)));
+  }, [list.data, q, folder]);
+
+  // Áthelyezés másik mappába; „＋ Új mappa…” esetén nevet kér
+  const move = async (m, value) => {
+    let target = value;
+    if (value === '__new__') {
+      target = (prompt('Az új mappa neve:') || '').trim();
+      if (!target) return;
+    }
+    const { error } = await supabase.from('materials').update({ folder: target }).eq('id', m.id);
+    if (error) alert(error.message);
+    else setReload((r) => r + 1);
+  };
 
   const toggle = async (m) => {
     const status = m.status === 'published' ? 'draft' : 'published';
@@ -113,7 +135,23 @@ function Dashboard() {
         <input className="input grow" placeholder="Keresés" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
 
+      {noFolderCol && (
+        <div className="notice">
+          A mappák használatához futtasd le egyszer a <code>supabase/04_mappak.sql</code> fájlt a Supabase
+          SQL Editorban. Addig minden anyag a „Tananyagok” mappában látszik.
+        </div>
+      )}
+
       <BulkUpload onDone={() => setReload((r) => r + 1)} />
+
+      <div className="seg wrap mt">
+        <button className={!folder ? 'on' : ''} onClick={() => setFolder('')}>Minden mappa</button>
+        {folderNames.map((n) => (
+          <button key={n} className={folder === n ? 'on' : ''} onClick={() => setFolder(n)}>
+            {folderIcon(n)} {n} ({(list.data || []).filter((m) => folderOf(m) === n).length})
+          </button>
+        ))}
+      </div>
 
       {list.loading && <p className="muted">Betöltés…</p>}
       {list.error && <div className="notice error">{list.error.message}</div>}
@@ -128,12 +166,19 @@ function Dashboard() {
         <div className="table-wrap">
           <table className="table">
             <thead>
-              <tr><th>Cím</th><th>Tantárgy / témakör</th><th>Fájlok</th><th>Állapot</th><th>Frissítve</th><th></th></tr>
+              <tr><th>Cím</th><th>Mappa</th><th>Tantárgy / témakör</th><th>Fájlok</th><th>Állapot</th><th>Frissítve</th><th></th></tr>
             </thead>
             <tbody>
               {items.map((m) => (
                 <tr key={m.id}>
                   <td><Link to={`/tanar/szerkeszt/${m.id}`}><b>{m.title}</b></Link></td>
+                  <td>
+                    <select className="input input-sm" value={folderOf(m)} disabled={noFolderCol}
+                      onChange={(e) => move(m, e.target.value)} title="Áthelyezés másik mappába">
+                      {folderNames.map((n) => <option key={n} value={n}>{n}</option>)}
+                      <option value="__new__">＋ Új mappa…</option>
+                    </select>
+                  </td>
                   <td className="small">{SUBJECTS[m.subject]}{m.topic ? ` · ${m.topic}` : ''}</td>
                   <td>{m.material_files?.[0]?.count ?? 0}</td>
                   <td>

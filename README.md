@@ -44,6 +44,12 @@ létrehozhatod az osztályokat; mindegyik kap egy belépési kódot a diákoknak
 **SQL Editor**-ban futtasd le a `supabase/03_hosok.sql` fájlt. Ettől kezdve a diákok
 osztálykód + becenév + 4 jegyű PIN-nel lépnek be, és hőst választhatnak.
 
+### 1d. Mappák a tananyagokhoz
+**SQL Editor**-ban futtasd le a `supabase/04_mappak.sql` fájlt. Ezután minden tananyag egy mappába
+kerül (alapból: Tananyagok, Magyarázó lapok, Illusztrált tanulólapok, Feladatlapok; új mappa is
+felvehető). A régi anyagok a „Tananyagok” mappába kerülnek; a tanári felület táblázatában
+soronként áthelyezhetők.
+
 ### 2. Kulcsok
 A `src/config.js` fájlban: `SUPABASE_URL` és `SUPABASE_ANON_KEY` (Project Settings → API Keys,
 *publishable / anon* kulcs). Ezek nyilvánosak. A *secret / service_role* kulcs soha ne kerüljön ide.

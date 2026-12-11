@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { supabase, fileUrl } from '../supabase.js';
 import { useAsync } from '../useAsync.js';
-import { SUBJECTS, LEVELS } from '../data.js';
+import { SUBJECTS, LEVELS, folderOf, folderIcon } from '../data.js';
 import { useAuth } from '../App.jsx';
 
 export function fileKind(f) {
@@ -76,7 +76,7 @@ export default function MaterialDetail() {
 
   return (
     <div className="container page narrow">
-      <p><Link to="/tananyagok">← Tananyagok</Link></p>
+      <p><Link to="/tananyagok">← Tananyagok</Link> / <Link to={`/tananyagok?mappa=${encodeURIComponent(folderOf(m))}`}>{folderIcon(folderOf(m))} {folderOf(m)}</Link></p>
       <div className="badges">
         <span className={`badge subj-${m.subject}`}>{SUBJECTS[m.subject]}</span>
         {m.level !== 'kozos' && <span className="badge">{LEVELS[m.level]}</span>}
