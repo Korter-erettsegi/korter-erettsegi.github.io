@@ -22,6 +22,7 @@ const Tasks = lazy(() => import('./pages/Tasks.jsx'));
 const QuizTake = lazy(() => import('./pages/QuizTake.jsx'));
 const GamePlay = lazy(() => import('./pages/GamePlay.jsx'));
 const Mentor = lazy(() => import('./Mentor.jsx'));
+const Progress = lazy(() => import('./pages/Progress.jsx'));
 
 // ---------- Bejelentkezési állapot ----------
 const AuthCtx = createContext({ session: null, isTeacher: false, ready: false, student: null, setStudent: () => {} });
@@ -58,6 +59,16 @@ function AuthProvider({ children }) {
     });
     return () => sub.subscription.unsubscribe();
   }, []);
+
+  // Tanulási idő: percenként „itt vagyok” jelzés, amíg a diák előtt nyitva van az oldal
+  useEffect(() => {
+    if (!student?.token || !supabase) return undefined;
+    const ping = () => {
+      if (document.visibilityState === 'visible') supabase.rpc('student_ping', { p_token: student.token }).then(() => {}, () => {});
+    };
+    const t = setInterval(ping, 60000);
+    return () => clearInterval(t);
+  }, [student?.token]);
 
   const logoutStudent = () => { clearStudent(); setStudent(null); };
   return (
@@ -193,6 +204,7 @@ function AppRoutes() {
       <Route path="/tanar/uj" element={<MaterialEditor />} />
       <Route path="/tanar/szerkeszt/:id" element={<MaterialEditor />} />
       <Route path="/tanar/kvizek" element={<QuizList />} />
+      <Route path="/tanar/diakok" element={<Progress />} />
       <Route path="/tanar/kviz/:id" element={<QuizEditor />} />
       <Route path="/tanar/jatek/:id" element={<GameHost />} />
       <Route path="/feladatok" element={<Tasks />} />

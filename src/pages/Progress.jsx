@@ -1,0 +1,160 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { supabase } from '../supabase.js';
+import { useAuth } from '../App.jsx';
+import { useAsync } from '../useAsync.js';
+
+// Másodperc → „1 ó 25 p” / „12 p”
+export function fmtTime(sec) {
+  const m = Math.round((sec || 0) / 60);
+  if (m < 1) return '–';
+  const h = Math.floor(m / 60);
+  return h ? (m % 60 ? `${h} ó ${m % 60} p` : `${h} ó`) : `${m} p`;
+}
+function ago(ts) {
+  if (!ts) return '–';
+  const d = (Date.now() - new Date(ts)) / 86400000;
+  if (d < 1 / 24) return 'most';
+  if (d < 1) return `${Math.floor(d * 24)} órája`;
+  if (d < 2) return 'tegnap';
+  return `${Math.floor(d)} napja`;
+}
+
+const COLS = [
+  ['nickname', 'Diák', (r) => r.nickname],
+  ['level', 'Szint', (r) => r.level ?? -1],
+  ['xp', 'XP', (r) => r.xp ?? -1],
+  ['coins', 'Arany', (r) => r.coins ?? -1],
+  ['total_correct', 'Helyes válasz', (r) => r.total_correct ?? -1],
+  ['streak', 'Sorozat', (r) => r.streak ?? -1],
+  ['quiz_pct', 'Tesztek', (r) => r.quiz_pct ?? -1],
+  ['games', 'Élő játék', (r) => r.games ?? 0],
+  ['today_seconds', 'Ma', (r) => r.today_seconds],
+  ['week_seconds', 'E héten', (r) => r.week_seconds],
+  ['active_seconds', 'Összes idő', (r) => r.active_seconds],
+  ['last_seen', 'Utoljára', (r) => new Date(r.last_seen || 0).getTime()],
+];
+
+export default function Progress() {
+  const { isTeacher } = useAuth();
+  const [cls, setCls] = useState('');
+  const [sort, setSort] = useState(['level', -1]);
+
+  const classes = useAsync(async () => {
+    if (!isTeacher) return [];
+    const { data } = await supabase.from('classes').select('id,name').order('name');
+    return data || [];
+  }, [isTeacher]);
+  useEffect(() => { if (!cls && classes.data?.length) setCls(classes.data[0].id); }, [classes.data]);
+
+  const rows = useAsync(async () => {
+    if (!cls) return [];
+    const { data, error } = await supabase.rpc('teacher_progress', { p_class: cls });
+    if (error) throw new Error(/does not exist|Could not find/i.test(error.message)
+      ? 'Futtasd le a supabase/06_aktivitas.sql fájlt a Supabase SQL Editorban.' : error.message);
+    return data || [];
+  }, [cls]);
+
+  const sorted = useMemo(() => {
+    const col = COLS.find(([k]) => k === sort[0]);
+    return [...(rows.data || [])].sort((a, b) => {
+      const x = col[2](a), y = col[2](b);
+      return (typeof x === 'string' ? x.localeCompare(y, 'hu') : x - y) * sort[1];
+    });
+  }, [rows.data, sort]);
+
+  const sum = useMemo(() => {
+    const r = rows.data || [];
+    const withHero = r.filter((x) => x.level != null);
+    const quiz = r.filter((x) => x.quiz_pct != null);
+    return {
+      n: r.length,
+      activeToday: r.filter((x) => x.today_seconds > 0).length,
+      activeWeek: r.filter((x) => x.week_seconds > 0).length,
+      avgLevel: withHero.length ? (withHero.reduce((s, x) => s + x.level, 0) / withHero.length).toFixed(1) : '–',
+      weekTime: r.reduce((s, x) => s + (x.week_seconds || 0), 0),
+      quizAvg: quiz.length ? Math.round(quiz.reduce((s, x) => s + Number(x.quiz_pct), 0) / quiz.length) : null,
+    };
+  }, [rows.data]);
+
+  const exportCsv = () => {
+    const name = classes.data?.find((c) => c.id === cls)?.name || 'osztaly';
+    const head = ['Becenév', 'Hős szintje', 'XP', 'Arany', 'Összes helyes válasz', 'Napi sorozat', 'Tesztek száma', 'Tesztek átlaga (%)',
+      'Élő játékok', 'Legjobb játék', 'Ma (perc)', 'E héten (perc)', 'Összes idő (perc)', 'Belépések', 'Utoljára'];
+    const lines = sorted.map((r) => [r.nickname, r.level ?? '', r.xp ?? '', r.coins ?? '', r.total_correct ?? '', r.streak ?? '',
+      r.quiz_count, r.quiz_pct ?? '', r.games, r.best_game ?? '', Math.round(r.today_seconds / 60), Math.round(r.week_seconds / 60),
+      Math.round(r.active_seconds / 60), r.visits, r.last_seen ? new Date(r.last_seen).toLocaleString('hu-HU') : '']);
+    const csv = '﻿' + [head, ...lines].map((l) => l.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = `KorTer eredmenyek ${name}.csv`;
+    a.click();
+  };
+
+  if (!isTeacher) return <div className="container page"><p>Csak tanári belépéssel. <Link to="/tanar">Belépés</Link></p></div>;
+
+  return (
+    <div className="container page">
+      <p><Link to="/tanar">← Tanári felület</Link></p>
+      <div className="row space center-v wrap gap">
+        <h1>Diákok eredményei</h1>
+        <div className="row gap wrap">
+          <div className="seg">
+            {(classes.data || []).map((c) => (
+              <button key={c.id} className={cls === c.id ? 'on' : ''} onClick={() => setCls(c.id)}>{c.name}</button>
+            ))}
+          </div>
+          <button className="btn" onClick={exportCsv} disabled={!sorted.length}>⬇ Excel (CSV)</button>
+        </div>
+      </div>
+
+      {rows.error && <div className="notice error">{rows.error.message}</div>}
+
+      <div className="stat-row">
+        <div className="stat"><b>{sum.n}</b><span>diák</span></div>
+        <div className="stat"><b>{sum.activeToday}</b><span>tanult ma</span></div>
+        <div className="stat"><b>{sum.activeWeek}</b><span>tanult e héten</span></div>
+        <div className="stat"><b>{fmtTime(sum.weekTime)}</b><span>közös idő e héten</span></div>
+        <div className="stat"><b>{sum.avgLevel}</b><span>átlagos hősszint</span></div>
+        <div className="stat"><b>{sum.quizAvg != null ? `${sum.quizAvg}%` : '–'}</b><span>tesztek átlaga</span></div>
+      </div>
+
+      <div className="table-wrap">
+        <table className="table progress-table">
+          <thead>
+            <tr>
+              {COLS.map(([k, label]) => (
+                <th key={k} className="sortable" onClick={() => setSort([k, sort[0] === k ? -sort[1] : k === 'nickname' ? 1 : -1])}>
+                  {label}{sort[0] === k ? (sort[1] > 0 ? ' ▲' : ' ▼') : ''}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {sorted.map((r) => (
+              <tr key={r.id} className={r.dead ? 'muted' : ''}>
+                <td><b>{r.nickname}</b>{r.hero_name && <div className="muted small">{r.dead ? '💀 ' : ''}{r.hero_name}</div>}</td>
+                <td>{r.level != null ? <span className="lvl">{r.level}.</span> : <span className="muted small">nincs hős</span>}</td>
+                <td>{r.xp ?? '–'}</td>
+                <td>{r.coins != null ? `🪙 ${r.coins}` : '–'}</td>
+                <td>{r.total_correct ?? '–'}</td>
+                <td>{r.streak ? `🔥 ${r.streak}` : '–'}</td>
+                <td>{r.quiz_count ? <><b>{r.quiz_pct}%</b> <span className="muted small">({r.quiz_count})</span></> : '–'}</td>
+                <td>{r.games ? <>{r.games}× <span className="muted small">max {r.best_game}</span></> : '–'}</td>
+                <td>{fmtTime(r.today_seconds)}</td>
+                <td>{fmtTime(r.week_seconds)}</td>
+                <td>{fmtTime(r.active_seconds)}</td>
+                <td className="small">{ago(r.last_seen)}<div className="muted">{r.visits} belépés</div></td>
+              </tr>
+            ))}
+            {rows.data && !sorted.length && <tr><td colSpan={COLS.length} className="muted">Ebben az osztályban még nincs diák.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+      <p className="muted small">
+        A tanulási időt a KorTér mostantól méri: percenként számol, amíg a diák előtt nyitva van az oldal (a háttérben hagyott lap nem számít).
+        A korábbi napokra ezért még nincs adat. Az oszlopfejlécre kattintva rendezheted a táblázatot.
+      </p>
+    </div>
+  );
+}
