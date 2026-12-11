@@ -790,3 +790,31 @@ end $$;
 grant execute on function public.lexikon_count() to anon, authenticated;
 revoke all on function public.lexikon_import(jsonb) from public, anon;
 grant execute on function public.lexikon_import(jsonb) to authenticated;
+
+-- Tanár: egy diák birodalmának megtekintése, és az osztály listája tagazonosítóval
+create or replace function public.empire_view(p_member uuid) returns json
+language plpgsql security definer set search_path = public as $$
+declare e public.empires%rowtype; a public.avatars%rowtype;
+begin
+  if not public.is_teacher() then raise exception 'Nincs jogosultság.'; end if;
+  select * into e from public.empires where member_id = p_member;
+  if not found then raise exception 'Ennek a diáknak még nincs birodalma.'; end if;
+  select * into a from public.avatars where member_id = p_member;
+  return public._empire_json(e, a);
+end $$;
+
+create or replace function public.empire_class_t(p_class uuid) returns json
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_teacher() then raise exception 'Nincs jogosultság.'; end if;
+  return coalesce((select json_agg(r order by r.era desc, r.score desc) from (
+    select cm.id as member_id, cm.nickname, e.name, e.role, e.era, e.provinces, jsonb_array_length(e.buildings) as buildings,
+           (select coalesce(max((c->>'level')::int), 1) from jsonb_array_elements(e.castles) c) as castle_max,
+           (select coalesce(sum((c->>'level')::int), 0) from jsonb_array_elements(e.castles) c) as castle_levels,
+           jsonb_array_length(e.castles) as castles, a.coins, a.total_correct,
+           e.era * 100 + jsonb_array_length(e.buildings) * 10 + e.provinces * 25 as score
+      from public.empires e join public.class_members cm on cm.id = e.member_id
+      left join public.avatars a on a.member_id = e.member_id
+     where cm.class_id = p_class) r), '[]'::json);
+end $$;
+grant execute on function public.empire_view(uuid), public.empire_class_t(uuid) to authenticated;

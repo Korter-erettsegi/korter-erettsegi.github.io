@@ -32,8 +32,23 @@ const STARTERS = [
   'Mi a különbség az időjárás és az éghajlat között?',
 ];
 
+const ICONS = ['🦉', '🧙', '🤖', '🦊', '🐉', '👑', '📜', '🌍'];
+function loadPersona() {
+  try { return { name: 'Mentor', icon: '🦉', ...JSON.parse(localStorage.getItem('kortar-mentor') || '{}') }; }
+  catch { return { name: 'Mentor', icon: '🦉' }; }
+}
+
 export default function Mentor() {
   const [open, setOpen] = useState(false);
+  const [persona, setPersona] = useState(loadPersona);
+  const [naming, setNaming] = useState(false);
+  const [draft, setDraft] = useState(persona);
+  const savePersona = () => {
+    const p = { name: (draft.name || '').trim().slice(0, 24) || 'Mentor', icon: draft.icon || '🦉' };
+    setPersona(p);
+    try { localStorage.setItem('kortar-mentor', JSON.stringify(p)); } catch { /* nincs tárhely */ }
+    setNaming(false);
+  };
   const [msgs, setMsgs] = useState([]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
@@ -51,7 +66,7 @@ export default function Mentor() {
     setBusy(true);
     try {
       const context = await lexContext(q);
-      const { answer } = await askAI({ action: 'explain', messages: next, context });
+      const { answer } = await askAI({ action: 'explain', messages: next, context, mentor_name: persona.name });
       setMsgs([...next, { role: 'assistant', content: answer }]);
     } catch (e) {
       setErr(e.message);
@@ -75,22 +90,33 @@ export default function Mentor() {
   return (
     <>
       {!open && (
-        <button className="mentor-fab" onClick={() => setOpen(true)} aria-label="Mentor: kérdezz a tananyagról">
-          <span aria-hidden="true">🦉</span><b>Mentor</b>
+        <button className="mentor-fab" onClick={() => setOpen(true)} aria-label={`${persona.name}: kérdezz a tananyagról`}>
+          <span aria-hidden="true">{persona.icon}</span><b>{persona.name}</b>
         </button>
       )}
       {open && (
         <section className="mentor-panel" aria-label="Mentor asszisztens">
           <header className="mentor-head">
-            <span className="mentor-ava" aria-hidden="true">🦉</span>
+            <span className="mentor-ava" aria-hidden="true">{persona.icon}</span>
             <div>
-              <b>Mentor</b>
+              <b>{persona.name}</b>
               <div className="small muted">Fogalmakat magyarázok történelemből és földrajzból</div>
             </div>
             <span className="grow" />
+            <button className="icon-btn" title="Nevet adok a segítőmnek" onClick={() => { setDraft(persona); setNaming((x) => !x); }}>✏️</button>
             {msgs.length > 0 && <button className="icon-btn" title="Új beszélgetés" onClick={() => { setMsgs([]); setErr(null); }}>↺</button>}
             <button className="icon-btn" onClick={() => setOpen(false)} aria-label="Bezárás">✕</button>
           </header>
+          {naming && (
+            <form className="mentor-name" onSubmit={(e) => { e.preventDefault(); savePersona(); }}>
+              <label className="field-label">Hogy hívják a segítődet?</label>
+              <input className="input" value={draft.name} maxLength={24} autoFocus onChange={(e) => setDraft({ ...draft, name: e.target.value })} placeholder="Pl. Bölcs Bagoly, Clio, Herodotosz" />
+              <div className="mentor-icons">
+                {ICONS.map((ic) => <button type="button" key={ic} className={`chip${draft.icon === ic ? ' active' : ''}`} onClick={() => setDraft({ ...draft, icon: ic })}>{ic}</button>)}
+              </div>
+              <div className="row gap"><button className="btn btn-primary btn-sm">Mentés</button><button type="button" className="btn btn-sm" onClick={() => setNaming(false)}>Mégse</button></div>
+            </form>
+          )}
           <div className="mentor-list" ref={listRef}>
             {msgs.length === 0 && (
               <div className="mentor-hello">

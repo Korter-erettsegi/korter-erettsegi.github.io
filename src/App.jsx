@@ -23,6 +23,9 @@ const QuizTake = lazy(() => import('./pages/QuizTake.jsx'));
 const GamePlay = lazy(() => import('./pages/GamePlay.jsx'));
 const Mentor = lazy(() => import('./Mentor.jsx'));
 const Progress = lazy(() => import('./pages/Progress.jsx'));
+const SourceList = lazy(() => import('./pages/Sources.jsx').then((m) => ({ default: m.SourceList })));
+const SourceView = lazy(() => import('./pages/Sources.jsx').then((m) => ({ default: m.SourceView })));
+const SourceEditor = lazy(() => import('./pages/Sources.jsx').then((m) => ({ default: m.SourceEditor })));
 const Empire = lazy(() => import('./pages/Empire.jsx'));
 const ArenaList = lazy(() => import('./pages/Arena.jsx').then((m) => ({ default: m.ArenaList })));
 const ArenaGame = lazy(() => import('./pages/Arena.jsx').then((m) => ({ default: m.ArenaGame })));
@@ -88,6 +91,7 @@ const NAV = [
   ['/arena', 'Aréna'],
   ['/feladatok', 'Feladatok'],
   ['/tananyagok', 'Tananyagok'],
+  ['/forrasok', 'Források'],
   ['/kovetelmenyek', 'Követelmények'],
   ['/porgeto', 'Pörgető'],
   ['/foldgomb', 'Földgömb'],
@@ -205,6 +209,9 @@ function AppRoutes() {
       <Route path="/esszemuhely/:id" element={<EssayDetail />} />
       <Route path="/hos" element={<Hero />} />
       <Route path="/birodalom" element={<Empire />} />
+      <Route path="/forrasok" element={<SourceList />} />
+      <Route path="/forrasok/:id" element={<SourceView />} />
+      <Route path="/tanar/forras/:id" element={<SourceEditor />} />
       <Route path="/arena" element={<ArenaList />} />
       <Route path="/arena/:id" element={<ArenaGame />} />
       <Route path="/tanar" element={<Teacher />} />

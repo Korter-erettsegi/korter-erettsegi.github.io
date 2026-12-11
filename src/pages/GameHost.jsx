@@ -114,6 +114,7 @@ export default function GameHost() {
 
       {(game.state === 'question' || game.state === 'reveal') && q && (
         <div className="gh-question">
+          {q.img && <img className="q-figure gh-figure" src={q.img} alt="Ábra a kérdéshez" />}
           <h1 className="gh-q">{q.q}</h1>
           <div className="gh-mid">
             {game.state === 'question' ? (

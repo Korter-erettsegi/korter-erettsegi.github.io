@@ -10,6 +10,7 @@ const FEATURES = [
   ['📖', 'Követelmények', 'Több mint 3000 fogalom, évszám, személy és topográfiai név rövid magyarázattal.', '/kovetelmenyek'],
   ['🎯', 'Pörgető', 'Gyors kvízjáték a követelmények lexikáiból, kategóriánként és témakörönként.', '/porgeto'],
   ['🌍', 'Időutazó földgömb', 'Forgatható gömb idősávval: a történelem évszámai és a földtörténet eseményei a helyükön.', '/foldgomb'],
+  ['📜', 'Forráselemző', 'Korábbi érettségik és órák forrásai nyílt kérdésekkel; az MI a javítókulcs alapján pontoz.', '/forrasok'],
   ['🏰', 'Birodalom', 'Hősöd birodalmat épít a folyamvölgyi falutól az ipari városig: várak, épületek, alattvalók.', '/birodalom'],
   ['⚔️', 'Aréna', 'Területfoglaló kvízcsata a Kárpát-medence térképén, aranytéttel. A győztes új tartományt kap.', '/arena'],
   ['✍️', 'Esszéműhely', '120 esszéfeladat forrásokkal, szószedettel, javítókulccsal és jelölt mintaesszével.', '/esszemuhely'],

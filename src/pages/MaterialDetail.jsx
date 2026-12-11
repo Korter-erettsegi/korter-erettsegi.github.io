@@ -88,6 +88,8 @@ export default function MaterialDetail() {
         <p className="row gap">
           <Link className="btn btn-sm" to={`/tanar/szerkeszt/${m.id}`}>Szerkesztés</Link>
           <Link className="btn btn-sm btn-primary" to={`/tanar/kviz/uj?anyag=${m.id}`}>🧩 Kvíz ebből (MI)</Link>
+          <Link className="btn btn-sm" to={`/tanar/kviz/uj?anyag=${m.id}&tipus=abra`}>🖼️ Ábraelemzés ebből</Link>
+          <Link className="btn btn-sm" to={`/tanar/forras/uj?anyag=${m.id}`}>📝 Kérdéssor ebből</Link>
         </p>
       )}
       {m.summary && <p className="lead">{m.summary}</p>}
