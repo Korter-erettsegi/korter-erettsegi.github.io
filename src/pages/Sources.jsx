@@ -11,6 +11,8 @@ import { toast } from '../hero.jsx';
 import Highlighter from '../Highlighter.jsx';
 import { UNIVERSAL, HUNGARIAN } from '../studyEras.js';
 
+const yl = (y) => (y == null ? '' : y < 0 ? `Kr. e. ${-y}` : `${y}`);
+const yrs = (s) => (s.year_from == null ? '' : s.year_to && s.year_to !== s.year_from ? `${yl(s.year_from)}–${yl(s.year_to)}` : yl(s.year_from));
 const ERAS = ['1. Az ókor', '2. A középkor', '3. A kora újkor', '4. Az újkor', '5. A világháborúk kora', '6. A hidegháború kora', '7. A jelenkor'];
 
 function SourceBody({ src }) {
@@ -47,8 +49,11 @@ export function SourceList() {
   const [subject, setSubject] = useState('');
   const [era, setEra] = useState('');
   const [band, setBand] = useState(null); // {scope, name, from, to}
+  const [q, setQ] = useState('');
+  const [limit, setLimit] = useState(60);
+  useEffect(() => { setLimit(60); }, [band, q, era, subject]);
   const list = useAsync(async () => {
-    let { data, error } = await supabase.from('sources').select('id,title,subject,topic,exam,level,questions,published,images,year_from,year_to,scope').order('exam', { ascending: true });
+    let { data, error } = await supabase.from('sources').select('id,title,subject,topic,exam,level,questions,published,images,year_from,year_to,scope').order('year_from', { ascending: true, nullsFirst: true }).limit(5000);
     if (error && /year_from|scope/.test(error.message)) ({ data, error } = await supabase.from('sources').select('id,title,subject,topic,exam,level,questions,published,images').order('created_at', { ascending: false }));
     if (error) throw error;
     return data || [];
@@ -59,7 +64,8 @@ export function SourceList() {
     return data || {};
   }, [student?.token]);
   const inBand = (s) => !band || (s.year_from != null && (!s.scope || s.scope === band.scope || s.scope === 'vegyes') && s.year_from <= band.to && (s.year_to ?? s.year_from) >= band.from);
-  const shown = (list.data || []).filter((s) => (!subject || s.subject === subject) && (!era || s.topic === era) && inBand(s) && (s.published || isTeacher));
+  const qq = q.trim().toLowerCase();
+  const shown = (list.data || []).filter((s) => (!subject || s.subject === subject) && (!era || s.topic === era) && inBand(s) && (s.published || isTeacher) && (!qq || s.title.toLowerCase().includes(qq)));
   const count = (scope, b) => (list.data || []).filter((s) => (s.published || isTeacher) && s.year_from != null && (!s.scope || s.scope === scope || s.scope === 'vegyes') && s.year_from <= b.to && (s.year_to ?? s.year_from) >= b.from).length;
 
   return (
@@ -70,7 +76,7 @@ export function SourceList() {
           <h1>Fejtsd meg a forrásokat!</h1>
           <p className="lead">Korábbi érettségik forrásai és órai források: olvasd el, nézd meg a képet vagy a térképet, és válaszolj a kérdésekre. Az MI a javítókulcs alapján pontoz és visszajelez.</p>
         </div>
-        {isTeacher && <Link className="btn btn-primary" to="/tanar/forras/uj">＋ Új forrás</Link>}
+        {isTeacher && <div className="row gap wrap"><Link className="btn btn-primary" to="/tanar/forras/uj">＋ Új forrás</Link><Link className="btn" to="/tanar/forras-import">📥 Gyűjtemény importálása</Link></div>}
       </section>
       <section className="panel src-lanes">
         <h3 className="m0">🧭 Válassz korszakot az idővonalon</h3>
@@ -95,18 +101,20 @@ export function SourceList() {
           <option value="">Minden korszak</option>
           {ERAS.map((e) => <option key={e}>{e}</option>)}
         </select>
+        <input className="input grow" placeholder="🔎 Keresés a címekben (pl. Hammurapi, jobbágy, 1848)" value={q} onChange={(e) => setQ(e.target.value)} />
+        <span className="small muted center-v">{shown.length} forrás</span>
       </div>
       {list.error && <p className="error">{/relation|does not exist/i.test(String(list.error.message)) ? 'A Forráselemző még nincs bekapcsolva (09_forrasok.sql).' : String(list.error.message)}</p>}
       {list.data && shown.length === 0 && <p className="muted">Még nincs forrás. {isTeacher ? 'Tölts fel egyet a „＋ Új forrás” gombbal!' : 'A tanárod hamarosan feltölt néhányat.'}</p>}
       <div className="card-grid">
-        {shown.map((s) => {
+        {shown.slice(0, limit).map((s) => {
           const best = scores.data?.[s.id];
           const pts = (s.questions || []).reduce((a, q) => a + (Number(q.points) || 1), 0);
           return (
             <Link key={s.id} to={`/forrasok/${s.id}`} className="card src-card">
               {s.images?.[0] && <img className="src-thumb" src={publicUrl(s.images[0].path)} alt="" />}
               <h3>{s.title}</h3>
-              <p className="small muted">{SUBJECTS[s.subject]}{s.topic ? ` · ${s.topic}` : ''}{s.exam ? ` · ${s.exam}` : ''}</p>
+              <p className="small muted">{s.scope === 'magyar' ? '🇭🇺 ' : s.scope === 'egyetemes' ? '🌍 ' : ''}{yrs(s) || SUBJECTS[s.subject]}{s.topic ? ` · ${s.topic}` : ''}{s.exam ? ` · ${s.exam}` : ''}</p>
               <p className="small">{(s.questions || []).length} kérdés · {pts} pont {s.level === 'emelt' ? '· emelt' : ''}
                 {!s.published && <span className="badge">vázlat</span>}
                 {best != null && <span className={`badge ${best >= 60 ? 'badge-running' : 'badge-lobby'}`}>legjobb: {best}%</span>}</p>
@@ -114,6 +122,7 @@ export function SourceList() {
           );
         })}
       </div>
+      {shown.length > limit && <p className="center mt"><button className="btn" onClick={() => setLimit(limit + 60)}>Továbbiak ({shown.length - limit})</button></p>}
     </div>
   );
 }
@@ -161,7 +170,8 @@ export function SourceView() {
     <div className="container page src-page">
       <p className="row space wrap"><Link to="/forrasok">← Források</Link>{isTeacher && <Link className="btn btn-sm" to={`/tanar/forras/${s.id}`}>Szerkesztés és eredmények</Link>}</p>
       <h1>{s.title}</h1>
-      <p className="muted small">{SUBJECTS[s.subject]}{s.topic ? ` · ${s.topic}` : ''}{s.exam ? ` · ${s.exam}` : ''} · {total} pont</p>
+      <p className="muted small">{SUBJECTS[s.subject]}{s.topic ? ` · ${s.topic}` : ''}{s.exam ? ` · ${s.exam}` : ''}{yrs(s) ? ` · ${yrs(s)}` : ''} · {total} pont</p>
+      {s.origin && <p className="small muted">Forrás: {s.origin}</p>}
 
       {res && (
         <div className="panel src-result">
