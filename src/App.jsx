@@ -139,13 +139,14 @@ function Header() {
             {NAV.map(([to, label, end]) => (
               <NavLink key={to} to={to} end={end}>{label}</NavLink>
             ))}
+            <InstallButton className="nav-logout nav-install" />
             {student && !isTeacher && (
               <button className="nav-logout" onClick={logoutStudent}>Kilépés ({student.nickname})</button>
             )}
           </nav>
         )}
         <div className="topbar-actions">
-          <InstallButton className="btn btn-sm btn-ghost install-top" />
+          <InstallButton className="btn btn-sm install-top" />
           <button className="icon-btn" onClick={() => setDark(!dark)} title="Világos / sötét mód" aria-label="Világos / sötét mód">
             {dark ? '☀' : '☾'}
           </button>
