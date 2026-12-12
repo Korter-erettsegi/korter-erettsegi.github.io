@@ -7,6 +7,7 @@ import { useAuth } from '../App.jsx';
 import { askAI } from '../ai.js';
 import { toast } from '../hero.jsx';
 import { publicUrl } from '../upload.js';
+import { kindOf, sourcesFor } from '../sourceKinds.js';
 
 const THEMES = {
   korter: { name: 'KorTér (zöld–arany)', bg: 'F6EFDC', head: '1F3A33', accent: 'C9A04A', text: '2B2116', soft: 'EDE3C8' },
@@ -30,6 +31,17 @@ export function fromChapter(ch, meta, matTitle, opt) {
   if (opt.places && ch.places?.length) chunk(ch.places, 6).forEach((d, i) => S.push({ type: 'pairs', title: i ? 'Helyszínek (folyt.)' : 'Helyszínek', head: ['Hol?', 'Mi köthető hozzá?'], rows: d.map((x) => [x.n, x.x]) }));
   if (opt.concepts && ch.concepts?.length) chunk(ch.concepts, 6).forEach((d, i) => S.push({ type: 'pairs', title: i ? 'Fogalmak (folyt.)' : 'Fogalmak', head: ['Fogalom', 'Jelentése'], rows: d.map((x) => [x.t, x.x]) }));
   if (opt.images && opt.imgs?.length) opt.imgs.slice(0, 12).forEach((im, i) => S.push({ type: 'image', title: im.caption || `Kép ${i + 1}.`, url: im.url }));
+  if (opt.sources && opt.srcs?.length) {
+    // képi források és ábrák előre, utána a szöveges források
+    const pick = [...opt.srcs].sort((a, b) => (kindOf(a) === 'szoveg') - (kindOf(b) === 'szoveg')).slice(0, opt.srcN);
+    pick.forEach((x) => {
+      const lines = String(x.body || '').split('\n').map((l) => l.trim()).filter(Boolean);
+      const cite = lines.filter((l) => /^\(.*\)$/.test(l)).pop() || '';
+      const text = lines.filter((l) => l !== cite).join('\n');
+      S.push({ type: 'source', kind: kindOf(x), title: x.title, text: text.length > 650 ? `${text.slice(0, 640)} […]` : text, cite, url: x.images?.[0] ? publicUrl(x.images[0].path) : null,
+        notes: (x.questions || []).map((q) => `${q.q} (${q.points || 1} p)`).join('\n') });
+    });
+  }
   if (opt.quiz && ch.quiz?.length) ch.quiz.slice(0, opt.quizN).forEach((q, i) => S.push({ type: 'quiz', title: `Kvíz ${i + 1}.`, q: q.q, o: q.o || [], c: q.c, e: q.e }));
   S.push({ type: 'end', title: 'Összefoglalás', items: (ch.outline || []).map((o) => o.h).slice(0, 7) });
   return S;
@@ -84,6 +96,18 @@ export async function makePptx(slides, th, fileName) {
       const rows = [d.head.map((h) => ({ text: h, options: { bold: true, color: 'FFFFFF', fill: { color: th.head } } })),
         ...d.rows.map((r, i) => r.map((c, j) => ({ text: cut(c, j ? 220 : 80), options: { bold: j === 0, fill: { color: i % 2 ? th.bg : th.soft } } })))];
       s.addTable(rows, { x: 0.6, y: 1.5, w: 12.1, colW: [3.6, 8.5], fontFace: F, fontSize: d.rows.length > 6 ? 16 : 19, color: th.text, border: { type: 'solid', color: th.accent, pt: 0.75 }, valign: 'middle', autoPage: false });
+    } else if (d.type === 'source') {
+      const kick = { kep: 'KÉPI FORRÁS', abra: 'ÁBRAELEMZÉS', szoveg: 'SZÖVEGES FORRÁS' }[d.kind] || 'FORRÁS';
+      s.addText(kick, { x: 0.8, y: 1.35, w: 6, h: 0.4, fontFace: F, fontSize: 13, bold: true, color: th.accent, charSpacing: 2 });
+      if (d.url) {
+        s.addImage({ path: d.url, x: 0.8, y: 1.85, w: 6.6, h: 5.0, sizing: { type: 'contain', w: 6.6, h: 5.0 } });
+        s.addText(d.text.slice(0, 380), { x: 7.7, y: 1.85, w: 5.0, h: 3.6, fontFace: F, fontSize: 16, color: th.text, valign: 'top', fit: 'shrink' });
+        s.addText([{ text: 'Tény rögzítése: ', options: { bold: true } }, { text: 'mit látsz?\n' }, { text: 'Megállapítás: ', options: { bold: true } }, { text: 'mire következtetsz?' }], { x: 7.7, y: 5.6, w: 5.0, h: 1.3, fontFace: F, fontSize: 15, color: th.text, fill: { color: th.soft } });
+      } else {
+        s.addShape('rect', { x: 0.8, y: 1.85, w: 0.09, h: 4.4, fill: { color: th.accent } });
+        s.addText(d.text, { x: 1.1, y: 1.85, w: 11.4, h: 4.4, fontFace: 'Georgia', fontSize: d.text.length > 450 ? 16 : 19, italic: true, color: th.text, valign: 'top', fit: 'shrink' });
+        if (d.cite) s.addText(d.cite, { x: 1.1, y: 6.3, w: 11.4, h: 0.5, fontFace: F, fontSize: 14, color: th.accent, align: 'right' });
+      }
     } else if (d.type === 'image') {
       s.addImage({ path: d.url, x: 0.8, y: 1.45, w: 11.7, h: 5.5, sizing: { type: 'contain', w: 11.7, h: 5.5 } });
     } else if (d.type === 'quiz') {
@@ -112,8 +136,9 @@ export default function Slides() {
   const [data, setData] = useState(null);
   const [busy, setBusy] = useState('');
   const [theme, setTheme] = useState('korter');
-  const [opt, setOpt] = useState({ causes: true, dates: true, people: true, places: false, concepts: true, quiz: true, quizN: 3, images: true });
+  const [opt, setOpt] = useState({ causes: true, dates: true, people: true, places: false, concepts: true, quiz: true, quizN: 3, images: true, sources: true, srcN: 4 });
   const [imgs, setImgs] = useState([]);
+  const [srcs, setSrcs] = useState([]);
   const [help, setHelp] = useState(false);
 
   useEffect(() => {
@@ -133,14 +158,15 @@ export default function Slides() {
     setChi(i); setData(null);
     if (i === '') return;
     setBusy('A fejezet kidolgozása (első alkalommal kb. 30–60 mp)…');
+    sourcesFor(dg?.chapters?.[Number(i)] || {}, { limit: 40 }).then(setSrcs, () => setSrcs([]));
     try { setData(await askAI({ action: 'chapter', material_id: mat, idx: Number(i) })); } catch (e) { toast(e.message, 'bad'); } finally { setBusy(''); }
   };
 
   const slides = useMemo(() => {
-    if (src === 'fejezet' && data && dg) return fromChapter(data, dg.chapters?.[Number(chi)] || {}, mats.find((m) => m.id === mat)?.title || '', { ...opt, imgs });
+    if (src === 'fejezet' && data && dg) return fromChapter(data, dg.chapters?.[Number(chi)] || {}, mats.find((m) => m.id === mat)?.title || '', { ...opt, imgs, srcs });
     if (src === 'tetel' && oral) { const t = orals.find((x) => x.id === oral); return t ? fromOral(t, opt) : null; }
     return null;
-  }, [src, data, dg, chi, mat, mats, oral, orals, opt, imgs]);
+  }, [src, data, dg, chi, mat, mats, oral, orals, opt, imgs, srcs]);
 
   const download = async () => {
     setBusy('PowerPoint fájl készül…');
@@ -189,6 +215,8 @@ export default function Slides() {
           {src === 'fejezet' && chk('causes', 'ok–okozat')}
           {chk('dates', 'évszámok')}{chk('people', 'személyek')}{chk('places', 'helyszínek')}{chk('concepts', 'fogalmak')}
           {src === 'fejezet' && imgs.length > 0 && chk('images', `képek a tananyagból (${imgs.length})`)}
+          {src === 'fejezet' && srcs.length > 0 && chk('sources', `források a témához (${srcs.length} közül)`)}
+          {src === 'fejezet' && opt.sources && srcs.length > 0 && <select className="input input-sm" value={opt.srcN} onChange={(e) => setOpt({ ...opt, srcN: Number(e.target.value) })}>{[2, 4, 6, 8].map((n) => <option key={n} value={n}>{n} forrás</option>)}</select>}
           {src === 'fejezet' && chk('quiz', 'kvízdiák')}
           {src === 'fejezet' && opt.quiz && <select className="input input-sm" value={opt.quizN} onChange={(e) => setOpt({ ...opt, quizN: Number(e.target.value) })}>{[2, 3, 5, 8].map((n) => <option key={n} value={n}>{n} kérdés</option>)}</select>}
         </div>
@@ -223,6 +251,7 @@ export default function Slides() {
                       {d.type === 'text' && <p>{cut(d.text, 260)}</p>}
                       {(d.type === 'bullets' || d.type === 'end') && <ul>{d.items.map((t, j) => <li key={j}>{cut(t, 90)}</li>)}</ul>}
                       {d.type === 'pairs' && <table><tbody>{d.rows.map((r, j) => <tr key={j}><td><b>{cut(r[0], 30)}</b></td><td>{cut(r[1], 70)}</td></tr>)}</tbody></table>}
+                      {d.type === 'source' && (d.url ? <img src={d.url} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} /> : <p style={{ fontStyle: 'italic' }}>{cut(d.text, 200)}</p>)}
                       {d.type === 'image' && <img src={d.url} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />}
                       {d.type === 'quiz' && <><p><b>{cut(d.q, 120)}</b></p><ol type="A">{d.o.map((o, j) => <li key={j}>{cut(o, 50)}</li>)}</ol></>}
                     </div>
