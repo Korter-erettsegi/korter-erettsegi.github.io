@@ -1,0 +1,471 @@
+// Tanulás: a lektorált tananyagok fejezetei idővonalon (egyetemes és magyar sáv), és fejezetenkénti feldolgozás a Mentorral
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { supabase } from '../supabase.js';
+import { useAuth } from '../App.jsx';
+import { useAsync } from '../useAsync.js';
+import { askAI, mdToHtml } from '../ai.js';
+import { toast, useHero } from '../hero.jsx';
+import { UNIVERSAL, HUNGARIAN, tpos, TICKS, yearLabel } from '../studyEras.js';
+
+const MAT_COLORS = ['#b5651d', '#2e86ab', '#7b4b94', '#2a9d8f', '#c8553d', '#5f7a2b', '#8d5a97', '#d17a22', '#3d5a80', '#9c6644', '#457b9d', '#6a4c93', '#588157'];
+
+async function loadAll() {
+  const [{ data: mats }, { data: digs }] = await Promise.all([
+    supabase.from('materials').select('id,title,subject,topic,folder,material_files(id,mime)').order('title'),
+    supabase.from('material_digests').select('material_id,data'),
+  ]);
+  const dmap = Object.fromEntries((digs || []).map((d) => [d.material_id, d.data]));
+  // csak a fájllal (PDF, Word, kép) rendelkező tananyagok dolgozhatók fel
+  const list = (mats || []).filter((m) => (m.material_files || []).length > 0)
+    .sort((a, b) => (parseInt(a.title, 10) || 99) - (parseInt(b.title, 10) || 99) || a.title.localeCompare(b.title, 'hu'));
+  return list.map((m, i) => ({ ...m, color: MAT_COLORS[i % MAT_COLORS.length], digest: dmap[m.id] || null }));
+}
+
+// ---------- Kezdőoldal: idővonal ----------
+export function StudyHome() {
+  const { isTeacher, student } = useAuth();
+  const [mats, setMats] = useState(null);
+  const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(null);
+  const [filter, setFilter] = useState('');
+  const progress = useAsync(async () => {
+    if (!student) return [];
+    const { data } = await supabase.rpc('study_my', { p_token: student.token });
+    return data || [];
+  }, [student?.token]);
+  const done = useMemo(() => new Set((progress.data || []).filter((p) => p.done).map((p) => `${p.material_id}:${p.idx}`)), [progress.data]);
+
+  const reload = async () => { try { setMats(await loadAll()); } catch (e) { setErr(e.message); } };
+  useEffect(() => { reload(); }, []);
+
+  // a még fel nem dolgozott tananyagokat egymás után feldolgoztatjuk
+  const missing = (mats || []).filter((m) => !m.digest);
+  const runQueue = async () => {
+    for (const m of missing) {
+      setBusy({ title: m.title, n: missing.indexOf(m) + 1, of: missing.length });
+      try {
+        const d = await askAI({ action: 'digest', material_id: m.id });
+        setMats((list) => list.map((x) => (x.id === m.id ? { ...x, digest: d } : x)));
+      } catch (e) { toast(`${m.title}: ${e.message}`, 'bad'); break; }
+    }
+    setBusy(null);
+  };
+  const started = useRef(false);
+  useEffect(() => {
+    if (mats && missing.length && !started.current && (isTeacher || student)) { started.current = true; runQueue(); }
+  }, [mats]);
+
+  const chapters = useMemo(() => (mats || []).flatMap((m) => (m.digest?.chapters || []).map((c) => ({ ...c, mat: m }))), [mats]);
+  const shown = filter ? chapters.filter((c) => c.mat.id === filter) : chapters;
+
+  return (
+    <div className="container page study-page">
+      <section className="study-hero">
+        <div>
+          <p className="emp-kicker">🧭 Tanulás</p>
+          <h1>Az egész tananyag egy idővonalon</h1>
+          <p className="lead">A lektorált tananyagok fejezetei korszakok szerint, külön sávon az egyetemes és a magyar történelem. Kattints egy fejezetre: a Mentor vázlatot, fogalmakat, évszámokat és lépésről lépésre haladó magyarázatot ad hozzá.</p>
+        </div>
+      </section>
+      {err && <p className="error">{err}</p>}
+      {busy && <div className="notice">🦉 A Mentor feldolgozza a tananyagokat: <b>{busy.title}</b> ({busy.n}/{busy.of}) – ez tananyagonként 20–60 másodperc, csak egyszer kell.</div>}
+      {mats && !busy && missing.length > 0 && !isTeacher && !student && <p className="muted">Néhány tananyag még nincs feldolgozva – lépj be, és a Mentor elkészíti.</p>}
+
+      <div className="row gap wrap center-v" style={{ marginBottom: 10 }}>
+        <select className="input" value={filter} onChange={(e) => setFilter(e.target.value)}>
+          <option value="">Minden tananyag</option>
+          {(mats || []).map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}
+        </select>
+        <span className="small muted">Görgesd oldalra az idővonalat. ✓ = már feldolgoztad.</span>
+      </div>
+
+      {mats && <TimeBands chapters={shown} done={done} />}
+
+      <details className="panel mt study-eras">
+        <summary><b>📏 Korszakhatárok</b> – kezdő és záró évszám, a határt jelző eseménnyel</summary>
+        <div className="study-eras-grid">
+          {[['🌍 Egyetemes történelem', UNIVERSAL], ['🇭🇺 Magyar történelem', HUNGARIAN]].map(([t, list]) => (
+            <div key={t}>
+              <h3>{t}</h3>
+              <table className="table"><tbody>
+                {list.map((e) => (
+                  <tr key={e.name}>
+                    <td style={{ borderLeft: `6px solid ${e.color}` }}><b>{e.name}</b><div className="small muted">{yearLabel(e.from)} – {e.to >= 2026 ? 'napjainkig' : yearLabel(e.to)}</div></td>
+                    <td className="small">▶ {e.start}<br />◀ {e.end}</td>
+                  </tr>
+                ))}
+              </tbody></table>
+            </div>
+          ))}
+        </div>
+      </details>
+
+      <h2 className="mt">Tananyagok és fejezeteik</h2>
+      <div className="study-mats">
+        {(mats || []).filter((m) => !filter || m.id === filter).map((m) => (
+          <div key={m.id} className="study-mat" style={{ '--mc': m.color }}>
+            <div className="study-mat-head">
+              <b>{m.title}</b>
+              {m.digest && <span className="small muted">{yearLabel(m.digest.from)} – {yearLabel(m.digest.to)}</span>}
+            </div>
+            {m.digest ? (
+              <>
+                <p className="small">{m.digest.summary}</p>
+                <div className="study-chips">
+                  {m.digest.chapters.map((c) => (
+                    <Link key={c.idx} className={`study-chip${done.has(`${m.id}:${c.idx}`) ? ' done' : ''}`} to={`/tanulas/${m.id}/${c.idx}`}>
+                      {done.has(`${m.id}:${c.idx}`) ? '✓ ' : ''}{c.idx + 1}. {c.title}
+                    </Link>
+                  ))}
+                </div>
+                {isTeacher && <button className="btn btn-sm" onClick={async () => {
+                  if (!confirm('Újra feldolgoztatod ezt a tananyagot? A fejezetkivonatok is újra készülnek.')) return;
+                  try { const d = await askAI({ action: 'digest', material_id: m.id, force: true }); setMats((l) => l.map((x) => (x.id === m.id ? { ...x, digest: d } : x))); toast('Újra feldolgozva.', 'ok'); }
+                  catch (e) { toast(e.message, 'bad'); }
+                }}>↻ Újrafeldolgozás</button>}
+              </>
+            ) : <p className="small muted">Feldolgozásra vár…</p>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Két párhuzamos sáv: egyetemes és magyar történelem, a korszakhatárok évszámmal és eseménnyel
+function TimeBands({ chapters, done }) {
+  const W = 2400;
+  const x = (y) => 20 + tpos(y) * (W - 40);
+  const nav = useNavigate();
+  // a fejezetek sorokba rendezése, hogy ne fedjék egymást
+  const lanes = { egyetemes: [], magyar: [] };
+  const rows = (list) => {
+    const ends = [];
+    return list.sort((a, b) => a.from - b.from).map((c) => {
+      const x0 = x(c.from), x1 = Math.max(x(c.to), x0 + 150);
+      let r = ends.findIndex((e) => e < x0 - 6);
+      if (r < 0) { r = ends.length; ends.push(0); }
+      ends[r] = x1;
+      return { ...c, x0, x1, r };
+    });
+  };
+  const uni = rows(chapters.filter((c) => c.scope === 'egyetemes' || c.scope === 'vegyes'));
+  const hun = rows(chapters.filter((c) => c.scope === 'magyar' || c.scope === 'vegyes'));
+  const other = chapters.filter((c) => c.scope === 'egyeb');
+  const uRows = Math.max(1, ...uni.map((c) => c.r + 1));
+  const hRows = Math.max(1, ...hun.map((c) => c.r + 1));
+  const RH = 30;
+  const yAxis = 34;
+  const yU = 70, hU = 100 + uRows * RH;
+  const yH = yU + hU + 60, hH = 100 + hRows * RH;
+  const H = yH + hH + 30;
+
+  // keskeny korszaknál a címkék két sorban váltakoznak, a határesemény csak akkor fér ki, ha elég széles
+  const band = (eras, y0, h, label, cls) => (
+    <g className={cls}>
+      <text x={8} y={y0 - 10} className="tb-lane">{label}</text>
+      {eras.map((e, i) => {
+        const w = Math.max(2, x(e.to) - x(e.from));
+        const wide = w > 230;
+        const ly = y0 + 15 + (wide ? 0 : (i % 2) * 26);
+        return (
+          <g key={e.name}>
+            <title>{`${e.name}\n▶ ${e.start}\n◀ ${e.end}`}</title>
+            <rect x={x(e.from)} y={y0} width={w} height={h} fill={e.color} opacity=".55" />
+            <line x1={x(e.from)} x2={x(e.from)} y1={y0 - 4} y2={y0 + h} className="tb-bound" />
+            <text x={x(e.from) + 5} y={ly} className="tb-era">{wide || e.name.length * 7.4 < w ? e.name : `${e.name.slice(0, Math.max(3, Math.floor(w / 7.4) - 1))}…`}</text>
+            <text x={x(e.from) + 5} y={ly + 13} className="tb-edge">{wide ? `▶ ${e.start}` : `${yearLabel(e.from)}–${e.to >= 2026 ? '' : yearLabel(e.to)}`}</text>
+            {wide && <text x={x(e.to) - 5} y={ly + 13 + 12} textAnchor="end" className="tb-edge">{e.end} ◀</text>}
+            {(e.marks || []).map(([yr, t]) => (
+              <g key={yr}>
+                <line x1={x(yr)} x2={x(yr)} y1={y0} y2={y0 + h} className="tb-mark" />
+                <text x={x(yr) + 4} y={y0 + h - 6} className="tb-marktext">{yr}: {t}</text>
+              </g>
+            ))}
+          </g>
+        );
+      })}
+      <line x1={x(eras[eras.length - 1].to)} x2={x(eras[eras.length - 1].to)} y1={y0 - 4} y2={y0 + h} className="tb-bound" />
+    </g>
+  );
+  const bars = (list, y0) => list.map((c) => (
+    <g key={`${c.mat.id}-${c.idx}-${y0}`} className="tb-ch" onClick={() => nav(`/tanulas/${c.mat.id}/${c.idx}`)}>
+      <title>{c.mat.title} – {c.title} ({yearLabel(c.from)}–{yearLabel(c.to)})</title>
+      <rect x={c.x0} y={y0 + 70 + c.r * RH} width={c.x1 - c.x0} height={RH - 6} rx="6" fill={c.mat.color} />
+      <text x={c.x0 + 7} y={y0 + 70 + c.r * RH + 16} className="tb-chtext">{done.has(`${c.mat.id}:${c.idx}`) ? '✓ ' : ''}{c.title.length > 34 ? `${c.title.slice(0, 33)}…` : c.title}</text>
+    </g>
+  ));
+
+  return (
+    <div className="timebands-wrap">
+      <svg className="timebands" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label="Idővonal: egyetemes és magyar történelem">
+        <g className="tb-axis">
+          <line x1={20} x2={W - 20} y1={yAxis} y2={yAxis} />
+          {TICKS.map((t) => (
+            <g key={t}><line x1={x(t)} x2={x(t)} y1={yAxis - 5} y2={yAxis + 5} /><text x={x(t)} y={yAxis - 9} textAnchor="middle">{yearLabel(t)}</text></g>
+          ))}
+        </g>
+        {band(UNIVERSAL, yU, hU, '🌍 Egyetemes történelem', 'tb-uni')}
+        {bars(uni, yU)}
+        {band(HUNGARIAN, yH, hH, '🇭🇺 Magyar történelem', 'tb-hun')}
+        {bars(hun, yH)}
+      </svg>
+      {other.length > 0 && (
+        <div className="study-chips" style={{ marginTop: 8 }}>
+          <span className="small muted">Korszakhoz nem köthető fejezetek:</span>
+          {other.map((c) => <Link key={`${c.mat.id}-${c.idx}`} className="study-chip" to={`/tanulas/${c.mat.id}/${c.idx}`}>{c.title}</Link>)}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ---------- Egy fejezet feldolgozása ----------
+const TABS = [['vazlat', '📋 Vázlat'], ['lepesek', '🪜 Lépésről lépésre'], ['fogalmak', '💡 Fogalmak'], ['evszamok', '📅 Évszámok'], ['szemelyek', '👤 Személyek és helyek'], ['ok', '🔗 Ok és okozat'], ['kerdezz', '🦉 Kérdezz'], ['video', '🎬 Videók']];
+
+export function StudyChapter() {
+  const { mid, idx } = useParams();
+  const i = Number(idx) || 0;
+  const { isTeacher, student } = useAuth();
+  const hero = useHero();
+  const [dig, setDig] = useState(null);
+  const [mat, setMat] = useState(null);
+  const [ch, setCh] = useState(null);
+  const [err, setErr] = useState('');
+  const [tab, setTab] = useState('vazlat');
+
+  useEffect(() => {
+    let off = false;
+    setCh(null); setErr(''); setTab('vazlat');
+    (async () => {
+      try {
+        const { data: m } = await supabase.from('materials').select('id,title').eq('id', mid).single();
+        if (!off) setMat(m);
+        const d = await askAI({ action: 'digest', material_id: mid });
+        if (!off) setDig(d);
+        const c = await askAI({ action: 'chapter', material_id: mid, idx: i });
+        if (!off) setCh(c);
+      } catch (e) { if (!off) setErr(e.message); }
+    })();
+    return () => { off = true; };
+  }, [mid, i]);
+
+  const meta = dig?.chapters?.[i];
+  const ctxText = useMemo(() => (ch ? [
+    `Fejezet: ${ch.title}`,
+    ...(ch.outline || []).map((o) => `${o.h}: ${(o.points || []).join('; ')}`),
+    ...(ch.steps || []).map((s) => `${s.title}: ${s.text}`),
+    `Fogalmak: ${(ch.concepts || []).map((c) => `${c.t} (${c.x})`).join('; ')}`,
+    `Évszámok: ${(ch.dates || []).map((d) => `${d.when}: ${d.e}`).join('; ')}`,
+  ].join('\n') : ''), [ch]);
+
+  const markDone = async (correctPct) => {
+    if (!student) return;
+    try {
+      const { data } = await supabase.rpc('study_mark', { p_token: student.token, p_material: mid, p_idx: i, p_step: ch?.steps?.length || 0, p_done: true, p_correct: correctPct });
+      if (data?.reward) { toast(`Fejezet kész! +${data.reward} 🪙 és +25 XP`, 'ok'); hero?.refresh?.(); }
+      else toast('Fejezet kész! ✓', 'ok');
+    } catch { /* a haladás mentése nem kritikus */ }
+  };
+
+  return (
+    <div className="container page study-page">
+      <p className="row space wrap"><Link to="/tanulas">← Idővonal</Link>{mat && <Link to={`/tananyagok/${mid}`} className="small">📄 Az eredeti PDF megnyitása</Link>}</p>
+      <p className="emp-kicker">{mat?.title}</p>
+      <h1>{meta ? `${i + 1}. ${meta.title}` : 'Fejezet'}</h1>
+      {meta && <p className="muted">{yearLabel(meta.from)} – {yearLabel(meta.to)}{meta.pages ? ` · ${meta.pages}. oldal` : ''} · {meta.summary}</p>}
+
+      {dig && (
+        <div className="study-chapnav">
+          {dig.chapters.map((c) => <Link key={c.idx} to={`/tanulas/${mid}/${c.idx}`} className={`study-chip${c.idx === i ? ' active' : ''}`}>{c.idx + 1}. {c.title}</Link>)}
+        </div>
+      )}
+
+      {err && <p className="error">{err}</p>}
+      {!ch && !err && <div className="study-loading"><span className="spinner" /> A Mentor feldolgozza a fejezetet (először 20–60 másodperc, utána azonnal betölt)…</div>}
+
+      {ch && (
+        <>
+          <div className="study-tabs" role="tablist">
+            {TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
+          </div>
+          <div className="panel study-panel">
+            {tab === 'vazlat' && (
+              <div className="study-outline">
+                {(ch.outline || []).map((o, k) => (
+                  <details key={k} open>
+                    <summary>{o.h}</summary>
+                    <ul>{(o.points || []).map((p, j) => <li key={j} dangerouslySetInnerHTML={{ __html: mdToHtml(p).replace(/^<p>|<\/p>$/g, '') }} />)}</ul>
+                  </details>
+                ))}
+              </div>
+            )}
+            {tab === 'lepesek' && <Steps steps={ch.steps || []} onDone={markDone} />}
+            {tab === 'fogalmak' && <Cards items={(ch.concepts || []).map((c) => [c.t, c.x])} />}
+            {tab === 'evszamok' && <Dates dates={ch.dates || []} />}
+            {tab === 'szemelyek' && (
+              <>
+                <h3>👤 Személyek</h3><Cards items={(ch.people || []).map((p) => [p.n, p.x])} />
+                <h3 className="mt">📍 Helyszínek (topográfia)</h3><Cards items={(ch.places || []).map((p) => [p.n, p.x])} />
+              </>
+            )}
+            {tab === 'ok' && (
+              <div className="study-causes">
+                {(ch.causes || []).map((c, k) => (
+                  <div key={k} className="study-cause"><span>{c.cause}</span><b>→</b><span>{c.effect}</span></div>
+                ))}
+              </div>
+            )}
+            {tab === 'kerdezz' && <Ask ctx={ctxText} title={ch.title} />}
+            {tab === 'video' && (
+              <div>
+                <p>Magyar nyelvű magyarázó videók a témához – a keresés a YouTube-on nyílik meg:</p>
+                <div className="study-chips">
+                  {(ch.yt || [ch.title]).map((q) => (
+                    <a key={q} className="btn" href={`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`} target="_blank" rel="noreferrer">▶ {q}</a>
+                  ))}
+                </div>
+                <p className="small muted mt">Tipp: a videó után gyere vissza, és a „🦉 Kérdezz” fülön kérdezz rá arra, ami nem volt világos.</p>
+              </div>
+            )}
+          </div>
+          <div className="row gap wrap mt">
+            <Link className="btn btn-primary" to={`/aranyletra?anyag=${mid}&fejezet=${i}`}>🏆 Aranylétra ebből a fejezetből</Link>
+            {dig && i + 1 < dig.chapters.length && <Link className="btn" to={`/tanulas/${mid}/${i + 1}`}>Következő fejezet →</Link>}
+            {isTeacher && <button className="btn btn-sm" onClick={async () => {
+              if (!confirm('Újra feldolgoztatod ezt a fejezetet?')) return;
+              setCh(null);
+              try { setCh(await askAI({ action: 'chapter', material_id: mid, idx: i, force: true })); } catch (e) { setErr(e.message); }
+            }}>↻ Fejezet újrafeldolgozása</button>}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function Cards({ items }) {
+  const [open, setOpen] = useState(null);
+  if (!items.length) return <p className="muted">Ebben a fejezetben nincs ilyen elem.</p>;
+  return (
+    <div className="study-cards">
+      {items.map(([t, x], k) => (
+        <button key={k} className={`study-card${open === k ? ' open' : ''}`} onClick={() => setOpen(open === k ? null : k)}>
+          <b>{t}</b>
+          {open === k ? <span>{x}</span> : <span className="muted small">Kattints a magyarázatért</span>}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Dates({ dates }) {
+  if (!dates.length) return <p className="muted">Ebben a fejezetben nincs évszám.</p>;
+  const ys = dates.map((d) => Number(d.year) || 0);
+  const lo = Math.min(...ys), hi = Math.max(...ys);
+  const span = Math.max(1, hi - lo);
+  return (
+    <div>
+      <div className="study-tline">
+        <div className="study-tline-bar" />
+        {dates.map((d, k) => (
+          <div key={k} className={`study-tpoint ${k % 2 ? 'down' : 'up'}`} style={{ left: `${4 + ((Number(d.year) - lo) / span) * 92}%` }}>
+            <span className="study-tdot" />
+            <span className="study-tlabel"><b>{d.when}</b><br />{d.e.length > 48 ? `${d.e.slice(0, 47)}…` : d.e}</span>
+          </div>
+        ))}
+      </div>
+      <table className="table mt">
+        <tbody>{dates.map((d, k) => <tr key={k}><td style={{ whiteSpace: 'nowrap' }}><b>{d.when}</b></td><td>{d.e}</td></tr>)}</tbody>
+      </table>
+    </div>
+  );
+}
+
+function Steps({ steps, onDone }) {
+  const [k, setK] = useState(0);
+  const [ans, setAns] = useState({});
+  const [score, setScore] = useState(0);
+  if (!steps.length) return <p className="muted">Nincs lépésenkénti magyarázat.</p>;
+  const s = steps[k];
+  const checks = s.check || [];
+  const answered = checks.every((_, j) => ans[`${k}-${j}`] != null);
+  const total = steps.reduce((a, x) => a + (x.check || []).length, 0);
+  return (
+    <div className="study-steps">
+      <div className="study-stepbar">{steps.map((_, j) => <span key={j} className={j < k ? 'done' : j === k ? 'now' : ''} />)}</div>
+      <p className="small muted">{k + 1}. lépés / {steps.length}</p>
+      <h3>{s.title}</h3>
+      <div className="study-steptext" dangerouslySetInnerHTML={{ __html: mdToHtml(s.text) }} />
+      {checks.map((q, j) => {
+        const pick = ans[`${k}-${j}`];
+        return (
+          <div key={j} className="study-check">
+            <p><b>Ellenőrző kérdés:</b> {q.q}</p>
+            <div className="study-opts">
+              {q.o.map((o, n) => (
+                <button key={n} disabled={pick != null}
+                  className={pick == null ? '' : n === q.c ? 'ok' : n === pick ? 'bad' : ''}
+                  onClick={() => { setAns((a) => ({ ...a, [`${k}-${j}`]: n })); if (n === q.c) setScore((x) => x + 1); }}>{o}</button>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+      <div className="row gap mt">
+        {k > 0 && <button className="btn" onClick={() => setK(k - 1)}>← Vissza</button>}
+        {k + 1 < steps.length
+          ? <button className="btn btn-primary" disabled={!answered} onClick={() => setK(k + 1)}>Tovább →</button>
+          : <button className="btn btn-primary" disabled={!answered} onClick={() => onDone(total ? Math.round((score / total) * 100) : 100)}>✓ Befejeztem a fejezetet ({score}/{total})</button>}
+      </div>
+      {!answered && <p className="small muted">Válaszolj az ellenőrző kérdésekre a továbblépéshez.</p>}
+    </div>
+  );
+}
+
+const PROMPTS = [
+  ['📝 Foglald össze 5 pontban', 'Foglald össze ezt a fejezetet 5 pontban, a legfontosabb évszámokkal és fogalmakkal.'],
+  ['🔍 Elemezd: okok és következmények', 'Elemezd a fejezet eseményeit: mik voltak az okok, és mik lettek a következmények? Rövid, tagolt válasz.'],
+  ['✍️ Esszévázlat', 'Készíts érettségi esszévázlatot ebből a fejezetből: bevezetés, 3–4 fő gondolat tényekkel, összegzés. Csak vázlat legyen, ne kész esszé.'],
+  ['🧒 Magyarázd el egyszerűbben', 'Magyarázd el ennek a fejezetnek a lényegét nagyon egyszerűen, mintha 12 éves lennék, egy hétköznapi hasonlattal.'],
+  ['❓ Kérdezz ki engem', 'Tegyél fel nekem 3 rövid kérdést ebből a fejezetből, egyenként, és várd meg a válaszomat.'],
+];
+
+function Ask({ ctx, title }) {
+  const [msgs, setMsgs] = useState([]);
+  const [q, setQ] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [own, setOwn] = useState('');
+  const send = async (text) => {
+    if (!text.trim() || busy) return;
+    const next = [...msgs, { role: 'user', content: text.trim() }];
+    setMsgs(next); setQ(''); setBusy(true);
+    try {
+      let mentor = 'Mentor';
+      try { mentor = JSON.parse(localStorage.getItem('kortar-mentor') || '{}').name || 'Mentor'; } catch { /* alap */ }
+      const { answer } = await askAI({ action: 'explain', messages: next, context: ctx, context_kind: 'chapter', mentor_name: mentor });
+      setMsgs([...next, { role: 'assistant', content: answer }]);
+    } catch (e) { setMsgs([...next, { role: 'assistant', content: `⚠️ ${e.message}` }]); }
+    finally { setBusy(false); }
+  };
+  return (
+    <div className="study-ask">
+      <div className="study-chips">{PROMPTS.map(([l, p]) => <button key={l} className="chip" disabled={busy} onClick={() => send(p)}>{l}</button>)}</div>
+      <div className="study-chat">
+        {msgs.length === 0 && <p className="muted">Kérdezz bármit erről a fejezetről („{title}”), vagy válassz egy fenti gombot.</p>}
+        {msgs.map((m, k) => <div key={k} className={`study-msg ${m.role}`} dangerouslySetInnerHTML={{ __html: m.role === 'assistant' ? mdToHtml(m.content) : mdToHtml(m.content) }} />)}
+        {busy && <div className="study-msg assistant muted">🦉 gondolkodik…</div>}
+      </div>
+      <form className="row gap" onSubmit={(e) => { e.preventDefault(); send(q); }}>
+        <input className="input grow" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Pl. Miért volt fontos ez az esemény?" />
+        <button className="btn btn-primary" disabled={busy || !q.trim()}>Küldés</button>
+      </form>
+      <details className="mt">
+        <summary><b>🗣️ Mondd el a saját szavaiddal</b> – a Mentor megmondja, mi hiányzik</summary>
+        <textarea className="input mt" rows={4} value={own} onChange={(e) => setOwn(e.target.value)} placeholder="Írd le röviden, mit tanultál ebből a fejezetből…" />
+        <button className="btn mt" disabled={busy || own.trim().length < 30} onClick={() => { send(`Ezt értettem meg a fejezetből a saját szavaimmal:\n\n${own}\n\nÉrtékeld röviden: mi helyes, mi pontatlan, és mi maradt ki a lényegből?`); setOwn(''); }}>Értékeld</button>
+      </details>
+    </div>
+  );
+}

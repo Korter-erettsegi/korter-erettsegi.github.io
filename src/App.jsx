@@ -28,6 +28,9 @@ const SourceView = lazy(() => import('./pages/Sources.jsx').then((m) => ({ defau
 const SourceEditor = lazy(() => import('./pages/Sources.jsx').then((m) => ({ default: m.SourceEditor })));
 const Empire = lazy(() => import('./pages/Empire.jsx'));
 const ArenaList = lazy(() => import('./pages/Arena.jsx').then((m) => ({ default: m.ArenaList })));
+const StudyHome = lazy(() => import('./pages/Study.jsx').then((m) => ({ default: m.StudyHome })));
+const StudyChapter = lazy(() => import('./pages/Study.jsx').then((m) => ({ default: m.StudyChapter })));
+const Ladder = lazy(() => import('./pages/Ladder.jsx'));
 const ArenaGame = lazy(() => import('./pages/Arena.jsx').then((m) => ({ default: m.ArenaGame })));
 
 // ---------- Bejelentkezési állapot ----------
@@ -87,6 +90,8 @@ function AuthProvider({ children }) {
 // ---------- Elrendezés ----------
 const NAV = [
   ['/hos', 'Hősöm'],
+  ['/tanulas', 'Tanulás'],
+  ['/aranyletra', 'Aranylétra'],
   ['/birodalom', 'Birodalom'],
   ['/arena', 'Aréna'],
   ['/feladatok', 'Feladatok'],
@@ -212,6 +217,9 @@ function AppRoutes() {
       <Route path="/forrasok" element={<SourceList />} />
       <Route path="/forrasok/:id" element={<SourceView />} />
       <Route path="/tanar/forras/:id" element={<SourceEditor />} />
+      <Route path="/tanulas" element={<StudyHome />} />
+      <Route path="/tanulas/:mid/:idx" element={<StudyChapter />} />
+      <Route path="/aranyletra" element={<Ladder />} />
       <Route path="/arena" element={<ArenaList />} />
       <Route path="/arena/:id" element={<ArenaGame />} />
       <Route path="/tanar" element={<Teacher />} />
