@@ -7,9 +7,18 @@ import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { askAI } from '../ai.js';
 import { toast } from '../hero.jsx';
+import { lessonPool } from '../lessonPool.js';
+import { publicUrl } from '../upload.js';
+import { Illusztralt, Kepregeny, Jegyzet, OkLanc, OtKerdes, Kartyak } from './PlannerExtra.jsx';
 
 const yl = (y) => (y == null ? '' : y < 0 ? `Kr. e. ${-y}` : `${y}`);
 const TYPES = [
+  ['illusztralt', '🎨 Illusztrált vázlat (plakát)', 'Színes, rajzos összefoglaló dobozokkal, képpel, idővonallal – kérésre MI-vel rajzolt plakát is.'],
+  ['kepregeny', '💬 Képregény', 'A téma 4–8 kockás képregényben, szövegbuborékokkal – kérésre megrajzolva is.'],
+  ['jegyzet', '✍️ Órai jegyzet (füzetbe)', 'Rövid, lemásolható jegyzet vonalas lapon: dátum, cím, pontok, „Jegyezd meg!”, összefoglalás.'],
+  ['oklanc', '➡️ Ok–okozati lánc', 'Folyamatábra: ok → következmény, ahogy az érettségin kifejtenéd.'],
+  ['5kerdes', '❓ 5 kérdéses vázlat', 'Ki? Mi? Mikor? Hol? Miért? Mi lett belőle? – a legegyszerűbb magyarázáshoz.'],
+  ['kartyak', '🃏 Tanulókártyák', 'Kivágható kártyák: elöl évszám / fogalom / név, hátul a magyarázat.'],
   ['pontokba', '📋 Klasszikus füzetvázlat', 'Címek, alpontok (I. / 1. / a), a kulcsfogalmak kiemelve – ahogy a táblára írnád.'],
   ['erettsegi', '🎯 Érettségi-szempontú vázlat', 'Az értékelési útmutató szempontjai szerint: idő, tér, fogalmak, személyek, okok és következmények.'],
   ['tablazat', '🧩 Táblázatos vázlat', 'Ok – esemény – következmény táblázat és a fogalmak két oszlopban.'],
@@ -31,19 +40,20 @@ function mark(text, terms, blank) {
 }
 
 export default function Planner() {
-  const { isTeacher } = useAuth();
+  const { isTeacher, student } = useAuth();
+  const [imgs, setImgs] = useState([]);
   const [mats, setMats] = useState([]);
   const [mat, setMat] = useState('');
   const [dg, setDg] = useState(null);
   const [chi, setChi] = useState('');
   const [ch, setCh] = useState(null);
   const [busy, setBusy] = useState('');
-  const [type, setType] = useState('pontokba');
+  const [type, setType] = useState('illusztralt');
   const [size, setSize] = useState('kozepes');
   const [key, setKey] = useState(false);
   const [srcs, setSrcs] = useState([]);
 
-  useEffect(() => { supabase.from('materials').select('id,title,folder').order('title').then(({ data }) => setMats(data || [])); }, []);
+  useEffect(() => { let q = supabase.from('materials').select('id,title,folder,status').order('title'); if (!isTeacher) q = q.eq('status', 'published'); q.then(({ data }) => setMats((data || []).filter((m) => !/^Diasorok/.test(m.folder || '')))); }, [isTeacher]);
   const loadDigest = async (id) => {
     setMat(id); setDg(null); setChi(''); setCh(null);
     if (!id) return;
@@ -51,12 +61,18 @@ export default function Planner() {
     try { setDg(await askAI({ action: 'digest', material_id: id })); } catch (e) { toast(e.message, 'bad'); } finally { setBusy(''); }
   };
   const loadChapter = async (i) => {
-    setChi(i); setCh(null); setSrcs([]);
+    setChi(i); setCh(null); setSrcs([]); setImgs([]);
     if (i === '') return;
     setBusy('A fejezet kidolgozása (első alkalommal kb. 30–60 mp)…');
     try {
-      setCh(await askAI({ action: 'chapter', material_id: mat, idx: Number(i) }));
+      const chd = await askAI({ action: 'chapter', material_id: mat, idx: Number(i) });
+      setCh(chd);
       const m = dg.chapters?.[Number(i)];
+      // képek a vázlathoz: a téma tananyagaiból, diasoraiból és képi forrásaiból
+      lessonPool({ ch: chd, meta: m || {}, matId: mat }).then((p) => setImgs([
+        ...p.srcs.filter((x) => x.images?.length).slice(0, 4).map((x) => ({ url: publicUrl(x.images[0].path), caption: x.title })),
+        ...p.imgs.slice(0, 4).map((x) => ({ url: x.url, caption: '' })),
+      ]), () => {});
       if (m?.from != null) {
         let q = supabase.from('sources').select('id,title,year_from,year_to,scope,images').lte('year_from', m.to ?? m.from).gte('year_to', m.from).limit(40);
         if (m.scope === 'magyar' || m.scope === 'egyetemes') q = q.or(`scope.eq.${m.scope},scope.is.null`);
@@ -82,11 +98,12 @@ export default function Planner() {
   const title = meta.title || 'Vázlat';
   const copy = () => { const el = document.getElementById('pl-out'); if (el) navigator.clipboard.writeText(el.innerText).then(() => toast('Szöveg a vágólapon.', 'ok')); };
 
-  if (!isTeacher) return <div className="container page"><p>Ez a tanári felület része.</p></div>;
+  if (!isTeacher && !student) return <div className="container page"><p>Lépj be a vázlatkészítéshez.</p></div>;
+  const types = isTeacher ? TYPES : TYPES.filter(([k]) => k !== 'oraterv');
   return (
     <div className="container page">
-      <p className="no-print"><Link to="/tanar">← Tanári felület</Link></p>
-      <h1 className="no-print">📝 Óratervező és vázlatkészítő</h1>
+      {isTeacher && <p className="no-print"><Link to="/tanar">← Tanári felület</Link></p>}
+      <h1 className="no-print">{isTeacher ? '📝 Óratervező és vázlatkészítő' : '📝 Vázlatkészítő'}</h1>
       <p className="lead no-print">Válassz egy feltöltött tananyagot és fejezetet: a Mentor kidolgozásából többféle füzetvázlatot és 45 perces óratervet készítek, az érettségi értékelési szempontjai szerint (idő és tér, fogalmak, források, okok és következmények). Nyomtatható és másolható.</p>
 
       <section className="panel no-print">
@@ -102,7 +119,7 @@ export default function Planner() {
         </div>
         {busy && <div className="notice mt"><span className="spinner" /> {busy}</div>}
         <div className="pl-types mt">
-          {TYPES.map(([k, l, x]) => <button key={k} className={`pl-type${type === k ? ' on' : ''}`} onClick={() => setType(k)}><b>{l}</b><small>{x}</small></button>)}
+          {types.map(([k, l, x]) => <button key={k} className={`pl-type${type === k ? ' on' : ''}`} onClick={() => setType(k)}><b>{l}</b><small>{x}</small></button>)}
         </div>
         <div className="row gap wrap center-v mt-s">
           <b>Terjedelem:</b>
@@ -114,7 +131,13 @@ export default function Planner() {
 
       {d && (
         <article id="pl-out" className={`pl-sheet mt pl-${type}`}>
-          <header className="pl-head"><h2>{title}</h2><span>{meta.from != null ? `${yl(meta.from)}–${yl(meta.to)}` : ''}{meta.pages ? ` · tk. ${meta.pages}. o.` : ''}</span></header>
+          {!['illusztralt', 'jegyzet'].includes(type) && <header className="pl-head"><h2>{title}</h2><span>{meta.from != null ? `${yl(meta.from)}–${yl(meta.to)}` : ''}{meta.pages ? ` · tk. ${meta.pages}. o.` : ''}</span></header>}
+          {type === 'illusztralt' && <Illusztralt d={d} meta={meta} title={title} imgs={imgs} />}
+          {type === 'kepregeny' && <Kepregeny key={`${mat}-${chi}`} d={d} title={title} />}
+          {type === 'jegyzet' && <Jegyzet d={d} meta={meta} title={title} />}
+          {type === 'oklanc' && <OkLanc d={d} />}
+          {type === '5kerdes' && <OtKerdes d={d} meta={meta} title={title} />}
+          {type === 'kartyak' && <Kartyak d={d} />}
           {type === 'pontokba' && <Outline d={d} />}
           {type === 'hianyos' && <Outline d={d} blank={!key} />}
           {type === 'erettsegi' && <Erettsegi d={d} />}

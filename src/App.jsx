@@ -98,7 +98,7 @@ function AuthProvider({ children }) {
 // ---------- Elrendezés ----------
 // két sor: tanulás és anyagok / gyakorlás és játék
 const NAV_ROWS = [
-  ['📚', 'Tanulás', [['/tanulas', 'Tanulás'], ['/tananyagok', 'Tananyagok'], ['/diasorok', 'Diasorok'], ['/forrasok', 'Források'], ['/kovetelmenyek', 'Fogalomtár'], ['/esszemuhely', 'Esszék']]],
+  ['📚', 'Tanulás', [['/tanulas', 'Tanulás'], ['/tananyagok', 'Tananyagok'], ['/diasorok', 'Diasorok'], ['/forrasok', 'Források'], ['/vazlat', 'Vázlatok'], ['/kovetelmenyek', 'Fogalomtár'], ['/esszemuhely', 'Esszék']]],
   ['🎮', 'Gyakorlás', [['/feladatok', 'Feladatok'], ['/hos', 'Hősöm'], ['/toronyostrom', 'Toronyostrom'], ['/birodalom', 'Birodalom'], ['/arena', 'Térkép-aréna'], ['/porgeto', 'Pörgető'], ['/foldgomb', 'Földgömb']]],
 ];
 
@@ -243,6 +243,7 @@ function AppRoutes() {
       <Route path="/diasorok" element={<Decks />} />
       <Route path="/tanar/diakok" element={<Progress />} />
       <Route path="/tanar/eredmenyek" element={<Progress />} />
+      <Route path="/vazlat" element={<Planner />} />
       <Route path="/tanar/kviz/:id" element={<QuizEditor />} />
       <Route path="/tanar/jatek/:id" element={<GameHost />} />
       <Route path="/feladatok" element={<Tasks />} />
