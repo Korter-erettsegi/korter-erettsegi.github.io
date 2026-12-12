@@ -1397,3 +1397,14 @@ h1, h2 { font-family: var(--serif); }
 .deck-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
 .ppt-name { flex: 1; min-width: 200px; font-weight: 700; }
 .ppt-where { flex: 1 0 100%; display: flex; flex-direction: column; gap: 6px; padding: 8px 12px; border-radius: 10px; background: var(--soft); }
+.ts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin-top: 10px; }
+.ts-card { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: inherit; background: var(--bg); }
+.ts-card:hover { box-shadow: 0 0 0 2px #c9a04a; } .ts-card img { width: 64px; height: 48px; object-fit: cover; border-radius: 6px; flex: none; }
+.ts-ico { font-size: 1.6rem; width: 40px; text-align: center; flex: none; } .ts-card span { display: flex; flex-direction: column; gap: 2px; } .ts-snip { font-size: .78rem; opacity: .8; }
+.src-card { position: relative; } .src-check { position: absolute; top: 10px; right: 10px; width: 18px; height: 18px; } .src-sel { box-shadow: 0 0 0 2px #c9a04a; }
+.ws-wrap { margin-top: 16px; } .ws-sheet { background: #fff; color: #222; padding: 24px 30px; border: 1px solid #ddd; border-radius: 8px; max-width: 900px; margin: 10px auto; }
+.ws-sheet header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; border-bottom: 2px solid #1f3a33; margin-bottom: 10px; } .ws-sheet h2 { margin: 0; color: #1f3a33; }
+.ws-item { margin: 14px 0; page-break-inside: avoid; } .ws-item h3 { margin: 0 0 6px; color: #7a1f2b; } .ws-item img { max-width: 100%; max-height: 360px; display: block; margin: 6px 0; }
+.ws-text { white-space: pre-wrap; font-family: Georgia, serif; border-left: 3px solid #c9a04a; padding: 4px 10px; background: #faf6ec; font-size: .95rem; }
+.ws-q { margin-top: 8px; } .ws-q span { color: #666; } .ws-lines { height: 58px; background: repeating-linear-gradient(transparent 0 27px, #bbb 27px 28px); }
+@media print { .container.page:has(.ws-wrap) > :not(.ws-wrap) { display: none !important; } .ws-sheet { border: 0; max-width: none; padding: 0; } }

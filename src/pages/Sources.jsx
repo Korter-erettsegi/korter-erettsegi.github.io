@@ -9,6 +9,7 @@ import { uploadFiles, publicUrl } from '../upload.js';
 import { SUBJECTS } from '../data.js';
 import { toast } from '../hero.jsx';
 import Highlighter from '../Highlighter.jsx';
+import { KIND, kindOf, loadAll } from '../sourceKinds.js';
 import { UNIVERSAL, HUNGARIAN } from '../studyEras.js';
 
 const yl = (y) => (y == null ? '' : y < 0 ? `Kr. e. ${-y}` : `${y}`);
@@ -50,13 +51,14 @@ export function SourceList() {
   const [era, setEra] = useState('');
   const [band, setBand] = useState(null); // {scope, name, from, to}
   const [q, setQ] = useState('');
+  const [kind, setKind] = useState('');
+  const [sel, setSel] = useState(new Set());
+  const [sheet, setSheet] = useState(null);
   const [limit, setLimit] = useState(60);
   useEffect(() => { setLimit(60); }, [band, q, era, subject]);
   const list = useAsync(async () => {
-    let { data, error } = await supabase.from('sources').select('id,title,subject,topic,exam,level,questions,published,images,year_from,year_to,scope').order('year_from', { ascending: true, nullsFirst: true }).limit(5000);
-    if (error && /year_from|scope/.test(error.message)) ({ data, error } = await supabase.from('sources').select('id,title,subject,topic,exam,level,questions,published,images').order('created_at', { ascending: false }));
-    if (error) throw error;
-    return data || [];
+    // a szerver egyszerre max. 1000 sort ad – lapozva töltjük be mindet (különben a késői korszakok kimaradnak)
+    return loadAll(() => supabase.from('sources').select('id,title,subject,topic,exam,level,questions,published,images,year_from,year_to,scope,intro').order('year_from', { ascending: true, nullsFirst: true }).order('id'));
   }, []);
   const scores = useAsync(async () => {
     if (!student) return {};
@@ -65,7 +67,7 @@ export function SourceList() {
   }, [student?.token]);
   const inBand = (s) => !band || (s.year_from != null && (!s.scope || s.scope === band.scope || s.scope === 'vegyes') && s.year_from <= band.to && (s.year_to ?? s.year_from) >= band.from);
   const qq = q.trim().toLowerCase();
-  const shown = (list.data || []).filter((s) => (!subject || s.subject === subject) && (!era || s.topic === era) && inBand(s) && (s.published || isTeacher) && (!qq || s.title.toLowerCase().includes(qq)));
+  const shown = (list.data || []).filter((s) => (!subject || s.subject === subject) && (!era || s.topic === era) && inBand(s) && (s.published || isTeacher) && (!qq || s.title.toLowerCase().includes(qq)) && (!kind || kindOf(s) === kind));
   const count = (scope, b) => (list.data || []).filter((s) => (s.published || isTeacher) && s.year_from != null && (!s.scope || s.scope === scope || s.scope === 'vegyes') && s.year_from <= b.to && (s.year_to ?? s.year_from) >= b.from).length;
 
   return (
@@ -104,6 +106,12 @@ export function SourceList() {
         <input className="input grow" placeholder="🔎 Keresés a címekben (pl. Hammurapi, jobbágy, 1848)" value={q} onChange={(e) => setQ(e.target.value)} />
         <span className="small muted center-v">{shown.length} forrás</span>
       </div>
+      <div className="study-chips" style={{ marginBottom: 12 }}>
+        <button className={`study-chip${!kind ? ' active' : ''}`} onClick={() => setKind('')}>Minden típus</button>
+        {Object.entries(KIND).map(([k, [ico, l]]) => <button key={k} className={`study-chip${kind === k ? ' active' : ''}`} onClick={() => setKind(k)}>{ico} {l} ({(list.data || []).filter((s) => kindOf(s) === k && (s.published || isTeacher)).length})</button>)}
+        {isTeacher && sel.size > 0 && <button className="btn btn-sm btn-primary" onClick={async () => { const { data } = await supabase.from('sources').select('*').in('id', [...sel]); setSheet((data || []).sort((a, b) => (a.year_from ?? 0) - (b.year_from ?? 0))); }}>🖨️ Feladatlap a kijelöltekből ({sel.size})</button>}
+        {isTeacher && sel.size > 0 && <button className="btn btn-sm" onClick={() => setSel(new Set())}>✕ kijelölés törlése</button>}
+      </div>
       {list.error && <p className="error">{/relation|does not exist/i.test(String(list.error.message)) ? 'A Forráselemző még nincs bekapcsolva (09_forrasok.sql).' : String(list.error.message)}</p>}
       {list.data && shown.length === 0 && <p className="muted">Még nincs forrás. {isTeacher ? 'Tölts fel egyet a „＋ Új forrás” gombbal!' : 'A tanárod hamarosan feltölt néhányat.'}</p>}
       <div className="card-grid">
@@ -111,9 +119,10 @@ export function SourceList() {
           const best = scores.data?.[s.id];
           const pts = (s.questions || []).reduce((a, q) => a + (Number(q.points) || 1), 0);
           return (
-            <Link key={s.id} to={`/forrasok/${s.id}`} className="card src-card">
+            <Link key={s.id} to={`/forrasok/${s.id}`} className={`card src-card${sel.has(s.id) ? ' src-sel' : ''}`}>
+              {isTeacher && <input type="checkbox" className="src-check" title="Feladatlapra" checked={sel.has(s.id)} onClick={(e) => e.stopPropagation()} onChange={(e) => { e.stopPropagation(); const n = new Set(sel); if (n.has(s.id)) n.delete(s.id); else n.add(s.id); setSel(n); }} />}
               {s.images?.[0] && <img className="src-thumb" src={publicUrl(s.images[0].path)} alt="" />}
-              <h3>{s.title}</h3>
+              <h3>{KIND[kindOf(s)][0]} {s.title}</h3>
               <p className="small muted">{s.scope === 'magyar' ? '🇭🇺 ' : s.scope === 'egyetemes' ? '🌍 ' : ''}{yrs(s) || SUBJECTS[s.subject]}{s.topic ? ` · ${s.topic}` : ''}{s.exam ? ` · ${s.exam}` : ''}</p>
               <p className="small">{(s.questions || []).length} kérdés · {pts} pont {s.level === 'emelt' ? '· emelt' : ''}
                 {!s.published && <span className="badge">vázlat</span>}
@@ -122,6 +131,7 @@ export function SourceList() {
           );
         })}
       </div>
+      {sheet && <Worksheet list={sheet} onClose={() => setSheet(null)} />}
       {shown.length > limit && <p className="center mt"><button className="btn" onClick={() => setLimit(limit + 60)}>Továbbiak ({shown.length - limit})</button></p>}
     </div>
   );
@@ -445,3 +455,24 @@ function SourceResults({ id }) {
   );
 }
 
+
+// nyomtatható feladatlap a kijelölt forrásokból: forrás + „Tény rögzítése (1 p) / Megállapítás (2 p)” sorok
+function Worksheet({ list, onClose }) {
+  return (
+    <div className="ws-wrap">
+      <div className="row gap no-print"><button className="btn btn-primary" onClick={() => window.print()}>🖨️ Nyomtatás / PDF</button><button className="btn" onClick={onClose}>✕ Bezárás</button></div>
+      <article className="ws-sheet">
+        <header><h2>Forráselemzés – feladatlap</h2><span>Név: ……………………………… Osztály: ……… Dátum: ………</span></header>
+        {list.map((s, i) => (
+          <section key={s.id} className="ws-item">
+            <h3>{i + 1}. {s.title}</h3>
+            {(s.images || []).map((im) => <img key={im.path} src={publicUrl(im.path)} alt="" />)}
+            {s.body && <div className="ws-text">{String(s.body).slice(0, 2500)}{String(s.body).length > 2500 ? ' […]' : ''}</div>}
+            {(s.questions || []).map((q, j) => <div key={j} className="ws-q"><b>{q.q}</b> <span>(… / {q.points || 1} p)</span><div className="ws-lines" /></div>)}
+          </section>
+        ))}
+        <footer className="small">Összesen: … / {list.reduce((a, s) => a + (s.questions || []).reduce((b, q) => b + (Number(q.points) || 1), 0), 0)} pont</footer>
+      </article>
+    </div>
+  );
+}

@@ -1,5 +1,6 @@
 // Tanulás: a lektorált tananyagok fejezetei idővonalon (egyetemes és magyar sáv), és fejezetenkénti feldolgozás a Mentorral
 import { useEffect, useMemo, useRef, useState } from 'react';
+import TopicSources from '../TopicSources.jsx';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
@@ -224,7 +225,7 @@ function TimeBands({ chapters, done }) {
 }
 
 // ---------- Egy fejezet feldolgozása ----------
-const TABS = [['vazlat', '📋 Vázlat'], ['lepesek', '🪜 Lépésről lépésre'], ['fogalmak', '💡 Fogalmak'], ['evszamok', '📅 Évszámok'], ['szemelyek', '👤 Személyek és helyek'], ['ok', '🔗 Ok és okozat'], ['kerdezz', '🦉 Kérdezz'], ['video', '🎬 Videók']];
+const TABS = [['vazlat', '📋 Vázlat'], ['lepesek', '🪜 Lépésről lépésre'], ['fogalmak', '💡 Fogalmak'], ['evszamok', '📅 Évszámok'], ['szemelyek', '👤 Személyek és helyek'], ['ok', '🔗 Ok és okozat'], ['forrasok', '📜 Források'], ['kerdezz', '🦉 Kérdezz'], ['video', '🎬 Videók']];
 
 export function StudyChapter() {
   const { mid, idx } = useParams();
@@ -319,6 +320,7 @@ export function StudyChapter() {
                 ))}
               </div>
             )}
+            {tab === 'forrasok' && meta && <TopicSources from={meta.from} to={meta.to} scope={meta.scope} title={meta.title} />}
             {tab === 'kerdezz' && <Ask ctx={ctxText} title={ch.title} />}
             {tab === 'video' && (
               <div>
