@@ -146,7 +146,7 @@ export function Jegyzet({ d, meta, title }) {
   const u = (txt) => String(txt).split(/(\s+)/).map((w, i) => (terms.has(w.replace(/[.,;:()]/g, '').toLowerCase()) ? <u key={i}>{w}</u> : w));
   return (
     <div className="jg-paper">
-      <div className="jg-top"><span>{today}</span><span>{meta.pages ? `tk. ${meta.pages}. o.` : ''}</span></div>
+      <div className="jg-top"><span>{today}</span><span /></div>
       <h3 className="jg-title">{title}</h3>
       {d.outline.map((o, i) => (
         <div key={i} className="jg-sec">

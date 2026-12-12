@@ -166,7 +166,7 @@ export default function Planner() {
 
       {d && (
         <article id="pl-out" className={`pl-sheet mt pl-${type}`}>
-          {!['illusztralt', 'jegyzet'].includes(type) && <header className="pl-head"><h2>{title}</h2><span>{meta.from != null ? `${yl(meta.from)}–${yl(meta.to)}` : ''}{meta.pages ? ` · tk. ${meta.pages}. o.` : ''}</span></header>}
+          {!['illusztralt', 'jegyzet'].includes(shown) && <header className="pl-head"><h2>{title}</h2><span>{meta.from != null ? `${yl(meta.from)}–${yl(meta.to)}` : ''}</span></header>}
           {shown === 'illusztralt' && <Plakat key={`${mat}-${chi}`} ch={ch} meta={meta} title={title} mat={mat} idx={Number(chi)} subject={matSubj} isTeacher={isTeacher} />}
           {shown === 'kepregeny' && <Kepregeny key={`${mat}-${chi}`} d={d} title={title} meta={meta} />}
           {shown === 'jegyzet' && <Jegyzet d={d} meta={meta} title={title} />}
