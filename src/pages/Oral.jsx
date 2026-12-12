@@ -462,7 +462,7 @@ function TeacherPanel({ topics, onChange }) {
           </tr>
         ))}
       </tbody></table>
-      <p className="small muted">Osztályonként és tantárgyanként állíthatod: a megnyitott osztály diákjai a menüben látják a „Szóbeli” lehetőséget, és csak a bekapcsolt tantárgy tételeit kapják.</p>
+      <p className="small muted">(Ugyanez a <Link to="/tanar/osztalyok">🏫 Osztályok</Link> oldalon is állítható.) Osztályonként és tantárgyanként állíthatod: a megnyitott osztály diákjai a menüben látják a „Szóbeli” lehetőséget, és csak a bekapcsolt tantárgy tételeit kapják.</p>
 
       <TetelUpload onDone={async () => { const { data: m } = await supabase.from('materials').select('id,title,folder,subject,topic').order('title'); setMats(m || []); }} />
 

@@ -6,7 +6,6 @@ import { supabase, hasBackend } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { useAsync } from '../useAsync.js';
 import { SUBJECTS, normalize, FOLDERS, folderOf, folderIcon, sortFolders, withFolderFallback } from '../data.js';
-import Classes from './Classes.jsx';
 import HeroAdmin from './HeroAdmin.jsx';
 import BulkUpload from './BulkUpload.jsx';
 
@@ -141,6 +140,7 @@ function Dashboard() {
         <Link to="/tanar/ppt-import" className="btn">📥 Diasorok feltöltése</Link>
         <Link to="/szobeli#feltoltes" className="btn">🎓 Érettségi tételek</Link>
         <Link to="/tanar/diakok" className="btn">📊 Diákok eredményei</Link>
+        <Link to="/tanar/osztalyok" className="btn">🏫 Osztályok és láthatóság</Link>
         <Link to="/tanulas" className="btn">🧭 Tanulás</Link>
         <Link to="/toronyostrom" className="btn">🏰 Toronyostrom</Link>
         <Link to="/arena" className="btn">⚔️ Aréna</Link>
@@ -211,7 +211,11 @@ function Dashboard() {
           </table>
         </div>
       )}
-      <Classes />
+      <section className="panel">
+        <h2 className="h3">🏫 Osztályok</h2>
+        <p className="muted small">Az osztályok felvétele, a belépési kódok és a diákok, valamint hogy melyik osztály mit lát (történelem, földrajz, szóbeli tételek): mind egy helyen.</p>
+        <Link to="/tanar/osztalyok" className="btn btn-primary">Osztályok kezelése →</Link>
+      </section>
       <HeroAdmin />
       <SetPassword />
     </div>
