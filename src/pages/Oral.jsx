@@ -368,6 +368,7 @@ function Exam({ topic, onDone }) {
 
 // ---------- tanári rész ----------
 function TeacherPanel({ topics, onChange }) {
+  useEffect(() => { if (window.location.hash.includes('feltoltes')) setTimeout(() => document.getElementById('feltoltes')?.scrollIntoView({ behavior: 'smooth' }), 400); }, []);
   const [classes, setClasses] = useState([]);
   const [open, setOpen] = useState(new Set());
   const [mats, setMats] = useState([]);
@@ -445,11 +446,13 @@ function TeacherPanel({ topics, onChange }) {
     if (error) toast(error.message, 'bad'); else setOv({ cls: cid, rows: data || [] });
   };
   return (
-    <section className="panel mt oral-teacher">
+    <section className="panel mt oral-teacher" id="feltoltes">
       <h2>🎓 Tanári beállítások</h2>
       <h3>Kik látják a szóbeli modult?</h3>
       <div className="study-chips">{classes.map((c) => <button key={c.id} className={`study-chip${open.has(c.id) ? ' active' : ''}`} onClick={() => toggleClass(c.id)}>{open.has(c.id) ? '✓ ' : ''}{c.name}</button>)}</div>
       <p className="small muted">A kijelölt osztályok diákjai a szobában és a menüben látják a „Szóbeli érettségi” lehetőséget.</p>
+
+      <TetelUpload onDone={async () => { const { data: m } = await supabase.from('materials').select('id,title,folder,subject,topic').order('title'); setMats(m || []); }} />
 
       <h3 className="mt">Tételek készítése tananyagból</h3>
       <p className="small muted">Töltsd fel a tételeket a Tananyagok közé (pl. „Szóbeli tételek” mappába, PDF vagy Word). Itt kiválasztod, a Mentor megkeresi benne a tételeket, és mindegyikből elkészíti a tételkártyát, a 12 perces utat és a kártyákat. Egy tétel kidolgozása egyszer fut le.</p>
@@ -508,4 +511,106 @@ function TeacherPanel({ topics, onChange }) {
       )}
     </section>
   );
+}
+
+// ---------- érettségi tételfájlok feltöltése az adatbankba ----------
+function TetelUpload({ onDone }) {
+  const [subj, setSubj] = useState('tortenelem');
+  const [lvl, setLvl] = useState('kozep');
+  const [busy, setBusy] = useState('');
+  const [res, setRes] = useState(null);
+  const folder = `Szóbeli érettségi – ${subj === 'foldrajz' ? 'Földrajz' : 'Történelem'}`;
+  const go = async (files) => {
+    const list = [...files].filter((f) => /\.(docx|pdf|pptx|txt|md)$/i.test(f.name));
+    if (!list.length) { toast('Word (.docx), PDF vagy PowerPoint fájlt válassz.', 'bad'); return; }
+    let ok = 0;
+    // egy nagy Word-fájl az összes tétellel: tételenként szétbontjuk (a Mentor így minden tételt teljes egészében lát)
+    for (const f of list.filter((x) => /\.docx$/i.test(x.name))) {
+      try {
+        setBusy(`${f.name}: tételek keresése a fájlban…`);
+        const parts = await splitDocx(f);
+        if (parts.length >= 3) {
+          for (let j = 0; j < parts.length; j += 1) {
+            const p = parts[j];
+            setBusy(`${f.name}: ${p.n}. tétel mentése (${j + 1}/${parts.length})`);
+            const { error } = await supabase.from('materials').insert({ title: `${subj === 'foldrajz' ? 'Földrajz' : 'Történelem'} ${p.n}. tétel: ${p.title}`.slice(0, 250), subject: subj, topic: `${p.n}. tétel`, level: lvl === 'emelt' ? 'emelt' : 'kozep', summary: `Szóbeli érettségi tétel – ${f.name}`, body: p.body, status: 'draft', folder });
+            if (error) throw error;
+            ok += 1;
+          }
+          list.splice(list.indexOf(f), 1);
+        }
+      } catch (e) { toast(`${f.name}: ${e.message}`, 'bad'); }
+    }
+    for (let i = 0; i < list.length; i += 1) {
+      const f = list[i];
+      setBusy(`Feltöltés: ${i + 1} / ${list.length} – ${f.name}`);
+      try {
+        if (f.size > 48 * 1024 * 1024) throw new Error('túl nagy (max. 48 MB) – mentsd el tömörített képekkel');
+        const n = (f.name.match(/^(\d{1,2})[\s._-]/) || [])[1];
+        const title = `${subj === 'foldrajz' ? 'Földrajz' : 'Történelem'} – ${f.name.replace(/\.[^.]+$/, '').replace(/_/g, ' ')}`;
+        const { data: mat, error } = await supabase.from('materials').insert({ title, subject: subj, topic: n ? `${Number(n)}. tétel` : null, level: lvl === 'emelt' ? 'emelt' : 'kozep', summary: 'Szóbeli érettségi tétel (feltöltött fájl)', body: '', status: 'draft', folder }).select('id').single();
+        if (error) throw error;
+        const [up] = await uploadFilesBig([f], `tetelek/${mat.id.slice(0, 8)}`);
+        const { error: e2 } = await supabase.from('material_files').insert({ material_id: mat.id, path: up.path, name: up.name, mime: up.mime || f.type, size: up.size, sort: 0 });
+        if (e2) throw e2;
+        ok += 1;
+      } catch (e) { toast(`${f.name}: ${e.message}`, 'bad'); }
+    }
+    setBusy(''); setRes({ ok, folder }); onDone?.();
+  };
+  return (
+    <div className="oral-upload mt">
+      <h3 className="m0">📤 Érettségi tételek feltöltése az adatbankba</h3>
+      <p className="small muted">Tölts fel tételenként egy fájlt (pl. <code>01_terkep_vilagnepesseg.docx</code>), vagy egy nagy fájlt az összes tétellel. Word, PDF vagy PowerPoint is lehet, fájlonként max. 48 MB. A fájlok a Tananyagok közé, a „{folder}” mappába kerülnek (a diákok nem látják), utána lent a mappából egy kattintással kidolgoztathatod őket.</p>
+      <div className="row gap wrap center-v">
+        <div className="seg">{[['tortenelem', '🏛️ Történelem'], ['foldrajz', '🌍 Földrajz']].map(([k, l]) => <button key={k} className={subj === k ? 'on' : ''} onClick={() => setSubj(k)}>{l}</button>)}</div>
+        <div className="seg">{[['kozep', 'Közép'], ['emelt', 'Emelt']].map(([k, l]) => <button key={k} className={lvl === k ? 'on' : ''} onClick={() => setLvl(k)}>{l}</button>)}</div>
+        <label className="btn btn-primary">📂 Tételfájlok kiválasztása
+          <input type="file" multiple accept=".docx,.pdf,.pptx,.txt,.md" hidden disabled={!!busy} onChange={(e) => go(e.target.files)} />
+        </label>
+      </div>
+      {busy && <div className="notice mt"><span className="spinner" /> {busy}</div>}
+      {res && <div className="notice mt">✅ {res.ok} tétel feltöltve a „{res.folder}” mappába. Lent az „Egy tananyag = egy tétel (mappa)” résznél válaszd ki ezt a mappát, és indítsd a kidolgozást (egy nagy fájlnál: „Tételek készítése tananyagból”).</div>}
+    </div>
+  );
+}
+
+// a tételfájlok nagyobbak lehetnek, mint a szokásos 25 MB
+async function uploadFilesBig(files, folder) {
+  const { supabase: sb } = await import('../supabase.js');
+  const { STORAGE_BUCKET } = await import('../config.js');
+  const { safeName, publicUrl } = await import('../upload.js');
+  const out = [];
+  for (const f of files) {
+    const path = `${folder}/${crypto.randomUUID().slice(0, 8)}-${safeName(f.name)}`;
+    const { error } = await sb.storage.from(STORAGE_BUCKET).upload(path, f, { contentType: f.type || undefined, upsert: false });
+    if (error) throw new Error(error.message);
+    out.push({ path, name: f.name, mime: f.type || '', size: f.size, url: publicUrl(path) });
+  }
+  return out;
+}
+
+// .docx szövege bekezdésenként, majd szétvágás a „12. tétel” / „12. Tétel” sorok mentén
+async function splitDocx(file) {
+  const { default: JSZip } = await import('jszip');
+  const zip = await JSZip.loadAsync(file);
+  const x = await zip.file('word/document.xml')?.async('string');
+  if (!x) return [];
+  const doc = new DOMParser().parseFromString(x, 'application/xml');
+  const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+  const lines = [...doc.getElementsByTagNameNS(W, 'p')].map((p) => [...p.getElementsByTagNameNS(W, 't')].map((t) => t.textContent).join(''));
+  const heads = [];
+  lines.forEach((l, i) => { const m = l.trim().match(/^(\d{1,2})\.\s*[Tt][ée]tel\b\s*(.*)$/); if (m) heads.push({ i, n: Number(m[1]), rest: m[2] }); });
+  // csak az első előfordulás számít (az értékelési útmutató ugyanazt a sorszámot ismételheti – az a tételhez tartozik)
+  const firsts = heads.filter((h, k) => heads.findIndex((x) => x.n === h.n) === k);
+  if (firsts.length < 3) return [];
+  return firsts.map((h, k) => {
+    const end = firsts[k + 1] ? firsts[k + 1].i : lines.length;
+    // a tétel előtti „Téma:” sor (ha van) is a tételhez tartozik
+    let start = h.i; while (start > 0 && start > (firsts[k - 1]?.i ?? -1) + 1 && /^(Téma|\s*[-–•]|\s*$)/.test(lines[start - 1])) start -= 1;
+    const seg = lines.slice(start, end).filter((l) => l.trim());
+    const tema = seg.find((l) => /^Téma:/.test(l))?.replace(/^Téma:\s*/, '') || '';
+    const task = seg.slice(seg.findIndex((l) => /tétel/i.test(l)) + 1).find((l) => l.trim().length > 15) || '';
+    return { n: h.n, title: (h.rest || tema || task).slice(0, 160), body: seg.join('\n') };
+  });
 }
