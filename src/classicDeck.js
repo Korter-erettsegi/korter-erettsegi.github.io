@@ -61,10 +61,11 @@ export function buildClassic({ ch, meta, matTitle, imgs = [], srcs = [], opt = {
   // a maradék képek galériában, diánként legfeljebb 3
   const rest = pool.slice(pi);
   for (let i = 0; i < rest.length && i < 12; i += 3) S.push({ type: 'gallery', head: topic, imgs: rest.slice(i, i + 3) });
-  const dates = [...(ch.dates || [])].sort((a, b) => (a.year ?? 0) - (b.year ?? 0)).slice(0, 8);
-  const people = (ch.people || []).slice(0, 6);
-  const concepts = (ch.concepts || []).slice(0, 8);
-  if (dates.length || people.length || concepts.length) S.push({ type: 'minimum', head: topic, dates, people, concepts });
+  const dates = [...(ch.dates || [])].sort((a, b) => (a.year ?? 0) - (b.year ?? 0)).slice(0, 12);
+  const people = (ch.people || []).slice(0, 10);
+  const concepts = (ch.concepts || []).slice(0, 12);
+  const places = opt.places === false ? [] : (ch.places || []).slice(0, 10);
+  if (dates.length || people.length || concepts.length || places.length) S.push({ type: 'minimum', head: topic, dates, people, concepts, places });
   if (opt.quiz && ch.quiz?.length) ch.quiz.slice(0, opt.quizN || 3).forEach((q) => S.push({ type: 'quiz', head: topic, q: q.q, o: q.o || [], c: q.c, e: q.e }));
   const n = S.length - 1;
   S.forEach((s, i) => { if (i) s.counter = `${i} / ${n}`; });
@@ -100,7 +101,7 @@ export async function makeClassicPptx(S, fileName, ch = {}) {
   const pptx = new PptxGenJS();
   pptx.layout = 'LAYOUT_WIDE';
   const bg = { data: parchment().replace(/^data:/, '') };
-  const terms = [...(ch.concepts || []).map((c) => c.t), ...(ch.people || []).map((p) => p.n), ...(ch.dates || []).map((d) => d.when)].filter((t) => t && t.length > 2);
+  const terms = [...(ch.terms || [...(ch.concepts || []).map((c) => c.t), ...(ch.people || []).map((p) => p.n)]), ...(ch.dates || []).map((d) => String(d.when).replace(/\.$/, ''))].filter((t) => t && t.length > 2);
   const header = (s, d) => {
     s.background = bg;
     s.addShape('rect', { x: 0, y: 0, w: 13.33, h: 0.72, fill: { color: RED }, line: { color: '5A1A10', width: 1 } });
@@ -168,15 +169,17 @@ export async function makeClassicPptx(S, fileName, ch = {}) {
       const n = d.imgs.length; const w = (12.9 - (n - 1) * 0.2) / n;
       d.imgs.forEach((im, i) => picture(s, im, 0.2 + i * (w + 0.2), 0.95, w, 6.45));
     } else if (d.type === 'minimum') {
-      s.addText('❖ Érettségi minimum: évszámok, nevek, fogalmak', { x: 0.25, y: 0.85, w: 12.85, h: 0.5, fontFace: FONT, fontSize: 22, bold: true, color: INK });
+      const E = (x) => (x.lvl === 'emelt' ? ' (E)' : '');
+      s.addText(`❖ Érettségi minimum${d.places?.length ? ': évszámok, nevek, fogalmak, helyszínek' : ': évszámok, nevek, fogalmak'}`, { x: 0.25, y: 0.85, w: 12.85, h: 0.5, fontFace: FONT, fontSize: 22, bold: true, color: INK });
+      const cols = [['Évszámok', d.dates.map((x) => [x.when + E(x), cut(x.e, 60)])], ['Nevek', d.people.map((x) => [x.n + E(x), cut(x.x, 55)])], ['Fogalmak', d.concepts.map((x) => [x.t + E(x), cut(x.x, 55)])], ...(d.places?.length ? [['Helyszínek', d.places.map((x) => [x.n + E(x), ''])]] : [])].filter((c) => c[1].length);
+      const cw = (12.85 - (cols.length - 1) * 0.2) / cols.length;
       const col = (x, w, title, items) => {
         s.addText(title, { x, y: 1.45, w, h: 0.45, fontFace: FONT, fontSize: 17, bold: true, color: 'FFFFFF', fill: { color: RED }, align: 'center' });
         s.addText(items.map((it) => [{ text: it[0], options: { bold: true } }, { text: it[1] ? ` – ${it[1]}` : '', options: { breakLine: true } }]).flat(),
-          { x, y: 1.95, w, h: 5.35, fontFace: FONT, fontSize: items.length > 6 ? 15 : 18, color: INK, valign: 'top', paraSpaceAfter: 4, fill: { color: 'FFF7DC', transparency: 20 } });
+          { x, y: 1.95, w, h: 5.35, fontFace: FONT, fontSize: items.length > 9 ? 13 : items.length > 6 ? 15 : 18, color: INK, valign: 'top', paraSpaceAfter: 4, fill: { color: 'FFF7DC', transparency: 20 } });
       };
-      col(0.25, 4.1, 'Évszámok', d.dates.map((x) => [x.when, cut(x.e, 60)]));
-      col(4.6, 4.1, 'Nevek', d.people.map((x) => [x.n, cut(x.x, 55)]));
-      col(8.95, 4.13, 'Fogalmak', d.concepts.map((x) => [x.t, cut(x.x, 55)]));
+      cols.forEach(([t, items], i) => col(0.25 + i * (cw + 0.2), cw, t, items));
+      if (cols.some((c) => c[1].some((it) => / \(E\)$/.test(it[0])))) s.addText('(E) = csak emelt szinten kérik', { x: 0.25, y: 7.1, w: 12.85, h: 0.3, fontFace: FONT, fontSize: 11, italic: true, color: INK, align: 'right' });
     } else if (d.type === 'quiz') {
       s.addText(`❖ ${d.q}`, { x: 0.25, y: 0.9, w: 12.85, h: 1.4, fontFace: FONT, fontSize: 24, bold: true, color: INK, fit: 'shrink' });
       s.addText(d.o.map((o, i) => ({ text: `${'ABCD'[i]}) ${o}`, options: { breakLine: true } })), { x: 0.8, y: 2.5, w: 11.7, h: 4.5, fontFace: FONT, fontSize: 22, color: INK, valign: 'top', paraSpaceAfter: 10 });

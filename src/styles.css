@@ -1419,3 +1419,5 @@ h1, h2 { font-family: var(--serif); }
 .cl-img { max-height: 45%; max-width: 70%; object-fit: contain; margin: 4px auto 0; display: block; }
 .cl-quote { border: 1px dotted #000; padding: 4px; text-align: justify; margin-top: 3px; }
 .cl-gal { display: flex; gap: 4px; height: 100%; } .cl-gal img { flex: 1; min-width: 0; object-fit: contain; }
+.btn-link { background: none; border: 0; padding: 0 2px; cursor: pointer; color: inherit; opacity: .6; }
+.btn-link:hover { opacity: 1; }

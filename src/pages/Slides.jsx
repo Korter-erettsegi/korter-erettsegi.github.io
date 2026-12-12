@@ -9,6 +9,8 @@ import { toast } from '../hero.jsx';
 import { publicUrl } from '../upload.js';
 import { kindOf, sourcesFor } from '../sourceKinds.js';
 import { buildClassic, makeClassicPptx, parchment } from '../classicDeck.js';
+import { requirements, filterChapter } from '../kovetelmeny.js';
+import { loadLexika } from '../data.js';
 
 const THEMES = {
   klasszikus: { name: 'Érettségi vázlat (pergamen, a te stílusod)', bg: 'F3E1A6', head: '7B2A1C', accent: 'D9B45A', text: '1A1A1A', soft: 'FFF7DC' },
@@ -138,7 +140,9 @@ export default function Slides() {
   const [data, setData] = useState(null);
   const [busy, setBusy] = useState('');
   const [theme, setTheme] = useState('klasszikus');
-  const [opt, setOpt] = useState({ causes: true, dates: true, people: true, places: false, concepts: true, quiz: true, quizN: 3, images: true, sources: true, srcN: 4 });
+  const [lex, setLex] = useState(null);
+  useEffect(() => { loadLexika().then(setLex).catch(() => setLex([])); }, []);
+  const [opt, setOpt] = useState({ level: 'emelt', causes: true, dates: true, people: true, places: true, concepts: true, quiz: true, quizN: 3, images: true, sources: true, srcN: 4 });
   const [imgs, setImgs] = useState([]);
   const [srcs, setSrcs] = useState([]);
   const [help, setHelp] = useState(false);
@@ -164,11 +168,18 @@ export default function Slides() {
     try { setData(await askAI({ action: 'chapter', material_id: mat, idx: Number(i) })); } catch (e) { toast(e.message, 'bad'); } finally { setBusy(''); }
   };
 
+  // csak az érettségi követelményekben szereplő elemek (közép / közép + emelt)
+  const chF = useMemo(() => {
+    if (!data || !dg) return data;
+    if (opt.level === 'mind' || !lex?.length) return data;
+    const meta = dg.chapters?.[Number(chi)] || {};
+    return filterChapter(data, requirements(lex, { from: meta.from, to: meta.to, level: opt.level, subject: mats.find((m) => m.id === mat)?.subject || 'tortenelem' }));
+  }, [data, dg, chi, lex, opt.level, mats, mat]);
   const slides = useMemo(() => {
-    if (src === 'fejezet' && data && dg) return fromChapter(data, dg.chapters?.[Number(chi)] || {}, mats.find((m) => m.id === mat)?.title || '', { ...opt, imgs, srcs });
+    if (src === 'fejezet' && chF && dg) return fromChapter(chF, dg.chapters?.[Number(chi)] || {}, mats.find((m) => m.id === mat)?.title || '', { ...opt, imgs, srcs });
     if (src === 'tetel' && oral) { const t = orals.find((x) => x.id === oral); return t ? fromOral(t, opt) : null; }
     return null;
-  }, [src, data, dg, chi, mat, mats, oral, orals, opt, imgs, srcs]);
+  }, [src, chF, dg, chi, mat, mats, oral, orals, opt, imgs, srcs]);
 
   // a forrásokból a diákhoz: kép (kép/ábra) vagy idézet + forrásmegjelölés
   const srcModels = useMemo(() => [...srcs].sort((a, b) => (kindOf(a) === 'szoveg') - (kindOf(b) === 'szoveg')).slice(0, opt.sources ? opt.srcN : 0).map((x) => {
@@ -178,15 +189,15 @@ export default function Slides() {
     return { title: x.title, text: text.length > 1400 ? `${text.slice(0, 1390)} […]` : text, cite, url: x.images?.[0] ? publicUrl(x.images[0].path) : null, notes: (x.questions || []).map((q) => `${q.q} (${q.points || 1} p)`).join('\n') };
   }), [srcs, opt.sources, opt.srcN]);
   const classic = useMemo(() => {
-    if (theme !== 'klasszikus' || src !== 'fejezet' || !data || !dg) return null;
-    return buildClassic({ ch: data, meta: dg.chapters?.[Number(chi)] || {}, matTitle: mats.find((m) => m.id === mat)?.title || '', imgs: opt.images ? imgs : [], srcs: srcModels, opt });
-  }, [theme, src, data, dg, chi, mats, mat, imgs, srcModels, opt]);
+    if (theme !== 'klasszikus' || src !== 'fejezet' || !chF || !dg) return null;
+    return buildClassic({ ch: chF, meta: dg.chapters?.[Number(chi)] || {}, matTitle: mats.find((m) => m.id === mat)?.title || '', imgs: opt.images ? imgs : [], srcs: srcModels, opt });
+  }, [theme, src, chF, dg, chi, mats, mat, imgs, srcModels, opt]);
 
   const download = async () => {
     setBusy('PowerPoint fájl készül…');
     try {
       const name = (slides[0]?.title || 'KorTer').replace(/[^\p{L}\p{N} ._-]+/gu, '').trim().slice(0, 60) || 'KorTer';
-      if (classic) await makeClassicPptx(classic, `${name}.pptx`, data);
+      if (classic) await makeClassicPptx(classic, `${name}.pptx`, chF);
       else await makePptx(slides, THEMES[theme], `${name}.pptx`);
       toast('Letöltve! Most töltsd fel Canvába.', 'ok'); setHelp(true);
     } catch (e) { toast(e.message, 'bad'); } finally { setBusy(''); }
@@ -225,6 +236,17 @@ export default function Slides() {
         {src === 'tetel' && !orals.length && <p className="small muted mt-s">Még nincs kidolgozott szóbeli tétel – a Szóbeli oldalon tudod elkészíteni őket.</p>}
         {busy && <div className="notice mt"><span className="spinner" /> {busy}</div>}
 
+        {src === 'fejezet' && (
+          <div className="row gap wrap mt center-v">
+            <b>Szint:</b>
+            <select className="input input-sm" value={opt.level} onChange={(e) => setOpt({ ...opt, level: e.target.value })}>
+              <option value="emelt">Közép + emelt szint követelményei</option>
+              <option value="kozep">Csak középszint</option>
+              <option value="mind">Minden (szűrés nélkül)</option>
+            </select>
+            {opt.level !== 'mind' && chF?.terms && <small className="muted">{chF.concepts.length} fogalom · {chF.people.length} név · {chF.dates.length} évszám · {chF.places.length} helyszín a követelményekből</small>}
+          </div>
+        )}
         <div className="row gap wrap mt center-v">
           <b>Mi kerüljön bele?</b>
           {src === 'fejezet' && chk('causes', 'ok–okozat')}

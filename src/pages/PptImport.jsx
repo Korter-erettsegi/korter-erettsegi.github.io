@@ -18,6 +18,7 @@ const NS = {
   rel: 'http://schemas.openxmlformats.org/package/2006/relationships',
 };
 const ERA_OF = (y) => (y == null ? null : y < 476 ? '1. Az ókor' : y < 1492 ? '2. A középkor' : y < 1789 ? '3. A kora újkor' : y < 1914 ? '4. Az újkor' : y < 1945 ? '5. A világháborúk kora' : y < 1991 ? '6. A hidegháború kora' : '7. A jelenkor');
+export const ERA_YEARS = { '1. Az ókor': [-3000, 476], '2. A középkor': [476, 1492], '3. A kora újkor': [1492, 1789], '4. Az újkor': [1789, 1914], '5. A világháborúk kora': [1914, 1945], '6. A hidegháború kora': [1945, 1991], '7. A jelenkor': [1991, 2025] };
 export const ERAS = ['1. Az ókor', '2. A középkor', '3. A kora újkor', '4. Az újkor', '5. A világháborúk kora', '6. A hidegháború kora', '7. A jelenkor'];
 const MAXB = 48 * 1024 * 1024;
 // letölthető másolat: a nagy képeket 1280 px-re kicsinyítjük és JPG-be tesszük (az átlátszó PNG marad PNG),
@@ -311,9 +312,10 @@ export default function PptImport() {
         const rows = d.items.filter((it) => it.kind !== 'ki').map((it) => {
           const img = it.media ? used.get(it.media) : null;
           if (it.media && !img) return null;
-          return { title: it.title.slice(0, 200), topic: ERA_OF(it.year_from), level: 'kozep',
+          const yf = it.year_from ?? ERA_YEARS[d.era]?.[0] ?? null; const yt = it.year_from != null ? it.year_to : (ERA_YEARS[d.era]?.[1] ?? null);
+          return { title: it.title.slice(0, 200), topic: ERA_OF(it.year_from) || d.era || null, level: 'kozep',
             intro: `${{ kep: 'Képi forrás', abra: 'Ábra / diagram', szoveg: 'Szöveges forrás' }[it.kind]} · ${d.name}, ${it.slide}. dia`, body: it.caption, images: img ? [{ path: img.path, name: img.name, mime: img.mime, caption: '' }] : [],
-            questions: Q[it.kind], published: pub, subject: d.subject || subject, year_from: it.year_from, year_to: it.year_to, scope: null, origin: `Saját diasor: ${d.name}`, material_id: mat.id };
+            questions: Q[it.kind], published: pub, subject: d.subject || subject, year_from: yf, year_to: yt, scope: null, origin: `Saját diasor: ${d.name}`, material_id: mat.id };
         }).filter(Boolean);
         for (let i = 0; i < rows.length; i += 80) { const { error } = await supabase.from('sources').insert(rows.slice(i, i + 80)); if (error) throw error; nSrc += rows.slice(i, i + 80).length; }
         d.zip = null;
