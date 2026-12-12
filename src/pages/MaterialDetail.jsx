@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
+import FullscreenBox from '../FullscreenBox.jsx';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { supabase, fileUrl } from '../supabase.js';
@@ -32,16 +33,17 @@ function FileBlock({ f }) {
   const kind = fileKind(f);
   return (
     <figure className="file-block">
-      {kind === 'image' && <img src={url} alt={f.name} loading="lazy" />}
-      {kind === 'pdf' && <iframe src={url} title={f.name} className="pdf-frame" />}
+      {kind === 'image' && <FullscreenBox className="fs-media"><img src={url} alt={f.name} loading="lazy" /></FullscreenBox>}
+      {kind === 'pdf' && <FullscreenBox className="fs-media"><iframe src={url} title={f.name} className="pdf-frame" allowFullScreen /></FullscreenBox>}
       {kind === 'video' && <video src={url} controls preload="metadata" />}
       {kind === 'audio' && <audio src={url} controls preload="none" />}
       {kind === 'office' && (
-        <iframe
+        <FullscreenBox className="fs-media"><iframe
           src={`https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(url)}`}
           title={f.name}
           className="pdf-frame"
-        />
+          allowFullScreen
+        /></FullscreenBox>
       )}
       <figcaption>
         <span>{ICONS[kind]} {f.name} <span className="muted small">{formatSize(f.size)}</span></span>

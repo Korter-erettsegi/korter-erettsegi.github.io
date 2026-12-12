@@ -2,6 +2,7 @@
 // idővonal és összegzés. A szöveget a Mentor írja (poster), a rajzokat egy ingyenes képgeneráló (Pollinations) készíti
 // felirat nélkül – így a magyar szöveg mindig hibátlan. A tanár elmentheti: ezután a diákok azonnal a kész plakátot látják.
 import { useEffect, useRef, useState } from 'react';
+import FullscreenBox from '../FullscreenBox.jsx';
 import { supabase } from '../supabase.js';
 import { askAI } from '../ai.js';
 import { toast } from '../hero.jsx';
@@ -220,7 +221,7 @@ export default function Plakat({ ch, meta, title, mat, idx, subject, isTeacher }
       {!p && saved === null && !busy && (
         <p className="muted small no-print">A Mentor a fejezet kidolgozásából megírja a plakát szövegét (cím, 4 számozott doboz kiemelt kulcsszavakkal, {geo ? 'fogalmak és helyek' : 'személyek és fogalmak'}, idővonal, összegzés), az ingyenes képgeneráló pedig 6 akvarell rajzot készít hozzá felirat nélkül. A rajzok kb. 4–5 perc alatt készülnek el.{isTeacher ? ' Ha elmented, a diákok azonnal a kész plakátot látják.' : ''}</p>
       )}
-      {p && <PosterView p={p} images={images} geo={geo} />}
+      {p && <FullscreenBox className="fs-poster"><PosterView p={p} images={images} geo={geo} /></FullscreenBox>}
     </div>
   );
 }

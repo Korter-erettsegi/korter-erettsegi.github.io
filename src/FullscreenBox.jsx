@@ -2,7 +2,7 @@
 // Ha a böngésző nem ismeri a Fullscreen API-t (pl. iPhone Safari), az ablakot tölti ki.
 import { useEffect, useRef, useState } from 'react';
 
-export default function FullscreenBox({ children, className = '' }) {
+export function useFullscreen() {
   const ref = useRef(null);
   const [real, setReal] = useState(false);
   const [pseudo, setPseudo] = useState(false);
@@ -24,7 +24,8 @@ export default function FullscreenBox({ children, className = '' }) {
     return () => { document.removeEventListener('keydown', esc); document.body.style.overflow = ''; setTimeout(() => window.dispatchEvent(new Event('resize')), 60); };
   }, [pseudo]);
   const on = real || pseudo;
-  const toggle = () => {
+  const toggle = (e) => {
+    e?.stopPropagation?.();
     const el = ref.current;
     if (real) { (document.exitFullscreen || document.webkitExitFullscreen)?.call(document); return; }
     if (pseudo) { setPseudo(false); return; }
@@ -32,11 +33,23 @@ export default function FullscreenBox({ children, className = '' }) {
     if (req) Promise.resolve(req.call(el)).catch(() => setPseudo(true));
     else setPseudo(true);
   };
+  return { ref, on, pseudo, toggle };
+}
+
+export function FsButton({ fs, className = 'btn btn-sm' }) {
   return (
-    <div ref={ref} className={`fs-box ${on ? 'fs-on' : ''} ${pseudo ? 'fs-pseudo' : ''} ${className}`}>
-      <button type="button" className="btn btn-sm fs-btn" onClick={toggle} title={on ? 'Kilépés a teljes képernyőből (Esc)' : 'Teljes képernyő'}>
-        {on ? '✕ Kilépés' : '⛶ Teljes képernyő'}
-      </button>
+    <button type="button" className={className} onClick={fs.toggle} title={fs.on ? 'Kilépés a teljes képernyőből (Esc)' : 'Teljes képernyő'}>
+      {fs.on ? '✕ Kilépés' : '⛶ Teljes képernyő'}
+    </button>
+  );
+}
+
+export default function FullscreenBox({ children, className = '', ...rest }) {
+  const fs = useFullscreen();
+  const { ref, on, pseudo } = fs;
+  return (
+    <div ref={ref} {...rest} className={`fs-box ${on ? 'fs-on' : ''} ${pseudo ? 'fs-pseudo' : ''} ${className}`}>
+      <FsButton fs={fs} className="btn btn-sm fs-btn" />
       {children}
     </div>
   );
