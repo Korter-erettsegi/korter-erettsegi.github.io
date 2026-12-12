@@ -1396,3 +1396,4 @@ h1, h2 { font-family: var(--serif); }
 .deck-card img, .deck-noimg { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--soft); display: grid; place-items: center; font-size: 2rem; }
 .deck-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
 .ppt-name { flex: 1; min-width: 200px; font-weight: 700; }
+.ppt-where { flex: 1 0 100%; display: flex; flex-direction: column; gap: 6px; padding: 8px 12px; border-radius: 10px; background: var(--soft); }
