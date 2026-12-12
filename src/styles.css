@@ -1390,3 +1390,9 @@ h1, h2 { font-family: var(--serif); }
   body { background: #fff !important; } .container.page { padding: 0 !important; max-width: none; }
   .pl-sheet { border: 0; box-shadow: none; max-width: none; padding: 0; background-image: none; }
 }
+.deck-era { margin-top: 18px; } .deck-era h2 { margin: 0 0 8px; }
+.deck-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.deck-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; }
+.deck-card img, .deck-noimg { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--soft); display: grid; place-items: center; font-size: 2rem; }
+.deck-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
+.ppt-name { flex: 1; min-width: 200px; font-weight: 700; }

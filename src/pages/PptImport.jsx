@@ -37,7 +37,7 @@ async function compressPptx(JSZip, zip) {
   }
   return out.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' });
 }
-const KINDS = { kep: '🖼️ Képi forrás', abra: '📊 Ábra / diagram', szoveg: '📜 Szöveges forrás', ki: '— kihagy' };
+const KINDS = { kep: '🖼️ Képi forrás', abra: '📊 Ábra / diagram', szoveg: '📜 Szöveges forrás', ki: '📎 csak a tananyag képe' };
 const Q = {
   kep: [{ q: 'Tény rögzítése: mit látsz a képen? Rögzíts egy, a képről leolvasható tényt (ki/mi, hol, mikor)!', points: 1 }, { q: 'Megállapítás: mire utal a kép, milyen korszakhoz, eseményhez vagy jelenséghez kapcsolható, és miért?', points: 2 }],
   abra: [{ q: 'Adat leolvasása: olvass le egy konkrét adatot az ábráról (mikor, mennyi, mi)!', points: 1 }, { q: 'Megállapítás: milyen változást vagy összefüggést mutat az ábra, és mi lehet ennek az oka vagy következménye?', points: 2 }],
@@ -58,6 +58,7 @@ async function rels(zip, path) {
   if (d) for (const r of d.getElementsByTagNameNS(NS.rel, 'Relationship')) m[r.getAttribute('Id')] = { type: r.getAttribute('Type') || '', target: resolve(path, r.getAttribute('Target') || '') };
   return m;
 }
+const cut = (x, n) => (x.length > n ? `${x.slice(0, n - 1)}…` : x);
 const paraTexts = (el) => [...el.getElementsByTagNameNS(NS.a, 'p')].map((p) => [...p.getElementsByTagNameNS(NS.a, 't')].map((t) => t.textContent).join('')).filter((t) => t.trim());
 
 async function chartData(zip, path) {
@@ -98,11 +99,25 @@ async function readPptx(JSZip, name, data) {
   for (let i = 0; i < order.length; i += 1) {
     const sp = order[i]; const d = await xml(zip, sp); if (!d) continue;
     const r = await rels(zip, sp);
-    let title = ''; const lines = [];
+    let title = ''; let kicker = ''; const lines = []; const boxes = [];
     for (const shape of d.getElementsByTagNameNS(NS.p, 'sp')) {
       const ph = shape.getElementsByTagNameNS(NS.p, 'ph')[0]; const t = ph?.getAttribute('type') || '';
       const tx = paraTexts(shape);
-      if (/title|ctrTitle/i.test(t) && !title) title = tx.join(' ').trim(); else lines.push(...tx);
+      if (!tx.length) continue;
+      if (/title|ctrTitle/i.test(t) && !title) title = tx.join(' ').trim(); else { lines.push(...tx); boxes.push(tx.join(' ').trim()); }
+    }
+    // helyőrző nélküli diák (pl. Gamma, Canva): a csupa nagybetűs rövid sor a felcím, utána az első rendes sor a cím
+    if (!title) {
+      const isK = (x) => x.length < 70 && x === x.toUpperCase() && /\p{L}/u.test(x);
+      const ki = boxes.findIndex(isK); if (ki >= 0) kicker = boxes[ki];
+      const ti = boxes.findIndex((x, i) => i !== ki && !isK(x) && x.length >= 6 && x.length <= 110 && !/^\d{1,2}$/.test(x));
+      if (ti >= 0) { title = boxes[ti]; const li = lines.indexOf(title); if (li >= 0) lines.splice(li, 1); }
+      if (ki >= 0) { const li = lines.indexOf(kicker); if (li >= 0) lines.splice(li, 1); }
+    }
+    // táblázatok szövege
+    for (const tbl of d.getElementsByTagNameNS(NS.a, 'tbl')) {
+      const rows = [...tbl.getElementsByTagNameNS(NS.a, 'tr')].map((tr) => [...tr.getElementsByTagNameNS(NS.a, 'tc')].map((tc) => paraTexts(tc).join(' ').trim()).join(' | '));
+      if (rows.length) lines.push(`[Táblázat]\n${rows.join('\n')}`);
     }
     const pics = [...d.getElementsByTagNameNS(NS.p, 'pic')].map((p) => {
       const blip = p.getElementsByTagNameNS(NS.a, 'blip')[0]; const id = blip?.getAttributeNS(NS.r, 'embed');
@@ -115,22 +130,27 @@ async function readPptx(JSZip, name, data) {
     let notes = '';
     const nt = Object.values(r).find((x) => /notesSlide$/.test(x.type));
     if (nt) { const nd = await xml(zip, nt.target); if (nd) notes = paraTexts(nd).filter((t) => !/^\d+$/.test(t.trim())).join('\n'); }
-    slides.push({ n: i + 1, title, lines, pics, charts, notes });
+    slides.push({ n: i + 1, title, kicker, lines, boxes, pics, charts, notes });
   }
   // a tételek (források, ábrák) javaslata diánként
   const items = [];
   slides.forEach((s) => {
     const text = s.lines.join('\n');
     const caption = [s.title, ...s.lines].filter(Boolean).join(' – ').slice(0, 500);
+    const descrOk = (x) => x && !/\.(png|jpe?g|gif|webp|svg|emf|bmp)$/i.test(x) && !/^(kép|image|picture|grafika)\s*\d*$/i.test(x);
+    const shortBox = (s.boxes || []).filter((b) => b !== s.title && b !== s.kicker && b.length >= 8 && b.length <= 160).sort((a, b) => a.length - b.length)[0] || '';
     s.pics.filter((p) => mediaUse[p.media] <= 2 && !/\.(emf|wmf)$/i.test(p.media)).forEach((p, j) => {
-      const looksChart = /ábra|diagram|grafikon|táblázat|adatok|%|millió|arány/i.test(caption + p.descr);
-      items.push({ key: `${s.n}-p${j}`, slide: s.n, kind: looksChart ? 'abra' : 'kep', media: p.media, title: s.title || p.descr || `${s.n}. dia képe`, caption: [p.descr, ...s.lines].filter(Boolean).join('\n').slice(0, 1200) });
+      const cap = [descrOk(p.descr) ? p.descr : '', shortBox].filter(Boolean).join(' – ');
+      const looksChart = /ábra|diagram|grafikon|táblázat|adatsor|%|millió|arány/i.test(cap);
+      // valódi forrásnak látszik? (évszámos aláírás, festmény, fotó, plakát, térkép, karikatúra, metszet…) – különben csak a tananyag képe
+      const looksSource = /\(.*\d{3,4}.*\)|festmény|fotó|fénykép|plakát|térkép|karikatúra|metszet|rajz|szobor|érme|oklevél|kódex|freskó|mozaik|miniatúra|röplap|bélyeg/i.test(cap);
+      items.push({ key: `${s.n}-p${j}`, slide: s.n, kind: looksChart ? 'abra' : looksSource ? 'kep' : 'ki', media: p.media, title: cap ? cut(cap, 120) : (s.title || `${s.n}. dia képe`), caption: [cap, s.title, ...s.lines].filter(Boolean).join('\n').slice(0, 1200), yearText: `${cap} ${s.kicker} ${s.title}` });
     });
     s.charts.forEach((c, j) => items.push({ key: `${s.n}-c${j}`, slide: s.n, kind: 'abra', title: c.title || s.title || `${s.n}. dia diagramja`, caption: `${text}\n\nAdatok:\n${c.table}`.trim(), yearText: `${c.title} ${s.title} ${text} ${c.cats}` }));
     if (/[„"«].{120,}/s.test(text) && !s.pics.length && !s.charts.length) items.push({ key: `${s.n}-t`, slide: s.n, kind: 'szoveg', title: s.title || `${s.n}. dia forrása`, caption: text });
   });
   items.forEach((it) => { const y = guessYears(it.yearText || `${it.title} ${it.caption}`, -3000, 2025); it.year_from = y?.[0] ?? null; it.year_to = y?.[1] ?? null; });
-  const body = slides.map((s) => [`## ${s.n}. dia${s.title ? `: ${s.title}` : ''}`, ...s.lines, ...s.charts.map((c) => `[Diagram${c.title ? `: ${c.title}` : ''}]\n${c.table}`), s.notes ? `(Jegyzet: ${s.notes})` : ''].filter(Boolean).join('\n')).join('\n\n');
+  const body = slides.map((s) => [`## ${s.n}. dia${s.title ? `: ${s.title}` : ''}${s.kicker ? ` (${s.kicker})` : ''}`, ...s.lines, ...s.charts.map((c) => `[Diagram${c.title ? `: ${c.title}` : ''}]\n${c.table}`), s.notes ? `(Jegyzet: ${s.notes})` : ''].filter(Boolean).join('\n')).join('\n\n');
   // a diasor korszaka: a talált évszámok mediánja
   const ys = items.map((i) => i.year_from).filter((y) => y != null).sort((a, b) => a - b);
   const all = ys.length ? ys : [guessYears(body.slice(0, 20000), -3000, 2025)?.[0]].filter((y) => y != null);
@@ -235,7 +255,7 @@ export default function PptImport() {
   return (
     <div className="container page">
       <p><Link to="/tanar">← Tanári felület</Link></p>
-      <h1>📥 Diasorok (PowerPoint) importálása</h1>
+      <h1>📥 Diasorok feltöltése</h1>
       <p className="lead">Töltsd fel a .pptx fájlokat vagy egy ZIP-et. A böngésződben bontom ki őket: a képekből <b>képi források</b>, a diagramokból <b>ábraelemző feladatok</b>, az idézetekből <b>szöveges források</b> lesznek, az egész diasor pedig <b>tananyagként</b> kerül a „Diasorok” mappába (a Mentor és a Diasor-készítő is használja). A képeket képernyőméretre kicsinyítem és tömörítem.</p>
       <section className="panel">
         <div className="row gap wrap center-v">
@@ -251,12 +271,13 @@ export default function PptImport() {
       {decks.length > 0 && (
         <section className="panel mt">
           <h2 className="m0">{decks.length} diasor · {decks.reduce((a, d) => a + d.slides.length, 0)} dia</h2>
-          <p>Javaslat: <b>{count('kep')}</b> képi forrás · <b>{count('abra')}</b> ábra/diagram · <b>{count('szoveg')}</b> szöveges forrás. Diasoronként átnézheted és átsorolhatod őket.</p>
+          <p>Javaslat: <b>{count('kep')}</b> képi forrás · <b>{count('abra')}</b> ábra/diagram · <b>{count('szoveg')}</b> szöveges forrás · {count('ki')} kép csak a tananyaghoz (pl. illusztráció). Diasoronként átnézheted és átsorolhatod őket – minden kép a tananyag mellé is bekerül.</p>
           {decks.map((d, di) => (
             <div key={di} className="ppt-deck">
               <button className="ppt-deck-head" onClick={() => setOpen(open === di ? null : di)}>
-                <b>{open === di ? '▾' : '▸'} {d.name}</b><span className="small muted">{d.slides.length} dia · {Math.round(d.size / 1048576)} MB · {d.items.filter((i) => i.kind !== 'ki').length} forrás/ábra</span>
+                <b>{open === di ? '▾' : '▸'}</b><span className="small muted">{d.slides.length} dia · {Math.round(d.size / 1048576)} MB · {d.items.filter((i) => i.kind !== 'ki').length} forrás/ábra</span>
               </button>
+              <input className="input input-sm ppt-name" value={d.name} title="A téma neve (így jelenik meg a diákoknak)" onChange={(e) => setDecks((ds) => ds.map((x, i) => (i === di ? { ...x, name: e.target.value } : x)))} />
               <select className="input input-sm ppt-era" value={d.era} onChange={(e) => setEra(di, e.target.value)} title="Melyik témakörbe (mappába) kerüljön?">
                 <option value="">Témakör: egyéb</option>{ERAS.map((e) => <option key={e} value={e}>Témakör: {e}</option>)}
               </select>
@@ -279,7 +300,7 @@ export default function PptImport() {
           </div>
         </section>
       )}
-      {done && <div className="notice mt">✅ {done.nMat} tananyag, {done.nSrc} forrás és {done.nImg} kép elmentve. <Link to="/forrasok">Források →</Link> · <Link to="/tanar/diasor">Diasor-készítő →</Link></div>}
+      {done && <div className="notice mt">✅ {done.nMat} tananyag, {done.nSrc} forrás és {done.nImg} kép elmentve. <Link to="/diasorok">Diasorok (korszakonként) →</Link> · <Link to="/forrasok">Források →</Link> · <Link to="/tanar/diasor">Diasor-készítő →</Link></div>}
     </div>
   );
 }
