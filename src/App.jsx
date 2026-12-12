@@ -21,6 +21,7 @@ const QuizList = lazy(() => import('./pages/Quizzes.jsx').then((m) => ({ default
 const SourceImport = lazy(() => import('./pages/SourceImport.jsx'));
 const Decks = lazy(() => import('./pages/Decks.jsx'));
 const Planner = lazy(() => import('./pages/Planner.jsx'));
+const Topografia = lazy(() => import('./pages/Topografia.jsx'));
 const PptImport = lazy(() => import('./pages/PptImport.jsx'));
 const Slides = lazy(() => import('./pages/Slides.jsx'));
 const QuizEditor = lazy(() => import('./pages/Quizzes.jsx').then((m) => ({ default: m.QuizEditor })));
@@ -98,7 +99,7 @@ function AuthProvider({ children }) {
 // ---------- Elrendezés ----------
 // két sor: tanulás és anyagok / gyakorlás és játék
 const NAV_ROWS = [
-  ['📚', 'Tanulás', [['/tanulas', 'Tanulás'], ['/tananyagok', 'Tananyagok'], ['/diasorok', 'Diasorok'], ['/forrasok', 'Források'], ['/vazlat', 'Vázlatok'], ['/kovetelmenyek', 'Fogalomtár'], ['/esszemuhely', 'Esszék']]],
+  ['📚', 'Tanulás', [['/tanulas', 'Tanulás'], ['/tananyagok', 'Tananyagok'], ['/diasorok', 'Diasorok'], ['/forrasok', 'Források'], ['/vazlat', 'Vázlatok'], ['/kovetelmenyek', 'Fogalomtár'], ['/topografia', 'Topográfia'], ['/esszemuhely', 'Esszék']]],
   ['🎮', 'Gyakorlás', [['/feladatok', 'Feladatok'], ['/hos', 'Hősöm'], ['/toronyostrom', 'Toronyostrom'], ['/birodalom', 'Birodalom'], ['/arena', 'Térkép-aréna'], ['/porgeto', 'Pörgető'], ['/foldgomb', 'Földgömb']]],
 ];
 
@@ -244,6 +245,7 @@ function AppRoutes() {
       <Route path="/tanar/diakok" element={<Progress />} />
       <Route path="/tanar/eredmenyek" element={<Progress />} />
       <Route path="/vazlat" element={<Planner />} />
+      <Route path="/topografia" element={<Topografia />} />
       <Route path="/tanar/kviz/:id" element={<QuizEditor />} />
       <Route path="/tanar/jatek/:id" element={<GameHost />} />
       <Route path="/feladatok" element={<Tasks />} />
