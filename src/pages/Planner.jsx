@@ -31,6 +31,9 @@ const TYPES = [
   ['oraterv', '🧑‍🏫 45 perces óraterv', 'Ráhangolás, feldolgozás, forráselemzés, rögzítés, ellenőrzés, házi feladat – időkerettel.'],
 ];
 
+// diákok csak ezeket a vázlattípusokat használhatják; a többi (plakát, képregény, 5 kérdéses, hiányos vázlat, óraterv) csak a tanáré
+const STUDENT_TYPES = ['jegyzet', 'oklanc', 'kartyak', 'pontokba', 'erettsegi', 'tablazat', 'idovonal', 'terkep', 'cornell'];
+
 function cut(s, n) { const t = String(s || '').trim(); return t.length > n ? `${t.slice(0, n - 1)}…` : t; }
 
 // a kulcsfogalmak kiemelése egy szövegben (vastag) vagy kipontozása (hiányos vázlat)
@@ -51,7 +54,7 @@ export default function Planner() {
   const [chi, setChi] = useState('');
   const [ch, setCh] = useState(null);
   const [busy, setBusy] = useState('');
-  const [type, setType] = useState('illusztralt');
+  const [type, setType] = useState(isTeacher ? 'illusztralt' : 'jegyzet');
   const [size, setSize] = useState('kozepes');
   const [key, setKey] = useState(false);
   const [srcs, setSrcs] = useState([]);
@@ -124,7 +127,8 @@ export default function Planner() {
   const copy = () => { const el = document.getElementById('pl-out'); if (el) navigator.clipboard.writeText(el.innerText).then(() => toast('Szöveg a vágólapon.', 'ok')); };
 
   if (!isTeacher && !student) return <div className="container page"><p>Lépj be a vázlatkészítéshez.</p></div>;
-  const types = isTeacher ? TYPES : TYPES.filter(([k]) => k !== 'oraterv');
+  const types = isTeacher ? TYPES : TYPES.filter(([k]) => STUDENT_TYPES.includes(k));
+  const shown = types.some(([k]) => k === type) ? type : types[0][0];
   return (
     <div className="container page">
       {isTeacher && <p className="no-print"><Link to="/tanar">← Tanári felület</Link></p>}
@@ -143,41 +147,41 @@ export default function Planner() {
           </select>}
         </div>
         {busy && <div className="notice mt"><span className="spinner" /> {busy}</div>}
-        {isTeacher && dg && type === 'illusztralt' && (
+        {isTeacher && dg && shown === 'illusztralt' && (
           <div className="row gap wrap center-v mt-s">
             {!batch && <button className="btn" onClick={runBatch}>🖼️ Plakát a tananyag összes fejezetéhez</button>}
             {batch && <><span className="small"><span className="spinner" /> {batch}</span><button className="btn btn-sm btn-ghost" onClick={() => { stopBatch.current = true; }}>Leállítás a fejezet végén</button></>}
           </div>
         )}
         <div className="pl-types mt">
-          {types.map(([k, l, x]) => <button key={k} className={`pl-type${type === k ? ' on' : ''}`} onClick={() => setType(k)}><b>{l}</b><small>{x}</small></button>)}
+          {types.map(([k, l, x]) => <button key={k} className={`pl-type${shown === k ? ' on' : ''}`} onClick={() => setType(k)}><b>{l}</b><small>{x}</small></button>)}
         </div>
         <div className="row gap wrap center-v mt-s">
           <b>Terjedelem:</b>
           <div className="seg">{[['rovid', 'Rövid (táblavázlat)'], ['kozepes', 'Közepes (füzet)'], ['reszletes', 'Részletes (ismétléshez)']].map(([k, l]) => <button key={k} className={size === k ? 'on' : ''} onClick={() => setSize(k)}>{l}</button>)}</div>
           {d && <><button className="btn" onClick={() => window.print()}>🖨️ Nyomtatás / PDF</button><button className="btn" onClick={copy}>📋 Szöveg másolása</button></>}
-          {d && type === 'hianyos' && <label className="sl-chk"><input type="checkbox" checked={key} onChange={() => setKey(!key)} /> megoldókulcs mutatása</label>}
+          {d && shown === 'hianyos' && <label className="sl-chk"><input type="checkbox" checked={key} onChange={() => setKey(!key)} /> megoldókulcs mutatása</label>}
         </div>
       </section>
 
       {d && (
         <article id="pl-out" className={`pl-sheet mt pl-${type}`}>
           {!['illusztralt', 'jegyzet'].includes(type) && <header className="pl-head"><h2>{title}</h2><span>{meta.from != null ? `${yl(meta.from)}–${yl(meta.to)}` : ''}{meta.pages ? ` · tk. ${meta.pages}. o.` : ''}</span></header>}
-          {type === 'illusztralt' && <Plakat key={`${mat}-${chi}`} ch={ch} meta={meta} title={title} mat={mat} idx={Number(chi)} subject={matSubj} isTeacher={isTeacher} />}
-          {type === 'kepregeny' && <Kepregeny key={`${mat}-${chi}`} d={d} title={title} meta={meta} />}
-          {type === 'jegyzet' && <Jegyzet d={d} meta={meta} title={title} />}
-          {type === 'oklanc' && <OkLanc d={d} />}
-          {type === '5kerdes' && <OtKerdes d={d} meta={meta} title={title} />}
-          {type === 'kartyak' && <Kartyak d={d} />}
-          {type === 'pontokba' && <Outline d={d} />}
-          {type === 'hianyos' && <Outline d={d} blank={!key} />}
-          {type === 'erettsegi' && <Erettsegi d={d} />}
-          {type === 'tablazat' && <Tablazat d={d} />}
-          {type === 'idovonal' && <Idovonal d={d} />}
-          {type === 'terkep' && <MindMap d={d} title={title} />}
-          {type === 'cornell' && <Cornell d={d} summary={meta.summary} />}
-          {type === 'oraterv' && <Oraterv d={d} meta={meta} srcs={srcs} />}
-          {type === 'hianyos' && !key && <p className="pl-note">Szótár a kitöltéshez: {[...d.terms].sort(() => 0.5 - Math.random()).join(' · ')}</p>}
+          {shown === 'illusztralt' && <Plakat key={`${mat}-${chi}`} ch={ch} meta={meta} title={title} mat={mat} idx={Number(chi)} subject={matSubj} isTeacher={isTeacher} />}
+          {shown === 'kepregeny' && <Kepregeny key={`${mat}-${chi}`} d={d} title={title} meta={meta} />}
+          {shown === 'jegyzet' && <Jegyzet d={d} meta={meta} title={title} />}
+          {shown === 'oklanc' && <OkLanc d={d} />}
+          {shown === '5kerdes' && <OtKerdes d={d} meta={meta} title={title} />}
+          {shown === 'kartyak' && <Kartyak d={d} />}
+          {shown === 'pontokba' && <Outline d={d} />}
+          {shown === 'hianyos' && <Outline d={d} blank={!key} />}
+          {shown === 'erettsegi' && <Erettsegi d={d} />}
+          {shown === 'tablazat' && <Tablazat d={d} />}
+          {shown === 'idovonal' && <Idovonal d={d} />}
+          {shown === 'terkep' && <MindMap d={d} title={title} />}
+          {shown === 'cornell' && <Cornell d={d} summary={meta.summary} />}
+          {shown === 'oraterv' && <Oraterv d={d} meta={meta} srcs={srcs} />}
+          {shown === 'hianyos' && !key && <p className="pl-note">Szótár a kitöltéshez: {[...d.terms].sort(() => 0.5 - Math.random()).join(' · ')}</p>}
         </article>
       )}
     </div>
