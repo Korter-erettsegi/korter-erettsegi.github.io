@@ -77,11 +77,12 @@ export const freeImage = (prompt, seed, w = 768, h = 640) => `https://image.poll
 function Panel({ p, i, go, onDone, era, cast }) {
   const [st, setSt] = useState('wait'); // wait | load | ok | err
   const [k, setK] = useState(0);
-  const src = go ? freeImage(`${p.scene}. ${cast}. ${era}. ${COMIC_STYLE}`, 1000 + i * 17 + k * 101) : null;
+  // foglalt ingyenes szervernél automatikusan újrapróbálja (k = próbálkozás)
+  const src = go ? `${freeImage(`${p.scene}. ${cast}. ${era}. ${COMIC_STYLE}`, 1000 + i * 17)}&r=${k}` : null;
   return (
     <div className={`kr-panel kr-${i % 3 === 2 ? 'wide' : 'n'}`}>
       <div className="kr-art">
-        {src && <img src={src} alt={p.scene} crossOrigin="anonymous" onLoad={() => { setSt('ok'); onDone(); }} onError={() => { setSt('err'); onDone(); }} onLoadStart={() => setSt('load')} />}
+        {src && <img src={src} alt={p.scene} crossOrigin="anonymous" onLoad={() => { setSt('ok'); onDone(); }} onError={() => { if (k < 4) { setSt('load'); setTimeout(() => setK((x) => x + 1), 6000 + k * 4000); } else { setSt('err'); onDone(); } }} onLoadStart={() => setSt('load')} />}
         {st !== 'ok' && <div className="kr-ph">{st === 'err' ? <>⚠️ Nem jött kép <button className="btn btn-sm no-print" onClick={() => { setSt('wait'); setK(k + 1); }}>Újra</button></> : <><span className="kr-ico">{p.icon}</span>{go ? <small><span className="spinner" /> rajzolás…</small> : <small>sorra kerül…</small>}</>}</div>}
       </div>
       <div className="kr-cap">{p.caption}</div>
