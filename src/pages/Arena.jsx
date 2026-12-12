@@ -1,6 +1,7 @@
 // Aréna: területfoglaló kvízcsata a Kárpát-medence hatszögtérképén, aranytéttel
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useSubject, SubjectTabs, subjOf, getSubject } from '../subject.jsx';
 import { supabase } from '../supabase.js';
 import { getStudent } from '../student.js';
 import { useAuth } from '../App.jsx';
@@ -188,7 +189,7 @@ function NewArena({ teacher, cls, tok, onCreated }) {
     const { data } = await supabase.rpc('arena_map_list_get');
     return data || [];
   }, []);
-  const [s, setS] = useState({ map: 'hex', title: 'Aréna', subject: 'tortenelem', cats: ['kronologia', 'évszám', 'fogalom', 'személy'], eras: [], level: 'vegyes', mode: 'time', minutes: 8, target: 200, stake: 10, seconds: 20 });
+  const [s, setS] = useState({ map: 'hex', title: 'Aréna', subject: getSubject(), cats: ['kronologia', 'évszám', 'fogalom', 'személy'], eras: [], level: 'vegyes', mode: 'time', minutes: 8, target: 200, stake: 10, seconds: 20 });
   const [busy, setBusy] = useState(false);
   const eras = useMemo(() => uniqueInOrder((lex.data || []).filter((x) => s.subject === 'mind' || x.s === s.subject).map((x) => x.tk)), [lex.data, s.subject]);
   const set = (k, v) => setS((x) => ({ ...x, [k]: v }));

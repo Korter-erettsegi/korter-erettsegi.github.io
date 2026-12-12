@@ -2,13 +2,15 @@ import { useEffect, useMemo, useState } from 'react';
 import { loadLexika, SUBJECTS, LEVELS, CATEGORIES, normalize, uniqueInOrder } from '../data.js';
 import { useAsync } from '../useAsync.js';
 import { useSearchParams } from 'react-router-dom';
+import { useSubject, SubjectTabs, subjOf, setSubject as setGlobalSubject } from '../subject.jsx';
 
 const PAGE = 150;
 
 export default function Lexikon() {
   const lex = useAsync(loadLexika, []);
   const [sp] = useSearchParams();
-  const [subject, setSubject] = useState(sp.get('s') === 'foldrajz' ? 'foldrajz' : 'tortenelem');
+  const [subject, setSubject] = useSubject();
+  useEffect(() => { if (sp.get('s')) setGlobalSubject(sp.get('s')); }, []);
   const [level, setLevel] = useState(['kozep', 'emelt'].includes(sp.get('l')) ? sp.get('l') : 'kozos');
   const [cat, setCat] = useState(sp.get('c') || 'fogalom');
   const [topic, setTopic] = useState('');

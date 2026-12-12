@@ -2,6 +2,7 @@
 // vizsgaszimuláció (tételhúzás), felolvasás. Csak azok az osztályok látják, amelyeknek a tanár megnyitotta.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useSubject, SubjectTabs, subjOf, setSubject as setGlobalSubject } from '../subject.jsx';
 import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { askAI, mdToHtml } from '../ai.js';
@@ -46,7 +47,7 @@ const SUBJ = [['tortenelem', '🏛️ Történelem'], ['foldrajz', '🌍 Földra
 function TopicList({ all, isTeacher, onChange }) {
   const nav = useNavigate();
   const have = SUBJ.filter(([k]) => isTeacher || all.some((t) => (t.subject || 'tortenelem') === k));
-  const [subj, setSubj] = useState(() => load('kortar-oral-subj', 'tortenelem'));
+  const [subj, setSubj] = useSubject();
   const cur = have.some(([k]) => k === subj) ? subj : (have[0]?.[0] || 'tortenelem');
   const topics = all.filter((t) => (t.subject || 'tortenelem') === cur);
   const [date, setDate] = useState(() => load('kortar-oral-date', ''));

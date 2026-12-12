@@ -1,5 +1,6 @@
 import { createContext, lazy, Suspense, useContext, useEffect, useState } from 'react';
 import InstallButton from './Install.jsx';
+import { SubjectSwitch } from './subject.jsx';
 import { NavLink, Navigate, Route, Routes, Link, useLocation } from 'react-router-dom';
 import { getStudent, clearStudent, checkStudent } from './student.js';
 import { HeroProvider, HeroBadge, Toasts } from './hero.jsx';
@@ -147,6 +148,7 @@ function Header() {
           </nav>
         )}
         <div className="topbar-actions">
+          {inside && <SubjectSwitch />}
           <InstallButton className="btn btn-sm install-top" />
           <button className="icon-btn" onClick={() => setDark(!dark)} title="Világos / sötét mód" aria-label="Világos / sötét mód">
             {dark ? '☀' : '☾'}

@@ -4,6 +4,7 @@ import { useAuth } from '../App.jsx';
 import { useAsync } from '../useAsync.js';
 import { srpc } from '../ai.js';
 import { SUBJECTS } from '../data.js';
+import { useSubject, SubjectTabs, subjOf } from '../subject.jsx';
 
 function dueText(a) {
   if (!a.due_at) return null;
@@ -49,8 +50,11 @@ export default function Tasks() {
     );
   }
 
-  const open = (list.data || []).filter((a) => a.mode === 'practice' || (!a.attempts && !a.past_due));
-  const done = (list.data || []).filter((a) => !open.includes(a));
+  const [subject] = useSubject();
+  const mine = (list.data || []).filter((a) => subjOf(a) === subject);
+  const cnt = (k) => (list.data || []).filter((a) => subjOf(a) === k && (a.mode === 'practice' || (!a.attempts && !a.past_due))).length;
+  const open = mine.filter((a) => a.mode === 'practice' || (!a.attempts && !a.past_due));
+  const done = mine.filter((a) => !open.includes(a));
 
   return (
     <div className="container page">
@@ -70,6 +74,7 @@ export default function Tasks() {
       {list.error && <div className="notice error">{list.error.message}</div>}
 
       <h2>Kiadott feladatok</h2>
+      <SubjectTabs counts={{ tortenelem: cnt('tortenelem'), foldrajz: cnt('foldrajz') }} />
       {list.data && open.length === 0 && <div className="empty">Most nincs megoldandó feladatod. 🎉</div>}
       <div className="card-grid">
         {open.map((a) => (

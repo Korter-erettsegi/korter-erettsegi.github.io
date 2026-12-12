@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ensureLexikon } from '../lexikonSync.js';
 import { Link } from 'react-router-dom';
+import { useSubject, SubjectTabs, subjOf } from '../subject.jsx';
 import { supabase, hasBackend } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { useAsync } from '../useAsync.js';
@@ -94,11 +95,12 @@ function Dashboard() {
     [list.data]
   );
 
+  const [subject] = useSubject();
   const items = useMemo(() => {
     const nq = normalize(q);
-    return (list.data || []).filter((m) =>
+    return (list.data || []).filter((m) => subjOf(m) === subject &&
       (!folder || folderOf(m) === folder) && (!nq || normalize(`${m.title} ${m.topic}`).includes(nq)));
-  }, [list.data, q, folder]);
+  }, [list.data, q, folder, subject]);
 
   // Áthelyezés másik mappába; „＋ Új mappa…” esetén nevet kér
   const move = async (m, value) => {
@@ -155,11 +157,12 @@ function Dashboard() {
 
       <BulkUpload onDone={() => setReload((r) => r + 1)} />
 
-      <div className="seg wrap mt">
+      <SubjectTabs counts={{ tortenelem: (list.data || []).filter((m) => subjOf(m) === 'tortenelem').length, foldrajz: (list.data || []).filter((m) => subjOf(m) === 'foldrajz').length }} />
+      <div className="seg wrap">
         <button className={!folder ? 'on' : ''} onClick={() => setFolder('')}>Minden mappa</button>
         {folderNames.map((n) => (
           <button key={n} className={folder === n ? 'on' : ''} onClick={() => setFolder(n)}>
-            {folderIcon(n)} {n} ({(list.data || []).filter((m) => folderOf(m) === n).length})
+            {folderIcon(n)} {n} ({(list.data || []).filter((m) => subjOf(m) === subject && folderOf(m) === n).length})
           </button>
         ))}
       </div>
