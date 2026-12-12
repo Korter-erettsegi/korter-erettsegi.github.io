@@ -331,7 +331,7 @@ export function StudyChapter() {
             )}
           </div>
           <div className="row gap wrap mt">
-            <Link className="btn btn-primary" to={`/aranyletra?anyag=${mid}&fejezet=${i}`}>🏆 Aranylétra ebből a fejezetből</Link>
+            <Link className="btn btn-primary" to={`/toronyostrom?anyag=${mid}&fejezet=${i}`}>🏰 Toronyostrom ebből a fejezetből</Link>
             {dig && i + 1 < dig.chapters.length && <Link className="btn" to={`/tanulas/${mid}/${i + 1}`}>Következő fejezet →</Link>}
             {isTeacher && <button className="btn btn-sm" onClick={async () => {
               if (!confirm('Újra feldolgoztatod ezt a fejezetet?')) return;

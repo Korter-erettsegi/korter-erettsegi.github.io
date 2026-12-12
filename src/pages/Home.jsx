@@ -8,7 +8,7 @@ import { isChristmasSeason, Snow, GlowingTree, SantaHand } from '../Christmas.js
 
 const FEATURES = [
   ['🧭', 'Tanulás', 'Az összes tananyag egy idővonalon, egyetemes és magyar sávban. A Mentor fejezetenként vázlatot, fogalmakat, évszámokat és lépésenkénti magyarázatot ad.', '/tanulas'],
-  ['🏆', 'Aranylétra', '15 egyre nehezedő kérdés a tananyagból, felezéssel, Mentor-tippel és osztályszavazással. Szűrhető korszakra, témára, szintre.', '/aranyletra'],
+  ['🏰', 'Toronyostrom', 'Vedd be a vártornyot! 15 emelet, 15 egyre nehezebb kérdés a tananyagból, felezéssel, Mentor-tippel és osztályszavazással. Szűrhető korszakra, témára, szintre.', '/toronyostrom'],
   ['📚', 'Tananyagok', 'Mappákba rendezve: összefoglalók, magyarázó lapok, illusztrált tanulólapok, feladatlapok.', '/tananyagok'],
   ['📖', 'Követelmények', 'Több mint 3000 fogalom, évszám, személy és topográfiai név rövid magyarázattal.', '/kovetelmenyek'],
   ['🎯', 'Pörgető', 'Gyors kvízjáték a követelmények lexikáiból, kategóriánként és témakörönként.', '/porgeto'],

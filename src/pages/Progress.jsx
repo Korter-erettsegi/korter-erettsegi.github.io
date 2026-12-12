@@ -160,7 +160,7 @@ export default function Progress() {
   );
 }
 
-// Egyéni tanulás (feldolgozott fejezetek) és Aranylétra – diákonként
+// Egyéni tanulás (feldolgozott fejezetek) és Toronyostrom – diákonként
 function Learning({ cls }) {
   const [open, setOpen] = useState(null);
   const data = useAsync(async () => {
@@ -172,13 +172,13 @@ function Learning({ cls }) {
   return (
     <section className="mt">
       <div className="row space center-v wrap gap">
-        <h2>📚 Egyéni tanulás és 🏆 Aranylétra</h2>
-        <div className="row gap"><Link className="btn btn-sm" to="/tanulas">Tanulás fül kipróbálása</Link><Link className="btn btn-sm" to="/aranyletra">Aranylétra kipróbálása</Link></div>
+        <h2>📚 Egyéni tanulás és 🏰 Toronyostrom</h2>
+        <div className="row gap"><Link className="btn btn-sm" to="/tanulas">Tanulás fül kipróbálása</Link><Link className="btn btn-sm" to="/toronyostrom">Toronyostrom kipróbálása</Link></div>
       </div>
       {data.error && <div className="notice error">{data.error.message}</div>}
       <div className="table-wrap">
         <table className="table progress-table">
-          <thead><tr><th>Diák</th><th>Feldolgozott fejezetek</th><th>Ellenőrző kérdések átlaga</th><th>Aranylétra játékok</th><th>Legmagasabb fok</th><th>Megnyert</th><th>Utolsó játék</th></tr></thead>
+          <thead><tr><th>Diák</th><th>Feldolgozott fejezetek</th><th>Ellenőrző kérdések átlaga</th><th>Ostromok</th><th>Legmagasabb emelet</th><th>Bevett torony</th><th>Utolsó játék</th></tr></thead>
           <tbody>
             {r.map((x) => (
               <Fragment key={x.id}>

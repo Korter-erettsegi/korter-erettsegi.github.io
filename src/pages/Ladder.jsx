@@ -1,4 +1,4 @@
-// Aranylétra: 15 kérdéses tudáslétra a lektorált tananyagokból és a Követelmények lexikonból
+// Toronyostrom: 15 emeletes vártorony, emeletenként egy kérdés a lektorált tananyagokból és a Követelmények lexikonból
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { supabase } from '../supabase.js';
@@ -61,7 +61,7 @@ export default function Ladder() {
     finally { setBusy(false); }
   };
 
-  if (!isTeacher && !student) return <div className="container page"><h1>🏆 Aranylétra</h1><p>Lépj be a játékhoz.</p></div>;
+  if (!isTeacher && !student) return <div className="container page"><h1>🏰 Toronyostrom</h1><p>Lépj be a játékhoz.</p></div>;
   if (game) return <Play game={game} setGame={setGame} rpc={rpc} isTeacher={isTeacher} />;
 
   const toggle = (key, v) => setCfg((c) => ({ ...c, [key]: c[key].includes(v) ? c[key].filter((x) => x !== v) : [...c[key], v] }));
@@ -73,9 +73,9 @@ export default function Ladder() {
   return (
     <div className="container page ladder-page">
       <section className="ladder-hero">
-        <p className="emp-kicker">🏆 Aranylétra</p>
-        <h1>Mássz fel a 15. fokig!</h1>
-        <p className="lead">15 egyre nehezedő kérdés a tananyagból. Az 5. és a 10. fok biztos szint. Három segítséged van: felezés, a Mentor tippje és az osztály szavazata. {isTeacher && <b>Tanárként jutalom nélkül, kipróbálásra játszol.</b>}</p>
+        <p className="emp-kicker">🏰 Toronyostrom</p>
+        <h1>Vedd be a vártornyot!</h1>
+        <p className="lead">A torony 15 emeletét kell egymás után elfoglalnod: minden emeleten egy egyre nehezebb kérdés vár a tananyagból. Az 5. és a 10. emelet megerősített őrhely – ha elbuksz, onnan nem dobnak vissza. Három segítséged van: felezés, a Mentor tippje és az osztály szavazata. {isTeacher && <b>Tanárként jutalom nélkül, kipróbálásra játszol.</b>}</p>
       </section>
 
       <div className="ladder-setup">
@@ -111,15 +111,15 @@ export default function Ladder() {
           <h3 className="mt">5. Nehézség</h3>
           <div className="seg">{[['konnyu', '🙂 Könnyű'], ['kozepes', '😐 Közepes'], ['nehez', '😤 Nehéz']].map(([k, l]) => <button key={k} type="button" className={cfg.diff === k ? 'on' : ''} onClick={() => setCfg({ ...cfg, diff: k })}>{l}</button>)}</div>
           <label className="row gap center-v mt"><input type="checkbox" checked={cfg.lex} onChange={(e) => setCfg({ ...cfg, lex: e.target.checked })} /> Kérdések a Követelmények lexikonból is (ha kevés a tananyagkérdés)</label>
-          <button className="btn btn-primary btn-lg mt" disabled={busy} onClick={start}>{busy ? 'Készül a létra…' : '🏆 Indulhat a játék!'}</button>
+          <button className="btn btn-primary btn-lg mt" disabled={busy} onClick={start}>{busy ? 'Épül a torony…' : '🏰 Indulhat az ostrom!'}</button>
         </div>
       </div>
 
       {mine.length > 0 && (
         <div className="panel mt">
-          <h3>Legutóbbi játékaid</h3>
+          <h3>Legutóbbi ostromaid</h3>
           <table className="table"><tbody>
-            {mine.map((g, i) => <tr key={i}><td>{new Date(g.at).toLocaleString('hu-HU')}</td><td>{g.k}. fok</td><td>{g.status === 'won' ? '🏆 Megnyerte' : g.status === 'quit' ? '🚪 Megállt' : '❌ Kiesett'}</td><td>{g.prize} pont</td><td>{g.reward ? `+${g.reward} 🪙` : ''}</td></tr>)}
+            {mine.map((g, i) => <tr key={i}><td>{new Date(g.at).toLocaleString('hu-HU')}</td><td>{g.k}. emelet</td><td>{g.status === 'won' ? '🏰 Bevette a tornyot' : g.status === 'quit' ? '🏳️ Visszavonult' : '⚔️ Visszaverték'}</td><td>{g.prize} pont</td><td>{g.reward ? `+${g.reward} 🪙` : ''}</td></tr>)}
           </tbody></table>
         </div>
       )}
@@ -162,7 +162,7 @@ function Play({ game, setGame, rpc, isTeacher }) {
     } catch (e) { toast(e.message, 'bad'); }
   };
   const quit = async () => {
-    if (!confirm(`Megállsz? Megtartod a ${game.k ? vals[game.k - 1] : 0} pontot.`)) return;
+    if (!confirm(`Visszavonulsz? Megtartod a ${game.k ? vals[game.k - 1] : 0} pontot.`)) return;
     try {
       const r = await rpc('ladder_quit', { p_id: game.id });
       upd({ res: { ...r, ok: null }, over: true });
@@ -176,7 +176,7 @@ function Play({ game, setGame, rpc, isTeacher }) {
       <div className="ladder-play">
         <div className="ladder-stage">
           <div className="row space center-v">
-            <span className="ladder-step">{game.k + 1}. kérdés · {vals[Math.min(game.k, 14)]} pont</span>
+            <span className="ladder-step">{game.k + 1}. emelet · {vals[Math.min(game.k, 14)]} pont</span>
             <span className="small muted">{q.src}</span>
           </div>
           <div className="ladder-q">{q.q}</div>
@@ -198,14 +198,14 @@ function Play({ game, setGame, rpc, isTeacher }) {
           {game.hint && <div className="ladder-hint" dangerouslySetInnerHTML={{ __html: mdToHtml(game.hint) }} />}
           {res && (
             <div className={`ladder-res ${res.ok ? 'ok' : res.ok === false ? 'bad' : ''}`}>
-              <b>{res.ok ? '✅ Helyes!' : res.ok === false ? '❌ Sajnos nem.' : '🚪 Megálltál.'}</b> {res.e}
+              <b>{res.ok ? '✅ Helyes!' : res.ok === false ? '⚔️ Visszavertek.' : '🏳️ Visszavonultál.'}</b> {res.e}
               {game.over ? (
                 <div className="mt">
-                  <h2>{res.status === 'won' ? '🏆 Megnyerted az Aranylétrát!' : `Eredmény: ${res.prize} pont`}</h2>
+                  <h2>{res.status === 'won' ? '🏰 Bevetted a tornyot! A zászlód a csúcson leng.' : `Eredmény: ${res.prize} pont`}</h2>
                   {res.reward ? <p>Jutalom: <b>+{res.reward} 🪙</b></p> : isTeacher ? <p className="muted">Tanári próbajáték – jutalom nélkül.</p> : res.prize ? <p className="muted">Mára elérted az 5 jutalmazott játékot.</p> : null}
                   <div className="row gap"><button className="btn btn-primary" onClick={() => setGame(null)}>Új játék</button><Link className="btn" to="/tanulas">📚 Tanulás</Link></div>
                 </div>
-              ) : <button className="btn btn-primary mt" onClick={next}>Következő kérdés →</button>}
+              ) : <button className="btn btn-primary mt" onClick={next}>Fel a következő emeletre →</button>}
             </div>
           )}
           {!game.over && !res && (
@@ -213,7 +213,7 @@ function Play({ game, setGame, rpc, isTeacher }) {
               <button disabled={game.used.includes('half')} onClick={() => life('half')} title="Két rossz válasz eltűnik">½ Felezés</button>
               <button disabled={game.used.includes('hint')} onClick={() => life('hint')} title="A Mentor tippet ad">🦉 Mentor</button>
               <button disabled={game.used.includes('vote')} onClick={() => life('vote')} title="Az osztály szavaz">🙋 Osztály</button>
-              <button className="ladder-quit" onClick={quit}>🚪 Megállok</button>
+              <button className="ladder-quit" onClick={quit}>🏳️ Visszavonulok</button>
             </div>
           )}
         </div>

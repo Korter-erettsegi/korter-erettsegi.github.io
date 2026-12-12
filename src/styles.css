@@ -1000,7 +1000,7 @@ tr.me td { background: color-mix(in srgb, var(--primary) 10%, transparent); }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (max-width: 640px) { .study-opts { grid-template-columns: 1fr; } .study-cause { grid-template-columns: 1fr; } .study-cause b { transform: rotate(90deg); justify-self: center; } }
 
-/* ---------- Aranylétra ---------- */
+/* ---------- Toronyostrom ---------- */
 .ladder-setup { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
 .ladder-mats details { border-bottom: 1px solid var(--border); padding: 6px 0; }
 .ladder-mats summary { cursor: pointer; }
@@ -1044,3 +1044,14 @@ tr.me td { background: color-mix(in srgb, var(--primary) 10%, transparent); }
 .study-eras summary { cursor: pointer; }
 .study-eras-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 @media (max-width: 860px) { .study-eras-grid { grid-template-columns: 1fr; } }
+/* a létra vártoronyként: kőfal, pártázat, zászló a csúcson */
+.ladder-steps { position: relative; margin-top: 34px; border-radius: 4px 4px 10px 10px;
+  background: repeating-linear-gradient(0deg, hsl(30 12% 30%) 0 29px, hsl(30 10% 22%) 29px 31px),
+              hsl(30 12% 28%); border: 2px solid hsl(30 15% 18%); box-shadow: inset 0 0 24px rgb(0 0 0 / .45); }
+.ladder-steps::before { content: ''; position: absolute; left: -2px; right: -2px; top: -20px; height: 20px;
+  background: linear-gradient(90deg, hsl(30 12% 30%) 0 50%, transparent 50%) 0 0 / 34px 100% repeat-x; }
+.ladder-steps::after { content: '🚩'; position: absolute; top: -48px; left: 50%; transform: translateX(-50%); font-size: 1.6rem; }
+.ladder-steps li { color: hsl(40 30% 82%); }
+.ladder-steps li.safe { background: hsl(210 25% 40% / .45); }
+.ladder-steps li.now span::before { content: '⚔️ '; }
+.ladder-play { background: radial-gradient(ellipse at 50% -10%, hsl(28 60% 45% / .55), transparent 55%), linear-gradient(180deg, hsl(222 45% 18%), hsl(225 50% 9%)); }

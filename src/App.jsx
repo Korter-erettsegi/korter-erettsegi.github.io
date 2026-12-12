@@ -91,7 +91,7 @@ function AuthProvider({ children }) {
 const NAV = [
   ['/hos', 'Hősöm'],
   ['/tanulas', 'Tanulás'],
-  ['/aranyletra', 'Aranylétra'],
+  ['/toronyostrom', 'Toronyostrom'],
   ['/birodalom', 'Birodalom'],
   ['/arena', 'Aréna'],
   ['/feladatok', 'Feladatok'],
@@ -219,7 +219,8 @@ function AppRoutes() {
       <Route path="/tanar/forras/:id" element={<SourceEditor />} />
       <Route path="/tanulas" element={<StudyHome />} />
       <Route path="/tanulas/:mid/:idx" element={<StudyChapter />} />
-      <Route path="/aranyletra" element={<Ladder />} />
+      <Route path="/toronyostrom" element={<Ladder />} />
+      <Route path="/aranyletra" element={<Navigate to="/toronyostrom" replace />} />
       <Route path="/arena" element={<ArenaList />} />
       <Route path="/arena/:id" element={<ArenaGame />} />
       <Route path="/tanar" element={<Teacher />} />
