@@ -1600,3 +1600,15 @@ h1, h2 { font-family: var(--serif); }
 @media print { .pp { box-shadow: none; } .pp-pic img { mix-blend-mode: normal; } }
 .ladder-gh { margin: 12px 0 4px; font-size: .95rem; color: var(--muted, #6b6b6b); text-transform: uppercase; letter-spacing: .04em; }
 .ladder-group:first-child .ladder-gh { margin-top: 0; }
+/* osztálykezelő: kapcsolótábla */
+.cls-matrix th { vertical-align: bottom; font-size: .9rem; }
+.cls-matrix td { vertical-align: middle; }
+.cls-matrix tr.cls-closed td { opacity: .55; }
+.cls-sw { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line, #d8cfbf); background: #f2efe9; color: #7a7266; border-radius: 999px; padding: 4px 12px 4px 4px; cursor: pointer; font-weight: 600; font-size: .85rem; min-width: 96px; }
+.cls-sw .cls-knob { width: 22px; height: 22px; border-radius: 50%; background: #c9c1b3; transition: transform .15s, background .15s; }
+.cls-sw.on { background: #e3f3ea; color: #1f6b43; border-color: #9fd3b5; }
+.cls-sw.on .cls-knob { background: #2f8a5b; }
+.cls-sw:disabled { opacity: .6; cursor: wait; }
+[data-theme=dark] .cls-sw { background: #2a2722; color: #b9b0a2; }
+[data-theme=dark] .cls-sw.on { background: #1f3a2c; color: #9fe0bb; }
+@media (min-width: 1101px) and (max-width: 2400px) { .nav-teacher .nt-l { display: none; } }

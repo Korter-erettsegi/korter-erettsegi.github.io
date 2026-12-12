@@ -11,8 +11,9 @@ function newCode() {
   return Array.from(a, (n) => ALPHABET[n % ALPHABET.length]).join('');
 }
 
-export default function Classes() {
-  const [reload, setReload] = useState(0);
+export default function Classes({ onChange }) {
+  const [reload, setReloadRaw] = useState(0);
+  const setReload = (f) => { setReloadRaw(f); onChange?.(); };
   const [name, setName] = useState('');
   const [open, setOpen] = useState(null);
   const [msg, setMsg] = useState(null);
@@ -26,24 +27,6 @@ export default function Classes() {
     if (error) throw error;
     return data;
   }, [reload]);
-
-  // tantárgyak osztályonként: alapból mindkettő látszik, a kikapcsolt egy „nincs_…” sor a feature_classes táblában
-  const hidden = useAsync(async () => {
-    const { data } = await supabase.from('feature_classes').select('feature,class_id').in('feature', ['nincs_tortenelem', 'nincs_foldrajz']);
-    return new Set((data || []).map((r) => `${r.feature}:${r.class_id}`));
-  }, [reload]);
-  const sees = (c, subj) => !hidden.data?.has(`nincs_${subj}:${c.id}`);
-  const toggleSubj = async (c, subj) => {
-    const other = subj === 'tortenelem' ? 'foldrajz' : 'tortenelem';
-    const on = sees(c, subj);
-    if (on && !sees(c, other)) { setMsg('Legalább az egyik tantárgynak látszania kell.'); return; }
-    setMsg(null);
-    const f = `nincs_${subj}`;
-    const { error } = on
-      ? await supabase.from('feature_classes').insert({ feature: f, class_id: c.id })
-      : await supabase.from('feature_classes').delete().eq('feature', f).eq('class_id', c.id);
-    if (error) setMsg(error.message); else setReload((r) => r + 1);
-  };
 
   const members = useAsync(async () => {
     if (!open) return [];
@@ -94,7 +77,7 @@ export default function Classes() {
     <section className="panel">
       <h2 className="h3">Osztályok és belépési kódok</h2>
       <p className="muted small">
-        A diákok az osztálykóddal és egy becenévvel lépnek be. A „Tantárgyak” oszlopban választod ki, hogy az osztály a történelmet, a földrajzot vagy mindkettőt látja-e. Ha egy osztályt lezársz, a kódja nem működik,
+        A diákok az osztálykóddal és egy becenévvel lépnek be. Ha egy osztályt lezársz, a kódja nem működik,
         és a már belépett diákokat is kilépteti.
       </p>
       {list.error && (
@@ -111,7 +94,7 @@ export default function Classes() {
       {list.data && list.data.length > 0 && (
         <div className="table-wrap">
           <table className="table">
-            <thead><tr><th>Osztály</th><th>Kód</th><th>Diákok</th><th title="Kattintásra be- és kikapcsolhatod, mit láthat az osztály">Tantárgyak</th><th>Állapot</th><th></th></tr></thead>
+            <thead><tr><th>Osztály</th><th>Kód</th><th>Diákok</th><th>Állapot</th><th></th></tr></thead>
             <tbody>
               {list.data.map((c) => (
                 <tr key={c.id}>
@@ -125,13 +108,6 @@ export default function Classes() {
                     <button className="btn btn-sm btn-ghost" onClick={() => setOpen(open === c.id ? null : c.id)}>
                       {c.class_members?.[0]?.count ?? 0} fő {open === c.id ? '▲' : '▼'}
                     </button>
-                  </td>
-                  <td className="subj-pills">
-                    {[['tortenelem', '📜 Történelem'], ['foldrajz', '🌍 Földrajz']].map(([k, l]) => (
-                      <button key={k} className={sees(c, k) ? 'pill pill-ok' : 'pill pill-off'} onClick={() => toggleSubj(c, k)} title={sees(c, k) ? 'Látják – kattints az elrejtéshez' : 'Rejtve – kattints a megnyitáshoz'}>
-                        {sees(c, k) ? '✓' : '✕'} {l}
-                      </button>
-                    ))}
                   </td>
                   <td>
                     <button className={c.active ? 'pill pill-ok' : 'pill'} onClick={() => update(c, { active: !c.active })} title="Kattintásra vált">

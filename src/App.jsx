@@ -17,6 +17,7 @@ const Foldgomb = lazy(() => import('./pages/Foldgomb.jsx'));
 import Essays from './pages/Essays.jsx';
 const EssayDetail = lazy(() => import('./pages/EssayDetail.jsx'));
 const Teacher = lazy(() => import('./pages/Teacher.jsx'));
+const ClassAdmin = lazy(() => import('./pages/ClassAdmin.jsx'));
 const MaterialEditor = lazy(() => import('./pages/MaterialEditor.jsx'));
 const QuizList = lazy(() => import('./pages/Quizzes.jsx').then((m) => ({ default: m.QuizList })));
 const SourceImport = lazy(() => import('./pages/SourceImport.jsx'));
@@ -143,7 +144,8 @@ function Header() {
                 <span className="nav-group" title={name}>{ic} <b>{name}</b></span>
                 {ri === 0 && has('szobeli') && <NavLink to="/szobeli" className="nav-szobeli">🎓 Szóbeli</NavLink>}
                 {items.filter(([to]) => !NAV_SUBJ[to] || okSubj.includes(NAV_SUBJ[to])).map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
-                {ri === 1 && isTeacher && <NavLink to="/tanar/eredmenyek" className="nav-teacher">📊 Eredmények</NavLink>}
+                {ri === 1 && isTeacher && <NavLink to="/tanar/eredmenyek" className="nav-teacher" title="Diákok eredményei">📊<span className="nt-l"> Eredmények</span></NavLink>}
+                {ri === 1 && isTeacher && <NavLink to="/tanar/osztalyok" className="nav-teacher" title="Osztályok és láthatóság">🏫<span className="nt-l"> Osztályok</span></NavLink>}
               </div>
             ))}
             <InstallButton className="nav-logout nav-install" />
@@ -249,6 +251,7 @@ function AppRoutes() {
       <Route path="/tanar/ppt-import" element={<PptImport />} />
       <Route path="/tanar/oraterv" element={<Planner />} />
       <Route path="/diasorok" element={<Decks />} />
+      <Route path="/tanar/osztalyok" element={<ClassAdmin />} />
       <Route path="/tanar/diakok" element={<Progress />} />
       <Route path="/tanar/eredmenyek" element={<Progress />} />
       <Route path="/vazlat" element={<Planner />} />
