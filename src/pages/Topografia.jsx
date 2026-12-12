@@ -17,14 +17,25 @@ const SETERRA = {
   '6. Európa': [[3007, 'Európa: országok'], [3453, 'Európa: domborzat és vizek']],
   '7. Magyarország': [[3305, 'Magyarország: megyék'], [3306, 'Magyarország: városok']],
 };
+const ATLAP = { '1. Föld': [69, 70, 74, 80], '2. Afrika': [54, 56], '3. Amerika': [58, 60, 62, 64], '4. Ausztrália és Óceánia': [66], '5. Ázsia': [44, 48, 50, 52], '6. Európa': [26, 30, 34, 36, 37, 38, 40, 42], '7. Magyarország': [4, 6, 10, 23, 24] };
 const ICON = { '1. Föld': '🌍', '2. Afrika': '🦁', '3. Amerika': '🗽', '4. Ausztrália és Óceánia': '🦘', '5. Ázsia': '🏯', '6. Európa': '🏰', '7. Magyarország': '🇭🇺' };
 const KEY = 'kortar-topo-tudom';
 const loadKnown = () => { try { return new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch { return new Set(); } };
+// atlasz-hivatkozás: „24 C2” → { p: 24, g: 'C2', cim }; „69 ~” = csak a térképlap (a névmutatóban nincs külön)
+function atlasRef(atl, id) {
+  const r = atl?.ref?.[id]; if (!r) return null;
+  const m = r.match(/^(\d+)(?:-\d+)?\s*([^,~]*)/); if (!m) return null;
+  const p = Number(m[1]);
+  const lap = [...(atl.lapok || [])].reverse().find(([s]) => s <= p);
+  return { p, g: m[2].trim(), all: r.replace(' ~', ''), cim: lap ? lap[1].charAt(0) + lap[1].slice(1).toLowerCase() : '', approx: r.includes('~') };
+}
+const Atl = ({ a }) => (a ? <span className="topo-atl" title={`Földrajzi atlasz középiskolásoknak (OH): ${a.cim}`}>📘 {a.p}. o.{a.g ? ` ${a.g}` : ''}</span> : null);
 const mapUrl = (t) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t.replace(/\s*\(.*?\)/g, ''))}`;
 
 export default function Topografia() {
   const { isTeacher } = useAuth();
   const lex = useAsync(loadLexika, []);
+  const atl = useAsync(() => fetch('./data/atlasz.json').then((r) => r.json()).catch(() => null), []);
   const [level] = useState('kozep'); // egyelőre csak középszint
   const [tk, setTk] = useState('7. Magyarország');
   const [q, setQ] = useState('');
@@ -80,6 +91,7 @@ export default function Topografia() {
               <p className="small muted mt-s">A Seterra ingyenes térképkvíz (GeoGuessr), magyar nyelven. Kattints a térképen a kérdezett helyre! A Seterra kvízei nem pontosan az érettségi listát kérdezik – a teljes névanyagot az alábbi lista és az önellenőrzés fedi le.{isTeacher ? ' Tanárként a Seterrában „Egyéni kvíz” (Create custom quiz) készíthető a kiválasztott helyekből, és linkként kiadható.' : ''}</p>
             </>
           ) : <p className="small muted mt-s">Ehhez a térséghez nincs külön Seterra-kvíz – gyakorolj az alábbi önellenőrzéssel és a 🗺️ térképlinkekkel.</p>}
+          {atl.data && ATLAP[tk] && <p className="small mt-s">📘 <b>Atlasz</b> (OH, középiskolásoknak) – ehhez a térséghez: {ATLAP[tk].map((p) => { const l = atl.data.lapok.find(([s]) => s === p); return l ? `${p}. o. ${l[1].charAt(0)}${l[1].slice(1).toLowerCase()}` : null; }).filter(Boolean).join(' · ')}. Az írásbeli II. feladatlapjánál az atlasz használható – a nevek mellett a 📘 jelzi az oldalt és a keresőhálózat mezőjét.</p>}
           <div className="row gap wrap mt-s">
             <button className="btn btn-primary" onClick={() => start(false)}>🧠 Önellenőrzés: 10 véletlen név</button>
             <button className="btn" onClick={() => start(true)} disabled={done === items.length}>Csak amit még nem tudok</button>
@@ -95,6 +107,7 @@ export default function Topografia() {
           {!quiz.show ? <button className="btn btn-primary" onClick={() => setQuiz({ ...quiz, show: true })}>Mutasd a választ</button> : (
             <>
               <p className="topo-ans">{cur.x}</p>
+              {atlasRef(atl.data, cur.id) && (() => { const a = atlasRef(atl.data, cur.id); return <p className="small">📘 Az atlaszban: <b>{a.p}. oldal{a.g ? `, ${a.g} mező` : ''}</b> – {a.cim}{a.approx ? ' (a térképlapon keresd)' : ''}</p>; })()}
               <div className="row gap wrap">
                 <a className="btn btn-sm" href={mapUrl(cur.t)} target="_blank" rel="noreferrer">🗺️ Megnézem a térképen</a>
                 <button className="btn btn-sm btn-primary" onClick={() => { setKnown((k) => new Set(k).add(cur.id)); next(true); }}>✓ Tudtam</button>
@@ -114,8 +127,9 @@ export default function Topografia() {
           <div className="topo-grid">
             {list.map((x) => (
               <details key={x.id} className={`topo-item${known.has(x.id) ? ' ok' : ''}`}>
-                <summary><label onClick={(e) => e.stopPropagation()}><input type="checkbox" checked={known.has(x.id)} onChange={() => toggle(x.id)} title="Ezt már tudom" /></label><b>{x.t}</b></summary>
+                <summary><label onClick={(e) => e.stopPropagation()}><input type="checkbox" checked={known.has(x.id)} onChange={() => toggle(x.id)} title="Ezt már tudom" /></label><b>{x.t}</b><Atl a={atlasRef(atl.data, x.id)} /></summary>
                 <p>{x.x}</p>
+                {atlasRef(atl.data, x.id) && <p className="small muted">📘 Atlasz: {atlasRef(atl.data, x.id).all} – {atlasRef(atl.data, x.id).cim}</p>}
                 <a className="small" href={mapUrl(x.t)} target="_blank" rel="noreferrer">🗺️ térképen</a>
               </details>
             ))}

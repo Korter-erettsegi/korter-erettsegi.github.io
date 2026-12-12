@@ -1516,3 +1516,4 @@ h1, h2 { font-family: var(--serif); }
 .topo-item { border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; background: var(--bg); }
 .topo-item summary { cursor: pointer; display: flex; gap: 7px; align-items: center; list-style: none; } .topo-item summary::-webkit-details-marker { display: none; }
 .topo-item p { margin: 6px 0 4px; font-size: .9rem; } .topo-item.ok { border-color: #2f8a5b; background: rgb(47 138 91 / .07); }
+.topo-atl { margin-left: auto; font-size: .72rem; white-space: nowrap; background: #e9f0f8; color: #1f3a5f; border-radius: 6px; padding: 1px 5px; }
