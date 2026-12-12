@@ -775,10 +775,18 @@ tr.me td { background: color-mix(in srgb, var(--primary) 10%, transparent); }
 @keyframes emp-spin { to { transform: rotate(360deg); } }
 .emp-boat { animation: emp-bob 2.6s ease-in-out infinite; }
 @keyframes emp-bob { 50% { transform: translateY(2px); } }
-.emp-train { animation: emp-train 6s linear infinite; }
-@keyframes emp-train { from { transform: translate(-8px, -3px); } to { transform: translate(52px, 13px); } }
-.emp-person { animation-name: emp-walk; animation-timing-function: linear; animation-iteration-count: infinite; animation-direction: alternate; }
-@keyframes emp-walk { from { transform: translate(var(--sx), var(--sy)); } to { transform: translate(var(--ex), var(--ey)); } }
+.emp-train { animation: emp-train 5s ease-in-out infinite alternate; }
+@keyframes emp-train { from { transform: translate(-10px, -5px); } to { transform: translate(10px, 5px); } }
+.emp-person { animation-name: emp-walk; animation-timing-function: linear; animation-iteration-count: infinite; }
+@keyframes emp-walk {
+  0% { transform: translate(var(--sx), var(--sy)) scaleX(var(--f)); }
+  49.9% { transform: translate(var(--ex), var(--ey)) scaleX(var(--f)); }
+  50% { transform: translate(var(--ex), var(--ey)) scaleX(calc(var(--f) * -1)); }
+  100% { transform: translate(var(--sx), var(--sy)) scaleX(calc(var(--f) * -1)); }
+}
+.emp-leg, .emp-leg2, .emp-arm, .emp-arm2 { transform-box: fill-box; transform-origin: 50% 0; animation: emp-swing .7s ease-in-out infinite alternate; }
+.emp-leg2, .emp-arm { animation-delay: -.7s; }
+@keyframes emp-swing { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
 .emp-wave { animation: emp-bob 3s ease-in-out infinite; }
 .emp-snow circle { animation: emp-snowfall linear infinite; }
 @keyframes emp-snowfall { from { transform: translateY(-20px); } to { transform: translateY(60px); opacity: 0; } }
@@ -1055,3 +1063,21 @@ tr.me td { background: color-mix(in srgb, var(--primary) 10%, transparent); }
 .ladder-steps li.safe { background: hsl(210 25% 40% / .45); }
 .ladder-steps li.now span::before { content: '⚔️ '; }
 .ladder-play { background: radial-gradient(ellipse at 50% -10%, hsl(28 60% 45% / .55), transparent 55%), linear-gradient(180deg, hsl(222 45% 18%), hsl(225 50% 9%)); }
+.emp-build .emp-thumb { flex: none; }
+.emp-build .emp-build-name { flex: 1; }
+.emp-landmark { background: var(--accent); color: var(--accent-fg); padding: 8px 10px; border-radius: 8px; }
+
+/* ---------- egységesebb, „profibb” megjelenés: történelmi sziluett a fejlécekben ---------- */
+.study-hero, .ladder-hero, .emp-head { position: relative; overflow: hidden; isolation: isolate; }
+.study-hero > *, .ladder-hero > *, .emp-head > * { position: relative; z-index: 1; }
+.hero { position: relative; isolation: isolate; }
+.skyline { position: absolute !important; z-index: 0 !important; right: 0; bottom: 0; width: min(72%, 780px); height: auto; pointer-events: none; color: var(--fg); opacity: .07; }
+.hero .skyline { width: min(62%, 680px); opacity: .08; z-index: -1 !important; }
+.xmas-hero .skyline { color: #fff; opacity: .12; }
+.emp-head .skyline { color: #fff; opacity: .13; }
+.hero h1 { font-family: var(--serif); letter-spacing: -.01em; }
+.feature { position: relative; overflow: hidden; transition: transform .15s, box-shadow .15s, border-color .15s; }
+.feature::after { content: ''; position: absolute; inset: auto -20% -60% auto; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle, hsl(36 70% 70% / .25), transparent 70%); }
+.feature:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgb(0 0 0 / .09); }
+.feature-icon { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: var(--accent); }
+h1, h2 { font-family: var(--serif); }

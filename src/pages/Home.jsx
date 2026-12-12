@@ -4,6 +4,7 @@ import { useAsync } from '../useAsync.js';
 import { MaterialCard } from './Materials.jsx';
 import { useAuth } from '../App.jsx';
 import { useEffect, useState } from 'react';
+import Skyline from '../Skyline.jsx';
 import { isChristmasSeason, Snow, GlowingTree, SantaHand } from '../Christmas.jsx';
 
 const FEATURES = [
@@ -53,12 +54,14 @@ export default function Home() {
             esszéírás egy helyen.
           </p>
           <div className="row gap">
-            <Link className="btn btn-primary" to="/tananyagok">Tananyagok böngészése</Link>
+            <Link className="btn btn-primary" to="/tanulas">🧭 Tanulás idővonalon</Link>
+            <Link className="btn" to="/tananyagok">Tananyagok</Link>
             <Link className="btn" to="/porgeto">Pörgető játék</Link>
             <Link className="btn" to="/esszemuhely">Esszéműhely</Link>
           </div>
         </div>
         {xmas && <GlowingTree />}
+        <Skyline />
       </section>
 
       {challenges.length > 0 && (

@@ -6,7 +6,9 @@ import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { useAsync } from '../useAsync.js';
 import { useHero, toast } from '../hero.jsx';
-import { EmpireMap, CastleBadge, ERAS, ROLES, SOCIETY, CASTLE_AT, TERRAIN, terrain, canPlace } from '../empireArt.jsx';
+import { BuildingThumb } from '../empireDraw.jsx';
+import Skyline from '../Skyline.jsx';
+import { EmpireMap, CastleBadge, ERAS, ROLES, SOCIETY, CASTLE_AT, TERRAIN, terrain, canPlace, LANDMARK } from '../empireArt.jsx';
 
 const CASTLE_NAMES = ['Palánkvár', 'Kővár', 'Várkastély', 'Bástyás erőd', 'Városerőd'];
 
@@ -55,6 +57,7 @@ function TeacherEmpires() {
   return (
     <div className="container page emp-page">
       <section className={`emp-head era-${shown.era}`}>
+        <Skyline />
         <div className="emp-head-main">
           <p className="emp-kicker">🏰 Birodalom · tanári nézet</p>
           <h1>{view ? `${view.name} – ${view.nickname}` : 'Az osztály birodalmai'}</h1>
@@ -160,6 +163,7 @@ function StudentEmpire() {
   return (
     <div className="container page emp-page">
       <section className={`emp-head era-${emp.era}`}>
+        <Skyline />
         <div className="emp-head-main">
           <p className="emp-kicker">{role.icon} {role.titles[emp.era - 1]} · {era.name}</p>
           <h1>{emp.name}</h1>
@@ -214,6 +218,7 @@ function StudentEmpire() {
               <>
                 <h3>{byId[selBuilding.id].name}</h3>
                 <p className="small">{byId[selBuilding.id].info}</p>
+                {LANDMARK[selBuilding.id] && <p className="small emp-landmark">🏛️ <b>Mintája:</b> {LANDMARK[selBuilding.id]}</p>}
                 <p className="small muted">👥 +{byId[selBuilding.id].pop} · 📦 +{byId[selBuilding.id].income}/nap</p>
                 <button className="btn btn-sm" disabled={busy} onClick={() => { if (confirm('Lebontod? Az ár fele visszajár.')) act('empire_demolish', { p_x: sel[0], p_y: sel[1] }, 'Lebontva.'); }}>Lebontás</button>
               </>
@@ -229,7 +234,8 @@ function StudentEmpire() {
                     .map(({ b, why }) => (
                     <button key={b.id} className="emp-build" disabled={busy || castleIdx > 0 || emp.coins < b.cost || !!why}
                       onClick={() => act('empire_build', { p_building: b.id, p_x: sel[0], p_y: sel[1] }, `Felépült: ${b.name} 🏗️`)}
-                      title={why || b.info}>
+                      title={why || `${b.info}${LANDMARK[b.id] ? `\nMintája: ${LANDMARK[b.id]}` : ''}`}>
+                      <BuildingThumb id={b.id} kind={b.kind} era={b.era} color={role.color} />
                       <span className="emp-build-name">{b.name}{why && <span className="emp-why">{why}</span>}</span>
                       <span className="emp-build-meta">{b.cost} 🪙 · 👥{b.pop} · 📦{b.income}</span>
                     </button>
