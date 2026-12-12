@@ -3,7 +3,8 @@
 // források használata, az eseményeket alakító tényezők (ok – következmény), személyek szerepe.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useSubject, SubjectTabs, subjOf, getSubject } from '../subject.jsx';
+import { useSubject, SubjectTabs, subjOf, getSubject, isExamMat } from '../subject.jsx';
+import { useExamAccess } from '../features.js';
 import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { askAI } from '../ai.js';
@@ -49,6 +50,7 @@ export default function Planner() {
   const [imgs, setImgs] = useState([]);
   const [mats, setMats] = useState([]);
   const [subject] = useSubject();
+  const examOk = useExamAccess();
   const [mat, setMat] = useState('');
   const [dg, setDg] = useState(null);
   const [chi, setChi] = useState('');
@@ -139,7 +141,7 @@ export default function Planner() {
         <div className="row gap wrap center-v">
           <select className="input" value={mat} onChange={(e) => loadDigest(e.target.value)}>
             <option value="">1. Válassz tananyagot…</option>
-            {mats.filter((m) => subjOf(m) === subject).map((m) => <option key={m.id} value={m.id}>{m.folder ? `${m.folder} / ` : ''}{m.title}</option>)}
+            {mats.filter((m) => subjOf(m) === subject && (!isExamMat(m) || examOk(m.subject))).map((m) => <option key={m.id} value={m.id}>{m.folder ? `${m.folder} / ` : ''}{m.title}</option>)}
           </select>
           {dg && <select className="input" value={chi} onChange={(e) => loadChapter(e.target.value)}>
             <option value="">2. Válassz témát (fejezetet)…</option>

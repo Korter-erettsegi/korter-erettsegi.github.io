@@ -516,7 +516,7 @@ function TeacherPanel({ topics, all, subject, onChange }) {
       <h2>🎓 Tanári beállítások – {sLabel}</h2>
       <p className="small muted">A fenti tantárgyváltóval (vagy a fejlécben) válthatsz a történelem és a földrajz tételei között; itt mindig csak a kiválasztott tantárgy anyagai jelennek meg.</p>
       <h3>Kik látják a szóbeli modult?</h3>
-      <table className="table oral-cls"><thead><tr><th>Osztály</th><th>📜 Történelem tételek</th><th>🌍 Földrajz tételek</th></tr></thead><tbody>
+      <table className="table oral-cls"><thead><tr><th>Osztály</th><th>📜 Érettségizik történelemből</th><th>🌍 Érettségizik földrajzból</th></tr></thead><tbody>
         {classes.map((c) => (
           <tr key={c.id}><td><b>{c.name}</b></td>
             {['tortenelem', 'foldrajz'].map((sj) => <td key={sj}><button className={open.has(`${c.id}:${sj}`) ? 'pill pill-ok' : 'pill pill-off'} onClick={() => toggleClass(c.id, sj)}>{open.has(`${c.id}:${sj}`) ? '✓ Látja' : '✕ Rejtve'}</button></td>)}

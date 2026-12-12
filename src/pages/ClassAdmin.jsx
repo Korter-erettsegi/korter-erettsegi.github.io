@@ -10,8 +10,8 @@ import Classes from './Classes.jsx';
 const COLS = [
   ['tortenelem', '📜 Történelem', 'tananyagok, játékok, feladatok'],
   ['foldrajz', '🌍 Földrajz', 'tananyagok, játékok, topográfia'],
-  ['szobeli_tortenelem', '🎓 Szóbeli – történelem', 'szóbeli tételek'],
-  ['szobeli_foldrajz', '🎓 Szóbeli – földrajz', 'szóbeli tételek'],
+  ['szobeli_tortenelem', '🎓 Érettségizik történelemből', 'szóbeli modul + érettségi tételek fül'],
+  ['szobeli_foldrajz', '🎓 Érettségizik földrajzból', 'szóbeli modul + érettségi tételek fül'],
 ];
 
 export default function ClassAdmin() {
@@ -72,7 +72,7 @@ export default function ClassAdmin() {
 
       <section className="panel">
         <h2 className="h3">Mit lát az osztály?</h2>
-        <p className="small muted">Kattints egy cellára a ki- és bekapcsoláshoz. A változás a diákoknál a következő oldalbetöltéskor érvényes.</p>
+        <p className="small muted">Az „Érettségizik” oszlop alapból rejtett: ahol bekapcsolod, ott a diákok látják a Szóbeli menüt és a Tananyagoknál az „Érettségi tételek” fület. Kattints egy cellára a ki- és bekapcsoláshoz. A változás a diákoknál a következő oldalbetöltéskor érvényes.</p>
         {!classes && <p className="muted">Betöltés…</p>}
         {classes && !classes.length && <p className="muted">Még nincs osztály – lent veheted fel az elsőt.</p>}
         {classes && classes.length > 0 && (

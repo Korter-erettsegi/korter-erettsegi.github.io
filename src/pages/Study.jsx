@@ -2,7 +2,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import TopicSources from '../TopicSources.jsx';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { useSubject, SubjectTabs, setSubject } from '../subject.jsx';
+import { useSubject, SubjectTabs, setSubject, isExamMat } from '../subject.jsx';
+import { useExamAccess } from '../features.js';
 import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { useAsync } from '../useAsync.js';
@@ -34,6 +35,7 @@ export function StudyHome() {
   const [filter, setFilter] = useState('');
   const [sp] = useSearchParams();
   const [subj] = useSubject();
+  const examOk = useExamAccess();
   useEffect(() => { const t = sp.get('t'); if (t) setSubject(t); }, []);
   useEffect(() => { setFilter(''); }, [subj]);
   const progress = useAsync(async () => {
@@ -49,7 +51,7 @@ export function StudyHome() {
   // a még fel nem dolgozott tananyagokat egymás után feldolgoztatjuk
   // csak a kiválasztott tantárgy anyagai; a feldolgozhatatlanokat (pl. túl nagy PDF) kihagyjuk, és nem próbáljuk újra minden látogatáskor
   const [failed, setFailed] = useState(() => { try { return JSON.parse(localStorage.getItem('kortar-study-failed') || '{}'); } catch { return {}; } });
-  const missing = (mats || []).filter((m) => !m.digest && (m.subject === 'foldrajz') === (subj === 'foldrajz') && !failed[m.id]);
+  const missing = (mats || []).filter((m) => (!isExamMat(m) || examOk(m.subject)) && !m.digest && (m.subject === 'foldrajz') === (subj === 'foldrajz') && !failed[m.id]);
   const running = useRef(false);
   const runQueue = async (list) => {
     running.current = true;
@@ -76,7 +78,7 @@ export function StudyHome() {
   const failedHere = (mats || []).filter((m) => failed[m.id] && !m.digest && (m.subject === 'foldrajz') === (subj === 'foldrajz'));
 
   const isGeo = (m) => m.subject === 'foldrajz';
-  const subjMats = (mats || []).filter((m) => (subj === 'foldrajz') === isGeo(m));
+  const subjMats = (mats || []).filter((m) => (subj === 'foldrajz') === isGeo(m) && (!isExamMat(m) || examOk(m.subject)));
   const chapters = useMemo(() => subjMats.flatMap((m) => (m.digest?.chapters || []).map((c) => ({ ...c, mat: m }))), [mats, subj]);
   const shown = filter ? chapters.filter((c) => c.mat.id === filter) : chapters;
 

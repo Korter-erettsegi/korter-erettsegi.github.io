@@ -39,6 +39,9 @@ export function useSubject() {
   return [s, setSubject];
 }
 
+// érettségi tétel-e az anyag (a „Szóbeli érettségi – …” mappák anyagai)
+export const isExamMat = (m) => /^szóbeli érettségi/i.test(String(m?.folder || '').trim());
+
 // egy anyag melyik tantárgyhoz tartozik (a hiányzó tantárgy történelemnek számít)
 export const subjOf = (x) => ((x?.subject || x?.s) === 'foldrajz' ? 'foldrajz' : 'tortenelem');
 
