@@ -17,3 +17,10 @@ export function useFeatures() {
   }, [key, isTeacher]);
   return (name) => Boolean(isTeacher || list.includes(name));
 }
+
+// Látja-e az érettségi tételeket ebből a tantárgyból: a tanár mindig, a diák akkor, ha az osztályánál
+// be van kapcsolva, hogy ebből a tantárgyból érettségizik (ugyanez nyitja a szóbeli modult is).
+export function useExamAccess() {
+  const has = useFeatures();
+  return (subject) => has(`szobeli_${subject === 'foldrajz' ? 'foldrajz' : 'tortenelem'}`);
+}

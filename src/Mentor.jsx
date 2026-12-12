@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { getSubject, useSubject } from './subject.jsx';
 import { askAI, mdToHtml } from './ai.js';
 import { loadLexika, normalize, SUBJECTS, LEVELS } from './data.js';
 
@@ -15,7 +16,8 @@ async function lexContext(question) {
       let s = 0;
       if (t.length >= 3 && nq.includes(t)) s += 10 + t.length / 10;
       for (const w of words) if (t.includes(w)) s += 2;
-      if (s > 0) scored.push([s, x]);
+      // a kiválasztott tantárgy szócikkei előnyt kapnak
+      if (s > 0) scored.push([x.s === getSubject() ? s * 1.5 + 1 : s, x]);
     }
     scored.sort((a, b) => b[0] - a[0]);
     return scored.slice(0, 6).map(([, x]) =>
@@ -39,6 +41,7 @@ function loadPersona() {
 }
 
 export default function Mentor() {
+  const [subj] = useSubject();
   const [open, setOpen] = useState(false);
   const [persona, setPersona] = useState(loadPersona);
   const [naming, setNaming] = useState(false);
@@ -142,7 +145,7 @@ export default function Mentor() {
               className="input"
               rows={2}
               value={input}
-              placeholder="Pl. Mi az a reformkor?"
+              placeholder={subj === 'foldrajz' ? 'Pl. Mi az a monszun?' : 'Pl. Mi az a reformkor?'}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } }}
               maxLength={1500}

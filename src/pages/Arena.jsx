@@ -1,7 +1,7 @@
 // Aréna: területfoglaló kvízcsata a Kárpát-medence hatszögtérképén, aranytéttel
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { useSubject, SubjectTabs, subjOf, getSubject } from '../subject.jsx';
+import { useSubject, SubjectTabs, subjOf, getSubject, setSubject as setGlobal } from '../subject.jsx';
 import { supabase } from '../supabase.js';
 import { getStudent } from '../student.js';
 import { useAuth } from '../App.jsx';
@@ -56,6 +56,8 @@ function describe(s) {
 
 // ---------- Lista és új meccs ----------
 export function ArenaList() {
+  const [subject] = useSubject();
+  const inSubj = (a) => { const k = a.settings?.subject || 'tortenelem'; return k === 'mind' || k === subject; };
   const { isTeacher, student } = useAuth();
   const teacher = isTeacher && !student;
   const nav = useNavigate();
@@ -145,9 +147,9 @@ export function ArenaList() {
       {err && <p className="error">{err}</p>}
 
       <h2>Meccsek</h2>
-      {list && list.length === 0 && <p className="muted">Még nincs meccs. Indíts egyet!</p>}
+      {list && list.filter(inSubj).length === 0 && <p className="muted">{subject === 'foldrajz' ? 'Földrajzból' : 'Történelemből'} még nincs meccs. Indíts egyet!</p>}
       <div className="arena-list">
-        {(list || []).map((a) => (
+        {(list || []).filter(inSubj).map((a) => (
           <div key={a.id} className={`card arena-item state-${a.state}`}>
             <div>
               <h3>{a.title} {a.invited && a.state === 'lobby' && !a.joined && <span className="badge badge-hot">⚔️ Kihívtak!</span>} <span className={`badge badge-${a.state}`}>{a.state === 'lobby' ? 'Várakozik' : a.state === 'running' ? 'Folyik' : 'Véget ért'}</span></h3>
@@ -228,8 +230,8 @@ function NewArena({ teacher, cls, tok, onCreated }) {
 
         <label className="field-label">Tantárgy</label>
         <div className="seg">
-          {[['tortenelem', 'Történelem'], ['foldrajz', 'Földrajz'], ['mind', 'Mindkettő']].map(([k, l]) => (
-            <button key={k} className={s.subject === k ? 'active' : ''} onClick={() => setS((x) => ({ ...x, subject: k, eras: [] }))}>{l}</button>
+          {[['tortenelem', 'Történelem'], ['foldrajz', 'Földrajz']].map(([k, l]) => (
+            <button key={k} className={s.subject === k ? 'active' : ''} onClick={() => { setGlobal(k); setS((x) => ({ ...x, subject: k, eras: [] })); }}>{l}</button>
           ))}
         </div>
 

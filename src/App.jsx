@@ -25,6 +25,7 @@ const SourceImport = lazy(() => import('./pages/SourceImport.jsx'));
 const Decks = lazy(() => import('./pages/Decks.jsx'));
 const Planner = lazy(() => import('./pages/Planner.jsx'));
 const Topografia = lazy(() => import('./pages/Topografia.jsx'));
+const Abratar = lazy(() => import('./pages/Abratar.jsx'));
 const PptImport = lazy(() => import('./pages/PptImport.jsx'));
 const Slides = lazy(() => import('./pages/Slides.jsx'));
 const QuizEditor = lazy(() => import('./pages/Quizzes.jsx').then((m) => ({ default: m.QuizEditor })));
@@ -102,7 +103,7 @@ function AuthProvider({ children }) {
 // ---------- Elrendezés ----------
 // két sor: tanulás és anyagok / gyakorlás és játék
 const NAV_ROWS = [
-  ['📚', 'Tanulás', [['/tanulas', 'Tanulás'], ['/tananyagok', 'Tananyagok'], ['/diasorok', 'Diasorok'], ['/forrasok', 'Források'], ['/vazlat', 'Vázlatok'], ['/kovetelmenyek', 'Fogalomtár'], ['/topografia', 'Topográfia'], ['/esszemuhely', 'Esszék']]],
+  ['📚', 'Tanulás', [['/tanulas', 'Tanulás'], ['/tananyagok', 'Tananyagok'], ['/diasorok', 'Diasorok'], ['/forrasok', 'Források'], ['/vazlat', 'Vázlatok'], ['/kovetelmenyek', 'Fogalomtár'], ['/topografia', 'Topográfia'], ['/abratar', 'Ábratár'], ['/esszemuhely', 'Esszék']]],
   ['🎮', 'Gyakorlás', [['/feladatok', 'Feladatok'], ['/hos', 'Hősöm'], ['/toronyostrom', 'Toronyostrom'], ['/birodalom', 'Birodalom'], ['/arena', 'Térkép-aréna'], ['/porgeto', 'Pörgető'], ['/foldgomb', 'Földgömb']]],
 ];
 
@@ -129,8 +130,8 @@ function Header() {
   const allowKey = isTeacher || !student ? 'tortenelem,foldrajz' : ['tortenelem', 'foldrajz'].filter((k) => !has(`nincs_${k}`)).join(',');
   useEffect(() => { setAllowed(allowKey.split(',')); }, [allowKey]);
   const okSubj = useAllowed();
-  const [navSubj] = useSubject();
-  const NAV_SUBJ = { '/topografia': 'foldrajz', '/esszemuhely': 'tortenelem' };
+  const [curSubj] = useSubject();
+  const NAV_SUBJ = { '/topografia': 'foldrajz', '/abratar': 'foldrajz', '/esszemuhely': 'tortenelem' };
 
   return (
     <header className="topbar">
@@ -145,7 +146,7 @@ function Header() {
               <div key={name} className="nav-row">
                 <span className="nav-group" title={name}>{ic} <b>{name}</b></span>
                 {ri === 0 && has('szobeli') && <NavLink to="/szobeli" className="nav-szobeli">🎓 Szóbeli</NavLink>}
-                {items.filter(([to]) => !NAV_SUBJ[to] || okSubj.includes(NAV_SUBJ[to])).map(([to, label]) => (to === '/foldgomb' && navSubj === 'foldrajz'
+                {items.filter(([to]) => !NAV_SUBJ[to] || (okSubj.includes(NAV_SUBJ[to]) && NAV_SUBJ[to] === curSubj)).map(([to, label]) => (to === '/foldgomb' && curSubj === 'foldrajz'
                   ? <NavLink key={to} to="/foldtortenet" title="Földtörténeti földgömb">Földgömb</NavLink>
                   : <NavLink key={to} to={to}>{label}</NavLink>))}
                 {ri === 1 && isTeacher && <NavLink to="/tanar/eredmenyek" className="nav-teacher" title="Diákok eredményei">📊<span className="nt-l"> Eredmények</span></NavLink>}
@@ -261,6 +262,7 @@ function AppRoutes() {
       <Route path="/tanar/eredmenyek" element={<Progress />} />
       <Route path="/vazlat" element={<Planner />} />
       <Route path="/topografia" element={<Topografia />} />
+      <Route path="/abratar" element={<Abratar />} />
       <Route path="/tanar/kviz/:id" element={<QuizEditor />} />
       <Route path="/tanar/jatek/:id" element={<GameHost />} />
       <Route path="/feladatok" element={<Tasks />} />

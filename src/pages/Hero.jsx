@@ -6,13 +6,13 @@ import {
   HeroSvg, SKILLS, SLOTS, SKINS, HAIRS, RARITY, ITEMS, FOODS, FIGURES, DEFAULT_LOOK, FIGURE_BY_ID, ITEM_BY_ID, FREE_ITEMS,
 } from '../heroArt.js';
 
-import { useAllowed } from '../subject.jsx';
+import { useSubject } from '../subject.jsx';
 
 const full = (look) => ({ ...DEFAULT_LOOK, ...look });
 // az osztálynak engedélyezett tantárgy(ak) hősei: történelmi alakok, illetve földrajztudósok
 function useFigs() {
-  const ok = useAllowed();
-  return FIGURES.filter((f) => ok.includes(f.subject || 'tortenelem'));
+  const [subj] = useSubject();
+  return FIGURES.filter((f) => (f.subject || 'tortenelem') === subj);
 }
 
 function speech(a, fig) {

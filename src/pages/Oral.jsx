@@ -2,11 +2,12 @@
 // vizsgaszimuláció (tételhúzás), felolvasás. Csak azok az osztályok látják, amelyeknek a tanár megnyitotta.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { useSubject, SubjectTabs, subjOf, setSubject as setGlobalSubject } from '../subject.jsx';
+import { useSubject, useAllowed, subjOf, setSubject as setGlobalSubject } from '../subject.jsx';
 import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { askAI, mdToHtml } from '../ai.js';
 import { toast } from '../hero.jsx';
+import { useReader, hasPartB, partIdx, partOf, buildMp3, mp3Name } from '../oralAudio.js';
 
 const load = (k, d) => { try { return localStorage.getItem(k) || d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, v); } catch { /* nincs tárhely */ } };
@@ -42,13 +43,18 @@ export default function Oral() {
 }
 
 const SUBJ = [['tortenelem', '🏛️ Történelem'], ['foldrajz', '🌍 Földrajz']];
+// a témakör csak akkor jelenik meg, ha valóban mond valamit (nem csak „Földrajz” vagy „12. tétel”)
+const themeOf = (t) => (t.theme && !/^(földrajz|történelem)$/i.test(t.theme.trim()) && !/tétel/i.test(t.theme) ? t.theme : '');
 
 // ---------- tétellista ----------
 function TopicList({ all, isTeacher, onChange }) {
   const nav = useNavigate();
-  const have = SUBJ.filter(([k]) => isTeacher || all.some((t) => (t.subject || 'tortenelem') === k));
+  const ok = useAllowed();
+  const have = SUBJ.filter(([k]) => ok.includes(k));
   const [subj, setSubj] = useSubject();
-  const cur = have.some(([k]) => k === subj) ? subj : (have[0]?.[0] || 'tortenelem');
+  // mindig a kiválasztott tantárgy tételei látszanak, a másik tantárgyé soha
+  const cur = subj;
+  const other = SUBJ.find(([k]) => k !== cur && ok.includes(k) && all.some((t) => (t.subject || 'tortenelem') === k));
   const topics = all.filter((t) => (t.subject || 'tortenelem') === cur);
   const [date, setDate] = useState(() => load('kortar-oral-date', ''));
   const days = date ? Math.ceil((new Date(date) - new Date()) / 86400000) : null;
@@ -78,35 +84,42 @@ function TopicList({ all, isTeacher, onChange }) {
         </div>
       </section>
 
-      {!topics.length && <div className="empty">{isTeacher ? 'Még nincs tétel. Lent a „Tételek készítése” résznél töltheted fel őket egy tananyagból.' : 'A tanár hamarosan feltölti a tételeket.'}</div>}
+      {!topics.length && (
+        <div className="empty">
+          {cur === 'foldrajz' ? 'Földrajzból' : 'Történelemből'} még nincs szóbeli tétel. {isTeacher ? 'Lent a „Tételek készítése” résznél töltheted fel őket egy tananyagból.' : 'A tanár hamarosan feltölti őket.'}
+          {other && <p className="mt"><button className="btn" onClick={() => setSubj(other[0])}>Átváltok: {other[1]}</button></p>}
+        </div>
+      )}
       <div className="oral-grid">
         {topics.map((t) => (
           <Link key={t.id} to={`/szobeli/${t.id}`} className={`oral-card${t.published === false ? ' hidden' : ''}`} style={{ '--c': color(t.best) }}>
             <span className="oral-num">{t.idx || '•'}</span>
             <span className="oral-ring" style={{ '--p': `${t.best}%` }}><span>{t.best ? `${t.best}%` : '–'}</span></span>
             <b>{t.title}</b>
-            {t.theme && <small>{t.theme}</small>}
+            {themeOf(t) && <small>{themeOf(t)}</small>}
             <small className="muted">{t.tries ? `${t.tries} próbafelelet` : 'még nem gyakoroltad'}{t.published === false ? ' · rejtett' : ''}</small>
           </Link>
         ))}
       </div>
-      {isTeacher && <TeacherPanel topics={all} onChange={onChange} />}
+      {isTeacher && <TeacherPanel topics={topics} all={all} subject={cur} onChange={onChange} />}
     </div>
   );
 }
 
 // ---------- egy tétel ----------
-const TABS = [['kartya', '📋 Tételkártya'], ['ut', '⏱️ 12 perces út'], ['kartyak', '🃏 Kulcsszókártyák'], ['mondd', '🎤 Mondd el!']];
+const TABS = [['kartya', '📋 Tételkártya'], ['ut', '📖 Kidolgozás és 🎧 felolvasás'], ['kartyak', '🃏 Kulcsszókártyák'], ['mondd', '🎤 Mondd el!']];
 
 function TopicView({ topic, topics, exam, isTeacher, student, onChange }) {
   const [tab, setTab] = useState(exam ? 'vizsga' : 'kartya');
+  // ha egy linkről a másik tantárgy tételére érkezik, az egész oldal arra a tantárgyra vált
+  useEffect(() => { setGlobalSubject(subjOf(topic)); }, [topic.id]);
   const d = topic.data || {};
   const i = topics.indexOf(topic);
   return (
     <div className="container page oral-page">
       <p className="row space wrap"><Link to="/szobeli">← Tételek</Link>
         <span className="row gap">{i > 0 && <Link to={`/szobeli/${topics[i - 1].id}`}>‹ Előző</Link>}{i < topics.length - 1 && <Link to={`/szobeli/${topics[i + 1].id}`}>Következő ›</Link>}</span></p>
-      <p className="emp-kicker">{topic.idx}. tétel{topic.theme ? ` · ${topic.theme}` : ''} · {topic.level === 'emelt' ? 'emelt' : 'közép'}szint</p>
+      <p className="emp-kicker">{topic.subject === 'foldrajz' ? '🌍 Földrajz' : '🏛️ Történelem'} · {topic.idx}. tétel{themeOf(topic) ? ` · ${themeOf(topic)}` : ''} · {topic.level === 'emelt' ? 'emelt' : 'közép'}szint</p>
       <h1>{topic.title}</h1>
       {!exam && (
         <div className="study-tabs">
@@ -114,8 +127,8 @@ function TopicView({ topic, topics, exam, isTeacher, student, onChange }) {
         </div>
       )}
       <div className="panel study-panel">
-        {tab === 'kartya' && <Card d={d} />}
-        {tab === 'ut' && <Path d={d} />}
+        {tab === 'kartya' && <Card d={d} onListen={() => setTab('ut')} />}
+        {tab === 'ut' && <Path topic={topic} />}
         {tab === 'kartyak' && <Flash topic={topic} student={student} isTeacher={isTeacher} />}
         {tab === 'mondd' && <Speak topic={topic} kind="mondd" onDone={onChange} />}
         {tab === 'vizsga' && <Exam topic={topic} onDone={onChange} />}
@@ -124,9 +137,10 @@ function TopicView({ topic, topics, exam, isTeacher, student, onChange }) {
   );
 }
 
-function Card({ d }) {
+function Card({ d, onListen }) {
   return (
     <div className="oral-cardview">
+      {d.sections?.length > 0 && <p className="row gap wrap center-v m0"><button className="btn btn-sm" onClick={onListen}>📖 Kidolgozott felelet és 🎧 felolvasás, MP3 letöltés →</button></p>}
       <div className="oral-task"><b>Feladat:</b> {d.task || '–'}</div>
       {d.points?.length > 0 && <><h3>Válaszában térjen ki…</h3><ol className="oral-points">{d.points.map((p) => <li key={p}>{p}</li>)}</ol></>}
       {d.sources?.length > 0 && <><h3>📜 Források és hogyan használd őket</h3><ul>{d.sources.map((s) => <li key={s.title}><b>{s.title}</b> – {s.use}</li>)}</ul></>}
@@ -141,40 +155,79 @@ function Card({ d }) {
 }
 
 // A felelet útja percekre bontva, kidolgozással és felolvasással
-function Path({ d }) {
+function Path({ topic }) {
+  const d = topic.data || {};
   const secs = d.sections || [];
   const total = secs.reduce((a, s) => a + (Number(s.minutes) || 0), 0) || 12;
   const [open, setOpen] = useState(0);
-  const [reading, setReading] = useState(-1);
-  const speak = (k) => {
-    if (!('speechSynthesis' in window)) { toast('A böngésződ nem tud felolvasni.', 'bad'); return; }
-    window.speechSynthesis.cancel();
-    if (reading === k) { setReading(-1); return; }
-    const u = new SpeechSynthesisUtterance(`${secs[k].title}. ${secs[k].text}`);
-    u.lang = 'hu-HU'; u.rate = 0.95;
-    const v = window.speechSynthesis.getVoices().find((x) => x.lang?.startsWith('hu'));
-    if (v) u.voice = v;
-    u.onend = () => { if (k + 1 < secs.length) { setOpen(k + 1); speak(k + 1); } else setReading(-1); };
-    setReading(k); setOpen(k);
-    window.speechSynthesis.speak(u);
-  };
-  useEffect(() => () => window.speechSynthesis?.cancel(), []);
+  const rd = useReader(secs, setOpen);
+  const ab = hasPartB(secs);
+  const play = (p, label) => { if (!rd.start(partIdx(secs, p), label)) toast('A böngésződ nem tud felolvasni. Töltsd le MP3-ban!', 'bad'); };
   let acc = 0;
   return (
     <div>
+      <Listen topic={topic} secs={secs} ab={ab} rd={rd} play={play} />
       <div className="oral-bar">
         {secs.map((s, k) => {
           const from = acc; acc += Number(s.minutes) || 0;
-          return <button key={k} className={open === k ? 'on' : ''} style={{ flex: Number(s.minutes) || 1 }} onClick={() => setOpen(k)} title={s.title}><b>{mmss(from * 60)}</b><span>{s.title}</span></button>;
+          return <button key={k} className={`${open === k ? 'on' : ''}${rd.k === k ? ' reading' : ''}`} style={{ flex: Number(s.minutes) || 1 }} onClick={() => setOpen(k)} title={s.title}><b>{ab ? <i className={`oral-part p-${partOf(s)}`}>{partOf(s)}</i> : null}{mmss(from * 60)}</b><span>{s.title}</span></button>;
         })}
       </div>
-      <p className="small muted">Összesen kb. {total} perc. Kattints egy szakaszra; a 🔊 gombbal felolvasom (buszon, séta közben is hallgatható).</p>
+      <p className="small muted">Összesen kb. {total} perc. Kattints egy szakaszra a kidolgozásért; a „Felolvasás innen” gomb onnan a tétel végéig olvas.</p>
       {secs.map((s, k) => (
-        <details key={k} className="oral-sec" open={open === k} onToggle={(e) => e.currentTarget.open && setOpen(k)}>
-          <summary><span className="oral-min">{s.minutes} p</span> {s.title} <span className="oral-kw">{(s.keywords || []).map((w) => <i key={w}>{w}</i>)}</span></summary>
+        <details key={k} className={`oral-sec${rd.k === k ? ' reading' : ''}`} open={open === k} onToggle={(e) => e.currentTarget.open && setOpen(k)}>
+          <summary><span className="oral-min">{s.minutes} p</span> {ab && <i className={`oral-part p-${partOf(s)}`}>{partOf(s)} tétel</i>} {s.title} <span className="oral-kw">{(s.keywords || []).map((w) => <i key={w}>{w}</i>)}</span></summary>
           <div dangerouslySetInnerHTML={{ __html: mdToHtml(s.text) }} />
-          <button className="btn btn-sm" onClick={() => speak(k)}>{reading === k ? '⏹ Állj' : '🔊 Felolvasás innen'}</button>
+          {rd.k === k
+            ? <button className="btn btn-sm" onClick={rd.stop}>⏹ Állj</button>
+            : <button className="btn btn-sm" onClick={() => { if (!rd.start(secs.map((_, j) => j).filter((j) => j >= k), 'innen a végéig')) toast('A böngésződ nem tud felolvasni.', 'bad'); }}>🔊 Felolvasás innen</button>}
         </details>
+      ))}
+    </div>
+  );
+}
+
+// Hallgatás: egyben felolvasás (A, B, A+B) és MP3 letöltés
+function Listen({ topic, secs, ab, rd, play }) {
+  const [dl, setDl] = useState({ busy: '', step: 0, of: 0, err: '' });
+  const [files, setFiles] = useState({}); // p → { url, name, size }
+  useEffect(() => () => Object.values(files).forEach((f) => URL.revokeObjectURL(f.url)), []);
+  const make = async (p) => {
+    if (files[p]) { save(files[p]); return; }
+    setDl({ busy: p, step: 0, of: 0, err: '' });
+    try {
+      const blob = await buildMp3(topic, partIdx(secs, p), (step, of) => setDl((x) => ({ ...x, step, of })));
+      const f = { url: URL.createObjectURL(blob), name: mp3Name(topic, p), size: blob.size };
+      setFiles((x) => ({ ...x, [p]: f }));
+      save(f);
+      setDl({ busy: '', step: 0, of: 0, err: '' });
+    } catch (e) { setDl({ busy: '', step: 0, of: 0, err: e.message }); }
+  };
+  const save = (f) => { const a = document.createElement('a'); a.href = f.url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); };
+  const PARTS = ab ? [['AB', 'Teljes tétel (A + B)'], ['A', 'A tétel'], ['B', 'B tétel']] : [['AB', 'Teljes tétel']];
+  const label = (p) => PARTS.find(([k]) => k === p)?.[1] || '';
+  return (
+    <div className="oral-listen">
+      <div className="ol-row">
+        <b className="ol-h">🎧 Meghallgatom</b>
+        {PARTS.map(([p, l], i) => <button key={p} className={`btn${i === 0 ? ' btn-primary' : ''}`} onClick={() => play(p, l)}>▶ {l}</button>)}
+      </div>
+      {rd.on && (
+        <div className="ol-now">
+          <span className="ol-dot" /> <span>Felolvasás – {rd.label}: <b>{secs[rd.k]?.title}</b> <span className="muted">({rd.step}/{rd.total}. szakasz)</span></span>
+          {rd.paused ? <button className="btn btn-sm" onClick={rd.resume}>▶ Tovább</button> : <button className="btn btn-sm" onClick={rd.pause}>⏸ Szünet</button>}
+          <button className="btn btn-sm" onClick={rd.stop}>⏹ Állj</button>
+        </div>
+      )}
+      <div className="ol-row">
+        <b className="ol-h">⬇ Letöltés MP3-ban</b>
+        {PARTS.map(([p, l]) => <button key={p} className="btn" disabled={!!dl.busy} onClick={() => make(p)}>{dl.busy === p ? `Készül… ${dl.step}/${dl.of}` : `${files[p] ? '✓ ' : ''}${l}`}</button>)}
+      </div>
+      <p className="small muted m0">Telefonra letöltve buszon, séta közben, internet nélkül is hallgatható. Az első letöltés szakaszonként kb. fél percig készül, utána bárkinek azonnal megvan.</p>
+      {dl.busy && <div className="notice mt"><span className="spinner" /> Hangfájl készül ({label(dl.busy)}): {dl.step}/{dl.of}. szakasz… Ne zárd be az oldalt.</div>}
+      {dl.err && <div className="notice error mt">{dl.err}</div>}
+      {Object.entries(files).map(([p, f]) => (
+        <div key={p} className="ol-file"><span>🎵 {label(p)} · {(f.size / 1048576).toFixed(1)} MB</span><audio controls preload="none" src={f.url} /></div>
       ))}
     </div>
   );
@@ -368,7 +421,8 @@ function Exam({ topic, onDone }) {
 }
 
 // ---------- tanári rész ----------
-function TeacherPanel({ topics, onChange }) {
+function TeacherPanel({ topics, all, subject, onChange }) {
+  const sLabel = subject === 'foldrajz' ? 'földrajz' : 'történelem';
   useEffect(() => { if (window.location.hash.includes('feltoltes')) setTimeout(() => document.getElementById('feltoltes')?.scrollIntoView({ behavior: 'smooth' }), 400); }, []);
   const [classes, setClasses] = useState([]);
   const [open, setOpen] = useState(new Set());
@@ -419,12 +473,17 @@ function TeacherPanel({ topics, onChange }) {
     }
     setBusy(''); onChange(); toast('Kész! A tételek a listában vannak.', 'ok');
   };
-  const folders = [...new Set(mats.map((m) => m.folder).filter(Boolean))].sort();
+  const smats = mats.filter((m) => subjOf(m) === subject);
+  const folders = [...new Set(smats.map((m) => m.folder).filter(Boolean))].sort();
   const [folder, setFolder] = useState('');
   const num = (m) => parseInt(m.topic || m.title.match(/(\d+)\.\s*tétel/)?.[1] || '0', 10) || 0;
   const buildFolder = async (onlyNew) => {
-    const list = mats.filter((m) => m.folder === folder).sort((a, b) => num(a) - num(b));
-    const todo = onlyNew ? list.filter((m) => !topics.some((x) => x.material_id === m.id)) : list;
+    // a 0. (bevezető, áttekintő) anyagokból nem készül tétel; egy sorszámhoz csak egy tétel tartozik
+    const list = smats.filter((m) => m.folder === folder && num(m) > 0).sort((a, b) => num(a) - num(b));
+    const byNum = new Map();
+    list.forEach((m) => { const n = num(m); const has = topics.some((x) => x.material_id === m.id); if (!byNum.has(n) || has) byNum.set(n, m); });
+    const one = [...byNum.values()];
+    const todo = onlyNew ? one.filter((m) => !topics.some((x) => x.material_id === m.id || x.idx === num(m))) : one;
     for (let j = 0; j < todo.length; j += 1) {
       const m = todo[j];
       const title = m.title.replace(/^(Földrajz|Történelem)\s+\d+\.\s*tétel:\s*/i, '');
@@ -441,6 +500,7 @@ function TeacherPanel({ topics, onChange }) {
   };
   const regen = async (t) => {
     if (!t.material_id) { toast('Ennek a tételnek nincs forrásanyaga.', 'bad'); return; }
+    if (!window.confirm(`Újrakészíted a(z) ${t.idx}. tétel kidolgozását?\nA mostani kidolgozás és a hozzá készült hangfájl helyébe új lép.`)) return;
     setBusy(`Újra kidolgozom: ${t.title}`);
     try { await askAI({ action: 'oral_topic', material_id: t.material_id, idx: t.idx, title: t.title, theme: t.theme, level: t.level, topic_id: t.id }); onChange(); }
     catch (e) { toast(e.message, 'bad'); }
@@ -453,9 +513,10 @@ function TeacherPanel({ topics, onChange }) {
   };
   return (
     <section className="panel mt oral-teacher" id="feltoltes">
-      <h2>🎓 Tanári beállítások</h2>
+      <h2>🎓 Tanári beállítások – {sLabel}</h2>
+      <p className="small muted">A fenti tantárgyváltóval (vagy a fejlécben) válthatsz a történelem és a földrajz tételei között; itt mindig csak a kiválasztott tantárgy anyagai jelennek meg.</p>
       <h3>Kik látják a szóbeli modult?</h3>
-      <table className="table oral-cls"><thead><tr><th>Osztály</th><th>📜 Történelem tételek</th><th>🌍 Földrajz tételek</th></tr></thead><tbody>
+      <table className="table oral-cls"><thead><tr><th>Osztály</th><th>📜 Érettségizik történelemből</th><th>🌍 Érettségizik földrajzból</th></tr></thead><tbody>
         {classes.map((c) => (
           <tr key={c.id}><td><b>{c.name}</b></td>
             {['tortenelem', 'foldrajz'].map((sj) => <td key={sj}><button className={open.has(`${c.id}:${sj}`) ? 'pill pill-ok' : 'pill pill-off'} onClick={() => toggleClass(c.id, sj)}>{open.has(`${c.id}:${sj}`) ? '✓ Látja' : '✕ Rejtve'}</button></td>)}
@@ -464,14 +525,14 @@ function TeacherPanel({ topics, onChange }) {
       </tbody></table>
       <p className="small muted">(Ugyanez a <Link to="/tanar/osztalyok">🏫 Osztályok</Link> oldalon is állítható.) Osztályonként és tantárgyanként állíthatod: a megnyitott osztály diákjai a menüben látják a „Szóbeli” lehetőséget, és csak a bekapcsolt tantárgy tételeit kapják.</p>
 
-      <TetelUpload onDone={async () => { const { data: m } = await supabase.from('materials').select('id,title,folder,subject,topic').order('title'); setMats(m || []); }} />
+      <TetelUpload subject={subject} onDone={async () => { const { data: m } = await supabase.from('materials').select('id,title,folder,subject,topic').order('title'); setMats(m || []); }} />
 
       <h3 className="mt">Tételek készítése tananyagból</h3>
       <p className="small muted">Töltsd fel a tételeket a Tananyagok közé (pl. „Szóbeli tételek” mappába, PDF vagy Word). Itt kiválasztod, a Mentor megkeresi benne a tételeket, és mindegyikből elkészíti a tételkártyát, a 12 perces utat és a kártyákat. Egy tétel kidolgozása egyszer fut le.</p>
       <div className="row gap wrap center-v">
         <select className="input" value={mat} onChange={(e) => setMat(e.target.value)}>
           <option value="">Válassz tananyagot…</option>
-          {mats.map((m) => <option key={m.id} value={m.id}>{m.folder ? `${m.folder} / ` : ''}{m.title}</option>)}
+          {smats.map((m) => <option key={m.id} value={m.id}>{m.folder ? `${m.folder} / ` : ''}{m.title}</option>)}
         </select>
         <div className="seg">{[['kozep', 'Közép'], ['emelt', 'Emelt']].map(([k, l]) => <button key={k} className={level === k ? 'on' : ''} onClick={() => setLevel(k)}>{l}</button>)}</div>
         <button className="btn btn-primary" disabled={!mat || !!busy} onClick={find}>🔎 Tételek keresése</button>
@@ -481,7 +542,7 @@ function TeacherPanel({ topics, onChange }) {
       <div className="row gap wrap center-v">
         <select className="input" value={folder} onChange={(e) => setFolder(e.target.value)}>
           <option value="">Válassz mappát…</option>
-          {folders.map((f) => <option key={f} value={f}>{f} ({mats.filter((m) => m.folder === f).length})</option>)}
+          {folders.map((f) => <option key={f} value={f}>{f} ({smats.filter((m) => m.folder === f).length})</option>)}
         </select>
         <button className="btn btn-primary" disabled={!folder || !!busy} onClick={() => buildFolder(true)}>✨ Új tételek kidolgozása</button>
         <button className="btn" disabled={!folder || !!busy} onClick={() => buildFolder(false)}>↻ Mind újra</button>
@@ -499,12 +560,13 @@ function TeacherPanel({ topics, onChange }) {
 
       {topics.length > 0 && (
         <>
-          <h3 className="mt">Tételek</h3>
-          <div className="row gap wrap">{SUBJ.filter(([k]) => topics.some((t) => (t.subject || 'tortenelem') === k)).map(([k, l]) => (
-            <span key={k} className="row gap"><b>{l}:</b> <button className="btn btn-sm" onClick={() => publishAll(k, true)}>👁 Mind látható</button> <button className="btn btn-sm" onClick={() => publishAll(k, false)}>🙈 Mind rejtett</button></span>))}</div>
-          <table className="table"><tbody>{topics.map((t) => (
-            <tr key={t.id}><td>{t.subject === 'foldrajz' ? '🌍' : '🏛️'} {t.idx}.</td><td><Link to={`/szobeli/${t.id}`}>{t.title}</Link></td><td className="small">{t.level === 'emelt' ? 'emelt' : 'közép'}</td>
-              <td><button className="btn btn-sm" onClick={() => publish(t)}>{t.published ? '👁 Látható' : '🙈 Rejtett'}</button> <button className="btn btn-sm" disabled={!!busy} onClick={() => regen(t)}>↻ Újra</button></td></tr>
+          <h3 className="mt">{subject === 'foldrajz' ? '🌍 Földrajz' : '🏛️ Történelem'} tételek ({topics.length})</h3>
+          <p className="small muted">„Diákok látják” = a megnyitott osztályok diákjai a listában látják a tételt; kattintással elrejtheted. „Újrakészítés” = a Mentor a forrásanyagból újra kidolgozza a tételt.</p>
+          <div className="row gap wrap"><button className="btn btn-sm" onClick={() => publishAll(subject, true)}>👁 Mindet láthatóvá teszem</button> <button className="btn btn-sm" onClick={() => publishAll(subject, false)}>🙈 Mindet elrejtem</button></div>
+          <table className="table"><thead><tr><th>Sorszám</th><th>Tétel</th><th>Szint</th><th>Diákoknak</th><th /></tr></thead><tbody>{topics.map((t) => (
+            <tr key={t.id}><td>{t.idx}.</td><td><Link to={`/szobeli/${t.id}`}>{t.title}</Link></td><td className="small">{t.level === 'emelt' ? 'emelt' : 'közép'}</td>
+              <td><button className={t.published ? 'pill pill-ok' : 'pill pill-off'} title="Kattints a váltáshoz" onClick={() => publish(t)}>{t.published ? '✓ Diákok látják' : '✕ Rejtve'}</button></td>
+              <td><button className="btn btn-sm" disabled={!!busy} onClick={() => regen(t)} title="A kidolgozás újragenerálása a forrásanyagból">↻ Újrakészítés</button></td></tr>
           ))}</tbody></table>
         </>
       )}
@@ -526,8 +588,8 @@ function TeacherPanel({ topics, onChange }) {
 }
 
 // ---------- érettségi tételfájlok feltöltése az adatbankba ----------
-function TetelUpload({ onDone }) {
-  const [subj, setSubj] = useState('tortenelem');
+function TetelUpload({ subject, onDone }) {
+  const subj = subject;
   const [lvl, setLvl] = useState('kozep');
   const [busy, setBusy] = useState('');
   const [res, setRes] = useState(null);
@@ -575,7 +637,7 @@ function TetelUpload({ onDone }) {
       <h3 className="m0">📤 Érettségi tételek feltöltése az adatbankba</h3>
       <p className="small muted">Tölts fel tételenként egy fájlt (pl. <code>01_terkep_vilagnepesseg.docx</code>), vagy egy nagy fájlt az összes tétellel. Word, PDF vagy PowerPoint is lehet, fájlonként max. 48 MB. A fájlok a Tananyagok közé, a „{folder}” mappába kerülnek (a diákok nem látják), utána lent a mappából egy kattintással kidolgoztathatod őket.</p>
       <div className="row gap wrap center-v">
-        <div className="seg">{[['tortenelem', '🏛️ Történelem'], ['foldrajz', '🌍 Földrajz']].map(([k, l]) => <button key={k} className={subj === k ? 'on' : ''} onClick={() => setSubj(k)}>{l}</button>)}</div>
+        <span className="badge">{subj === 'foldrajz' ? '🌍 Földrajz' : '🏛️ Történelem'}</span>
         <div className="seg">{[['kozep', 'Közép'], ['emelt', 'Emelt']].map(([k, l]) => <button key={k} className={lvl === k ? 'on' : ''} onClick={() => setLvl(k)}>{l}</button>)}</div>
         <label className="btn btn-primary">📂 Tételfájlok kiválasztása
           <input type="file" multiple accept=".docx,.pdf,.pptx,.txt,.md" hidden disabled={!!busy} onChange={(e) => go(e.target.files)} />

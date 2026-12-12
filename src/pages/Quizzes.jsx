@@ -266,7 +266,7 @@ export function QuizEditor() {
         <label className="field-label">Tananyag a könyvtárból</label>
         <select className="input" value={gen.material} onChange={(e) => setGen({ ...gen, material: e.target.value })}>
           <option value="">– nincs, csak a beillesztett szövegből –</option>
-          {(materials.data || []).map((m) => <option key={m.id} value={m.id}>{m.title}{m.topic ? ` · ${m.topic}` : ''}</option>)}
+          {(materials.data || []).filter((m) => subjOf(m) === quiz.subject).map((m) => <option key={m.id} value={m.id}>{m.title}{m.topic ? ` · ${m.topic}` : ''}</option>)}
         </select>
         <label className="field-label">Szöveg beillesztése (nem kötelező)</label>
         <textarea className="input" rows={4} value={gen.text} onChange={(e) => setGen({ ...gen, text: e.target.value })} placeholder="Ide bemásolhatsz tankönyvi részt, vázlatot vagy forrásszöveget." />

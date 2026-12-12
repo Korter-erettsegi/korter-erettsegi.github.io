@@ -2,13 +2,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import TopicSources from '../TopicSources.jsx';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { useSubject, SubjectTabs, setSubject } from '../subject.jsx';
+import { useSubject, SubjectTabs, setSubject, isExamMat } from '../subject.jsx';
+import { useExamAccess } from '../features.js';
 import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { useAsync } from '../useAsync.js';
 import { askAI, mdToHtml } from '../ai.js';
 import { toast, useHero } from '../hero.jsx';
 import Skyline from '../Skyline.jsx';
+import { MaterialFigures } from '../FigureGallery.jsx';
+import { pageRange } from '../figures.js';
 import { UNIVERSAL, HUNGARIAN, tpos, TICKS, yearLabel } from '../studyEras.js';
 
 const MAT_COLORS = ['#b5651d', '#2e86ab', '#7b4b94', '#2a9d8f', '#c8553d', '#5f7a2b', '#8d5a97', '#d17a22', '#3d5a80', '#9c6644', '#457b9d', '#6a4c93', '#588157'];
@@ -20,7 +23,7 @@ async function loadAll() {
   ]);
   const dmap = Object.fromEntries((digs || []).map((d) => [d.material_id, d.data]));
   // csak a fájllal (PDF, Word, kép) rendelkező tananyagok dolgozhatók fel
-  const list = (mats || []).filter((m) => (m.material_files || []).length > 0)
+  const list = (mats || []).filter((m) => (m.material_files || []).length > 0 && m.folder !== 'Archív')
     .sort((a, b) => (parseInt(a.title, 10) || 99) - (parseInt(b.title, 10) || 99) || a.title.localeCompare(b.title, 'hu'));
   return list.map((m, i) => ({ ...m, color: MAT_COLORS[i % MAT_COLORS.length], digest: dmap[m.id] || null }));
 }
@@ -34,6 +37,7 @@ export function StudyHome() {
   const [filter, setFilter] = useState('');
   const [sp] = useSearchParams();
   const [subj] = useSubject();
+  const examOk = useExamAccess();
   useEffect(() => { const t = sp.get('t'); if (t) setSubject(t); }, []);
   useEffect(() => { setFilter(''); }, [subj]);
   const progress = useAsync(async () => {
@@ -47,24 +51,36 @@ export function StudyHome() {
   useEffect(() => { reload(); }, []);
 
   // a még fel nem dolgozott tananyagokat egymás után feldolgoztatjuk
-  const missing = (mats || []).filter((m) => !m.digest);
-  const runQueue = async () => {
-    for (const m of missing) {
-      setBusy({ title: m.title, n: missing.indexOf(m) + 1, of: missing.length });
+  // csak a kiválasztott tantárgy anyagai; a feldolgozhatatlanokat (pl. túl nagy PDF) kihagyjuk, és nem próbáljuk újra minden látogatáskor
+  const [failed, setFailed] = useState(() => { try { return JSON.parse(localStorage.getItem('kortar-study-failed') || '{}'); } catch { return {}; } });
+  const missing = (mats || []).filter((m) => (!isExamMat(m) || examOk(m.subject)) && !m.digest && (m.subject === 'foldrajz') === (subj === 'foldrajz') && !failed[m.id]);
+  const running = useRef(false);
+  const runQueue = async (list) => {
+    running.current = true;
+    const bad = {};
+    for (const m of list) {
+      setBusy({ title: m.title, n: list.indexOf(m) + 1, of: list.length });
       try {
         const d = await askAI({ action: 'digest', material_id: m.id });
-        setMats((list) => list.map((x) => (x.id === m.id ? { ...x, digest: d } : x)));
-      } catch (e) { toast(`${m.title}: ${e.message}`, 'bad'); break; }
+        setMats((l) => l.map((x) => (x.id === m.id ? { ...x, digest: d } : x)));
+      } catch (e) {
+        if (/keret|túlterhelt|Lépj be/i.test(e.message)) break; // napi keret vagy átmeneti hiba: később újra
+        bad[m.id] = e.message;
+      }
+    }
+    if (Object.keys(bad).length) {
+      setFailed((f) => { const n = { ...f, ...bad }; try { localStorage.setItem('kortar-study-failed', JSON.stringify(n)); } catch { /* nincs tárhely */ } return n; });
     }
     setBusy(null);
+    running.current = false;
   };
-  const started = useRef(false);
   useEffect(() => {
-    if (mats && missing.length && !started.current && (isTeacher || student)) { started.current = true; runQueue(); }
-  }, [mats]);
+    if (mats && missing.length && !running.current && (isTeacher || student)) runQueue(missing);
+  }, [mats, subj]);
+  const failedHere = (mats || []).filter((m) => failed[m.id] && !m.digest && (m.subject === 'foldrajz') === (subj === 'foldrajz'));
 
   const isGeo = (m) => m.subject === 'foldrajz';
-  const subjMats = (mats || []).filter((m) => (subj === 'foldrajz') === isGeo(m));
+  const subjMats = (mats || []).filter((m) => (subj === 'foldrajz') === isGeo(m) && (!isExamMat(m) || examOk(m.subject)));
   const chapters = useMemo(() => subjMats.flatMap((m) => (m.digest?.chapters || []).map((c) => ({ ...c, mat: m }))), [mats, subj]);
   const shown = filter ? chapters.filter((c) => c.mat.id === filter) : chapters;
 
@@ -85,6 +101,12 @@ export function StudyHome() {
       </section>
       {err && <p className="error">{err}</p>}
       {busy && <div className="notice">🦉 A Mentor feldolgozza a tananyagokat: <b>{busy.title}</b> ({busy.n}/{busy.of}) – ez tananyagonként 20–60 másodperc, csak egyszer kell.</div>}
+      {isTeacher && failedHere.length > 0 && (
+        <details className="notice small"><summary>⚠️ {failedHere.length} tananyagot a Mentor nem tudott feldolgozni, ezek kimaradnak az idővonalról (csak a tanár látja).</summary>
+          <ul>{failedHere.map((m) => <li key={m.id}><b>{m.title}</b>: {failed[m.id]}</li>)}</ul>
+          <button className="btn btn-sm" onClick={() => { const n = { ...failed }; failedHere.forEach((m) => delete n[m.id]); setFailed(n); try { localStorage.setItem('kortar-study-failed', JSON.stringify(n)); } catch { /* nincs tárhely */ } }}>↻ Próbáld újra</button>
+        </details>
+      )}
       {mats && !busy && missing.length > 0 && !isTeacher && !student && <p className="muted">Néhány tananyag még nincs feldolgozva – lépj be, és a Mentor elkészíti.</p>}
 
       <SubjectTabs counts={{ tortenelem: (mats || []).filter((m) => !isGeo(m)).length, foldrajz: (mats || []).filter(isGeo).length }} />
@@ -324,7 +346,7 @@ export function StudyChapter() {
     setCh(null); setErr(''); setTab('vazlat');
     (async () => {
       try {
-        const { data: m } = await supabase.from('materials').select('id,title').eq('id', mid).single();
+        const { data: m } = await supabase.from('materials').select('id,title,subject,topic').eq('id', mid).single();
         if (!off) setMat(m);
         const d = await askAI({ action: 'digest', material_id: mid });
         if (!off) setDig(d);
@@ -358,7 +380,7 @@ export function StudyChapter() {
       <p className="row space wrap"><Link to="/tanulas">← Idővonal</Link>{mat && <Link to={`/tananyagok/${mid}`} className="small">📄 Az eredeti PDF megnyitása</Link>}</p>
       <p className="emp-kicker">{mat?.title}</p>
       <h1>{meta ? `${i + 1}. ${meta.title}` : 'Fejezet'}</h1>
-      {meta && <p className="muted">{yearLabel(meta.from)} – {yearLabel(meta.to)}{meta.pages ? ` · ${meta.pages}. oldal` : ''} · {meta.summary}</p>}
+      {meta && <p className="muted">{yearLabel(meta.from)} – {yearLabel(meta.to)} · {meta.summary}</p>}
 
       {dig && (
         <div className="study-chapnav">
@@ -424,6 +446,7 @@ export function StudyChapter() {
               try { setCh(await askAI({ action: 'chapter', material_id: mid, idx: i, force: true })); } catch (e) { setErr(e.message); }
             }}>↻ Fejezet újrafeldolgozása</button>}
           </div>
+          {mat?.subject === 'foldrajz' && pageRange(meta?.pages) && <MaterialFigures material={mat} pages={pageRange(meta.pages)} title="🗺️ A fejezet ábrái, térképei, képei" />}
         </>
       )}
     </div>

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { useSubject, SubjectTabs, subjOf } from '../subject.jsx';
+import { useSubject, SubjectTabs, subjOf, isExamMat } from '../subject.jsx';
+import { useExamAccess } from '../features.js';
 import { supabase, hasBackend, fileUrl } from '../supabase.js';
 import { useAsync } from '../useAsync.js';
 import {
@@ -42,6 +43,8 @@ export default function Materials() {
   const [params, setParams] = useSearchParams();
   const folder = params.get('mappa') || '';
   const [subject] = useSubject();
+  const examOk = useExamAccess();
+  const canExam = examOk(subject);
   const [q, setQ] = useState('');
 
   const list = useAsync(async () => {
@@ -56,13 +59,20 @@ export default function Materials() {
     return data;
   }, []);
 
+  // két fül: tananyagok és érettségi tételek; a tételeket csak az látja, akinek az osztálya ebből érettségizik
+  const examCount = (list.data || []).filter((m) => subjOf(m) === subject && isExamMat(m)).length;
+  const tabs = canExam && examCount > 0;
+  const exam = tabs && params.get('resz') === 'tetelek';
+  const setExam = (on) => { const p = new URLSearchParams(params); if (on) p.set('resz', 'tetelek'); else p.delete('resz'); p.delete('mappa'); setParams(p, { replace: true }); };
+  const base = useMemo(() => (list.data || []).filter((m) => subjOf(m) === subject && isExamMat(m) === exam), [list.data, subject, exam]);
+
   // Mappák az anyagokból, darabszámmal; az alapmappák akkor is látszanak, ha üresek
   const folders = useMemo(() => {
     const counts = new Map();
-    (list.data || []).filter((m) => subjOf(m) === subject).forEach((m) => counts.set(folderOf(m), (counts.get(folderOf(m)) || 0) + 1));
-    const names = sortFolders([...FOLDERS.map(([n]) => n), ...counts.keys()]);
+    base.forEach((m) => counts.set(folderOf(m), (counts.get(folderOf(m)) || 0) + 1));
+    const names = exam ? [...counts.keys()].sort() : sortFolders([...FOLDERS.map(([n]) => n), ...counts.keys()]);
     return names.map((n) => [n, counts.get(n) || 0]);
-  }, [list.data, subject]);
+  }, [base, exam]);
 
   const setFolder = (f) => {
     const p = new URLSearchParams(params);
@@ -73,15 +83,14 @@ export default function Materials() {
   const filtered = useMemo(() => {
     const nq = normalize(q);
     const nat = (a, b) => (a || '').localeCompare(b || '', 'hu', { numeric: true });
-    return [...(list.data || [])]
+    return [...base]
       .sort((a, b) => nat(a.subject, b.subject) || nat(a.topic, b.topic) || nat(a.title, b.title))
       .filter(
         (m) =>
           (!folder || folderOf(m) === folder) &&
-          subjOf(m) === subject &&
           (!nq || normalize(`${m.title} ${m.topic} ${m.summary}`).includes(nq))
       );
-  }, [list.data, subject, q, folder]);
+  }, [base, q, folder]);
 
   // Mappán belül tantárgy és témakör szerint; „Minden mappa” nézetben mappánként
   const groups = useMemo(() => {
@@ -110,7 +119,14 @@ export default function Materials() {
       <h1>Tananyagok</h1>
       <p className="lead">Válassz mappát: összefoglalók, magyarázó lapok, illusztrált tanulólapok és feladatlapok.</p>
 
-      <SubjectTabs counts={{ tortenelem: (list.data || []).filter((m) => subjOf(m) === 'tortenelem').length, foldrajz: (list.data || []).filter((m) => subjOf(m) === 'foldrajz').length }} />
+      <SubjectTabs counts={{ tortenelem: (list.data || []).filter((m) => subjOf(m) === 'tortenelem' && (examOk('tortenelem') || !isExamMat(m))).length, foldrajz: (list.data || []).filter((m) => subjOf(m) === 'foldrajz' && (examOk('foldrajz') || !isExamMat(m))).length }} />
+
+      {tabs && (
+        <div className="study-tabs mat-kind">
+          <button className={!exam ? 'active' : ''} onClick={() => setExam(false)}>📚 Tananyagok</button>
+          <button className={exam ? 'active' : ''} onClick={() => setExam(true)}>🎓 Érettségi tételek ({examCount})</button>
+        </div>
+      )}
 
       <div className="folder-grid">
         <button className={!folder ? 'folder-tile on' : 'folder-tile'} onClick={() => setFolder('')}>
