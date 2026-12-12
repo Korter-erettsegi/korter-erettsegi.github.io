@@ -1,6 +1,6 @@
 import { createContext, lazy, Suspense, useContext, useEffect, useState } from 'react';
 import InstallButton from './Install.jsx';
-import { SubjectSwitch } from './subject.jsx';
+import { SubjectSwitch, setAllowed, useAllowed } from './subject.jsx';
 import { NavLink, Navigate, Route, Routes, Link, useLocation } from 'react-router-dom';
 import { getStudent, clearStudent, checkStudent } from './student.js';
 import { HeroProvider, HeroBadge, Toasts } from './hero.jsx';
@@ -123,6 +123,11 @@ function Header() {
   const loc = useLocation();
   const has = useFeatures();
   useEffect(() => { setOpen(false); }, [loc.pathname]);
+  // az osztálynak engedélyezett tantárgyak (a tanár a „Tanári felület → Osztályok” részben állítja be)
+  const allowKey = isTeacher || !student ? 'tortenelem,foldrajz' : ['tortenelem', 'foldrajz'].filter((k) => !has(`nincs_${k}`)).join(',');
+  useEffect(() => { setAllowed(allowKey.split(',')); }, [allowKey]);
+  const okSubj = useAllowed();
+  const NAV_SUBJ = { '/topografia': 'foldrajz', '/esszemuhely': 'tortenelem' };
 
   return (
     <header className="topbar">
@@ -137,7 +142,7 @@ function Header() {
               <div key={name} className="nav-row">
                 <span className="nav-group" title={name}>{ic} <b>{name}</b></span>
                 {ri === 0 && has('szobeli') && <NavLink to="/szobeli" className="nav-szobeli">🎓 Szóbeli</NavLink>}
-                {items.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
+                {items.filter(([to]) => !NAV_SUBJ[to] || okSubj.includes(NAV_SUBJ[to])).map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
                 {ri === 1 && isTeacher && <NavLink to="/tanar/eredmenyek" className="nav-teacher">📊 Eredmények</NavLink>}
               </div>
             ))}

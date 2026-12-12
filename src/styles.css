@@ -1553,3 +1553,6 @@ h1, h2 { font-family: var(--serif); }
 .subj-tab.on.st-foldrajz { border-bottom-color: #2a9d8f; }
 @media (min-width: 1351px) { .nav a { padding: 3px 5px !important; font-size: .86rem !important; } }
 @media (min-width: 1101px) and (max-width: 1450px) { .install-top { display: none !important; } }
+.subj-pills { white-space: nowrap; }
+.subj-pills .pill { margin-right: 4px; }
+.pill.pill-off { opacity: .55; text-decoration: line-through; }

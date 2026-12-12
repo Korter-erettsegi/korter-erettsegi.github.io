@@ -6,7 +6,14 @@ import {
   HeroSvg, SKILLS, SLOTS, SKINS, HAIRS, RARITY, ITEMS, FOODS, FIGURES, DEFAULT_LOOK, FIGURE_BY_ID, ITEM_BY_ID, FREE_ITEMS,
 } from '../heroArt.js';
 
+import { useAllowed } from '../subject.jsx';
+
 const full = (look) => ({ ...DEFAULT_LOOK, ...look });
+// az osztálynak engedélyezett tantárgy(ak) hősei: történelmi alakok, illetve földrajztudósok
+function useFigs() {
+  const ok = useAllowed();
+  return FIGURES.filter((f) => ok.includes(f.subject || 'tortenelem'));
+}
 
 function speech(a, fig) {
   if (a.paused) return 'A tanár szünetet rendelt el. Most nem éhezem, de a gyakorlásért ugyanúgy jár az arany.';
@@ -37,7 +44,7 @@ function FigureCard({ f, picked, onPick, locked, children }) {
       <HeroSvg look={full({ ...f.look, hatter: 'bg_alap' })} size={96} animate={false} />
       <div className="figure-info">
         <b>{f.name}</b>
-        <span className="muted small">{f.years} · {f.title}</span>
+        <span className="muted small">{f.subject === 'foldrajz' ? '🌍 ' : ''}{f.years} · {f.title}</span>
         <span className="small"><b>{f.perk.name}:</b> {f.perk.desc}</span>
         {children}
       </div>
@@ -50,11 +57,12 @@ function Create({ settings }) {
   const { act } = useHero();
   const modes = settings?.modes || 'both';
   const [mode, setMode] = useState(modes === 'both' ? null : modes);
-  const [fig, setFig] = useState('istvan');
+  const figs = useFigs();
+  const [fig, setFig] = useState(() => (figs.some((x) => x.id === 'istvan') ? 'istvan' : figs.find((x) => x.unlock === 0)?.id || 'istvan'));
   const [name, setName] = useState('');
   const [look, setLook] = useState({ ...DEFAULT_LOOK });
   const [busy, setBusy] = useState(false);
-  const starters = FIGURES.filter((f) => f.unlock === 0);
+  const starters = figs.filter((f) => f.unlock === 0);
   const f = FIGURE_BY_ID[fig];
 
   if (!mode) {
@@ -141,7 +149,7 @@ function Create({ settings }) {
           <div className="figure-grid">
             {starters.map((x) => <FigureCard key={x.id} f={x} picked={fig === x.id} onPick={() => setFig(x.id)} />)}
           </div>
-          <p className="muted small mt">További {FIGURES.length - starters.length} hőst később aranyért oldhatsz fel.</p>
+          <p className="muted small mt">További {figs.length - starters.length} hőst később aranyért oldhatsz fel.</p>
         </div>
       </div>
     </div>
@@ -279,6 +287,7 @@ function Skills({ a, fig }) {
 
 // ---------- Hősök / mentorok ----------
 function Figures({ a }) {
+  const figs = useFigs();
   const { act } = useHero();
   return (
     <div>
@@ -288,7 +297,7 @@ function Figures({ a }) {
           : 'A mentor ad különleges képességet, és ő beszél hozzád. Újabb mentorokat aranyért oldhatsz fel, és bármikor válthatsz.'}
       </p>
       <div className="figure-grid">
-        {FIGURES.map((f) => {
+        {FIGURES.filter((f) => f.id === a.figure || figs.some((x) => x.id === f.id)).map((f) => {
           const unlocked = a.unlocked.includes(f.id);
           const active = a.figure === f.id;
           return (
@@ -388,9 +397,10 @@ function Dashboard({ a }) {
 }
 
 function Gallery() {
+  const figs = useFigs();
   return (
     <div className="figure-grid">
-      {FIGURES.map((f) => <FigureCard key={f.id} f={f}><span className="muted small">{f.unlock ? `Feloldás: ${f.unlock} arany` : 'Induló hős'}</span></FigureCard>)}
+      {figs.map((f) => <FigureCard key={f.id} f={f}><span className="muted small">{f.unlock ? `Feloldás: ${f.unlock} arany` : 'Induló hős'}</span></FigureCard>)}
     </div>
   );
 }
