@@ -15,6 +15,7 @@ const Lexikon = lazy(() => import('./pages/Lexikon.jsx'));
 const Porgeto = lazy(() => import('./pages/Porgeto.jsx'));
 const Foldgomb = lazy(() => import('./pages/Foldgomb.jsx'));
 const FoldTortenet = lazy(() => import('./pages/FoldTortenet.jsx'));
+const Modellek = lazy(() => import('./pages/Modellek.jsx'));
 import Essays from './pages/Essays.jsx';
 const EssayDetail = lazy(() => import('./pages/EssayDetail.jsx'));
 const Teacher = lazy(() => import('./pages/Teacher.jsx'));
@@ -103,7 +104,7 @@ function AuthProvider({ children }) {
 // ---------- Elrendezés ----------
 // két sor: tanulás és anyagok / gyakorlás és játék
 const NAV_ROWS = [
-  ['📚', 'Tanulás', [['/tanulas', 'Tanulás'], ['/tananyagok', 'Tananyagok'], ['/diasorok', 'Diasorok'], ['/forrasok', 'Források'], ['/vazlat', 'Vázlatok'], ['/kovetelmenyek', 'Fogalomtár'], ['/topografia', 'Topográfia'], ['/abratar', 'Ábratár'], ['/esszemuhely', 'Esszék']]],
+  ['📚', 'Tanulás', [['/tanulas', 'Tanulás'], ['/tananyagok', 'Tananyagok'], ['/diasorok', 'Diasorok'], ['/forrasok', 'Források'], ['/vazlat', 'Vázlatok'], ['/kovetelmenyek', 'Fogalomtár'], ['/topografia', 'Topográfia'], ['/abratar', 'Ábratár'], ['/modellek', 'Modellek'], ['/esszemuhely', 'Esszék']]],
   ['🎮', 'Gyakorlás', [['/feladatok', 'Feladatok'], ['/hos', 'Hősöm'], ['/toronyostrom', 'Toronyostrom'], ['/birodalom', 'Birodalom'], ['/arena', 'Térkép-aréna'], ['/porgeto', 'Pörgető'], ['/foldgomb', 'Földgömb']]],
 ];
 
@@ -131,7 +132,7 @@ function Header() {
   useEffect(() => { setAllowed(allowKey.split(',')); }, [allowKey]);
   const okSubj = useAllowed();
   const [curSubj] = useSubject();
-  const NAV_SUBJ = { '/topografia': 'foldrajz', '/abratar': 'foldrajz', '/esszemuhely': 'tortenelem' };
+  const NAV_SUBJ = { '/topografia': 'foldrajz', '/abratar': 'foldrajz', '/modellek': 'foldrajz', '/esszemuhely': 'tortenelem' };
 
   return (
     <header className="topbar">
@@ -233,6 +234,8 @@ function AppRoutes() {
       <Route path="/porgeto" element={<Porgeto />} />
       <Route path="/foldgomb" element={<Foldgomb />} />
       <Route path="/foldtortenet" element={<FoldTortenet />} />
+      <Route path="/modellek" element={<Modellek />} />
+      <Route path="/modellek/:id" element={<Modellek />} />
       <Route path="/esszemuhely" element={<Essays />} />
       <Route path="/esszemuhely/:id" element={<EssayDetail />} />
       <Route path="/hos" element={<Hero />} />

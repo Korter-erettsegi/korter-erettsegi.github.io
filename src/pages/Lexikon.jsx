@@ -14,7 +14,7 @@ export default function Lexikon() {
   const [level, setLevel] = useState(['kozep', 'emelt'].includes(sp.get('l')) ? sp.get('l') : 'kozos');
   const [cat, setCat] = useState(sp.get('c') || 'fogalom');
   const [topic, setTopic] = useState('');
-  const [q, setQ] = useState('');
+  const [q, setQ] = useState(sp.get('q') || '');
   const [limit, setLimit] = useState(PAGE);
 
   const base = useMemo(
