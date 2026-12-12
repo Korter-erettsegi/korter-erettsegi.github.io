@@ -1,5 +1,8 @@
 KorTér – Földtörténeti földgömb adatai
 
+- Mai részletes domborzat (tex/d000hi.webp): Natural Earth (közkincs), a KorTér domborzati csempéiből
+- Mai vulkánok (today.json, volc): Smithsonian Institution, Global Volcanism Program – Volcanoes of the World, holocén vulkánok; tektonikai besorolás a legközelebbi PB2002-határ alapján (közelítő)
+- Platóbazaltok (lips.json): ismert nagy magmás provinciák, mai helyük PALEOMAP-pal forgatva
 - Ősföldrajzi domborzat (tex/d*.webp, 0–540 millió év): Scotese, C.R., Wright, N. (2018) PALEOMAP Paleodigital Elevation Models (PaleoDEMs) for the Phanerozoic. CC BY 4.0. https://www.earthbyte.org/paleodem-resource-scotese-and-wright-2018/
 - Lemezmodell 0–540 millió év (ov/d*.json): PALEOMAP Global Plate Model (Scotese, 2016), GPlates
 - Lemezmodell 550–1000 millió év (tex/m*.webp, ov/m*.json): Merdith et al. (2021) Earth-Science Reviews 214, 103477, GPlates

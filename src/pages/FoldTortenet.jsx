@@ -20,7 +20,8 @@ const loadOverlay = (key) => {
   if (!ovCache.has(key)) ovCache.set(key, getJson(`${BASE}/ov/${key}.json`).catch((e) => { ovCache.delete(key); throw e; }));
   return ovCache.get(key);
 };
-const texUrl = (key) => `${BASE}/tex/${key}.webp`;
+// a mai képhez részletesebb domborzat (Natural Earth), hogy nagyításkor is éles legyen
+const texUrl = (key) => `${BASE}/tex/${key === 'd000' ? 'd000hi' : key}.webp`;
 // A Pannon-tó kb. 10 millió éve – vázlatos körvonal mai koordinátákkal (a kor képén Budapest elmozdulásával eltolva)
 const PANNON = [[16.3, 47.9], [17.5, 48.1], [18.6, 47.9], [19.3, 47.6], [20.0, 48.0], [21.2, 48.4], [22.3, 48.3], [23.0, 47.7], [22.6, 46.8],
   [22.0, 46.2], [21.5, 45.5], [20.8, 44.8], [19.8, 44.7], [18.8, 45.0], [18.0, 45.4], [17.0, 45.8], [16.2, 46.3], [16.0, 47.0]];
@@ -52,10 +53,10 @@ export default function FoldTortenet() {
   const [freeKey, setFreeKey] = useState(null); // szabad időutazás (csúszka) – ilyenkor nem az esemény képe látszik
   const [playing, setPlaying] = useState(false);
   const [overlay, setOverlay] = useState(null);
-  const [layers, setLayers] = useState({ plates: true, coasts: false, hu: true, grat: true, ice: true, hotspot: true });
+  const [layers, setLayers] = useState({ plates: true, coasts: false, hu: true, grat: true, ice: true, hotspot: true, volc: true });
   const lex = useAsync(loadLexika, []);
-  const meta = useAsync(() => Promise.all([getJson(`${BASE}/frames.json`), getJson(`${BASE}/events.json`), getJson(`${BASE}/today.json`)]), []);
-  const [frames, evmap, today] = meta.data || [[], {}, null];
+  const meta = useAsync(() => Promise.all([getJson(`${BASE}/frames.json`), getJson(`${BASE}/events.json`), getJson(`${BASE}/today.json`), getJson(`${BASE}/lips.json`)]), []);
+  const [frames, evmap, today, lipsByKey] = meta.data || [[], {}, null, {}];
   const byKey = useMemo(() => new Map(frames.map((f) => [f.key, f])), [frames]);
   // a csúszka sorrendje: a legrégebbitől a maiig
   const order = useMemo(() => [...frames].sort((a, b) => b.ma - a.ma), [frames]);
@@ -192,6 +193,7 @@ export default function FoldTortenet() {
               today={today}
               layers={layers}
               markers={markers}
+              lips={frame ? lipsByKey[frame.key] || [] : []}
               focus={focus}
               focusZoom={sel?.hu && !freeKey ? 1.7 : 1}
               polys={sel?.id === 'g20' && !freeKey && overlay?.hu
@@ -220,9 +222,21 @@ export default function FoldTortenet() {
             {frame && frame.ma <= 540 && <label className="check"><input type="checkbox" checked={layers.hu} onChange={() => tog('hu')} /> <i className="dot" style={{ background: '#c0392b' }} /> Mai Magyarország helye</label>}
             <label className="check"><input type="checkbox" checked={layers.coasts} onChange={() => tog('coasts')} /> Mai partvonalak (egykori helyükön)</label>
             <label className="check"><input type="checkbox" checked={layers.grat} onChange={() => tog('grat')} /> Fokhálózat, Egyenlítő</label>
+            {(today0 || (frame && lipsByKey[frame.key])) && <label className="check"><input type="checkbox" checked={layers.volc} onChange={() => tog('volc')} /> 🌋 Vulkánok{today0 ? '' : ' (platóbazaltok)'}</label>}
             {today0 && <label className="check"><input type="checkbox" checked={layers.hotspot} onChange={() => tog('hotspot')} /> 🔥 Forró pontok</label>}
             {overlay?.ice && <label className="check"><input type="checkbox" checked={layers.ice} onChange={() => tog('ice')} /> ❄️ Jégtakarók</label>}
           </div>
+          {layers.volc && today0 && (
+            <div className="globe-legend small muted">
+              <span><i className="tri" style={{ borderBottomColor: '#e8590c' }} /> vulkáni ív – alábukás mentén</span>
+              <span><i className="tri" style={{ borderBottomColor: '#f2c12e' }} /> távolodó lemezszegély (hátság, árok)</span>
+              <span><i className="tri" style={{ borderBottomColor: '#9c36b5' }} /> lemezen belüli – forró pont</span>
+              <span>Kattints egy vulkánra a nevéért.</span>
+            </div>
+          )}
+          {layers.volc && frame && lipsByKey[frame.key] && (
+            <div className="globe-legend small muted"><span><i className="tri" style={{ borderBottomColor: '#c92a2a' }} /> platóbazalt (nagy magmás provincia) a kitörés korában – forró pont vagy köpenyfeláramlás</span></div>
+          )}
           {layers.plates && (
             <div className="globe-legend small muted">
               {today0 ? (
@@ -285,7 +299,7 @@ export default function FoldTortenet() {
       </div>
       <p className="muted small">
         A gömböt egérrel vagy ujjal forgathatod, görgővel nagyíthatsz. Források: ősföldrajzi domborzat – C. R. Scotese és N. Wright (2018), PALEOMAP PaleoDEMs (CC BY 4.0);
-        lemezmodellek – PALEOMAP (Scotese, 2016) és Merdith és mtsai (2021), GPlates; mai lemezhatárok – P. Bird (2003), PB2002 (ODC-BY).
+        lemezmodellek – PALEOMAP (Scotese, 2016) és Merdith és mtsai (2021), GPlates; mai lemezhatárok – P. Bird (2003), PB2002 (ODC-BY); mai vulkánok – Smithsonian Institution, Global Volcanism Program: Volcanoes of the World (holocén vulkánok); tektonikai besorolásuk a legközelebbi lemezhatár alapján, közelítő.
         A jégkori jégtakarók körvonala és az 1 milliárd évnél régebbi képek szemléltető, közelítő rajzok.
       </p>
     </div>

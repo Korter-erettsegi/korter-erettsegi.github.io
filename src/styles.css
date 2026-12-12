@@ -1679,3 +1679,7 @@ h1, h2 { font-family: var(--serif); }
 .fig-kinds { margin: 8px 0; }
 .mat-figs { margin: 24px 0; }
 .fig-viewer:fullscreen .fig-stage { padding: 0 60px; }
+.pglobe-full { border-radius: 0; }
+.pglobe-tip { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); max-width: 90%; padding: 6px 12px; border-radius: 10px; background: rgba(255,255,255,.95); color: #2a1d12; font-weight: 600; font-size: .9rem; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.pglobe-tip span { opacity: .5; margin-left: 6px; }
+.globe-legend .tri { display: inline-block; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 9px solid; vertical-align: middle; margin-right: 4px; }
