@@ -68,31 +68,41 @@ async function gemini(system: string, contents: any[], opts: { json?: any; tempe
   if (!GEMINI_KEY) throw new Error('A GEMINI_API_KEY nincs beállítva a Supabase titkos beállításai között.');
   let data: any = {};
   let lastErr = '';
-  for (const model of MODELS) {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_KEY },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: system }] },
-        contents,
-        generationConfig: {
-          temperature: opts.temperature ?? 0.4,
-          maxOutputTokens: Math.max(opts.maxTokens ?? 1200, 2048),
-          ...(opts.json ? { responseMimeType: 'application/json', responseSchema: opts.json } : {}),
-        },
-      }),
-    });
-    data = await res.json().catch(() => ({}));
-    if (res.ok) break;
-    const msg = data?.error?.message || res.statusText;
-    console.error('Gemini hiba', model, res.status, msg);
-    if (res.status === 429) throw new Error('Az MI most túlterhelt vagy elfogyott a napi keret. Próbáld újra pár perc múlva.');
-    lastErr = msg;
-    // kivezetett / ismeretlen modell → próbáljuk a következőt
-    if (res.status === 404 || /no longer available|not found|not supported/i.test(msg)) { data = null; continue; }
-    throw new Error(`MI-hiba: ${msg}`);
+  let busy = false;
+  outer: for (const model of MODELS) {
+    // túlterhelésnél (503, „high demand”) ugyanazt a modellt még kétszer, növekvő várakozással próbálja, utána a következő modellt
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_KEY },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: system }] },
+          contents,
+          generationConfig: {
+            temperature: opts.temperature ?? 0.4,
+            maxOutputTokens: Math.max(opts.maxTokens ?? 1200, 2048),
+            ...(opts.json ? { responseMimeType: 'application/json', responseSchema: opts.json } : {}),
+          },
+        }),
+      });
+      data = await res.json().catch(() => ({}));
+      if (res.ok) break outer;
+      const msg = data?.error?.message || res.statusText;
+      console.error('Gemini hiba', model, res.status, attempt, msg);
+      lastErr = msg;
+      if (res.status === 429 && !/high demand|overloaded/i.test(msg)) throw new Error('Elfogyott az MI napi kerete. Próbáld újra később.');
+      // kivezetett / ismeretlen modell → a következő
+      if (res.status === 404 || /no longer available|not found|not supported/i.test(msg)) { data = null; continue outer; }
+      // ideiglenes túlterhelés vagy szerverhiba → várunk és újra
+      if (res.status >= 500 || res.status === 429 || /high demand|overloaded|unavailable|try again/i.test(msg)) {
+        busy = true; data = null;
+        if (attempt < 2) await new Promise((r) => setTimeout(r, 1500 * (attempt + 1) + Math.random() * 800));
+        continue;
+      }
+      throw new Error(`MI-hiba: ${msg}`);
+    }
   }
-  if (!data) throw new Error(`MI-hiba: ${lastErr}`);
+  if (!data) throw new Error(busy ? 'Az MI (Google Gemini) most nagyon túlterhelt. Várj 1–2 percet, és próbáld újra – a már elkészült részek megmaradnak.' : `MI-hiba: ${lastErr}`);
   const text = (data?.candidates?.[0]?.content?.parts || []).map((p: any) => p.text || '').join('');
   if (!text) throw new Error('Az MI nem adott választ. Fogalmazd meg másképp a kérdést.');
   return text;
