@@ -1411,3 +1411,11 @@ h1, h2 { font-family: var(--serif); }
 .ppt-log { max-height: 220px; overflow: auto; font-size: .82rem; font-family: ui-monospace, Consolas, monospace; background: var(--soft); border-radius: 8px; padding: 8px 10px; }
 .ppt-log .bad { color: #b03a2e; }
 .ppt-savebar { position: sticky; top: 64px; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--bg); padding: 8px 0; border-bottom: 1px solid var(--border); }
+.sl-slide.cl { color: #1a1a1a; font-family: Cambria, Georgia, serif; }
+.cl-head { background: #7b2a1c; color: #fcf9c2; font-weight: 700; text-align: center; font-size: .72rem; padding: 4px 6px; border-bottom: 2px solid #d9b45a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cl-cover { font-family: Impact, 'Arial Narrow', sans-serif; color: #8b1a10; font-size: 1.25rem; text-align: center; padding: 6px; }
+.cl-body { padding: 4px 8px; font-size: .6rem; line-height: 1.25; overflow: hidden; flex: 1; display: flex; flex-direction: column; }
+.cl-l1 { font-weight: 700; } .cl-l2 { font-weight: 700; padding-left: 8px; } .cl-l3 { padding-left: 16px; }
+.cl-img { max-height: 45%; max-width: 70%; object-fit: contain; margin: 4px auto 0; display: block; }
+.cl-quote { border: 1px dotted #000; padding: 4px; text-align: justify; margin-top: 3px; }
+.cl-gal { display: flex; gap: 4px; height: 100%; } .cl-gal img { flex: 1; min-width: 0; object-fit: contain; }

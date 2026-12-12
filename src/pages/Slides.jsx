@@ -8,8 +8,10 @@ import { askAI } from '../ai.js';
 import { toast } from '../hero.jsx';
 import { publicUrl } from '../upload.js';
 import { kindOf, sourcesFor } from '../sourceKinds.js';
+import { buildClassic, makeClassicPptx, parchment } from '../classicDeck.js';
 
 const THEMES = {
+  klasszikus: { name: 'Érettségi vázlat (pergamen, a te stílusod)', bg: 'F3E1A6', head: '7B2A1C', accent: 'D9B45A', text: '1A1A1A', soft: 'FFF7DC' },
   korter: { name: 'KorTér (zöld–arany)', bg: 'F6EFDC', head: '1F3A33', accent: 'C9A04A', text: '2B2116', soft: 'EDE3C8' },
   pergamen: { name: 'Pergamen (barna)', bg: 'F4ECD8', head: '5A3B1E', accent: 'A8742C', text: '2E2114', soft: 'E8DCBF' },
   modern: { name: 'Modern (kék)', bg: 'FFFFFF', head: '1E3A5F', accent: '2F80ED', text: '1C2430', soft: 'E8EFF8' },
@@ -135,7 +137,7 @@ export default function Slides() {
   const [oral, setOral] = useState('');
   const [data, setData] = useState(null);
   const [busy, setBusy] = useState('');
-  const [theme, setTheme] = useState('korter');
+  const [theme, setTheme] = useState('klasszikus');
   const [opt, setOpt] = useState({ causes: true, dates: true, people: true, places: false, concepts: true, quiz: true, quizN: 3, images: true, sources: true, srcN: 4 });
   const [imgs, setImgs] = useState([]);
   const [srcs, setSrcs] = useState([]);
@@ -168,11 +170,24 @@ export default function Slides() {
     return null;
   }, [src, data, dg, chi, mat, mats, oral, orals, opt, imgs, srcs]);
 
+  // a forrásokból a diákhoz: kép (kép/ábra) vagy idézet + forrásmegjelölés
+  const srcModels = useMemo(() => [...srcs].sort((a, b) => (kindOf(a) === 'szoveg') - (kindOf(b) === 'szoveg')).slice(0, opt.sources ? opt.srcN : 0).map((x) => {
+    const lines = String(x.body || '').split('\n').map((l) => l.trim()).filter(Boolean);
+    const cite = lines.filter((l) => /^\(.*\)$/.test(l)).pop() || '';
+    const text = lines.filter((l) => l !== cite).join('\n');
+    return { title: x.title, text: text.length > 1400 ? `${text.slice(0, 1390)} […]` : text, cite, url: x.images?.[0] ? publicUrl(x.images[0].path) : null, notes: (x.questions || []).map((q) => `${q.q} (${q.points || 1} p)`).join('\n') };
+  }), [srcs, opt.sources, opt.srcN]);
+  const classic = useMemo(() => {
+    if (theme !== 'klasszikus' || src !== 'fejezet' || !data || !dg) return null;
+    return buildClassic({ ch: data, meta: dg.chapters?.[Number(chi)] || {}, matTitle: mats.find((m) => m.id === mat)?.title || '', imgs: opt.images ? imgs : [], srcs: srcModels, opt });
+  }, [theme, src, data, dg, chi, mats, mat, imgs, srcModels, opt]);
+
   const download = async () => {
     setBusy('PowerPoint fájl készül…');
     try {
       const name = (slides[0]?.title || 'KorTer').replace(/[^\p{L}\p{N} ._-]+/gu, '').trim().slice(0, 60) || 'KorTer';
-      await makePptx(slides, THEMES[theme], `${name}.pptx`);
+      if (classic) await makeClassicPptx(classic, `${name}.pptx`, data);
+      else await makePptx(slides, THEMES[theme], `${name}.pptx`);
       toast('Letöltve! Most töltsd fel Canvába.', 'ok'); setHelp(true);
     } catch (e) { toast(e.message, 'bad'); } finally { setBusy(''); }
   };
@@ -230,7 +245,20 @@ export default function Slides() {
         </div>
       </section>
 
-      {slides && (
+      {classic && (
+        <section className="mt">
+          <div className="row space wrap center-v mb">
+            <h2 className="m0">{classic.length} dia · érettségi vázlat</h2>
+            <div className="row gap wrap">
+              <button className="btn btn-primary btn-lg" disabled={!!busy} onClick={download}>⬇ PowerPoint letöltése</button>
+              <button className="btn btn-lg" onClick={() => setHelp(true)}>🎨 Megnyitás Canvában?</button>
+            </div>
+          </div>
+          <div className="sl-grid">{classic.map((d, i) => <ClassicThumb key={i} d={d} />)}</div>
+          <p className="small muted mt-s">Csak a lényeg kerül bele: a vázlat kulcsszavai (❖ → -), a fontos fogalmak, nevek, évszámok félkövéren, képek és ábrák aláírással, idézetek forrásmegjelöléssel, a végén „érettségi minimum”. A forrásokhoz tartozó kérdések az előadói jegyzetben vannak.</p>
+        </section>
+      )}
+      {slides && !classic && (
         <section className="mt">
           <div className="row space wrap center-v mb">
             <h2 className="m0">{slides.length} dia</h2>
@@ -279,6 +307,26 @@ export default function Slides() {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function ClassicThumb({ d }) {
+  const bg = { backgroundImage: `url(${parchment()})`, backgroundSize: 'cover' };
+  if (d.type === 'cover') return (
+    <div className="sl-slide cl" style={bg}><div className="cl-head small">{cut(d.kicker, 60)}</div>
+      <div className="cl-cover">{d.title}</div>{d.img && <img className="cl-img" src={d.img.url} alt="" />}</div>);
+  return (
+    <div className="sl-slide cl" style={bg}>
+      <div className="cl-head">{cut(d.head, 40)}{d.counter ? ` – ${d.counter}` : ''}</div>
+      <div className="cl-body">
+        {d.type === 'outline' && <>{d.lines.slice(0, 7).map((l, i) => <div key={i} className={`cl-l${l.lvl}`}>{l.lvl === 1 ? '❖ ' : l.lvl === 2 ? '➔ ' : '- '}{cut(l.text, 60)}</div>)}{d.img && <img className="cl-img" src={d.img.url} alt="" />}</>}
+        {d.type === 'quote' && <><div className="cl-l1">❖ {cut(d.lead, 50)}</div><div className="cl-quote">{cut(d.text, 260)}<i> {d.cite}</i></div></>}
+        {d.type === 'table' && <><div className="cl-l1">❖ {d.lead}</div>{d.rows.slice(0, 4).map((r, i) => <div key={i} className="cl-l3">{cut(r[0], 30)} → {cut(r[1], 40)}</div>)}</>}
+        {d.type === 'gallery' && <div className="cl-gal">{d.imgs.map((im, i) => <img key={i} src={im.url} alt="" />)}</div>}
+        {d.type === 'minimum' && <><div className="cl-l1">❖ Érettségi minimum</div><div className="cl-l3"><b>{d.dates.map((x) => x.when).join(', ')}</b></div><div className="cl-l3">{d.people.map((x) => x.n).join(', ')}</div><div className="cl-l3"><i>{d.concepts.map((x) => x.t).join(', ')}</i></div></>}
+        {d.type === 'quiz' && <div className="cl-l1">❖ {cut(d.q, 90)}</div>}
+      </div>
     </div>
   );
 }
