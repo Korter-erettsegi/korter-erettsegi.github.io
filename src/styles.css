@@ -1363,3 +1363,4 @@ h1, h2 { font-family: var(--serif); }
 .ppt-deck-head { flex: 1; display: flex; gap: 10px; align-items: baseline; font: inherit; text-align: left; background: none; border: 0; cursor: pointer; padding: 4px 0; color: inherit; }
 .ppt-era { max-width: 260px; }
 .ppt-thumb { width: 88px; height: 60px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); }
+.oral-upload { border: 2px dashed #c9a04a; border-radius: 12px; padding: 12px 14px; background: rgb(201 160 74 / .07); }
