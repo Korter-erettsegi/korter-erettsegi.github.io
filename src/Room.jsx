@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from './App.jsx';
 import { ROOM_ERAS, T } from './roomEras.js';
 import { useFeatures } from './features.js';
+import InstallButton from './Install.jsx';
 
 const load = (k, d) => { try { return localStorage.getItem(k) || d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, v); } catch { /* nincs tárhely */ } };
@@ -99,6 +100,7 @@ export default function Room({ greeting }) {
             {idx > 0 && <button className="room-nav prev" onClick={() => pickEra(ROOM_ERAS[idx - 1].key)} aria-label={`Előző korszak: ${ROOM_ERAS[idx - 1].short}`}>‹</button>}
             {idx < ROOM_ERAS.length - 1 && <button className="room-nav next" onClick={() => pickEra(ROOM_ERAS[idx + 1].key)} aria-label={`Következő korszak: ${ROOM_ERAS[idx + 1].short}`}>›</button>}
           </div>
+          <div className="esc-install"><span>📲 Tedd fel a KorTért alkalmazásként a telefonodra vagy a gépedre – saját ikonnal indul.</span><InstallButton className="btn btn-primary btn-sm" /></div>
           <p className="esc-help">Minden tárgy oda visz, amire hasonlít: a <b>térkép</b> a térképes játékhoz, a <b>könyvespolc</b> a tananyagokhoz, a <b>toll</b> az esszéíráshoz, az <b>óra</b> a határidős feladatokhoz, a <b>lámpa/gyertya</b> a Mentorhoz, az <b>ablak</b> a birodalmadhoz. A 🪑 jellel leülhetsz az asztalhoz.</p>
           <div className="esc-list">
             {spots.map((s) => (
