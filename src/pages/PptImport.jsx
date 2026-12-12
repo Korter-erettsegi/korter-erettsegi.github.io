@@ -190,6 +190,8 @@ export default function PptImport() {
   const [subject, setSubject] = useState('tortenelem');
   const [pub, setPub] = useState(false);
   const [dl, setDl] = useState(true);
+  const [where, setWhere] = useState('drive'); // a letölthető változat helye: 'drive' (link) vagy 'korter' (tömörítve a tárhelyre)
+  const [drive, setDrive] = useState('');
   const [done, setDone] = useState(null);
   const [open, setOpen] = useState(null);
 
@@ -244,12 +246,11 @@ export default function PptImport() {
         setBusy(`${d.name}: megnyitás…`);
         d.zip = await d.JSZip.loadAsync(await d.data());
         setBusy(`${d.name}: tananyag mentése…`);
-        const { data: mat, error: e1 } = await supabase.from('materials').insert({ title: d.name, subject, topic: d.era || null, level: 'kozos', summary: `PowerPoint-diasor, ${d.slides.length} dia${dl ? ' – letölthető' : ''}`, body: d.body, status: dl ? 'published' : 'draft', folder: d.era ? `Diasorok – ${d.era.replace(/^\d+\.\s*/, '')}` : 'Diasorok' }).select('id').single();
+        const { data: mat, error: e1 } = await supabase.from('materials').insert({ title: d.name, subject, topic: d.era || null, level: 'kozos', summary: `PowerPoint-diasor, ${d.slides.length} dia${dl ? ' – letölthető' : ''}`, body: d.body, status: dl ? 'published' : 'draft', link: dl && where === 'drive' && /^https?:\/\//.test(drive.trim()) ? drive.trim() : null, folder: d.era ? `Diasorok – ${d.era.replace(/^\d+\.\s*/, '')}` : 'Diasorok' }).select('id').single();
         if (e1) throw e1; nMat += 1;
         const folder = `diasor/${mat.id.slice(0, 8)}-${safeName(d.name).replace(/\.[^.]*$/, '')}`;
         // a letölthető diasor (ha túl nagy, tömörített képekkel)
-        if (dl) {
-          setBusy(`${d.name}: a letölthető PowerPoint feltöltése…`);
+        if (dl && where === 'korter') {
           setBusy(`${d.name}: a letölthető változat tömörítése…`);
           const blob = await compressPptx(d.JSZip, await d.JSZip.loadAsync(await d.data()));
           if (blob.size <= MAXB) {
@@ -336,7 +337,14 @@ export default function PptImport() {
             </div>
           ))}
           <div className="row gap wrap center-v mt">
-            <label className="sl-chk"><input type="checkbox" checked={dl} onChange={() => setDl(!dl)} /> 📥 a diasorok letölthetők a diákoknak (Tananyagok, témakörönként)</label>
+            <label className="sl-chk"><input type="checkbox" checked={dl} onChange={() => setDl(!dl)} /> 📥 a diasorok letölthetők a diákoknak (Diasorok fül, korszakonként)</label>
+            {dl && (
+              <div className="ppt-where">
+                <label className="sl-chk"><input type="radio" checked={where === 'drive'} onChange={() => setWhere('drive')} /> a fájlok a <b>Google Drive</b>-omon vannak (ajánlott nagy anyagnál) – link a megosztott mappára:</label>
+                {where === 'drive' && <input className="input" placeholder="https://drive.google.com/drive/folders/… („Bárki, aki rendelkezik a linkkel” megosztással)" value={drive} onChange={(e) => setDrive(e.target.value)} />}
+                <label className="sl-chk"><input type="radio" checked={where === 'korter'} onChange={() => setWhere('korter')} /> tömörített másolat a KorTér tárhelyére (kb. 1 GB fér el összesen)</label>
+              </div>
+            )}
             <label className="sl-chk"><input type="checkbox" checked={pub} onChange={() => setPub(!pub)} /> a források azonnal láthatók a diákoknak</label>
             <button className="btn btn-primary btn-lg" disabled={!!busy} onClick={save}>💾 Mentés ({decks.length} tananyag, {count('kep') + count('abra') + count('szoveg')} forrás)</button>
           </div>

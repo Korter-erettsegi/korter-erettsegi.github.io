@@ -14,7 +14,7 @@ export default function Decks() {
   const [q, setQ] = useState('');
   useEffect(() => {
     (async () => {
-      let qq = supabase.from('materials').select('id,title,subject,topic,summary,status,folder,material_files(path,name,mime,size,sort)').like('folder', 'Diasorok%').order('title');
+      let qq = supabase.from('materials').select('id,title,subject,topic,summary,status,folder,link,material_files(path,name,mime,size,sort)').like('folder', 'Diasorok%').order('title');
       if (!isTeacher) qq = qq.eq('status', 'published');
       const { data } = await qq; setList(data || []);
     })();
@@ -47,6 +47,7 @@ export default function Decks() {
                     <small className="muted">{m.summary}{m.status === 'draft' ? ' · rejtett' : ''}</small>
                     <div className="row gap wrap mt-s">
                       {ppt && <a className="btn btn-sm btn-primary" href={publicUrl(ppt.path)} download={ppt.name}>⬇ Letöltés ({Math.max(1, Math.round((ppt.size || 0) / 1048576))} MB)</a>}
+                      {!ppt && m.link && <a className="btn btn-sm btn-primary" href={m.link} target="_blank" rel="noreferrer" title={`A Drive-mappában: ${m.title}`}>⬇ Letöltés (Drive)</a>}
                       <Link className="btn btn-sm" to={`/tananyagok/${m.id}`}>Megnyitás</Link>
                     </div>
                   </div>
