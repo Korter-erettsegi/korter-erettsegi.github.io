@@ -1140,13 +1140,13 @@ h1, h2 { font-family: var(--serif); }
 .room-chip b { font-size: .88rem; }
 .room-chip small { color: var(--muted); font-size: .72rem; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .room-chip:hover { border-color: var(--primary); background: var(--soft); }
-.room-era-info { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px; padding: 16px; border-radius: 18px; border: 1px solid var(--border); background: var(--card); box-shadow: var(--shadow); }
+.room-era-info { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px; padding: 16px; border-radius: 18px; border: 1px solid var(--border); background: var(--card); color: var(--fg); box-shadow: var(--shadow); }
 .rei-media { position: relative; border-radius: 12px; overflow: hidden; cursor: pointer; background: var(--soft); min-height: 160px; align-self: start; }
 .rei-media img { display: block; width: 100%; height: auto; }
 .rei-media span { position: absolute; left: 10px; bottom: 10px; padding: 5px 10px; border-radius: 999px; background: rgb(30 24 18 / .8); color: #fbe9bd; font-size: .85rem; font-weight: 700; }
-.rei-text h3 { margin: 0 0 2px; font-family: var(--serif); font-size: 1.5rem; }
+.rei-text h3 { margin: 0 0 2px; font-family: var(--serif); font-size: 1.5rem; color: var(--fg); }
 .rei-text h3 small { font-family: var(--sans); font-size: .85rem; color: var(--muted); font-weight: 400; }
-.rei-text h4 { margin: 12px 0 4px; }
+.rei-text h4 { margin: 12px 0 4px; color: var(--fg); }
 .rei-text ul { margin: 0 0 10px; padding-left: 20px; }
 .rei-hu { background: var(--accent); color: var(--accent-fg); padding: 8px 12px; border-radius: 10px; }
 @media (max-width: 820px) {

@@ -29,7 +29,7 @@ export const ALL_ERAS = [
     img: 'oskor', W: 1672, H: 941, focus: [48, 62], svg: 'okor',
     text: 'Az újkőkorban (neolitikum) az ember letelepedett: földet művelt, állatot tartott, falvakban élt. A házak fából, vesszőfonatból és sárral tapasztva készültek, a tűzhely volt a ház közepe.',
     facts: ['Földművelés és állattartás – a „neolitikus forradalom”', 'Agyagedények díszítéssel (pl. vonaldíszes kerámia)', 'Csiszolt kőeszközök, csont- és agancsszerszámok', 'Szövés, fonás, kosárkészítés', 'Írás még nincs – a jelek, minták üzenetek'],
-    hu: 'A Kárpát-medencében a Körös- és a Starčevo-kultúra népei hozták a földművelést; ismert lelőhely például Vésztő-Mágor.',
+    hu: 'A Kárpát-medencében a Körös- és a Starčevo-kultúra népei hozták a földművelést (Kr. e. 6000 körül); ismert újkőkori lelőhely például Vésztő-Mágor.',
     spots: [
       ['birodalom', 55, 185, 390, 525, 'Ablak – kint a falu: a birodalmad'],
       ['hos', 465, 195, 680, 450, 'Állatbőr – a hősöd zsákmánya'],
@@ -50,7 +50,7 @@ export const ALL_ERAS = [
     img: 'egyiptom', W: 1672, H: 941, focus: [50, 62], svg: 'okor',
     text: 'Az első államok a nagy folyók völgyében jöttek létre: a Nílus áradása termékeny iszapot hozott, az öntözés megszervezéséhez hivatal és írás kellett. Az írnokok a fáraó államának kulcsemberei voltak.',
     facts: ['Folyamvölgyi civilizáció: öntözéses földművelés', 'A fáraó isteni uralkodó, korlátlan hatalommal', 'Hieroglif írás papiruszon, írnokiskolák', 'Piramisok, templomok, sokistenhit', 'Naptár a Nílus áradásához igazodva'],
-    hu: 'Az egyiptomi írás megfejtése Champollion nevéhez fűződik (1822), a rosette-i kő segítségével.',
+    hu: 'Budapesten a Szépművészeti Múzeum Egyiptomi Gyűjteményében múmiák, szarkofágok és papiruszok láthatók. (A hieroglifákat Champollion fejtette meg 1822-ben, a rosette-i kő segítségével.)',
     spots: [
       ['birodalom', 40, 140, 440, 530, 'Ablak – kint a birodalmad a Nílus partján'],
       ['essze', 520, 195, 605, 350, 'Az írnok – írj te is esszét!'],
@@ -103,7 +103,7 @@ export const ALL_ERAS = [
     key: 'felfedezesek', short: 'Felfedezések', icon: '⛵', years: '1492 – 1600 körül', place: 'Egy hajós dolgozószobája Lisszabonban, 16. század',
     img: 'felfedezesek', W: 1672, H: 941, focus: [50, 60], svg: 'ujkor',
     text: 'A kora újkor kezdete: Kolumbusz 1492-ben elérte Amerikát, Vasco da Gama 1498-ban Indiát, Magellán expedíciója 1519–1522 között körülhajózta a Földet. A tengerjáró népek gyarmatbirodalmakat építettek, kialakult a világkereskedelem.',
-    facts: ['Új hajózási eszközök: karavella, iránytű, asztrolábium', 'Portugál és spanyol gyarmatbirodalom', 'Világkereskedelem: fűszer, arany, ezüst, cukor', 'Reformáció (1517) és könyvnyomtatás', 'Az őslakos népek leigázása, rabszolga-kereskedelem'],
+    facts: ['Új hajózási eszközök: karavella, iránytű, asztrolábium', 'Portugál és spanyol gyarmatbirodalom', 'Világkereskedelem: fűszer, arany, ezüst, cukor', 'Reformáció (1517), a könyvnyomtatás terjedése', 'Az őslakos népek leigázása, rabszolga-kereskedelem'],
     hu: 'Magyarországon ekkor zajlott a mohácsi csata (1526) és Buda eleste (1541) – az ország három részre szakadt.',
     spots: [
       ['birodalom', 60, 150, 410, 525, 'Ablak – kint a birodalmad kikötője'],
@@ -164,8 +164,8 @@ export const ALL_ERAS = [
   {
     key: 'vilaghaboruk', short: 'Világháborúk', icon: '📻', years: '1914 – 1945', place: 'Budapesti lakás a világháborúk idején',
     img: 'vilaghaboruk', W: 1652, H: 952, focus: [47, 58], svg: 'ujkor',
-    text: 'A két világháború kora: az első világháború (1914–1918) után felbomlott az Osztrák–Magyar Monarchia, Trianon (1920) után az ország területének kétharmada elveszett. A második világháborúban (1939–1945) a háború Magyarországot is elpusztította.',
-    facts: ['Világháborúk, tömeghadseregek, hátország', 'Jegyrendszer: élelmiszer-, kenyér-, cukorjegy', 'Diktatúrák: kommunizmus, fasizmus, nemzetiszocializmus', 'Rádió, telefon, írógép – a modern hírközlés', 'Kivándorlás Amerikába (Bréma – New York)'],
+    text: 'A két világháború kora: az első világháború (1914–1918) után felbomlott az Osztrák–Magyar Monarchia, a trianoni békével (1920) az ország területének kétharmada elveszett. A második világháborúban (1939–1945) Magyarország 1944–45-ben maga is hadszíntér lett, Budapest ostroma óriási pusztítást okozott.',
+    facts: ['Világháborúk, tömeghadseregek, hátország', 'Jegyrendszer: élelmiszer-, kenyér-, cukorjegy', 'Diktatúrák: kommunizmus, fasizmus, nemzetiszocializmus', 'Rádió, telefon, írógép – a modern hírközlés', 'Holokauszt: a magyarországi zsidóság deportálása (1944)', 'Kivándorlás Amerikába – a nagy hullám még a háború előtt indult'],
     hu: 'A szobában látható 1916-os és 1940-es családi fotó a két háború nemzedékeit idézi; a bőrönd a tengerentúli kivándorlásra utal.',
     spots: [
       ['birodalom', 60, 120, 400, 600, 'Ablak – kint a birodalmad'],
@@ -203,7 +203,7 @@ export const ALL_ERAS = [
     img: 'jelen', W: 1672, H: 941, focus: [48, 58], svg: 'jelen',
     text: 'A Szovjetunió felbomlása (1991) után a világ globalizálódott: internet, okostelefon, szabad utazás. Magyarország 1999-ben a NATO, 2004-ben az Európai Unió tagja lett. Ma a tudás egy kattintásnyira van – de meg kell tanulni szűrni.',
     facts: ['Globalizáció és digitális forradalom', 'Európai integráció: NATO (1999), EU (2004)', 'Demokrácia, jogállam, emberi jogok', 'Klímaváltozás, migráció – globális kihívások', 'Mesterséges intelligencia a tanulásban'],
-    hu: 'Az ablakból az Országház látszik – itt ülésezik a magyar Országgyűlés.',
+    hu: 'Magyarország 2004. május 1-jén lett az Európai Unió tagja. Az ablakból az Országház látszik – itt ülésezik a magyar Országgyűlés.',
     spots: [
       ['birodalom', 40, 95, 400, 605, 'Ablak – kint a birodalmad'],
       ['arena', 435, 150, 745, 385, 'Fali térkép – térképes kvízcsata'],
