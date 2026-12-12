@@ -37,7 +37,7 @@ function makeProj(lon0, lat0, R, cx, cy) {
 
 const BOUND_COL = { tav: '#d6332a', koz: '#1d4f91', elcs: '#2b8a3e' };
 
-export default function PaleoGlobe({ texUrl, overlay, today, layers, markers = [], polys = [], focus, focusZoom = 1, onPick, label }) {
+export default function PaleoGlobe({ texUrl, overlay, today, layers, markers = [], polys = [], lips = [], focus, focusZoom = 1, onPick, label }) {
   const wrap = useRef(null);
   const cv = useRef(null);
   const view = useRef({ lon: 15, lat: 25, zoom: 1 });
@@ -46,19 +46,28 @@ export default function PaleoGlobe({ texUrl, overlay, today, layers, markers = [
   const [size, setSize] = useState({ w: 640, h: 520 });
   const [, force] = useState(0);
   const [err, setErr] = useState(null);
+  const [tip, setTip] = useState(null); // kattintott vulkán neve
+  const [full, setFull] = useState(false);
   const hits = useRef([]);
   const drag = useRef(null);
   const pr = useRef({});
-  pr.current = { overlay, today, layers, markers, polys, size }; // a rajzoló mindig a legfrissebb adatot lássa
+  pr.current = { overlay, today, layers, markers, polys, lips, size }; // a rajzoló mindig a legfrissebb adatot lássa
 
   // méret követése
   useEffect(() => {
-    const ro = new ResizeObserver(([e]) => {
-      const w = Math.round(e.contentRect.width);
+    const fit = () => {
+      const el = wrap.current;
+      if (!el) return;
+      if (document.fullscreenElement === el) { setSize({ w: window.innerWidth, h: window.innerHeight }); return; }
+      const w = Math.round(el.getBoundingClientRect().width);
       setSize({ w, h: Math.round(Math.min(620, Math.max(340, w * 0.82))) });
-    });
+    };
+    const ro = new ResizeObserver(() => { if (!document.fullscreenElement) fit(); });
     ro.observe(wrap.current);
-    return () => ro.disconnect();
+    const fs = () => { setFull(document.fullscreenElement === wrap.current); setTimeout(fit, 50); };
+    document.addEventListener('fullscreenchange', fs);
+    window.addEventListener('resize', fit);
+    return () => { ro.disconnect(); document.removeEventListener('fullscreenchange', fs); window.removeEventListener('resize', fit); };
   }, []);
 
   // textúra
@@ -91,12 +100,12 @@ export default function PaleoGlobe({ texUrl, overlay, today, layers, markers = [
     return () => cancelAnimationFrame(anim.current);
   }, [focus?.[0], focus?.[1], focusZoom]);
 
-  useEffect(() => { draw(); }, [size, overlay, today, layers, markers, polys]);
+  useEffect(() => { draw(); }, [size, overlay, today, layers, markers, polys, lips]);
 
   function draw() {
     const c = cv.current;
     if (!c) return;
-    const { overlay, today, layers, markers, polys, size } = pr.current;
+    const { overlay, today, layers, markers, polys, lips, size } = pr.current;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
     const W = Math.round(size.w * dpr), H = Math.round(size.h * dpr);
     if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
@@ -154,6 +163,7 @@ export default function PaleoGlobe({ texUrl, overlay, today, layers, markers = [
     }
 
     const P = makeProj(lon0, lat0, R, cx, cy);
+    hits.current = [];
     const lw = dpr;
     const lines = (arr, style, width, dash) => {
       if (!arr) return;
@@ -217,7 +227,6 @@ export default function PaleoGlobe({ texUrl, overlay, today, layers, markers = [
       }
     }
     // forró pontok és a Hawaii–Emperor vonulat
-    hits.current = [];
     const dot = (lo, la, r, fill, stroke, text, id, opts = {}) => {
       const [x, y, vis] = P(lo, la);
       if (vis < 0.05) return;
@@ -235,6 +244,38 @@ export default function PaleoGlobe({ texUrl, overlay, today, layers, markers = [
       lines([today.chain.map(([lo, la]) => [lo, la])], 'rgba(160,40,20,.9)', 2.2, [6, 3]);
       today.chain.forEach(([lo, la, age, n], i) => dot(lo, la, 3.2, '#a0281a', null, i % 2 === 0 || i === 5 ? `${n} · ${age} M` : null, null, { size: 11 }));
       today.hotspots.forEach(([lo, la, n]) => dot(lo, la, 5, '#ff7a1a', '#fff', n, null, { size: 11 }));
+    }
+    // vulkánok: mai (holocén) vulkánok tektonikai helyzet szerint; régebbi korokban a nagy platóbazaltok
+    const tri = (x, y, r, fill) => {
+      ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x + r * 0.9, y + r * 0.6); ctx.lineTo(x - r * 0.9, y + r * 0.6); ctx.closePath();
+      ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 0.8 * lw; ctx.stroke();
+    };
+    const VT = { a: ['#e8590c', 'vulkáni ív (alábukás)'], r: ['#f2c12e', 'távolodó lemezszegély'], h: ['#9c36b5', 'lemezen belüli / forró pont'] };
+    if (layers.volc && today?.volc && overlay && overlay.t === 0) {
+      const r = (2.6 + Math.min(3, zoom)) * lw;
+      today.volc.forEach(([lo, la, t, n]) => {
+        const [x, y, v] = P(lo, la);
+        if (v < 0.05) return;
+        tri(x, y, r, VT[t][0]);
+        hits.current.push({ x, y, r: r + 3 * lw, tip: `🌋 ${n} – ${VT[t][1]}` });
+      });
+    }
+    if (layers.volc && lips?.length) {
+      lips.forEach(([lo, la, n, age, why]) => {
+        const [x, y, v] = P(lo, la);
+        if (v < 0.05) return;
+        ctx.beginPath(); ctx.arc(x, y, 16 * lw, 0, 7);
+        const gg = ctx.createRadialGradient(x, y, 0, x, y, 16 * lw);
+        gg.addColorStop(0, 'rgba(255,90,20,.75)'); gg.addColorStop(1, 'rgba(255,90,20,0)');
+        ctx.fillStyle = gg; ctx.fill();
+        tri(x, y, 8 * lw, '#c92a2a');
+        ctx.font = `700 ${12 * lw}px system-ui, sans-serif`; ctx.lineJoin = 'round';
+        ctx.lineWidth = 3.2 * lw; ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.fillStyle = '#7a1410';
+        const tx = `${n} (${age} M)`;
+        const busy = markers.some((m) => Math.abs(m.lon - lo) < 4 && Math.abs(m.lat - la) < 3);
+        if (!busy) { ctx.strokeText(tx, x + 11 * lw, y + 4 * lw); ctx.fillText(tx, x + 11 * lw, y + 4 * lw); }
+        hits.current.push({ x, y, r: 14 * lw, tip: `🌋 ${n}, kb. ${age} millió éve – ${why}` });
+      });
     }
     // Magyarország helye
     if (overlay?.hu && layers.hu && overlay.t <= 540) {
@@ -275,11 +316,13 @@ export default function PaleoGlobe({ texUrl, overlay, today, layers, markers = [
       const r = cv.current.getBoundingClientRect();
       const dpr = cv.current.width / r.width;
       const x = (e.clientX - r.left) * dpr, y = (e.clientY - r.top) * dpr;
-      const hit = hits.current.find((h) => Math.hypot(h.x - x, h.y - y) < h.r);
-      if (hit) onPick(hit.id);
+      const hit = [...hits.current].reverse().find((h) => Math.hypot(h.x - x, h.y - y) < h.r); // a felül lévő jelölő nyer
+      if (hit && hit.tip) setTip(hit.tip);
+      else if (hit) { setTip(null); onPick(hit.id); }
+      else setTip(null);
     }
   };
-  const zoomBy = (f) => { view.current.zoom = Math.max(0.8, Math.min(5, view.current.zoom * f)); draw(); force((n) => n + 1); };
+  const zoomBy = (f) => { view.current.zoom = Math.max(0.8, Math.min(9, view.current.zoom * f)); draw(); force((n) => n + 1); };
   useEffect(() => {
     const el = cv.current;
     const wheel = (e) => { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.12 : 1 / 1.12); };
@@ -288,16 +331,19 @@ export default function PaleoGlobe({ texUrl, overlay, today, layers, markers = [
   }, [size]);
 
   return (
-    <div className="pglobe" ref={wrap} style={{ height: size.h }}>
+    <div className={`pglobe${full ? ' pglobe-full' : ''}`} ref={wrap} style={{ height: full ? '100vh' : size.h }}>
       <canvas ref={cv} style={{ width: size.w, height: size.h }} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp}
         role="img" aria-label={label || 'Földtörténeti földgömb'} />
       <div className="pglobe-zoom">
         <button type="button" onClick={() => zoomBy(1.3)} aria-label="Nagyítás">+</button>
         <button type="button" onClick={() => zoomBy(1 / 1.3)} aria-label="Kicsinyítés">−</button>
         <button type="button" onClick={() => { view.current.zoom = 1; draw(); }} aria-label="Alaphelyzet" title="Alaphelyzet">⟲</button>
+        <button type="button" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : wrap.current.requestFullscreen?.())}
+          aria-label={full ? 'Kilépés a teljes képernyőből' : 'Teljes képernyő'} title={full ? 'Kilépés (Esc)' : 'Teljes képernyő'}>{full ? '✕' : '⛶'}</button>
       </div>
       {label && <div className="pglobe-label">{label}</div>}
       {err && <div className="pglobe-err">{err}</div>}
+      {tip && <div className="pglobe-tip" onClick={() => setTip(null)}>{tip} <span aria-hidden>✕</span></div>}
     </div>
   );
 }
