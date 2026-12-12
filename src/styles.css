@@ -1462,16 +1462,24 @@ h1, h2 { font-family: var(--serif); }
 .il-ai { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .il-art { margin: 10px 0 0; } .il-art img { max-width: 100%; border-radius: 10px; border: 1px solid #ddd; display: block; margin-bottom: 6px; }
 @media (max-width: 700px) { .il-grid { grid-template-columns: 1fr; } .il-title h3 { font-size: 1.3rem; } }
-/* képregény */
-.kr-title { text-align: center; color: #7a1f2b; margin: 4px 0 10px; }
-.kr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.kr-panel { border: 3px solid #222; border-radius: 6px; background: #fff; display: flex; flex-direction: column; min-height: 190px; }
-.kr-cap { background: #fff3c4; border-bottom: 2px solid #222; padding: 4px 8px; font-size: .88rem; }
-.kr-scene { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6px; color: #555; } .kr-ico { font-size: 3rem; }
-.kr-bubble { margin: 0 8px 8px; background: #fff; border: 2px solid #222; border-radius: 16px; padding: 5px 10px; position: relative; font-size: .92rem; }
-.kr-bubble::before { content: ''; position: absolute; top: -10px; left: 24px; border: 8px solid transparent; border-bottom-color: #222; }
+/* képregény – színes, tusrajzos történelmi képregény */
+.kr-page { background: #fffdf7; padding: 10px; }
+.kr-title { text-align: center; color: #7a1f2b; margin: 4px 0 10px; font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+.kr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.kr-panel { position: relative; border: 3px solid #111; background: #f3ead6; min-height: 260px; overflow: hidden; box-shadow: 2px 2px 0 #111; }
+.kr-wide { grid-column: 1 / -1; min-height: 300px; }
+.kr-art { position: absolute; inset: 0; }
+.kr-art img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.08); transform-origin: 40% 35%; }
+.kr-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #6b5a3a; text-align: center; }
+.kr-ico { font-size: 3rem; }
+.kr-cap { position: absolute; top: 6px; left: 6px; right: 6px; background: rgb(255 249 225 / .93); border: 2px solid #111; padding: 4px 8px; font: italic 700 .92rem/1.25 Georgia, 'Times New Roman', serif; color: #111; }
+.kr-bubble { position: absolute; bottom: 10px; max-width: 62%; background: #fff; border: 2.5px solid #111; border-radius: 50% / 42%; padding: 10px 16px; text-align: center; font: italic 700 .95rem/1.2 Georgia, 'Times New Roman', serif; color: #111; }
+.kr-bubble small { display: block; font-size: .72rem; font-style: normal; opacity: .7; }
+.kr-right { right: 10px; } .kr-left { left: 10px; }
+.kr-bubble::after { content: ''; position: absolute; top: -14px; border: 9px solid transparent; border-bottom: 14px solid #111; }
+.kr-right::after { right: 30%; } .kr-left::after { left: 30%; }
 .kr-lesson { margin-top: 10px; font-weight: 600; text-align: center; }
-@media (max-width: 600px) { .kr-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .kr-grid { grid-template-columns: 1fr; } .kr-bubble { max-width: 80%; } }
 /* órai jegyzet – vonalas lap */
 .jg-paper { background: repeating-linear-gradient(#fffef8 0 29px, #b9d3ea 29px 30px); border-left: 3px solid #e3a0a0; padding: 2px 16px 12px 44px; font-family: 'Patrick Hand', 'Segoe Print', 'Comic Neue', cursive; font-size: 1.15rem; line-height: 30px; color: #12305a; }
 .jg-paper p { margin: 0; } .jg-top { display: flex; justify-content: space-between; font-size: .95rem; line-height: 30px; }

@@ -30,22 +30,9 @@ const COLORS = ['#2e6db4', '#c0392b', '#c47a12', '#6b4fa3', '#2f8a5b'];
 
 // ---------- 1. Illusztrált vázlat (plakát) ----------
 export function Illusztralt({ d, meta, title, imgs = [] }) {
-  const [art, setArt] = useState(null);
-  const [busy, setBusy] = useState(false);
   const boxes = d.outline.slice(0, 4);
-  const pic = imgs[0];
-  const brief = () => [
-    `CÍM: ${title.toUpperCase()}`, meta.summary ? `ALCÍM: ${cut(meta.summary, 90)}` : '',
-    ...boxes.map((o, i) => `${i + 1}. ${o.h.toUpperCase()}\n${o.points.slice(0, 4).map((p) => `• ${shortPoint(p, 12)}`).join('\n')}`),
-    `${boxes.length + 1}. FONTOS SZEMÉLYEK ÉS FOGALMAK\n${[...d.people.slice(0, 4).map((p) => `${p.n} – ${cut(p.x, 50)}`), ...d.concepts.slice(0, 3).map((c) => `${c.t} – ${cut(c.x, 50)}`)].join('\n')}`,
-    meta.summary ? `ÖSSZEFOGLALÓ: ${cut(meta.summary, 180)}` : '',
-    `IDŐVONAL: ${d.dates.slice(0, 6).map((x) => `${x.when} – ${cut(x.e, 40)}`).join(' | ')}`,
-    `KIS RAJZOK FELIRATTAL: ${[...d.concepts.slice(0, 5).map((c) => c.t)].join(', ')}`,
-  ].filter(Boolean).join('\n\n');
-  const draw = async () => {
-    setBusy(true);
-    try { setArt(await askAI({ action: 'image', kind: 'poster', brief: brief() })); } catch (e) { toast(e.message, 'bad'); } finally { setBusy(false); }
-  };
+  const [ill, setIll] = useState(false);
+  const pic = imgs[0] || (ill ? { url: freeImage(`${meta.title || title}, ${boxes.map((o) => o.h).join(', ')}. Wide illustrated scene for a school history poster. ${COMIC_STYLE}`, 7, 768, 512), caption: '' } : null);
   return (
     <div className="il-wrap">
       <div className="il-poster">
@@ -74,57 +61,78 @@ export function Illusztralt({ d, meta, title, imgs = [] }) {
         <div className="il-strip">{d.concepts.slice(0, 6).map((c, i) => <div key={i}><span>{iconFor(`${c.t} ${c.x}`, i)}</span><small>{c.t}</small></div>)}</div>
       </div>
       <div className="il-ai no-print">
-        <button className="btn btn-primary" disabled={busy} onClick={draw}>{busy ? <><span className="spinner" /> Rajzolás (kb. fél perc)…</> : '🖌️ Rajzolt plakát generálása (MI)'}</button>
-        <small className="muted">A Gemini képmodellje kézzel rajzolt, színezett plakátot készít ugyanebből a vázlatból. A képen lévő szöveget mindig ellenőrizd! (fizetős Gemini-keret kell hozzá)</small>
-        {art?.url && <figure className="il-art"><img src={art.url} alt={`Illusztrált vázlat: ${title}`} /><a className="btn btn-sm" href={art.url} download target="_blank" rel="noreferrer">⬇ Kép letöltése</a></figure>}
+        {!imgs.length && !ill && <button className="btn" onClick={() => setIll(true)}>🖌️ Rajzolt illusztráció a plakátra (ingyenes)</button>}
+        <small className="muted">A kép a feltöltött anyagokból jön; ha nincs, egy ingyenes képgeneráló rajzol egyet. Nyomtatás / PDF gombbal menthető, Canvába PDF-ként importálható.</small>
       </div>
     </div>
   );
 }
 
 // ---------- 2. Képregény ----------
-export function Kepregeny({ d, title }) {
+// A kockák rajza ingyenes, kulcs nélküli képgenerálóval (Pollinations) készül, felirat nélkül;
+// a narrátorszöveget és a szövegbuborékokat a KorTér teszi rá – így a magyar szöveg mindig hibátlan.
+const COMIC_STYLE = 'colored European historical comic book panel, bold black ink outlines and pen hatching, hand-inked graphic novel art, flat watercolor colors over ink, adult characters with realistic proportions, mustached men, period-accurate clothing, weapons and architecture, cinematic composition, detailed background, no text, no letters, no words, no speech bubbles, no captions, no signature';
+export const freeImage = (prompt, seed, w = 768, h = 640) => `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt.slice(0, 900))}?width=${w}&height=${h}&seed=${seed}&nologo=true&model=flux`;
+
+function Panel({ p, i, go, onDone, era, cast }) {
+  const [st, setSt] = useState('wait'); // wait | load | ok | err
+  const [k, setK] = useState(0);
+  const src = go ? freeImage(`${p.scene}. ${cast}. ${era}. ${COMIC_STYLE}`, 1000 + i * 17 + k * 101) : null;
+  return (
+    <div className={`kr-panel kr-${i % 3 === 2 ? 'wide' : 'n'}`}>
+      <div className="kr-art">
+        {src && <img src={src} alt={p.scene} crossOrigin="anonymous" onLoad={() => { setSt('ok'); onDone(); }} onError={() => { setSt('err'); onDone(); }} onLoadStart={() => setSt('load')} />}
+        {st !== 'ok' && <div className="kr-ph">{st === 'err' ? <>⚠️ Nem jött kép <button className="btn btn-sm no-print" onClick={() => { setSt('wait'); setK(k + 1); }}>Újra</button></> : <><span className="kr-ico">{p.icon}</span>{go ? <small><span className="spinner" /> rajzolás…</small> : <small>sorra kerül…</small>}</>}</div>}
+      </div>
+      <div className="kr-cap">{p.caption}</div>
+      {p.says && <div className={`kr-bubble ${i % 2 ? 'kr-left' : 'kr-right'}`}>{p.who && <small>{p.who}:</small>} {p.says}</div>}
+    </div>
+  );
+}
+
+export function Kepregeny({ d, title, meta = {} }) {
   const [c, setC] = useState(null);
   const [n, setN] = useState(6);
   const [busy, setBusy] = useState('');
-  const [art, setArt] = useState(null);
-  const notes = [...d.outline.map((o) => `${o.h}: ${o.points.join('; ')}`), `Évszámok: ${d.dates.map((x) => `${x.when} ${x.e}`).join('; ')}`, `Személyek: ${d.people.map((p) => p.n).join(', ')}`, `Fogalmak: ${d.concepts.map((x) => x.t).join(', ')}`].join('\n');
+  const [done, setDone] = useState(0); // a képek egymás után töltődnek (az ingyenes generátor egyszerre egyet rajzol)
+  const era = meta.from != null ? `historical period around year ${meta.from < 0 ? `${-meta.from} BC` : meta.from}${meta.to && meta.to !== meta.from ? `–${meta.to}` : ''}` : '';
+  const notes = [...d.outline.map((o) => `${o.h}: ${o.points.join('; ')}`), `Évszámok: ${d.dates.map((x) => `${x.when} ${x.e}`).join('; ')}`, `Személyek: ${d.people.map((p) => p.n).join(', ')}`, `Fogalmak: ${d.concepts.map((x) => x.t).join(', ')}`,
+    '\nSTÍLUS: klasszikus magyar történelmi képregény (mint Zórád Ernő vagy Cs. Horváth Tibor képregényei): a narrátorszöveg lehet 1–2 tartalmas mondat konkrét helynevekkel, évszámokkal és nevekkel; a szövegbuborék élő, korhű, időnként ironikus.',
+    'FONTOS: a „scene” mezőt ANGOLUL írd, részletesen (helyszín, napszak, szereplők ruhája, fegyverei, mozdulatai, a kép kompozíciója), mert egy képgenerátor rajzolja meg; a characters „look” mezőjét is angolul. Minden más mező magyarul.'].join('\n');
   const make = async () => {
-    setBusy('A Mentor megírja a képregény forgatókönyvét…'); setArt(null);
+    setBusy('A Mentor megírja a képregény forgatókönyvét…'); setDone(0);
     try { setC(await askAI({ action: 'comic', title, notes, panels: n })); } catch (e) { toast(e.message, 'bad'); } finally { setBusy(''); }
   };
-  const draw = async () => {
-    setBusy('A képregény megrajzolása (kb. fél perc)…');
-    const brief = [`CÍM: ${c.title}`, `SZEREPLŐK: ${c.characters.map((x) => `${x.name} (${x.look})`).join('; ')}`,
-      ...c.panels.map((p, i) => `${i + 1}. KOCKA – kép: ${p.scene}\nNarrátor: „${p.caption}”\n${p.who}: „${p.says}”`)].join('\n\n');
-    try { setArt(await askAI({ action: 'image', kind: 'comic', panels: c.panels.length, brief })); } catch (e) { toast(e.message, 'bad'); } finally { setBusy(''); }
+  const cast = c ? c.characters.map((x) => `${x.name}: ${x.look}`).join('; ') : '';
+  const save = async () => {
+    const el = document.getElementById('kr-page'); if (!el) return;
+    setBusy('Kép készítése…');
+    try {
+      const { toPng } = await import('html-to-image');
+      const url = await toPng(el, { pixelRatio: 2, backgroundColor: '#fffdf7', cacheBust: false });
+      const a = document.createElement('a'); a.href = url; a.download = `Kepregeny - ${title}.png`; a.click();
+    } catch { toast('A kép mentése nem sikerült – használd a Nyomtatás / PDF gombot.', 'bad'); } finally { setBusy(''); }
   };
   return (
     <div>
       <div className="row gap wrap center-v no-print mb">
         <b>Kockák:</b>
         <div className="seg">{[4, 6, 8].map((k) => <button key={k} className={n === k ? 'on' : ''} onClick={() => setN(k)}>{k}</button>)}</div>
-        <button className="btn btn-primary" disabled={!!busy} onClick={make}>{c ? '🔄 Új képregény' : '💬 Képregény generálása'}</button>
-        {c && <button className="btn" disabled={!!busy} onClick={draw}>🖌️ Megrajzolás képként (MI)</button>}
+        <button className="btn btn-primary" disabled={!!busy} onClick={make}>{c ? '🔄 Új képregény' : '💬 Színes képregény készítése'}</button>
+        {c && <button className="btn" disabled={!!busy || done < c.panels.length} onClick={save}>⬇ Mentés képként (PNG)</button>}
       </div>
       {busy && <div className="notice no-print"><span className="spinner" /> {busy}</div>}
-      {!c && !busy && <p className="muted">A fejezet vázlatából {n} kockás, korhű képregény készül: narrátorszöveg, szövegbuborékok, minden kockában egy megjegyzendő évszám, fogalom vagy név. Utána kérésre képként is megrajzolható.</p>}
+      {!c && !busy && <p className="muted">A fejezetből {n} kockás, színes, kézzel rajzolt hatású történelmi képregény készül: a forgatókönyvet a Mentor írja, a kockákat egy ingyenes képgeneráló rajzolja meg (felirat nélkül), a narrátorszöveget és a szövegbuborékokat a KorTér teszi rá. A rajzolás kockánként 10–30 másodperc.</p>}
       {c && (
-        <>
+        <div id="kr-page" className="kr-page">
           <h3 className="kr-title">{c.title}</h3>
           <div className="kr-grid">
-            {c.panels.map((p, i) => (
-              <div key={i} className="kr-panel">
-                <div className="kr-cap"><b>{i + 1}.</b> {p.caption}</div>
-                <div className="kr-scene"><span className="kr-ico">{p.icon}</span><small>{p.scene}</small></div>
-                <div className="kr-bubble"><b>{p.who}:</b> „{p.says}”</div>
-              </div>
-            ))}
+            {c.panels.map((p, i) => <Panel key={`${c.title}-${i}`} p={p} i={i} go={i <= done} onDone={() => setDone((x) => Math.max(x, i + 1))} era={era} cast={cast} />)}
           </div>
           {c.lesson && <p className="kr-lesson">💡 {c.lesson}</p>}
-        </>
+        </div>
       )}
-      {art?.url && <figure className="il-art"><img src={art.url} alt={`Képregény: ${title}`} /><a className="btn btn-sm no-print" href={art.url} download target="_blank" rel="noreferrer">⬇ Kép letöltése</a></figure>}
+      {c && <p className="small muted no-print mt-s">A képeket az ingyenes Pollinations generátor rajzolja; ha egy kocka nem sikerül, az „Újra” gombbal új változatot kérhetsz. A rajzokon néha előfordulhat korhűtlen részlet – órán érdemes rákérdezni: „Mi nem stimmel a képen?”</p>}
     </div>
   );
 }
