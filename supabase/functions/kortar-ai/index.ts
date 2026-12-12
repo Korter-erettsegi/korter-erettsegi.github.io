@@ -1,6 +1,7 @@
 // KorTér MI-függvény (Supabase Edge Function, Deno)
 // - explain: a „Mentor" asszisztens fogalmat magyaráz (diák vagy tanár hívhatja)
 // - quiz:    kvízkérdések készítése egy tananyagból vagy beillesztett szövegből (csak tanár)
+// - comic / image: képregény-forgatókönyv és rajzolt plakát / képregény (Gemini képmodell)
 //
 // Titkos beállítás (Edge Functions → Secrets): GEMINI_API_KEY, opcionálisan GEMINI_MODEL
 // A SUPABASE_URL és a SUPABASE_SERVICE_ROLE_KEY a Supabase-ben magától elérhető.
@@ -599,6 +600,80 @@ A felelet beszédfelismeréssel készült leirat lehet: a helyesírási és köz
   return result;
 }
 
+// ---------- Illusztrált vázlat és képregény ----------
+const COMIC_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    title: { type: 'STRING' },
+    characters: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: { type: 'STRING' }, look: { type: 'STRING' } }, required: ['name', 'look'] } },
+    panels: { type: 'ARRAY', items: { type: 'OBJECT', properties: { scene: { type: 'STRING' }, caption: { type: 'STRING' }, who: { type: 'STRING' }, says: { type: 'STRING' }, icon: { type: 'STRING' } }, required: ['scene', 'caption', 'who', 'says', 'icon'] } },
+    lesson: { type: 'STRING' },
+  },
+  required: ['title', 'characters', 'panels', 'lesson'],
+};
+
+async function comic(body: any) {
+  const n = Math.max(4, Math.min(8, Number(body.panels) || 6));
+  const topic = String(body.title || '').slice(0, 200);
+  const notes = String(body.notes || '').slice(0, 8000);
+  const system = `Magyar történelemtanár és képregényíró vagy. Egy érettségi témát ${n} kockás, tanulságos, korhű képregényben mondasz el 14–19 éveseknek.
+- Csak a megadott vázlat tényeit használd (évszám, név, fogalom), ne találj ki adatot. Minden kockában legyen legalább egy megjegyzendő elem (évszám, fogalom vagy név).
+- characters: 2–4 visszatérő szereplő (valódi történelmi személyek vagy névtelen korabeli alakok), look: rövid külső leírás a rajzolónak.
+- panels: scene: mit lát a néző (helyszín, szereplők, mozdulat) – a rajzolónak; caption: narrátor-szöveg a kocka tetején (max. 110 karakter);
+  who: ki beszél; says: a szövegbuborék (max. 90 karakter, élő, de korhű); icon: egyetlen emoji, ami a kockát jelképezi.
+- lesson: egy mondat, a képregény tanulsága / összefoglalója.`;
+  const out = parseLoose(await gemini(system, [{ role: 'user', parts: [{ text: `TÉMA: ${topic}\n\nVÁZLAT:\n${notes}\n\nKészítsd el a képregényt.` }] }], { json: COMIC_SCHEMA, temperature: 0.8, maxTokens: 5000 }));
+  return {
+    title: String(out.title || topic), lesson: String(out.lesson || ''),
+    characters: (out.characters || []).slice(0, 4),
+    panels: (out.panels || []).filter((p: any) => p?.scene).slice(0, n).map((p: any) => ({ scene: String(p.scene), caption: String(p.caption || ''), who: String(p.who || ''), says: String(p.says || ''), icon: String(p.icon || '📜').slice(0, 4) })),
+  };
+}
+
+// Kép generálása (rajzolt plakát, képregény) – a Gemini képmodelljével; a kész kép a tárhelyre kerül
+const IMAGE_MODELS = [Deno.env.get('GEMINI_IMAGE_MODEL'), 'gemini-3-pro-image-preview', 'gemini-2.5-flash-image', 'gemini-2.5-flash-image-preview']
+  .filter((m, i, a): m is string => Boolean(m) && a.indexOf(m) === i);
+async function makeImage(body: any, who: { kind: string; id: string }) {
+  if (!GEMINI_KEY) throw new Error('A GEMINI_API_KEY nincs beállítva.');
+  const kind = body.kind === 'comic' ? 'comic' : 'poster';
+  const brief = String(body.brief || '').slice(0, 6000);
+  if (brief.length < 40) throw new Error('Túl rövid a leírás.');
+  const prompt = kind === 'poster'
+    ? `Készíts egy álló (3:4) oktatási sketchnote-plakátot magyar középiskolásoknak, kézzel rajzolt, akvarellel színezett stílusban, világos papír háttérrel.
+Felépítés: felül nagy, sötétkék, NAGYBETŰS cím és alcím; alatta 4–5 színes keretes, számozott doboz rövid pontokkal; egy dobozban kis térkép vagy ábra; egy „Fontos személyek és fogalmak” doboz; egy „Összefoglaló” doboz; alul vízszintes idővonal az évszámokkal; a szélen és alul kis, korhű rajzok felirattal.
+A plakáton MINDEN felirat magyar nyelvű, helyes magyar helyesírással és ékezetekkel; csak az alábbi szövegeket használd, ne találj ki új adatot:
+${brief}`
+    : `Rajzolj egy ${Number(body.panels) || 6} kockás képregényt (2 oszlop, rácsban, álló formátum) magyar középiskolásoknak, korhű, tiszta vonalas, színes képregény-stílusban.
+Minden kocka tetején kis narrátor-doboz, a szereplőknél szövegbuborék. A szövegek magyarul, helyes helyesírással és ékezetekkel, pontosan így:
+${brief}`;
+  let lastErr = '';
+  for (const model of IMAGE_MODELS) {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_KEY },
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseModalities: ['IMAGE', 'TEXT'], imageConfig: { aspectRatio: '3:4' } } }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      lastErr = data?.error?.message || res.statusText;
+      console.error('Képmodell hiba', model, res.status, lastErr);
+      if (res.status === 404 || /not found|not supported|no longer/i.test(lastErr)) continue;
+      if (res.status === 429 || /quota|billing|free tier/i.test(lastErr)) throw new Error('A képgeneráláshoz a Gemini-kulcson fizetős (számlázott) keret kell, vagy elfogyott a mai keret. A vázlat kép nélkül is kész.');
+      throw new Error(`Képgenerálási hiba: ${lastErr}`);
+    }
+    const part = (data?.candidates?.[0]?.content?.parts || []).find((p: any) => p.inlineData || p.inline_data);
+    const inl = part?.inlineData || part?.inline_data;
+    if (!inl?.data) { lastErr = 'nem jött kép'; continue; }
+    const bytes = Uint8Array.from(atob(inl.data), (c) => c.charCodeAt(0));
+    const mime = inl.mimeType || inl.mime_type || 'image/png';
+    const path = `generalt/${who.kind}-${who.id}/${Date.now()}-${kind}.${mime.includes('jpeg') ? 'jpg' : 'png'}`;
+    const { error } = await admin.storage.from('tananyag').upload(path, bytes, { contentType: mime, upsert: false });
+    if (error) throw new Error(error.message);
+    return { url: publicUrl(path), path, model };
+  }
+  throw new Error(`Képgenerálás most nem elérhető (${lastErr || 'nincs képmodell'}).`);
+}
+
 // ---------- Belépési pont ----------
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
@@ -622,6 +697,12 @@ Deno.serve(async (req) => {
     }
     const { data: ok } = await admin.rpc('ai_bump', { p_who: `${who.kind}:${who.id}`, p_limit: LIMITS[who.kind] });
     if (ok === false) return fail('Mára elérted az MI-kérdések napi keretét. Holnap újra kérdezhetsz!', 429);
+    if (body.action === 'image') {
+      const { data: okImg } = await admin.rpc('ai_bump', { p_who: `img:${who.kind}:${who.id}`, p_limit: who.kind === 'teacher' ? 40 : 4 });
+      if (okImg === false) return fail('Mára elfogyott a képgenerálási keret (diákoknak 4, tanárnak 40 kép naponta).', 429);
+      return json(await makeImage(body, who));
+    }
+    if (body.action === 'comic') return json(await comic(body));
     if (body.action === 'explain') return json(await explain(body));
     if (body.action === 'quiz') return json(await quiz(body));
     if (body.action === 'source_questions') return json(await sourceQuestions(body));

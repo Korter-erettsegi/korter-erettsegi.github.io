@@ -8,8 +8,13 @@ import { askAI } from '../ai.js';
 import { toast } from '../hero.jsx';
 import { publicUrl } from '../upload.js';
 import { kindOf, sourcesFor } from '../sourceKinds.js';
+import { buildClassic, makeClassicPptx, parchment } from '../classicDeck.js';
+import { requirements, filterChapter } from '../kovetelmeny.js';
+import { loadLexika } from '../data.js';
+import { lessonPool } from '../lessonPool.js';
 
 const THEMES = {
+  klasszikus: { name: 'Érettségi vázlat (pergamen, a te stílusod)', bg: 'F3E1A6', head: '7B2A1C', accent: 'D9B45A', text: '1A1A1A', soft: 'FFF7DC' },
   korter: { name: 'KorTér (zöld–arany)', bg: 'F6EFDC', head: '1F3A33', accent: 'C9A04A', text: '2B2116', soft: 'EDE3C8' },
   pergamen: { name: 'Pergamen (barna)', bg: 'F4ECD8', head: '5A3B1E', accent: 'A8742C', text: '2E2114', soft: 'E8DCBF' },
   modern: { name: 'Modern (kék)', bg: 'FFFFFF', head: '1E3A5F', accent: '2F80ED', text: '1C2430', soft: 'E8EFF8' },
@@ -135,10 +140,13 @@ export default function Slides() {
   const [oral, setOral] = useState('');
   const [data, setData] = useState(null);
   const [busy, setBusy] = useState('');
-  const [theme, setTheme] = useState('korter');
-  const [opt, setOpt] = useState({ causes: true, dates: true, people: true, places: false, concepts: true, quiz: true, quizN: 3, images: true, sources: true, srcN: 4 });
+  const [theme, setTheme] = useState('klasszikus');
+  const [lex, setLex] = useState(null);
+  useEffect(() => { loadLexika().then(setLex).catch(() => setLex([])); }, []);
+  const [opt, setOpt] = useState({ all: true, level: 'emelt', causes: true, dates: true, people: true, places: true, concepts: true, quiz: true, quizN: 3, images: true, sources: true, srcN: 4 });
   const [imgs, setImgs] = useState([]);
   const [srcs, setSrcs] = useState([]);
+  const [pool, setPool] = useState(null);
   const [help, setHelp] = useState(false);
 
   useEffect(() => {
@@ -162,17 +170,53 @@ export default function Slides() {
     try { setData(await askAI({ action: 'chapter', material_id: mat, idx: Number(i) })); } catch (e) { toast(e.message, 'bad'); } finally { setBusy(''); }
   };
 
+  // csak az érettségi követelményekben szereplő elemek (közép / közép + emelt)
+  const chF = useMemo(() => {
+    if (!data || !dg) return data;
+    if (opt.level === 'mind' || !lex?.length) return data;
+    const meta = dg.chapters?.[Number(chi)] || {};
+    return filterChapter(data, requirements(lex, { from: meta.from, to: meta.to, level: opt.level, subject: mats.find((m) => m.id === mat)?.subject || 'tortenelem' }));
+  }, [data, dg, chi, lex, opt.level, mats, mat]);
+  // egy tanórához: minden feltöltött anyag (diasorok képei, képi/ábrás/szöveges források) a témához rangsorolva
+  useEffect(() => {
+    setPool(null);
+    if (!chF || !dg || chi === '') return;
+    let off = false;
+    lessonPool({ ch: chF, meta: dg.chapters?.[Number(chi)] || {}, matId: mat }).then((p) => { if (!off) setPool(p); }, () => {});
+    return () => { off = true; };
+  }, [chF, dg, chi, mat]);
+  const useImgs = useMemo(() => (opt.all && pool ? [...imgs, ...pool.imgs.map((i) => ({ url: i.url, caption: '' }))].slice(0, 14) : imgs), [opt.all, pool, imgs]);
+  const useSrcs = useMemo(() => (opt.all && pool ? pool.srcs : srcs), [opt.all, pool, srcs]);
   const slides = useMemo(() => {
-    if (src === 'fejezet' && data && dg) return fromChapter(data, dg.chapters?.[Number(chi)] || {}, mats.find((m) => m.id === mat)?.title || '', { ...opt, imgs, srcs });
+    if (src === 'fejezet' && chF && dg) return fromChapter(chF, dg.chapters?.[Number(chi)] || {}, mats.find((m) => m.id === mat)?.title || '', { ...opt, imgs: useImgs, srcs: useSrcs });
     if (src === 'tetel' && oral) { const t = orals.find((x) => x.id === oral); return t ? fromOral(t, opt) : null; }
     return null;
-  }, [src, data, dg, chi, mat, mats, oral, orals, opt, imgs, srcs]);
+  }, [src, chF, dg, chi, mat, mats, oral, orals, opt, useImgs, useSrcs]);
+
+  // a forrásokból a diákhoz: kép (kép/ábra) vagy idézet + forrásmegjelölés
+  const srcModels = useMemo(() => {
+    const n = opt.sources ? opt.srcN : 0;
+    // tanórához: fele kép / ábra, fele szöveges forrás – a legjobban illők
+    const vis = useSrcs.filter((x) => kindOf(x) !== 'szoveg'); const txt = useSrcs.filter((x) => kindOf(x) === 'szoveg');
+    const nv = Math.min(vis.length, Math.ceil(n / 2)); const pick = [...vis.slice(0, nv), ...txt.slice(0, n - nv)];
+    if (pick.length < n) pick.push(...vis.slice(nv, nv + n - pick.length));
+    return pick.map((x) => {
+    const lines = String(x.body || '').split('\n').map((l) => l.trim()).filter(Boolean);
+    const cite = lines.filter((l) => /^\(.*\)$/.test(l)).pop() || '';
+    const text = lines.filter((l) => l !== cite).join('\n');
+    return { title: x.title, text: text.length > 1400 ? `${text.slice(0, 1390)} […]` : text, cite, url: x.images?.[0] ? publicUrl(x.images[0].path) : null, notes: (x.questions || []).map((q) => `${q.q} (${q.points || 1} p)`).join('\n') };
+  }); }, [useSrcs, opt.sources, opt.srcN]);
+  const classic = useMemo(() => {
+    if (theme !== 'klasszikus' || src !== 'fejezet' || !chF || !dg) return null;
+    return buildClassic({ ch: chF, meta: dg.chapters?.[Number(chi)] || {}, matTitle: mats.find((m) => m.id === mat)?.title || '', imgs: opt.images ? useImgs : [], srcs: srcModels, opt });
+  }, [theme, src, chF, dg, chi, mats, mat, useImgs, srcModels, opt]);
 
   const download = async () => {
     setBusy('PowerPoint fájl készül…');
     try {
       const name = (slides[0]?.title || 'KorTer').replace(/[^\p{L}\p{N} ._-]+/gu, '').trim().slice(0, 60) || 'KorTer';
-      await makePptx(slides, THEMES[theme], `${name}.pptx`);
+      if (classic) await makeClassicPptx(classic, `${name}.pptx`, chF);
+      else await makePptx(slides, THEMES[theme], `${name}.pptx`);
       toast('Letöltve! Most töltsd fel Canvába.', 'ok'); setHelp(true);
     } catch (e) { toast(e.message, 'bad'); } finally { setBusy(''); }
   };
@@ -210,13 +254,25 @@ export default function Slides() {
         {src === 'tetel' && !orals.length && <p className="small muted mt-s">Még nincs kidolgozott szóbeli tétel – a Szóbeli oldalon tudod elkészíteni őket.</p>}
         {busy && <div className="notice mt"><span className="spinner" /> {busy}</div>}
 
+        {src === 'fejezet' && (
+          <div className="row gap wrap mt center-v">
+            <b>Szint:</b>
+            <select className="input input-sm" value={opt.level} onChange={(e) => setOpt({ ...opt, level: e.target.value })}>
+              <option value="emelt">Közép + emelt szint követelményei</option>
+              <option value="kozep">Csak középszint</option>
+              <option value="mind">Minden (szűrés nélkül)</option>
+            </select>
+            {opt.level !== 'mind' && chF?.terms && <small className="muted">{chF.concepts.length} fogalom · {chF.people.length} név · {chF.dates.length} évszám · {chF.places.length} helyszín a követelményekből</small>}
+          </div>
+        )}
         <div className="row gap wrap mt center-v">
           <b>Mi kerüljön bele?</b>
           {src === 'fejezet' && chk('causes', 'ok–okozat')}
           {chk('dates', 'évszámok')}{chk('people', 'személyek')}{chk('places', 'helyszínek')}{chk('concepts', 'fogalmak')}
-          {src === 'fejezet' && imgs.length > 0 && chk('images', `képek a tananyagból (${imgs.length})`)}
-          {src === 'fejezet' && srcs.length > 0 && chk('sources', `források a témához (${srcs.length} közül)`)}
-          {src === 'fejezet' && opt.sources && srcs.length > 0 && <select className="input input-sm" value={opt.srcN} onChange={(e) => setOpt({ ...opt, srcN: Number(e.target.value) })}>{[2, 4, 6, 8].map((n) => <option key={n} value={n}>{n} forrás</option>)}</select>}
+          {src === 'fejezet' && chk('all', `minden feltöltött anyagból${pool ? ` (${pool.imgs.length} kép, ${pool.srcs.length} forrás illik a témához)` : ' (keresés…)'}`)}
+          {src === 'fejezet' && useImgs.length > 0 && chk('images', `képek (${useImgs.length})`)}
+          {src === 'fejezet' && useSrcs.length > 0 && chk('sources', `források a témához (${useSrcs.length} közül)`)}
+          {src === 'fejezet' && opt.sources && useSrcs.length > 0 && <select className="input input-sm" value={opt.srcN} onChange={(e) => setOpt({ ...opt, srcN: Number(e.target.value) })}>{[2, 4, 6, 8].map((n) => <option key={n} value={n}>{n} forrás</option>)}</select>}
           {src === 'fejezet' && chk('quiz', 'kvízdiák')}
           {src === 'fejezet' && opt.quiz && <select className="input input-sm" value={opt.quizN} onChange={(e) => setOpt({ ...opt, quizN: Number(e.target.value) })}>{[2, 3, 5, 8].map((n) => <option key={n} value={n}>{n} kérdés</option>)}</select>}
         </div>
@@ -230,7 +286,20 @@ export default function Slides() {
         </div>
       </section>
 
-      {slides && (
+      {classic && (
+        <section className="mt">
+          <div className="row space wrap center-v mb">
+            <h2 className="m0">{classic.length} dia · érettségi vázlat</h2>
+            <div className="row gap wrap">
+              <button className="btn btn-primary btn-lg" disabled={!!busy} onClick={download}>⬇ PowerPoint letöltése</button>
+              <button className="btn btn-lg" onClick={() => setHelp(true)}>🎨 Megnyitás Canvában?</button>
+            </div>
+          </div>
+          <div className="sl-grid">{classic.map((d, i) => <ClassicThumb key={i} d={d} />)}</div>
+          <p className="small muted mt-s">Csak a lényeg kerül bele: a vázlat kulcsszavai (❖ → -), a fontos fogalmak, nevek, évszámok félkövéren, képek és ábrák aláírással, idézetek forrásmegjelöléssel, a végén „érettségi minimum”. A forrásokhoz tartozó kérdések az előadói jegyzetben vannak.</p>
+        </section>
+      )}
+      {slides && !classic && (
         <section className="mt">
           <div className="row space wrap center-v mb">
             <h2 className="m0">{slides.length} dia</h2>
@@ -279,6 +348,26 @@ export default function Slides() {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function ClassicThumb({ d }) {
+  const bg = { backgroundImage: `url(${parchment()})`, backgroundSize: 'cover' };
+  if (d.type === 'cover') return (
+    <div className="sl-slide cl" style={bg}><div className="cl-head small">{cut(d.kicker, 60)}</div>
+      <div className="cl-cover">{d.title}</div>{d.img && <img className="cl-img" src={d.img.url} alt="" />}</div>);
+  return (
+    <div className="sl-slide cl" style={bg}>
+      <div className="cl-head">{cut(d.head, 40)}{d.counter ? ` – ${d.counter}` : ''}</div>
+      <div className="cl-body">
+        {d.type === 'outline' && <>{d.lines.slice(0, 7).map((l, i) => <div key={i} className={`cl-l${l.lvl}`}>{l.lvl === 1 ? '❖ ' : l.lvl === 2 ? '➔ ' : '- '}{cut(l.text, 60)}</div>)}{d.img && <img className="cl-img" src={d.img.url} alt="" />}</>}
+        {d.type === 'quote' && <><div className="cl-l1">❖ {cut(d.lead, 50)}</div><div className="cl-quote">{cut(d.text, 260)}<i> {d.cite}</i></div></>}
+        {d.type === 'table' && <><div className="cl-l1">❖ {d.lead}</div>{d.rows.slice(0, 4).map((r, i) => <div key={i} className="cl-l3">{cut(r[0], 30)} → {cut(r[1], 40)}</div>)}</>}
+        {d.type === 'gallery' && <div className="cl-gal">{d.imgs.map((im, i) => <img key={i} src={im.url} alt="" />)}</div>}
+        {d.type === 'minimum' && <><div className="cl-l1">❖ Érettségi minimum</div><div className="cl-l3"><b>{d.dates.map((x) => x.when).join(', ')}</b></div><div className="cl-l3">{d.people.map((x) => x.n).join(', ')}</div><div className="cl-l3"><i>{d.concepts.map((x) => x.t).join(', ')}</i></div></>}
+        {d.type === 'quiz' && <div className="cl-l1">❖ {cut(d.q, 90)}</div>}
+      </div>
     </div>
   );
 }

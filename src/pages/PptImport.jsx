@@ -18,6 +18,7 @@ const NS = {
   rel: 'http://schemas.openxmlformats.org/package/2006/relationships',
 };
 const ERA_OF = (y) => (y == null ? null : y < 476 ? '1. Az ókor' : y < 1492 ? '2. A középkor' : y < 1789 ? '3. A kora újkor' : y < 1914 ? '4. Az újkor' : y < 1945 ? '5. A világháborúk kora' : y < 1991 ? '6. A hidegháború kora' : '7. A jelenkor');
+export const ERA_YEARS = { '1. Az ókor': [-3000, 476], '2. A középkor': [476, 1492], '3. A kora újkor': [1492, 1789], '4. Az újkor': [1789, 1914], '5. A világháborúk kora': [1914, 1945], '6. A hidegháború kora': [1945, 1991], '7. A jelenkor': [1991, 2025] };
 export const ERAS = ['1. Az ókor', '2. A középkor', '3. A kora újkor', '4. Az újkor', '5. A világháborúk kora', '6. A hidegháború kora', '7. A jelenkor'];
 const MAXB = 48 * 1024 * 1024;
 // letölthető másolat: a nagy képeket 1280 px-re kicsinyítjük és JPG-be tesszük (az átlátszó PNG marad PNG),
@@ -267,11 +268,19 @@ export default function PptImport() {
     let nMat = 0; let nSrc = 0; let nImg = 0; let bytes = 0;
     try {
       for (let di = 0; di < decks.length; di += 1) {
+        if (decks[di].saved) continue;
+        try {
         const d = { ...decks[di] };
         setBusy(`${d.name}: megnyitás…`);
         d.zip = d.pkgZip || await d.JSZip.loadAsync(await d.data());
         setBusy(`${d.name}: tananyag mentése…`);
-        const { data: mat, error: e1 } = await supabase.from('materials').insert({ title: d.name, subject: d.subject || subject, topic: d.era || null, level: 'kozos', summary: `PowerPoint-diasor, ${d.slides.length} dia${dl ? ' – letölthető' : ''}`, body: d.body, status: dl ? 'published' : 'draft', link: dl && where === 'drive' && /^https?:\/\//.test(drive.trim()) ? drive.trim() : null, folder: d.era ? `Diasorok – ${d.era.replace(/^\d+\.\s*/, '')}` : 'Diasorok' }).select('id').single();
+        // ha egy korábbi, félbeszakadt mentésből már van ilyen diasor, azt használjuk (nem lesz kétszer)
+        const { data: prev } = await supabase.from('materials').select('id,material_files(id),sources(id)').eq('title', d.name).like('folder', 'Diasorok%');
+        const full = (prev || []).find((x) => x.material_files?.length || x.sources?.length);
+        if (full) { addLog(`↷ ${d.name}: már fent van, kihagyom`); decks[di].saved = true; continue; }
+        const empty = (prev || [])[0]; // félbeszakadt mentés üres maradéka: újrahasznosítjuk
+        const row = { title: d.name, subject: d.subject || subject, topic: d.era || null, level: 'kozos', summary: `PowerPoint-diasor, ${d.slides.length} dia${dl ? ' – letölthető' : ''}`, body: d.body, status: dl ? 'published' : 'draft', link: dl && where === 'drive' && /^https?:\/\//.test(drive.trim()) ? drive.trim() : null, folder: d.era ? `Diasorok – ${d.era.replace(/^\d+\.\s*/, '')}` : 'Diasorok' };
+        const { data: mat, error: e1 } = empty ? await supabase.from('materials').update(row).eq('id', empty.id).select('id').single() : await supabase.from('materials').insert(row).select('id').single();
         if (e1) throw e1; nMat += 1;
         const folder = `diasor/${mat.id.slice(0, 8)}-${safeName(d.name).replace(/\.[^.]*$/, '')}`;
         // a letölthető diasor (ha túl nagy, tömörített képekkel)
@@ -303,13 +312,17 @@ export default function PptImport() {
         const rows = d.items.filter((it) => it.kind !== 'ki').map((it) => {
           const img = it.media ? used.get(it.media) : null;
           if (it.media && !img) return null;
-          return { title: it.title.slice(0, 200), topic: ERA_OF(it.year_from), level: 'kozep',
+          const yf = it.year_from ?? ERA_YEARS[d.era]?.[0] ?? null; const yt = it.year_from != null ? it.year_to : (ERA_YEARS[d.era]?.[1] ?? null);
+          return { title: it.title.slice(0, 200), topic: ERA_OF(it.year_from) || d.era || null, level: 'kozep',
             intro: `${{ kep: 'Képi forrás', abra: 'Ábra / diagram', szoveg: 'Szöveges forrás' }[it.kind]} · ${d.name}, ${it.slide}. dia`, body: it.caption, images: img ? [{ path: img.path, name: img.name, mime: img.mime, caption: '' }] : [],
-            questions: Q[it.kind], published: pub, subject: d.subject || subject, year_from: it.year_from, year_to: it.year_to, scope: null, origin: `Saját diasor: ${d.name}`, material_id: mat.id };
+            questions: Q[it.kind], published: pub, subject: d.subject || subject, year_from: yf, year_to: yt, scope: null, origin: `Saját diasor: ${d.name}`, material_id: mat.id };
         }).filter(Boolean);
         for (let i = 0; i < rows.length; i += 80) { const { error } = await supabase.from('sources').insert(rows.slice(i, i + 80)); if (error) throw error; nSrc += rows.slice(i, i + 80).length; }
         d.zip = null;
         setDecks((ds) => ds.map((x, i) => (i === di ? { ...x, saved: true } : x)));
+        decks[di].saved = true;
+        addLog(`💾 ${d.name}: elmentve`);
+        } catch (e) { addLog(`✖ ${decks[di].name}: mentési hiba – ${e.message}`, true); }
       }
       setDone({ nMat, nSrc, nImg, mb: Math.round(bytes / 1048576) }); toast('Kész!', 'ok');
     } catch (e) { toast(e.message, 'bad'); } finally { setBusy(''); }
@@ -336,17 +349,14 @@ export default function PptImport() {
         {busy && <div className="notice mt"><span className="spinner" /> {busy}</div>}
         {logs.length > 0 && <div className="ppt-log mt">{logs.map((l, i) => <div key={i} className={l.bad ? 'bad' : ''}>{l.t}</div>)}</div>}
       </section>
-      <section className="panel mt ppt-tool">
-        <h3 className="m0">🖥️ KorTér Gyűjtő – telepíthető program (Windows)</h3>
-        <p className="small">Nagy anyaghoz (akár több GB): megadod a mappát az almappáival, a program végigmegy az összes .pptx-en, kigyűjti a forrásokat, képeket, ábrákat, korszakokra bontja, és korszakonként egy <b>KorTer_csomag_….zip</b>-et készít (plusz egy áttekintő HTML-t). A csomagokat itt a „📦 KorTér-csomag” gombbal töltöd fel.</p>
-        <div className="row gap wrap"><a className="btn btn-primary" href="https://github.com/Korter-erettsegi/korter-erettsegi.github.io/releases/latest/download/KorTerGyujto.exe">⬇ KorTér Gyűjtő letöltése (.exe)</a>
-          <a className="btn" href="https://github.com/Korter-erettsegi/korter-erettsegi.github.io/releases/latest" target="_blank" rel="noreferrer">Kiadási oldal</a></div>
-        <p className="small muted">Első indításkor a Windows figyelmeztethet („A Windows megvédte a számítógépet”): „További információ” → „Futtatás mindenképp”. A program nem telepít semmit, nem csatlakozik az internethez, csak a megadott mappát olvassa.</p>
-      </section>
 
       {decks.length > 0 && (
         <section className="panel mt">
-          <h2 className="m0">{decks.length} diasor · {decks.reduce((a, d) => a + d.slides.length, 0)} dia</h2>
+          <div className="ppt-savebar">
+            <h2 className="m0">{decks.length} diasor · {decks.reduce((a, d) => a + d.slides.length, 0)} dia</h2>
+            <button className="btn btn-primary btn-lg" disabled={!!busy} onClick={save}>💾 Mentés a KorTérbe</button>
+          </div>
+          <p className="small muted">Még nincs elmentve! Nézd át (vagy hagyd a javaslatokat), állítsd be lent a letöltést, majd kattints a <b>💾 Mentés</b> gombra.</p>
           <p>Javaslat: <b>{count('kep')}</b> képi forrás · <b>{count('abra')}</b> ábra/diagram · <b>{count('szoveg')}</b> szöveges forrás · {count('ki')} kép csak a tananyaghoz (pl. illusztráció). Diasoronként átnézheted és átsorolhatod őket – minden kép a tananyag mellé is bekerül.</p>
           {decks.map((d, di) => (
             <div key={di} className="ppt-deck">
@@ -383,6 +393,13 @@ export default function PptImport() {
           </div>
         </section>
       )}
+      <section className="panel mt ppt-tool">
+        <h3 className="m0">🖥️ KorTér Gyűjtő – telepíthető program (Windows)</h3>
+        <p className="small">Nagy anyaghoz (akár több GB): megadod a mappát az almappáival, a program végigmegy az összes .pptx-en, kigyűjti a forrásokat, képeket, ábrákat, korszakokra bontja, és korszakonként egy <b>KorTer_csomag_….zip</b>-et készít (plusz egy áttekintő HTML-t). A csomagokat itt a „📦 KorTér-csomag” gombbal töltöd fel.</p>
+        <div className="row gap wrap"><a className="btn btn-primary" href="https://github.com/Korter-erettsegi/korter-erettsegi.github.io/releases/latest/download/KorTerGyujto.exe">⬇ KorTér Gyűjtő letöltése (.exe)</a>
+          <a className="btn" href="https://github.com/Korter-erettsegi/korter-erettsegi.github.io/releases/latest" target="_blank" rel="noreferrer">Kiadási oldal</a></div>
+        <p className="small muted">Első indításkor a Windows figyelmeztethet („A Windows megvédte a számítógépet”): „További információ” → „Futtatás mindenképp”. A program nem telepít semmit, nem csatlakozik az internethez, csak a megadott mappát olvassa.</p>
+      </section>
       {done && <div className="notice mt">✅ {done.nMat} tananyag, {done.nSrc} forrás és {done.nImg} kép elmentve (kb. {done.mb} MB a tárhelyen). <Link to="/diasorok">Diasorok (korszakonként) →</Link> · <Link to="/forrasok">Források →</Link> · <Link to="/tanar/diasor">Diasor-készítő →</Link></div>}
     </div>
   );
