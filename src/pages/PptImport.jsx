@@ -267,11 +267,19 @@ export default function PptImport() {
     let nMat = 0; let nSrc = 0; let nImg = 0; let bytes = 0;
     try {
       for (let di = 0; di < decks.length; di += 1) {
+        if (decks[di].saved) continue;
+        try {
         const d = { ...decks[di] };
         setBusy(`${d.name}: megnyitás…`);
         d.zip = d.pkgZip || await d.JSZip.loadAsync(await d.data());
         setBusy(`${d.name}: tananyag mentése…`);
-        const { data: mat, error: e1 } = await supabase.from('materials').insert({ title: d.name, subject: d.subject || subject, topic: d.era || null, level: 'kozos', summary: `PowerPoint-diasor, ${d.slides.length} dia${dl ? ' – letölthető' : ''}`, body: d.body, status: dl ? 'published' : 'draft', link: dl && where === 'drive' && /^https?:\/\//.test(drive.trim()) ? drive.trim() : null, folder: d.era ? `Diasorok – ${d.era.replace(/^\d+\.\s*/, '')}` : 'Diasorok' }).select('id').single();
+        // ha egy korábbi, félbeszakadt mentésből már van ilyen diasor, azt használjuk (nem lesz kétszer)
+        const { data: prev } = await supabase.from('materials').select('id,material_files(id),sources(id)').eq('title', d.name).like('folder', 'Diasorok%');
+        const full = (prev || []).find((x) => x.material_files?.length || x.sources?.length);
+        if (full) { addLog(`↷ ${d.name}: már fent van, kihagyom`); decks[di].saved = true; continue; }
+        const empty = (prev || [])[0]; // félbeszakadt mentés üres maradéka: újrahasznosítjuk
+        const row = { title: d.name, subject: d.subject || subject, topic: d.era || null, level: 'kozos', summary: `PowerPoint-diasor, ${d.slides.length} dia${dl ? ' – letölthető' : ''}`, body: d.body, status: dl ? 'published' : 'draft', link: dl && where === 'drive' && /^https?:\/\//.test(drive.trim()) ? drive.trim() : null, folder: d.era ? `Diasorok – ${d.era.replace(/^\d+\.\s*/, '')}` : 'Diasorok' };
+        const { data: mat, error: e1 } = empty ? await supabase.from('materials').update(row).eq('id', empty.id).select('id').single() : await supabase.from('materials').insert(row).select('id').single();
         if (e1) throw e1; nMat += 1;
         const folder = `diasor/${mat.id.slice(0, 8)}-${safeName(d.name).replace(/\.[^.]*$/, '')}`;
         // a letölthető diasor (ha túl nagy, tömörített képekkel)
@@ -310,6 +318,9 @@ export default function PptImport() {
         for (let i = 0; i < rows.length; i += 80) { const { error } = await supabase.from('sources').insert(rows.slice(i, i + 80)); if (error) throw error; nSrc += rows.slice(i, i + 80).length; }
         d.zip = null;
         setDecks((ds) => ds.map((x, i) => (i === di ? { ...x, saved: true } : x)));
+        decks[di].saved = true;
+        addLog(`💾 ${d.name}: elmentve`);
+        } catch (e) { addLog(`✖ ${decks[di].name}: mentési hiba – ${e.message}`, true); }
       }
       setDone({ nMat, nSrc, nImg, mb: Math.round(bytes / 1048576) }); toast('Kész!', 'ok');
     } catch (e) { toast(e.message, 'bad'); } finally { setBusy(''); }
