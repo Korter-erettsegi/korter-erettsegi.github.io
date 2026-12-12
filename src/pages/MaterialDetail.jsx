@@ -5,6 +5,7 @@ import { supabase, fileUrl } from '../supabase.js';
 import { useAsync } from '../useAsync.js';
 import { SUBJECTS, LEVELS, folderOf, folderIcon } from '../data.js';
 import { useAuth } from '../App.jsx';
+import { MaterialFigures } from '../FigureGallery.jsx';
 
 export function fileKind(f) {
   const m = f.mime || '';
@@ -98,6 +99,7 @@ export default function MaterialDetail() {
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.body}</ReactMarkdown>
         </article>
       )}
+      <MaterialFigures material={m} />
       {m.files.length > 0 && (
         <section>
           <h2>Csatolt anyagok</h2>
