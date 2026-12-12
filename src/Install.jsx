@@ -26,7 +26,7 @@ export default function InstallButton({ className = 'btn' }) {
   };
   return (
     <>
-      <button className={className} onClick={click} title="A KorTér telepítése alkalmazásként">📲 Telepítés{can ? '' : '…'}</button>
+      <button className={className} onClick={click} title="A KorTér telepítése alkalmazásként (számítógépre, telefonra)"><span aria-hidden="true">📲</span><span className="inst-txt"> Telepítés</span></button>
       {help && createPortal(
         <div className="room-picker" role="dialog" aria-modal="true" onClick={() => setHelp(false)}>
           <div className="rp-box install-box" onClick={(e) => e.stopPropagation()}>
