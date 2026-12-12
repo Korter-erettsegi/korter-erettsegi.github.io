@@ -1,6 +1,6 @@
 import { createContext, lazy, Suspense, useContext, useEffect, useState } from 'react';
 import InstallButton from './Install.jsx';
-import { SubjectSwitch, setAllowed, useAllowed } from './subject.jsx';
+import { SubjectSwitch, setAllowed, useAllowed, useSubject } from './subject.jsx';
 import { NavLink, Navigate, Route, Routes, Link, useLocation } from 'react-router-dom';
 import { getStudent, clearStudent, checkStudent } from './student.js';
 import { HeroProvider, HeroBadge, Toasts } from './hero.jsx';
@@ -14,6 +14,7 @@ const Hero = lazy(() => import('./pages/Hero.jsx'));
 const Lexikon = lazy(() => import('./pages/Lexikon.jsx'));
 const Porgeto = lazy(() => import('./pages/Porgeto.jsx'));
 const Foldgomb = lazy(() => import('./pages/Foldgomb.jsx'));
+const FoldTortenet = lazy(() => import('./pages/FoldTortenet.jsx'));
 import Essays from './pages/Essays.jsx';
 const EssayDetail = lazy(() => import('./pages/EssayDetail.jsx'));
 const Teacher = lazy(() => import('./pages/Teacher.jsx'));
@@ -128,6 +129,7 @@ function Header() {
   const allowKey = isTeacher || !student ? 'tortenelem,foldrajz' : ['tortenelem', 'foldrajz'].filter((k) => !has(`nincs_${k}`)).join(',');
   useEffect(() => { setAllowed(allowKey.split(',')); }, [allowKey]);
   const okSubj = useAllowed();
+  const [navSubj] = useSubject();
   const NAV_SUBJ = { '/topografia': 'foldrajz', '/esszemuhely': 'tortenelem' };
 
   return (
@@ -143,7 +145,9 @@ function Header() {
               <div key={name} className="nav-row">
                 <span className="nav-group" title={name}>{ic} <b>{name}</b></span>
                 {ri === 0 && has('szobeli') && <NavLink to="/szobeli" className="nav-szobeli">🎓 Szóbeli</NavLink>}
-                {items.filter(([to]) => !NAV_SUBJ[to] || okSubj.includes(NAV_SUBJ[to])).map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
+                {items.filter(([to]) => !NAV_SUBJ[to] || okSubj.includes(NAV_SUBJ[to])).map(([to, label]) => (to === '/foldgomb' && navSubj === 'foldrajz'
+                  ? <NavLink key={to} to="/foldtortenet" title="Földtörténeti földgömb">Földgömb</NavLink>
+                  : <NavLink key={to} to={to}>{label}</NavLink>))}
                 {ri === 1 && isTeacher && <NavLink to="/tanar/eredmenyek" className="nav-teacher" title="Diákok eredményei">📊<span className="nt-l"> Eredmények</span></NavLink>}
                 {ri === 1 && isTeacher && <NavLink to="/tanar/osztalyok" className="nav-teacher" title="Osztályok és láthatóság">🏫<span className="nt-l"> Osztályok</span></NavLink>}
               </div>
@@ -227,6 +231,7 @@ function AppRoutes() {
       <Route path="/kovetelmenyek" element={<Lexikon />} />
       <Route path="/porgeto" element={<Porgeto />} />
       <Route path="/foldgomb" element={<Foldgomb />} />
+      <Route path="/foldtortenet" element={<FoldTortenet />} />
       <Route path="/esszemuhely" element={<Essays />} />
       <Route path="/esszemuhely/:id" element={<EssayDetail />} />
       <Route path="/hos" element={<Hero />} />

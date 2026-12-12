@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useSubject } from '../subject.jsx';
+import { Link } from 'react-router-dom';
 import { feature } from 'topojson-client';
 import MapView from '../globe/MapView.jsx';
 import Timeline, { makeScale } from '../globe/Timeline.jsx';
@@ -49,9 +49,8 @@ function maLabel(ma) {
 }
 
 export default function Foldgomb() {
-  const [gsubj, setGsubj] = useSubject();
-  const mode = gsubj === 'foldrajz' ? 'geo' : 'tort';
-  const setMode = (m) => setGsubj(m === 'geo' ? 'foldrajz' : 'tortenelem');
+  // csak történelem; a földtörténet külön oldalon van (Földtörténeti földgömb)
+  const mode = 'tort';
   const [level, setLevel] = useState('all'); // 'kozep' | 'all'
   const [scope, setScope] = useState('all'); // 'all' | 'hu' | 'world'
   const [selId, setSelId] = useState(null);
@@ -196,12 +195,9 @@ export default function Foldgomb() {
       <div className="row space center-v wrap gap">
         <div>
           <h1>Időutazó földgömb</h1>
-          <p className="lead">Húzd az idősávot, és nézd meg a domborzati térképen, hol és mikor történt, ami az érettségihez kell.</p>
+          <p className="lead">Húzd az idősávot, és nézd meg a domborzati térképen, hol és mikor történt, ami a történelemérettségihez kell.</p>
         </div>
-        <div className="seg" role="tablist">
-          <button className={mode === 'tort' ? 'on' : ''} onClick={() => { setMode('tort'); setSelId(null); setPlaying(false); }}>🏛️ Történelem</button>
-          <button className={mode === 'geo' ? 'on' : ''} onClick={() => { setMode('geo'); setSelId(null); setPlaying(false); }}>🪨 Földtörténet</button>
-        </div>
+        <Link to="/foldtortenet" className="btn btn-sm">🪨 Földtörténeti földgömb →</Link>
       </div>
 
       <div className="toolbar globe-toolbar">
