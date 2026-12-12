@@ -1503,3 +1503,16 @@ h1, h2 { font-family: var(--serif); }
 .kt-back { padding: 6px 8px; font-size: .82rem; transform: rotate(180deg); display: flex; align-items: center; }
 @media (max-width: 700px) { .kt-grid { grid-template-columns: 1fr 1fr; } }
 @media print { .il-poster, .kr-panel, .jg-paper, .ok-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .kr-panel, .il-box { break-inside: avoid; } }
+/* földrajz – topográfia */
+.topo-tabs { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-top: 12px; }
+.topo-tab { font: inherit; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); color: inherit; cursor: pointer; }
+.topo-tab span { font-size: 1.6rem; } .topo-tab small { opacity: .7; } .topo-tab.on { border-color: #2f8a5b; box-shadow: 0 0 0 2px #2f8a5b; background: rgb(47 138 91 / .08); }
+.topo-progress { position: relative; min-width: 220px; height: 30px; border-radius: 15px; background: var(--soft); overflow: hidden; }
+.topo-progress div { position: absolute; inset: 0 auto 0 0; background: rgb(47 138 91 / .35); } .topo-progress span { position: relative; display: block; text-align: center; line-height: 30px; font-size: .85rem; font-weight: 600; }
+.topo-seterra, .topo-quiz { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--soft); }
+.topo-quiz h2 { font-size: 1.6rem; color: #1f5f8a; } .topo-ans { font-size: 1.05rem; background: var(--bg); border-radius: 8px; padding: 8px 10px; }
+.topo-tm { margin: 10px 0 6px; color: #2f8a5b; }
+.topo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px; }
+.topo-item { border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; background: var(--bg); }
+.topo-item summary { cursor: pointer; display: flex; gap: 7px; align-items: center; list-style: none; } .topo-item summary::-webkit-details-marker { display: none; }
+.topo-item p { margin: 6px 0 4px; font-size: .9rem; } .topo-item.ok { border-color: #2f8a5b; background: rgb(47 138 91 / .07); }
