@@ -36,13 +36,19 @@ export default function Oral() {
   if (err) return <div className="container page"><h1>🎓 Szóbeli érettségi</h1><div className="notice error">{err}</div></div>;
   if (!topics) return <div className="container page"><p className="muted">Betöltés…</p></div>;
   const topic = id && topics.find((t) => t.id === id);
-  if (id && topic) return <TopicView key={id + sp.get('mod')} topic={topic} topics={topics} exam={sp.get('mod') === 'vizsga'} isTeacher={isTeacher} student={student} onChange={reload} />;
-  return <TopicList topics={topics} isTeacher={isTeacher} onChange={reload} />;
+  if (id && topic) return <TopicView key={id + sp.get('mod')} topic={topic} topics={topics.filter((t) => (t.subject || 'tortenelem') === (topic.subject || 'tortenelem'))} exam={sp.get('mod') === 'vizsga'} isTeacher={isTeacher} student={student} onChange={reload} />;
+  return <TopicList all={topics} isTeacher={isTeacher} onChange={reload} />;
 }
 
+const SUBJ = [['tortenelem', '🏛️ Történelem'], ['foldrajz', '🌍 Földrajz']];
+
 // ---------- tétellista ----------
-function TopicList({ topics, isTeacher, onChange }) {
+function TopicList({ all, isTeacher, onChange }) {
   const nav = useNavigate();
+  const have = SUBJ.filter(([k]) => isTeacher || all.some((t) => (t.subject || 'tortenelem') === k));
+  const [subj, setSubj] = useState(() => load('kortar-oral-subj', 'tortenelem'));
+  const cur = have.some(([k]) => k === subj) ? subj : (have[0]?.[0] || 'tortenelem');
+  const topics = all.filter((t) => (t.subject || 'tortenelem') === cur);
   const [date, setDate] = useState(() => load('kortar-oral-date', ''));
   const days = date ? Math.ceil((new Date(date) - new Date()) / 86400000) : null;
   const ready = topics.filter((t) => t.best >= 60).length;
@@ -53,7 +59,8 @@ function TopicList({ topics, isTeacher, onChange }) {
     <div className="container page oral-page">
       <section className="oral-hero">
         <div>
-          <p className="emp-kicker">🎓 Szóbeli érettségi · történelem</p>
+          <p className="emp-kicker">🎓 Szóbeli érettségi · {cur === 'foldrajz' ? 'földrajz' : 'történelem'}</p>
+          {have.length > 1 && <div className="seg oral-subj">{have.map(([k, l]) => <button key={k} className={cur === k ? 'on' : ''} onClick={() => { setSubj(k); save('kortar-oral-subj', k); }}>{l}</button>)}</div>}
           <h1>12 perc – tételről tételre</h1>
           <p className="lead">Tanuld meg a tételeket a 12 perces feleletút mentén, mondd el hangosan, és a Mentor megmondja, mi maradt ki. A végén húzz tételt, mint a vizsgán!</p>
           <div className="row gap wrap">
@@ -82,7 +89,7 @@ function TopicList({ topics, isTeacher, onChange }) {
           </Link>
         ))}
       </div>
-      {isTeacher && <TeacherPanel topics={topics} onChange={onChange} />}
+      {isTeacher && <TeacherPanel topics={all} onChange={onChange} />}
     </div>
   );
 }
@@ -375,7 +382,7 @@ function TeacherPanel({ topics, onChange }) {
       const [{ data: c }, { data: f }, { data: m }] = await Promise.all([
         supabase.from('classes').select('id,name').order('name'),
         supabase.from('feature_classes').select('class_id').eq('feature', 'szobeli'),
-        supabase.from('materials').select('id,title,folder').order('title'),
+        supabase.from('materials').select('id,title,folder,subject,topic').order('title'),
       ]);
       setClasses(c || []); setOpen(new Set((f || []).map((x) => x.class_id))); setMats(m || []);
     })();
@@ -404,6 +411,26 @@ function TeacherPanel({ topics, onChange }) {
       catch (e) { toast(`${t.title}: ${e.message}`, 'bad'); break; }
     }
     setBusy(''); onChange(); toast('Kész! A tételek a listában vannak.', 'ok');
+  };
+  const folders = [...new Set(mats.map((m) => m.folder).filter(Boolean))].sort();
+  const [folder, setFolder] = useState('');
+  const num = (m) => parseInt(m.topic || m.title.match(/(\d+)\.\s*tétel/)?.[1] || '0', 10) || 0;
+  const buildFolder = async (onlyNew) => {
+    const list = mats.filter((m) => m.folder === folder).sort((a, b) => num(a) - num(b));
+    const todo = onlyNew ? list.filter((m) => !topics.some((x) => x.material_id === m.id)) : list;
+    for (let j = 0; j < todo.length; j += 1) {
+      const m = todo[j];
+      const title = m.title.replace(/^(Földrajz|Történelem)\s+\d+\.\s*tétel:\s*/i, '');
+      setBusy(`Kidolgozás: ${num(m)}. ${title} (${j + 1}/${todo.length}) – tételenként kb. 30–90 mp`);
+      const ex = topics.find((x) => x.material_id === m.id);
+      try { await askAI({ action: 'oral_topic', material_id: m.id, idx: num(m), title, theme: m.subject === 'foldrajz' ? 'Földrajz' : null, level, topic_id: ex?.id }); }
+      catch (e) { toast(`${m.title}: ${e.message}`, 'bad'); break; }
+    }
+    setBusy(''); onChange(); toast(todo.length ? 'Kész! A tételek a listában vannak (rejtettek, amíg nem teszed láthatóvá).' : 'Nincs új tétel ebben a mappában.', 'ok');
+  };
+  const publishAll = async (subject, on) => {
+    const { error } = await supabase.from('oral_topics').update({ published: on }).eq('subject', subject);
+    if (error) toast(error.message, 'bad'); else { toast(on ? 'Minden tétel látható.' : 'Minden tétel rejtve.', 'ok'); onChange(); }
   };
   const regen = async (t) => {
     if (!t.material_id) { toast('Ennek a tételnek nincs forrásanyaga.', 'bad'); return; }
@@ -434,6 +461,16 @@ function TeacherPanel({ topics, onChange }) {
         <div className="seg">{[['kozep', 'Közép'], ['emelt', 'Emelt']].map(([k, l]) => <button key={k} className={level === k ? 'on' : ''} onClick={() => setLevel(k)}>{l}</button>)}</div>
         <button className="btn btn-primary" disabled={!mat || !!busy} onClick={find}>🔎 Tételek keresése</button>
       </div>
+      <h3 className="mt">Egy tananyag = egy tétel (mappa)</h3>
+      <p className="small muted">Ha a tételek külön-külön tananyagként vannak egy mappában (pl. „Szóbeli érettségi – Földrajz”, 20 kidolgozott tétel), válaszd ki a mappát: a Mentor mindegyikből elkészíti a tételkártyát.</p>
+      <div className="row gap wrap center-v">
+        <select className="input" value={folder} onChange={(e) => setFolder(e.target.value)}>
+          <option value="">Válassz mappát…</option>
+          {folders.map((f) => <option key={f} value={f}>{f} ({mats.filter((m) => m.folder === f).length})</option>)}
+        </select>
+        <button className="btn btn-primary" disabled={!folder || !!busy} onClick={() => buildFolder(true)}>✨ Új tételek kidolgozása</button>
+        <button className="btn" disabled={!folder || !!busy} onClick={() => buildFolder(false)}>↻ Mind újra</button>
+      </div>
       {busy && <div className="notice mt"><span className="spinner" /> {busy}</div>}
       {found && (
         <div className="mt">
@@ -448,8 +485,10 @@ function TeacherPanel({ topics, onChange }) {
       {topics.length > 0 && (
         <>
           <h3 className="mt">Tételek</h3>
+          <div className="row gap wrap">{SUBJ.filter(([k]) => topics.some((t) => (t.subject || 'tortenelem') === k)).map(([k, l]) => (
+            <span key={k} className="row gap"><b>{l}:</b> <button className="btn btn-sm" onClick={() => publishAll(k, true)}>👁 Mind látható</button> <button className="btn btn-sm" onClick={() => publishAll(k, false)}>🙈 Mind rejtett</button></span>))}</div>
           <table className="table"><tbody>{topics.map((t) => (
-            <tr key={t.id}><td>{t.idx}.</td><td><Link to={`/szobeli/${t.id}`}>{t.title}</Link></td><td className="small">{t.level === 'emelt' ? 'emelt' : 'közép'}</td>
+            <tr key={t.id}><td>{t.subject === 'foldrajz' ? '🌍' : '🏛️'} {t.idx}.</td><td><Link to={`/szobeli/${t.id}`}>{t.title}</Link></td><td className="small">{t.level === 'emelt' ? 'emelt' : 'közép'}</td>
               <td><button className="btn btn-sm" onClick={() => publish(t)}>{t.published ? '👁 Látható' : '🙈 Rejtett'}</button> <button className="btn btn-sm" disabled={!!busy} onClick={() => regen(t)}>↻ Újra</button></td></tr>
           ))}</tbody></table>
         </>

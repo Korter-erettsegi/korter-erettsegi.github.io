@@ -1288,3 +1288,4 @@ h1, h2 { font-family: var(--serif); }
 .nav-szobeli { font-weight: 700; color: #7a1f2b !important; }
 .center { text-align: center; }
 @media (max-width: 760px) { .oral-hero { grid-template-columns: 1fr; padding: 16px; } .oral-two { grid-template-columns: 1fr; } .oral-score { float: none; margin: 0 auto 10px; } .oral-bar > * span { display: none; } }
+.oral-subj { margin: .2rem 0 .6rem; }
