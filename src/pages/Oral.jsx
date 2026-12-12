@@ -383,18 +383,23 @@ function TeacherPanel({ topics, onChange }) {
     (async () => {
       const [{ data: c }, { data: f }, { data: m }] = await Promise.all([
         supabase.from('classes').select('id,name').order('name'),
-        supabase.from('feature_classes').select('class_id').eq('feature', 'szobeli'),
+        supabase.from('feature_classes').select('class_id,feature').in('feature', ['szobeli_tortenelem', 'szobeli_foldrajz']),
         supabase.from('materials').select('id,title,folder,subject,topic').order('title'),
       ]);
-      setClasses(c || []); setOpen(new Set((f || []).map((x) => x.class_id))); setMats(m || []);
+      setClasses(c || []); setOpen(new Set((f || []).map((x) => `${x.class_id}:${x.feature.slice(8)}`))); setMats(m || []);
     })();
   }, []);
-  const toggleClass = async (cid) => {
-    const on = open.has(cid);
-    const q = on ? supabase.from('feature_classes').delete().eq('feature', 'szobeli').eq('class_id', cid) : supabase.from('feature_classes').insert({ feature: 'szobeli', class_id: cid });
-    const { error } = await q;
+  // osztályonként és tantárgyanként: szobeli_tortenelem / szobeli_foldrajz; a 'szobeli' akkor van, ha bármelyik nyitva
+  const toggleClass = async (cid, subj) => {
+    const k = `${cid}:${subj}`;
+    const on = open.has(k);
+    const f = `szobeli_${subj}`;
+    const { error } = on ? await supabase.from('feature_classes').delete().eq('feature', f).eq('class_id', cid) : await supabase.from('feature_classes').insert({ feature: f, class_id: cid });
     if (error) { toast(error.message, 'bad'); return; }
-    const n = new Set(open); if (on) n.delete(cid); else n.add(cid); setOpen(n);
+    const n = new Set(open); if (on) n.delete(k); else n.add(k); setOpen(n);
+    const any = n.has(`${cid}:tortenelem`) || n.has(`${cid}:foldrajz`);
+    await supabase.from('feature_classes').delete().eq('feature', 'szobeli').eq('class_id', cid);
+    if (any) await supabase.from('feature_classes').insert({ feature: 'szobeli', class_id: cid });
     toast(on ? 'Elrejtve ennél az osztálynál.' : 'Megnyitva ennek az osztálynak.', 'ok');
   };
   const find = async () => {
@@ -450,8 +455,14 @@ function TeacherPanel({ topics, onChange }) {
     <section className="panel mt oral-teacher" id="feltoltes">
       <h2>🎓 Tanári beállítások</h2>
       <h3>Kik látják a szóbeli modult?</h3>
-      <div className="study-chips">{classes.map((c) => <button key={c.id} className={`study-chip${open.has(c.id) ? ' active' : ''}`} onClick={() => toggleClass(c.id)}>{open.has(c.id) ? '✓ ' : ''}{c.name}</button>)}</div>
-      <p className="small muted">A kijelölt osztályok diákjai a szobában és a menüben látják a „Szóbeli érettségi” lehetőséget.</p>
+      <table className="table oral-cls"><thead><tr><th>Osztály</th><th>📜 Történelem tételek</th><th>🌍 Földrajz tételek</th></tr></thead><tbody>
+        {classes.map((c) => (
+          <tr key={c.id}><td><b>{c.name}</b></td>
+            {['tortenelem', 'foldrajz'].map((sj) => <td key={sj}><button className={open.has(`${c.id}:${sj}`) ? 'pill pill-ok' : 'pill pill-off'} onClick={() => toggleClass(c.id, sj)}>{open.has(`${c.id}:${sj}`) ? '✓ Látja' : '✕ Rejtve'}</button></td>)}
+          </tr>
+        ))}
+      </tbody></table>
+      <p className="small muted">Osztályonként és tantárgyanként állíthatod: a megnyitott osztály diákjai a menüben látják a „Szóbeli” lehetőséget, és csak a bekapcsolt tantárgy tételeit kapják.</p>
 
       <TetelUpload onDone={async () => { const { data: m } = await supabase.from('materials').select('id,title,folder,subject,topic').order('title'); setMats(m || []); }} />
 
@@ -499,7 +510,7 @@ function TeacherPanel({ topics, onChange }) {
       )}
 
       <h3 className="mt">Diákok haladása</h3>
-      <div className="study-chips">{classes.filter((c) => open.has(c.id)).map((c) => <button key={c.id} className={`study-chip${ov.cls === c.id ? ' active' : ''}`} onClick={() => overview(c.id)}>{c.name}</button>)}</div>
+      <div className="study-chips">{classes.filter((c) => open.has(`${c.id}:tortenelem`) || open.has(`${c.id}:foldrajz`)).map((c) => <button key={c.id} className={`study-chip${ov.cls === c.id ? ' active' : ''}`} onClick={() => overview(c.id)}>{c.name}</button>)}</div>
       {ov.cls && (
         <div className="table-wrap"><table className="table">
           <thead><tr><th>Diák</th><th>Próbafeleletek</th><th>Átlag (legjobbak)</th>{topics.map((t) => <th key={t.id} title={t.title}>{t.idx}.</th>)}<th>Utoljára</th></tr></thead>
