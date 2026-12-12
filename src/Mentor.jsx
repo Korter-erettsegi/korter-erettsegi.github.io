@@ -78,8 +78,10 @@ export default function Mentor() {
   // Más oldalakról is kérdezhetünk (pl. Követelmények: „Magyarázd el”)
   useEffect(() => {
     const onAsk = (e) => { setOpen(true); send(e.detail?.question); };
+    const onOpen = () => setOpen(true);
     window.addEventListener('kortar-ask', onAsk);
-    return () => window.removeEventListener('kortar-ask', onAsk);
+    window.addEventListener('kortar-open-mentor', onOpen);
+    return () => { window.removeEventListener('kortar-ask', onAsk); window.removeEventListener('kortar-open-mentor', onOpen); };
   });
 
   useEffect(() => {

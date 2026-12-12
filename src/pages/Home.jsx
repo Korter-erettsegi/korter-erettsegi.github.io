@@ -5,6 +5,7 @@ import { MaterialCard } from './Materials.jsx';
 import { useAuth } from '../App.jsx';
 import { useEffect, useState } from 'react';
 import Skyline from '../Skyline.jsx';
+import Room from '../Room.jsx';
 import { isChristmasSeason, Snow, GlowingTree, SantaHand } from '../Christmas.jsx';
 
 const FEATURES = [
@@ -63,6 +64,8 @@ export default function Home() {
         {xmas && <GlowingTree />}
         <Skyline />
       </section>
+
+      <Room />
 
       {challenges.length > 0 && (
         <div className="arena-challenges">
