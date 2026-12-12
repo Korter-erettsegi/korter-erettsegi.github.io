@@ -19,6 +19,23 @@ window.addEventListener('vite:preloadError', (e) => {
 });
 setTimeout(() => { try { sessionStorage.removeItem('korter-reloaded'); } catch { /* */ } }, 10000);
 
+// Új változat figyelése: ha közben új közzététel történt, az oldal magától frissül (megnyitáskor, visszaváltáskor, 5 percenként)
+async function checkVersion() {
+  if (!import.meta.env.PROD) return;
+  try {
+    const r = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+    const { v } = await r.json();
+    if (v && v !== __BUILD__) {
+      if (sessionStorage.getItem('korter-ver') === v) return; // ugyanerre már frissítettünk egyszer
+      sessionStorage.setItem('korter-ver', v);
+      window.location.reload();
+    }
+  } catch { /* nincs net */ }
+}
+checkVersion();
+setInterval(checkVersion, 5 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkVersion(); });
+
 // Telepíthető alkalmazás (PWA): service worker regisztrálása
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
