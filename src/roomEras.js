@@ -3,7 +3,27 @@
 // focus: az asztal közepe (százalékban) – „leülve” erre nagyít a nézet.
 // svg: ha a festett kép még nincs meg, ezzel a rajzolt szobával helyettesítjük.
 
-export const ROOM_ERAS = [
+// A funkciók: ikon, név, rövid leírás, útvonal
+export const T = {
+  tanulas: ['🧭', 'Tanulás', 'Az egész tananyag idővonalon, fejezetenként a Mentorral', '/tanulas'],
+  tananyag: ['📚', 'Tananyagok', 'Összefoglalók, tanulólapok, feladatlapok', '/tananyagok'],
+  lexikon: ['📖', 'Követelmények', '3000+ fogalom, évszám, személy, helyszín', '/kovetelmenyek'],
+  forras: ['📜', 'Források', 'Forráselemzés javítókulccsal', '/forrasok'],
+  essze: ['✍️', 'Esszéműhely', '120 esszéfeladat mintaesszével', '/esszemuhely'],
+  arena: ['⚔️', 'Aréna', 'Területfoglaló kvízcsata a térképen', '/arena'],
+  birodalom: ['🏰', 'Birodalom', 'Építsd fel a birodalmadat', '/birodalom'],
+  torony: ['🗼', 'Toronyostrom', '15 emelet, 15 egyre nehezebb kérdés', '/toronyostrom'],
+  foldgomb: ['🌍', 'Időutazó földgömb', 'Évszámok és események a földgömbön', '/foldgomb'],
+  porgeto: ['🎯', 'Pörgető', 'Gyors kvíz a követelményekből', '/porgeto'],
+  feladat: ['📝', 'Feladatok', 'A tanártól kapott tesztek és határidők', '/feladatok'],
+  hos: ['🧑‍🎓', 'Hősöm', 'A karaktered, szintek, jutalmak', '/hos'],
+  mentor: ['🦉', 'Mentor', 'Kérdezz bármit a tananyagról', 'mentor'],
+  tanar: ['🎓', 'Tanári felület', 'Tananyagok, kvízek, diákok eredményei', '/tanar'],
+  szobeli: ['🎓', 'Szóbeli érettségi', 'Tételek, 12 perces felelet, „Mondd el!” gyakorlás, vizsgaszimuláció', '/szobeli'],
+  ul: ['🪑', 'Leülök az asztalhoz', 'Közelebbről: tanulóeszköz, könyvek, füzet, lámpa', 'sit'],
+};
+
+export const ALL_ERAS = [
   {
     key: 'oskor', short: 'Őskor', icon: '🪨', years: 'Kr. e. 6000 – Kr. e. 3000 körül', place: 'Újkőkori falu a Kárpát-medencében',
     img: 'oskor', W: 1672, H: 941, focus: [48, 62], svg: 'okor',
@@ -232,4 +252,6 @@ export const ROOM_ERAS = [
   },
 ];
 
+// csak azok a korszakok jelennek meg, amelyekhez már megvan a festett kép
+export const ROOM_ERAS = ALL_ERAS.filter((e) => !e.pending);
 export const ERA_KEYS = ROOM_ERAS.map((e) => e.key);

@@ -2,6 +2,7 @@ import { createContext, lazy, Suspense, useContext, useEffect, useState } from '
 import { NavLink, Navigate, Route, Routes, Link, useLocation } from 'react-router-dom';
 import { getStudent, clearStudent, checkStudent } from './student.js';
 import { HeroProvider, HeroBadge, Toasts } from './hero.jsx';
+import { useFeatures } from './features.js';
 import Landing from './pages/Landing.jsx';
 import { supabase, hasBackend } from './supabase.js';
 import Home from './pages/Home.jsx';
@@ -31,6 +32,7 @@ const ArenaList = lazy(() => import('./pages/Arena.jsx').then((m) => ({ default:
 const StudyHome = lazy(() => import('./pages/Study.jsx').then((m) => ({ default: m.StudyHome })));
 const StudyChapter = lazy(() => import('./pages/Study.jsx').then((m) => ({ default: m.StudyChapter })));
 const Ladder = lazy(() => import('./pages/Ladder.jsx'));
+const Oral = lazy(() => import('./pages/Oral.jsx'));
 const ArenaGame = lazy(() => import('./pages/Arena.jsx').then((m) => ({ default: m.ArenaGame })));
 
 // ---------- Bejelentkezési állapot ----------
@@ -120,6 +122,7 @@ function Header() {
   const { isTeacher, student, logoutStudent } = useAuth();
   const inside = isTeacher || student;
   const loc = useLocation();
+  const has = useFeatures();
   useEffect(() => { setOpen(false); }, [loc.pathname]);
 
   return (
@@ -131,6 +134,7 @@ function Header() {
         </Link>
         {inside && (
           <nav className={open ? 'nav open' : 'nav'}>
+            {has('szobeli') && <NavLink to="/szobeli" className="nav-szobeli">🎓 Szóbeli</NavLink>}
             {NAV.map(([to, label, end]) => (
               <NavLink key={to} to={to} end={end}>{label}</NavLink>
             ))}
@@ -221,6 +225,8 @@ function AppRoutes() {
       <Route path="/tanulas/:mid/:idx" element={<StudyChapter />} />
       <Route path="/toronyostrom" element={<Ladder />} />
       <Route path="/aranyletra" element={<Navigate to="/toronyostrom" replace />} />
+      <Route path="/szobeli" element={<Oral />} />
+      <Route path="/szobeli/:id" element={<Oral />} />
       <Route path="/arena" element={<ArenaList />} />
       <Route path="/arena/:id" element={<ArenaGame />} />
       <Route path="/tanar" element={<Teacher />} />
