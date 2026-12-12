@@ -1,0 +1,8 @@
+KorTér – Földtörténeti földgömb adatai
+
+- Ősföldrajzi domborzat (tex/d*.webp, 0–540 millió év): Scotese, C.R., Wright, N. (2018) PALEOMAP Paleodigital Elevation Models (PaleoDEMs) for the Phanerozoic. CC BY 4.0. https://www.earthbyte.org/paleodem-resource-scotese-and-wright-2018/
+- Lemezmodell 0–540 millió év (ov/d*.json): PALEOMAP Global Plate Model (Scotese, 2016), GPlates
+- Lemezmodell 550–1000 millió év (tex/m*.webp, ov/m*.json): Merdith et al. (2021) Earth-Science Reviews 214, 103477, GPlates
+- Mai lemezhatárok (today.json): Bird, P. (2003) An updated digital model of plate boundaries, G3 4(3) – PB2002, ODC-BY 1.0 (fraxen/tectonicplates)
+- Jégkori jégtakarók (lgm), Pannon-tó körvonala, 1 milliárd évnél régebbi képek (tex/p*.webp): szemléltető, közelítő rajzok
+Előállító program: scripts/foldtortenet_build.py
