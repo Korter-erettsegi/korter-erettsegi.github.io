@@ -199,11 +199,25 @@ export default function PptImport() {
     setBusy('Fájlok megnyitása…'); setDone(null);
     try {
       const { default: JSZip } = await import('jszip');
-      const list = [];
+      const list = []; const pkgDecks = [];
       for (const f of files) {
         if (/\.zip$/i.test(f.name)) {
           if (f.size > 1.5 * 1024 ** 3) { toast(`${f.name}: ${Math.round(f.size / 1024 ** 3 * 10) / 10} GB – ekkora ZIP-et a böngésző nem tud megnyitni. Csomagold ki, és a „📁 Mappa kiválasztása” gombbal add meg a mappát (vagy jelöld ki a .pptx fájlokat).`, 'bad'); continue; }
           const z = await JSZip.loadAsync(f);
+          // KorTér Gyűjtő csomag?
+          const mf = z.file('manifest.json');
+          if (mf) {
+            const man = JSON.parse(await mf.async('string'));
+            if (man.format === 'korter-csomag') {
+              for (const dk of man.decks || []) {
+                const items = (dk.items || []).map((it) => ({ ...it, media: it.image || null }));
+                for (const it of items) if (it.media) it.thumb = await thumbUrl(z, it.media);
+                pkgDecks.push({ name: dk.name, era: dk.era || '', subject: dk.subject, slides: Array.from({ length: dk.slides || 0 }, () => ({ pics: [] })), items, body: dk.body || '', size: dk.pptx_size || dk.size || 0,
+                  pkgZip: z, pptxPath: dk.pptx || null, JSZip, path: dk.path });
+              }
+              continue;
+            }
+          }
           for (const [n, e] of Object.entries(z.files)) if (!e.dir && /\.pptx$/i.test(n) && !/(^|\/)(__MACOSX|~\$)/.test(n)) list.push({ name: n, data: () => e.async('arraybuffer') });
         } else if (/\.pptx$/i.test(f.name) && !/(^|\/)~\$/.test(f.name)) list.push({ name: f.webkitRelativePath || f.name, data: () => f.arrayBuffer() });
         else if (/\.ppt$/i.test(f.name)) toast(`${f.name}: a régi .ppt formátumot előbb mentsd el .pptx-ként a PowerPointban.`, 'bad');
@@ -220,6 +234,7 @@ export default function PptImport() {
           }
         } catch (e) { toast(`${list[i].name}: ${/could not be read|NotReadable/i.test(e.message) ? 'a fájl nem olvasható – ha OneDrive-on van, előbb töltsd le a gépre („Mindig megtartás ezen az eszközön”)' : e.message}`, 'bad'); }
       }
+      out.unshift(...pkgDecks);
       setDecks(out);
       if (!out.length) toast('Nem találtam .pptx fájlt.', 'bad');
     } catch (e) { toast(e.message, 'bad'); } finally { setBusy(''); }
@@ -244,15 +259,15 @@ export default function PptImport() {
       for (let di = 0; di < decks.length; di += 1) {
         const d = { ...decks[di] };
         setBusy(`${d.name}: megnyitás…`);
-        d.zip = await d.JSZip.loadAsync(await d.data());
+        d.zip = d.pkgZip || await d.JSZip.loadAsync(await d.data());
         setBusy(`${d.name}: tananyag mentése…`);
-        const { data: mat, error: e1 } = await supabase.from('materials').insert({ title: d.name, subject, topic: d.era || null, level: 'kozos', summary: `PowerPoint-diasor, ${d.slides.length} dia${dl ? ' – letölthető' : ''}`, body: d.body, status: dl ? 'published' : 'draft', link: dl && where === 'drive' && /^https?:\/\//.test(drive.trim()) ? drive.trim() : null, folder: d.era ? `Diasorok – ${d.era.replace(/^\d+\.\s*/, '')}` : 'Diasorok' }).select('id').single();
+        const { data: mat, error: e1 } = await supabase.from('materials').insert({ title: d.name, subject: d.subject || subject, topic: d.era || null, level: 'kozos', summary: `PowerPoint-diasor, ${d.slides.length} dia${dl ? ' – letölthető' : ''}`, body: d.body, status: dl ? 'published' : 'draft', link: dl && where === 'drive' && /^https?:\/\//.test(drive.trim()) ? drive.trim() : null, folder: d.era ? `Diasorok – ${d.era.replace(/^\d+\.\s*/, '')}` : 'Diasorok' }).select('id').single();
         if (e1) throw e1; nMat += 1;
         const folder = `diasor/${mat.id.slice(0, 8)}-${safeName(d.name).replace(/\.[^.]*$/, '')}`;
         // a letölthető diasor (ha túl nagy, tömörített képekkel)
-        if (dl && where === 'korter') {
+        if (dl && where === 'korter' && (!d.pkgZip || d.pptxPath)) {
           setBusy(`${d.name}: a letölthető változat tömörítése…`);
-          const blob = await compressPptx(d.JSZip, await d.JSZip.loadAsync(await d.data()));
+          const blob = d.pkgZip ? new Blob([await d.pkgZip.file(d.pptxPath).async('arraybuffer')], { type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' }) : await compressPptx(d.JSZip, await d.JSZip.loadAsync(await d.data()));
           if (blob.size <= MAXB) {
             bytes += blob.size;
             const pth = `${folder}/${safeName(`${d.name}.pptx`)}`;
@@ -278,9 +293,9 @@ export default function PptImport() {
         const rows = d.items.filter((it) => it.kind !== 'ki').map((it) => {
           const img = it.media ? used.get(it.media) : null;
           if (it.media && !img) return null;
-          return { title: it.title.slice(0, 200), subject, topic: ERA_OF(it.year_from), level: 'kozep',
+          return { title: it.title.slice(0, 200), topic: ERA_OF(it.year_from), level: 'kozep',
             intro: `${{ kep: 'Képi forrás', abra: 'Ábra / diagram', szoveg: 'Szöveges forrás' }[it.kind]} · ${d.name}, ${it.slide}. dia`, body: it.caption, images: img ? [{ path: img.path, name: img.name, mime: img.mime, caption: '' }] : [],
-            questions: Q[it.kind], published: pub, year_from: it.year_from, year_to: it.year_to, scope: null, origin: `Saját diasor: ${d.name}`, material_id: mat.id };
+            questions: Q[it.kind], published: pub, subject: d.subject || subject, year_from: it.year_from, year_to: it.year_to, scope: null, origin: `Saját diasor: ${d.name}`, material_id: mat.id };
         }).filter(Boolean);
         for (let i = 0; i < rows.length; i += 80) { const { error } = await supabase.from('sources').insert(rows.slice(i, i + 80)); if (error) throw error; nSrc += rows.slice(i, i + 80).length; }
         d.zip = null;
@@ -302,13 +317,20 @@ export default function PptImport() {
           <label className="btn btn-primary">📁 Mappa kiválasztása
             <input type="file" webkitdirectory="" directory="" multiple hidden onChange={(e) => read([...e.target.files])} />
           </label>
-          <label className="btn">📂 Fájlok (.pptx vagy kisebb ZIP)
+          <label className="btn">📦 KorTér-csomag vagy fájlok (.zip / .pptx)
             <input type="file" multiple accept=".pptx,.zip,.ppt" hidden onChange={(e) => read([...e.target.files])} />
           </label>
           <div className="seg">{[['tortenelem', '🏛️ Történelem'], ['foldrajz', '🌍 Földrajz']].map(([k, l]) => <button key={k} className={subject === k ? 'on' : ''} onClick={() => setSubject(k)}>{l}</button>)}</div>
         </div>
-        <p className="small muted mt-s"><b>Nagy anyagnál (több GB) ne tömörítsd:</b> a „📁 Mappa kiválasztása” gombbal add meg a kicsomagolt mappát – egyenként dolgozom fel a fájlokat, így bármekkora lehet. Ha a mappa OneDrive-on van, előbb töltsd le a gépre (jobb gomb → „Mindig megtartás ezen az eszközön”). A régi .ppt fájlokat mentsd el .pptx-ként. A letölthető diasorokat tömörítve (kisebb képekkel) tárolom.</p>
+        <p className="small muted mt-s"><b>Nagyon sok diasornál</b> használd a telepíthető <b>KorTér Gyűjtő</b> programot (lent): a gépeden bontja ki a diasorokat, és korszakonként kis „KorTér-csomagot” készít, amit itt a „📦 KorTér-csomag” gombbal töltesz fel. <b>Vagy</b> ne tömörítsd: a „📁 Mappa kiválasztása” gombbal add meg a kicsomagolt mappát – egyenként dolgozom fel a fájlokat, így bármekkora lehet. Ha a mappa OneDrive-on van, előbb töltsd le a gépre (jobb gomb → „Mindig megtartás ezen az eszközön”). A régi .ppt fájlokat mentsd el .pptx-ként. A letölthető diasorokat tömörítve (kisebb képekkel) tárolom.</p>
         {busy && <div className="notice mt"><span className="spinner" /> {busy}</div>}
+      </section>
+      <section className="panel mt ppt-tool">
+        <h3 className="m0">🖥️ KorTér Gyűjtő – telepíthető program (Windows)</h3>
+        <p className="small">Nagy anyaghoz (akár több GB): megadod a mappát az almappáival, a program végigmegy az összes .pptx-en, kigyűjti a forrásokat, képeket, ábrákat, korszakokra bontja, és korszakonként egy <b>KorTer_csomag_….zip</b>-et készít (plusz egy áttekintő HTML-t). A csomagokat itt a „📦 KorTér-csomag” gombbal töltöd fel.</p>
+        <div className="row gap wrap"><a className="btn btn-primary" href="https://github.com/Korter-erettsegi/korter-erettsegi.github.io/releases/latest/download/KorTerGyujto.exe">⬇ KorTér Gyűjtő letöltése (.exe)</a>
+          <a className="btn" href="https://github.com/Korter-erettsegi/korter-erettsegi.github.io/releases/latest" target="_blank" rel="noreferrer">Kiadási oldal</a></div>
+        <p className="small muted">Első indításkor a Windows figyelmeztethet („A Windows megvédte a számítógépet”): „További információ” → „Futtatás mindenképp”. A program nem telepít semmit, nem csatlakozik az internethez, csak a megadott mappát olvassa.</p>
       </section>
 
       {decks.length > 0 && (

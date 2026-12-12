@@ -1,0 +1,40 @@
+# A KorTér Gyűjtő asztali program (Windows .exe) elkészítése és kiadása.
+# Akkor fut, ha a tools/gyujto mappa változik (bármelyik ágon), vagy kézzel indítják.
+name: KorTér Gyűjtő (Windows program)
+
+on:
+  push:
+    paths: ['tools/gyujto/**', '.github/workflows/gyujto.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r tools/gyujto/requirements.txt pyinstaller
+      - run: pyinstaller --onefile --windowed --name KorTerGyujto --icon tools/gyujto/ikon.ico tools/gyujto/korter_gyujto.py
+      - name: Gyors próba (parancssorból, mintafájl nélkül is lefut)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path probamappa | Out-Null
+          python tools/gyujto/korter_gyujto.py probamappa probakimenet
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KorTerGyujto
+          path: dist/KorTerGyujto.exe
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: gyujto-latest
+          name: KorTér Gyűjtő (Windows)
+          make_latest: true
+          body: |
+            KorTér Gyűjtő – a diasorokból (.pptx) kigyűjti a forrásokat, képeket, ábrákat, korszakokra bontja, és feltölthető KorTér-csomagot készít.
+            Letöltés: KorTerGyujto.exe (dupla kattintással indul, nem kell telepíteni).
+          files: dist/KorTerGyujto.exe
