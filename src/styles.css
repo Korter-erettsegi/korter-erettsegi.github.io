@@ -1100,3 +1100,20 @@ h1, h2 { font-family: var(--serif); }
 .room-info b { font-family: var(--serif); font-size: 1.08rem; color: #fff; }
 .room-help { margin-top: 6px; }
 @media (max-width: 640px) { .room-tag { font-size: .62rem; padding: 2px 6px; } .room-info { max-width: 85%; font-size: .8rem; left: 8px; bottom: 8px; } }
+.room-eras { flex-wrap: wrap; }
+.room-stand { position: absolute; top: 12px; left: 12px; font: inherit; font-weight: 700; padding: 7px 14px; border-radius: 999px; border: 0; cursor: pointer; background: rgb(30 24 18 / .82); color: #fbe9bd; }
+.room-stand:hover { background: rgb(30 24 18 / .95); }
+.room-era-name { position: absolute; top: 12px; right: 12px; font-size: .8rem; padding: 4px 10px; border-radius: 999px; background: rgb(30 24 18 / .6); color: #fbe9bd; pointer-events: none; }
+.room-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: room-flame .5s ease-in-out infinite alternate; }
+@keyframes room-flame { to { transform: scale(.88, 1.1) skewX(4deg); } }
+.room-spin { transform-box: fill-box; transform-origin: center; animation: emp-spin 3s linear infinite; }
+.room-spin-slow { animation: emp-spin 9s linear infinite; }
+.room-hover { animation: room-hover 3s ease-in-out infinite; }
+@keyframes room-hover { 50% { transform: translateY(-6px); } }
+.room-fly { animation: room-fly 9s linear infinite; }
+@keyframes room-fly { from { transform: translateX(-80px); } to { transform: translateX(240px); } }
+.room-pend { animation: room-pend 1.2s ease-in-out infinite alternate; }
+@keyframes room-pend { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+.room-drip { animation: room-drip 1s linear infinite; }
+@keyframes room-drip { to { stroke-dashoffset: -12; } }
+@media (prefers-reduced-motion: reduce) { .room-flame, .room-spin, .room-spin-slow, .room-hover, .room-fly, .room-pend, .room-drip { animation: none; } }
