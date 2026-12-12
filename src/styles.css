@@ -1081,3 +1081,22 @@ tr.me td { background: color-mix(in srgb, var(--primary) 10%, transparent); }
 .feature:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgb(0 0 0 / .09); }
 .feature-icon { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: var(--accent); }
 h1, h2 { font-family: var(--serif); }
+
+/* ---------- Kattintható szoba ---------- */
+.room { margin: 18px 0 22px; }
+.room-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.room-lbl { display: flex; gap: 6px; align-items: center; }
+.room-stage { position: relative; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 34px rgb(0 0 0 / .18); border: 1px solid var(--border); background: #2b2420; }
+.room-img, .room-svg { display: block; width: 100%; height: auto; }
+.room-hot { position: absolute; border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 12px; transition: background .15s, box-shadow .15s; }
+.room-hot:hover, .room-hot:focus-visible, .room-hot.on { background: rgb(255 226 150 / .16); box-shadow: 0 0 0 2px rgb(255 214 120 / .9), 0 0 26px rgb(255 214 120 / .55); outline: none; }
+.room-tag { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); white-space: nowrap; font-size: .78rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+  background: rgb(30 24 18 / .82); color: #fbe9bd; opacity: 0; transition: opacity .15s; pointer-events: none; }
+.room-hot:hover .room-tag, .room-hot.on .room-tag, .room-stage.show .room-tag { opacity: 1; }
+.desk-hot { cursor: pointer; transition: filter .15s; outline: none; }
+.desk-hot:hover, .desk-hot.on, .desk-hot:focus-visible { filter: drop-shadow(0 0 6px rgb(255 214 120)) drop-shadow(0 0 14px rgb(255 214 120 / .7)) brightness(1.06); }
+.room-info { position: absolute; left: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 2px; max-width: 60%; padding: 10px 14px; border-radius: 12px;
+  background: rgb(30 24 18 / .86); color: #fbe9bd; font-size: .9rem; pointer-events: none; box-shadow: 0 6px 18px rgb(0 0 0 / .3); }
+.room-info b { font-family: var(--serif); font-size: 1.08rem; color: #fff; }
+.room-help { margin-top: 6px; }
+@media (max-width: 640px) { .room-tag { font-size: .62rem; padding: 2px 6px; } .room-info { max-width: 85%; font-size: .8rem; left: 8px; bottom: 8px; } }
