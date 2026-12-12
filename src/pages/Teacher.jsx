@@ -136,7 +136,7 @@ function Dashboard() {
         <Link to="/tanar/kvizek" className="btn">🧩 Kvízek és élő játék</Link>
         <Link to="/tanar/oraterv" className="btn">📝 Óratervező, vázlat</Link>
         <Link to="/tanar/diasor" className="btn">🎞️ Diasor (Canva)</Link>
-        <Link to="/tanar/ppt-import" className="btn">📥 PowerPoint importálása</Link>
+        <Link to="/tanar/ppt-import" className="btn">📥 Diasorok feltöltése</Link>
         <Link to="/szobeli#feltoltes" className="btn">🎓 Érettségi tételek</Link>
         <Link to="/tanar/diakok" className="btn">📊 Diákok eredményei</Link>
         <Link to="/tanulas" className="btn">🧭 Tanulás</Link>
