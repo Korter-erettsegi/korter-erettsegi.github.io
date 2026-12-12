@@ -336,17 +336,14 @@ export default function PptImport() {
         {busy && <div className="notice mt"><span className="spinner" /> {busy}</div>}
         {logs.length > 0 && <div className="ppt-log mt">{logs.map((l, i) => <div key={i} className={l.bad ? 'bad' : ''}>{l.t}</div>)}</div>}
       </section>
-      <section className="panel mt ppt-tool">
-        <h3 className="m0">🖥️ KorTér Gyűjtő – telepíthető program (Windows)</h3>
-        <p className="small">Nagy anyaghoz (akár több GB): megadod a mappát az almappáival, a program végigmegy az összes .pptx-en, kigyűjti a forrásokat, képeket, ábrákat, korszakokra bontja, és korszakonként egy <b>KorTer_csomag_….zip</b>-et készít (plusz egy áttekintő HTML-t). A csomagokat itt a „📦 KorTér-csomag” gombbal töltöd fel.</p>
-        <div className="row gap wrap"><a className="btn btn-primary" href="https://github.com/Korter-erettsegi/korter-erettsegi.github.io/releases/latest/download/KorTerGyujto.exe">⬇ KorTér Gyűjtő letöltése (.exe)</a>
-          <a className="btn" href="https://github.com/Korter-erettsegi/korter-erettsegi.github.io/releases/latest" target="_blank" rel="noreferrer">Kiadási oldal</a></div>
-        <p className="small muted">Első indításkor a Windows figyelmeztethet („A Windows megvédte a számítógépet”): „További információ” → „Futtatás mindenképp”. A program nem telepít semmit, nem csatlakozik az internethez, csak a megadott mappát olvassa.</p>
-      </section>
 
       {decks.length > 0 && (
         <section className="panel mt">
-          <h2 className="m0">{decks.length} diasor · {decks.reduce((a, d) => a + d.slides.length, 0)} dia</h2>
+          <div className="ppt-savebar">
+            <h2 className="m0">{decks.length} diasor · {decks.reduce((a, d) => a + d.slides.length, 0)} dia</h2>
+            <button className="btn btn-primary btn-lg" disabled={!!busy} onClick={save}>💾 Mentés a KorTérbe</button>
+          </div>
+          <p className="small muted">Még nincs elmentve! Nézd át (vagy hagyd a javaslatokat), állítsd be lent a letöltést, majd kattints a <b>💾 Mentés</b> gombra.</p>
           <p>Javaslat: <b>{count('kep')}</b> képi forrás · <b>{count('abra')}</b> ábra/diagram · <b>{count('szoveg')}</b> szöveges forrás · {count('ki')} kép csak a tananyaghoz (pl. illusztráció). Diasoronként átnézheted és átsorolhatod őket – minden kép a tananyag mellé is bekerül.</p>
           {decks.map((d, di) => (
             <div key={di} className="ppt-deck">
@@ -383,6 +380,13 @@ export default function PptImport() {
           </div>
         </section>
       )}
+      <section className="panel mt ppt-tool">
+        <h3 className="m0">🖥️ KorTér Gyűjtő – telepíthető program (Windows)</h3>
+        <p className="small">Nagy anyaghoz (akár több GB): megadod a mappát az almappáival, a program végigmegy az összes .pptx-en, kigyűjti a forrásokat, képeket, ábrákat, korszakokra bontja, és korszakonként egy <b>KorTer_csomag_….zip</b>-et készít (plusz egy áttekintő HTML-t). A csomagokat itt a „📦 KorTér-csomag” gombbal töltöd fel.</p>
+        <div className="row gap wrap"><a className="btn btn-primary" href="https://github.com/Korter-erettsegi/korter-erettsegi.github.io/releases/latest/download/KorTerGyujto.exe">⬇ KorTér Gyűjtő letöltése (.exe)</a>
+          <a className="btn" href="https://github.com/Korter-erettsegi/korter-erettsegi.github.io/releases/latest" target="_blank" rel="noreferrer">Kiadási oldal</a></div>
+        <p className="small muted">Első indításkor a Windows figyelmeztethet („A Windows megvédte a számítógépet”): „További információ” → „Futtatás mindenképp”. A program nem telepít semmit, nem csatlakozik az internethez, csak a megadott mappát olvassa.</p>
+      </section>
       {done && <div className="notice mt">✅ {done.nMat} tananyag, {done.nSrc} forrás és {done.nImg} kép elmentve (kb. {done.mb} MB a tárhelyen). <Link to="/diasorok">Diasorok (korszakonként) →</Link> · <Link to="/forrasok">Források →</Link> · <Link to="/tanar/diasor">Diasor-készítő →</Link></div>}
     </div>
   );

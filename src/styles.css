@@ -1410,3 +1410,4 @@ h1, h2 { font-family: var(--serif); }
 @media print { .container.page:has(.ws-wrap) > :not(.ws-wrap) { display: none !important; } .ws-sheet { border: 0; max-width: none; padding: 0; } }
 .ppt-log { max-height: 220px; overflow: auto; font-size: .82rem; font-family: ui-monospace, Consolas, monospace; background: var(--soft); border-radius: 8px; padding: 8px 10px; }
 .ppt-log .bad { color: #b03a2e; }
+.ppt-savebar { position: sticky; top: 64px; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--bg); padding: 8px 0; border-bottom: 1px solid var(--border); }
