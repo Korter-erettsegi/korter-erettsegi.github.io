@@ -96,20 +96,10 @@ function AuthProvider({ children }) {
 }
 
 // ---------- Elrendezés ----------
-const NAV = [
-  ['/hos', 'Hősöm'],
-  ['/tanulas', 'Tanulás'],
-  ['/toronyostrom', 'Toronyostrom'],
-  ['/birodalom', 'Birodalom'],
-  ['/arena', 'Térkép-aréna'],
-  ['/feladatok', 'Feladatok'],
-  ['/tananyagok', 'Tananyagok'],
-  ['/forrasok', 'Források'],
-  ['/kovetelmenyek', 'Fogalomtár'],
-  ['/diasorok', 'Diasorok'],
-  ['/porgeto', 'Pörgető'],
-  ['/foldgomb', 'Földgömb'],
-  ['/esszemuhely', 'Esszék'],
+// két sor: tanulás és anyagok / gyakorlás és játék
+const NAV_ROWS = [
+  ['📚', 'Tanulás', [['/tanulas', 'Tanulás'], ['/tananyagok', 'Tananyagok'], ['/diasorok', 'Diasorok'], ['/forrasok', 'Források'], ['/kovetelmenyek', 'Fogalomtár'], ['/esszemuhely', 'Esszék']]],
+  ['🎮', 'Gyakorlás', [['/feladatok', 'Feladatok'], ['/hos', 'Hősöm'], ['/toronyostrom', 'Toronyostrom'], ['/birodalom', 'Birodalom'], ['/arena', 'Térkép-aréna'], ['/porgeto', 'Pörgető'], ['/foldgomb', 'Földgömb']]],
 ];
 
 function useTheme() {
@@ -141,9 +131,13 @@ function Header() {
         </Link>
         {inside && (
           <nav className={open ? 'nav open' : 'nav'}>
-            {has('szobeli') && <NavLink to="/szobeli" className="nav-szobeli">🎓 Szóbeli</NavLink>}
-            {NAV.map(([to, label, end]) => (
-              <NavLink key={to} to={to} end={end}>{label}</NavLink>
+            {NAV_ROWS.map(([ic, name, items], ri) => (
+              <div key={name} className="nav-row">
+                <span className="nav-group" title={name}>{ic} <b>{name}</b></span>
+                {ri === 0 && has('szobeli') && <NavLink to="/szobeli" className="nav-szobeli">🎓 Szóbeli</NavLink>}
+                {items.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
+                {ri === 1 && isTeacher && <NavLink to="/tanar/eredmenyek" className="nav-teacher">📊 Eredmények</NavLink>}
+              </div>
             ))}
             <InstallButton className="nav-logout nav-install" />
             {student && !isTeacher && (
@@ -248,6 +242,7 @@ function AppRoutes() {
       <Route path="/tanar/oraterv" element={<Planner />} />
       <Route path="/diasorok" element={<Decks />} />
       <Route path="/tanar/diakok" element={<Progress />} />
+      <Route path="/tanar/eredmenyek" element={<Progress />} />
       <Route path="/tanar/kviz/:id" element={<QuizEditor />} />
       <Route path="/tanar/jatek/:id" element={<GameHost />} />
       <Route path="/feladatok" element={<Tasks />} />

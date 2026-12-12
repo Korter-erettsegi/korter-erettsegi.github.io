@@ -11,6 +11,7 @@ import { kindOf, sourcesFor } from '../sourceKinds.js';
 import { buildClassic, makeClassicPptx, parchment } from '../classicDeck.js';
 import { requirements, filterChapter } from '../kovetelmeny.js';
 import { loadLexika } from '../data.js';
+import { lessonPool } from '../lessonPool.js';
 
 const THEMES = {
   klasszikus: { name: 'Érettségi vázlat (pergamen, a te stílusod)', bg: 'F3E1A6', head: '7B2A1C', accent: 'D9B45A', text: '1A1A1A', soft: 'FFF7DC' },
@@ -142,9 +143,10 @@ export default function Slides() {
   const [theme, setTheme] = useState('klasszikus');
   const [lex, setLex] = useState(null);
   useEffect(() => { loadLexika().then(setLex).catch(() => setLex([])); }, []);
-  const [opt, setOpt] = useState({ level: 'emelt', causes: true, dates: true, people: true, places: true, concepts: true, quiz: true, quizN: 3, images: true, sources: true, srcN: 4 });
+  const [opt, setOpt] = useState({ all: true, level: 'emelt', causes: true, dates: true, people: true, places: true, concepts: true, quiz: true, quizN: 3, images: true, sources: true, srcN: 4 });
   const [imgs, setImgs] = useState([]);
   const [srcs, setSrcs] = useState([]);
+  const [pool, setPool] = useState(null);
   const [help, setHelp] = useState(false);
 
   useEffect(() => {
@@ -175,23 +177,39 @@ export default function Slides() {
     const meta = dg.chapters?.[Number(chi)] || {};
     return filterChapter(data, requirements(lex, { from: meta.from, to: meta.to, level: opt.level, subject: mats.find((m) => m.id === mat)?.subject || 'tortenelem' }));
   }, [data, dg, chi, lex, opt.level, mats, mat]);
+  // egy tanórához: minden feltöltött anyag (diasorok képei, képi/ábrás/szöveges források) a témához rangsorolva
+  useEffect(() => {
+    setPool(null);
+    if (!chF || !dg || chi === '') return;
+    let off = false;
+    lessonPool({ ch: chF, meta: dg.chapters?.[Number(chi)] || {}, matId: mat }).then((p) => { if (!off) setPool(p); }, () => {});
+    return () => { off = true; };
+  }, [chF, dg, chi, mat]);
+  const useImgs = useMemo(() => (opt.all && pool ? [...imgs, ...pool.imgs.map((i) => ({ url: i.url, caption: '' }))].slice(0, 14) : imgs), [opt.all, pool, imgs]);
+  const useSrcs = useMemo(() => (opt.all && pool ? pool.srcs : srcs), [opt.all, pool, srcs]);
   const slides = useMemo(() => {
-    if (src === 'fejezet' && chF && dg) return fromChapter(chF, dg.chapters?.[Number(chi)] || {}, mats.find((m) => m.id === mat)?.title || '', { ...opt, imgs, srcs });
+    if (src === 'fejezet' && chF && dg) return fromChapter(chF, dg.chapters?.[Number(chi)] || {}, mats.find((m) => m.id === mat)?.title || '', { ...opt, imgs: useImgs, srcs: useSrcs });
     if (src === 'tetel' && oral) { const t = orals.find((x) => x.id === oral); return t ? fromOral(t, opt) : null; }
     return null;
-  }, [src, chF, dg, chi, mat, mats, oral, orals, opt, imgs, srcs]);
+  }, [src, chF, dg, chi, mat, mats, oral, orals, opt, useImgs, useSrcs]);
 
   // a forrásokból a diákhoz: kép (kép/ábra) vagy idézet + forrásmegjelölés
-  const srcModels = useMemo(() => [...srcs].sort((a, b) => (kindOf(a) === 'szoveg') - (kindOf(b) === 'szoveg')).slice(0, opt.sources ? opt.srcN : 0).map((x) => {
+  const srcModels = useMemo(() => {
+    const n = opt.sources ? opt.srcN : 0;
+    // tanórához: fele kép / ábra, fele szöveges forrás – a legjobban illők
+    const vis = useSrcs.filter((x) => kindOf(x) !== 'szoveg'); const txt = useSrcs.filter((x) => kindOf(x) === 'szoveg');
+    const nv = Math.min(vis.length, Math.ceil(n / 2)); const pick = [...vis.slice(0, nv), ...txt.slice(0, n - nv)];
+    if (pick.length < n) pick.push(...vis.slice(nv, nv + n - pick.length));
+    return pick.map((x) => {
     const lines = String(x.body || '').split('\n').map((l) => l.trim()).filter(Boolean);
     const cite = lines.filter((l) => /^\(.*\)$/.test(l)).pop() || '';
     const text = lines.filter((l) => l !== cite).join('\n');
     return { title: x.title, text: text.length > 1400 ? `${text.slice(0, 1390)} […]` : text, cite, url: x.images?.[0] ? publicUrl(x.images[0].path) : null, notes: (x.questions || []).map((q) => `${q.q} (${q.points || 1} p)`).join('\n') };
-  }), [srcs, opt.sources, opt.srcN]);
+  }); }, [useSrcs, opt.sources, opt.srcN]);
   const classic = useMemo(() => {
     if (theme !== 'klasszikus' || src !== 'fejezet' || !chF || !dg) return null;
-    return buildClassic({ ch: chF, meta: dg.chapters?.[Number(chi)] || {}, matTitle: mats.find((m) => m.id === mat)?.title || '', imgs: opt.images ? imgs : [], srcs: srcModels, opt });
-  }, [theme, src, chF, dg, chi, mats, mat, imgs, srcModels, opt]);
+    return buildClassic({ ch: chF, meta: dg.chapters?.[Number(chi)] || {}, matTitle: mats.find((m) => m.id === mat)?.title || '', imgs: opt.images ? useImgs : [], srcs: srcModels, opt });
+  }, [theme, src, chF, dg, chi, mats, mat, useImgs, srcModels, opt]);
 
   const download = async () => {
     setBusy('PowerPoint fájl készül…');
@@ -251,9 +269,10 @@ export default function Slides() {
           <b>Mi kerüljön bele?</b>
           {src === 'fejezet' && chk('causes', 'ok–okozat')}
           {chk('dates', 'évszámok')}{chk('people', 'személyek')}{chk('places', 'helyszínek')}{chk('concepts', 'fogalmak')}
-          {src === 'fejezet' && imgs.length > 0 && chk('images', `képek a tananyagból (${imgs.length})`)}
-          {src === 'fejezet' && srcs.length > 0 && chk('sources', `források a témához (${srcs.length} közül)`)}
-          {src === 'fejezet' && opt.sources && srcs.length > 0 && <select className="input input-sm" value={opt.srcN} onChange={(e) => setOpt({ ...opt, srcN: Number(e.target.value) })}>{[2, 4, 6, 8].map((n) => <option key={n} value={n}>{n} forrás</option>)}</select>}
+          {src === 'fejezet' && chk('all', `minden feltöltött anyagból${pool ? ` (${pool.imgs.length} kép, ${pool.srcs.length} forrás illik a témához)` : ' (keresés…)'}`)}
+          {src === 'fejezet' && useImgs.length > 0 && chk('images', `képek (${useImgs.length})`)}
+          {src === 'fejezet' && useSrcs.length > 0 && chk('sources', `források a témához (${useSrcs.length} közül)`)}
+          {src === 'fejezet' && opt.sources && useSrcs.length > 0 && <select className="input input-sm" value={opt.srcN} onChange={(e) => setOpt({ ...opt, srcN: Number(e.target.value) })}>{[2, 4, 6, 8].map((n) => <option key={n} value={n}>{n} forrás</option>)}</select>}
           {src === 'fejezet' && chk('quiz', 'kvízdiák')}
           {src === 'fejezet' && opt.quiz && <select className="input input-sm" value={opt.quizN} onChange={(e) => setOpt({ ...opt, quizN: Number(e.target.value) })}>{[2, 3, 5, 8].map((n) => <option key={n} value={n}>{n} kérdés</option>)}</select>}
         </div>

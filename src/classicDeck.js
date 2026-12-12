@@ -50,6 +50,10 @@ export function buildClassic({ ch, meta, matTitle, imgs = [], srcs = [], opt = {
   ];
   const quotes = srcs.filter((s) => !s.url && s.text);
   const S = [{ type: 'cover', title: topic, kicker: matTitle || '', years: meta.from != null ? `${meta.from < 0 ? `Kr. e. ${-meta.from}` : meta.from}–${meta.to}` : '', img: pool[0] || null }];
+  // az óra kérdései (a vázlat fő pontjai) – a tanóra eleje; a borító jegyzetében az óra menete
+  const heads = (ch.outline || []).map((o) => o.h).filter(Boolean);
+  S[0].notes = `Az óra menete (45 perc):\n• 5 perc – ráhangolás, az óra kérdései\n• 20–25 perc – új anyag a vázlat diái alapján\n• 10 perc – forráselemzés (képi és szöveges források)\n• 5 perc – érettségi minimum és ellenőrző kérdések`;
+  if (heads.length > 1) S.push({ type: 'outline', head: topic, lines: [{ lvl: 1, text: 'Az óra kérdései' }, ...heads.slice(0, 6).map((h) => ({ lvl: 2, text: h.endsWith('?') ? h : h }))], img: null });
   let pi = pool.length > 1 ? 1 : 0;
   (ch.outline || []).forEach((o) => {
     const lines = [{ lvl: 1, text: o.h }, ...toLines(o.points || [])].slice(0, 9);
@@ -60,13 +64,13 @@ export function buildClassic({ ch, meta, matTitle, imgs = [], srcs = [], opt = {
   if (opt.causes !== false && ch.causes?.length) S.push({ type: 'table', head: topic, lead: 'Ok és következmény', cols: ['Ok, előzmény', 'Következmény'], rows: ch.causes.slice(0, 6).map((c) => [cut(c.cause, 90), cut(c.effect, 110)]) });
   // a maradék képek galériában, diánként legfeljebb 3
   const rest = pool.slice(pi);
-  for (let i = 0; i < rest.length && i < 12; i += 3) S.push({ type: 'gallery', head: topic, imgs: rest.slice(i, i + 3) });
+  for (let i = 0; i < rest.length && i < (opt.galleryMax ?? 6); i += 3) S.push({ type: 'gallery', head: topic, imgs: rest.slice(i, i + 3) });
   const dates = [...(ch.dates || [])].sort((a, b) => (a.year ?? 0) - (b.year ?? 0)).slice(0, 12);
   const people = (ch.people || []).slice(0, 10);
   const concepts = (ch.concepts || []).slice(0, 12);
   const places = opt.places === false ? [] : (ch.places || []).slice(0, 10);
   if (dates.length || people.length || concepts.length || places.length) S.push({ type: 'minimum', head: topic, dates, people, concepts, places });
-  if (opt.quiz && ch.quiz?.length) ch.quiz.slice(0, opt.quizN || 3).forEach((q) => S.push({ type: 'quiz', head: topic, q: q.q, o: q.o || [], c: q.c, e: q.e }));
+  if (opt.quiz && ch.quiz?.length) ch.quiz.slice(0, Math.min(opt.quizN || 3, 5)).forEach((q) => S.push({ type: 'quiz', head: topic, q: q.q, o: q.o || [], c: q.c, e: q.e }));
   const n = S.length - 1;
   S.forEach((s, i) => { if (i) s.counter = `${i} / ${n}`; });
   return S;

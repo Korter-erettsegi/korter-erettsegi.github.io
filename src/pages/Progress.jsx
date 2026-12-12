@@ -155,6 +155,7 @@ export default function Progress() {
         A tanulási időt a KorTér mostantól méri: percenként számol, amíg a diák előtt nyitva van az oldal (a háttérben hagyott lap nem számít).
         A korábbi napokra ezért még nincs adat. Az oszlopfejlécre kattintva rendezheted a táblázatot.
       </p>
+      {cls && <Activity cls={cls} />}
       {cls && <Learning cls={cls} />}
     </div>
   );
@@ -202,6 +203,82 @@ function Learning({ cls }) {
           </tbody>
         </table>
       </div>
+    </section>
+  );
+}
+
+// ---------- Minden tevékenység: modulonként és idővonalon ----------
+const KINDS = { teszt: '📝', forrás: '📜', szóbeli: '🎓', tanulás: '📚', toronyostrom: '🏰', 'térkép-aréna': '🗺️', 'élő játék': '🎮' };
+const pct = (v) => (v != null ? `${v}%` : '–');
+function Activity({ cls }) {
+  const [who, setWho] = useState('');
+  const [kind, setKind] = useState('');
+  const act = useAsync(async () => {
+    const { data, error } = await supabase.rpc('class_activity', { p_class: cls });
+    if (error) throw new Error(/Could not find|does not exist/i.test(error.message) ? 'Futtasd le a supabase/19_diak_naplo.sql fájlt.' : error.message);
+    return data || [];
+  }, [cls]);
+  const feed = useAsync(async () => {
+    const { data, error } = await supabase.rpc('class_feed', { p_class: cls, p_member: who || null, p_limit: 300 });
+    if (error) throw new Error(error.message);
+    return data || [];
+  }, [cls, who]);
+  const r = act.data || [];
+  const used = (k) => r.filter((x) => Number(x[k]) > 0).length;
+  const mods = [['🎓 Szóbeli', used('oral_n')], ['📜 Források', used('src_n')], ['📝 Tesztek', used('quiz_n')], ['📚 Tanulás', used('study_done')], ['🏰 Toronyostrom', used('ladder_n')], ['🗺️ Aréna', used('arena_n')], ['🎮 Élő játék', used('live_n')], ['👑 Birodalom', r.filter((x) => x.empire_era).length]];
+  const rows = (feed.data || []).filter((f) => !kind || f.kind === kind);
+  const sel = r.find((x) => x.id === who);
+  return (
+    <section className="mt">
+      <h2>🔎 Minden tevékenység</h2>
+      {act.error && <div className="notice error">{act.error.message}</div>}
+      <div className="stat-row">{mods.map(([n, v]) => <div key={n} className="stat"><b>{v}/{r.length}</b><span>{n}</span></div>)}</div>
+      <div className="table-wrap">
+        <table className="table progress-table">
+          <thead><tr><th>Diák</th><th>🎓 Szóbeli</th><th>📜 Források</th><th>📝 Tesztek</th><th>📚 Fejezetek</th><th>🏰 Ostrom</th><th>🗺️ Aréna</th><th>🎮 Élő</th><th>👑 Birodalom</th><th></th></tr></thead>
+          <tbody>
+            {r.map((x) => (
+              <tr key={x.id} className={who === x.id ? 'row-on' : ''}>
+                <td><b>{x.nickname}</b><div className="muted small">{ago(x.last_seen)}</div></td>
+                <td>{x.oral_n ? <>{x.oral_n}× <span className="muted small">{pct(x.oral_avg)} · {x.oral_topics} tétel</span></> : '–'}</td>
+                <td>{x.src_n ? <>{x.src_n}× <span className="muted small">{pct(x.src_pct)}</span></> : '–'}</td>
+                <td>{x.quiz_n ? <>{x.quiz_n}× <span className="muted small">{pct(x.quiz_pct)}</span></> : '–'}</td>
+                <td>{x.study_done ? <>{x.study_done} <span className="muted small">{pct(x.study_pct)}</span></> : '–'}</td>
+                <td>{x.ladder_n ? <>{x.ladder_n}× <span className="muted small">max {x.ladder_best}.</span></> : '–'}</td>
+                <td>{x.arena_n ? <>{x.arena_n}× <span className="muted small">{x.arena_ok}✓ {x.arena_bad}✗</span></> : '–'}</td>
+                <td>{x.live_n || '–'}</td>
+                <td className="small">{x.empire_era || '–'}</td>
+                <td><button className="btn btn-sm" onClick={() => setWho(who === x.id ? '' : x.id)}>{who === x.id ? 'Mindenki' : 'Napló'}</button></td>
+              </tr>
+            ))}
+            {act.data && !r.length && <tr><td colSpan={10} className="muted">Ebben az osztályban még nincs diák.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+      <div className="row space center-v wrap gap mt">
+        <h3 className="m0">🕒 Napló {sel ? `– ${sel.nickname}` : '– az egész osztály'}</h3>
+        <div className="row gap wrap">
+          <select className="input input-sm" value={who} onChange={(e) => setWho(e.target.value)}><option value="">Minden diák</option>{r.map((x) => <option key={x.id} value={x.id}>{x.nickname}</option>)}</select>
+          <select className="input input-sm" value={kind} onChange={(e) => setKind(e.target.value)}><option value="">Minden tevékenység</option>{Object.keys(KINDS).map((k) => <option key={k} value={k}>{KINDS[k]} {k}</option>)}</select>
+        </div>
+      </div>
+      <div className="table-wrap mt-s" style={{ maxHeight: 480, overflowY: 'auto' }}>
+        <table className="table">
+          <thead><tr><th>Mikor</th><th>Diák</th><th>Mit csinált</th><th>Eredmény</th></tr></thead>
+          <tbody>
+            {rows.map((f, i) => (
+              <tr key={i}>
+                <td className="small">{f.at ? new Date(f.at).toLocaleString('hu-HU', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '–'}</td>
+                <td><b>{f.nickname}</b></td>
+                <td>{KINDS[f.kind] || '•'} <span className="muted small">{f.kind}</span> · {f.what}</td>
+                <td>{f.score != null ? (f.max ? `${f.score}/${f.max} (${Math.round((100 * f.score) / f.max)}%)` : f.score) : '–'}</td>
+              </tr>
+            ))}
+            {feed.data && !rows.length && <tr><td colSpan={4} className="muted">Még nincs rögzített tevékenység{sel ? ' ennél a diáknál' : ''}.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+      <p className="muted small">A napló a teszteket, forráselemzéseket, szóbeli gyakorlásokat, a Tanulás fejezeteit, a Toronyostromot, a Térkép-arénát és az élő játékokat mutatja. A Pörgető, a Földgömb és az Esszéműhely nem ment eredményt.</p>
     </section>
   );
 }
