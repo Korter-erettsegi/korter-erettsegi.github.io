@@ -10,6 +10,8 @@ import { useAsync } from '../useAsync.js';
 import { askAI, mdToHtml } from '../ai.js';
 import { toast, useHero } from '../hero.jsx';
 import Skyline from '../Skyline.jsx';
+import { MaterialFigures } from '../FigureGallery.jsx';
+import { pageRange } from '../figures.js';
 import { UNIVERSAL, HUNGARIAN, tpos, TICKS, yearLabel } from '../studyEras.js';
 
 const MAT_COLORS = ['#b5651d', '#2e86ab', '#7b4b94', '#2a9d8f', '#c8553d', '#5f7a2b', '#8d5a97', '#d17a22', '#3d5a80', '#9c6644', '#457b9d', '#6a4c93', '#588157'];
@@ -21,7 +23,7 @@ async function loadAll() {
   ]);
   const dmap = Object.fromEntries((digs || []).map((d) => [d.material_id, d.data]));
   // csak a fájllal (PDF, Word, kép) rendelkező tananyagok dolgozhatók fel
-  const list = (mats || []).filter((m) => (m.material_files || []).length > 0)
+  const list = (mats || []).filter((m) => (m.material_files || []).length > 0 && m.folder !== 'Archív')
     .sort((a, b) => (parseInt(a.title, 10) || 99) - (parseInt(b.title, 10) || 99) || a.title.localeCompare(b.title, 'hu'));
   return list.map((m, i) => ({ ...m, color: MAT_COLORS[i % MAT_COLORS.length], digest: dmap[m.id] || null }));
 }
@@ -344,7 +346,7 @@ export function StudyChapter() {
     setCh(null); setErr(''); setTab('vazlat');
     (async () => {
       try {
-        const { data: m } = await supabase.from('materials').select('id,title').eq('id', mid).single();
+        const { data: m } = await supabase.from('materials').select('id,title,subject,topic').eq('id', mid).single();
         if (!off) setMat(m);
         const d = await askAI({ action: 'digest', material_id: mid });
         if (!off) setDig(d);
@@ -444,6 +446,7 @@ export function StudyChapter() {
               try { setCh(await askAI({ action: 'chapter', material_id: mid, idx: i, force: true })); } catch (e) { setErr(e.message); }
             }}>↻ Fejezet újrafeldolgozása</button>}
           </div>
+          {mat?.subject === 'foldrajz' && pageRange(meta?.pages) && <MaterialFigures material={mat} pages={pageRange(meta.pages)} title="🗺️ A fejezet ábrái, térképei, képei" />}
         </>
       )}
     </div>
