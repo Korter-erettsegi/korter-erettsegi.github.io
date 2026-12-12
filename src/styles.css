@@ -1776,3 +1776,33 @@ a.lex-ask { text-decoration: none; display: inline-block; margin-left: 6px; }
 .lab-tabs a { padding: 8px 16px; border-radius: 10px 10px 0 0; text-decoration: none; color: var(--muted); font-weight: 600; border: 1px solid transparent; border-bottom: none; margin-bottom: -2px; }
 .lab-tabs a:hover { color: var(--fg); background: var(--soft); }
 .lab-tabs a.active { color: var(--primary); background: var(--card); border-color: var(--border); border-bottom: 2px solid var(--card); }
+/* fejléc: széles képernyőn szélesebb sáv, és a menüpontok ne vágódjanak le – ami nem fér el, új sorba tördelődik */
+@media (min-width: 1101px) {
+  .topbar-inner { max-width: min(1500px, 100%); }
+  .nav { overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; }
+  .nav-row { flex-wrap: wrap !important; row-gap: 0; }
+}
+
+/* ---------- Sötét mód: javítások ---------- */
+/* Papír jellegű (nyomtatható, világos hátterű) elemek: sötét módban is világosak maradnak,
+   de a bennük lévő szöveg sötét színt kap (a --fg, --muted stb. változókat itt visszaállítjuk) */
+[data-theme='dark'] :is(.pl-sheet, .pl-box, .pl-mind, .ws-sheet, .ws-text, .il-poster, .kr-page, .kr-panel, .kr-bubble, .jg-paper, .ok-c, .ok-e, .pp, .esc-card, .room-oral, .oral-fcard, .src-hero, .arena-challenge, .md-svg, .q-figure, .badge-lobby, .badge-running, .md-alert) {
+  --fg: hsl(220 35% 15%); --muted: hsl(220 12% 36%); --card: hsl(40 40% 98.5%); --soft: hsl(38 25% 91%); --border: hsl(38 20% 80%);
+  --primary: hsl(218 45% 26%); --primary-fg: hsl(40 40% 97%); --accent: hsl(36 70% 90%); --accent-fg: hsl(28 60% 22%);
+  --ok: hsl(145 45% 30%); --bad: hsl(4 62% 40%); --hist: hsl(18 60% 38%); --geo: hsl(170 45% 28%);
+  color-scheme: light;
+}
+[data-theme='dark'] :is(.pl-sheet, .pl-box, .pl-mind, .ws-text, .kr-page, .kr-panel, .ok-c, .ok-e) { color: hsl(220 35% 15%); }
+/* Tanulás – földrajzi témakör-kártyák: sötét kártya */
+[data-theme='dark'] .geo-card { background: var(--card); border-color: var(--border); border-top-color: var(--mc); }
+[data-theme='dark'] .geo-prog { background: var(--soft); }
+/* egyéb */
+[data-theme='dark'] .nav-szobeli { color: #ff9a9a !important; }
+[data-theme='dark'] .toast-ok { color: hsl(145 40% 10%); }
+[data-theme='dark'] .seg button.active { color: var(--primary-fg); }
+[data-theme='dark'] .paleo-illus { background: hsl(28 30% 18%); color: var(--fg); }
+[data-theme='dark'] .pglobe-err { background: var(--bad-bg); color: var(--fg); }
+[data-theme='dark'] .oral-part.p-A { background: hsl(205 40% 20%); color: var(--fg); }
+[data-theme='dark'] .oral-part.p-B { background: hsl(150 30% 18%); color: var(--fg); }
+[data-theme='dark'] .topo-atl { background: hsl(212 30% 20%); color: var(--fg); }
+[data-theme='dark'] .topo-atl.link:hover { background: hsl(212 35% 26%); }
