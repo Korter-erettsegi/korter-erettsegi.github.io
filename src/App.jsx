@@ -18,6 +18,8 @@ const EssayDetail = lazy(() => import('./pages/EssayDetail.jsx'));
 const Teacher = lazy(() => import('./pages/Teacher.jsx'));
 const MaterialEditor = lazy(() => import('./pages/MaterialEditor.jsx'));
 const QuizList = lazy(() => import('./pages/Quizzes.jsx').then((m) => ({ default: m.QuizList })));
+const SourceImport = lazy(() => import('./pages/SourceImport.jsx'));
+const Slides = lazy(() => import('./pages/Slides.jsx'));
 const QuizEditor = lazy(() => import('./pages/Quizzes.jsx').then((m) => ({ default: m.QuizEditor })));
 const GameHost = lazy(() => import('./pages/GameHost.jsx'));
 const Tasks = lazy(() => import('./pages/Tasks.jsx'));
@@ -236,6 +238,8 @@ function AppRoutes() {
       <Route path="/tanar/uj" element={<MaterialEditor />} />
       <Route path="/tanar/szerkeszt/:id" element={<MaterialEditor />} />
       <Route path="/tanar/kvizek" element={<QuizList />} />
+      <Route path="/tanar/diasor" element={<Slides />} />
+      <Route path="/tanar/forras-import" element={<SourceImport />} />
       <Route path="/tanar/diakok" element={<Progress />} />
       <Route path="/tanar/kviz/:id" element={<QuizEditor />} />
       <Route path="/tanar/jatek/:id" element={<GameHost />} />

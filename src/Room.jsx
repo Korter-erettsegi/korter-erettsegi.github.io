@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from './App.jsx';
 import { ROOM_ERAS, T } from './roomEras.js';
 import { useFeatures } from './features.js';
+import { supabase } from './supabase.js';
 import InstallButton from './Install.jsx';
 
 const load = (k, d) => { try { return localStorage.getItem(k) || d; } catch { return d; } };
@@ -14,18 +15,36 @@ const save = (k, v) => { try { localStorage.setItem(k, v); } catch { /* nincs t�
 export default function Room({ greeting }) {
   const nav = useNavigate();
   const { isTeacher, student } = useAuth();
-  const who = isTeacher ? 'tanar' : (student?.token || 'x');
+  // a választott szoba a diákhoz/tanárhoz tartozik (szerveren is), így a következő belépéskor is megmarad
+  const who = isTeacher ? 'tanar' : (student?.memberId || student?.token || 'x');
   const has = useFeatures();
-  const [eraKey, setEraKey] = useState(() => load('kortar-room-era2', 'jelen'));
+  const [eraKey, setEraKey] = useState(() => load(`kortar-room:${who}`, '') || load('kortar-room-era2', 'jelen'));
   const [view, setView] = useState('szoba');
   const [tab, setTab] = useState('szoba');
   const [hover, setHover] = useState(null);
-  const [picker, setPicker] = useState(() => !load(`kortar-room-chosen:${who}`, ''));
+  const [picker, setPicker] = useState(false);
+  useEffect(() => {
+    let off = false;
+    const local = load(`kortar-room:${who}`, '');
+    if (local) { setEraKey(local); return undefined; } // ezen az eszközön már választott
+    (async () => {
+      let era = null;
+      try { const { data } = await supabase.rpc('room_get', { p_token: isTeacher ? null : (student?.token || null) }); era = data; } catch { /* nincs net */ }
+      if (off) return;
+      if (era && ROOM_ERAS.some((e) => e.key === era)) { setEraKey(era); save(`kortar-room:${who}`, era); }
+      else setPicker(true); // még sosem választott: első belépés
+    })();
+    return () => { off = true; };
+  }, [who]);
   const era = ROOM_ERAS.find((e) => e.key === eraKey) || ROOM_ERAS.find((e) => e.key === 'jelen') || ROOM_ERAS[0];
   const idx = ROOM_ERAS.indexOf(era);
 
-  const pickEra = (k) => { setEraKey(k); setHover(null); setView('szoba'); save('kortar-room-era2', k); };
-  const choose = (k) => { pickEra(k); save(`kortar-room-chosen:${who}`, '1'); setPicker(false); setTab('szoba'); };
+  const remember = (k) => {
+    save(`kortar-room:${who}`, k); save('kortar-room-era2', k);
+    supabase.rpc('room_set', { p_token: isTeacher ? null : (student?.token || null), p_era: k }).then(() => {}, () => {});
+  };
+  const pickEra = (k) => { setEraKey(k); setHover(null); setView('szoba'); remember(k); };
+  const choose = (k) => { pickEra(k); setPicker(false); setTab('szoba'); };
   const go = (key) => {
     const t = T[key];
     if (!t) return;
@@ -130,7 +149,7 @@ export default function Room({ greeting }) {
           </div>
         </>
       )}
-      {picker && <RoomPicker current={era.key} first={!load(`kortar-room-chosen:${who}`, '')} onPick={choose} onClose={() => { save(`kortar-room-chosen:${who}`, '1'); setPicker(false); }} />}
+      {picker && <RoomPicker current={era.key} first={!load(`kortar-room:${who}`, '')} onPick={choose} onClose={() => { remember(era.key); setPicker(false); }} />}
     </section>
   );
 }
@@ -143,7 +162,7 @@ function RoomPicker({ current, first, onPick, onClose }) {
         <div className="rp-head">
           <div>
             <h2>{first ? 'Válaszd ki a szobádat!' : 'Szobaváltás'}</h2>
-            <p className="muted small">Melyik korban szeretnél tanulni? Minden szobában ugyanazok a funkciók várnak a tárgyak mögött – bármikor válthatsz.</p>
+            <p className="muted small">Melyik korban szeretnél tanulni? Minden szobában ugyanazok a funkciók várnak. A választásod megmarad a következő belépéskor is (más gépen is); a 🔄 Szobaváltás gombbal bármikor válthatsz.</p>
           </div>
           <button className="icon-btn" onClick={onClose} aria-label="Bezárás">✕</button>
         </div>
