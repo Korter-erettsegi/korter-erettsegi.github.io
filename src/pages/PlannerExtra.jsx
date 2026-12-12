@@ -82,7 +82,7 @@ function Panel({ p, i, go, onDone, era, cast }) {
   return (
     <div className={`kr-panel kr-${i % 3 === 2 ? 'wide' : 'n'}`}>
       <div className="kr-art">
-        {src && <img src={src} alt={p.scene} crossOrigin="anonymous" onLoad={() => { setSt('ok'); onDone(); }} onError={() => { if (k < 4) { setSt('load'); setTimeout(() => setK((x) => x + 1), 6000 + k * 4000); } else { setSt('err'); onDone(); } }} onLoadStart={() => setSt('load')} />}
+        {src && <img src={src} alt={p.scene} crossOrigin="anonymous" onLoad={() => { setSt('ok'); onDone(); }} onError={() => { if (k < 5) { setSt('load'); setTimeout(() => setK((x) => x + 1), 46000); } else { setSt('err'); onDone(); } }} onLoadStart={() => setSt('load')} />}
         {st !== 'ok' && <div className="kr-ph">{st === 'err' ? <>⚠️ Nem jött kép <button className="btn btn-sm no-print" onClick={() => { setSt('wait'); setK(k + 1); }}>Újra</button></> : <><span className="kr-ico">{p.icon}</span>{go ? <small><span className="spinner" /> rajzolás…</small> : <small>sorra kerül…</small>}</>}</div>}
       </div>
       <div className="kr-cap">{p.caption}</div>
@@ -123,12 +123,13 @@ export function Kepregeny({ d, title, meta = {} }) {
         {c && <button className="btn" disabled={!!busy || done < c.panels.length} onClick={save}>⬇ Mentés képként (PNG)</button>}
       </div>
       {busy && <div className="notice no-print"><span className="spinner" /> {busy}</div>}
-      {!c && !busy && <p className="muted">A fejezetből {n} kockás, színes, kézzel rajzolt hatású történelmi képregény készül: a forgatókönyvet a Mentor írja, a kockákat egy ingyenes képgeneráló rajzolja meg (felirat nélkül), a narrátorszöveget és a szövegbuborékokat a KorTér teszi rá. A rajzolás kockánként 10–30 másodperc.</p>}
+      {!c && !busy && <p className="muted">A fejezetből {n} kockás, színes, kézzel rajzolt hatású történelmi képregény készül: a forgatókönyvet a Mentor írja, a kockákat egy ingyenes képgeneráló rajzolja meg (felirat nélkül), a narrátorszöveget és a szövegbuborékokat a KorTér teszi rá. Az ingyenes generátor 45 másodpercenként egy képet rajzol, így egy 6 kockás képregény kb. 5 perc.</p>}
+      {c && done < c.panels.length && <div className="notice no-print"><span className="spinner" /> Rajzolás: {done} / {c.panels.length} kocka kész. Az ingyenes képgeneráló 45 másodpercenként egy képet rajzol – kb. {Math.ceil(((c.panels.length - done) * 50) / 60)} perc van hátra. Közben nyugodtan olvasd a kockák szövegét!</div>}
       {c && (
         <div id="kr-page" className="kr-page">
           <h3 className="kr-title">{c.title}</h3>
           <div className="kr-grid">
-            {c.panels.map((p, i) => <Panel key={`${c.title}-${i}`} p={p} i={i} go={i <= done} onDone={() => setDone((x) => Math.max(x, i + 1))} era={era} cast={cast} />)}
+            {c.panels.map((p, i) => <Panel key={`${c.title}-${i}`} p={p} i={i} go={i <= done} onDone={() => setTimeout(() => setDone((x) => Math.max(x, i + 1)), i + 1 < c.panels.length ? 46000 : 0)} era={era} cast={cast} />)}
           </div>
           {c.lesson && <p className="kr-lesson">💡 {c.lesson}</p>}
         </div>
