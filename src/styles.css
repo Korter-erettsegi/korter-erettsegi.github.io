@@ -1312,3 +1312,11 @@ h1, h2 { font-family: var(--serif); }
 @media (max-width: 860px) { .nav-install { display: block; } }
 .esc-install { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin: 10px 4px 0; padding: 8px 12px; border-radius: 10px; background: rgb(201 160 74 / .16); border: 1px solid rgb(201 160 74 / .5); color: #f3ead2; font-size: .9rem; }
 .esc-install:not(:has(button)) { display: none; }
+/* fejléc: a menü ne torlódjon rá a jobb oldali gombokra */
+.topbar-actions { flex: none; }
+@media (min-width: 1101px) {
+  .nav { min-width: 0; flex: 1 1 auto; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); mask-image: linear-gradient(90deg, #000 92%, transparent); }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { white-space: nowrap; flex: none; }
+}
+@media (max-width: 1500px) { .install-top .inst-txt { display: none; } .install-top { padding: 4px 9px; } }
