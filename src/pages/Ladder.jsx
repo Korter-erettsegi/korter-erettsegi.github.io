@@ -7,8 +7,11 @@ import { askAI, mdToHtml } from '../ai.js';
 import { toast, useHero } from '../hero.jsx';
 import Skyline from '../Skyline.jsx';
 import { UNIVERSAL } from '../studyEras.js';
+import { useSubject, SubjectTabs, subjOf } from '../subject.jsx';
+import { geoTitle } from './Study.jsx';
 
 const ERAS = UNIVERSAL.map((e, i) => [i + 1, e.name.replace(/ \(.*\)| „.*”/, '')]);
+const GEO_CATS = ['fogalom', 'topografia', 'egyeb'];
 const CATS = [['evszam', '📅 Évszámok'], ['fogalom', '💡 Fogalmak'], ['szemely', '👤 Személyek'], ['topografia', '📍 Topográfia'], ['kronologia', '🔢 Kronológia'], ['egyeb', '🧩 Egyéb']];
 const LETTERS = ['A', 'B', 'C', 'D'];
 const SAFE = [4, 9];
@@ -25,11 +28,15 @@ export default function Ladder() {
   const [game, setGame] = useState(null);
   const [busy, setBusy] = useState(false);
   const [mine, setMine] = useState([]);
+  const [subject] = useSubject();
+  const geo = subject === 'foldrajz';
+  // tantárgyváltáskor a másik tantárgy kijelölései törlődnek
+  useEffect(() => { setCfg((c) => ({ ...c, materials: c.materials.filter((id) => subjOf(mats.find((m) => m.id === id)) === subject), chapters: c.chapters.filter((x) => subjOf(mats.find((m) => m.id === x.m)) === subject), eras: geo ? [] : c.eras, cats: geo ? c.cats.filter((k) => GEO_CATS.includes(k)) : c.cats })); }, [subject, mats.length]);
 
   useEffect(() => {
     (async () => {
       const [{ data: m }, { data: d }] = await Promise.all([
-        supabase.from('materials').select('id,title').order('title'),
+        supabase.from('materials').select('id,title,subject').order('title'),
         supabase.from('material_digests').select('material_id,data'),
       ]);
       const dm = Object.fromEntries((d || []).map((x) => [x.material_id, x.data]));
@@ -56,7 +63,7 @@ export default function Ladder() {
         const { data } = await supabase.from('material_chapters').select('idx').eq('material_id', c.m).eq('idx', c.i).maybeSingle();
         if (!data) { toast('A Mentor feldolgozza a fejezetet…'); await askAI({ action: 'chapter', material_id: c.m, idx: c.i }); }
       }
-      const d = await rpc('ladder_start', { p_cfg: cfg });
+      const d = await rpc('ladder_start', { p_cfg: { ...cfg, subject } });
       setGame({ ...d, k: 0, used: [], removed: [], votes: null, hint: '', pick: null, res: null, over: false });
     } catch (e) { toast(e.message, 'bad'); }
     finally { setBusy(false); }
@@ -80,16 +87,17 @@ export default function Ladder() {
         <p className="lead">A torony 15 emeletét kell egymás után elfoglalnod: minden emeleten egy egyre nehezebb kérdés vár a tananyagból. Az 5. és a 10. emelet megerősített őrhely – ha elbuksz, onnan nem dobnak vissza. Három segítséged van: felezés, a Mentor tippje és az osztály szavazata. {isTeacher && <b>Tanárként jutalom nélkül, kipróbálásra játszol.</b>}</p>
       </section>
 
+      <SubjectTabs />
       <div className="ladder-setup">
         <div className="panel">
           <h3>1. Miből kérdezzen?</h3>
-          <p className="small muted">Ha semmit nem jelölsz be, az összes feldolgozott tananyagból és a Követelményekből kérdez.</p>
+          <p className="small muted">Ha semmit nem jelölsz be, a kiválasztott tantárgy összes feldolgozott tananyagából és a Követelményekből kérdez.</p>
           <div className="ladder-mats">
-            {mats.map((m) => (
+            {mats.filter((m) => subjOf(m) === subject).sort((a, b) => (geo ? (parseInt((a.title.match(/(\d+)/) || [])[1], 10) || 99) - (parseInt((b.title.match(/(\d+)/) || [])[1], 10) || 99) : 0)).map((m) => (
               <details key={m.id} open={cfg.materials.includes(m.id)}>
                 <summary>
                   <label onClick={(e) => e.stopPropagation()}>
-                    <input type="checkbox" checked={cfg.materials.includes(m.id)} onChange={() => toggle('materials', m.id)} /> {m.title}
+                    <input type="checkbox" checked={cfg.materials.includes(m.id)} onChange={() => toggle('materials', m.id)} /> {geo ? geoTitle(m) : m.title}
                   </label>
                 </summary>
                 <div className="study-chips">
@@ -103,14 +111,14 @@ export default function Ladder() {
           </div>
         </div>
         <div className="panel">
-          <h3>2. Korszak</h3>
-          <div className="study-chips">{ERAS.map(([n, l]) => <button key={n} type="button" className={`study-chip${cfg.eras.includes(n) ? ' active' : ''}`} onClick={() => toggle('eras', n)}>{l}</button>)}</div>
-          <h3 className="mt">3. Kérdéstípus</h3>
-          <div className="study-chips">{CATS.map(([k, l]) => <button key={k} type="button" className={`study-chip${cfg.cats.includes(k) ? ' active' : ''}`} onClick={() => toggle('cats', k)}>{l}</button>)}</div>
+          {!geo && <><h3>2. Korszak</h3>
+          <div className="study-chips">{ERAS.map(([n, l]) => <button key={n} type="button" className={`study-chip${cfg.eras.includes(n) ? ' active' : ''}`} onClick={() => toggle('eras', n)}>{l}</button>)}</div></>}
+          <h3 className={geo ? '' : 'mt'}>{geo ? '2' : '3'}. Kérdéstípus</h3>
+          <div className="study-chips">{CATS.filter(([k]) => !geo || GEO_CATS.includes(k)).map(([k, l]) => <button key={k} type="button" className={`study-chip${cfg.cats.includes(k) ? ' active' : ''}`} onClick={() => toggle('cats', k)}>{l}</button>)}</div>
           <p className="small muted">Semmi bejelölve = vegyes.</p>
-          <h3 className="mt">4. Érettségi szint</h3>
+          <h3 className="mt">{geo ? '3' : '4'}. Érettségi szint</h3>
           <div className="seg">{[['kozep', 'Közép'], ['emelt', 'Emelt'], ['vegyes', 'Vegyes']].map(([k, l]) => <button key={k} type="button" className={cfg.lvl === k ? 'on' : ''} onClick={() => setCfg({ ...cfg, lvl: k })}>{l}</button>)}</div>
-          <h3 className="mt">5. Nehézség</h3>
+          <h3 className="mt">{geo ? '4' : '5'}. Nehézség</h3>
           <div className="seg">{[['konnyu', '🙂 Könnyű'], ['kozepes', '😐 Közepes'], ['nehez', '😤 Nehéz']].map(([k, l]) => <button key={k} type="button" className={cfg.diff === k ? 'on' : ''} onClick={() => setCfg({ ...cfg, diff: k })}>{l}</button>)}</div>
           <label className="row gap center-v mt"><input type="checkbox" checked={cfg.lex} onChange={(e) => setCfg({ ...cfg, lex: e.target.checked })} /> Kérdések a Követelmények lexikonból is (ha kevés a tananyagkérdés)</label>
           <button className="btn btn-primary btn-lg mt" disabled={busy} onClick={start}>{busy ? 'Épül a torony…' : '🏰 Indulhat az ostrom!'}</button>
