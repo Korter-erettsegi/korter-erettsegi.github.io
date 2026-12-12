@@ -6,6 +6,7 @@ import { useAuth } from '../App.jsx';
 import { useAsync } from '../useAsync.js';
 import { askAI, mdToHtml } from '../ai.js';
 import { toast, useHero } from '../hero.jsx';
+import Skyline from '../Skyline.jsx';
 import { UNIVERSAL, HUNGARIAN, tpos, TICKS, yearLabel } from '../studyEras.js';
 
 const MAT_COLORS = ['#b5651d', '#2e86ab', '#7b4b94', '#2a9d8f', '#c8553d', '#5f7a2b', '#8d5a97', '#d17a22', '#3d5a80', '#9c6644', '#457b9d', '#6a4c93', '#588157'];
@@ -62,6 +63,7 @@ export function StudyHome() {
   return (
     <div className="container page study-page">
       <section className="study-hero">
+        <Skyline />
         <div>
           <p className="emp-kicker">🧭 Tanulás</p>
           <h1>Az egész tananyag egy idővonalon</h1>

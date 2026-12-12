@@ -5,6 +5,7 @@ import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { askAI, mdToHtml } from '../ai.js';
 import { toast, useHero } from '../hero.jsx';
+import Skyline from '../Skyline.jsx';
 import { UNIVERSAL } from '../studyEras.js';
 
 const ERAS = UNIVERSAL.map((e, i) => [i + 1, e.name.replace(/ \(.*\)| „.*”/, '')]);
@@ -73,6 +74,7 @@ export default function Ladder() {
   return (
     <div className="container page ladder-page">
       <section className="ladder-hero">
+        <Skyline />
         <p className="emp-kicker">🏰 Toronyostrom</p>
         <h1>Vedd be a vártornyot!</h1>
         <p className="lead">A torony 15 emeletét kell egymás után elfoglalnod: minden emeleten egy egyre nehezebb kérdés vár a tananyagból. Az 5. és a 10. emelet megerősített őrhely – ha elbuksz, onnan nem dobnak vissza. Három segítséged van: felezés, a Mentor tippje és az osztály szavazata. {isTeacher && <b>Tanárként jutalom nélkül, kipróbálásra játszol.</b>}</p>
