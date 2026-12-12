@@ -1,5 +1,6 @@
 import { Suspense, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import FullscreenBox from '../FullscreenBox.jsx';
 import { MODEL_GROUPS, MODELS } from '../models/registry.js';
 import { loadLexika } from '../data.js';
 import { useAsync } from '../useAsync.js';
@@ -47,9 +48,10 @@ function ModelDetail({ id }) {
       <p className="small"><Link to="/modellek">← Modellek</Link> · {MODEL_GROUPS.find((g) => g[0] === m.g)?.[1]}</p>
       <h1>{m.icon} {m.title}</h1>
       <p className="lead">{m.sub}</p>
-      <div className="card md-stage">
+      <FullscreenBox className="card md-stage">
+        <h2 className="fs-title">{m.icon} {m.title}</h2>
         <Suspense fallback={<p className="muted">Modell betöltése…</p>}><C /></Suspense>
-      </div>
+      </FullscreenBox>
       {terms.length > 0 && (
         <section className="mt">
           <h3>Kapcsolódó fogalmak</h3>

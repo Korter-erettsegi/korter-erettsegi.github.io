@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import FullscreenBox from '../FullscreenBox.jsx';
 import { Link } from 'react-router-dom';
 import { feature } from 'topojson-client';
 import MapView from '../globe/MapView.jsx';
@@ -200,6 +201,7 @@ export default function Foldgomb() {
         <Link to="/foldtortenet" className="btn btn-sm">🪨 Földtörténeti földgömb →</Link>
       </div>
 
+      <FullscreenBox className="globe-fs">
       <div className="toolbar globe-toolbar">
         <div className="seg seg-sm">
           <button className={level === 'kozep' ? 'on' : ''} onClick={() => setLevel('kozep')}>Középszint</button>
@@ -321,6 +323,7 @@ export default function Foldgomb() {
         <span><i className="tl-key hu" /> {mode === 'tort' ? 'magyar történelem' : 'magyarországi vonatkozás'}</span>
         <span><i className="tl-key world" /> {mode === 'tort' ? 'egyetemes történelem' : 'világ'}</span>
       </div>
+      </FullscreenBox>
       <p className="muted small">
         A térképet egérrel vagy ujjal mozgathatod, görgővel vagy két ujjal nagyíthatsz, a ⛶ gombbal teljes képernyőre válthatsz. A ◀ ▶ gombokkal vagy a nyílbillentyűkkel
         eseményről eseményre léphetsz. Az események a Követelmények évszámai{mode === 'geo' ? ' és földtörténeti fogalmai' : ''}.

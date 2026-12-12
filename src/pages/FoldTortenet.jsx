@@ -1,6 +1,7 @@
 // Földtörténeti földgömb (földrajz): a Föld képe az adott korban – ősföldrajzi rekonstrukciók, lemezek és mozgásuk,
 // a mai Magyarország egykori helye, jégkorszakok, forró pontok. A történelmi Időutazó földgömbtől külön oldal.
 import { useEffect, useMemo, useRef, useState } from 'react';
+import FullscreenBox from '../FullscreenBox.jsx';
 import { Link } from 'react-router-dom';
 import PaleoGlobe, { loadTexture } from '../globe/PaleoGlobe.jsx';
 import Timeline, { makeScale } from '../globe/Timeline.jsx';
@@ -163,6 +164,7 @@ export default function FoldTortenet() {
         <Link to="/foldgomb" className="btn btn-sm">🏛️ Történelmi földgömb →</Link>
       </div>
 
+      <FullscreenBox className="globe-fs">
       <div className="toolbar globe-toolbar">
         <div className="seg seg-sm">
           <button className={level === 'kozep' ? 'on' : ''} onClick={() => setLevel('kozep')}>Középszint</button>
@@ -297,6 +299,7 @@ export default function FoldTortenet() {
         <span><i className="tl-key hu" /> magyarországi vonatkozás</span>
         <span><i className="tl-key world" /> világ</span>
       </div>
+      </FullscreenBox>
       <p className="muted small">
         A gömböt egérrel vagy ujjal forgathatod, görgővel nagyíthatsz. Források: ősföldrajzi domborzat – C. R. Scotese és N. Wright (2018), PALEOMAP PaleoDEMs (CC BY 4.0);
         lemezmodellek – PALEOMAP (Scotese, 2016) és Merdith és mtsai (2021), GPlates; mai lemezhatárok – P. Bird (2003), PB2002 (ODC-BY); mai vulkánok – Smithsonian Institution, Global Volcanism Program: Volcanoes of the World (holocén vulkánok); tektonikai besorolásuk a legközelebbi lemezhatár alapján, közelítő.

@@ -1716,3 +1716,21 @@ h1, h2 { font-family: var(--serif); }
 .md-terms dt { font-weight: 700; }
 .md-terms dd { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
 .md-pager { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- Teljes képernyő (modellek, földgömbök) ---------- */
+.fs-box { position: relative; }
+.fs-btn { position: absolute; top: 8px; right: 8px; z-index: 6; box-shadow: var(--shadow); }
+.globe-fs { padding-top: 2px; }
+.globe-fs > .toolbar { padding-right: 160px; }
+@media (max-width: 700px) { .globe-fs > .toolbar { padding-right: 0; padding-top: 40px; } }
+.fs-title { display: none; margin: 0 0 8px; }
+.fs-on { background: var(--bg); color: var(--fg); overflow: auto; padding: 14px 18px; box-sizing: border-box; }
+.fs-on:fullscreen, .fs-on:-webkit-full-screen { width: 100vw; height: 100vh; }
+.fs-pseudo { position: fixed; inset: 0; z-index: 3000; width: 100vw; height: 100dvh; border-radius: 0; }
+.fs-on .fs-btn { position: fixed; top: 10px; right: 12px; }
+.fs-on .fs-title { display: block; padding-right: 140px; }
+.fs-on .md-svg { max-width: none !important; width: 100%; max-height: 72vh; }
+.fs-on .md-row > .md-svg { max-height: 62vh; }
+.fs-on .map-box { height: calc(100vh - 320px); max-height: none; min-height: 320px; }
+.fs-on.globe-fs .globe-layout { grid-template-columns: minmax(0, 1fr) 340px; }
+.fs-on .globe-card { max-height: calc(100vh - 220px); overflow: auto; }
