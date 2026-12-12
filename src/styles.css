@@ -1408,3 +1408,5 @@ h1, h2 { font-family: var(--serif); }
 .ws-text { white-space: pre-wrap; font-family: Georgia, serif; border-left: 3px solid #c9a04a; padding: 4px 10px; background: #faf6ec; font-size: .95rem; }
 .ws-q { margin-top: 8px; } .ws-q span { color: #666; } .ws-lines { height: 58px; background: repeating-linear-gradient(transparent 0 27px, #bbb 27px 28px); }
 @media print { .container.page:has(.ws-wrap) > :not(.ws-wrap) { display: none !important; } .ws-sheet { border: 0; max-width: none; padding: 0; } }
+.ppt-log { max-height: 220px; overflow: auto; font-size: .82rem; font-family: ui-monospace, Consolas, monospace; background: var(--soft); border-radius: 8px; padding: 8px 10px; }
+.ppt-log .bad { color: #b03a2e; }

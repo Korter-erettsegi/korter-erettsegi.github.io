@@ -194,15 +194,19 @@ export default function PptImport() {
   const [drive, setDrive] = useState('');
   const [done, setDone] = useState(null);
   const [open, setOpen] = useState(null);
+  const [logs, setLogs] = useState([]);
+  const addLog = (t, bad) => setLogs((l) => [...l.slice(-400), { t, bad }]);
 
   const read = async (files) => {
-    setBusy('Fájlok megnyitása…'); setDone(null);
+    setBusy('Fájlok megnyitása…'); setDone(null); setLogs([]); setDecks([]);
+    const exts = {}; files.forEach((f) => { const e = (f.name.match(/\.([^.]+)$/) || [, '(nincs)'])[1].toLowerCase(); exts[e] = (exts[e] || 0) + 1; });
+    addLog(`${files.length} fájl kiválasztva (${Object.entries(exts).map(([e, n]) => `${n} db .${e}`).join(', ')}).`);
     try {
       const { default: JSZip } = await import('jszip');
       const list = []; const pkgDecks = [];
       for (const f of files) {
         if (/\.zip$/i.test(f.name)) {
-          if (f.size > 1.5 * 1024 ** 3) { toast(`${f.name}: ${Math.round(f.size / 1024 ** 3 * 10) / 10} GB – ekkora ZIP-et a böngésző nem tud megnyitni. Csomagold ki, és a „📁 Mappa kiválasztása” gombbal add meg a mappát (vagy jelöld ki a .pptx fájlokat).`, 'bad'); continue; }
+          if (f.size > 1.5 * 1024 ** 3) { addLog(`✖ ${f.name}: túl nagy ZIP – csomagold ki, és a mappát add meg.`, true); toast(`${f.name}: ${Math.round(f.size / 1024 ** 3 * 10) / 10} GB – ekkora ZIP-et a böngésző nem tud megnyitni. Csomagold ki, és a „📁 Mappa kiválasztása” gombbal add meg a mappát (vagy jelöld ki a .pptx fájlokat).`, 'bad'); continue; }
           const z = await JSZip.loadAsync(f);
           // KorTér Gyűjtő csomag?
           const mf = z.file('manifest.json');
@@ -220,9 +224,10 @@ export default function PptImport() {
           }
           for (const [n, e] of Object.entries(z.files)) if (!e.dir && /\.pptx$/i.test(n) && !/(^|\/)(__MACOSX|~\$)/.test(n)) list.push({ name: n, data: () => e.async('arraybuffer') });
         } else if (/\.pptx$/i.test(f.name) && !/(^|\/)~\$/.test(f.name)) list.push({ name: f.webkitRelativePath || f.name, data: () => f.arrayBuffer() });
-        else if (/\.ppt$/i.test(f.name)) toast(`${f.name}: a régi .ppt formátumot előbb mentsd el .pptx-ként a PowerPointban.`, 'bad');
+        else if (/\.ppt$/i.test(f.name)) addLog(`⚠ ${f.webkitRelativePath || f.name}: régi .ppt – mentsd el .pptx-ként.`, true);
       }
-      const out = [];
+      const out = [...pkgDecks];
+      if (pkgDecks.length) { setDecks([...out]); addLog(`📦 KorTér-csomag: ${pkgDecks.length} diasor.`); }
       for (let i = 0; i < list.length; i += 1) {
         setBusy(`Diasorok feldolgozása: ${i + 1} / ${list.length} – ${list[i].name.replace(/^.*\//, '')}`);
         try {
@@ -231,11 +236,16 @@ export default function PptImport() {
             for (const it of d.items) if (it.media) it.thumb = await thumbUrl(d.zip, it.media);
             d.JSZip = JSZip; d.data = list[i].data; d.zip = null; // a nagy fájlt nem tartjuk a memóriában, mentéskor újra megnyitjuk
             out.push(d);
+            setDecks([...out]); // fokozatosan jelennek meg – a mentés gomb már közben is elérhető
+            addLog(`✔ ${list[i].name}: ${d.slides.length} dia, ${d.items.filter((x) => x.kind !== 'ki').length} forrás/ábra`);
           }
-        } catch (e) { toast(`${list[i].name}: ${/could not be read|NotReadable/i.test(e.message) ? 'a fájl nem olvasható – ha OneDrive-on van, előbb töltsd le a gépre („Mindig megtartás ezen az eszközön”)' : e.message}`, 'bad'); }
+        } catch (e) {
+          const why = /could not be read|NotReadable|NotFound/i.test(`${e.name} ${e.message}`) ? 'nem olvasható – valószínűleg csak a felhőben (OneDrive) van meg. Másold a mappát a gépre (pl. C:\\KorTer), vagy használd a KorTér Gyűjtő programot.' : e.message;
+          addLog(`✖ ${list[i].name}: ${why}`, true);
+        }
       }
-      out.unshift(...pkgDecks);
       setDecks(out);
+      if (!list.length && !pkgDecks.length) addLog('Nem találtam .pptx fájlt a kiválasztásban.', true);
       if (!out.length) toast('Nem találtam .pptx fájlt.', 'bad');
     } catch (e) { toast(e.message, 'bad'); } finally { setBusy(''); }
   };
@@ -324,6 +334,7 @@ export default function PptImport() {
         </div>
         <p className="small muted mt-s"><b>Nagyon sok diasornál</b> használd a telepíthető <b>KorTér Gyűjtő</b> programot (lent): a gépeden bontja ki a diasorokat, és korszakonként kis „KorTér-csomagot” készít, amit itt a „📦 KorTér-csomag” gombbal töltesz fel. <b>Vagy</b> ne tömörítsd: a „📁 Mappa kiválasztása” gombbal add meg a kicsomagolt mappát – egyenként dolgozom fel a fájlokat, így bármekkora lehet. Ha a mappa OneDrive-on van, előbb töltsd le a gépre (jobb gomb → „Mindig megtartás ezen az eszközön”). A régi .ppt fájlokat mentsd el .pptx-ként. A letölthető diasorokat tömörítve (kisebb képekkel) tárolom.</p>
         {busy && <div className="notice mt"><span className="spinner" /> {busy}</div>}
+        {logs.length > 0 && <div className="ppt-log mt">{logs.map((l, i) => <div key={i} className={l.bad ? 'bad' : ''}>{l.t}</div>)}</div>}
       </section>
       <section className="panel mt ppt-tool">
         <h3 className="m0">🖥️ KorTér Gyűjtő – telepíthető program (Windows)</h3>
