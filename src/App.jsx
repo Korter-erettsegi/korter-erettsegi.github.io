@@ -16,6 +16,7 @@ const Porgeto = lazy(() => import('./pages/Porgeto.jsx'));
 const Foldgomb = lazy(() => import('./pages/Foldgomb.jsx'));
 const FoldTortenet = lazy(() => import('./pages/FoldTortenet.jsx'));
 const Modellek = lazy(() => import('./pages/Modellek.jsx'));
+const Animaciok = lazy(() => import('./pages/Animaciok.jsx'));
 import Essays from './pages/Essays.jsx';
 const EssayDetail = lazy(() => import('./pages/EssayDetail.jsx'));
 const Teacher = lazy(() => import('./pages/Teacher.jsx'));
@@ -104,7 +105,7 @@ function AuthProvider({ children }) {
 // ---------- Elrendezés ----------
 // két sor: tanulás és anyagok / gyakorlás és játék
 const NAV_ROWS = [
-  ['📚', 'Tanulás', [['/tanulas', 'Tanulás'], ['/tananyagok', 'Tananyagok'], ['/diasorok', 'Diasorok'], ['/forrasok', 'Források'], ['/vazlat', 'Vázlatok'], ['/kovetelmenyek', 'Fogalomtár'], ['/topografia', 'Topográfia'], ['/abratar', 'Ábratár'], ['/modellek', 'Modellek'], ['/esszemuhely', 'Esszék']]],
+  ['📚', 'Tanulás', [['/tanulas', 'Tanulás'], ['/tananyagok', 'Tananyagok'], ['/diasorok', 'Diasorok'], ['/forrasok', 'Források'], ['/vazlat', 'Vázlatok'], ['/kovetelmenyek', 'Fogalomtár'], ['/topografia', 'Topográfia'], ['/abratar', 'Ábratár'], ['/modellek', 'Labor'], ['/esszemuhely', 'Esszék']]],
   ['🎮', 'Gyakorlás', [['/feladatok', 'Feladatok'], ['/hos', 'Hősöm'], ['/toronyostrom', 'Toronyostrom'], ['/birodalom', 'Birodalom'], ['/arena', 'Térkép-aréna'], ['/porgeto', 'Pörgető'], ['/foldgomb', 'Földgömb']]],
 ];
 
@@ -149,7 +150,9 @@ function Header() {
                 {ri === 0 && has('szobeli') && <NavLink to="/szobeli" className="nav-szobeli">🎓 Szóbeli</NavLink>}
                 {items.filter(([to]) => !NAV_SUBJ[to] || (okSubj.includes(NAV_SUBJ[to]) && NAV_SUBJ[to] === curSubj)).map(([to, label]) => (to === '/foldgomb' && curSubj === 'foldrajz'
                   ? <NavLink key={to} to="/foldtortenet" title="Földtörténeti földgömb">Földgömb</NavLink>
-                  : <NavLink key={to} to={to}>{label}</NavLink>))}
+                  : to === '/modellek'
+                    ? <NavLink key={to} to={to} title="Modellek, terepasztal, animációk" className={() => (/^\/(modellek|terepasztal|animaciok)/.test(loc.pathname) ? 'active' : '')}>{label}</NavLink>
+                    : <NavLink key={to} to={to}>{label}</NavLink>))}
                 {ri === 1 && isTeacher && <NavLink to="/tanar/eredmenyek" className="nav-teacher" title="Diákok eredményei">📊<span className="nt-l"> Eredmények</span></NavLink>}
                 {ri === 1 && isTeacher && <NavLink to="/tanar/osztalyok" className="nav-teacher" title="Osztályok és láthatóság">🏫<span className="nt-l"> Osztályok</span></NavLink>}
               </div>
@@ -236,6 +239,8 @@ function AppRoutes() {
       <Route path="/foldtortenet" element={<FoldTortenet />} />
       <Route path="/modellek" element={<Modellek />} />
       <Route path="/modellek/:id" element={<Modellek />} />
+      <Route path="/terepasztal" element={<Modellek only={['terepasztal']} terep />} />
+      <Route path="/animaciok" element={<Animaciok />} />
       <Route path="/esszemuhely" element={<Essays />} />
       <Route path="/esszemuhely/:id" element={<EssayDetail />} />
       <Route path="/hos" element={<Hero />} />
