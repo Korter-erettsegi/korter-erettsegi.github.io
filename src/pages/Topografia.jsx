@@ -1,6 +1,7 @@
 // Földrajz – topográfia (középszint): a 2024-es részletes érettségi követelmény topográfiai névanyaga
 // térségenként, magyarázattal, önellenőrzéssel és a hozzá illő Seterra-térképkvízekkel.
 import { useEffect, useMemo, useState } from 'react';
+import { useFullscreen, FsButton } from '../FullscreenBox.jsx';
 import { Link } from 'react-router-dom';
 import { loadLexika, normalize } from '../data.js';
 import { useAsync } from '../useAsync.js';
@@ -50,14 +51,15 @@ function AtlasViewer({ atl, at, onClose }) {
   const turn = (d) => setRot((r) => { const n = { ...r, [pdf]: (((r[pdf] ?? ROT[pdf] ?? 0) + d) % 360 + 360) % 360 }; try { localStorage.setItem(ROT_KEY, JSON.stringify(n)); } catch { /* nincs tárhely */ } return n; });
   const [pdf, setPdf] = useState(at.p + 4);
   const [zoom, setZoom] = useState(null);
+  const fs = useFullscreen();
   const printed = pdf - 4;
   const deg = rot[pdf] ?? ROT[pdf] ?? 0;
   const side = deg % 180 !== 0;
   const lap = [...(atl?.lapok || [])].reverse().find(([s]) => s <= printed);
-  useEffect(() => { const k = (e) => { if (e.key === 'Escape') onClose(); if (e.key === 'ArrowRight') setPdf((x) => Math.min(ATL_PAGES, x + 1)); if (e.key === 'ArrowLeft') setPdf((x) => Math.max(1, x - 1)); }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [onClose]);
+  useEffect(() => { const k = (e) => { if (e.key === 'Escape' && !document.fullscreenElement) onClose(); if (e.key === 'ArrowRight') setPdf((x) => Math.min(ATL_PAGES, x + 1)); if (e.key === 'ArrowLeft') setPdf((x) => Math.max(1, x - 1)); }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [onClose]);
   return (
     <div className="atl-modal" onClick={onClose}>
-      <div className="atl-box" onClick={(e) => e.stopPropagation()}>
+      <div className={`atl-box ${fs.on ? 'fs-on' : ''} ${fs.pseudo ? 'fs-pseudo' : ''}`} ref={fs.ref} onClick={(e) => e.stopPropagation()}>
         <div className="row space center-v wrap gap">
           <b>📘 {printed > 0 ? `${printed}. oldal` : 'Borító'}{lap ? ` – ${lap[1].charAt(0)}${lap[1].slice(1).toLowerCase()}` : ''}{at.g && printed === at.p ? ` · keresd: ${at.g} mező${at.name ? ` (${at.name})` : ''}` : ''}</b>
           <div className="row gap">
@@ -65,6 +67,7 @@ function AtlasViewer({ atl, at, onClose }) {
             <button className="btn btn-sm" onClick={() => { setPdf((x) => Math.min(ATL_PAGES, x + 1)); setZoom(null); }}>›</button>
             <button className="btn btn-sm" title="Forgatás balra" onClick={() => { turn(-90); setZoom(null); }}>⟲</button>
             <button className="btn btn-sm" title="Forgatás jobbra" onClick={() => { turn(90); setZoom(null); }}>⟳</button>
+            <FsButton fs={fs} />
             <a className="btn btn-sm" href={atlImg(pdf)} target="_blank" rel="noreferrer">⤢ Új lapon</a>
             <button className="btn btn-sm" onClick={onClose}>✕</button>
           </div>

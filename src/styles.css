@@ -1734,3 +1734,16 @@ h1, h2 { font-family: var(--serif); }
 .fs-on .map-box { height: calc(100vh - 320px); max-height: none; min-height: 320px; }
 .fs-on.globe-fs .globe-layout { grid-template-columns: minmax(0, 1fr) 340px; }
 .fs-on .globe-card { max-height: calc(100vh - 220px); overflow: auto; }
+.fs-media .fs-btn { top: 8px; right: 8px; opacity: .92; }
+.fs-media.fs-on { display: flex; align-items: center; justify-content: center; padding: 48px 10px 10px; background: #1b1d22; }
+.fs-media.fs-on .pdf-frame { width: 100%; height: calc(100vh - 60px); max-height: none; }
+.fs-media.fs-on img { max-width: 100%; max-height: calc(100vh - 60px); object-fit: contain; }
+.atl-box.fs-on { width: 100vw; height: 100vh; max-height: none; border-radius: 0; }
+.atl-box.fs-on .atl-view img { max-height: calc(100vh - 110px); }
+.atl-box.fs-on .atl-view img.side { max-width: calc(100vh - 120px); max-height: 98vw; }
+.atl-box.fs-on .atl-view:has(img.side) { height: calc(100vh - 110px); }
+.fs-poster.fs-on { padding-top: 50px; }
+.fs-poster:not(.fs-on) .fs-btn { top: 6px; right: 6px; }
+@media print { .fs-btn { display: none !important; } }
+.fs-media:not(.fs-on) { display: flex; flex-direction: column; }
+.fs-media:not(.fs-on) .fs-btn { position: static; align-self: flex-end; margin-bottom: 6px; }
