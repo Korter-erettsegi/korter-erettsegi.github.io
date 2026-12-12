@@ -1,0 +1,230 @@
+// Toronyostrom: 15 emeletes vártorony, emeletenként egy kérdés a lektorált tananyagokból és a Követelmények lexikonból
+import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { supabase } from '../supabase.js';
+import { useAuth } from '../App.jsx';
+import { askAI, mdToHtml } from '../ai.js';
+import { toast, useHero } from '../hero.jsx';
+import { UNIVERSAL } from '../studyEras.js';
+
+const ERAS = UNIVERSAL.map((e, i) => [i + 1, e.name.replace(/ \(.*\)| „.*”/, '')]);
+const CATS = [['evszam', '📅 Évszámok'], ['fogalom', '💡 Fogalmak'], ['szemely', '👤 Személyek'], ['topografia', '📍 Topográfia'], ['kronologia', '🔢 Kronológia'], ['egyeb', '🧩 Egyéb']];
+const LETTERS = ['A', 'B', 'C', 'D'];
+const SAFE = [4, 9];
+
+export default function Ladder() {
+  const { isTeacher, student } = useAuth();
+  const [sp] = useSearchParams();
+  const [mats, setMats] = useState([]);
+  const [cfg, setCfg] = useState(() => ({
+    materials: sp.get('anyag') ? [sp.get('anyag')] : [],
+    chapters: sp.get('anyag') && sp.get('fejezet') != null ? [{ m: sp.get('anyag'), i: Number(sp.get('fejezet')) }] : [],
+    eras: [], cats: [], lvl: 'vegyes', diff: 'kozepes', lex: true,
+  }));
+  const [game, setGame] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [mine, setMine] = useState([]);
+
+  useEffect(() => {
+    (async () => {
+      const [{ data: m }, { data: d }] = await Promise.all([
+        supabase.from('materials').select('id,title').order('title'),
+        supabase.from('material_digests').select('material_id,data'),
+      ]);
+      const dm = Object.fromEntries((d || []).map((x) => [x.material_id, x.data]));
+      setMats((m || []).filter((x) => dm[x.id]).map((x) => ({ ...x, digest: dm[x.id] }))
+        .sort((a, b) => (parseInt(a.title, 10) || 99) - (parseInt(b.title, 10) || 99)));
+    })();
+  }, []);
+  useEffect(() => {
+    if (student) supabase.rpc('ladder_my', { p_token: student.token }).then(({ data }) => setMine(data || []));
+  }, [student?.token, game?.over]);
+
+  const token = student?.token || null;
+  const rpc = async (fn, args) => {
+    const { data, error } = await supabase.rpc(fn, { p_token: isTeacher ? null : token, ...args });
+    if (error) throw new Error(error.message);
+    return data;
+  };
+
+  const start = async () => {
+    setBusy(true);
+    try {
+      // a kiválasztott, még fel nem dolgozott fejezeteket előbb a Mentor feldolgozza
+      for (const c of cfg.chapters) {
+        const { data } = await supabase.from('material_chapters').select('idx').eq('material_id', c.m).eq('idx', c.i).maybeSingle();
+        if (!data) { toast('A Mentor feldolgozza a fejezetet…'); await askAI({ action: 'chapter', material_id: c.m, idx: c.i }); }
+      }
+      const d = await rpc('ladder_start', { p_cfg: cfg });
+      setGame({ ...d, k: 0, used: [], removed: [], votes: null, hint: '', pick: null, res: null, over: false });
+    } catch (e) { toast(e.message, 'bad'); }
+    finally { setBusy(false); }
+  };
+
+  if (!isTeacher && !student) return <div className="container page"><h1>🏰 Toronyostrom</h1><p>Lépj be a játékhoz.</p></div>;
+  if (game) return <Play game={game} setGame={setGame} rpc={rpc} isTeacher={isTeacher} />;
+
+  const toggle = (key, v) => setCfg((c) => ({ ...c, [key]: c[key].includes(v) ? c[key].filter((x) => x !== v) : [...c[key], v] }));
+  const toggleCh = (m, i) => setCfg((c) => {
+    const has = c.chapters.some((x) => x.m === m && x.i === i);
+    return { ...c, chapters: has ? c.chapters.filter((x) => !(x.m === m && x.i === i)) : [...c.chapters, { m, i }] };
+  });
+
+  return (
+    <div className="container page ladder-page">
+      <section className="ladder-hero">
+        <p className="emp-kicker">🏰 Toronyostrom</p>
+        <h1>Vedd be a vártornyot!</h1>
+        <p className="lead">A torony 15 emeletét kell egymás után elfoglalnod: minden emeleten egy egyre nehezebb kérdés vár a tananyagból. Az 5. és a 10. emelet megerősített őrhely – ha elbuksz, onnan nem dobnak vissza. Három segítséged van: felezés, a Mentor tippje és az osztály szavazata. {isTeacher && <b>Tanárként jutalom nélkül, kipróbálásra játszol.</b>}</p>
+      </section>
+
+      <div className="ladder-setup">
+        <div className="panel">
+          <h3>1. Miből kérdezzen?</h3>
+          <p className="small muted">Ha semmit nem jelölsz be, az összes feldolgozott tananyagból és a Követelményekből kérdez.</p>
+          <div className="ladder-mats">
+            {mats.map((m) => (
+              <details key={m.id} open={cfg.materials.includes(m.id)}>
+                <summary>
+                  <label onClick={(e) => e.stopPropagation()}>
+                    <input type="checkbox" checked={cfg.materials.includes(m.id)} onChange={() => toggle('materials', m.id)} /> {m.title}
+                  </label>
+                </summary>
+                <div className="study-chips">
+                  {m.digest.chapters.map((c) => (
+                    <button key={c.idx} type="button" className={`study-chip${cfg.chapters.some((x) => x.m === m.id && x.i === c.idx) ? ' active' : ''}`} onClick={() => toggleCh(m.id, c.idx)}>{c.idx + 1}. {c.title}</button>
+                  ))}
+                </div>
+              </details>
+            ))}
+            {!mats.length && <p className="muted small">Még nincs feldolgozott tananyag – nyisd meg a <Link to="/tanulas">Tanulás</Link> fület, a Mentor ott elkészíti az adatbankot. Addig a Követelményekből kérdez.</p>}
+          </div>
+        </div>
+        <div className="panel">
+          <h3>2. Korszak</h3>
+          <div className="study-chips">{ERAS.map(([n, l]) => <button key={n} type="button" className={`study-chip${cfg.eras.includes(n) ? ' active' : ''}`} onClick={() => toggle('eras', n)}>{l}</button>)}</div>
+          <h3 className="mt">3. Kérdéstípus</h3>
+          <div className="study-chips">{CATS.map(([k, l]) => <button key={k} type="button" className={`study-chip${cfg.cats.includes(k) ? ' active' : ''}`} onClick={() => toggle('cats', k)}>{l}</button>)}</div>
+          <p className="small muted">Semmi bejelölve = vegyes.</p>
+          <h3 className="mt">4. Érettségi szint</h3>
+          <div className="seg">{[['kozep', 'Közép'], ['emelt', 'Emelt'], ['vegyes', 'Vegyes']].map(([k, l]) => <button key={k} type="button" className={cfg.lvl === k ? 'on' : ''} onClick={() => setCfg({ ...cfg, lvl: k })}>{l}</button>)}</div>
+          <h3 className="mt">5. Nehézség</h3>
+          <div className="seg">{[['konnyu', '🙂 Könnyű'], ['kozepes', '😐 Közepes'], ['nehez', '😤 Nehéz']].map(([k, l]) => <button key={k} type="button" className={cfg.diff === k ? 'on' : ''} onClick={() => setCfg({ ...cfg, diff: k })}>{l}</button>)}</div>
+          <label className="row gap center-v mt"><input type="checkbox" checked={cfg.lex} onChange={(e) => setCfg({ ...cfg, lex: e.target.checked })} /> Kérdések a Követelmények lexikonból is (ha kevés a tananyagkérdés)</label>
+          <button className="btn btn-primary btn-lg mt" disabled={busy} onClick={start}>{busy ? 'Épül a torony…' : '🏰 Indulhat az ostrom!'}</button>
+        </div>
+      </div>
+
+      {mine.length > 0 && (
+        <div className="panel mt">
+          <h3>Legutóbbi ostromaid</h3>
+          <table className="table"><tbody>
+            {mine.map((g, i) => <tr key={i}><td>{new Date(g.at).toLocaleString('hu-HU')}</td><td>{g.k}. emelet</td><td>{g.status === 'won' ? '🏰 Bevette a tornyot' : g.status === 'quit' ? '🏳️ Visszavonult' : '⚔️ Visszaverték'}</td><td>{g.prize} pont</td><td>{g.reward ? `+${g.reward} 🪙` : ''}</td></tr>)}
+          </tbody></table>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Play({ game, setGame, rpc, isTeacher }) {
+  const hero = useHero();
+  const [lock, setLock] = useState(false);
+  const q = game.questions[Math.min(game.k, 14)];
+  const vals = game.values;
+  const upd = (p) => setGame((g) => ({ ...g, ...p }));
+
+  const answer = async (n) => {
+    if (lock || game.over || game.removed.includes(n)) return;
+    setLock(true); upd({ pick: n });
+    try {
+      const r = await rpc('ladder_answer', { p_id: game.id, p_pick: n });
+      await new Promise((ok) => setTimeout(ok, 900));
+      upd({ res: r });
+      if (r.status !== 'play') { upd({ over: true }); if (r.reward) { toast(`+${r.reward} 🪙 arany!`, 'ok'); hero?.refresh?.(); } }
+    } catch (e) { toast(e.message, 'bad'); }
+    finally { setLock(false); }
+  };
+  const next = () => upd({ k: game.res.k, pick: null, res: null, removed: [], votes: null, hint: '' });
+  const life = async (kind) => {
+    if (game.used.includes(kind) || game.res) return;
+    try {
+      const r = await rpc('ladder_life', { p_id: game.id, p_kind: kind });
+      upd({ used: [...game.used, kind] });
+      if (kind === 'half') upd({ removed: r.remove || [] });
+      if (kind === 'vote') upd({ votes: r.votes });
+      if (kind === 'hint') {
+        upd({ hint: '🦉 gondolkodik…' });
+        const opts = q.o.map((o, i) => `${LETTERS[i]}) ${o}`).filter((_, i) => !game.removed.includes(i)).join('\n');
+        const { answer: a } = await askAI({ action: 'explain', messages: [{ role: 'user', content: `Kvízjátékban vagyok. Ne mondd meg egyenesen a helyes választ, csak adj egy rövid (2-3 mondatos) gondolkodtató tippet, ami segít kizárni a rossz válaszokat.\n\nKérdés: ${q.q}\n${opts}` }] });
+        upd({ hint: a });
+      }
+    } catch (e) { toast(e.message, 'bad'); }
+  };
+  const quit = async () => {
+    if (!confirm(`Visszavonulsz? Megtartod a ${game.k ? vals[game.k - 1] : 0} pontot.`)) return;
+    try {
+      const r = await rpc('ladder_quit', { p_id: game.id });
+      upd({ res: { ...r, ok: null }, over: true });
+      if (r.reward) { toast(`+${r.reward} 🪙 arany!`, 'ok'); hero?.refresh?.(); }
+    } catch (e) { toast(e.message, 'bad'); }
+  };
+
+  const res = game.res;
+  return (
+    <div className="container page ladder-page">
+      <div className="ladder-play">
+        <div className="ladder-stage">
+          <div className="row space center-v">
+            <span className="ladder-step">{game.k + 1}. emelet · {vals[Math.min(game.k, 14)]} pont</span>
+            <span className="small muted">{q.src}</span>
+          </div>
+          <div className="ladder-q">{q.q}</div>
+          <div className="ladder-opts">
+            {q.o.map((o, i) => {
+              let cls = '';
+              if (game.removed.includes(i)) cls = 'gone';
+              else if (res && i === res.c) cls = 'ok';
+              else if (res && i === game.pick && !res.ok) cls = 'bad';
+              else if (game.pick === i) cls = 'pick';
+              return (
+                <button key={i} className={`ladder-opt ${cls}`} disabled={lock || !!res || game.removed.includes(i)} onClick={() => answer(i)}>
+                  <span className="ladder-letter">{LETTERS[i]}</span>{game.removed.includes(i) ? '' : o}
+                  {game.votes && !game.removed.includes(i) && <span className="ladder-vote" style={{ '--p': `${game.votes[i]}%` }}>{game.votes[i]}%</span>}
+                </button>
+              );
+            })}
+          </div>
+          {game.hint && <div className="ladder-hint" dangerouslySetInnerHTML={{ __html: mdToHtml(game.hint) }} />}
+          {res && (
+            <div className={`ladder-res ${res.ok ? 'ok' : res.ok === false ? 'bad' : ''}`}>
+              <b>{res.ok ? '✅ Helyes!' : res.ok === false ? '⚔️ Visszavertek.' : '🏳️ Visszavonultál.'}</b> {res.e}
+              {game.over ? (
+                <div className="mt">
+                  <h2>{res.status === 'won' ? '🏰 Bevetted a tornyot! A zászlód a csúcson leng.' : `Eredmény: ${res.prize} pont`}</h2>
+                  {res.reward ? <p>Jutalom: <b>+{res.reward} 🪙</b></p> : isTeacher ? <p className="muted">Tanári próbajáték – jutalom nélkül.</p> : res.prize ? <p className="muted">Mára elérted az 5 jutalmazott játékot.</p> : null}
+                  <div className="row gap"><button className="btn btn-primary" onClick={() => setGame(null)}>Új játék</button><Link className="btn" to="/tanulas">📚 Tanulás</Link></div>
+                </div>
+              ) : <button className="btn btn-primary mt" onClick={next}>Fel a következő emeletre →</button>}
+            </div>
+          )}
+          {!game.over && !res && (
+            <div className="ladder-lifes">
+              <button disabled={game.used.includes('half')} onClick={() => life('half')} title="Két rossz válasz eltűnik">½ Felezés</button>
+              <button disabled={game.used.includes('hint')} onClick={() => life('hint')} title="A Mentor tippet ad">🦉 Mentor</button>
+              <button disabled={game.used.includes('vote')} onClick={() => life('vote')} title="Az osztály szavaz">🙋 Osztály</button>
+              <button className="ladder-quit" onClick={quit}>🏳️ Visszavonulok</button>
+            </div>
+          )}
+        </div>
+        <ol className="ladder-steps" reversed>
+          {vals.map((v, i) => i).reverse().map((i) => (
+            <li key={i} className={`${i === game.k && !game.over ? 'now' : ''} ${i < game.k ? 'done' : ''} ${SAFE.includes(i) ? 'safe' : ''}`}>
+              <span>{i + 1}</span><b>{vals[i]}</b>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  );
+}

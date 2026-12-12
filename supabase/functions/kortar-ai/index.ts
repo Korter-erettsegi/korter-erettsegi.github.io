@@ -114,10 +114,10 @@ Szabályok:
 async function explain(body: any) {
   const msgs = Array.isArray(body.messages) ? body.messages.slice(-10) : [];
   if (!msgs.length) throw new Error('Üres kérdés.');
-  const ctx = typeof body.context === 'string' ? body.context.slice(0, 6000) : '';
+  const ctx = typeof body.context === 'string' ? body.context.slice(0, 14000) : '';
   const contents = msgs.map((m: any, i: number) => ({
     role: m.role === 'assistant' ? 'model' : 'user',
-    parts: [{ text: (i === msgs.length - 1 && ctx ? `Kapcsolódó szócikkek a KorTér Követelményekből:\n${ctx}\n\nKérdés: ` : '') + String(m.content || '').slice(0, 2000) }],
+    parts: [{ text: (i === msgs.length - 1 && ctx ? `${body.context_kind === 'chapter' ? 'A diák éppen ezt a (lektorált) tananyag-fejezetet tanulja – erre építs, és ha a kérdés erről szól, ne mondj neki ellent:' : 'Kapcsolódó szócikkek a KorTér Követelményekből:'}\n${ctx}\n\nKérdés: ` : '') + String(m.content || '').slice(0, 2000) }],
   }));
   const name = typeof body.mentor_name === 'string' ? body.mentor_name.replace(/[^\p{L}\p{N} .'-]/gu, '').trim().slice(0, 24) : '';
   const system = name && name !== 'Mentor'
@@ -371,6 +371,132 @@ async function sourceCheck(body: any, who: { kind: string; id: string }) {
   return { result, score, max, keys };
 }
 
+
+// ---------- Tananyag-adatbank: fejezetekre bontás és fejezet-kivonat ----------
+const DIGEST_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    title: { type: 'STRING' },
+    from: { type: 'INTEGER' },
+    to: { type: 'INTEGER' },
+    summary: { type: 'STRING' },
+    chapters: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: {
+          title: { type: 'STRING' }, from: { type: 'INTEGER' }, to: { type: 'INTEGER' },
+          pages: { type: 'STRING' }, summary: { type: 'STRING' }, keywords: { type: 'ARRAY', items: { type: 'STRING' } },
+          scope: { type: 'STRING' },
+        },
+        required: ['title', 'from', 'to', 'summary', 'scope'],
+      },
+    },
+  },
+  required: ['title', 'from', 'to', 'summary', 'chapters'],
+};
+
+const MC = { type: 'OBJECT', properties: { q: { type: 'STRING' }, o: { type: 'ARRAY', items: { type: 'STRING' } }, c: { type: 'INTEGER' } }, required: ['q', 'o', 'c'] };
+const CHAPTER_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    outline: { type: 'ARRAY', items: { type: 'OBJECT', properties: { h: { type: 'STRING' }, points: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['h', 'points'] } },
+    steps: { type: 'ARRAY', items: { type: 'OBJECT', properties: { title: { type: 'STRING' }, text: { type: 'STRING' }, check: { type: 'ARRAY', items: MC } }, required: ['title', 'text', 'check'] } },
+    concepts: { type: 'ARRAY', items: { type: 'OBJECT', properties: { t: { type: 'STRING' }, x: { type: 'STRING' } }, required: ['t', 'x'] } },
+    dates: { type: 'ARRAY', items: { type: 'OBJECT', properties: { when: { type: 'STRING' }, year: { type: 'INTEGER' }, e: { type: 'STRING' } }, required: ['when', 'year', 'e'] } },
+    people: { type: 'ARRAY', items: { type: 'OBJECT', properties: { n: { type: 'STRING' }, x: { type: 'STRING' } }, required: ['n', 'x'] } },
+    places: { type: 'ARRAY', items: { type: 'OBJECT', properties: { n: { type: 'STRING' }, x: { type: 'STRING' } }, required: ['n', 'x'] } },
+    causes: { type: 'ARRAY', items: { type: 'OBJECT', properties: { cause: { type: 'STRING' }, effect: { type: 'STRING' } }, required: ['cause', 'effect'] } },
+    quiz: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: {
+          q: { type: 'STRING' }, o: { type: 'ARRAY', items: { type: 'STRING' } }, c: { type: 'INTEGER' }, e: { type: 'STRING' },
+          cat: { type: 'STRING' }, lvl: { type: 'STRING' }, d: { type: 'INTEGER' },
+        },
+        required: ['q', 'o', 'c', 'e', 'cat', 'lvl', 'd'],
+      },
+    },
+    yt: { type: 'ARRAY', items: { type: 'STRING' } },
+  },
+  required: ['outline', 'steps', 'concepts', 'dates', 'people', 'places', 'causes', 'quiz', 'yt'],
+};
+
+function cleanMC(q: any) {
+  const o = (Array.isArray(q?.o) ? q.o : []).slice(0, 4).map((x: any) => String(x).trim()).filter(Boolean);
+  if (!q?.q || o.length < 2) return null;
+  return { ...q, q: String(q.q).trim(), o, c: Math.max(0, Math.min(o.length - 1, Number(q.c) || 0)) };
+}
+
+async function digest(body: any) {
+  const id = String(body.material_id || '');
+  const { data: have } = await admin.from('material_digests').select('data').eq('material_id', id).maybeSingle();
+  if (have && !body.force) return have.data;
+  const mp = await materialParts(id);
+  if (!mp.parts.length && mp.text.replace(/\s/g, '').length < 200) throw new Error('Ebben a tananyagban nincs feldolgozható fájl vagy szöveg.');
+  const system = `Magyar történelem- és földrajzérettségire felkészítő tanár vagy. A megadott, LEKTORÁLT tananyagot (témakör-összefoglaló) fejezetekre bontod
+úgy, ahogy a dokumentum maga tagolódik (fejezetcímek, alcímek). Szabályok:
+- chapters: a dokumentum fejezetei/leckéi a megjelenés sorrendjében (általában 4–12 db). title: a dokumentum saját címe az adott részhez.
+- from / to: a fejezet által tárgyalt időszak eleje és vége évszámként (Kr. e. negatív szám, pl. Kr. e. 3000 = -3000). Ha egy évre szól, from = to.
+- pages: a fejezet oldalai a PDF-ben (pl. „3–5”), ha megállapítható.
+- summary: 1–2 mondatos összefoglaló. keywords: 3–6 kulcsszó.
+- scope: „magyar”, ha a fejezet a magyar történelemről szól, „egyetemes”, ha az egyetemes (világ)történelemről, „vegyes”, ha mindkettőről, „egyeb”, ha egyikről sem (pl. állampolgári ismeretek, földrajz).
+- A dokumentum egészére: title, from, to, summary (2–3 mondat).
+- Csak a dokumentum tartalmára támaszkodj, ne találj ki semmit.`;
+  const contents = [{ role: 'user', parts: [...mp.parts, { text: `${mp.text.slice(0, 60000)}\n\nBontsd fejezetekre a tananyagot.` }] }];
+  const out = parseLoose(await gemini(system, contents, { json: DIGEST_SCHEMA, temperature: 0.2, maxTokens: 6000 }));
+  const data = {
+    title: out.title || mp.meta.title, from: Number(out.from) || 0, to: Number(out.to) || 0, summary: String(out.summary || ''),
+    chapters: (out.chapters || []).filter((c: any) => c?.title).map((c: any, i: number) => ({
+      idx: i, title: String(c.title).trim(), from: Number(c.from) || 0, to: Number(c.to ?? c.from) || 0,
+      pages: c.pages ? String(c.pages) : '', summary: String(c.summary || ''), keywords: (c.keywords || []).slice(0, 6).map(String),
+      scope: ['magyar', 'egyetemes', 'vegyes'].includes(c.scope) ? c.scope : 'egyeb',
+    })),
+  };
+  if (!data.chapters.length) throw new Error('Nem sikerült fejezeteket találni. Próbáld újra.');
+  await admin.from('material_digests').upsert({ material_id: id, data });
+  if (body.force) await admin.from('material_chapters').delete().eq('material_id', id);
+  return data;
+}
+
+async function chapter(body: any) {
+  const id = String(body.material_id || '');
+  const idx = Number(body.idx) || 0;
+  const { data: have } = await admin.from('material_chapters').select('data').eq('material_id', id).eq('idx', idx).maybeSingle();
+  if (have && !body.force) return have.data;
+  const dg = await digest({ material_id: id });
+  const ch = dg.chapters?.[idx];
+  if (!ch) throw new Error('Nincs ilyen fejezet.');
+  const mp = await materialParts(id);
+  const system = `Magyar történelem- és földrajzérettségire felkészítő tanár vagy. A megadott LEKTORÁLT tananyag EGYETLEN fejezetét dolgozod fel
+egy diák egyéni tanulásához: „${ch.title}”${ch.pages ? ` (${ch.pages}. oldal)` : ''}. Csak ennek a fejezetnek a tartalmát használd, és ne mondj neki ellent; ne találj ki adatot.
+- outline: a fejezet vázlata 3–7 címmel (h), mindegyik alatt 2–6 tömör vázlatponttal.
+- steps: a fejezet lépésről lépésre, 4–8 lépésben, a dokumentum sorrendjében. text: 80–160 szavas, tegező, érthető magyarázat (markdown, **félkövér** a kulcsszavaknak).
+  check: lépésenként 2 ellenőrző feleletválasztós kérdés (4 válasz, c = a helyes 0-tól számozott sorszáma).
+- concepts: a fejezet fogalmai rövid meghatározással (5–20 db). dates: az évszámok (when: ahogy írjuk, pl. „1222” vagy „Kr. e. 776”; year: szám, Kr. e. negatív; e: az esemény).
+- people: személyek egy mondattal. places: helyszínek egy mondattal (topográfia). causes: 3–8 ok–okozati kapcsolat.
+- quiz: 15–20 feleletválasztós kérdés a fejezetből (4 válasz, egy helyes; e: rövid magyarázat). cat: evszam | fogalom | szemely | topografia | kronologia | egyeb.
+  lvl: kozep vagy emelt (érettségi szint). d: nehézség 1 = könnyű, 2 = közepes, 3 = nehéz. Vegyes nehézségben.
+- yt: 3 YouTube-keresőkifejezés magyarul, amivel a témához jó magyarázó videó található (pl. „Aranybulla 1222 történelem érettségi”).`;
+  const contents = [{ role: 'user', parts: [...mp.parts, { text: `${mp.text.slice(0, 60000)}\n\nDolgozd fel ezt a fejezetet: ${ch.title}` }] }];
+  const out = parseLoose(await gemini(system, contents, { json: CHAPTER_SCHEMA, temperature: 0.3, maxTokens: 16000 }));
+  const data = {
+    title: ch.title, from: ch.from, to: ch.to,
+    outline: (out.outline || []).filter((x: any) => x?.h),
+    steps: (out.steps || []).filter((x: any) => x?.text).map((s: any) => ({ title: String(s.title || ''), text: String(s.text), check: (s.check || []).map(cleanMC).filter(Boolean) })),
+    concepts: out.concepts || [], dates: (out.dates || []).sort((a: any, b: any) => (Number(a.year) || 0) - (Number(b.year) || 0)),
+    people: out.people || [], places: out.places || [], causes: out.causes || [],
+    quiz: (out.quiz || []).map(cleanMC).filter(Boolean).map((q: any) => ({
+      ...q, e: String(q.e || ''), cat: ['evszam', 'fogalom', 'szemely', 'topografia', 'kronologia'].includes(q.cat) ? q.cat : 'egyeb',
+      lvl: q.lvl === 'emelt' ? 'emelt' : 'kozep', d: Math.max(1, Math.min(3, Number(q.d) || 2)),
+    })),
+    yt: (out.yt || []).slice(0, 4).map(String),
+  };
+  await admin.from('material_chapters').upsert({ material_id: id, idx, data });
+  return data;
+}
+
 // ---------- Belépési pont ----------
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
@@ -384,12 +510,22 @@ Deno.serve(async (req) => {
       return fail('Lépj be újra.', 401);
     }
     if ((body.action === 'quiz' || body.action === 'source_questions') && who.kind !== 'teacher') return fail('Ezt csak tanár készítheti.', 403);
+    // a már elkészült kivonat ingyen visszajön (nem fogy a napi keret)
+    if ((body.action === 'digest' || body.action === 'chapter') && !body.force) {
+      const q = body.action === 'digest'
+        ? admin.from('material_digests').select('data').eq('material_id', String(body.material_id || '')).maybeSingle()
+        : admin.from('material_chapters').select('data').eq('material_id', String(body.material_id || '')).eq('idx', Number(body.idx) || 0).maybeSingle();
+      const { data: hit } = await q;
+      if (hit) return json(hit.data);
+    }
     const { data: ok } = await admin.rpc('ai_bump', { p_who: `${who.kind}:${who.id}`, p_limit: LIMITS[who.kind] });
     if (ok === false) return fail('Mára elérted az MI-kérdések napi keretét. Holnap újra kérdezhetsz!', 429);
     if (body.action === 'explain') return json(await explain(body));
     if (body.action === 'quiz') return json(await quiz(body));
     if (body.action === 'source_questions') return json(await sourceQuestions(body));
     if (body.action === 'source_check') return json(await sourceCheck(body, who));
+    if (body.action === 'digest') { if (body.force && who.kind !== 'teacher') return fail('Csak tanár dolgoztathatja fel újra.', 403); return json(await digest(body)); }
+    if (body.action === 'chapter') { if (body.force && who.kind !== 'teacher') return fail('Csak tanár dolgoztathatja fel újra.', 403); return json(await chapter(body)); }
     return fail('Ismeretlen művelet.');
   } catch (e) {
     console.error('500:', body?.action, e instanceof Error ? e.message : e);

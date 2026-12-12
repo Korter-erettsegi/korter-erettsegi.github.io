@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
@@ -155,6 +155,53 @@ export default function Progress() {
         A tanulási időt a KorTér mostantól méri: percenként számol, amíg a diák előtt nyitva van az oldal (a háttérben hagyott lap nem számít).
         A korábbi napokra ezért még nincs adat. Az oszlopfejlécre kattintva rendezheted a táblázatot.
       </p>
+      {cls && <Learning cls={cls} />}
     </div>
+  );
+}
+
+// Egyéni tanulás (feldolgozott fejezetek) és Toronyostrom – diákonként
+function Learning({ cls }) {
+  const [open, setOpen] = useState(null);
+  const data = useAsync(async () => {
+    const { data: d, error } = await supabase.rpc('learning_overview', { p_class: cls });
+    if (error) throw new Error(error.message);
+    return d || [];
+  }, [cls]);
+  const r = data.data || [];
+  return (
+    <section className="mt">
+      <div className="row space center-v wrap gap">
+        <h2>📚 Egyéni tanulás és 🏰 Toronyostrom</h2>
+        <div className="row gap"><Link className="btn btn-sm" to="/tanulas">Tanulás fül kipróbálása</Link><Link className="btn btn-sm" to="/toronyostrom">Toronyostrom kipróbálása</Link></div>
+      </div>
+      {data.error && <div className="notice error">{data.error.message}</div>}
+      <div className="table-wrap">
+        <table className="table progress-table">
+          <thead><tr><th>Diák</th><th>Feldolgozott fejezetek</th><th>Ellenőrző kérdések átlaga</th><th>Ostromok</th><th>Legmagasabb emelet</th><th>Bevett torony</th><th>Utolsó játék</th></tr></thead>
+          <tbody>
+            {r.map((x) => (
+              <Fragment key={x.id}>
+                <tr className="sortable" onClick={() => setOpen(open === x.id ? null : x.id)}>
+                  <td><b>{x.nickname}</b> {x.chapters_done > 0 && <span className="muted small">{open === x.id ? '▲' : '▼'}</span>}</td>
+                  <td>{x.chapters_done || '–'}</td>
+                  <td>{x.avg_correct != null ? `${x.avg_correct}%` : '–'}</td>
+                  <td>{x.games || '–'}</td>
+                  <td>{x.best_k != null ? `${x.best_k}/15` : '–'}</td>
+                  <td>{x.wins ? `🏆 ${x.wins}` : '–'}</td>
+                  <td className="small">{ago(x.last_game)}</td>
+                </tr>
+                {open === x.id && (x.chapters || []).length > 0 && (
+                  <tr key={`${x.id}-d`}><td colSpan={7}>
+                    <ul className="small">{x.chapters.map((c, i) => <li key={i}>{c.done ? '✓' : '…'} <b>{c.mat}</b> – <Link to={`/tanulas/${c.m}/${c.i}`}>{c.title}</Link> · {c.correct}% · {ago(c.at)}</li>)}</ul>
+                  </td></tr>
+                )}
+              </Fragment>
+            ))}
+            {data.data && !r.length && <tr><td colSpan={7} className="muted">Még nincs adat.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }

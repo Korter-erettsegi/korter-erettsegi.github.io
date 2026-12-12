@@ -135,6 +135,8 @@ function Dashboard() {
         <Link to="/tanar/uj" className="btn btn-primary">＋ Új tananyag</Link>
         <Link to="/tanar/kvizek" className="btn">🧩 Kvízek és élő játék</Link>
         <Link to="/tanar/diakok" className="btn">📊 Diákok eredményei</Link>
+        <Link to="/tanulas" className="btn">🧭 Tanulás</Link>
+        <Link to="/toronyostrom" className="btn">🏰 Toronyostrom</Link>
         <Link to="/arena" className="btn">⚔️ Aréna</Link>
         <Link to="/forrasok" className="btn">📜 Források</Link>
         <input className="input grow" placeholder="Keresés" value={q} onChange={(e) => setQ(e.target.value)} />
