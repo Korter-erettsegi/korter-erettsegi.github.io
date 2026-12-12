@@ -1,87 +1,63 @@
-// Kattintható korszakszoba a kezdőlapon: a funkciók a szoba tárgyai mögött vannak.
-// Korszakválasztó idősáv, „A korszakról” információs fül, szoba- és asztalnézet (ráközelítés az asztalra).
-// Ha egy korszak festett képe még nincs meg, a rajzolt (SVG) szoba jelenik meg helyette.
+// Kattintható korszakszoba – az alkalmazás főképernyője belépés után.
+// Számozott jelek a szoba tárgyain, alattuk ugyanazzal a számmal a funkciók kártyái.
+// Belépéskor a diák (és a tanár) kiválasztja a szobáját; a „Szobaváltás” gombbal bármikor válthat.
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from './App.jsx';
-import { ROOM_ERAS } from './roomEras.js';
-import { T, RoomView, DeskView } from './RoomSvg.jsx';
+import { ROOM_ERAS, T } from './roomEras.js';
+import { useFeatures } from './features.js';
 
 const load = (k, d) => { try { return localStorage.getItem(k) || d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, v); } catch { /* nincs tárhely */ } };
 
-export default function Room() {
+export default function Room({ greeting }) {
   const nav = useNavigate();
-  const { isTeacher } = useAuth();
-  const [eraKey, setEraKey] = useState(() => { const k = load('kortar-room-era2', 'jelen'); return ROOM_ERAS.some((e) => e.key === k) ? k : 'jelen'; });
-  const [view, setView] = useState(() => load('kortar-room-view', 'szoba'));
+  const { isTeacher, student } = useAuth();
+  const who = isTeacher ? 'tanar' : (student?.token || 'x');
+  const has = useFeatures();
+  const [eraKey, setEraKey] = useState(() => load('kortar-room-era2', 'jelen'));
+  const [view, setView] = useState('szoba');
   const [tab, setTab] = useState('szoba');
   const [hover, setHover] = useState(null);
-  const [labels, setLabels] = useState(false);
-  const [missing, setMissing] = useState({});
-  const era = ROOM_ERAS.find((e) => e.key === eraKey) || ROOM_ERAS[0];
+  const [picker, setPicker] = useState(() => !load(`kortar-room-chosen:${who}`, ''));
+  const era = ROOM_ERAS.find((e) => e.key === eraKey) || ROOM_ERAS.find((e) => e.key === 'jelen') || ROOM_ERAS[0];
   const idx = ROOM_ERAS.indexOf(era);
 
-  const pickEra = (k) => { setEraKey(k); setHover(null); save('kortar-room-era2', k); };
-  const pickView = (v) => { setView(v); setHover(null); save('kortar-room-view', v); };
+  const pickEra = (k) => { setEraKey(k); setHover(null); setView('szoba'); save('kortar-room-era2', k); };
+  const choose = (k) => { pickEra(k); save(`kortar-room-chosen:${who}`, '1'); setPicker(false); setTab('szoba'); };
   const go = (key) => {
     const t = T[key];
     if (!t) return;
     if (t[3] === 'mentor') window.dispatchEvent(new Event('kortar-open-mentor'));
-    else if (t[3] === 'sit') pickView(view === 'asztal' ? 'szoba' : 'asztal');
+    else if (t[3] === 'sit') setView(view === 'asztal' ? 'szoba' : 'asztal');
     else nav(t[3]);
   };
+  useEffect(() => { if (!picker) return undefined; document.body.style.overflow = 'hidden'; return () => { document.body.style.overflow = ''; }; }, [picker]);
 
-  // billentyűzet: nyilakkal lapozható a korszak
-  useEffect(() => {
-    const onKey = (e) => {
-      if (!e.target.closest?.('.room')) return;
-      if (e.key === 'ArrowRight' && idx < ROOM_ERAS.length - 1) pickEra(ROOM_ERAS[idx + 1].key);
-      if (e.key === 'ArrowLeft' && idx > 0) pickEra(ROOM_ERAS[idx - 1].key);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  });
-
+  // A tárgyak számozva balról jobbra; a leülés („ul”) külön jel
   const spots = useMemo(() => {
-    const list = era.spots.map(([k, x0, y0, x1, y1, hint]) => ({ k, hint, l: (x0 / era.W) * 100, t: (y0 / era.H) * 100, w: ((x1 - x0) / era.W) * 100, h: ((y1 - y0) / era.H) * 100 }));
-    // a kisebb tárgyak legyenek felül, hogy a nagyobbak ne takarják el őket
-    return list.sort((a, b) => b.w * b.h - a.w * a.h);
+    const list = era.spots.filter((s) => s[0] !== 'ul').map(([k, x0, y0, x1, y1, hint]) => ({
+      k, hint, l: (x0 / era.W) * 100, t: (y0 / era.H) * 100, w: ((x1 - x0) / era.W) * 100, h: ((y1 - y0) / era.H) * 100,
+    }));
+    list.sort((a, b) => (a.l + a.w / 2) - (b.l + b.w / 2));
+    return list.map((s, i) => ({ ...s, n: i + 1 }));
   }, [era]);
-  const useImg = !missing[era.key];
+  const sit = era.spots.find((s) => s[0] === 'ul');
   const zoom = view === 'asztal';
-  const allKeys = ['tanulas', 'tananyag', 'lexikon', 'forras', 'essze', 'arena', 'birodalom', 'torony', 'foldgomb', 'porgeto', 'feladat', 'hos', 'mentor', ...(isTeacher ? ['tanar'] : [])];
-  const hint = (k) => spots.find((s) => s.k === k)?.hint;
-  const h = { hover, setHover, go, labels };
+  const oral = has('szobeli');
 
   return (
-    <section className="room">
-      {/* korszakválasztó idősáv */}
-      <div className="room-eras2" role="tablist" aria-label="Korszak választása">
-        {ROOM_ERAS.map((e) => (
-          <button key={e.key} role="tab" aria-selected={e.key === era.key} className={e.key === era.key ? 'on' : ''} onClick={() => pickEra(e.key)}>
-            <span className="re-ico">{e.icon}</span><span className="re-name">{e.short}</span>
-          </button>
-        ))}
-      </div>
-
-      <div className="room-head">
+    <section className="room escape">
+      <div className="esc-head">
         <div>
-          <b className="room-title">{era.icon} {era.short}</b> <span className="room-years">{era.years}</span>
-          <div className="small muted">{era.place}</div>
+          <div className="esc-title">{greeting ? `${greeting} · ` : ''}{era.place}</div>
+          <div className="esc-sub">{era.icon} {era.short} · {era.years}</div>
         </div>
-        <div className="room-tools">
-          <div className="seg" role="tablist">
-            <button className={tab === 'szoba' ? 'on' : ''} onClick={() => setTab('szoba')}>🖼️ Szoba</button>
-            <button className={tab === 'info' ? 'on' : ''} onClick={() => setTab('info')}>ℹ️ A korszakról</button>
-          </div>
-          {tab === 'szoba' && (
-            <div className="seg">
-              <button className={!zoom ? 'on' : ''} onClick={() => pickView('szoba')}>🛏️ Szoba</button>
-              <button className={zoom ? 'on' : ''} onClick={() => pickView('asztal')}>🪑 Asztal</button>
-            </div>
-          )}
-          {tab === 'szoba' && <label className="small room-lbl"><input type="checkbox" checked={labels} onChange={(e) => setLabels(e.target.checked)} /> Feliratok</label>}
+        <div className="esc-tools">
+          <button className={`esc-btn${tab === 'szoba' ? ' on' : ''}`} onClick={() => setTab('szoba')}>🖼️ Szoba</button>
+          <button className={`esc-btn${tab === 'info' ? ' on' : ''}`} onClick={() => setTab('info')}>ℹ️ A korszakról</button>
+          {tab === 'szoba' && sit && <button className={`esc-btn${zoom ? ' on' : ''}`} onClick={() => setView(zoom ? 'szoba' : 'asztal')}>{zoom ? '⬅ Felállok' : '🪑 Leülök az asztalhoz'}</button>}
+          <button className="esc-btn" onClick={() => setPicker(true)}>🔄 Szobaváltás</button>
         </div>
       </div>
 
@@ -89,42 +65,77 @@ export default function Room() {
         <EraInfo era={era} idx={idx} onPrev={() => pickEra(ROOM_ERAS[idx - 1].key)} onNext={() => pickEra(ROOM_ERAS[idx + 1].key)} onRoom={() => setTab('szoba')} />
       ) : (
         <>
-          <div className={`room-stage${labels ? ' show' : ''}`}>
-            {useImg ? (
-              <div className="room-zoom" style={{ transformOrigin: `${era.focus[0]}% ${era.focus[1]}%`, transform: zoom ? 'scale(1.9)' : 'none' }}>
-                <img key={era.key} src={`./szobak/${era.img}.jpg`} srcSet={`./szobak/${era.img}-kicsi.jpg 800w, ./szobak/${era.img}.jpg 1600w`} sizes="(max-width: 820px) 100vw, 1120px"
-                  alt={`${era.place}`} className="room-img" onError={() => setMissing((m) => ({ ...m, [era.key]: true }))} />
-                {spots.map((s) => (
-                  <button key={s.k + s.l} className={`room-hot${hover === s.k ? ' on' : ''}`} style={{ left: `${s.l}%`, top: `${s.t}%`, width: `${s.w}%`, height: `${s.h}%` }}
-                    onMouseEnter={() => setHover(s.k)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(s.k)} onBlur={() => setHover(null)}
-                    onClick={() => go(s.k)} aria-label={`${T[s.k][1]} – ${s.hint}`}>
-                    <span className="room-tag" style={zoom ? { transform: 'translateX(-50%) scale(.55)' } : undefined}>{T[s.k][0]} {T[s.k][1]}</span>
-                  </button>
-                ))}
-              </div>
-            ) : (zoom ? <DeskView era={era.svg} isTeacher={isTeacher} {...h} /> : <RoomView era={era.svg} isTeacher={isTeacher} {...h} />)}
-            {zoom && <button className="room-stand" onClick={() => pickView('szoba')}>⬅ Felállok</button>}
-            <button className="room-infobtn" onClick={() => setTab('info')} aria-label="A korszakról">ℹ️ {era.short}</button>
+          <div className="room-stage esc-stage">
+            <div className="room-zoom" style={{ transformOrigin: `${era.focus[0]}% ${era.focus[1]}%`, transform: zoom ? 'scale(1.9)' : 'none' }}>
+              <img key={era.key} src={`./szobak/${era.img}.jpg`} srcSet={`./szobak/${era.img}-kicsi.jpg 800w, ./szobak/${era.img}.jpg 1600w`} sizes="(max-width: 820px) 100vw, 1120px" alt={era.place} className="room-img" />
+              {spots.map((s) => (
+                <button key={s.n} className={`room-hot${hover === s.n ? ' on' : ''}`} style={{ left: `${s.l}%`, top: `${s.t}%`, width: `${s.w}%`, height: `${s.h}%` }}
+                  onMouseEnter={() => setHover(s.n)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(s.n)} onBlur={() => setHover(null)}
+                  onClick={() => go(s.k)} aria-label={`${s.n}. ${T[s.k][1]} – ${s.hint}`}>
+                  <span className="esc-num" style={zoom ? { transform: 'translate(-50%, -50%) scale(.55)' } : undefined}>{s.n}</span>
+                </button>
+              ))}
+              {sit && !zoom && (
+                <button className="room-hot esc-sit" style={{ left: `${(sit[1] / era.W) * 100}%`, top: `${(sit[2] / era.H) * 100}%`, width: `${((sit[3] - sit[1]) / era.W) * 100}%`, height: `${((sit[4] - sit[2]) / era.H) * 100}%` }}
+                  onClick={() => setView('asztal')} aria-label="Leülök az asztalhoz"><span className="esc-num esc-chair">🪑</span></button>
+              )}
+              {oral && <button className="esc-num esc-oral" style={{ left: '4%', top: '90%', transform: zoom ? 'translate(-50%, -50%) scale(.55)' : undefined }} onClick={() => go('szobeli')} aria-label="Szóbeli érettségi">🎓</button>}
+            </div>
             {idx > 0 && <button className="room-nav prev" onClick={() => pickEra(ROOM_ERAS[idx - 1].key)} aria-label={`Előző korszak: ${ROOM_ERAS[idx - 1].short}`}>‹</button>}
             {idx < ROOM_ERAS.length - 1 && <button className="room-nav next" onClick={() => pickEra(ROOM_ERAS[idx + 1].key)} aria-label={`Következő korszak: ${ROOM_ERAS[idx + 1].short}`}>›</button>}
-            {hover && T[hover] && (
-              <div className="room-info">
-                <b>{T[hover][0]} {T[hover][1]}</b>
-                <span>{hint(hover) ? `${hint(hover)} · ` : ''}{T[hover][2]}</span>
-              </div>
-            )}
           </div>
-          {/* tárgylista: telefonon és táblagépen ezzel a legkényelmesebb */}
-          <div className="room-list">
-            {allKeys.map((k) => (
-              <button key={k} className="room-chip" onClick={() => go(k)} title={T[k][2]}>
-                <span>{T[k][0]}</span><b>{T[k][1]}</b>{hint(k) && <small>{hint(k)}</small>}
+          <p className="esc-help">Kattints a szoba tárgyaira (vagy válassz az alábbi listából). Minden tárgy mögött egy funkció vár; a 🪑 jellel leülhetsz az asztalhoz.</p>
+          <div className="esc-list">
+            {spots.map((s) => (
+              <button key={s.n} className={`esc-card${hover === s.n ? ' on' : ''}`} onClick={() => go(s.k)} onMouseEnter={() => setHover(s.n)} onMouseLeave={() => setHover(null)}>
+                <span className="esc-num static">{s.n}</span>
+                <span><b>{s.hint}</b><small>{T[s.k][0]} {T[s.k][1]}</small></span>
               </button>
             ))}
+            {oral && (
+              <button className="esc-card esc-special" onClick={() => go('szobeli')}>
+                <span className="esc-num static">🎓</span>
+                <span><b>Szóbeli érettségi</b><small>Tételek · 12 perces felelet · vizsgaszimuláció</small></span>
+              </button>
+            )}
+            {isTeacher && (
+              <button className="esc-card esc-special" onClick={() => nav('/tanar')}>
+                <span className="esc-num static">🎓</span>
+                <span><b>Tanári felület</b><small>Tananyagok, kvízek, diákok eredményei</small></span>
+              </button>
+            )}
           </div>
         </>
       )}
+      {picker && <RoomPicker current={era.key} first={!load(`kortar-room-chosen:${who}`, '')} onPick={choose} onClose={() => { save(`kortar-room-chosen:${who}`, '1'); setPicker(false); }} />}
     </section>
+  );
+}
+
+// Szobaválasztó: belépés után, és később a „Szobaváltás” gombbal
+function RoomPicker({ current, first, onPick, onClose }) {
+  return (
+    <div className="room-picker" role="dialog" aria-modal="true" aria-label="Válaszd ki a szobádat">
+      <div className="rp-box">
+        <div className="rp-head">
+          <div>
+            <h2>{first ? 'Válaszd ki a szobádat!' : 'Szobaváltás'}</h2>
+            <p className="muted small">Melyik korban szeretnél tanulni? Minden szobában ugyanazok a funkciók várnak a tárgyak mögött – bármikor válthatsz.</p>
+          </div>
+          <button className="icon-btn" onClick={onClose} aria-label="Bezárás">✕</button>
+        </div>
+        <div className="rp-grid">
+          {ROOM_ERAS.map((e) => (
+            <button key={e.key} className={`rp-card${e.key === current ? ' on' : ''}`} onClick={() => onPick(e.key)}>
+              <span className="rp-img" style={{ backgroundImage: `url(./szobak/${e.img}-kicsi.jpg)` }}><span className="rp-ico">{e.icon}</span></span>
+              <b>{e.short}</b>
+              <small>{e.years}</small>
+              <small className="rp-place">{e.place}</small>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -132,7 +143,7 @@ function EraInfo({ era, idx, onPrev, onNext, onRoom }) {
   return (
     <div className="room-era-info">
       <div className="rei-media" onClick={onRoom} role="button" tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && onRoom()}>
-        <img src={`./szobak/${era.img}-kicsi.jpg`} alt="" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+        <img src={`./szobak/${era.img}-kicsi.jpg`} alt="" />
         <span>🖼️ Vissza a szobába</span>
       </div>
       <div className="rei-text">

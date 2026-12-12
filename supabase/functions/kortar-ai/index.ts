@@ -497,6 +497,108 @@ egy diák egyéni tanulásához: „${ch.title}”${ch.pages ? ` (${ch.pages}. o
   return data;
 }
 
+
+// ---------- Szóbeli érettségi: tételek kidolgozása és a felelet értékelése ----------
+const ORAL_LIST_SCHEMA = {
+  type: 'OBJECT',
+  properties: { topics: { type: 'ARRAY', items: { type: 'OBJECT', properties: { idx: { type: 'INTEGER' }, title: { type: 'STRING' }, theme: { type: 'STRING' }, pages: { type: 'STRING' } }, required: ['idx', 'title'] } } },
+  required: ['topics'],
+};
+const NX = { type: 'ARRAY', items: { type: 'OBJECT', properties: { n: { type: 'STRING' }, x: { type: 'STRING' } }, required: ['n', 'x'] } };
+const ORAL_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    title: { type: 'STRING' }, theme: { type: 'STRING' }, task: { type: 'STRING' },
+    points: { type: 'ARRAY', items: { type: 'STRING' } },
+    sections: { type: 'ARRAY', items: { type: 'OBJECT', properties: { title: { type: 'STRING' }, minutes: { type: 'NUMBER' }, keywords: { type: 'ARRAY', items: { type: 'STRING' } }, text: { type: 'STRING' } }, required: ['title', 'minutes', 'keywords', 'text'] } },
+    concepts: NX, dates: NX, people: NX, places: NX,
+    sources: { type: 'ARRAY', items: { type: 'OBJECT', properties: { title: { type: 'STRING' }, use: { type: 'STRING' } }, required: ['title', 'use'] } },
+    tips: { type: 'ARRAY', items: { type: 'STRING' } },
+  },
+  required: ['title', 'task', 'points', 'sections', 'concepts', 'dates', 'people', 'places', 'sources', 'tips'],
+};
+
+async function oralList(body: any) {
+  const mp = await materialParts(String(body.material_id || ''));
+  const system = `Magyar történelemtanár vagy. A megadott dokumentum a szóbeli érettségi tételeit tartalmazza. Sorold fel a tételeket a dokumentum sorrendjében:
+idx (a tétel sorszáma 1-től), title (a tétel címe, ahogy a dokumentumban áll), theme (a témakör, ha szerepel), pages (oldalak, ha megállapítható). Ne találj ki tételt.`;
+  const contents = [{ role: 'user', parts: [...mp.parts, { text: `${mp.text.slice(0, 60000)}\n\nSorold fel a tételeket.` }] }];
+  const out = parseLoose(await gemini(system, contents, { json: ORAL_LIST_SCHEMA, temperature: 0.1, maxTokens: 4000 }));
+  return { topics: (out.topics || []).filter((t: any) => t?.title) };
+}
+
+async function oralTopic(body: any) {
+  const mp = await materialParts(String(body.material_id || ''));
+  const level = body.level === 'emelt' ? 'emelt' : 'kozep';
+  const title = String(body.title || '').slice(0, 300);
+  const system = `Magyar történelemtanár vagy, ${level === 'emelt' ? 'emelt' : 'közép'}szintű szóbeli érettségire készítesz fel diákokat. A diáknak a tételből kb. 12 percig kell önállóan, folyamatosan beszélnie.
+A megadott (tanár által feltöltött) dokumentumból dolgozd fel EZT a tételt: „${title}”. Csak a dokumentumra és a biztos tankönyvi tudásra támaszkodj, ne találj ki adatot.
+- task: a tétel feladata (a „kérdés”), points: a „Válaszában térjen ki…” szempontok listája (ha a dokumentumban van, szó szerint; ha nincs, 4–6 tipikus szempont).
+- sections: a 12 perces felelet útja 5–7 szakaszban: Bevezetés (kb. 1 perc) → a szempontok sorban → a forrás(ok) bevonása → Összegzés (kb. 1 perc). minutes: percek, összesen 12. keywords: szakaszonként 3–6 kulcsszó (évszám, fogalom, név). text: a szakasz kidolgozott, élőszóban elmondható szövege, egyszerű, jól megjegyezhető mondatokkal (szakaszonként 80–220 szó).
+- concepts, dates, people, places: a tétel fogalmai, évszámai, személyei, helyszínei rövid magyarázattal (n = név/évszám, x = magyarázat).
+- sources: a tételhez tartozó források (kép, térkép, szöveg, ábra) címe és hogy hogyan érdemes beépíteni a feleletbe (use).
+- tips: 3–5 tanács, hogyan lehet könnyen megjegyezni (emlékeztető, rövidítés, ok–okozati lánc).`;
+  const contents = [{ role: 'user', parts: [...mp.parts, { text: `${mp.text.slice(0, 60000)}\n\nDolgozd fel ezt a tételt: ${title}` }] }];
+  const out = parseLoose(await gemini(system, contents, { json: ORAL_SCHEMA, temperature: 0.3, maxTokens: 16000 }));
+  const data = {
+    task: String(out.task || ''), points: (out.points || []).map(String),
+    sections: (out.sections || []).filter((x: any) => x?.title).map((x: any) => ({ title: String(x.title), minutes: Math.max(0.5, Math.min(5, Number(x.minutes) || 2)), keywords: (x.keywords || []).slice(0, 8).map(String), text: String(x.text || '') })),
+    concepts: out.concepts || [], dates: out.dates || [], people: out.people || [], places: out.places || [], sources: out.sources || [], tips: (out.tips || []).map(String),
+  };
+  const row = { idx: Number(body.idx) || 0, title: out.title || title, theme: out.theme || body.theme || null, level, data, material_id: body.material_id, updated_at: new Date().toISOString() };
+  if (body.topic_id) {
+    const { data: up, error } = await admin.from('oral_topics').update(row).eq('id', body.topic_id).select('id').single();
+    if (error) throw new Error(error.message);
+    return { id: up.id, ...row };
+  }
+  const { data: ins, error } = await admin.from('oral_topics').insert(row).select('id').single();
+  if (error) throw new Error(error.message);
+  return { id: ins.id, ...row };
+}
+
+const ORAL_CHECK_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    points: { type: 'ARRAY', items: { type: 'OBJECT', properties: { point: { type: 'STRING' }, status: { type: 'STRING' }, note: { type: 'STRING' } }, required: ['point', 'status', 'note'] } },
+    score: { type: 'INTEGER' }, structure: { type: 'STRING' }, language: { type: 'STRING' },
+    strengths: { type: 'ARRAY', items: { type: 'STRING' } }, improve: { type: 'ARRAY', items: { type: 'STRING' } }, next: { type: 'STRING' },
+  },
+  required: ['points', 'score', 'structure', 'language', 'strengths', 'improve', 'next'],
+};
+
+async function oralCheck(body: any, who: { kind: string; id: string }) {
+  const { data: t } = await admin.from('oral_topics').select('*').eq('id', String(body.topic_id || '')).maybeSingle();
+  if (!t) throw new Error('Nincs ilyen tétel.');
+  if (who.kind === 'student') {
+    const { data: m } = await admin.from('class_members').select('class_id').eq('id', who.id).maybeSingle();
+    const { data: ok } = await admin.from('feature_classes').select('feature').eq('feature', 'szobeli').eq('class_id', m?.class_id || '').maybeSingle();
+    if (!ok) throw new Error('A szóbeli modul ennek az osztálynak nincs megnyitva.');
+  }
+  const transcript = String(body.transcript || '').slice(0, 20000);
+  const seconds = Math.max(0, Math.min(3600, Number(body.seconds) || 0));
+  if (transcript.replace(/\s/g, '').length < 40) throw new Error('Túl rövid a felelet – mondj vagy írj többet.');
+  const d = t.data || {};
+  const system = `Szóbeli érettségi vizsgabizottság tanára vagy (történelem, ${t.level === 'emelt' ? 'emelt' : 'közép'}szint). Egy diák próbafeleletét értékeled, tegezve, bátorítóan, de őszintén.
+A felelet beszédfelismeréssel készült leirat lehet: a helyesírási és központozási hibákat, félrehallott szavakat ne rójad fel, csak a tartalmat és a felépítést nézd.
+- points: a tétel minden szempontjára: status = „teljes”, „részben” vagy „hiányzik”; note: 1 mondat, mi volt jó vagy mi hiányzott (konkrét évszám, fogalom, név).
+- score: 0–100, a tartalom (60%), a felépítés és logika (20%), a szaknyelv és a forrás bevonása (20%) alapján.
+- structure: 1–2 mondat a felépítésről (bevezetés, sorrend, összegzés). language: 1 mondat a szaknyelvről.
+- strengths: 2–3 erősség. improve: 2–4 konkrét javítanivaló. next: egyetlen mondat: mit gyakoroljon legközelebb.
+- A felelet ${Math.round(seconds / 60)} perc ${seconds % 60} másodperc volt; a cél kb. 12 perc. Ha sokkal rövidebb, jelezd, mivel lehetne bővíteni.`;
+  const ref = `TÉTEL: ${t.title}\nFeladat: ${d.task || ''}\nSzempontok:\n${(d.points || []).map((p: string, i: number) => `${i + 1}. ${p}`).join('\n')}\nKulcsszavak: ${(d.sections || []).flatMap((s: any) => s.keywords || []).join(', ')}\nMinta-kidolgozás (tájékoztató):\n${(d.sections || []).map((s: any) => `${s.title}: ${s.text}`).join('\n').slice(0, 9000)}`;
+  const contents = [{ role: 'user', parts: [{ text: `${ref}\n\nA DIÁK FELELETE:\n${transcript}` }] }];
+  const out = parseLoose(await gemini(system, contents, { json: ORAL_CHECK_SCHEMA, temperature: 0.2, maxTokens: 5000 }));
+  const score = Math.max(0, Math.min(100, Number(out.score) || 0));
+  const result = { ...out, score };
+  if (who.kind === 'student') {
+    await admin.from('oral_attempts').insert({ member_id: who.id, topic_id: t.id, kind: body.kind === 'vizsga' ? 'vizsga' : 'mondd', seconds, transcript, result, score });
+    const { data: pr } = await admin.from('oral_progress').select('best').eq('member_id', who.id).eq('topic_id', t.id).maybeSingle();
+    if (!pr) await admin.from('oral_progress').insert({ member_id: who.id, topic_id: t.id, best: score });
+    else if (score > (pr.best || 0)) await admin.from('oral_progress').update({ best: score, updated_at: new Date().toISOString() }).eq('member_id', who.id).eq('topic_id', t.id);
+  }
+  return result;
+}
+
 // ---------- Belépési pont ----------
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
@@ -524,6 +626,9 @@ Deno.serve(async (req) => {
     if (body.action === 'quiz') return json(await quiz(body));
     if (body.action === 'source_questions') return json(await sourceQuestions(body));
     if (body.action === 'source_check') return json(await sourceCheck(body, who));
+    if (body.action === 'oral_list') { if (who.kind !== 'teacher') return fail('Csak tanár.', 403); return json(await oralList(body)); }
+    if (body.action === 'oral_topic') { if (who.kind !== 'teacher') return fail('Csak tanár.', 403); return json(await oralTopic(body)); }
+    if (body.action === 'oral_check') return json(await oralCheck(body, who));
     if (body.action === 'digest') { if (body.force && who.kind !== 'teacher') return fail('Csak tanár dolgoztathatja fel újra.', 403); return json(await digest(body)); }
     if (body.action === 'chapter') { if (body.force && who.kind !== 'teacher') return fail('Csak tanár dolgoztathatja fel újra.', 403); return json(await chapter(body)); }
     return fail('Ismeretlen művelet.');
