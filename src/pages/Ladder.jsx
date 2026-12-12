@@ -36,12 +36,22 @@ export default function Ladder() {
   useEffect(() => {
     (async () => {
       const [{ data: m }, { data: d }] = await Promise.all([
-        supabase.from('materials').select('id,title,subject').order('title'),
+        supabase.from('materials').select('id,title,subject,folder,material_files(count)').order('title'),
         supabase.from('material_digests').select('material_id,data'),
       ]);
       const dm = Object.fromEntries((d || []).map((x) => [x.material_id, x.data]));
-      setMats((m || []).filter((x) => dm[x.id]).map((x) => ({ ...x, digest: dm[x.id] }))
-        .sort((a, b) => (parseInt(a.title, 10) || 99) - (parseInt(b.title, 10) || 99)));
+      // a szóbeli tételek szép címe (a „Földrajz 3. tétel: …” bejegyzésekből)
+      const nice = {};
+      (m || []).forEach((x) => { const t = x.title.match(/^(Földrajz|Történelem) (\d+)\. tétel: (.+)$/); if (t) nice[`${x.subject}:${Number(t[2])}`] = `${Number(t[2])}. tétel: ${t[3]}`; });
+      const label = (x) => {
+        const t = x.title.match(/^(?:Földrajz|Történelem) – (\d{1,2}) /);
+        return t && nice[`${x.subject}:${Number(t[1])}`] ? nice[`${x.subject}:${Number(t[1])}`] : x.title.replace(/ javitott.*$/i, '');
+      };
+      const num = (x) => parseInt((x.title.match(/(\d+)/) || [])[1], 10) || 99;
+      // feldolgozott tananyagok + a fájllal feltöltött, még fel nem dolgozott anyagok (pl. szóbeli tételek); a diasorok és útmutatók nem
+      setMats((m || []).filter((x) => dm[x.id] || ((x.material_files?.[0]?.count || 0) > 0 && !/^Diasorok/.test(x.folder || '') && !/útmutató|utmutato|foldrajz 2024|vazlatok$/i.test(x.title)))
+        .map((x) => ({ ...x, digest: dm[x.id] || null, label: label(x), oral: /szóbeli/i.test(x.folder || ''), num: num(x) }))
+        .sort((a, b) => Number(a.oral) - Number(b.oral) || a.num - b.num || a.title.localeCompare(b.title, 'hu')));
     })();
   }, []);
   useEffect(() => {
@@ -58,6 +68,18 @@ export default function Ladder() {
   const start = async () => {
     setBusy(true);
     try {
+      // a kijelölt, még fel nem dolgozott tananyagokat (pl. szóbeli tételek) a Mentor előbb fejezetekre bontja és kidolgozza
+      for (const id of cfg.materials) {
+        const m = mats.find((x) => x.id === id);
+        if (!m) continue;
+        let dg = m.digest;
+        if (!dg) { toast(`A Mentor feldolgozza: ${m.label}…`); dg = await askAI({ action: 'digest', material_id: id }); setMats((l) => l.map((x) => (x.id === id ? { ...x, digest: dg } : x))); }
+        const { data: have } = await supabase.from('material_chapters').select('idx').eq('material_id', id);
+        const got = new Set((have || []).map((r) => r.idx));
+        for (const c of dg.chapters || []) {
+          if (!got.has(c.idx)) { toast(`Kérdések készülnek: ${m.label} – ${c.title}`); await askAI({ action: 'chapter', material_id: id, idx: c.idx }); }
+        }
+      }
       // a kiválasztott, még fel nem dolgozott fejezeteket előbb a Mentor feldolgozza
       for (const c of cfg.chapters) {
         const { data } = await supabase.from('material_chapters').select('idx').eq('material_id', c.m).eq('idx', c.i).maybeSingle();
@@ -91,22 +113,34 @@ export default function Ladder() {
       <div className="ladder-setup">
         <div className="panel">
           <h3>1. Miből kérdezzen?</h3>
-          <p className="small muted">Ha semmit nem jelölsz be, a kiválasztott tantárgy összes feldolgozott tananyagából és a Követelményekből kérdez.</p>
+          <p className="small muted">Ha semmit nem jelölsz be, a kiválasztott tantárgy összes feldolgozott tananyagából és a Követelményekből kérdez. Bejelölhetsz témakört, szóbeli tételt vagy egyes fejezeteket is.</p>
           <div className="ladder-mats">
-            {mats.filter((m) => subjOf(m) === subject).sort((a, b) => (geo ? (parseInt((a.title.match(/(\d+)/) || [])[1], 10) || 99) - (parseInt((b.title.match(/(\d+)/) || [])[1], 10) || 99) : 0)).map((m) => (
-              <details key={m.id} open={cfg.materials.includes(m.id)}>
-                <summary>
-                  <label onClick={(e) => e.stopPropagation()}>
-                    <input type="checkbox" checked={cfg.materials.includes(m.id)} onChange={() => toggle('materials', m.id)} /> {geo ? geoTitle(m) : m.title}
-                  </label>
-                </summary>
-                <div className="study-chips">
-                  {m.digest.chapters.map((c) => (
-                    <button key={c.idx} type="button" className={`study-chip${cfg.chapters.some((x) => x.m === m.id && x.i === c.idx) ? ' active' : ''}`} onClick={() => toggleCh(m.id, c.idx)}>{c.idx + 1}. {c.title}</button>
+            {[[false, geo ? '📚 Témakörök' : '📚 Tananyagok'], [true, '🎓 Szóbeli tételek']].map(([oral, head]) => {
+              const list = mats.filter((m) => subjOf(m) === subject && m.oral === oral);
+              if (!list.length) return null;
+              return (
+                <div key={head} className="ladder-group">
+                  <h4 className="ladder-gh">{head}</h4>
+                  {list.map((m) => (
+                    <details key={m.id} open={cfg.materials.includes(m.id)}>
+                      <summary>
+                        <label onClick={(e) => e.stopPropagation()}>
+                          <input type="checkbox" checked={cfg.materials.includes(m.id)} onChange={() => toggle('materials', m.id)} /> {geo && !oral ? geoTitle(m) : m.label}
+                          {!m.digest && <span className="small muted"> · indításkor a Mentor feldolgozza</span>}
+                        </label>
+                      </summary>
+                      {m.digest ? (
+                        <div className="study-chips">
+                          {m.digest.chapters.map((c) => (
+                            <button key={c.idx} type="button" className={`study-chip${cfg.chapters.some((x) => x.m === m.id && x.i === c.idx) ? ' active' : ''}`} onClick={() => toggleCh(m.id, c.idx)}>{c.idx + 1}. {c.title}</button>
+                          ))}
+                        </div>
+                      ) : <p className="small muted">Jelöld be: indításkor a Mentor fejezetekre bontja és kérdéseket készít belőle (anyagonként kb. 1–2 perc, csak egyszer kell).</p>}
+                    </details>
                   ))}
                 </div>
-              </details>
-            ))}
+              );
+            })}
             {!mats.length && <p className="muted small">Még nincs feldolgozott tananyag – nyisd meg a <Link to="/tanulas">Tanulás</Link> fület, a Mentor ott elkészíti az adatbankot. Addig a Követelményekből kérdez.</p>}
           </div>
         </div>
