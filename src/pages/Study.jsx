@@ -1,7 +1,8 @@
 // Tanulás: a lektorált tananyagok fejezetei idővonalon (egyetemes és magyar sáv), és fejezetenkénti feldolgozás a Mentorral
 import { useEffect, useMemo, useRef, useState } from 'react';
 import TopicSources from '../TopicSources.jsx';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useSubject, SubjectTabs, setSubject } from '../subject.jsx';
 import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { useAsync } from '../useAsync.js';
@@ -31,6 +32,10 @@ export function StudyHome() {
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(null);
   const [filter, setFilter] = useState('');
+  const [sp] = useSearchParams();
+  const [subj] = useSubject();
+  useEffect(() => { const t = sp.get('t'); if (t) setSubject(t); }, []);
+  useEffect(() => { setFilter(''); }, [subj]);
   const progress = useAsync(async () => {
     if (!student) return [];
     const { data } = await supabase.rpc('study_my', { p_token: student.token });
@@ -58,7 +63,9 @@ export function StudyHome() {
     if (mats && missing.length && !started.current && (isTeacher || student)) { started.current = true; runQueue(); }
   }, [mats]);
 
-  const chapters = useMemo(() => (mats || []).flatMap((m) => (m.digest?.chapters || []).map((c) => ({ ...c, mat: m }))), [mats]);
+  const isGeo = (m) => m.subject === 'foldrajz';
+  const subjMats = (mats || []).filter((m) => (subj === 'foldrajz') === isGeo(m));
+  const chapters = useMemo(() => subjMats.flatMap((m) => (m.digest?.chapters || []).map((c) => ({ ...c, mat: m }))), [mats, subj]);
   const shown = filter ? chapters.filter((c) => c.mat.id === filter) : chapters;
 
   return (
@@ -67,25 +74,33 @@ export function StudyHome() {
         <Skyline />
         <div>
           <p className="emp-kicker">🧭 Tanulás</p>
-          <h1>Az egész tananyag egy idővonalon</h1>
-          <p className="lead">A lektorált tananyagok fejezetei korszakok szerint, külön sávon az egyetemes és a magyar történelem. Kattints egy fejezetre: a Mentor vázlatot, fogalmakat, évszámokat és lépésről lépésre haladó magyarázatot ad hozzá.</p>
+          {subj === 'foldrajz' ? <>
+            <h1>A földrajz tananyag témakörönként</h1>
+            <p className="lead">A földrajz nem időrendben épül fel, ezért itt a témakörök és fejezeteik sorban, a Földtől és a térképtől Magyarországig. Kattints egy fejezetre: a Mentor vázlatot, fogalmakat és lépésről lépésre haladó magyarázatot ad hozzá.</p>
+          </> : <>
+            <h1>A történelem egy idővonalon</h1>
+            <p className="lead">A lektorált tananyagok fejezetei korszakok szerint, külön sávon az egyetemes és a magyar történelem. Kattints egy fejezetre: a Mentor vázlatot, fogalmakat, évszámokat és lépésről lépésre haladó magyarázatot ad hozzá.</p>
+          </>}
         </div>
       </section>
       {err && <p className="error">{err}</p>}
       {busy && <div className="notice">🦉 A Mentor feldolgozza a tananyagokat: <b>{busy.title}</b> ({busy.n}/{busy.of}) – ez tananyagonként 20–60 másodperc, csak egyszer kell.</div>}
       {mats && !busy && missing.length > 0 && !isTeacher && !student && <p className="muted">Néhány tananyag még nincs feldolgozva – lépj be, és a Mentor elkészíti.</p>}
 
+      <SubjectTabs counts={{ tortenelem: (mats || []).filter((m) => !isGeo(m)).length, foldrajz: (mats || []).filter(isGeo).length }} />
+
       <div className="row gap wrap center-v" style={{ marginBottom: 10 }}>
         <select className="input" value={filter} onChange={(e) => setFilter(e.target.value)}>
           <option value="">Minden tananyag</option>
-          {(mats || []).map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}
+          {[...subjMats].sort((a, b) => subj === 'foldrajz' ? geoNum(a) - geoNum(b) : 0).map((m) => <option key={m.id} value={m.id}>{subj === 'foldrajz' ? geoTitle(m) : m.title}</option>)}
         </select>
-        <span className="small muted">Görgesd oldalra az idővonalat. ✓ = már feldolgoztad.</span>
+        <span className="small muted">{subj === 'foldrajz' ? '✓ = már feldolgoztad.' : 'Görgesd oldalra az idővonalat. ✓ = már feldolgoztad.'}</span>
       </div>
 
-      {mats && <TimeBands chapters={shown} done={done} />}
+      {mats && subj === 'tortenelem' && <TimeBands chapters={shown} done={done} />}
+      {mats && subj === 'foldrajz' && <GeoBoard mats={subjMats.filter((m) => !filter || m.id === filter)} done={done} />}
 
-      <details className="panel mt study-eras">
+      {subj === 'tortenelem' && <details className="panel mt study-eras">
         <summary><b>📏 Korszakhatárok</b> – kezdő és záró évszám, a határt jelző eseménnyel</summary>
         <div className="study-eras-grid">
           {[['🌍 Egyetemes történelem', UNIVERSAL], ['🇭🇺 Magyar történelem', HUNGARIAN]].map(([t, list]) => (
@@ -102,15 +117,15 @@ export function StudyHome() {
             </div>
           ))}
         </div>
-      </details>
+      </details>}
 
-      <h2 className="mt">Tananyagok és fejezeteik</h2>
+      {subj === 'foldrajz' ? (isTeacher && <details className="panel mt"><summary><b>🛠️ Tanári: a földrajz tananyagok feldolgozása</b></summary>
       <div className="study-mats">
-        {(mats || []).filter((m) => !filter || m.id === filter).map((m) => (
+        {subjMats.filter((m) => !filter || m.id === filter).map((m) => (
           <div key={m.id} className="study-mat" style={{ '--mc': m.color }}>
             <div className="study-mat-head">
-              <b>{m.title}</b>
-              {m.digest && <span className="small muted">{yearLabel(m.digest.from)} – {yearLabel(m.digest.to)}</span>}
+              <b>{m.subject === 'foldrajz' ? geoTitle(m) : m.title}</b>
+              {m.digest && m.subject !== 'foldrajz' && <span className="small muted">{yearLabel(m.digest.from)} – {yearLabel(m.digest.to)}</span>}
             </div>
             {m.digest ? (
               <>
@@ -132,6 +147,72 @@ export function StudyHome() {
           </div>
         ))}
       </div>
+      </details>) : <>
+      <h2 className="mt">Tananyagok és fejezeteik</h2>
+      <div className="study-mats">
+        {subjMats.filter((m) => !filter || m.id === filter).map((m) => (
+          <div key={m.id} className="study-mat" style={{ '--mc': m.color }}>
+            <div className="study-mat-head">
+              <b>{m.subject === 'foldrajz' ? geoTitle(m) : m.title}</b>
+              {m.digest && m.subject !== 'foldrajz' && <span className="small muted">{yearLabel(m.digest.from)} – {yearLabel(m.digest.to)}</span>}
+            </div>
+            {m.digest ? (
+              <>
+                <p className="small">{m.digest.summary}</p>
+                <div className="study-chips">
+                  {m.digest.chapters.map((c) => (
+                    <Link key={c.idx} className={`study-chip${done.has(`${m.id}:${c.idx}`) ? ' done' : ''}`} to={`/tanulas/${m.id}/${c.idx}`}>
+                      {done.has(`${m.id}:${c.idx}`) ? '✓ ' : ''}{c.idx + 1}. {c.title}
+                    </Link>
+                  ))}
+                </div>
+                {isTeacher && <button className="btn btn-sm" onClick={async () => {
+                  if (!confirm('Újra feldolgoztatod ezt a tananyagot? A fejezetkivonatok is újra készülnek.')) return;
+                  try { const d = await askAI({ action: 'digest', material_id: m.id, force: true }); setMats((l) => l.map((x) => (x.id === m.id ? { ...x, digest: d } : x))); toast('Újra feldolgozva.', 'ok'); }
+                  catch (e) { toast(e.message, 'bad'); }
+                }}>↻ Újrafeldolgozás</button>}
+              </>
+            ) : <p className="small muted">Feldolgozásra vár…</p>}
+          </div>
+        ))}
+      </div>
+      </>}
+    </div>
+  );
+}
+
+// Földrajz: témakör-tábla (nem időrendi) – a témakörök sorban (I–XII.), alattuk a fejezeteik
+const GEO_TEMAKOR = ['Tájékozódás a földrajzi térben', 'Tájékozódás a kozmikus térben és az időben', 'A kőzetburok földrajza', 'A levegőburok földrajza', 'A vízburok földrajza', 'A geoszférák kölcsönhatásai és a földrajzi övezetesség', 'Átalakuló települések, demográfiai problémák', 'A nemzetgazdaságtól a globális világgazdaságig', 'Magyarország – helyünk a Kárpát-medencében és Európában', 'Európa földrajza', 'Az Európán kívüli kontinensek földrajza', 'A fenntartható jövő dilemmái'];
+const GEO_ICONS = ['🧭', '🪐', '🌋', '🌬️', '🌊', '⛰️', '🏙️', '🏭', '🇭🇺', '🇪🇺', '🌎', '🌱'];
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+const geoNum = (m) => parseInt((m.title.match(/(\d+)/) || [])[1], 10) || 99;
+export const geoTitle = (m) => { const n = geoNum(m); return /gyujtemeny|gyűjtemény/i.test(m.title) && GEO_TEMAKOR[n - 1] ? `${ROMAN[n - 1]}. ${GEO_TEMAKOR[n - 1]}` : m.title; };
+const cleanCh = (t) => t.replace(/^\s*(\d+|[IVX]+)\.\s*/, '');
+function GeoBoard({ mats, done }) {
+  const list = mats.filter((m) => m.digest?.chapters?.length).sort((a, b) => geoNum(a) - geoNum(b));
+  if (!list.length) return <p className="muted">Még nincs feldolgozott földrajz tananyag.</p>;
+  return (
+    <div className="geo-board">
+      {list.map((m) => {
+        const n0 = geoNum(m);
+        const chs = m.digest.chapters.filter((c) => !/feladatgy|^bevezet/i.test(c.title));
+        const n = chs.filter((c) => done.has(`${m.id}:${c.idx}`)).length;
+        return (
+          <div key={m.id} className="geo-card" style={{ '--mc': m.color }}>
+            <div className="geo-card-head">
+              <span className="geo-num">{GEO_ICONS[(n0 - 1) % 12] || '📘'}</span>
+              <b>{geoTitle(m)}</b>
+            </div>
+            <div className="geo-prog"><i style={{ width: `${(100 * n) / Math.max(1, chs.length)}%` }} /></div>
+            <span className="small muted">{chs.length} fejezet · {n} kész</span>
+            <ol className="geo-chs">
+              {chs.map((c) => (
+                <li key={c.idx}><Link className={done.has(`${m.id}:${c.idx}`) ? 'done' : ''} to={`/tanulas/${m.id}/${c.idx}`}>{done.has(`${m.id}:${c.idx}`) ? '✓ ' : ''}{cleanCh(c.title)}</Link></li>
+              ))}
+            </ol>
+          </div>
+        );
+      })}
     </div>
   );
 }

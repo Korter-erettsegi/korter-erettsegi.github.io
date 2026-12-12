@@ -1,6 +1,7 @@
 // Forráselemző: érettségi források (szöveg, kép, térkép, grafikon) nyílt kérdésekkel, MI-értékeléssel
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useSubject, SubjectTabs, subjOf, setSubject as setGlobalSubject } from '../subject.jsx';
 import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { useAsync } from '../useAsync.js';
@@ -47,7 +48,7 @@ function SourceBody({ src }) {
 // ---------- Lista ----------
 export function SourceList() {
   const { isTeacher, student } = useAuth();
-  const [subject, setSubject] = useState('');
+  const [subject] = useSubject();
   const [era, setEra] = useState('');
   const [band, setBand] = useState(null); // {scope, name, from, to}
   const [q, setQ] = useState('');
@@ -56,6 +57,7 @@ export function SourceList() {
   const [sheet, setSheet] = useState(null);
   const [limit, setLimit] = useState(60);
   useEffect(() => { setLimit(60); }, [band, q, era, subject]);
+  useEffect(() => { setBand(null); setEra(''); }, [subject]);
   const list = useAsync(async () => {
     // a szerver egyszerre max. 1000 sort ad – lapozva töltjük be mindet (különben a késői korszakok kimaradnak)
     return loadAll(() => supabase.from('sources').select('id,title,subject,topic,exam,level,questions,published,images,year_from,year_to,scope,intro').order('year_from', { ascending: true, nullsFirst: true }).order('id'));
@@ -67,7 +69,7 @@ export function SourceList() {
   }, [student?.token]);
   const inBand = (s) => !band || (s.year_from != null && (!s.scope || s.scope === band.scope || s.scope === 'vegyes') && s.year_from <= band.to && (s.year_to ?? s.year_from) >= band.from);
   const qq = q.trim().toLowerCase();
-  const shown = (list.data || []).filter((s) => (!subject || s.subject === subject) && (!era || s.topic === era) && inBand(s) && (s.published || isTeacher) && (!qq || s.title.toLowerCase().includes(qq)) && (!kind || kindOf(s) === kind));
+  const shown = (list.data || []).filter((s) => subjOf(s) === subject && (!era || s.topic === era) && inBand(s) && (s.published || isTeacher) && (!qq || s.title.toLowerCase().includes(qq)) && (!kind || kindOf(s) === kind));
   const count = (scope, b) => (list.data || []).filter((s) => (s.published || isTeacher) && s.year_from != null && (!s.scope || s.scope === scope || s.scope === 'vegyes') && s.year_from <= b.to && (s.year_to ?? s.year_from) >= b.from).length;
 
   return (
@@ -80,7 +82,8 @@ export function SourceList() {
         </div>
         {isTeacher && <div className="row gap wrap"><Link className="btn btn-primary" to="/tanar/forras/uj">＋ Új forrás</Link><Link className="btn" to="/tanar/forras-import">📥 Gyűjtemény importálása</Link></div>}
       </section>
-      <section className="panel src-lanes">
+      <SubjectTabs counts={{ tortenelem: (list.data || []).filter((x) => subjOf(x) === 'tortenelem' && (x.published || isTeacher)).length, foldrajz: (list.data || []).filter((x) => subjOf(x) === 'foldrajz' && (x.published || isTeacher)).length }} />
+      {subject === 'tortenelem' && <section className="panel src-lanes">
         <h3 className="m0">🧭 Válassz korszakot az idővonalon</h3>
         {[['egyetemes', '🌍 Egyetemes', UNIVERSAL], ['magyar', '🇭🇺 Magyar', HUNGARIAN]].map(([sc, label, list2]) => (
           <div key={sc} className="src-lane"><b>{label}</b>
@@ -93,16 +96,12 @@ export function SourceList() {
           </div>
         ))}
         {band && <p className="small mt-s">Szűrés: <b>{band.name}</b> ({band.scope}) · {shown.length} feladat <button className="btn btn-sm" onClick={() => setBand(null)}>✕ összes</button></p>}
-      </section>
+      </section>}
       <div className="row gap wrap" style={{ marginBottom: 12 }}>
-        <select className="input" value={subject} onChange={(e) => setSubject(e.target.value)}>
-          <option value="">Minden tantárgy</option>
-          {Object.entries(SUBJECTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-        </select>
-        <select className="input" value={era} onChange={(e) => setEra(e.target.value)}>
+        {subject === 'tortenelem' && <select className="input" value={era} onChange={(e) => setEra(e.target.value)}>
           <option value="">Minden korszak</option>
           {ERAS.map((e) => <option key={e}>{e}</option>)}
-        </select>
+        </select>}
         <input className="input grow" placeholder="🔎 Keresés a címekben (pl. Hammurapi, jobbágy, 1848)" value={q} onChange={(e) => setQ(e.target.value)} />
         <span className="small muted center-v">{shown.length} forrás</span>
       </div>

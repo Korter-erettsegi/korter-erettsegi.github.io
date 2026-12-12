@@ -2,6 +2,7 @@
 // letölthető PowerPoint (.pptx) fájlként, amely Canvába importálva szerkeszthető Canva-bemutató lesz.
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useSubject, SubjectTabs, subjOf, getSubject } from '../subject.jsx';
 import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { askAI } from '../ai.js';
@@ -133,6 +134,7 @@ export default function Slides() {
   const { isTeacher } = useAuth();
   const [src, setSrc] = useState('fejezet');
   const [mats, setMats] = useState([]);
+  const [subject] = useSubject();
   const [mat, setMat] = useState('');
   const [dg, setDg] = useState(null);
   const [chi, setChi] = useState('');
@@ -236,7 +238,7 @@ export default function Slides() {
           <div className="row gap wrap center-v">
             <select className="input" value={mat} onChange={(e) => loadDigest(e.target.value)}>
               <option value="">1. Válassz tananyagot…</option>
-              {mats.map((m) => <option key={m.id} value={m.id}>{m.folder ? `${m.folder} / ` : ''}{m.title}</option>)}
+              {mats.filter((m) => subjOf(m) === subject).map((m) => <option key={m.id} value={m.id}>{m.folder ? `${m.folder} / ` : ''}{m.title}</option>)}
             </select>
             {dg && (
               <select className="input" value={chi} onChange={(e) => loadChapter(e.target.value)}>
@@ -248,7 +250,7 @@ export default function Slides() {
         ) : (
           <select className="input" value={oral} onChange={(e) => setOral(e.target.value)}>
             <option value="">Válassz tételt…</option>
-            {orals.map((t) => <option key={t.id} value={t.id}>{t.subject === 'foldrajz' ? '🌍' : '🏛️'} {t.idx}. {t.title}</option>)}
+            {orals.filter((t) => subjOf(t) === subject).map((t) => <option key={t.id} value={t.id}>{t.subject === 'foldrajz' ? '🌍' : '🏛️'} {t.idx}. {t.title}</option>)}
           </select>
         )}
         {src === 'tetel' && !orals.length && <p className="small muted mt-s">Még nincs kidolgozott szóbeli tétel – a Szóbeli oldalon tudod elkészíteni őket.</p>}

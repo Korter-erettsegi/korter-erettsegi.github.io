@@ -1,6 +1,7 @@
 // Diasorok: a feltöltött PowerPoint-anyagok korszakokra és témákra bontva, letöltéssel (diákoknak és tanárnak)
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useSubject, SubjectTabs, subjOf, getSubject } from '../subject.jsx';
 import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { publicUrl } from '../upload.js';
@@ -20,6 +21,7 @@ export default function Decks() {
   const { isTeacher } = useAuth();
   const [list, setList] = useState(null);
   const [q, setQ] = useState('');
+  const [subject] = useSubject();
   useEffect(() => {
     (async () => {
       let qq = supabase.from('materials').select('id,title,subject,topic,summary,status,folder,link,material_files(path,name,mime,size,sort)').like('folder', 'Diasorok%').order('title');
@@ -32,7 +34,8 @@ export default function Decks() {
   // üres maradékok (se fájl, se link) elrejtése, azonos nevűekből a legteljesebb marad
   const best = new Map();
   list.forEach((m) => { const n = (m.material_files || []).length + (m.link ? 1 : 0); if (!n) return; const o = best.get(m.title); if (!o || n > o.n) best.set(m.title, { m, n }); });
-  const shown = [...best.values()].map((x) => x.m).filter((m) => !s || m.title.toLowerCase().includes(s) || prettyTitle(m.title).toLowerCase().includes(s));
+  const all = [...best.values()].map((x) => x.m);
+  const shown = all.filter((m) => subjOf(m) === subject).filter((m) => !s || m.title.toLowerCase().includes(s) || prettyTitle(m.title).toLowerCase().includes(s));
   const rename = async (m) => {
     const t = window.prompt('A diasor címe:', prettyTitle(m.title)); if (!t || !t.trim()) return;
     const { error } = await supabase.from('materials').update({ title: t.trim() }).eq('id', m.id);
@@ -45,6 +48,7 @@ export default function Decks() {
         <div><h1 className="m0">🎞️ Diasorok</h1><p className="lead">Az órai bemutatók korszakonként és témánként – nézd meg vagy töltsd le őket.</p></div>
         {isTeacher && <Link className="btn btn-primary" to="/tanar/ppt-import">📥 Diasorok feltöltése</Link>}
       </div>
+      <SubjectTabs counts={{ tortenelem: all.filter((m) => subjOf(m) === 'tortenelem').length, foldrajz: all.filter((m) => subjOf(m) === 'foldrajz').length }} />
       <input className="input mb" placeholder="🔎 Keresés a témák között" value={q} onChange={(e) => setQ(e.target.value)} />
       {!groups.length && <p className="muted">{isTeacher ? 'Még nincs feltöltött diasor. A „📥 Diasorok feltöltése” gombbal tölthetsz fel PowerPointot vagy ZIP-et.' : 'A tanár hamarosan feltölti a diasorokat.'}</p>}
       {groups.map((g) => (

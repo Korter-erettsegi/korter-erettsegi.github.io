@@ -3,6 +3,7 @@
 // A képeket képernyőméretre kicsinyíti, JPG-be tömöríti, és a KorTér tárhelyére tölti.
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useSubject, SubjectTabs, subjOf, getSubject } from '../subject.jsx';
 import { supabase } from '../supabase.js';
 import { STORAGE_BUCKET } from '../config.js';
 import { useAuth } from '../App.jsx';
@@ -188,7 +189,7 @@ export default function PptImport() {
   const { isTeacher } = useAuth();
   const [decks, setDecks] = useState([]);
   const [busy, setBusy] = useState('');
-  const [subject, setSubject] = useState('tortenelem');
+  const [subject, setSubject] = useState(getSubject());
   const [pub, setPub] = useState(false);
   const [dl, setDl] = useState(true);
   const [where, setWhere] = useState('drive'); // a letölthető változat helye: 'drive' (link) vagy 'korter' (tömörítve a tárhelyre)

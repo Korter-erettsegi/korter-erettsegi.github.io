@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useSubject, SubjectTabs, subjOf, getSubject } from '../subject.jsx';
 import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { useAsync } from '../useAsync.js';
@@ -40,6 +41,7 @@ export function QuizList() {
   const { isTeacher } = useAuth();
   const navigate = useNavigate();
   const [reload, setReload] = useState(0);
+  const [subject] = useSubject();
   const list = useAsync(async () => {
     if (!isTeacher) return [];
     const { data, error } = await supabase.from('quizzes')
@@ -68,13 +70,14 @@ export function QuizList() {
         </div>
         <Link to="/tanar/kviz/uj" className="btn btn-primary">＋ Új kvíz</Link>
       </div>
+      <SubjectTabs counts={{ tortenelem: (list.data || []).filter((q) => subjOf(q) === 'tortenelem').length, foldrajz: (list.data || []).filter((q) => subjOf(q) === 'foldrajz').length }} />
       {list.loading && <p className="muted">Betöltés…</p>}
       {list.error && <div className="notice error">{list.error.message}</div>}
       {list.data && list.data.length === 0 && (
         <div className="empty">Még nincs kvíz. Kezdd az „Új kvíz” gombbal, vagy egy tananyag oldalán a „Kvíz ebből” gombbal.</div>
       )}
       <div className="quiz-grid">
-        {(list.data || []).map((q) => (
+        {(list.data || []).filter((q) => subjOf(q) === subject).map((q) => (
           <div key={q.id} className="card quiz-card">
             <div className="badges">
               <span className={`badge subj-${q.subject}`}>{SUBJECTS[q.subject] || q.subject}</span>
@@ -102,7 +105,7 @@ export function QuizEditor() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const isNew = id === 'uj';
-  const [quiz, setQuiz] = useState({ title: '', subject: 'tortenelem', topic: '', material_id: params.get('anyag') || null, questions: [] });
+  const [quiz, setQuiz] = useState({ title: '', subject: getSubject(), topic: '', material_id: params.get('anyag') || null, questions: [] });
   const [loaded, setLoaded] = useState(isNew);
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState(null);

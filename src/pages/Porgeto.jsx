@@ -1,3 +1,4 @@
+import { useSubject } from '../subject.jsx';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { loadLexika, SUBJECTS, LEVELS, CATEGORIES, shuffle, uniqueInOrder } from '../data.js';
 import { useAsync } from '../useAsync.js';
@@ -65,7 +66,7 @@ function Track({ pos, total }) {
 
 export default function Porgeto() {
   const lex = useAsync(loadLexika, []);
-  const [subject, setSubject] = useState('tortenelem');
+  const [subject, setSubject] = useSubject();
   const [level, setLevel] = useState('kozep');
   const [cats, setCats] = useState(['fogalom', 'évszám', 'személy', 'topográfia']);
   const [topic, setTopic] = useState('');

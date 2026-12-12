@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useSubject } from '../subject.jsx';
 import { feature } from 'topojson-client';
 import MapView from '../globe/MapView.jsx';
 import Timeline, { makeScale } from '../globe/Timeline.jsx';
@@ -48,7 +49,9 @@ function maLabel(ma) {
 }
 
 export default function Foldgomb() {
-  const [mode, setMode] = useState('tort');
+  const [gsubj, setGsubj] = useSubject();
+  const mode = gsubj === 'foldrajz' ? 'geo' : 'tort';
+  const setMode = (m) => setGsubj(m === 'geo' ? 'foldrajz' : 'tortenelem');
   const [level, setLevel] = useState('all'); // 'kozep' | 'all'
   const [scope, setScope] = useState('all'); // 'all' | 'hu' | 'world'
   const [selId, setSelId] = useState(null);
@@ -171,6 +174,7 @@ export default function Foldgomb() {
         label: x.t, title: `📍 ${x.t}`, text: x.x, level: x.l }));
   }, [mode, showPlaces, sel?.tk, lex.data, level]);
   useEffect(() => { setPlace(null); }, [sel?.tk, mode]);
+  useEffect(() => { setPlaying(false); }, [mode]);
 
   const pick = (id) => {
     const pl = places.find((p) => p.id === id);

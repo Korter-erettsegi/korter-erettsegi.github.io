@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { useSubject, SubjectTabs, subjOf } from '../subject.jsx';
 import { supabase, hasBackend, fileUrl } from '../supabase.js';
 import { useAsync } from '../useAsync.js';
 import {
@@ -40,7 +41,7 @@ const COLS = 'id,title,subject,topic,level,summary,updated_at,status,material_fi
 export default function Materials() {
   const [params, setParams] = useSearchParams();
   const folder = params.get('mappa') || '';
-  const [subject, setSubject] = useState('');
+  const [subject] = useSubject();
   const [q, setQ] = useState('');
 
   const list = useAsync(async () => {
@@ -58,10 +59,10 @@ export default function Materials() {
   // Mappák az anyagokból, darabszámmal; az alapmappák akkor is látszanak, ha üresek
   const folders = useMemo(() => {
     const counts = new Map();
-    (list.data || []).forEach((m) => counts.set(folderOf(m), (counts.get(folderOf(m)) || 0) + 1));
+    (list.data || []).filter((m) => subjOf(m) === subject).forEach((m) => counts.set(folderOf(m), (counts.get(folderOf(m)) || 0) + 1));
     const names = sortFolders([...FOLDERS.map(([n]) => n), ...counts.keys()]);
     return names.map((n) => [n, counts.get(n) || 0]);
-  }, [list.data]);
+  }, [list.data, subject]);
 
   const setFolder = (f) => {
     const p = new URLSearchParams(params);
@@ -77,7 +78,7 @@ export default function Materials() {
       .filter(
         (m) =>
           (!folder || folderOf(m) === folder) &&
-          (!subject || m.subject === subject) &&
+          subjOf(m) === subject &&
           (!nq || normalize(`${m.title} ${m.topic} ${m.summary}`).includes(nq))
       );
   }, [list.data, subject, q, folder]);
@@ -87,7 +88,7 @@ export default function Materials() {
     const g = new Map();
     filtered.forEach((m) => {
       const k = folder
-        ? `${SUBJECTS[m.subject]} · ${m.topic || 'Egyéb'}`
+        ? `${m.topic || 'Egyéb'}`
         : `${folderIcon(folderOf(m))} ${folderOf(m)}`;
       if (!g.has(k)) g.set(k, []);
       g.get(k).push(m);
@@ -109,11 +110,13 @@ export default function Materials() {
       <h1>Tananyagok</h1>
       <p className="lead">Válassz mappát: összefoglalók, magyarázó lapok, illusztrált tanulólapok és feladatlapok.</p>
 
+      <SubjectTabs counts={{ tortenelem: (list.data || []).filter((m) => subjOf(m) === 'tortenelem').length, foldrajz: (list.data || []).filter((m) => subjOf(m) === 'foldrajz').length }} />
+
       <div className="folder-grid">
         <button className={!folder ? 'folder-tile on' : 'folder-tile'} onClick={() => setFolder('')}>
           <span className="folder-ico" aria-hidden="true">🗂️</span>
           <b>Minden mappa</b>
-          <span className="muted small">{(list.data || []).length} anyag</span>
+          <span className="muted small">{folders.reduce((a, [, c]) => a + c, 0)} anyag</span>
         </button>
         {folders.map(([n, c]) => (
           <button key={n} className={folder === n ? 'folder-tile on' : 'folder-tile'} onClick={() => setFolder(n)}>
@@ -127,12 +130,6 @@ export default function Materials() {
       {info && <p className="muted">{info[2]}</p>}
 
       <div className="toolbar">
-        <div className="seg">
-          <button className={!subject ? 'on' : ''} onClick={() => setSubject('')}>Mind</button>
-          {Object.entries(SUBJECTS).map(([k, v]) => (
-            <button key={k} className={subject === k ? 'on' : ''} onClick={() => setSubject(k)}>{v}</button>
-          ))}
-        </div>
         <input className="input grow" placeholder={folder ? `Keresés: ${folder}` : 'Keresés a tananyagok között'} value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
 
