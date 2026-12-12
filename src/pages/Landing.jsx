@@ -1,4 +1,5 @@
 import { isChristmasSeason, SantaHand, GlowingTree, Snow } from '../Christmas.jsx';
+import InstallButton from '../Install.jsx';
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { joinClass } from '../student.js';
@@ -73,6 +74,7 @@ export default function Landing() {
         />
         {err && <div className="notice error">{err}</div>}
         <button className="btn btn-primary btn-lg full mt" disabled={busy}>{busy ? 'Belépés…' : 'Belépés'}</button>
+        <div className="mt-s center"><InstallButton className="btn btn-sm" /></div>
         <p className="muted small mt-s">Az osztálykódot a tanárodtól kapod. Első belépéskor te választod a PIN-t: ezzel és a beceneveddel térhetsz vissza, és ez védi a hősödet. Jegyezd meg!</p>
       </form>
     </div>

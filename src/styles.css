@@ -1304,3 +1304,6 @@ h1, h2 { font-family: var(--serif); }
   .esc-pin i { width: 20px; height: 20px; font-size: .75rem; }
   .esc-ico { width: 28px; height: 28px; font-size: .9rem; }
 }
+.install-box { max-width: 480px; }
+.install-box ol { padding-left: 1.2rem; line-height: 1.6; }
+@media (max-width: 820px) { .install-top { padding: 4px 8px; font-size: .78rem; } }
