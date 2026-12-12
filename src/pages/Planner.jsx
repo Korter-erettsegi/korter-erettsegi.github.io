@@ -1,7 +1,7 @@
 // Óratervező és vázlatkészítő: egy tananyag-fejezetből (a Mentor kidolgozásából) többféle füzet-/táblavázlat és 45 perces óraterv.
 // A vázlattípusok az érettségi értékelési szempontjait követik: tájékozódás térben és időben, szaknyelv (fogalmak),
 // források használata, az eseményeket alakító tényezők (ok – következmény), személyek szerepe.
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSubject, SubjectTabs, subjOf, getSubject } from '../subject.jsx';
 import { supabase } from '../supabase.js';
@@ -10,6 +10,7 @@ import { askAI } from '../ai.js';
 import { toast } from '../hero.jsx';
 import { lessonPool } from '../lessonPool.js';
 import { publicUrl } from '../upload.js';
+import Plakat, { buildAndSave, loadSaved } from './Plakat.jsx';
 import { Illusztralt, Kepregeny, Jegyzet, OkLanc, OtKerdes, Kartyak } from './PlannerExtra.jsx';
 
 const yl = (y) => (y == null ? '' : y < 0 ? `Kr. e. ${-y}` : `${y}`);
@@ -98,6 +99,28 @@ export default function Planner() {
   }, [ch, size]);
 
   const title = meta.title || 'Vázlat';
+  const matSubj = mats.find((m) => m.id === mat)?.subject || 'tortenelem';
+  // tanár: a tananyag összes fejezetéhez plakát (a már mentetteket kihagyja); az ingyenes generátor miatt fejezetenként kb. 5 perc
+  const [batch, setBatch] = useState(null);
+  const stopBatch = useRef(false);
+  const runBatch = async () => {
+    if (!dg?.chapters?.length) return;
+    if (!confirm(`Elkészítsem és elmentsem a plakátot mind a(z) ${dg.chapters.length} fejezethez? Fejezetenként kb. 5 perc; a már mentetteket kihagyom. Közben maradj ezen az oldalon (a lap lehet háttérben).`)) return;
+    stopBatch.current = false;
+    let made = 0;
+    for (const c of dg.chapters) {
+      if (stopBatch.current) break;
+      if (await loadSaved(mat, c.idx)) continue;
+      try {
+        setBatch(`${c.idx + 1}/${dg.chapters.length}. ${c.title} – fejezet kidolgozása`);
+        const chd = await askAI({ action: 'chapter', material_id: mat, idx: c.idx });
+        await buildAndSave({ mat, idx: c.idx, title: c.title, subject: matSubj, ch: chd, meta: c, onStep: (st) => setBatch(`${c.idx + 1}/${dg.chapters.length}. ${c.title} – ${st}`) });
+        made += 1;
+      } catch (e) { toast(`${c.title}: ${e.message}`, 'bad'); }
+    }
+    setBatch(null);
+    toast(`${made} plakát elkészült és elmentve.`, 'ok');
+  };
   const copy = () => { const el = document.getElementById('pl-out'); if (el) navigator.clipboard.writeText(el.innerText).then(() => toast('Szöveg a vágólapon.', 'ok')); };
 
   if (!isTeacher && !student) return <div className="container page"><p>Lépj be a vázlatkészítéshez.</p></div>;
@@ -120,6 +143,12 @@ export default function Planner() {
           </select>}
         </div>
         {busy && <div className="notice mt"><span className="spinner" /> {busy}</div>}
+        {isTeacher && dg && type === 'illusztralt' && (
+          <div className="row gap wrap center-v mt-s">
+            {!batch && <button className="btn" onClick={runBatch}>🖼️ Plakát a tananyag összes fejezetéhez</button>}
+            {batch && <><span className="small"><span className="spinner" /> {batch}</span><button className="btn btn-sm btn-ghost" onClick={() => { stopBatch.current = true; }}>Leállítás a fejezet végén</button></>}
+          </div>
+        )}
         <div className="pl-types mt">
           {types.map(([k, l, x]) => <button key={k} className={`pl-type${type === k ? ' on' : ''}`} onClick={() => setType(k)}><b>{l}</b><small>{x}</small></button>)}
         </div>
@@ -134,7 +163,7 @@ export default function Planner() {
       {d && (
         <article id="pl-out" className={`pl-sheet mt pl-${type}`}>
           {!['illusztralt', 'jegyzet'].includes(type) && <header className="pl-head"><h2>{title}</h2><span>{meta.from != null ? `${yl(meta.from)}–${yl(meta.to)}` : ''}{meta.pages ? ` · tk. ${meta.pages}. o.` : ''}</span></header>}
-          {type === 'illusztralt' && <Illusztralt d={d} meta={meta} title={title} imgs={imgs} />}
+          {type === 'illusztralt' && <Plakat key={`${mat}-${chi}`} ch={ch} meta={meta} title={title} mat={mat} idx={Number(chi)} subject={matSubj} isTeacher={isTeacher} />}
           {type === 'kepregeny' && <Kepregeny key={`${mat}-${chi}`} d={d} title={title} meta={meta} />}
           {type === 'jegyzet' && <Jegyzet d={d} meta={meta} title={title} />}
           {type === 'oklanc' && <OkLanc d={d} />}

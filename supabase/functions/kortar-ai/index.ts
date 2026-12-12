@@ -68,31 +68,41 @@ async function gemini(system: string, contents: any[], opts: { json?: any; tempe
   if (!GEMINI_KEY) throw new Error('A GEMINI_API_KEY nincs beállítva a Supabase titkos beállításai között.');
   let data: any = {};
   let lastErr = '';
-  for (const model of MODELS) {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_KEY },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: system }] },
-        contents,
-        generationConfig: {
-          temperature: opts.temperature ?? 0.4,
-          maxOutputTokens: Math.max(opts.maxTokens ?? 1200, 2048),
-          ...(opts.json ? { responseMimeType: 'application/json', responseSchema: opts.json } : {}),
-        },
-      }),
-    });
-    data = await res.json().catch(() => ({}));
-    if (res.ok) break;
-    const msg = data?.error?.message || res.statusText;
-    console.error('Gemini hiba', model, res.status, msg);
-    if (res.status === 429) throw new Error('Az MI most túlterhelt vagy elfogyott a napi keret. Próbáld újra pár perc múlva.');
-    lastErr = msg;
-    // kivezetett / ismeretlen modell → próbáljuk a következőt
-    if (res.status === 404 || /no longer available|not found|not supported/i.test(msg)) { data = null; continue; }
-    throw new Error(`MI-hiba: ${msg}`);
+  let busy = false;
+  outer: for (const model of MODELS) {
+    // túlterhelésnél (503, „high demand”) ugyanazt a modellt még kétszer, növekvő várakozással próbálja, utána a következő modellt
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_KEY },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: system }] },
+          contents,
+          generationConfig: {
+            temperature: opts.temperature ?? 0.4,
+            maxOutputTokens: Math.max(opts.maxTokens ?? 1200, 2048),
+            ...(opts.json ? { responseMimeType: 'application/json', responseSchema: opts.json } : {}),
+          },
+        }),
+      });
+      data = await res.json().catch(() => ({}));
+      if (res.ok) break outer;
+      const msg = data?.error?.message || res.statusText;
+      console.error('Gemini hiba', model, res.status, attempt, msg);
+      lastErr = msg;
+      if (res.status === 429 && !/high demand|overloaded/i.test(msg)) throw new Error('Elfogyott az MI napi kerete. Próbáld újra később.');
+      // kivezetett / ismeretlen modell → a következő
+      if (res.status === 404 || /no longer available|not found|not supported/i.test(msg)) { data = null; continue outer; }
+      // ideiglenes túlterhelés vagy szerverhiba → várunk és újra
+      if (res.status >= 500 || res.status === 429 || /high demand|overloaded|unavailable|try again/i.test(msg)) {
+        busy = true; data = null;
+        if (attempt < 2) await new Promise((r) => setTimeout(r, 1500 * (attempt + 1) + Math.random() * 800));
+        continue;
+      }
+      throw new Error(`MI-hiba: ${msg}`);
+    }
   }
-  if (!data) throw new Error(`MI-hiba: ${lastErr}`);
+  if (!data) throw new Error(busy ? 'Az MI (Google Gemini) most nagyon túlterhelt. Várj 1–2 percet, és próbáld újra – a már elkészült részek megmaradnak.' : `MI-hiba: ${lastErr}`);
   const text = (data?.candidates?.[0]?.content?.parts || []).map((p: any) => p.text || '').join('');
   if (!text) throw new Error('Az MI nem adott választ. Fogalmazd meg másképp a kérdést.');
   return text;
@@ -630,6 +640,48 @@ async function comic(body: any) {
   };
 }
 
+// Illusztrált plakát: rövid, kiemelt plakátszöveg + angol rajzleírások a képgenerátornak
+const ITEM = { type: 'OBJECT', properties: { b: { type: 'STRING' }, t: { type: 'STRING' } }, required: ['b', 't'] };
+const POSTER_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    title: { type: 'STRING' }, title2: { type: 'STRING' }, subtitle: { type: 'STRING' },
+    header_left: { type: 'STRING' }, header_right: { type: 'STRING' },
+    boxes: { type: 'ARRAY', items: { type: 'OBJECT', properties: { h: { type: 'STRING' }, years: { type: 'STRING' }, items: { type: 'ARRAY', items: ITEM }, img: { type: 'STRING' }, map: { type: 'BOOLEAN' } }, required: ['h', 'years', 'items', 'img', 'map'] } },
+    key_title: { type: 'STRING' }, key: { type: 'ARRAY', items: ITEM },
+    timeline: { type: 'ARRAY', items: { type: 'OBJECT', properties: { when: { type: 'STRING' }, label: { type: 'STRING' } }, required: ['when', 'label'] } },
+    conclusion: { type: 'STRING' },
+  },
+  required: ['title', 'title2', 'subtitle', 'header_left', 'header_right', 'boxes', 'key_title', 'key', 'timeline', 'conclusion'],
+};
+
+async function poster(body: any) {
+  const topic = String(body.title || '').slice(0, 200);
+  const notes = String(body.notes || '').slice(0, 9000);
+  const geo = body.subject === 'foldrajz';
+  const system = `${geo ? 'Magyar földrajztanár' : 'Magyar történelemtanár'} vagy, és egy érettségi témáról illusztrált, egyoldalas tanulóplakátot készítesz 14–19 éveseknek (mint egy tankönyvi összefoglaló tabló).
+Csak a megadott vázlat tényeit használd, ne találj ki adatot.
+- title + title2: a cím két sorban, összesen legfeljebb 60 karakter (title2 lehet üres). subtitle: egy rövid alcím (max. 60 karakter).
+- boxes: pontosan 4 számozott doboz a téma logikus részeiről. h: rövid doboz-cím (max. 28 karakter); years: ${geo ? 'üres szöveg' : 'a doboz időszaka, pl. „895–907” (ha nincs, üres)'};
+  items: 3–5 pont, b = kiemelt kulcsszó/név/évszám (max. 4 szó), t = tömör magyarázat (max. 70 karakter);
+  map: true pontosan annál az egy doboznál, amelyhez térkép illik (útvonal, terület, elhelyezkedés), a többinél false;
+  img: ANGOL nyelvű rajzleírás a képgenerátornak: egyetlen, a dobozt jelképező ${geo ? 'tárgy, tájelem vagy jelenség' : 'korhű tárgy vagy kis jelenet'} (pl. „an ornate Hungarian sabre”, „a volcano cross-section”); térképes doboznál egy régies, kézzel rajzolt térkép leírása a fontos helyekkel (feliratok nélkül).
+- header_left, header_right: ANGOL rajzleírás a plakát fejlécének két oldalára (bal: ${geo ? 'jellegzetes táj vagy jelenség' : 'egy korhű alak vagy jelenet'}; jobb: ${geo ? 'egy másik tájelem, eszköz vagy épület' : 'egy jellegzetes épület, tárgy vagy táj'}).
+- key_title: „${geo ? 'FONTOS FOGALMAK ÉS HELYEK' : 'FONTOS SZEMÉLYEK ÉS FOGALMAK'}”; key: 4–6 elem (b = név/fogalom, t = max. 70 karakteres magyarázat).
+- timeline: ${geo ? 'ha a témában vannak évszámok vagy földtörténeti korok, 3–5 elem; különben üres lista' : '4–6 kulcsfontosságú évszám időrendben'} (when: évszám, label: max. 28 karakter).
+- conclusion: 1–2 mondatos, súlyos összegzés (max. 160 karakter), mi a téma jelentősége.`;
+  const out = parseLoose(await gemini(system, [{ role: 'user', parts: [{ text: `TÉMA: ${topic}\n\nVÁZLAT:\n${notes}\n\nKészítsd el a plakát szövegét és rajzleírásait.` }] }], { json: POSTER_SCHEMA, temperature: 0.5, maxTokens: 5000 }));
+  const it = (x: any) => ({ b: String(x?.b || '').slice(0, 60), t: String(x?.t || '').slice(0, 140) });
+  return {
+    title: String(out.title || topic), title2: String(out.title2 || ''), subtitle: String(out.subtitle || ''),
+    header_left: String(out.header_left || ''), header_right: String(out.header_right || ''),
+    boxes: (out.boxes || []).slice(0, 4).map((b: any) => ({ h: String(b.h || ''), years: String(b.years || ''), items: (b.items || []).slice(0, 5).map(it), img: String(b.img || ''), map: Boolean(b.map) })),
+    key_title: String(out.key_title || ''), key: (out.key || []).slice(0, 6).map(it),
+    timeline: (out.timeline || []).slice(0, 6).map((x: any) => ({ when: String(x.when || ''), label: String(x.label || '') })),
+    conclusion: String(out.conclusion || ''),
+  };
+}
+
 // Kép generálása (rajzolt plakát, képregény) – a Gemini képmodelljével; a kész kép a tárhelyre kerül
 const IMAGE_MODELS = [Deno.env.get('GEMINI_IMAGE_MODEL'), 'gemini-3-pro-image-preview', 'gemini-2.5-flash-image', 'gemini-2.5-flash-image-preview']
   .filter((m, i, a): m is string => Boolean(m) && a.indexOf(m) === i);
@@ -703,6 +755,7 @@ Deno.serve(async (req) => {
       return json(await makeImage(body, who));
     }
     if (body.action === 'comic') return json(await comic(body));
+    if (body.action === 'poster') return json(await poster(body));
     if (body.action === 'explain') return json(await explain(body));
     if (body.action === 'quiz') return json(await quiz(body));
     if (body.action === 'source_questions') return json(await sourceQuestions(body));

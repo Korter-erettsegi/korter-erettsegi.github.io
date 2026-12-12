@@ -1,0 +1,11 @@
+-- Földrajzos hősök (földrajztudósok, térképészek, utazók)
+insert into public.hero_figures (id, name, unlock, perk, skills, look) values
+('loczy', 'Lóczy Lajos', 0, 'hitel', '["topografia","fogalom"]'::jsonb, '{"haj":"h_rovid","szakall":"b_hosszu","hairColor":"#6b4a2e","ruha":"o_frakk","fejfedo":"x_none","cipo":"s_bakancs","kellek":"k_konyv","arc":"f_komoly"}'::jsonb),
+('humboldt', 'Alexander von Humboldt', 0, 'polihisztor', '["abra","ismeret"]'::jsonb, '{"haj":"h_hullam","szakall":"b_none","hairColor":"#8a6a4a","ruha":"o_udvari","fejfedo":"x_none","cipo":"s_csizma","kellek":"k_foldgomb","arc":"f_vidam"}'::jsonb),
+('cholnoky', 'Cholnoky Jenő', 60, 'ratio', '["fogalom","abra"]'::jsonb, '{"haj":"h_rovid","szakall":"b_bajusz","hairColor":"#3b2a1c","ruha":"o_frakk","fejfedo":"x_none","cipo":"s_elegans","kellek":"k_toll","arc":"f_komoly"}'::jsonb),
+('telekisamuel', 'Teleki Sámuel', 60, 'venividi', '["topografia","ismeret"]'::jsonb, '{"haj":"h_rovid","szakall":"b_pofa","hairColor":"#5a3a22","ruha":"o_egyenruha","fejfedo":"x_kalpag","cipo":"s_bakancs","kellek":"k_zaszlo","arc":"f_harcos"}'::jsonb),
+('eratosz', 'Eratoszthenész', 80, 'szonok', '["abra","kronologia"]'::jsonb, '{"haj":"h_gondor","szakall":"b_hosszu","hairColor":"#d8d8d8","ruha":"o_toga","fejfedo":"x_baber","cipo":"s_szandal","kellek":"k_tekercs","arc":"f_komoly"}'::jsonb),
+('mercator', 'Gerardus Mercator', 80, 'igazsagos', '["topografia","abra"]'::jsonb, '{"haj":"h_rovid","szakall":"b_hosszu","hairColor":"#7a5a3a","ruha":"o_reneszansz","fejfedo":"x_svajci","cipo":"s_elegans","kellek":"k_foldgomb","arc":"f_alap"}'::jsonb),
+('wegener', 'Alfred Wegener', 100, 'nemzetidal', '["fogalom","ismeret"]'::jsonb, '{"haj":"h_oldalt","szakall":"b_none","hairColor":"#6b5a44","ruha":"o_kapucnis","fejfedo":"x_none","cipo":"s_bakancs","kellek":"k_konyv","arc":"f_komoly"}'::jsonb),
+('almasy', 'Almásy László', 120, 'strateg', '["topografia","kronologia"]'::jsonb, '{"haj":"h_rovid","szakall":"b_none","hairColor":"#4a3a2a","ruha":"o_egyenruha","fejfedo":"x_sisak","cipo":"s_bakancs","kellek":"k_foldgomb","arc":"f_vagany"}'::jsonb)
+on conflict (id) do update set name=excluded.name, unlock=excluded.unlock, perk=excluded.perk, skills=excluded.skills, look=excluded.look;
