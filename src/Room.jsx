@@ -1,5 +1,5 @@
 // Kattintható korszakszoba – az alkalmazás főképernyője belépés után.
-// Számozott jelek a szoba tárgyain, alattuk ugyanazzal a számmal a funkciók kártyái.
+// Minden tárgyon a funkció ikonja és neve áll (pl. a fali térképen „🗺️ Térkép-aréna”), alattuk ugyanígy a kártyák.
 // Belépéskor a diák (és a tanár) kiválasztja a szobáját; a „Szobaváltás” gombbal bármikor válthat.
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -40,8 +40,23 @@ export default function Room({ greeting }) {
       k, hint, l: (x0 / era.W) * 100, t: (y0 / era.H) * 100, w: ((x1 - x0) / era.W) * 100, h: ((y1 - y0) / era.H) * 100,
     }));
     list.sort((a, b) => (a.l + a.w / 2) - (b.l + b.w / 2));
-    return list.map((s, i) => ({ ...s, n: i + 1 }));
+    // a címkék ne takarják egymást: ütközés esetén lejjebb (vagy feljebb) toljuk őket
+    const ar = era.H / era.W;
+    const placed = [];
+    const out = list.map((s, i) => {
+      const pw = (40 + 7.4 * T[s.k][1].length) / 11; // címke szélessége %-ban (kb. 1100 px-es képre)
+      const ph = 3.2 / ar; // címke magassága %-ban
+      let cx = s.l + s.w / 2; let cy = s.t + s.h / 2;
+      const hit = () => placed.some((q) => Math.abs(q.cx - cx) < (q.pw + pw) / 2 && Math.abs(q.cy - cy) < ph);
+      for (let k = 1; hit() && k < 12; k += 1) cy = s.t + s.h / 2 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * ph;
+      cy = Math.max(ph / 2, Math.min(100 - ph / 2, cy));
+      placed.push({ cx, cy, pw });
+      return { ...s, n: i + 1, obj: s.hint.split(' – ')[0], px: ((cx - s.l) / s.w) * 100, py: ((cy - s.t) / s.h) * 100 };
+    });
+    return out;
   }, [era]);
+  // azok a funkciók, amelyeknek ebben a szobában nincs tárgya – ezek a lista alján érhetők el
+  const missing = useMemo(() => Object.keys(T).filter((k) => !['tanar', 'szobeli', 'ul', 'mentor'].includes(k) && !spots.some((s) => s.k === k)), [spots]);
   const sit = era.spots.find((s) => s[0] === 'ul');
   const zoom = view === 'asztal';
   const oral = has('szobeli');
@@ -71,8 +86,8 @@ export default function Room({ greeting }) {
               {spots.map((s) => (
                 <button key={s.n} className={`room-hot${hover === s.n ? ' on' : ''}`} style={{ left: `${s.l}%`, top: `${s.t}%`, width: `${s.w}%`, height: `${s.h}%` }}
                   onMouseEnter={() => setHover(s.n)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(s.n)} onBlur={() => setHover(null)}
-                  onClick={() => go(s.k)} aria-label={`${s.n}. ${T[s.k][1]} – ${s.hint}`}>
-                  <span className="esc-num" style={zoom ? { transform: 'translate(-50%, -50%) scale(.55)' } : undefined}>{s.n}</span>
+                  onClick={() => go(s.k)} aria-label={`${s.obj}: ${T[s.k][1]}`} title={`${s.obj} → ${T[s.k][1]}`}>
+                  <span className="esc-pin" style={{ left: `${s.px}%`, top: `${s.py}%`, ...(zoom ? { transform: 'translate(-50%, -50%) scale(.6)' } : {}) }}><i>{T[s.k][0]}</i><em>{T[s.k][1]}</em></span>
                 </button>
               ))}
               {sit && !zoom && (
@@ -84,12 +99,12 @@ export default function Room({ greeting }) {
             {idx > 0 && <button className="room-nav prev" onClick={() => pickEra(ROOM_ERAS[idx - 1].key)} aria-label={`Előző korszak: ${ROOM_ERAS[idx - 1].short}`}>‹</button>}
             {idx < ROOM_ERAS.length - 1 && <button className="room-nav next" onClick={() => pickEra(ROOM_ERAS[idx + 1].key)} aria-label={`Következő korszak: ${ROOM_ERAS[idx + 1].short}`}>›</button>}
           </div>
-          <p className="esc-help">Kattints a szoba tárgyaira (vagy válassz az alábbi listából). Minden tárgy mögött egy funkció vár; a 🪑 jellel leülhetsz az asztalhoz.</p>
+          <p className="esc-help">Minden tárgy oda visz, amire hasonlít: a <b>térkép</b> a térképes játékhoz, a <b>könyvespolc</b> a tananyagokhoz, a <b>toll</b> az esszéíráshoz, az <b>óra</b> a határidős feladatokhoz, a <b>lámpa/gyertya</b> a Mentorhoz, az <b>ablak</b> a birodalmadhoz. A 🪑 jellel leülhetsz az asztalhoz.</p>
           <div className="esc-list">
             {spots.map((s) => (
               <button key={s.n} className={`esc-card${hover === s.n ? ' on' : ''}`} onClick={() => go(s.k)} onMouseEnter={() => setHover(s.n)} onMouseLeave={() => setHover(null)}>
-                <span className="esc-num static">{s.n}</span>
-                <span><b>{s.hint}</b><small>{T[s.k][0]} {T[s.k][1]}</small></span>
+                <span className="esc-ico">{T[s.k][0]}</span>
+                <span><b>{T[s.k][1]}</b><small>{s.obj} · {T[s.k][2]}</small></span>
               </button>
             ))}
             {oral && (
@@ -98,6 +113,12 @@ export default function Room({ greeting }) {
                 <span><b>Szóbeli érettségi</b><small>Tételek · 12 perces felelet · vizsgaszimuláció</small></span>
               </button>
             )}
+            {missing.map((k) => (
+              <button key={k} className="esc-card esc-other" onClick={() => go(k)}>
+                <span className="esc-ico">{T[k][0]}</span>
+                <span><b>{T[k][1]}</b><small>{T[k][2]}</small></span>
+              </button>
+            ))}
             {isTeacher && (
               <button className="esc-card esc-special" onClick={() => nav('/tanar')}>
                 <span className="esc-num static">🎓</span>

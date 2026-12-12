@@ -1289,3 +1289,18 @@ h1, h2 { font-family: var(--serif); }
 .center { text-align: center; }
 @media (max-width: 760px) { .oral-hero { grid-template-columns: 1fr; padding: 16px; } .oral-two { grid-template-columns: 1fr; } .oral-score { float: none; margin: 0 auto 10px; } .oral-bar > * span { display: none; } }
 .oral-subj { margin: .2rem 0 .6rem; }
+/* tárgycímkék: ikon + funkció neve közvetlenül a tárgyon */
+.esc-pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 4px; border-radius: 999px;
+  background: rgb(31 26 16 / .82); border: 2px solid #c9a04a; color: #f6ecd0; white-space: nowrap; pointer-events: none; box-shadow: 0 2px 8px rgb(0 0 0 / .45); transition: transform .15s, background .15s; }
+.esc-pin i { font-style: normal; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #f6efdc; font-size: .9rem; }
+.esc-pin em { font-style: normal; font-weight: 700; font-size: .78rem; letter-spacing: .01em; }
+.room-hot:hover .esc-pin, .room-hot.on .esc-pin { background: #c9a04a; color: #1f1a10; transform: translate(-50%, -50%) scale(1.12); z-index: 3; }
+.esc-ico { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #2b2116; border: 2px solid #c9a04a; font-size: 1.05rem; }
+.esc-other { background: #ece5d2; border-style: dashed; }
+@media (max-width: 820px) {
+  .esc-pin { padding: 2px; gap: 0; }
+  .esc-pin em { display: none; }
+  .room-hot:hover .esc-pin em, .room-hot.on .esc-pin em { display: inline; padding: 0 5px; }
+  .esc-pin i { width: 20px; height: 20px; font-size: .75rem; }
+  .esc-ico { width: 28px; height: 28px; font-size: .9rem; }
+}
