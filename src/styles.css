@@ -1612,3 +1612,19 @@ h1, h2 { font-family: var(--serif); }
 [data-theme=dark] .cls-sw { background: #2a2722; color: #b9b0a2; }
 [data-theme=dark] .cls-sw.on { background: #1f3a2c; color: #9fe0bb; }
 @media (min-width: 1101px) and (max-width: 2400px) { .nav-teacher .nt-l { display: none; } }
+
+/* szóbeli: egyben felolvasás és MP3 letöltés */
+.oral-listen { border: 1px solid var(--border); background: var(--soft); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; display: grid; gap: 8px; }
+.oral-listen .ol-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.oral-listen .ol-h { min-width: 170px; }
+.oral-listen .ol-now { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+.oral-listen .ol-dot { width: 10px; height: 10px; border-radius: 50%; background: #d0603a; animation: olPulse 1.2s infinite; }
+@keyframes olPulse { 50% { opacity: .3; } }
+.oral-listen .ol-file { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.oral-listen .ol-file audio { height: 34px; max-width: 100%; }
+.oral-part { font-style: normal; font-size: .72rem; font-weight: 700; padding: 1px 7px; border-radius: 99px; margin-right: 4px; }
+.oral-part.p-A { background: hsl(205 70% 90%); color: hsl(205 70% 25%); }
+.oral-part.p-B { background: hsl(150 45% 88%); color: hsl(150 50% 22%); }
+.oral-bar button.reading { outline: 2px solid #d0603a; outline-offset: -2px; }
+.oral-sec.reading { box-shadow: inset 4px 0 0 #d0603a; }
+@media (max-width: 600px) { .oral-listen .ol-h { min-width: 100%; } .oral-listen .btn { flex: 1 1 auto; } }

@@ -1,6 +1,6 @@
 import { createContext, lazy, Suspense, useContext, useEffect, useState } from 'react';
 import InstallButton from './Install.jsx';
-import { SubjectSwitch, setAllowed, useAllowed } from './subject.jsx';
+import { SubjectSwitch, setAllowed, useAllowed, useSubject } from './subject.jsx';
 import { NavLink, Navigate, Route, Routes, Link, useLocation } from 'react-router-dom';
 import { getStudent, clearStudent, checkStudent } from './student.js';
 import { HeroProvider, HeroBadge, Toasts } from './hero.jsx';
@@ -128,6 +128,7 @@ function Header() {
   const allowKey = isTeacher || !student ? 'tortenelem,foldrajz' : ['tortenelem', 'foldrajz'].filter((k) => !has(`nincs_${k}`)).join(',');
   useEffect(() => { setAllowed(allowKey.split(',')); }, [allowKey]);
   const okSubj = useAllowed();
+  const [curSubj] = useSubject();
   const NAV_SUBJ = { '/topografia': 'foldrajz', '/esszemuhely': 'tortenelem' };
 
   return (
@@ -143,7 +144,7 @@ function Header() {
               <div key={name} className="nav-row">
                 <span className="nav-group" title={name}>{ic} <b>{name}</b></span>
                 {ri === 0 && has('szobeli') && <NavLink to="/szobeli" className="nav-szobeli">🎓 Szóbeli</NavLink>}
-                {items.filter(([to]) => !NAV_SUBJ[to] || okSubj.includes(NAV_SUBJ[to])).map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
+                {items.filter(([to]) => !NAV_SUBJ[to] || (okSubj.includes(NAV_SUBJ[to]) && NAV_SUBJ[to] === curSubj)).map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
                 {ri === 1 && isTeacher && <NavLink to="/tanar/eredmenyek" className="nav-teacher" title="Diákok eredményei">📊<span className="nt-l"> Eredmények</span></NavLink>}
                 {ri === 1 && isTeacher && <NavLink to="/tanar/osztalyok" className="nav-teacher" title="Osztályok és láthatóság">🏫<span className="nt-l"> Osztályok</span></NavLink>}
               </div>

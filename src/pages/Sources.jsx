@@ -1,7 +1,7 @@
 // Forráselemző: érettségi források (szöveg, kép, térkép, grafikon) nyílt kérdésekkel, MI-értékeléssel
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { useSubject, SubjectTabs, subjOf, setSubject as setGlobalSubject } from '../subject.jsx';
+import { useSubject, SubjectTabs, subjOf, getSubject, setSubject as setGlobalSubject } from '../subject.jsx';
 import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { useAsync } from '../useAsync.js';
@@ -234,7 +234,7 @@ export function SourceEditor() {
   const [params] = useSearchParams();
   const nav = useNavigate();
   const { isTeacher } = useAuth();
-  const [src, setSrc] = useState(EMPTY);
+  const [src, setSrc] = useState(() => ({ ...EMPTY, subject: getSubject() }));
   const [keys, setKeys] = useState([]);
   const [loaded, setLoaded] = useState(isNew);
   const [msg, setMsg] = useState(null);
@@ -375,7 +375,7 @@ export function SourceEditor() {
         <label className="field-label">Tananyag a könyvtárból (nem kötelező)</label>
         <select className="input" value={gen.material} onChange={(e) => setGen({ ...gen, material: e.target.value })}>
           <option value="">– nincs –</option>
-          {(materials.data || []).map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}
+          {(materials.data || []).filter((m) => subjOf(m) === subjOf(src)).map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}
         </select>
         <div className="row gap wrap center-v mt">
           <label className="btn btn-sm">⬆ Fájl az MI-nek (PDF, Word, kép)

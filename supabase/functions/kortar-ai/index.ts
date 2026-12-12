@@ -521,7 +521,7 @@ const ORAL_SCHEMA = {
   properties: {
     title: { type: 'STRING' }, theme: { type: 'STRING' }, task: { type: 'STRING' },
     points: { type: 'ARRAY', items: { type: 'STRING' } },
-    sections: { type: 'ARRAY', items: { type: 'OBJECT', properties: { title: { type: 'STRING' }, minutes: { type: 'NUMBER' }, keywords: { type: 'ARRAY', items: { type: 'STRING' } }, text: { type: 'STRING' } }, required: ['title', 'minutes', 'keywords', 'text'] } },
+    sections: { type: 'ARRAY', items: { type: 'OBJECT', properties: { title: { type: 'STRING' }, minutes: { type: 'NUMBER' }, keywords: { type: 'ARRAY', items: { type: 'STRING' } }, text: { type: 'STRING' }, part: { type: 'STRING' } }, required: ['title', 'minutes', 'keywords', 'text'] } },
     concepts: NX, dates: NX, people: NX, places: NX,
     sources: { type: 'ARRAY', items: { type: 'OBJECT', properties: { title: { type: 'STRING' }, use: { type: 'STRING' } }, required: ['title', 'use'] } },
     tips: { type: 'ARRAY', items: { type: 'STRING' } },
@@ -546,6 +546,7 @@ async function oralTopic(body: any) {
 A megadott (tanár által feltöltött) dokumentumból dolgozd fel EZT a tételt: „${title}”. Csak a dokumentumra és a biztos tankönyvi tudásra támaszkodj, ne találj ki adatot.
 - task: a tétel feladata (a „kérdés”), points: a „Válaszában térjen ki…” szempontok listája (ha a dokumentumban van, szó szerint; ha nincs, 4–6 tipikus szempont).
 - sections: a 12 perces felelet útja 5–7 szakaszban: Bevezetés (kb. 1 perc) → a szempontok sorban → a forrás(ok) bevonása → Összegzés (kb. 1 perc). minutes: percek, összesen 12. keywords: szakaszonként 3–6 kulcsszó (évszám, fogalom, név). text: a szakasz kidolgozott, élőszóban elmondható szövege, egyszerű, jól megjegyezhető mondatokkal (szakaszonként 80–220 szó).
+- part: ha a tétel két részből áll („A)” és „B)” feladat, pl. földrajzban), minden szakasznál add meg, melyik részhez tartozik: "A" vagy "B" (a bevezetés az A-hoz, az összegzés a B-hez tartozik; a szakaszok sorrendje: előbb minden A, utána minden B). Ha a tétel egyrészes, mindenhol "A".
 - concepts, dates, people, places: a tétel fogalmai, évszámai, személyei, helyszínei rövid magyarázattal (n = név/évszám, x = magyarázat).
 - sources: a tételhez tartozó források (kép, térkép, szöveg, ábra) címe és hogy hogyan érdemes beépíteni a feleletbe (use).
 - tips: 3–5 tanács, hogyan lehet könnyen megjegyezni (emlékeztető, rövidítés, ok–okozati lánc).`;
@@ -553,7 +554,7 @@ A megadott (tanár által feltöltött) dokumentumból dolgozd fel EZT a tételt
   const out = parseLoose(await gemini(system, contents, { json: ORAL_SCHEMA, temperature: 0.3, maxTokens: 16000 }));
   const data = {
     task: String(out.task || ''), points: (out.points || []).map(String),
-    sections: (out.sections || []).filter((x: any) => x?.title).map((x: any) => ({ title: String(x.title), minutes: Math.max(0.5, Math.min(5, Number(x.minutes) || 2)), keywords: (x.keywords || []).slice(0, 8).map(String), text: String(x.text || '') })),
+    sections: (out.sections || []).filter((x: any) => x?.title).map((x: any) => ({ title: String(x.title), minutes: Math.max(0.5, Math.min(5, Number(x.minutes) || 2)), keywords: (x.keywords || []).slice(0, 8).map(String), text: String(x.text || ''), part: String(x.part || 'A').toUpperCase().startsWith('B') ? 'B' : 'A' })),
     concepts: out.concepts || [], dates: out.dates || [], people: out.people || [], places: out.places || [], sources: out.sources || [], tips: (out.tips || []).map(String),
   };
   const row = { idx: Number(body.idx) || 0, title: out.title || title, theme: out.theme || body.theme || null, level, data, material_id: body.material_id, updated_at: new Date().toISOString() };
@@ -726,6 +727,84 @@ ${brief}`;
   throw new Error(`Képgenerálás most nem elérhető (${lastErr || 'nincs képmodell'}).`);
 }
 
+// ---------- Felolvasás hangfájlba (Gemini felolvasó modell) ----------
+// A kliens szakaszonként kéri: ha már elkészült (és a szöveg azóta nem változott), a tárolt MP3 útvonala jön vissza,
+// különben a nyers hang (PCM), amit a böngésző MP3-má alakít, és visszaküld tárolásra (oral_tts_save).
+const TTS_MODELS = [Deno.env.get('GEMINI_TTS_MODEL'), 'gemini-3.1-flash-tts-preview', 'gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts']
+  .filter((m, i, a): m is string => Boolean(m) && a.indexOf(m) === i);
+const TTS_VOICE = Deno.env.get('GEMINI_TTS_VOICE') || 'Kore';
+const ttsPlain = (s: string) => String(s || '').replace(/\*\*|__|[*_#>`]/g, '').replace(/^\s*(?:[-•]|\d+[.)])\s+/gm, '').replace(/[ \t]+/g, ' ').replace(/\n{2,}/g, '\n').trim();
+async function ttsHash(s: string) {
+  const d = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(s));
+  return [...new Uint8Array(d)].slice(0, 6).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function ttsSection(body: any, who: { kind: string; id: string }) {
+  const { data: t } = await admin.from('oral_topics').select('id,title,subject,published,data').eq('id', String(body.topic_id || '')).maybeSingle();
+  if (!t) throw new Error('Nincs ilyen tétel.');
+  if (who.kind === 'student') {
+    const { data: m } = await admin.from('class_members').select('class_id').eq('id', who.id).maybeSingle();
+    const { data: ok } = await admin.from('feature_classes').select('feature').eq('feature', 'szobeli').eq('class_id', m?.class_id || '').maybeSingle();
+    if (!ok || !t.published) throw new Error('Ez a tétel neked nem elérhető.');
+  }
+  const k = Number(body.k);
+  const s = (t.data?.sections || [])[k];
+  if (!Number.isInteger(k) || !s) throw new Error('Nincs ilyen szakasz.');
+  const text = ttsPlain(`${s.title}.\n${s.text}`);
+  return { t, k, text, h: await ttsHash(text) };
+}
+async function oralTts(body: any, who: { kind: 'teacher' | 'student'; id: string }) {
+  const { t, k, text, h } = await ttsSection(body, who);
+  const have = t.data?.audio?.[k];
+  if (have?.h === h && have.path) return { k, h, path: have.path };
+  const { data: okBump } = await admin.rpc('ai_bump', { p_who: `${who.kind}:${who.id}`, p_limit: LIMITS[who.kind] });
+  if (okBump === false) throw new Error('Mára elérted az MI napi keretét. Holnap folytathatod – a már elkészült részek megmaradnak.');
+  if (!GEMINI_KEY) throw new Error('A GEMINI_API_KEY nincs beállítva.');
+  let lastErr = '';
+  for (const model of TTS_MODELS) {
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_KEY },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text }] }],
+          generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: TTS_VOICE } } } },
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      const part = (data?.candidates?.[0]?.content?.parts || []).find((p: any) => p.inlineData?.data);
+      if (res.ok && part) {
+        const rate = Number(String(part.inlineData.mimeType || '').match(/rate=(\d+)/)?.[1]) || 24000;
+        return { k, h, pcm: part.inlineData.data, rate, model };
+      }
+      lastErr = data?.error?.message || (res.ok ? 'üres válasz' : res.statusText);
+      console.error('TTS hiba', model, res.status, attempt, lastErr);
+      if (res.status === 404 || res.status === 400 || /not found|not supported|no longer available/i.test(lastErr)) break; // következő modell
+      if (res.status === 429 && !/high demand|overloaded/i.test(lastErr)) {
+        // ennél a modellnél elfogyott a keret – a következő modell még mehet
+        break;
+      }
+      if (attempt === 0) await new Promise((r) => setTimeout(r, 2000));
+    }
+  }
+  if (/quota|rate|exhausted|429/i.test(lastErr)) throw new Error('Elfogyott a Google felolvasó MI-jének mai kerete. Holnap folytathatod (a kész részek megmaradnak), addig a ▶ gombokkal a böngésző is felolvassa a tételt.');
+  throw new Error(`A hangfájl most nem készíthető el (${lastErr || 'ismeretlen hiba'}). A ▶ gombokkal a böngésző felolvassa a tételt.`);
+}
+async function oralTtsSave(body: any, who: { kind: 'teacher' | 'student'; id: string }) {
+  const { t, k, h } = await ttsSection(body, who);
+  if (String(body.h || '') !== h) throw new Error('A szakasz szövege közben megváltozott – kérd újra a letöltést.');
+  const b64 = String(body.mp3 || '');
+  if (b64.length > 8 * 1024 * 1024) throw new Error('Túl nagy hangfájl.');
+  const bin = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+  const isMp3 = (bin[0] === 0x49 && bin[1] === 0x44 && bin[2] === 0x33) || (bin[0] === 0xff && (bin[1] & 0xe0) === 0xe0);
+  if (bin.length < 1000 || !isMp3) throw new Error('Hibás hangfájl.');
+  const path = `hang/szobeli/${t.id}/${k}-${h}.mp3`;
+  const { error } = await admin.storage.from('tananyag').upload(path, bin, { contentType: 'audio/mpeg', upsert: true });
+  if (error) throw new Error(error.message);
+  const { error: e2 } = await admin.rpc('oral_audio_set', { p_topic: t.id, p_k: k, p_val: { h, path } });
+  if (e2) throw new Error(e2.message);
+  return { k, h, path };
+}
+
 // ---------- Belépési pont ----------
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
@@ -747,6 +826,9 @@ Deno.serve(async (req) => {
       const { data: hit } = await q;
       if (hit) return json(hit.data);
     }
+    // felolvasás: a kész hangrészek ingyen jönnek vissza, a keretet maga az oralTts vonja le
+    if (body.action === 'oral_tts') return json(await oralTts(body, who));
+    if (body.action === 'oral_tts_save') return json(await oralTtsSave(body, who));
     const { data: ok } = await admin.rpc('ai_bump', { p_who: `${who.kind}:${who.id}`, p_limit: LIMITS[who.kind] });
     if (ok === false) return fail('Mára elérted az MI-kérdések napi keretét. Holnap újra kérdezhetsz!', 429);
     if (body.action === 'image') {
