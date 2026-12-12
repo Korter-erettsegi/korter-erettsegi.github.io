@@ -39,10 +39,20 @@ const atlImg = (pdf) => publicUrl(`${ATL_DIR}/p-${String(pdf).padStart(3, '0')}.
 const ATL_SRC = 'Forrás: Földrajzi atlasz középiskolásoknak, Oktatási Hivatal (hivatalosan, szabadon letölthető kiadvány)';
 const Atl = ({ a, open }) => (a ? <span className={`topo-atl${open ? ' link' : ''}`} title={`Földrajzi atlasz középiskolásoknak (OH): ${a.cim}${open ? ' – kattints a megnyitáshoz' : ''}`} onClick={open ? (e) => { e.preventDefault(); e.stopPropagation(); open(a); } : undefined}>📘 {a.p}. o.{a.g ? ` ${a.g}` : ''}</span> : null);
 
+// oldalanként megjegyzett elforgatás (fok): az alapértelmezést a ROT adja, a néző a gombbal forgathatja
+// a fekvő (oldalra nyomtatott) térképlapok – a feliratok irányából megállapítva – 90°-kal jobbra forgatva jelennek meg
+const ROT = Object.fromEntries([11, 18, 19, 20, 21, 22, 23, 25, 26, 27, 36, 37, 41, 48, 49, 50, 51, 52, 53, 64, 65, 70, 71, 72, 73, 90, 91, 98].map((p) => [p, 90]));
+const ROT_KEY = 'kortar-atlasz-forgatas';
+const loadRot = () => { try { return JSON.parse(localStorage.getItem(ROT_KEY) || '{}'); } catch { return {}; } };
+
 function AtlasViewer({ atl, at, onClose }) {
+  const [rot, setRot] = useState(loadRot);
+  const turn = (d) => setRot((r) => { const n = { ...r, [pdf]: (((r[pdf] ?? ROT[pdf] ?? 0) + d) % 360 + 360) % 360 }; try { localStorage.setItem(ROT_KEY, JSON.stringify(n)); } catch { /* nincs tárhely */ } return n; });
   const [pdf, setPdf] = useState(at.p + 4);
   const [zoom, setZoom] = useState(null);
   const printed = pdf - 4;
+  const deg = rot[pdf] ?? ROT[pdf] ?? 0;
+  const side = deg % 180 !== 0;
   const lap = [...(atl?.lapok || [])].reverse().find(([s]) => s <= printed);
   useEffect(() => { const k = (e) => { if (e.key === 'Escape') onClose(); if (e.key === 'ArrowRight') setPdf((x) => Math.min(ATL_PAGES, x + 1)); if (e.key === 'ArrowLeft') setPdf((x) => Math.max(1, x - 1)); }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [onClose]);
   return (
@@ -53,14 +63,16 @@ function AtlasViewer({ atl, at, onClose }) {
           <div className="row gap">
             <button className="btn btn-sm" onClick={() => { setPdf((x) => Math.max(1, x - 1)); setZoom(null); }}>‹</button>
             <button className="btn btn-sm" onClick={() => { setPdf((x) => Math.min(ATL_PAGES, x + 1)); setZoom(null); }}>›</button>
+            <button className="btn btn-sm" title="Forgatás balra" onClick={() => { turn(-90); setZoom(null); }}>⟲</button>
+            <button className="btn btn-sm" title="Forgatás jobbra" onClick={() => { turn(90); setZoom(null); }}>⟳</button>
             <a className="btn btn-sm" href={atlImg(pdf)} target="_blank" rel="noreferrer">⤢ Új lapon</a>
             <button className="btn btn-sm" onClick={onClose}>✕</button>
           </div>
         </div>
         <div className="atl-view" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setZoom(zoom ? null : `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`); }}>
-          <img src={atlImg(pdf)} alt={`Atlasz ${printed}. oldal`} style={zoom ? { transform: 'scale(2.4)', transformOrigin: zoom, cursor: 'zoom-out' } : { cursor: 'zoom-in' }} />
+          <img className={side ? 'side' : ''} src={atlImg(pdf)} alt={`Atlasz ${printed}. oldal`} style={{ transform: `rotate(${deg}deg)${zoom ? ' scale(2.4)' : ''}`, transformOrigin: zoom || 'center', cursor: zoom ? 'zoom-out' : 'zoom-in' }} />
         </div>
-        <p className="small muted m0">Kattints a térképre a nagyításhoz. A betűk az oszlopokat (felül/alul), a számok a sorokat (bal/jobb szélen) jelölik. {ATL_SRC}</p>
+        <p className="small muted m0">Kattints a térképre a nagyításhoz; a ⟲ ⟳ gombokkal elforgathatod (oldalanként megjegyzi). A betűk az oszlopokat (felül/alul), a számok a sorokat (bal/jobb szélen) jelölik. {ATL_SRC}</p>
       </div>
     </div>
   );
