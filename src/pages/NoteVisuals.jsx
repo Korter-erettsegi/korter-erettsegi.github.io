@@ -32,8 +32,11 @@ export function Timeline({ periods }) {
         if (!items.length) return null;
         // egymást átfedő sávok külön sorba
         const rows = [];
+        // a keskeny sáv neve a sáv mellé kerül, ezért a helyét is lefoglaljuk
+        const narrow = (q) => ((q.to ?? q.from) - q.from) / len < 0.16;
+        const end = (q) => (q.kind === 'esemeny' ? q.from + len * 0.13 : narrow(q) ? q.from + len * 0.2 : (q.to ?? q.from));
         for (const p of items) {
-          const r = rows.find((row) => row.every((q) => (q.to ?? q.from) < p.from || p.kind === 'esemeny' && Math.abs(q.from - p.from) > len * 0.06));
+          const r = rows.find((row) => row.every((q) => end(q) <= p.from || end(p) <= q.from));
           if (r) r.push(p); else rows.push([p]);
         }
         return (
@@ -44,7 +47,9 @@ export function Timeline({ periods }) {
                 <div key={ri} className="tl2-row">
                   {row.map((p, j) => (k === 'esemeny'
                     ? <span key={j} className="tl2-ev" style={{ left: X(p.from) }} title={`${span(p)} – ${p.label}${p.x ? `: ${p.x}` : ''}`}><i /><em>{yl(p.from)}</em><small>{p.label}</small></span>
-                    : <span key={j} className="tl2-bar" style={{ left: X(p.from), width: W(p) }} title={`${p.label} (${span(p)})${p.x ? ` – ${p.x}` : ''}`}><b>{p.label}</b><small>{span(p)}</small></span>))}
+                    : narrow(p)
+                      ? <span key={j} className="tl2-nar" style={{ left: X(p.from) }} title={`${p.label} (${span(p)})${p.x ? ` – ${p.x}` : ''}`}><i className="tl2-dot" /><span><b>{p.label}</b><small>{span(p)}</small></span></span>
+                      : <span key={j} className="tl2-bar" style={{ left: X(p.from), width: W(p) }} title={`${p.label} (${span(p)})${p.x ? ` – ${p.x}` : ''}`}><b>{p.label}</b><small>{span(p)}</small></span>))}
                 </div>
               ))}
             </div>
