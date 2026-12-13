@@ -9,6 +9,8 @@ import { askAI, mdToHtml } from '../ai.js';
 import { toast, useHero } from '../hero.jsx';
 import EraDesk, { eraFor } from '../EraDesk.jsx';
 import { useReader, hasPartB, partIdx, partOf, buildMp3, mp3Name } from '../oralAudio.js';
+import FullscreenBox from '../FullscreenBox.jsx';
+import { TopicMap, TopicOutline, TopicCornell, TopicCheck, FullBatch } from './OralFull.jsx';
 
 const load = (k, d) => { try { return localStorage.getItem(k) || d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, v); } catch { /* nincs tárhely */ } };
@@ -108,7 +110,7 @@ function TopicList({ all, isTeacher, onChange }) {
 }
 
 // ---------- egy tétel ----------
-const TABS = [['kartya', '📋 Tételkártya'], ['ut', '📖 Kidolgozás és 🎧 felolvasás'], ['kartyak', '🃏 Kulcsszókártyák'], ['mondd', '🎤 Mondd el!']];
+const TABS = [['kartya', '📋 Tételkártya'], ['ut', '🗣️ 12 perces felelet és 🎧 felolvasás'], ['terkep', '🧠 Gondolattérkép'], ['vazlat', '🕰️ Vázlat és időszalag'], ['cornell', '📓 Cornell-jegyzet'], ['kartyak', '🃏 Kulcsszókártyák'], ['mondd', '🎤 Mondd el!'], ['ellenorzes', '✅ Források, ellenőrzés']];
 
 function TopicView({ topic, topics, exam, isTeacher, student, onChange }) {
   const [tab, setTab] = useState(exam ? 'vizsga' : 'kartya');
@@ -128,13 +130,17 @@ function TopicView({ topic, topics, exam, isTeacher, student, onChange }) {
           {TABS.map(([k, l]) => <button key={k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
         </div>
       )}
-      <div className="panel study-panel">
+      <FullscreenBox className="panel study-panel">
         {tab === 'kartya' && <Card d={d} onListen={() => setTab('ut')} />}
+        {tab === 'terkep' && <TopicMap topic={topic} isTeacher={isTeacher} />}
+        {tab === 'vazlat' && <TopicOutline topic={topic} isTeacher={isTeacher} />}
+        {tab === 'cornell' && <TopicCornell topic={topic} isTeacher={isTeacher} />}
+        {tab === 'ellenorzes' && <TopicCheck topic={topic} isTeacher={isTeacher} />}
         {tab === 'ut' && <Path topic={topic} />}
         {tab === 'kartyak' && <Flash topic={topic} student={student} isTeacher={isTeacher} />}
         {tab === 'mondd' && <Speak topic={topic} kind="mondd" onDone={onChange} />}
         {tab === 'vizsga' && <Exam topic={topic} onDone={onChange} />}
-      </div>
+      </FullscreenBox>
       </EraDesk>
     </div>
   );
@@ -176,10 +182,12 @@ function Path({ topic }) {
           return <button key={k} className={`${open === k ? 'on' : ''}${rd.k === k ? ' reading' : ''}`} style={{ flex: Number(s.minutes) || 1 }} onClick={() => setOpen(k)} title={s.title}><b>{ab ? <i className={`oral-part p-${partOf(s)}`}>{partOf(s)}</i> : null}{mmss(from * 60)}</b><span>{s.title}</span></button>;
         })}
       </div>
+      {d.full?.words ? <p className="small"><b>🗣️ Mintafelelet: {d.full.words} szó ≈ {Math.round(d.full.words / 120)} perc beszéd.</b> Minden szakasz alatt látod, melyik szempontot fejti ki – a felelet-értékelő ezeket kéri számon.</p> : null}
       <p className="small muted">Összesen kb. {total} perc. Kattints egy szakaszra a kidolgozásért; a „Felolvasás innen” gomb onnan a tétel végéig olvas.</p>
       {secs.map((s, k) => (
         <details key={k} className={`oral-sec${rd.k === k ? ' reading' : ''}`} open={open === k} onToggle={(e) => e.currentTarget.open && setOpen(k)}>
           <summary><span className="oral-min">{s.minutes} p</span> {ab && <i className={`oral-part p-${partOf(s)}`}>{partOf(s)} tétel</i>} {s.title} <span className="oral-kw">{(s.keywords || []).map((w) => <i key={w}>{w}</i>)}</span></summary>
+          {s.covers?.length > 0 && <p className="oral-covers">✔ Kifejtett szempont: {s.covers.map((n) => <span key={n} title={(d.points || [])[n - 1]}>{n}. {(d.points || [])[n - 1] || ''}</span>)}</p>}
           <div dangerouslySetInnerHTML={{ __html: mdToHtml(s.text) }} />
           {rd.k === k
             ? <button className="btn btn-sm" onClick={rd.stop}>⏹ Állj</button>
@@ -521,6 +529,7 @@ function TeacherPanel({ topics, all, subject, onChange }) {
   return (
     <section className="panel mt oral-teacher" id="feltoltes">
       <h2>🎓 Tanári beállítások – {sLabel}</h2>
+      <FullBatch topics={all} subject={subject} mats={mats} onChange={onChange} />
       <p className="small muted">A fenti tantárgyváltóval (vagy a fejlécben) válthatsz a történelem és a földrajz tételei között; itt mindig csak a kiválasztott tantárgy anyagai jelennek meg.</p>
       <h3>Kik látják a szóbeli modult?</h3>
       <table className="table oral-cls"><thead><tr><th>Osztály</th><th>📜 Érettségizik történelemből</th><th>🌍 Érettségizik földrajzból</th></tr></thead><tbody>
