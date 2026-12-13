@@ -190,7 +190,7 @@ async function collectFiles(files: { path: string; name?: string; mime?: string;
 }
 
 async function materialParts(materialId: string) {
-  const { data: m } = await admin.from('materials').select('id,title,subject,topic,body').eq('id', materialId).maybeSingle();
+  const { data: m } = await admin.from('materials').select('id,title,subject,topic,body,level').eq('id', materialId).maybeSingle();
   if (!m) throw new Error('Nincs ilyen tananyag.');
   const { data: files } = await admin.from('material_files').select('path,name,mime,size').eq('material_id', materialId).order('sort');
   const got = await collectFiles(files || []);
@@ -480,7 +480,19 @@ async function chapter(body: any) {
   const ch = dg.chapters?.[idx];
   if (!ch) throw new Error('Nincs ilyen fejezet.');
   const mp = await materialParts(id);
-  const system = `Magyar történelem- és földrajzérettségire felkészítő tanár vagy. A megadott LEKTORÁLT tananyag EGYETLEN fejezetét dolgozod fel
+  // általános iskolai (5–8. évfolyamos) tananyag: a korosztálynak szóló, egyszerűbb feldolgozás
+  const kid = mp.meta.level === 'alt';
+  const system = kid ? `Általános iskolai történelem- és földrajztanár vagy, aki 10–14 éves (5–8. osztályos) gyerekeknek magyaráz a 2020-as NAT-kerettanterv szerint.
+A megadott tananyag EGYETLEN témakörét dolgozod fel egy gyerek egyéni tanulásához: „${ch.title}”. Csak ennek a témakörnek a tartalmát használd, ne mondj neki ellent, ne találj ki adatot, és ne menj túl az általános iskolai szinten.
+Rövid mondatokkal, barátságosan, tegezve írj; a nehéz szavakat magyarázd meg; hozz hétköznapi példákat és hasonlatokat.
+- outline: a témakör vázlata 3–6 címmel (h), mindegyik alatt 2–5 rövid vázlatponttal.
+- steps: a témakör lépésről lépésre, 4–7 lépésben. text: 60–120 szavas, gyerekeknek szóló magyarázat (markdown, **félkövér** a kulcsszavaknak).
+  check: lépésenként 2 egyszerű ellenőrző feleletválasztós kérdés (4 válasz, c = a helyes 0-tól számozott sorszáma).
+- concepts: a témakör fogalmai egyszerű, egymondatos meghatározással (5–15 db). dates: az évszámok (when: ahogy írjuk; year: szám, Kr. e. negatív; e: az esemény). Földrajznál maradhat üres.
+- people: személyek egy mondattal. places: helyszínek egy mondattal (topográfia). causes: 3–6 egyszerű ok–okozati kapcsolat.
+- quiz: 12–16 feleletválasztós gyakorló kérdés a témakörből (4 válasz, egy helyes; e: rövid magyarázat). cat: evszam | fogalom | szemely | topografia | kronologia | egyeb.
+  lvl: mindig kozep. d: nehézség 1 = könnyű, 2 = közepes, 3 = nehezebb; főleg könnyű és közepes.
+- yt: 3 YouTube-keresőkifejezés magyarul, amivel a témához gyerekeknek szóló magyarázó videó található (pl. „honfoglalás 5. osztály történelem”).` : `Magyar történelem- és földrajzérettségire felkészítő tanár vagy. A megadott LEKTORÁLT tananyag EGYETLEN fejezetét dolgozod fel
 egy diák egyéni tanulásához: „${ch.title}”${ch.pages ? ` (${ch.pages}. oldal)` : ''}. Csak ennek a fejezetnek a tartalmát használd, és ne mondj neki ellent; ne találj ki adatot.
 - outline: a fejezet vázlata 3–7 címmel (h), mindegyik alatt 2–6 tömör vázlatponttal.
 - steps: a fejezet lépésről lépésre, 4–8 lépésben, a dokumentum sorrendjében. text: 80–160 szavas, tegező, érthető magyarázat (markdown, **félkövér** a kulcsszavaknak).

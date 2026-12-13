@@ -1,6 +1,6 @@
 import { useSubject } from '../subject.jsx';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { loadLexika, SUBJECTS, LEVELS, CATEGORIES, shuffle, uniqueInOrder } from '../data.js';
+import { loadLexikaAll, levelMatch, SUBJECTS, LEVELS, CATEGORIES, shuffle, uniqueInOrder } from '../data.js';
 import { useAsync } from '../useAsync.js';
 import { useHero } from '../hero.jsx';
 
@@ -65,7 +65,7 @@ function Track({ pos, total }) {
 }
 
 export default function Porgeto() {
-  const lex = useAsync(loadLexika, []);
+  const lex = useAsync(loadLexikaAll, []);
   const [subject, setSubject] = useSubject();
   const [level, setLevel] = useState('kozep');
   const [cats, setCats] = useState(['fogalom', 'évszám', 'személy', 'topográfia']);
@@ -74,7 +74,7 @@ export default function Porgeto() {
   const [game, setGame] = useState(null);
 
   const pool = useMemo(
-    () => (lex.data || []).filter((i) => i.s === subject && (level === 'kozos' || i.l === level)),
+    () => (lex.data || []).filter((i) => i.s === subject && levelMatch(i, level)),
     [lex.data, subject, level]
   );
   const topics = useMemo(() => uniqueInOrder(pool.map((i) => i.tk)), [pool]);
@@ -88,7 +88,7 @@ export default function Porgeto() {
     [pool, cats, topic]
   );
 
-  useEffect(() => { setTopic(''); }, [subject]);
+  useEffect(() => { setTopic(''); }, [subject, level]);
 
   const toggleCat = (k) => setCats((c) => (c.includes(k) ? c.filter((x) => x !== k) : [...c, k]));
 

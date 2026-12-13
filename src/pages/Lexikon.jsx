@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { loadLexika, SUBJECTS, LEVELS, CATEGORIES, normalize, uniqueInOrder } from '../data.js';
+import { loadLexikaAll, levelMatch, SUBJECTS, LEVELS, CATEGORIES, normalize, uniqueInOrder } from '../data.js';
 import { useAsync } from '../useAsync.js';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ANIMS_BY_LEX } from '../animations.js';
@@ -8,18 +8,18 @@ import { useSubject, SubjectTabs, subjOf, setSubject as setGlobalSubject } from 
 const PAGE = 150;
 
 export default function Lexikon() {
-  const lex = useAsync(loadLexika, []);
+  const lex = useAsync(loadLexikaAll, []);
   const [sp] = useSearchParams();
   const [subject, setSubject] = useSubject();
   useEffect(() => { if (sp.get('s')) setGlobalSubject(sp.get('s')); }, []);
-  const [level, setLevel] = useState(['kozep', 'emelt'].includes(sp.get('l')) ? sp.get('l') : 'kozos');
+  const [level, setLevel] = useState(['kozep', 'emelt', 'alt'].includes(sp.get('l')) ? sp.get('l') : 'kozos');
   const [cat, setCat] = useState(sp.get('c') || 'fogalom');
   const [topic, setTopic] = useState('');
   const [q, setQ] = useState(sp.get('q') || '');
   const [limit, setLimit] = useState(PAGE);
 
   const base = useMemo(
-    () => (lex.data || []).filter((i) => i.s === subject && (level === 'kozos' || i.l === level)),
+    () => (lex.data || []).filter((i) => i.s === subject && levelMatch(i, level)),
     [lex.data, subject, level]
   );
   const counts = useMemo(() => {
@@ -29,7 +29,7 @@ export default function Lexikon() {
   }, [base]);
   const topics = useMemo(() => uniqueInOrder(base.map((i) => i.tk)), [base]);
 
-  useEffect(() => { setTopic(''); }, [subject]);
+  useEffect(() => { setTopic(''); }, [subject, level]);
   useEffect(() => { setLimit(PAGE); }, [subject, level, cat, topic, q]);
 
   const items = useMemo(() => {
@@ -48,12 +48,16 @@ export default function Lexikon() {
 
   return (
     <div className="container page">
-      <h1>Érettségi követelmények magyarázatokkal</h1>
-      <p className="lead">
+      <h1>{level === 'alt' ? 'Fogalomtár 5–8. évfolyam' : 'Érettségi követelmények magyarázatokkal'}</h1>
+      {level === 'alt' ? <p className="lead">
+        Az általános iskola 5–8. évfolyamának fogalmai, évszámai, személyei és topográfiai nevei a 2020-as kerettanterv szerint,
+        évfolyamonként és témakörönként, egyszerű magyarázattal. A földrajz 5–6. évfolyamon a Természettudomány tantárgy földrajzi része.
+        Az évfolyamot a témakörválasztóban szűkítheted.
+      </p> : <p className="lead">
         A történelem- és a földrajzérettségi követelményrendszerének fogalmai, évszámai, személyei és topográfiai
         nevei rövid magyarázattal. Történelemből a középszint a kerettanterv témakörönkénti lexikáit, az emelt szint
         a vizsgakövetelmény többletelemeit jelenti.
-      </p>
+      </p>}
       <p className="small">
         <a href="https://www.oktatas.hu/pub_bin/dload/kozoktatas/erettsegi/vizsgakovetelmenyek2024/tortenelem_2024_e.pdf" target="_blank" rel="noreferrer">Történelem részletes vizsgakövetelmény (OH)</a>
         {' · '}
@@ -83,7 +87,7 @@ export default function Lexikon() {
       </div>
       <div className="toolbar">
         <select className="input" value={topic} onChange={(e) => setTopic(e.target.value)}>
-          <option value="">Minden témakör</option>
+          <option value="">{level === 'alt' ? 'Minden évfolyam' : 'Minden témakör'}</option>
           {topics.map((t) => <option key={t} value={t}>{t}</option>)}
         </select>
         <input className="input grow" placeholder="Keresés (minden kategóriában)" value={q} onChange={(e) => setQ(e.target.value)} />
