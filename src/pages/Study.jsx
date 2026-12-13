@@ -333,7 +333,7 @@ function TimeBands({ chapters, done }) {
     <g key={`${c.mat.id}-${c.idx}-${y0}`} className="tb-ch" onClick={() => nav(`/tanulas/${c.mat.id}/${c.idx}`)}>
       <title>{c.mat.title} – {c.title} ({yearLabel(c.from)}–{yearLabel(c.to)})</title>
       <rect x={c.x0} y={y0 + 70 + c.r * RH} width={c.x1 - c.x0} height={RH - 6} rx="6" fill={c.mat.color} />
-      <text x={c.x0 + 7} y={y0 + 70 + c.r * RH + 16} className="tb-chtext">{done.has(`${c.mat.id}:${c.idx}`) ? '✓ ' : ''}{c.title.length > 34 ? `${c.title.slice(0, 33)}…` : c.title}</text>
+      <text x={c.x0 + 7} y={y0 + 70 + c.r * RH + 16} className="tb-chtext">{done.has(`${c.mat.id}:${c.idx}`) ? '✓ ' : ''}{(() => { const t = c.short || c.title; return t.length > 34 ? `${t.slice(0, 33)}…` : t; })()}</text>
     </g>
   ));
 
