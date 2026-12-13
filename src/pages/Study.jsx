@@ -17,7 +17,7 @@ import AtlasMaps from '../AtlasMaps.jsx';
 import { Timeline, periodsOf, mindmapOf } from './NoteVisuals.jsx';
 import MindMap from './MindMap.jsx';
 import FullscreenBox from '../FullscreenBox.jsx';
-import { materialStructure, chapterSections, subSections } from '../pdfText.js';
+import { materialStructure, chapterSections, subSections, structureFromLines } from '../pdfText.js';
 import Skyline from '../Skyline.jsx';
 import { MaterialFigures } from '../FigureGallery.jsx';
 import { pageRange } from '../figures.js';
@@ -96,7 +96,8 @@ export function StudyHome() {
 
   const isGeo = (m) => m.subject === 'foldrajz';
   const isAlt = (m) => m.level === 'alt';
-  const subjMats = (mats || []).filter((m) => (subj === 'foldrajz') === isGeo(m) && isAlt(m) === alt && (!isExamMat(m) || examOk(m.subject)));
+  // földrajz (érettségi): csak a tankönyvi leckékre bontott 9–10–11. évfolyamos tananyag
+  const subjMats = (mats || []).filter((m) => (subj === 'foldrajz') === isGeo(m) && isAlt(m) === alt && (!isExamMat(m) || examOk(m.subject)) && (subj !== 'foldrajz' || alt || m.digest?.geo));
   const altCount = (mats || []).filter(isAlt).length;
   // a tankönyvi fejezetek alfejezetenként (x.y.z) jelennek meg az idővonalon, mindegyik a saját PDF-jével
   const chapters = useMemo(() => subjMats.flatMap((m) => (m.digest?.chapters || []).flatMap((c) => (c.subs?.length
@@ -112,7 +113,7 @@ export function StudyHome() {
           <p className="emp-kicker">🧭 Tanulás</p>
           {subj === 'foldrajz' ? <>
             <h1>A földrajz tananyag témakörönként</h1>
-            <p className="lead">A földrajz nem időrendben épül fel, ezért itt a témakörök és fejezeteik sorban, a Földtől és a térképtől Magyarországig. Kattints egy fejezetre: a Mentor vázlatot, fogalmakat és lépésről lépésre haladó magyarázatot ad hozzá.</p>
+            <p className="lead">A 9., 10. és 11. évfolyam tankönyveinek témakörei egy vonalon, a tankönyv sorrendjében, három sávban: természet-, társadalom- és gazdaságföldrajz. Kattints egy leckére: a tankönyv szövege, oldalai és a hozzá tartozó atlaszlap nyílik meg, a Mentor pedig vázlatot, fogalmakat és magyarázatot ad hozzá.</p>
           </> : <>
             <h1>A történelem egy idővonalon</h1>
             <p className="lead">A lektorált tananyagok fejezetei korszakok szerint, külön sávon az egyetemes és a magyar történelem. Kattints egy fejezetre: a Mentor vázlatot, fogalmakat, évszámokat és lépésről lépésre haladó magyarázatot ad hozzá.</p>
@@ -149,7 +150,9 @@ export function StudyHome() {
           return (
             <select className="input study-jump" value="" autoFocus onChange={(e) => { if (e.target.value !== '') go(`/tanulas/${fm.id}/${e.target.value}`); }}>
               <option value="">👉 Válassz témát – azonnal megnyílik</option>
-              {chs.map((c) => <option key={c.idx} value={c.idx}>{done.has(`${fm.id}:${c.idx}`) ? '✓ ' : ''}{c.idx + 1}. {c.title}</option>)}
+              {chs.flatMap((c) => (c.subs?.length
+                ? c.subs.map((x, k) => <option key={`${c.idx}-${k}`} value={`${c.idx}?al=${k}`}>{done.has(`${fm.id}:${1000 + c.idx * 50 + k}`) ? '✓ ' : ''}{x.label}</option>)
+                : [<option key={c.idx} value={c.idx}>{done.has(`${fm.id}:${c.idx}`) ? '✓ ' : ''}{c.idx + 1}. {c.title}</option>]))}
             </select>
           );
         })()}
@@ -157,7 +160,8 @@ export function StudyHome() {
       </div>
 
       {mats && subj === 'tortenelem' && <TimeBands chapters={shown} done={done} />}
-      {mats && subj === 'foldrajz' && <GeoBoard mats={subjMats.filter((m) => !filter || m.id === filter)} done={done} />}
+      {mats && subj === 'foldrajz' && !alt && <GeoLine mats={subjMats.filter((m) => !filter || m.id === filter)} done={done} />}
+      {mats && subj === 'foldrajz' && alt && <GeoBoard mats={subjMats.filter((m) => !filter || m.id === filter)} done={done} />}
 
       {subj === 'tortenelem' && <details className="panel mt study-eras">
         <summary><b>📏 Korszakhatárok</b> – kezdő és záró évszám, a határt jelző eseménnyel</summary>
@@ -272,6 +276,41 @@ function GeoBoard({ mats, done }) {
           </div>
         );
       })}
+    </div>
+  );
+}
+
+// Földrajz: a 9–10–11. évfolyam tankönyveinek témakörei sorban egy vonalon, három sávban
+// (természet-, társadalom- és gazdaságföldrajz); minden lecke a saját tankönyvi oldalaival nyílik meg
+const GEO_LANES = [['termeszet', '🏔️ Természetföldrajz'], ['tarsadalom', '👥 Társadalomföldrajz'], ['gazdasag', '🏭 Gazdaságföldrajz']];
+function GeoLine({ mats, done }) {
+  const list = mats.filter((m) => m.digest?.geo).sort((a, b) => (a.digest.grade || 0) - (b.digest.grade || 0));
+  if (!list.length) return <p className="muted">Még nincs feltöltött földrajz tankönyv.</p>;
+  const cols = list.flatMap((m) => (m.digest.chapters || []).map((c) => ({ m, c })));
+  return (
+    <div className="geoline-wrap">
+      <div className="geoline" style={{ gridTemplateColumns: `170px repeat(${cols.length}, 250px)` }}>
+        <div className="gl-corner">Témakörök →</div>
+        {cols.map(({ m, c }, k) => (
+          <div key={`h-${m.id}-${c.idx}`} className={`gl-head${k === 0 || cols[k - 1].m.id !== m.id ? ' gl-first' : ''}`}>
+            <span className="gl-grade">{m.digest.grade}. évfolyam</span>
+            <b>{c.title}</b>
+          </div>
+        ))}
+        {GEO_LANES.map(([lane, name]) => [
+          <div key={`l-${lane}`} className={`gl-lane gl-${lane}`}>{name}</div>,
+          ...cols.map(({ m, c }, k) => (
+            <div key={`${lane}-${m.id}-${c.idx}`} className={`gl-cell gl-${lane}${k === 0 || cols[k - 1].m.id !== m.id ? ' gl-first' : ''}`}>
+              {(c.subs || []).map((x, j) => (x.lane === lane ? (
+                <Link key={j} className={`gl-item${done.has(`${m.id}:${1000 + c.idx * 50 + j}`) ? ' done' : ''}${x.extra ? ' extra' : ''}`} to={`/tanulas/${m.id}/${c.idx}?al=${j}`} title={x.extra ? 'Kiegészítő tananyag' : undefined}>
+                  {done.has(`${m.id}:${1000 + c.idx * 50 + j}`) ? '✓ ' : ''}{x.label}{x.extra ? ' *' : ''}
+                </Link>
+              ) : null))}
+            </div>
+          )),
+        ])}
+      </div>
+      <p className="small muted">Görgesd oldalra: balról jobbra a 9., a 10. és a 11. évfolyam témakörei, a tankönyv sorrendjében. * = kiegészítő tananyag. Forrás: Oktatási Hivatal, Földrajz 9., 10. és 11. tankönyv.</p>
     </div>
   );
 }
@@ -408,10 +447,16 @@ export function StudyChapter() {
         // a fejezet pontos szövege a PDF-ből (MI nélkül); a Mentor is ebből dolgozik, hogy semmi ne maradjon ki
         let secs = [];
         try {
-          const st = await materialStructure(mid);
-          secs = chapterSections(st, d.chapters || [], i);
           const sub = al != null ? d.chapters?.[i]?.subs?.[al] : null;
-          if (sub) secs = subSections(secs, d.chapters[i].subs, al);
+          if (sub?.json) {
+            // földrajz-lecke: a tankönyv előre kinyert, kiemelt szövege
+            const js = await fetch(new URL(sub.json, document.baseURI)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+            secs = js ? structureFromLines(js.lines).secs : [];
+          } else {
+            const st = await materialStructure(mid);
+            secs = chapterSections(st, d.chapters || [], i);
+            if (sub) secs = subSections(secs, d.chapters[i].subs, al);
+          }
           let from = null;
           const pdfLinks = [];
           // képes tanulólap (nincs saját PDF): a fejezethez kapcsolt tananyag-PDF pontos szövege
@@ -525,7 +570,7 @@ export function StudyChapter() {
           </div>
           <FullscreenBox className="panel study-panel">
             {!ch && tab !== 'teljes' && <div className="study-loading"><span className="spinner" /> A Mentor még dolgozik ezen a részen – addig olvasd a „📖 Teljes tananyag” fület!</div>}
-            {tab === 'teljes' && <FullText key={`${mid}-${i}-${al}`} pdfUrl={full.pdfLinks?.find((l) => !l.url.includes('#page='))?.url} secs={full.secs} from={full.from} images={full.images} body={full.body} loading={full.loading} error={full.error} />}
+            {tab === 'teljes' && <FullText key={`${mid}-${i}-${al}`} pageImgs={sub0?.imgs} pdfUrl={full.pdfLinks?.find((l) => !l.url.includes('#page='))?.url} secs={full.secs} from={full.from} images={full.images} body={full.body} loading={full.loading} error={full.error} />}
             {ch && tab === 'vazlat' && <Timeline periods={periodsOf(ch, meta)} />}
             {ch && tab === 'vazlat' && (
               <div className="study-outline">

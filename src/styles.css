@@ -2239,3 +2239,21 @@ mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; bor
 .atlas-view img { max-width: min(1600px, 100%); height: auto; background: #fff; }
 .atlas-view-bar { position: sticky; top: 0; width: 100%; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; color: #fff; padding: 6px 4px 10px; font-size: .9rem; }
 .atlas-view-bar a { color: #ffd98a; }
+.atlas-view img.rot90 { transform: rotate(90deg); transform-origin: center; margin: 25vh 0; max-width: 95vh; }
+
+/* ---------- Földrajz: témakörök egy vonalon, három sávban ---------- */
+.geoline-wrap { overflow-x: auto; padding-bottom: 6px; }
+.geoline { display: grid; gap: 0; min-width: max-content; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.gl-corner, .gl-lane { position: sticky; left: 0; z-index: 2; background: var(--card); padding: 10px; font-weight: 700; border-right: 2px solid var(--border); }
+.gl-head { padding: 10px; border-bottom: 2px solid var(--border); border-left: 1px solid var(--border); background: var(--soft); }
+.gl-head b { display: block; font-size: .92rem; line-height: 1.25; }
+.gl-grade { font-size: .75rem; color: var(--muted); }
+.gl-first { border-left: 3px solid var(--primary) !important; }
+.gl-cell { padding: 8px; border-left: 1px solid var(--border); border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; min-height: 60px; }
+.gl-lane { border-bottom: 1px solid var(--border); display: flex; align-items: center; }
+.gl-termeszet { background: color-mix(in srgb, #2a9d8f 10%, var(--card)); }
+.gl-tarsadalom { background: color-mix(in srgb, #c8553d 10%, var(--card)); }
+.gl-gazdasag { background: color-mix(in srgb, #3d5a80 10%, var(--card)); }
+.gl-item { display: block; padding: 6px 8px; border-radius: 8px; font-size: .86rem; line-height: 1.25; color: #fff; text-decoration: none; }
+.gl-termeszet .gl-item { background: #2a9d8f; } .gl-tarsadalom .gl-item { background: #c8553d; } .gl-gazdasag .gl-item { background: #3d5a80; }
+.gl-item:hover { filter: brightness(1.1); } .gl-item.done { opacity: .75; } .gl-item.extra { font-style: italic; }
