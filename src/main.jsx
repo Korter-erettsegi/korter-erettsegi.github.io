@@ -40,3 +40,16 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
 }
+
+// Közzététel közben a böngésző néha üres stíluslapot tárol el (formázás nélküli, „csupasz” oldal).
+// Ha a stílusok nem érvényesek, a stíluslapot gyorsítótár nélkül újratöltjük.
+function fixEmptyCss() {
+  if (getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()) return;
+  document.querySelectorAll('link[rel="stylesheet"][href*="assets/"]').forEach((l) => {
+    const n = l.cloneNode();
+    n.href = `${l.href.split('?')[0]}?r=${Date.now()}`;
+    l.after(n);
+  });
+}
+fixEmptyCss();
+window.addEventListener('load', () => setTimeout(fixEmptyCss, 300));
