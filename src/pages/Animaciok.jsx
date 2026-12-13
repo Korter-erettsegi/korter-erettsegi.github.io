@@ -4,6 +4,7 @@ import { ANIMS, ANIM_GROUPS, ANIMS_BY_LEX, commonsUrl, isVideoFile, phetUrl, ani
 import { loadLexika, normalize } from '../data.js';
 import { useAsync } from '../useAsync.js';
 import FullscreenBox from '../FullscreenBox.jsx';
+import { useVisitReward } from '../hero.jsx';
 import LabTabs from '../models/LabTabs.jsx';
 
 function Media({ a, big }) {
@@ -32,6 +33,7 @@ export default function Animaciok() {
   const term = sp.get('fogalom');
   const byId = useMemo(() => new Map((lex.data || []).map((i) => [i.id, i])), [lex.data]);
   const open = ANIMS.find((a) => a.id === openId);
+  useVisitReward('felfedezes', open ? `anim:${open.id}` : null, 'az animáció megnézéséért 🎬', 15000);
   const setOpen = (id) => { const n = new URLSearchParams(sp); if (id) n.set('a', id); else n.delete('a'); setSp(n, { replace: !id }); };
   useEffect(() => { if (term) setView('tema'); }, [term]);
   useEffect(() => {

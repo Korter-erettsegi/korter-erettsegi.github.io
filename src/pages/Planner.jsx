@@ -8,6 +8,7 @@ import { useExamAccess } from '../features.js';
 import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { askAI } from '../ai.js';
+import { useHero } from '../hero.jsx';
 import { toast } from '../hero.jsx';
 import { lessonPool } from '../lessonPool.js';
 import { publicUrl } from '../upload.js';
@@ -47,6 +48,7 @@ function mark(text, terms, blank) {
 
 export default function Planner() {
   const { isTeacher, student } = useAuth();
+  const hero = useHero();
   const [imgs, setImgs] = useState([]);
   const [mats, setMats] = useState([]);
   const [subject] = useSubject();
@@ -75,6 +77,7 @@ export default function Planner() {
     try {
       const chd = await askAI({ action: 'chapter', material_id: mat, idx: Number(i) });
       setCh(chd);
+      if (student && !isTeacher) hero?.earn?.('vazlat', `${mat}:${i}`, 5, 'a vázlat elkészítéséért ✍️');
       const m = dg.chapters?.[Number(i)];
       // képek a vázlathoz: a téma tananyagaiból, diasoraiból és képi forrásaiból
       lessonPool({ ch: chd, meta: m || {}, matId: mat }).then((p) => setImgs([

@@ -5,10 +5,12 @@ import { MODEL_GROUPS, MODELS } from '../models/registry.js';
 import { loadLexika } from '../data.js';
 import { useAsync } from '../useAsync.js';
 import { ANIMS_BY_LEX } from '../animations.js';
+import { useVisitReward } from '../hero.jsx';
 import LabTabs from '../models/LabTabs.jsx';
 
 export default function Modellek({ only = ['kozmikus', 'legkor'], terep = false }) {
   const { id } = useParams();
+  useVisitReward('felfedezes', id ? `modell:${id}` : null, 'a modell kipróbálásáért 🔬');
   if (id) return <ModelDetail id={id} />;
   return (
     <div className="container page">

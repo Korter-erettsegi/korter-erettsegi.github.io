@@ -212,8 +212,8 @@ returns json language plpgsql security definer set search_path = public as $$
 declare m public.class_members%rowtype; t date := public._today(); answers int; games int; chapters int; claimed text[]; st json;
 begin
   m := public._member_by_token(p_token);
-  select coalesce(sum(units) filter (where source in ('porgeto','kviz','toronyostrom','arena','topografia','abratar','jatek','tanulas','essze','szabaduloszoba')), 0),
-         count(distinct source) filter (where source in ('porgeto','kviz','toronyostrom','arena','topografia','abratar','jatek','kozos_jatek','kozos_arena')),
+  select coalesce(sum(units) filter (where source in ('porgeto','kviz','toronyostrom','arena','topografia','abratar','jatek','tanulas','essze','szabaduloszoba','szobeli_kartya')), 0),
+         count(distinct source) filter (where source in ('porgeto','kviz','toronyostrom','arena','topografia','abratar','jatek','kozos_jatek','kozos_arena','szobeli_kartya','tanulas')),
          count(*) filter (where source = 'tanulas_fejezet')
     into answers, games, chapters from public.hero_ledger where member_id = m.id and day = t;
   select coalesce(array_agg(ref), '{}') into claimed from public.hero_ledger where member_id = m.id and day = t and source = 'kuldetes';
@@ -309,3 +309,23 @@ grant execute on function public.hero_reward(uuid, int, text, text), public.hero
   public.hero_team_game(uuid, uuid), public.hero_team_arena(uuid, uuid), public.hero_missions(uuid), public.hero_mission_claim(uuid, text),
   public.hero_inbox(uuid) to anon, authenticated;
 grant execute on function public.hero_t_praise(uuid, int, text), public.hero_t_goal(uuid, int, int), public.hero_t_class_gold(uuid) to authenticated;
+-- felfedezésnél és Fogalomtárnál lassítás (10 perc alatt legfeljebb 15 jutalmazott elem), hogy ne lehessen kattintgatással gyűjteni
+create or replace function public.hero_earn(p_token uuid, p_kind text, p_ref text, p_units int default null)
+returns json language plpgsql security definer set search_path = public as $$
+declare a public.avatars%rowtype; u int; cat text; recent int;
+begin
+  a := public._load_avatar(p_token);
+  u := case p_kind
+    when 'tanulas_fejezet' then 5 when 'tanulas_lepes' then 1 when 'vazlat' then least(10, greatest(3, coalesce(p_units, 5)))
+    when 'szobeli' then least(8, greatest(2, coalesce(p_units, 3))) when 'felfedezes' then 1 when 'forras' then least(10, greatest(1, coalesce(p_units, 3)))
+    when 'plakat' then 3 when 'diasor' then 2 when 'fogalom' then 1
+    else null end;
+  if u is null then raise exception 'Ismeretlen tevékenység.'; end if;
+  if p_kind in ('felfedezes', 'fogalom') then
+    select count(*) into recent from public.hero_ledger
+      where member_id = a.member_id and source in ('felfedezes', 'fogalom') and created_at > now() - interval '10 minutes';
+    if recent >= 15 then return json_build_object('coins', 0, 'slow', true, 'avatar', public._save_avatar(a)); end if;
+  end if;
+  cat := case when p_kind in ('vazlat', 'szobeli', 'forras') then 'forras' else 'ismeret' end;
+  return public._hero_grant(a, u, p_kind, cat, left(coalesce(p_ref, p_kind), 120), null);
+end $$;

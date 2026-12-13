@@ -1985,3 +1985,20 @@ a.lex-ask { text-decoration: none; display: inline-block; margin-left: 6px; }
 }
 
 .study-szint { margin: 0 0 10px; }
+
+/* aranyjelzés */
+.toast-gold { background: linear-gradient(135deg, #f6c445, #e09b17); color: #3b2500; }
+.gold-panel h3 { margin: 18px 0 8px; }
+.gold-panel h3:first-child { margin-top: 4px; }
+.mission-list { display: grid; gap: 10px; }
+.mission { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: var(--card); display: grid; gap: 6px; }
+.mission.done { opacity: .7; }
+.mission-bar { height: 10px; border-radius: 6px; background: var(--muted-bg, rgb(127 127 127 / .18)); overflow: hidden; }
+.mission-bar span { display: block; height: 100%; background: linear-gradient(90deg, #f6c445, #e09b17); border-radius: 6px; transition: width .4s; }
+.mission-bar.team span { background: linear-gradient(90deg, #4aa3df, #2f6fd1); }
+.badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.badge { border: 1px solid var(--border); border-radius: 12px; padding: 8px; text-align: center; display: grid; gap: 2px; background: var(--card); opacity: .55; }
+.badge.got { opacity: 1; border-color: #e0a92a; box-shadow: 0 0 0 2px rgb(224 169 42 / .25); }
+.badge span { font-size: 1.6rem; }
+.badge small { color: var(--muted); font-size: .72rem; }
+.earn-list { padding-left: 18px; display: grid; gap: 4px; }

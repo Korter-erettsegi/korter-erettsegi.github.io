@@ -6,6 +6,7 @@ import { supabase, fileUrl } from '../supabase.js';
 import { useAsync } from '../useAsync.js';
 import { SUBJECTS, LEVELS, folderOf, folderIcon } from '../data.js';
 import { useAuth } from '../App.jsx';
+import { useVisitReward } from '../hero.jsx';
 import { MaterialFigures } from '../FigureGallery.jsx';
 
 export function fileKind(f) {
@@ -55,6 +56,7 @@ function FileBlock({ f }) {
 
 export default function MaterialDetail() {
   const { id } = useParams();
+  useVisitReward('felfedezes', id ? `anyag:${id}` : null, 'a tananyag olvasásáért 📚', 45000);
   const { isTeacher } = useAuth();
   const res = useAsync(async () => {
     if (!supabase) return null;

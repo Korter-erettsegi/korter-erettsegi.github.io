@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { loadLexikaAll, levelMatch, SUBJECTS, LEVELS, CATEGORIES, normalize, uniqueInOrder } from '../data.js';
 import { useAsync } from '../useAsync.js';
+import { useHero } from '../hero.jsx';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ANIMS_BY_LEX } from '../animations.js';
 import { useSubject, SubjectTabs, subjOf, setSubject as setGlobalSubject } from '../subject.jsx';
@@ -9,6 +10,7 @@ const PAGE = 150;
 
 export default function Lexikon() {
   const lex = useAsync(loadLexikaAll, []);
+  const hero = useHero();
   const [sp] = useSearchParams();
   const [subject, setSubject] = useSubject();
   useEffect(() => { if (sp.get('s')) setGlobalSubject(sp.get('s')); }, []);
@@ -118,9 +120,9 @@ export default function Lexikon() {
                 <button
                   className="lex-ask"
                   title="A Mentor másképp, példákkal is elmagyarázza"
-                  onClick={() => window.dispatchEvent(new CustomEvent('kortar-ask', {
+                  onClick={() => { hero?.earn?.('fogalom', i.id, null, 'a kíváncsiságért 🦉'); window.dispatchEvent(new CustomEvent('kortar-ask', {
                     detail: { question: `Magyarázd el másképp, egy példával: „${i.t}${i.e ? ` – ${i.e}` : ''}”` },
-                  }))}
+                  })); }}
                 >🦉 Magyarázd el</button>
                 {ANIMS_BY_LEX.has(i.id) && <Link className="lex-ask" to={`/animaciok?fogalom=${i.id}`} title="Animáció ehhez a fogalomhoz">🎬 Animáció ({ANIMS_BY_LEX.get(i.id).length})</Link>}
               </div>

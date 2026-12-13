@@ -8,7 +8,7 @@ import { useAsync } from '../useAsync.js';
 import { askAI, mdToHtml } from '../ai.js';
 import { uploadFiles, publicUrl } from '../upload.js';
 import { SUBJECTS } from '../data.js';
-import { toast } from '../hero.jsx';
+import { toast, useHero } from '../hero.jsx';
 import Highlighter from '../Highlighter.jsx';
 import { KIND, kindOf, loadAll } from '../sourceKinds.js';
 import { UNIVERSAL, HUNGARIAN } from '../studyEras.js';
@@ -145,6 +145,7 @@ export function SourceView() {
     if (error) throw error;
     return data;
   }, [id]);
+  const hero = useHero();
   const [answers, setAnswers] = useState([]);
   const [res, setRes] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -164,6 +165,11 @@ export function SourceView() {
     try {
       const r = await askAI({ action: 'source_check', source_id: id, answers });
       setRes(r);
+      // forráselemzés: az elért pontszámmal arányos arany (forrásonként naponta egyszer)
+      if (student && r?.max) {
+        const pct = r.score / r.max;
+        hero?.earn?.('forras', id, Math.max(1, Math.round(pct * 10)), pct >= 0.8 ? '– kiváló forráselemzés! 🌟' : pct >= 0.5 ? '– szép munka!' : '– gyakorolj még, menni fog!');
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (e) { setErr(e.message); }
     finally { setBusy(false); }
