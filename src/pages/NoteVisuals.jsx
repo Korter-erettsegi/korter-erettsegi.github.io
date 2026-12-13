@@ -67,43 +67,8 @@ export function Timeline({ periods }) {
 
 export function mindmapOf(ch, meta) {
   if (ch?.mindmap?.branches?.length) return ch.mindmap;
-  const br = (ch?.outline || []).slice(0, 7).map((o) => ({ label: o.h, items: (o.points || []).slice(0, 4).map((t) => ({ t: String(t).replace(/\*\*/g, '') })) }));
+  const br = (ch?.outline || []).slice(0, 6).map((o) => ({ label: o.h, cat: 'politika', items: (o.points || []).slice(0, 5).map((t) => ({ t: String(t).replace(/\*\*/g, '') })) }));
   if (!br.length) return null;
   const f = meta?.from; const t = meta?.to;
-  return { center: `${ch.title}${Number.isFinite(f) && Number.isFinite(t) ? ` (${yl(f)}–${yl(t)})` : ''}`, branches: br };
-}
-
-// gondolattérkép: középen a téma, körülötte az ágak időrendben (az óramutató járása szerint, ① ② ③ …)
-export function MindMap({ map }) {
-  if (!map?.branches?.length) return null;
-  const n = map.branches.length;
-  const most = Math.max(...map.branches.map((b) => Math.min(6, (b.items || []).length)));
-  const bw = 290; const bh = Math.min(230, 52 + most * 30);
-  const Wd = 1100; const H = Math.max(420, (n > 4 ? 3 : 2) * bh + 120); const cx = Wd / 2; const cy = H / 2;
-  const rx = Wd / 2 - bw / 2 - 10; const ry = H / 2 - bh / 2 - 6;
-  const pos = map.branches.map((_, k) => { const a = -Math.PI / 2 + (k / n) * Math.PI * 2 - (n % 2 ? 0 : Math.PI / n); return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
-  const NUM = '①②③④⑤⑥⑦⑧⑨';
-  const colors = ['#c0392b', '#d35400', '#b7950b', '#27ae60', '#16a085', '#2980b9', '#8e44ad', '#7f6000', '#555'];
-  return (
-    <div className="mm-wrap">
-      <b className="tl2-title">🧠 Gondolattérkép – időrendben</b>
-      <svg className="mm" viewBox={`0 0 ${Wd} ${H}`} role="img" aria-label={`Gondolattérkép: ${map.center}`}>
-        {pos.map(([x, y], k) => <path key={k} d={`M${cx},${cy} Q${(cx + x) / 2},${cy} ${x},${y}`} stroke={colors[k % colors.length]} strokeWidth="5" fill="none" opacity=".55" />)}
-        <foreignObject x={cx - 140} y={cy - 48} width="280" height="96"><div className="mm-center">{map.center}</div></foreignObject>
-        {map.branches.map((b, k) => (
-          <foreignObject key={k} x={pos[k][0] - bw / 2} y={pos[k][1] - bh / 2} width={bw} height={bh}>
-            <div className="mm-node" style={{ borderColor: colors[k % colors.length] }}>
-              <div className="mm-h" style={{ background: colors[k % colors.length] }}>{NUM[k] || k + 1} {b.label}{b.when ? <small> ({b.when})</small> : null}</div>
-              <ul>{(b.items || []).slice(0, 6).map((it, j) => <li key={j}>{it.when && <b>{it.when}: </b>}{it.t}</li>)}</ul>
-            </div>
-          </foreignObject>
-        ))}
-      </svg>
-      {/* keskeny képernyőn listaként */}
-      <ol className="mm-list">
-        <li className="mm-list-c"><b>{map.center}</b></li>
-        {map.branches.map((b, k) => <li key={k}><b style={{ color: colors[k % colors.length] }}>{NUM[k]} {b.label}{b.when ? ` (${b.when})` : ''}</b><ul>{(b.items || []).map((it, j) => <li key={j}>{it.when && <b>{it.when}: </b>}{it.t}</li>)}</ul></li>)}
-      </ol>
-    </div>
-  );
+  return { center: `${ch.title}${Number.isFinite(f) && Number.isFinite(t) ? ` (${yl(f)}–${yl(t)})` : ''}`, branches: br, links: [] };
 }

@@ -4,7 +4,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from '../hero.jsx';
 import { sentences } from '../pdfText.js';
-import { Timeline, MindMap, periodsOf, mindmapOf } from './NoteVisuals.jsx';
+import { Timeline, periodsOf, mindmapOf } from './NoteVisuals.jsx';
+import MindMap from './MindMap.jsx';
 
 const strip = (s) => String(s || '').replace(/\*\*|__|`/g, '').replace(/\s+/g, ' ').trim();
 const firstSentence = (s) => { const t = strip(s); const m = t.match(/^(.{20,220}?[.!?])(\s|$)/); return m ? m[1] : t.slice(0, 220); };
@@ -140,7 +141,7 @@ export default function Cornell({ ch, meta, secs, title, storeKey }) {
           <p className="small muted no-print">Írd le saját szavaiddal is 2–3 mondatban – így marad meg igazán!</p>
         </div>
       </div>
-      <MindMap map={mindmapOf(ch, meta)} />
+      <MindMap map={mindmapOf(ch, meta)} storeKey={storeKey} />
       </div>
     </div>
   );

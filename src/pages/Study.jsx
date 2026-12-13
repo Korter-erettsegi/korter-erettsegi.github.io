@@ -12,7 +12,8 @@ import { toast, useHero } from '../hero.jsx';
 import EraDesk, { eraFor } from '../EraDesk.jsx';
 import Cornell from './Cornell.jsx';
 import FullText from './FullText.jsx';
-import { Timeline, MindMap, periodsOf, mindmapOf } from './NoteVisuals.jsx';
+import { Timeline, periodsOf, mindmapOf } from './NoteVisuals.jsx';
+import MindMap from './MindMap.jsx';
 import { materialStructure, chapterSections } from '../pdfText.js';
 import Skyline from '../Skyline.jsx';
 import { MaterialFigures } from '../FigureGallery.jsx';
@@ -359,7 +360,7 @@ function TimeBands({ chapters, done }) {
 // ---------- Egy fejezet feldolgozása ----------
 const secsText = (secs) => secs.map((x) => `${x.h ? `## ${x.h}\n` : ''}${x.paras.map((p) => (p.bullet ? `- ${p.t}` : p.t)).join('\n')}`).join('\n\n').slice(0, 45000);
 
-const TABS = [['teljes', '📖 Teljes tananyag'], ['vazlat', '📋 Vázlat'], ['lepesek', '🪜 Lépésről lépésre'], ['fogalmak', '💡 Fogalmak'], ['evszamok', '📅 Évszámok'], ['szemelyek', '👤 Személyek és helyek'], ['ok', '🔗 Ok és okozat'], ['cornell', '📓 Cornell-jegyzet'], ['forrasok', '📜 Források'], ['kerdezz', '🦉 Kérdezz'], ['video', '🎬 Videók']];
+const TABS = [['teljes', '📖 Teljes tananyag'], ['vazlat', '📋 Vázlat'], ['terkep', '🧠 Gondolattérkép'], ['lepesek', '🪜 Lépésről lépésre'], ['fogalmak', '💡 Fogalmak'], ['evszamok', '📅 Évszámok'], ['szemelyek', '👤 Személyek és helyek'], ['ok', '🔗 Ok és okozat'], ['cornell', '📓 Cornell-jegyzet'], ['forrasok', '📜 Források'], ['kerdezz', '🦉 Kérdezz'], ['video', '🎬 Videók']];
 
 export function StudyChapter() {
   const { mid, idx } = useParams();
@@ -456,7 +457,7 @@ export function StudyChapter() {
                 ))}
               </div>
             )}
-            {ch && tab === 'vazlat' && <MindMap map={mindmapOf(ch, meta)} />}
+            {ch && tab === 'terkep' && <MindMap map={mindmapOf(ch, meta)} storeKey={`${mid}:${i}`} />}
             {ch && tab === 'lepesek' && <Steps steps={ch.steps || []} onDone={markDone} />}
             {ch && tab === 'fogalmak' && <Cards items={(ch.concepts || []).map((c) => [c.t, c.x])} />}
             {ch && tab === 'evszamok' && <Dates dates={ch.dates || []} />}
