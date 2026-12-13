@@ -4,6 +4,7 @@ import { SubjectSwitch, setAllowed, useAllowed, useSubject } from './subject.jsx
 import { NavLink, Navigate, Route, Routes, Link, useLocation } from 'react-router-dom';
 import { getStudent, clearStudent, checkStudent } from './student.js';
 import { HeroProvider, HeroBadge, Toasts } from './hero.jsx';
+import ChatBell from './ChatBell.jsx';
 import { useFeatures } from './features.js';
 import Landing from './pages/Landing.jsx';
 import { supabase, hasBackend } from './supabase.js';
@@ -17,6 +18,8 @@ const Foldgomb = lazy(() => import('./pages/Foldgomb.jsx'));
 const FoldTortenet = lazy(() => import('./pages/FoldTortenet.jsx'));
 const Modellek = lazy(() => import('./pages/Modellek.jsx'));
 const Animaciok = lazy(() => import('./pages/Animaciok.jsx'));
+const Uzenofal = lazy(() => import('./pages/Uzenofal.jsx'));
+const Visszajelzes = lazy(() => import('./pages/Visszajelzes.jsx'));
 import Essays from './pages/Essays.jsx';
 const EssayDetail = lazy(() => import('./pages/EssayDetail.jsx'));
 const Teacher = lazy(() => import('./pages/Teacher.jsx'));
@@ -166,6 +169,7 @@ function Header() {
         <div className="topbar-actions">
           {inside && <SubjectSwitch />}
           <InstallButton className="btn btn-sm install-top" />
+          <ChatBell />
           <button className="icon-btn" onClick={() => setDark(!dark)} title="Világos / sötét mód" aria-label="Világos / sötét mód">
             {dark ? '☀' : '☾'}
           </button>
@@ -185,11 +189,12 @@ function Header() {
 }
 
 function Footer() {
-  const { isTeacher } = useAuth();
+  const { isTeacher, student } = useAuth();
   return (
     <footer className="footer">
       <div className="container footer-inner">
         {!isTeacher && <Link to="/tanar">Tanári belépés</Link>}
+        {(isTeacher || student) && <Link to="/visszajelzes">⭐ {isTeacher ? 'Visszajelzések' : 'Értékelés, javaslat'}</Link>}
         <span>KorTér · érettségi felkészítő történelemből és földrajzból</span>
         <span>A lexikon és az esszék magyarázatai MI segítségével készültek, tanári ellenőrzésük folyamatos.</span>
         <a href="https://www.oktatas.hu/kozneveles/erettsegi/feladatsorok" target="_blank" rel="noreferrer">
@@ -241,6 +246,8 @@ function AppRoutes() {
       <Route path="/modellek/:id" element={<Modellek />} />
       <Route path="/terepasztal" element={<Modellek only={['terepasztal']} terep />} />
       <Route path="/animaciok" element={<Animaciok />} />
+      <Route path="/uzenofal" element={<Uzenofal />} />
+      <Route path="/visszajelzes" element={<Visszajelzes />} />
       <Route path="/esszemuhely" element={<Essays />} />
       <Route path="/esszemuhely/:id" element={<EssayDetail />} />
       <Route path="/hos" element={<Hero />} />
