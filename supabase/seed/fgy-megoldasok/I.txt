@@ -1,0 +1,37 @@
+@I-1.1-1
+set|A négy helyes megállapítás betűjele|b, c, e, f||A teljes jogú polgárok csak a lakosság 13,9%-át adták (a hamis), a tisztségviselők egy részét (pl. sztratégoszokat) választották (h hamis); a szabadok aránya 64,4% (e igaz); Thuküdidész Periklész korát jellemzi (f igaz).
+@I-1.2-2
+txt|a) 1. A) szobor|Athéné|Pallasz Athéné;Athena
+txt|a) 2. B) szobor|Zeusz|Zeus;olümpiai Zeusz
+txt|b) A C) épület (athéni Akropolisz) helye|2||Az Akropolisz Athénban, Attikában van.
+txt|c) Az olimpiai játékok helye|3||Olümpia a Peloponnészosz nyugati részén (Élisz) feküdt.
+txt|d) Az első feljegyzett olimpia|Kr. e. 776|776;i. e. 776
+@I-1.3-3
+txt|a)|Názáret|Nazaret;Názáretbe
+txt|b)|zsinagóga|zsinagógába
+txt|c)|Júdea|Júdeába;Judea
+txt|d)|Betlehem|Betlehemnek
+txt|e)|Jeruzsálem|Jeruzsálembe
+set|f) A próféták szerepe (sorszám)|2||A próféták az idegen kultuszok és az egyistenhit megsértése ellen léptek fel.
+txt|g) Az „Írások” közismert neve|Ószövetség|Héber Biblia;Tanakh;Biblia;Ótestamentum
+@I-1.3-4
+txt|4. a)|apostolok|apostol
+txt|4. b)|úrvacsora|
+txt|4. c)|misszió|
+txt|4. d)|Messiás|
+txt|4. e) Az egyházi hittételeket egységesítő fórum|zsinat|egyetemes zsinat;zsinatok
+txt|4. f) Akik a dogmákkal szembehelyezkednek|eretnekek|eretnek
+txt|5. a) A rendelet kiadója|Constantinus|Nagy Konstantin;Konstantin;I. Constantinus;Nagy Constantinus||A milánói rendelet (313) biztosította a keresztények szabad vallásgyakorlását.
+set|5. b) A két helyes válasz sorszáma|1, 4
+txt|5. c) A hitvallás születése|325|Kr. u. 325;i. sz. 325||A niceai (nikaiai) zsinaton fogalmazták meg a niceai hitvallást.
+ord|5. d) Időrend (betűjelek)|D, B, A, C||D: Augustus (Kr. e. 27 – Kr. u. 14); B: Tacitus a Néró kori üldözésről; A: Constantinus, 313; C: Theodosius, 380.
+@I-1.3-6
+set|a) „Isten háza” jelentése (sorszám)|2
+txt|b) A levél írójának tisztsége|apostol|hittérítő;apostolként;misszionárius
+txt|c) Az ókeresztény gyülekezet vezetője|püspök|püspök (episzkoposz);episzkoposz
+open|d) A pogányok közötti hittérítés következménye|A kereszténység kilépett a zsidóság keretei közül, egyetemes (világ)vallássá vált, és gyorsan elterjedt a Római Birodalomban.
+set|e) A cölibátus kötelezővé válása (sorszám)|2||A 11. században (VII. Gergely pápa egyházreformja) lett általános elvárás.
+@I-E-7
+essay|Szempontok a rövid esszéhez|• Megnevezés: Colosseum (Flavius-amfiteátrum), Róma, Kr. u. 1. század (Vespasianus – Titus, 80-ban avatták).\n• Építészeti sajátosság: ellipszis alaprajzú, zárt amfiteátrum; római találmányok: boltív, boltozat, beton (opus caementicium); többszintes árkádsor, az emeleteken dór/toszkán, ión, korinthoszi oszlopfők; vászontető (velarium); föld alatti folyosók, gyors kiürítés (vomitoriumok).\n• Funkció: tömegszórakoztatás – gladiátorjátékok, állatviadalok, kivégzések; „kenyeret és cirkuszt”: a császári hatalom népszerűsítése, a római polgárok lekenyerezése; kb. 50 000 néző, társadalmi rang szerinti ülésrend.\n• Görög előkép: a görög színház (félkör alakú, domboldalba épített nézőtér) – a rómaiak két színházat „összefordítva”, sík terepen, szabadon álló épületként alakították ki; a görög oszloprendek díszítő elemként jelennek meg.
+@I-E-8
+essay|Szempontok a rövid esszéhez|• Mózes: a zsidó hagyomány szerint kivezette népét az egyiptomi fogságból (kivonulás), a Sínai-hegyen Jahvétól megkapta a Törvényt (Tízparancsolat, kőtáblák); a szövetség (Isten és a választott nép között) közvetítője.\n• A Tízparancsolat tartalma: az egyistenhit (más isten tilalma), a bálványimádás tilalma, a szombat megszentelése; erkölcsi parancsok (ne ölj, ne lopj, tiszteld atyádat és anyádat stb.).\n• A törvények jelentősége: egységes vallási és erkölcsi rend, a nép összetartozása; a Tóra (Mózes öt könyve) része; a vallás és az életvitel összefonódása (étkezési, tisztasági szabályok).\n• A zsidó vallás főbb jellemzői: monoteizmus (Jahve), választott nép, szövetség, Messiás-várás; Ószövetség (héber Biblia); jeruzsálemi templom, később zsinagógák; próféták, papság.
