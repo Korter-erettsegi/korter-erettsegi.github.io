@@ -7,11 +7,15 @@ if (typeof window !== 'undefined') {
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; window.dispatchEvent(new Event('korter-can-install')); });
 }
 const standalone = () => window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
+// Alkalmazásba épített böngésző (Messenger, Facebook, Instagram, TikTok stb.): ezekből nem lehet telepíteni
+const inApp = () => /FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|MicroMessenger|TikTok|musical_ly|Snapchat|; wv\)/i.test(navigator.userAgent);
+const isAndroid = () => /android/i.test(navigator.userAgent);
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
 export default function InstallButton({ className = 'btn' }) {
   const [can, setCan] = useState(!!deferred);
   const [help, setHelp] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [done, setDone] = useState(standalone());
   useEffect(() => {
     const on = () => setCan(true);
@@ -31,7 +35,20 @@ export default function InstallButton({ className = 'btn' }) {
         <div className="room-picker" role="dialog" aria-modal="true" onClick={() => setHelp(false)}>
           <div className="rp-box install-box" onClick={(e) => e.stopPropagation()}>
             <div className="rp-head"><h2>📲 KorTér telepítése</h2><button className="icon-btn" onClick={() => setHelp(false)} aria-label="Bezárás">✕</button></div>
-            {isIOS() ? (
+            {inApp() ? (
+              <>
+                <p className="install-warn">⚠️ Most a <b>Messenger</b> (vagy más alkalmazás) <b>beépített böngészőjében</b> vagy – innen nem lehet telepíteni. Előbb nyisd meg az oldalt a {isIOS() ? <b>Safariban</b> : <b>Chrome-ban</b>}:</p>
+                <ol>
+                  <li>Koppints a jobb felső <b>⋯</b> (vagy ⋮) menüre → <b>{isIOS() ? 'Megnyitás Safariban' : 'Megnyitás böngészőben / Megnyitás Chrome-ban'}</b>.</li>
+                  <li>A megnyílt böngészőben koppints újra a <b>📲 Telepítés</b> gombra{isIOS() ? ', majd: Megosztás → Hozzáadás a Főképernyőhöz' : ''}.</li>
+                </ol>
+                <div className="row gap wrap">
+                  {isAndroid() && <a className="btn btn-primary" href={`intent://${location.host}${location.pathname}${location.hash}#Intent;scheme=https;package=com.android.chrome;end`}>🌐 Megnyitás Chrome-ban</a>}
+                  <button className="btn" onClick={() => { navigator.clipboard?.writeText(location.href).then(() => setCopied(true), () => {}); }}>{copied ? '✓ Link kimásolva' : '🔗 Link másolása'}</button>
+                </div>
+                {copied && <p className="small muted">Illeszd be a linket a {isIOS() ? 'Safari' : 'Chrome'} címsorába.</p>}
+              </>
+            ) : isIOS() ? (
               <ol>
                 <li>Nyisd meg az oldalt a <b>Safari</b> böngészőben.</li>
                 <li>Koppints a <b>Megosztás</b> gombra (négyzet felfelé mutató nyíllal).</li>
