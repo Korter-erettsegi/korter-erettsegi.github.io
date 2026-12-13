@@ -6,19 +6,20 @@ import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { toast } from '../hero.jsx';
 import Scroll from '../Scroll.jsx';
+import { detectEnv } from '../Install.jsx';
 
 const KINDS = [
   ['ertekeles', '⭐ Értékelés', 'Mennyire tetszik a KorTér?'],
   ['otlet', '💡 Javaslat', 'Mi hiányzik, mit csinálnál másképp?'],
 ];
-const KIND = { ...Object.fromEntries(KINDS.map(([k, l]) => [k, l])), hiba: '🐞 Hiba', egyeb: '✏️ Egyéb' };
+const KIND = { ...Object.fromEntries(KINDS.map(([k, l]) => [k, l])), hiba: '🐞 Hibajelentés', egyeb: '✏️ Egyéb' };
 const ABOUT = ['Az egész KorTér', 'Tanulás (idővonal, fejezetek)', 'Tananyagok', 'Szóbeli', 'Mentor (MI)', 'Játékok (Toronyostrom, Aréna, Pörgető…)', 'Hősöm, Birodalom', 'Labor (modellek, animációk)', 'Topográfia, térképek', 'Üzenőfal', 'Egyéb'];
 const STATUS = { uj: '🆕 Új', olvasott: '👀 Olvasva', kesz: '✅ Megoldva / átvéve' };
 const fmt = (s) => new Date(s).toLocaleString('hu-HU', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 const Stars = ({ n }) => <span className="fb-stars" aria-label={`${n} csillag`}>{'★'.repeat(n)}<span>{'★'.repeat(5 - n)}</span></span>;
 
-function StudentFeedback({ student }) {
-  const [kind, setKind] = useState('ertekeles');
+export function StudentFeedback({ student, bug = false, compact = false, page = '' }) {
+  const [kind, setKind] = useState(bug ? 'hiba' : 'ertekeles');
   const [rating, setRating] = useState(0);
   const [about, setAbout] = useState(ABOUT[0]);
   const [body, setBody] = useState('');
@@ -31,23 +32,27 @@ function StudentFeedback({ student }) {
   useEffect(() => { load(); }, [load]);
   const send = async () => {
     setBusy(true);
-    const { error } = await supabase.rpc('fb_send', { p_token: student.token, p_kind: kind, p_rating: kind === 'ertekeles' ? rating : null, p_about: about, p_body: body });
+    let ab = about;
+    if (bug) { const e = detectEnv(); ab = `${about} · oldal: ${page || location.hash || '/'} · ${e.os}/${e.br}${e.app ? `/${e.app}` : ''} · ${window.innerWidth}×${window.innerHeight}`; }
+    const { error } = await supabase.rpc('fb_send', { p_token: student.token, p_kind: bug ? 'hiba' : kind, p_rating: !bug && kind === 'ertekeles' ? rating : null, p_about: ab, p_body: body });
     setBusy(false);
     if (error) { toast(error.message, 'bad'); return; }
-    toast('Köszönöm a visszajelzést! 💛', 'ok');
+    toast(bug ? 'Köszönöm, megkaptam a hibajelentést! 🛠️' : 'Köszönöm a visszajelzést! 💛', 'ok');
     setBody(''); setRating(0); load();
   };
-  const can = kind === 'ertekeles' ? rating > 0 : body.trim().length > 0;
+  const can = !bug && kind === 'ertekeles' ? rating > 0 : body.trim().length > 0;
+  const mineShown = mine.filter((f) => (bug ? f.kind === 'hiba' : f.kind !== 'hiba'));
   return (
     <>
-      <Scroll>
-        <h2 className="scroll-title">Mondd el a véleményed!</h2>
-        <div className="fb-kinds">
+      <Scroll className={compact ? 'compact' : ''}>
+        <h2 className="scroll-title">{bug ? 'Hibajelentés' : 'Mondd el a véleményed!'}</h2>
+        {bug && <p className="chat-rules" style={{ marginTop: 0 }}>Írd le, mit csináltál, mi történt, és mit vártál volna. Az oldal címét és az eszközöd típusát automatikusan hozzáteszem.</p>}
+        {!bug && <div className="fb-kinds">
           {KINDS.map(([k, l, d]) => (
             <button key={k} className={kind === k ? 'on' : ''} onClick={() => setKind(k)}><b>{l}</b><small>{d}</small></button>
           ))}
-        </div>
-        {kind === 'ertekeles' && (
+        </div>}
+        {!bug && kind === 'ertekeles' && (
           <div className="fb-rate">
             {[1, 2, 3, 4, 5].map((i) => (
               <button key={i} className={i <= rating ? 'on' : ''} onClick={() => setRating(i)} aria-label={`${i} csillag`}>★</button>
@@ -55,23 +60,23 @@ function StudentFeedback({ student }) {
             <span>{['', 'Nem tetszik', 'Lehetne jobb', 'Rendben van', 'Tetszik', 'Nagyon tetszik!'][rating]}</span>
           </div>
         )}
-        <label className="fb-label">Miről szól?
+        <label className="fb-label">{bug ? 'Hol történt?' : 'Miről szól?'}
           <select value={about} onChange={(e) => setAbout(e.target.value)}>{ABOUT.map((a) => <option key={a}>{a}</option>)}</select>
         </label>
-        <label className="fb-label">{kind === 'ertekeles' ? 'Indoklás (nem kötelező)' : 'Írd le részletesen'}
+        <label className="fb-label">{bug ? 'Mi a hiba?' : kind === 'ertekeles' ? 'Indoklás (nem kötelező)' : 'Írd le részletesen'}
           <textarea value={body} maxLength={2000} rows={5} onChange={(e) => setBody(e.target.value)}
-            placeholder={kind === 'otlet' ? 'Pl. jó lenne, ha…' : 'Mi tetszik, mi nem?'} />
+            placeholder={bug ? 'Pl. a Toronyostromban a 3. kérdésnél nem lehetett kattintani a válaszokra…' : kind === 'otlet' ? 'Pl. jó lenne, ha…' : 'Mi tetszik, mi nem?'} />
         </label>
         <div className="fb-send-row">
           <small>{body.length}/2000</small>
           <button className="chat-send" disabled={!can || busy} onClick={send} title="Küldés"><span>✉</span><small>Küldés</small></button>
         </div>
       </Scroll>
-      {mine.length > 0 && (
+      {mineShown.length > 0 && (
         <section className="mt">
-          <h2 className="h3">Korábbi visszajelzéseid</h2>
+          <h2 className="h3">{bug ? 'Korábbi hibajelentéseid' : 'Korábbi visszajelzéseid'}</h2>
           <div className="fb-list">
-            {mine.map((f) => (
+            {mineShown.map((f) => (
               <div key={f.id} className="card fb-item">
                 <div className="fb-head"><b>{KIND[f.kind]}</b>{f.rating ? <Stars n={f.rating} /> : null}<span className="small muted">{f.about} · {fmt(f.at)}</span><span className={`fb-status s-${f.status}`}>{STATUS[f.status]}</span></div>
                 {f.body && <p className="fb-body">{f.body}</p>}
@@ -85,7 +90,7 @@ function StudentFeedback({ student }) {
   );
 }
 
-function TeacherFeedback() {
+export function TeacherFeedback() {
   const [list, setList] = useState(null);
   const [fk, setFk] = useState('');
   const [fs, setFs] = useState('');
@@ -111,7 +116,7 @@ function TeacherFeedback() {
   if (!list) return <p className="muted">Betöltés…</p>;
   return (
     <>
-      <p className="lead">A diákok értékelései és javaslatai. Minden visszajelzés mellett látod, ki írta; a diákok csak a sajátjukat látják.</p>
+      <p className="lead">A diákok értékelései, javaslatai és hibajelentései. Minden visszajelzés mellett látod, ki írta; a diákok csak a sajátjukat látják.</p>
       <div className="fb-summary">
         <div className="card"><b className="fb-big">{list.length}</b><span>visszajelzés</span></div>
         <div className="card"><b className="fb-big">{list.filter((f) => f.status === 'uj').length}</b><span>új</span></div>
@@ -119,7 +124,7 @@ function TeacherFeedback() {
         <div className="card fb-dist">{dist.map(([n, c]) => <div key={n}><span>{n}★</span><i style={{ width: `${rated.length ? (c / rated.length) * 100 : 0}%` }} /><small>{c}</small></div>)}</div>
       </div>
       <div className="row gap wrap mt-s">
-        <select className="input" value={fk} onChange={(e) => setFk(e.target.value)}><option value="">Értékelés és javaslat</option>{KINDS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
+        <select className="input" value={fk} onChange={(e) => setFk(e.target.value)}><option value="">Minden típus</option>{[...KINDS, ['hiba', '🐞 Hibajelentés']].map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
         <select className="input" value={fs} onChange={(e) => setFs(e.target.value)}><option value="">Minden állapot</option>{Object.entries(STATUS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
         <select className="input" value={fc} onChange={(e) => setFc(e.target.value)}><option value="">Minden osztály</option>{classes.map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select>
       </div>

@@ -1786,7 +1786,7 @@ a.lex-ask { text-decoration: none; display: inline-block; margin-left: 6px; }
 /* ---------- Sötét mód: javítások ---------- */
 /* Papír jellegű (nyomtatható, világos hátterű) elemek: sötét módban is világosak maradnak,
    de a bennük lévő szöveg sötét színt kap (a --fg, --muted stb. változókat itt visszaállítjuk) */
-[data-theme='dark'] :is(.pl-sheet, .pl-box, .pl-mind, .ws-sheet, .ws-text, .il-poster, .kr-page, .kr-panel, .kr-bubble, .jg-paper, .ok-c, .ok-e, .pp, .esc-card, .room-oral, .oral-fcard, .src-hero, .arena-challenge, .md-svg, .q-figure, .badge-lobby, .badge-running, .md-alert) {
+[data-theme='dark'] :is(.pl-sheet, .pl-box, .pl-mind, .ws-sheet, .ws-text, .il-poster, .kr-page, .kr-panel, .kr-bubble, .jg-paper, .ok-c, .ok-e, .pp, .esc-card, .room-oral, .oral-fcard, .md-svg, .q-figure, .badge-lobby, .badge-running, .md-alert) {
   --fg: hsl(220 35% 15%); --muted: hsl(220 12% 36%); --card: hsl(40 40% 98.5%); --soft: hsl(38 25% 91%); --border: hsl(38 20% 80%);
   --primary: hsl(218 45% 26%); --primary-fg: hsl(40 40% 97%); --accent: hsl(36 70% 90%); --accent-fg: hsl(28 60% 22%);
   --ok: hsl(145 45% 30%); --bad: hsl(4 62% 40%); --hist: hsl(18 60% 38%); --geo: hsl(170 45% 28%);
@@ -1928,3 +1928,58 @@ a.lex-ask { text-decoration: none; display: inline-block; margin-left: 6px; }
 .fb-big { font-size: 1.8rem; font-family: var(--serif); }
 .fb-dist div { display: grid; grid-template-columns: 28px 1fr 24px; align-items: center; gap: 6px; font-size: .8rem; }
 .fb-dist i { display: block; height: 8px; border-radius: 4px; background: #d4a017; min-width: 2px; }
+
+/* Sötét mód: a korszak- és témakör-csempék egységesen sötét kártyák, a saját színük felső sávként marad meg */
+[data-theme='dark'] .src-band { background: var(--card); color: var(--fg); border: 1px solid var(--border); border-top: 5px solid var(--c); }
+[data-theme='dark'] .src-band small { color: var(--muted); }
+[data-theme='dark'] .src-band:hover { background: var(--soft); }
+[data-theme='dark'] .src-band.on { border-color: var(--primary); border-top-color: var(--c); box-shadow: 0 0 0 2px var(--primary); }
+[data-theme='dark'] .src-hero { background: linear-gradient(120deg, hsl(36 30% 17%), hsl(220 22% 14%)); border-color: var(--border); color: var(--fg); }
+[data-theme='dark'] .src-hero .lead { color: var(--muted); }
+[data-theme='dark'] .arena-challenge { background: var(--card); border: 1px solid var(--border); border-left: 5px solid hsl(28 80% 60%); color: var(--fg); }
+/* Tanulás – történelmi idővonal: a korszaksávok sötét kártyák, színes felső csíkkal */
+[data-theme='dark'] .tb-era-bg { fill: var(--card); opacity: 1; stroke-width: 1; stroke-opacity: .35; }
+[data-theme='dark'] .tb-era { fill: var(--fg); }
+[data-theme='dark'] .tb-edge { fill: var(--muted); }
+[data-theme='dark'] .tb-marktext { fill: hsl(4 75% 74%); }
+[data-theme='dark'] .tb-bound { stroke: hsl(220 15% 60% / .5); }
+
+/* ---------- Üzenőfal-gomb a Mentor fölött és felugró panel ---------- */
+.dock-fab { position: fixed; right: 18px; bottom: 82px; z-index: 59; display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 2px solid #c9a04a; cursor: pointer; font: inherit; font-weight: 700;
+  color: #fff6e6; background: radial-gradient(circle at 30% 30%, #b3262c, #7d171b 70%); box-shadow: 0 6px 18px rgb(0 0 0 / .25); }
+.dock-fab span { font-size: 1.25rem; line-height: 1; }
+.dock-fab:hover { filter: brightness(1.12); }
+.dock-fab .chat-badge { position: absolute; top: -6px; right: -4px; margin: 0; background: #f0b429; color: #3a1d0a; }
+.dock-panel { position: fixed; right: 18px; bottom: 18px; z-index: 61; width: min(520px, calc(100vw - 24px)); height: min(760px, calc(100vh - 90px)); display: flex; flex-direction: column;
+  background: var(--bg); color: var(--fg); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 16px 48px rgb(0 0 0 / .35); overflow: hidden; }
+.dock-head { display: flex; align-items: center; gap: 4px; padding: 8px 8px 6px; border-bottom: 1px solid var(--border); background: var(--card); }
+.dock-tabs { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+.dock-tabs button { position: relative; flex: none; font: inherit; font-size: .84rem; padding: 6px 10px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); cursor: pointer; white-space: nowrap; }
+.dock-tabs button.on { background: #8e1c21; border-color: #8e1c21; color: #fff6e6; }
+.dock-head .icon-btn { flex: none; text-decoration: none; }
+.dock-body { flex: 1; overflow-y: auto; padding: 8px 10px 14px; }
+.dock-body .chat-tabs { margin-top: 0; }
+.dock-body .chat-list { height: auto; min-height: 220px; max-height: calc(100vh - 430px); }
+/* keskeny pergamen a panelben: vékonyabb tekercsvégek, szalag nélkül */
+.scroll.compact { margin: 8px 0 6px; padding: 0 2px; }
+.scroll.compact .scroll-roll { flex-basis: 18px; border-radius: 9px; }
+.scroll.compact .scroll-roll i { height: 14px; }
+.scroll.compact .scroll-ribbon { display: none; }
+.scroll.compact .scroll-paper { padding: 14px 12px 10px; margin: 12px -4px; }
+.scroll.compact .scroll-title { font-size: 1.1rem; }
+.scroll.compact .chat-msg { max-width: 92%; }
+.scroll.compact .fb-kinds { grid-template-columns: 1fr 1fr; }
+.dock-help h4 { margin: 14px 0 6px; }
+.dock-help details { border: 1px solid var(--border); border-radius: 10px; background: var(--card); padding: 6px 10px; margin-bottom: 6px; }
+.dock-help summary { cursor: pointer; font-weight: 700; }
+.dock-help details p { margin: 6px 0; font-size: .92rem; }
+.dock-help ul { margin: 0 0 8px; padding-left: 4px; list-style: none; font-size: .88rem; color: var(--muted); }
+.dock-help li { margin: 3px 0; }
+.dock-here { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--accent); color: var(--accent-fg); }
+.dock-here p { margin: 6px 0; font-size: .92rem; }
+.dock-here ul { margin: 0; padding-left: 2px; list-style: none; font-size: .88rem; }
+@media (max-width: 600px) {
+  .dock-fab b { display: none; }
+  .dock-fab { padding: 10px; bottom: 76px; right: 12px; }
+  .dock-panel { right: 6px; left: 6px; width: auto; bottom: 6px; height: calc(100vh - 70px); }
+}
