@@ -92,9 +92,9 @@ export function eraFor(p = {}) {
   return null;
 }
 
-const MODE_KEY = 'kortar-eradesk';
-const MODES = { szoba: '🏛️ A szobám', korszak: '📜 Korszakhoz illő', ki: '⬜ Nincs háttér' };
-const readMode = () => { try { const v = localStorage.getItem(MODE_KEY); return v === 'off' ? 'ki' : MODES[v] ? v : 'szoba'; } catch { return 'szoba'; } };
+const MODE_KEY = 'kortar-eradesk2';
+const MODES = { korszak: '📜 Korszakhoz illő', szoba: '🏛️ A szobám', ki: '⬜ Nincs háttér' };
+const readMode = () => { try { const v = localStorage.getItem(MODE_KEY); return MODES[v] ? v : 'korszak'; } catch { return 'szoba'; } };
 export function useDeskMode() {
   const [mode, setModeRaw] = useState(readMode);
   useEffect(() => {
@@ -150,7 +150,7 @@ export default function EraDesk({ era, children, className = '' }) {
     document.body.classList.add('has-eradesk');
     return () => document.body.classList.remove('has-eradesk');
   }, [on]);
-  const next = mode === 'szoba' ? 'korszak' : mode === 'korszak' ? 'ki' : 'szoba';
+  const next = mode === 'korszak' ? 'szoba' : mode === 'szoba' ? 'ki' : 'korszak';
   const title = mode === 'korszak' && era && ERA_BG[era] ? ERA_BG[era].name : 'a választott szobád asztala';
   return (
     <div className={`eradesk${on ? ' on' : ''} ${className}`} style={style}>

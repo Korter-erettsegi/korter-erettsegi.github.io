@@ -354,7 +354,7 @@ function TimeBands({ chapters, done }) {
 }
 
 // ---------- Egy fejezet feldolgozása ----------
-const TABS = [['vazlat', '📋 Vázlat'], ['lepesek', '🪜 Lépésről lépésre'], ['fogalmak', '💡 Fogalmak'], ['evszamok', '📅 Évszámok'], ['szemelyek', '👤 Személyek és helyek'], ['ok', '🔗 Ok és okozat'], ['forrasok', '📜 Források'], ['cornell', '📓 Cornell-jegyzet'], ['kerdezz', '🦉 Kérdezz'], ['video', '🎬 Videók']];
+const TABS = [['vazlat', '📋 Vázlat'], ['lepesek', '🪜 Lépésről lépésre'], ['fogalmak', '💡 Fogalmak'], ['evszamok', '📅 Évszámok'], ['szemelyek', '👤 Személyek és helyek'], ['ok', '🔗 Ok és okozat'], ['cornell', '📓 Cornell-jegyzet'], ['forrasok', '📜 Források'], ['kerdezz', '🦉 Kérdezz'], ['video', '🎬 Videók']];
 
 export function StudyChapter() {
   const { mid, idx } = useParams();
@@ -431,7 +431,7 @@ export function StudyChapter() {
                 {(ch.outline || []).map((o, k) => (
                   <details key={k} open>
                     <summary>{o.h}</summary>
-                    <ul>{(o.points || []).map((p, j) => <li key={j} dangerouslySetInnerHTML={{ __html: mdToHtml(p).replace(/^<p>|<\/p>$/g, '') }} />)}</ul>
+                    <ul>{(o.points || []).map((p, j) => <li key={j} dangerouslySetInnerHTML={{ __html: mdToHtml(String(p).replace(/^(\d+)\.\s/, '$1.\u2060 ')).replace(/^<p>|<\/p>$/g, '') }} />)}</ul>
                   </details>
                 ))}
               </div>

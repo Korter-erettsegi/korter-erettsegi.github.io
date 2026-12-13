@@ -50,8 +50,8 @@ export default function RoomBackdrop() {
               <div className="row gap wrap mt-s">
                 <Link className="btn btn-sm" to="/">🚪 Vissza a szobába</Link>
                 <select className="input" value={mode} onChange={(e) => setMode(e.target.value)} aria-label="Háttér">
-                  <option value="szoba">🏛️ Háttér: a szobám</option>
-                  <option value="korszak">📜 Háttér: a tananyag korszaka</option>
+                  <option value="korszak">📜 Tananyagnál: a korszakhoz illő asztal</option>
+                  <option value="szoba">🏛️ Tananyagnál is: a szobám asztala</option>
                   <option value="ki">⬜ Nincs háttér</option>
                 </select>
               </div>
