@@ -12,6 +12,7 @@ const COLS = [
   ['foldrajz', '🌍 Földrajz', 'tananyagok, játékok, topográfia'],
   ['szobeli_tortenelem', '🎓 Érettségizik történelemből', 'szóbeli modul + érettségi tételek fül'],
   ['szobeli_foldrajz', '🎓 Érettségizik földrajzból', 'szóbeli modul + érettségi tételek fül'],
+  ['chat', '✉️ Üzenőfal', 'osztálycsevegés + tanári üzenetek'],
 ];
 
 export default function ClassAdmin() {
@@ -46,7 +47,7 @@ export default function ClassAdmin() {
 
   const toggle = async (k, cid) => {
     const on = isOn(k, cid);
-    if (!k.startsWith('szobeli_')) {
+    if (k !== 'chat' && !k.startsWith('szobeli_')) {
       const other = k === 'tortenelem' ? 'foldrajz' : 'tortenelem';
       if (on && !isOn(other, cid)) { toast('Legalább az egyik tantárgynak látszania kell.', 'bad'); return; }
     }
