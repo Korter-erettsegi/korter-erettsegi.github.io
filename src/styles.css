@@ -999,6 +999,8 @@ tr.me td { background: color-mix(in srgb, var(--primary) 10%, transparent); }
 .study-opts button { font: inherit; text-align: left; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--fg); cursor: pointer; }
 .study-opts button.ok { background: var(--ok-bg); border-color: var(--ok); }
 .study-opts button.bad { background: var(--bad-bg); border-color: var(--bad); }
+.study-opts button:disabled { opacity: 1; cursor: default; color: var(--fg); }
+.study-opts button.ok { font-weight: 700; } .study-opts button.ok::after { content: ' ✓'; color: var(--ok); } .study-opts button.bad::after { content: ' ✗'; color: var(--bad); }
 .study-chat { max-height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
 .study-msg { padding: 10px 12px; border-radius: 12px; max-width: 88%; }
 .study-msg.user { align-self: flex-end; background: var(--primary); color: var(--primary-fg); }
@@ -2019,6 +2021,7 @@ a.lex-ask { text-decoration: none; display: inline-block; margin-left: 6px; }
   --bg: transparent; --fg: hsl(25 35% 14%); --muted: hsl(25 18% 32%); --card: rgb(255 252 244 / .72); --soft: rgb(120 90 50 / .10);
   --border: rgb(110 80 40 / .28); --primary: hsl(218 45% 26%); --primary-fg: hsl(40 40% 97%); --accent: hsl(36 70% 88%); --accent-fg: hsl(28 60% 22%);
   --ok: hsl(145 45% 28%); --bad: hsl(4 62% 40%); --hist: hsl(18 60% 36%); --geo: hsl(170 45% 26%);
+  --ok-bg: hsl(140 45% 88%); --bad-bg: hsl(4 70% 91%); --hl1: hsl(48 95% 78%); --hl2: hsl(130 50% 80%);
   color: var(--fg); color-scheme: light;
 }
 .eradesk-sheet :is(h1, h2, h3) { font-family: var(--serif); }
@@ -2048,3 +2051,6 @@ html:has(.room-backdrop) { background: var(--bg); }
 .rd-ico { font-size: 1.3rem; }
 @media (max-width: 640px) { .room-dock-btn span:last-child { display: none; } .room-dock-btn { padding: 4px; } }
 @media print { .room-backdrop, .room-dock { display: none !important; } }
+/* a papírlapon sötét módban is világos elemek legyenek */
+[data-theme='dark'] .eradesk-sheet :is(.src-text, .src-fb.mid, .study-hero, .subj-switch, .geo-card, .geo-prog, .oral-part.p-A, .oral-part.p-B, .src-band, .src-hero) { background: var(--card) !important; color: var(--fg); }
+[data-theme='dark'] .eradesk-sheet .subj-switch button.on { background: var(--primary) !important; color: var(--primary-fg); }
