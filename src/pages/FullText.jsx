@@ -20,7 +20,7 @@ export default function FullText({ secs, from, images, body, loading, error }) {
   return (
     <div className="fulltext">
       <div className="row space wrap no-print">
-        <p className="small muted" style={{ margin: 0 }}>{from?.length ? <>Ez a téma illusztrált tanulólap; a hozzá tartozó <b>tananyag-PDF</b>: {from.join('; ')}. </> : null}A fejezet <b>teljes szövege a PDF-ből</b>, szó szerint – csak rendszerezve. Semmi nem marad ki belőle. Az évszámok ki vannak emelve.</p>
+        <p className="small muted" style={{ margin: 0 }}>{from?.length ? <>A témához tartozó <b>tananyag-PDF</b>: {from.join('; ')}. </> : null}A fejezet <b>teljes szövege a PDF-ből</b>, szó szerint – csak rendszerezve. Semmi nem marad ki belőle. Az évszámok ki vannak emelve.</p>
         <div className="seg" role="group" aria-label="Nézet">
           <button className={view === 'pontok' ? 'on' : ''} onClick={() => setView('pontok')}>• Pontokba szedve</button>
           <button className={view === 'szoveg' ? 'on' : ''} onClick={() => setView('szoveg')}>¶ Folyó szöveg</button>
