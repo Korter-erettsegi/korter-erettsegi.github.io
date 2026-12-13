@@ -549,7 +549,7 @@ export function StudyChapter() {
         : mat && !full.loading && full.secs?.length > 0 && <Link to={`/tananyagok/${mid}`} className="small">📄 Az eredeti PDF megnyitása</Link>}</p>
       <p className="emp-kicker">{mat?.title}</p>
       <h1>{meta ? (sub0 ? meta.title : `${i + 1}. ${meta.title}`) : 'Fejezet'}</h1>
-      {meta && <p className="muted">{yearLabel(meta.from)} – {yearLabel(meta.to)} · {meta.summary}</p>}
+      {meta && (meta.from != null || meta.summary) && <p className="muted">{meta.from != null ? `${yearLabel(meta.from)} – ${yearLabel(meta.to)}` : ''}{meta.from != null && meta.summary ? ' · ' : ''}{meta.summary || ''}</p>}
 
       {dig && (
         <div className="study-chapnav">
