@@ -1,0 +1,166 @@
+@IV-4.1-1
+txt|a) Hurban – azonos szellemű forrás|B||Nemzeti eszme, hazaszeretet (Kölcsey).
+txt|b) Turgot – azonos szellemű forrás|A||Gazdasági liberalizmus, szabad verseny (Széchenyi).
+txt|c) Burke – azonos szellemű forrás|D||Konzervativizmus (Dessewffy Aurél).
+txt|d) J. S. Mill – azonos szellemű forrás|C||Politikai liberalizmus, a vélemény- és sajtószabadság (Kossuth).
+@IV-4.2-2
+set|a) Az ipari forradalom előzménye (sorszám)|5
+set|b) Nem játszott szerepet (sorszám)|4||A kézműipari munkások száma 1840-re jelentősen csökkent.
+txt|c) A D) leírás melyik ábrára vonatkozik?|B||Watt kettős működésű gőzgépe (a C) Newcomen gőzszivattyúja).
+set|d) Az első ipari forradalom kiindulópontja (sorszám)|3
+@IV-4.3-3
+txt|a) „polyglott közélet bábeli zavarát nem akarjuk”|3
+txt|b) „a nép az alkotmánynak részese legyen”|5||A népet is be kell emelni a jogokba: a jogkiterjesztés a törvény előtti egyenlőséghez vezet.
+txt|c) „osztályos testvérek […] teherben”|1
+txt|d) „uralkodjék törvény […] a király által szentesített”|4
+txt|e) „senki igaz tulajdonát sérteni nem akarjuk”|2
+@IV-4.3-4
+set|a) A nyelvtörvények helyes sorrendje (sorszám)|3||C) 1805: IV. tc. (hasábos latin–magyar felterjesztések), A) 1830: VIII. tc., B) 1844: II. tc.
+txt|b) A törvényhozás színhelye|Pozsony|pozsonyi országgyűlés
+txt|c) Mikor vált a magyar nyelv államnyelvvé?|1844|1844. évi II. törvénycikk
+txt|d) Melyik nyelv használatát engedélyezi tovább a Curiának?|latin|latin nyelv;deák
+@IV-4.3-5
+txt|a) Önkéntes örökváltság bevezetése|D
+txt|b) Általános és kötelező örökváltság követelése|C
+txt|c) Nemzeti egység feltétele a törvény előtti egyenlőség|B
+txt|d) A jobbágy–földesúr viszony megszűnésének éve|1848|1848. április;1848 (áprilisi törvények)
+@IV-4.3-6
+txt|a) A gondolattérkép a) fogalma|jobbágyfelszabadítás|jobbágyfelszabadítás (örökváltság);örökváltság;jobbágyok felszabadítása
+txt|b) A társadalmi összefogást kifejező cél|érdekegyesítés|érdekegyesítés politikája;közös érdek
+set|c) A jogkiterjesztés tartalma a jobbágyokra nézve (két sorszám)|5, 6
+@IV-4.3-7
+txt|a) A robot helyett milyen minőségben dolgozhatna a paraszt?|bérmunkás|bérmunka;szabad bérmunkás;napszámos;bérmunkásként
+set|b) Miért gátja a fejlődésnek? (sorszám)|2
+txt|c) A szorgalmazott gazdasági társaságforma|részvénytársaság|rt.;egyesület;egyesülés
+txt|d) A szükséges intézmény|hitelintézet|bank;jelzálog-hitelintézet;hitelbank;jelzálogbank
+@IV-4.3-8
+set|a) Az ütköző szempont sorszáma|1
+txt|b) A Széchenyi-állítással ellentétes Kossuth-forrás|E
+txt|c) A Kossuth-állítással ellentétes Széchenyi-forrás|C||„Mindent a népért, de semmit általa!”
+set|d) Az ütköző szempont sorszáma|3
+txt|e) A türelmes nemzetiségpolitikával ellentétes forrás|B||Kossuth: „egy nemzetnél több itten nincsen”.
+@IV-4.4-9
+set|a) A cenzúra eltörlését aláíró hivatal (sorszám)|3
+txt|b) A 6. pont által eltörölt nemesi kiváltság|adómentesség|nemesi adómentesség;adómentesség (közös teherviselés)
+txt|c) A 4. és 8. pont követeléseit tartalmazó 18. századi eszmerendszer|felvilágosodás|liberalizmus;felvilágosodás eszméi
+txt|d) A követeléseket megfogalmazó fiatalok neve|márciusi ifjak|pesti ifjak;márciusi fiatalok
+txt|e) A kiáltvány megjelenésének pontos dátuma|1848. március 15.|1848.03.15;1848. 03. 15.;1848 március 15
+@IV-4.4-10
+set|a) Miért fizetett úrbért a jobbágy? (sorszám)|3
+set|b) Kik voltak a zsellérek? (sorszám)|2||A zsellérek legfeljebb 1/8 telekkel rendelkeztek (házas zsellér), vagy házuk sem volt (hazátlan zsellér).
+txt|c) A „dézsmaként” említett terményhányad|kilenced|a kilenced
+txt|d) A miniszterelnök a törvény születésekor|Batthyány Lajos|gróf Batthyány Lajos;Batthyány
+@IV-4.4-11
+txt|a) Alkotmányos monarchia (olmützi / függetlenségi / mindkettő)|olmützi
+txt|b) Meghatározza a tagállamok (koronatartományok) határait|olmützi
+txt|c) A végrehajtó hatalom az államfő kezében|mindkettő||Az olmützi alkotmányban a császár, a Függetlenségi nyilatkozatban a kormányzó-elnök irányítja a végrehajtást (minisztereivel).
+txt|d) Megváltoztatja a közjogi rendszert|mindkettő
+txt|e) Az államformáról a választott képviselők döntenek|függetlenségi
+txt|f) Kit érintett személyesen a trónfosztás?|Ferenc József|I. Ferenc József
+@IV-4.4-12
+set|a) Görgei távlati célja (sorszám)|2
+txt|b) A hadművelet-sorozat|tavaszi hadjárat|tavaszi hadjárat (1849)
+set|c) A kiegyezés alapja (sorszám)|2
+txt|d) Buda visszavételének dátuma|1849. május 21.|1849.05.21;1849 május 21
+@IV-4.4-13
+txt|a) A szabadságharc utolsó hadműveleteit mutató térkép|A||Az A) térképen az orosz (Paszkevics, Lüders) és osztrák (Haynau) csapatok nyári támadása és Világos látható.
+set|b) Nem játszott szerepet a bukásban (sorszám)|5||Az aradi vár 1849 nyarán már magyar kézen volt.
+txt|c) A megadás ceremóniájának helye|Világos|Szőlős;Szőllős;Világos (Szőlős);szőlősi mező
+txt|d) A hiányzó név|Görgei|Görgei Artúr;Görgey
+@IV-4.4-14
+txt|a) Az európai hatalmi egyensúly|E
+txt|b) Polgárháborús helyzet|C
+txt|c) A koalíciós haderő túlereje|A
+txt|d) A felelősség Görgeire hárítása|B||Kossuth lemondási nyilatkozata (1849. augusztus 11.).
+@IV-4.5-15
+txt|a) Vegyipar, celluloid|E||A fényképezőgép celluloid filmje.
+txt|b) Transzformátor, elektromos áram|B||Villamosmozdony.
+txt|c) Benzines robbanómotor|A||Automobil.
+txt|d) Hangok elektromos jelekké alakítása|C||Telefon.
+@IV-4.5-16
+txt|a) A termelési mód|futószalagos tömegtermelés|tömegtermelés;futószalag;futószalagos termelés;sorozatgyártás;szalagszerű tömegtermelés
+set|b) A 8 órás munkaidő következménye (sorszám)|2
+set|c) A költségkímélés hatása a piaci versenyre (sorszám)|1
+txt|d) A külső piacokért felgyorsuló folyamat|gyarmatosítás|imperializmus;gyarmatszerzés;gyarmati terjeszkedés;tőkekivitel
+@IV-4.5-17
+set|Az ipari forradalom első hulláma (sorszámok)|2, 3, 5, 6, 8, 9||Reformkor és az 1850-es évek: Óbudai Hajógyár (1835), József Hengermalom (1841), Pesti Magyar Kereskedelmi Bank (1841), Ganz öntödéje (1844), balatoni gőzhajózás (1846), kéregöntésű vasúti kerék (1850-es évek).
+set|Az ipari forradalom második hulláma (sorszámok)|1, 4, 7, 10||A dualizmus kora: céhek felszámolása (1872), Weiss Manfréd gyára és az Adria Rt. (1882), transzformátor (1885).
+@IV-4.5-18
+txt|a) A mezőgazdaság megőrizte vezető szerepét|C
+txt|b) Megnőtt a hazai befektetések aránya|A
+txt|c) Irányváltás a magyar gazdaságban|E||Az ágazatok eltérő növekedési üteme (az ipar gyorsabb fejlődése) mutatja a változást.
+txt|d) Nőtt az ipari növények jelentősége|D||A cukorrépa és a burgonya hozama nőtt a leggyorsabban.
+@IV-4.5-19
+txt|a) Termelési érték közel 3×, létszám több mint 2×|vegyipar|könnyűipar;könnyűipar összesen||Vegyipar: 83 → 241 millió korona (2,9×), 12 → 26 ezer fő (2,2×). (A könnyűipar összesen is közel jár: 2,8× és 2,5×.)
+txt|b) A legmagasabb termelési értékű nehézipari ágazat 1913-ban|vas- és fémipar|vasipar;fémipar;vas és fémipar
+txt|c) Nőtt a létszám és az érték, de csökkent a súlya|bányászat és kohászat|bányászat;kohászat;gépipar||Bányászat és kohászat: létszámaránya 23,1 → 15,8%, értékaránya 6,7 → 5,4% (a gépiparnál is hasonló a tendencia).
+txt|d) Közel kétszeres érték, a legnagyobb termelési érték|élelmiszeripar|malomipar
+@IV-4.5-20
+txt|a) A monarchiabeli gazdasági megállapodás|vámunió|közös vámterület;vámszövetség;gazdasági kiegyezés;közös vámhatár||A közös vámterületen belül az osztrák piac védett felvevőpiac maradt a magyar gabonának.
+txt|b) A hozam és a termelt mennyiség legnagyobb eltérése|1868–1870|1868-70;1868–70;1868-1870
+set|c) A búza- és lisztexport változásának két tényezője|3, 6
+@IV-4.6-21
+txt|a) Demokrácia = egyetlen társadalmi csoport hatalma|A||Marx: a proletariátus uralkodó osztállyá emelése.
+txt|b) A demokráciában mindenki egyenlő jogokkal bír|C
+txt|c) Elkerülhetetlen az erőszak|A
+txt|d) A bolsevik ideológia alapvetése|A
+open|e) Milyen meglévő lehetőségre alapoz Jaurès?|A parlamentáris demokrácia intézményeire: a szocialisták és munkások befolyására az önkormányzatokban, a parlamentben és a kormányzatban, vagyis a választásokon keresztül, békés úton jutnának hatalomra.
+@IV-4.6-22
+open|a) Mikor szűnik meg a család mint gazdasági egység?|Amikor a termelési eszközök köztulajdonba kerülnek.
+txt|b) Az osztályellentét forrásaként megjelölt családmodell|monogám házasság|monogám család;monogámia;egynejűség
+open|c) Milyen változást hoz a nők számára?|A nők felszabadulnak a háztartási munka terhe alól, egyenjogúvá válnak és bekapcsolódnak a társadalmi termelésbe.
+txt|d) Az osztály nélküli társadalom neve|kommunizmus|kommunista társadalom
+@IV-4.7-23
+open|a) Miért mondanak ellent az adatok a Függetlenségi nyilatkozatnak?|Mert a gyapottermelés növekedésével párhuzamosan a rabszolgák száma is nőtt, miközben a nyilatkozat szerint minden ember egyenlőnek született, és joga van a szabadsághoz.
+txt|b) A faji megkülönböztetés mellett érvel|C
+txt|c) Az extraprofit növelte a rabszolgák iránti keresletet|B
+txt|d) Minden férfi rendelkezik politikai jogokkal|F
+txt|e) Törvénytelen akciók az alkotmány ellen|E||A Ku-Klux-Klan erőszakos, titkos szervezet volt.
+txt|f) A megrendítő esemény|amerikai polgárháború|polgárháború;észak–dél háború;amerikai polgárháború (1861–1865);szecessziós háború
+@IV-4.8-24
+set|a) A két ellentétes politikai magatartást bemutató forrás|A, B||B: passzív ellenállás (Deák nem vállal szerepet, 1850); A: a kiegyezésre való készség (Húsvéti cikk, 1865).
+txt|b) Hol veti fel Deák a kiegyezés lehetőségét?|A
+txt|c) A „kiegyenlítés” időpontja|1867|
+txt|d) Az új államberendezkedés|dualizmus|Osztrák–Magyar Monarchia;dualista monarchia;Monarchia;Ausztria-Magyarország
+@IV-4.8-25
+set|a) Államfő a dualizmus korában|1
+set|b) Kormány a dualizmus korában|5
+set|c) Törvényhozó szerv a reformkorban (a felsőtábla mellett)|4
+set|d) Törvényhozó szerv a dualizmus korában (a felsőház mellett)|6
+set|e) A választottak a törvényhozásban a dualizmus korában|3
+@IV-4.8-26
+txt|a) Az unió megszűnt 1849–1867 között|2||Erdély.
+txt|b) Autonómiával rendelkezett|3||Horvát–Szlavónország (1868-as horvát–magyar kiegyezés).
+txt|c) Különálló kikötőváros|1||Fiume.
+txt|d) Végleges elnevezése 1873-ban lett hivatalos|6||Budapest (Pest, Buda és Óbuda egyesítése).
+txt|e) Megszállták, majd annektálták|7||Bosznia-Hercegovina (1878 megszállás, 1908 annexió).
+@IV-4.9-27
+txt|a) A kiegyezés után jelentősen nőtt a zsidóság száma|C
+txt|b) Növekvő szám mellett csökkenő arány a korszak végén|A||Budapesten 1900 és 1910 között 166 ezerről 204 ezerre nőtt a számuk, arányuk 23,6%-ról 23,1%-ra csökkent.
+txt|c) A zsidóság nagyobb arányban vált városlakóvá|A||Budapesten arányuk 20% fölött volt, országosan csak kb. 5%.
+txt|d) Az asszimilációt a vallási megosztottság is kifejezi|B||A neológ (magyar nyelvű szertartású) irányzat a beilleszkedést vállalta.
+@IV-4.9-28
+txt|a) Távol maradt nemzetiség|németek|német;szászok;svábok;ruténok;rutén
+txt|b) Távol maradt nemzetiség|ruténok|rutén;ruszinok;németek;német
+set|c) Miért nem lehetett a megyerendszer az alap? (sorszám)|1
+open|d) A kiválás gondolatát cáfoló mondatszakasz|„a Szent István koronájához tartozó országok integritásának megóvása mellett”
+@IV-4.9-29
+txt|a)|római katolikus|katolikus;latin szertartású római katolikus;római katolikus (latin szertartású)
+txt|b)|német|németség;német elem
+txt|c)|román|románok
+txt|d)|szerbek|szerb
+txt|e)|magyar|magyarnak vallotta magát;magyar anyanyelvű
+txt|f) A zsidóság körében zajló társadalmi folyamat|asszimiláció|magyarosodás;asszimiláció (magyarosodás);beolvadás;nyelvi asszimiláció
+@IV-4.9-30
+txt|a) A nyelvi asszimiláció még nem indult meg (A / B / C / D / egyik sem)|egyik sem||Az A) diagram szerint már csak 24%-uk anyanyelve volt a cigány: a nyelvi asszimiláció előrehaladott volt.
+txt|b) Kb. 3%-uk élt vándorló életmódot|B||8938 fő a mintegy 273 ezerből ≈ 3,3%.
+txt|c) Legnagyobb csoportjuk a mezőgazdaságban dolgozott|C||A napszámosok (36,7%) főként mezőgazdasági idénymunkát végeztek.
+txt|d) Analfabéták száma az összlakossági háromszorosa|egyik sem||A D) táblázat arányokat közöl: a cigányok 91–95%-a, az összlakosságnak kb. 40–54%-a volt analfabéta – ez nem háromszoros.
+@IV-E-31
+essay|Szempontok a hosszú esszéhez|• Háttér: 1848 a „népek tavasza”; az áprilisi törvények polgári jogegyenlőséget hoztak, de a „politikai nemzet” egységét hirdették, kollektív nemzetiségi jogokat nem adtak.\n• A nemzetiségi törekvések hasonló vonásai: nemzetként való elismerés, nyelvhasználat (közigazgatás, oktatás, törvényhozás), arányos képviselet, saját nemzeti gyűlés és területi autonómia (pl. Balázsfalva, 1848 május – a forrás: románok; Karlóca – szerb vajdaság; liptószentmiklósi szlovák kérvény; horvátok: Jelačić, önálló Horvátország).\n• Konfliktusok a magyar kormánnyal: a Batthyány-kormány elutasította a területi autonómiát; Erdély uniója (a románok ellenezték); fegyveres harcok: szerb felkelés a Délvidéken (a térkép: Szenttamás, Karlóca, Titel, határőrvidék), román felkelés Erdélyben (Avram Iancu), Jelačić támadása (Pákozd, 1848. szeptember 29.).\n• Viszony a Habsburg-házhoz: az udvar a nemzetiségeket a magyar forradalom ellen fordította (szövetség a „dinasztiával”), cserébe ígéreteket kaptak – az olmützi alkotmány (1849) azonban nem adott valós autonómiát („jutalmul kapták, amit a magyarok büntetésül”).\n• Kísérlet a megbékélésre: Kossuth és Bălcescu tárgyalásai, a szegedi nemzetiségi határozat (1849. július 28. – forrás: szabad nemzeti fejlődés, anyanyelv-használat a községekben, ahol többségben vannak, a jegyzőkönyvekben) – későn született.\n• Atlasz: a nemzetiségek elhelyezkedése, a délvidéki és erdélyi harcok.\n• Fogalmak: nemzetiség, politikai nemzet, autonómia, népek tavasza, polgárháború.
+@IV-E-32
+essay|Szempontok a hosszú esszéhez|• Keretek: kiegyezés (1867), közös vám- és kereskedelmi terület (forrás: vámszövetség 10 évre, közös pénz) – közös belső piac, a magyar mezőgazdaság és az osztrák ipar munkamegosztása; tőkebeáramlás.\n• Állami ipartámogatás: iparfejlesztési törvények (1881, 1890, 1899, 1907): adómentesség, kedvezményes kölcsön, ingyenes telek, állami megrendelések; Baross Gábor („vasminiszter”): államosított vasutak, zónatarifa (1889), a vasúti és hajózási hálózat összehangolása, a fiumei kikötő fejlesztése.\n• Vasúthálózat: kiépítés állami kamatgaranciával, majd államosítás (MÁV); Budapest-központú sugaras szerkezet; 1913-ra kb. 22 000 km; a piacok egységesülése, a gabona kivitele (Fiume).\n• Eredmények a gyáriparban: élelmiszeripar (malomipar – Budapest a világ egyik malomközpontja), gépipar (Ganz, MÁVAG, Láng, Weiss Manfréd), villamosipar (Tungsram, Kandó, Bláthy–Déri–Zipernowsky transzformátor), vegyipar; a nemzeti jövedelemben nő a gyáripar súlya; ipari munkásság növekedése, Budapest világvárossá válása.\n• Korlátok: a mezőgazdaság megőrizte vezető szerepét, regionális egyenlőtlenségek, külföldi (osztrák) tőke szerepe.\n• Fogalmak: dualizmus, vámunió, iparfejlesztés, államosítás, zónatarifa, tőkebefektetés.
+@IV-E-33
+essay|Szempontok a rövid esszéhez|• Szerzők, kor: Marx és Engels, Kommunista kiáltvány (1848) – az ipari forradalom és a munkáskérdés kora.\n• Történelemszemlélet (történelmi materializmus): a társadalom alapja a gazdaság (termelőerők és termelési viszonyok); a történelem osztályharcok története (rabszolga–rabszolgatartó, jobbágy–földesúr, proletár–burzsoá); a társadalmi formációk szükségszerű egymásutánja, forradalmak útján.\n• Társadalomátalakító program (forrás): a magántulajdon megszüntetése (a termelési eszközök köztulajdonba vétele), proletárforradalom, a proletariátus uralkodó osztállyá emelése (proletárdiktatúra), „zsarnoki beavatkozás” a tulajdonviszonyokba – erőszakos út; cél: az osztály nélküli kommunista társadalom („mindenki képességei szerint, mindenkinek szükségletei szerint”), az állam elhalása.\n• Hatás: a munkásmozgalom, az I. Internacionálé, később a bolsevizmus ideológiája; a reformista szociáldemokrácia (Bernstein) vitája.\n• Fogalmak: szocializmus, kommunizmus, osztályharc, proletariátus, burzsoázia, magántulajdon, proletárdiktatúra.
+@IV-E-34
+essay|Szempontok a rövid esszéhez|• Keret: a Német Császárság (1871) alkotmányos monarchia: birodalmi gyűlés (Reichstag) általános férfi választójoggal, szövetségi tanács (Bundesrat), a császár és a neki felelős kancellár (Bismarck) erős hatalma.\n• A forrás alapján: a munkás legfőbb panasza az egzisztenciális bizonytalanság (munkanélküliség, betegség, öregség, munkaképtelenség).\n• Bismarck szociálpolitikája: kötelező betegségbiztosítás (1883), balesetbiztosítás (1884), öregségi és rokkantsági biztosítás (1889) – az állam, a munkáltatók és a munkások hozzájárulásával; a modern társadalombiztosítás kezdete.\n• Háttér, elgondolások: a szociáldemokrácia és a munkásmozgalom térnyerésének megfékezése („mézesmadzag és korbács” – szocialistaellenes törvény, 1878); a munkásság megnyerése az állam és a monarchia számára; a társadalmi béke és a gyors iparosodás biztosítása; a konzervatív, tekintélyelvű állam erősítése.\n• Fogalmak: szociálpolitika, társadalombiztosítás, munkáskérdés, kancellár, Reichstag.
