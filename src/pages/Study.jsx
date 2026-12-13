@@ -394,7 +394,24 @@ export function StudyChapter() {
         try {
           const st = await materialStructure(mid);
           secs = chapterSections(st, d.chapters || [], i);
-          if (!off) setFull({ secs });
+          let from = null;
+          // képes tanulólap (nincs saját PDF): a fejezethez kapcsolt tananyag-PDF pontos szövege
+          const links = d.chapters?.[i]?.pdf;
+          if (!secs.length && Array.isArray(links) && links.length) {
+            from = [];
+            for (const ln of links) {
+              const st2 = await materialStructure(ln.m);
+              if (!st2) continue;
+              const [{ data: dg2 }, { data: m2 }] = await Promise.all([
+                supabase.from('material_digests').select('data').eq('material_id', ln.m).maybeSingle(),
+                supabase.from('materials').select('title').eq('id', ln.m).maybeSingle(),
+              ]);
+              const chs = dg2?.data?.chapters || [];
+              const part = ln.idx != null ? chapterSections(st2, chs, ln.idx) : st2.secs.filter((x) => x.page >= ln.from && x.page <= (ln.to ?? ln.from));
+              if (part.length) { secs = secs.concat(part); from.push(`${m2?.title || 'Tananyag'}${ln.idx != null && chs[ln.idx] ? ` – ${chs[ln.idx].title}` : ''}`); }
+            }
+          }
+          if (!off) setFull({ secs, from });
           // nincs szöveges PDF (pl. illusztrált tanulólap): a fejezethez tartozó kép jelenjen meg
           // nincs PDF, de a tananyag szövegként van feltöltve (pl. általános iskolai anyagok): a fejezet része ebből
           if (!secs.length && m?.body && m.body.length > 200) {
@@ -414,7 +431,7 @@ export function StudyChapter() {
               let pick = best.length ? [best[0][1]] : [];
               if (!pick.length) { const pr = pageRange(d.chapters?.[i]?.pages); if (pr && imgs.length >= (d.chapters || []).length && imgs[pr[0] - 1]) pick = [imgs[pr[0] - 1]]; }
               if (!pick.length && imgs.length <= 3) pick = imgs;
-              if (!off) setFull({ secs, images: pick.map((f) => ({ url: fileUrl(f.path), name: f.name })) });
+              if (!off) setFull({ secs, from, images: pick.map((f) => ({ url: fileUrl(f.path), name: f.name })) });
             }
           }
         } catch (e) { if (!off) setFull({ error: `A PDF szövegét nem sikerült kinyerni: ${e.message}` }); }
@@ -470,7 +487,7 @@ export function StudyChapter() {
           </div>
           <FullscreenBox className="panel study-panel">
             {!ch && tab !== 'teljes' && <div className="study-loading"><span className="spinner" /> A Mentor még dolgozik ezen a részen – addig olvasd a „📖 Teljes tananyag” fület!</div>}
-            {tab === 'teljes' && <FullText secs={full.secs} images={full.images} body={full.body} loading={full.loading} error={full.error} />}
+            {tab === 'teljes' && <FullText secs={full.secs} from={full.from} images={full.images} body={full.body} loading={full.loading} error={full.error} />}
             {ch && tab === 'vazlat' && <Timeline periods={periodsOf(ch, meta)} />}
             {ch && tab === 'vazlat' && (
               <div className="study-outline">
