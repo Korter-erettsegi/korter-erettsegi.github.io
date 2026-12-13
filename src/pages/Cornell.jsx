@@ -11,12 +11,20 @@ const firstSentence = (s) => { const t = strip(s); const m = t.match(/^(.{20,220
 export function buildCornell(ch, meta) {
   const rows = [];
   const checks = (ch.steps || []).flatMap((s) => (s.check || []).map((q) => q.q)).filter(Boolean);
-  let qi = 0;
+  const used = new Set();
+  const words = (t) => new Set(strip(t).toLowerCase().split(/[^a-záéíóöőúüű0-9]+/).filter((w) => w.length > 4).map((w) => w.slice(0, 6)));
+  // a sorhoz illő ellenőrző kérdés (közös kulcsszó alapján); ha nincs ilyen, felidéző feladat
+  const qFor = (text) => {
+    const W = words(text); let best = -1; let score = 0;
+    checks.forEach((q, k) => { if (used.has(k)) return; let n = 0; words(q).forEach((w) => { if (W.has(w)) n += 1; }); if (n > score) { score = n; best = k; } });
+    if (best >= 0) { used.add(best); return checks[best]; }
+    return 'Mondd el a lényegét 2–3 mondatban!';
+  };
   // 1. a vázlat fő pontjai: bal oldalon a cím + egy felidéző kérdés, jobb oldalon a vázlatpontok
   for (const o of ch.outline || []) {
     const pts = (o.points || []).map(strip).filter(Boolean);
     if (!pts.length) continue;
-    rows.push({ cue: strip(o.h), q: checks[qi++] || '', notes: pts });
+    rows.push({ cue: strip(o.h), q: qFor(`${o.h} ${pts.join(' ')}`), notes: pts });
   }
   // ha nincs vázlat, a lépésekből
   if (!rows.length) for (const s of ch.steps || []) rows.push({ cue: strip(s.title), q: (s.check || [])[0]?.q || '', notes: [firstSentence(s.text)] });
