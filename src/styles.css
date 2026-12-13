@@ -2227,3 +2227,15 @@ mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; bor
 .fulltext b { font-weight: 700; color: var(--fg); }
 .fulltext i { font-style: italic; }
 .fulltext .ft-bullet { padding-left: 1.4em; text-indent: -1.1em; }
+
+/* ---------- Történelmi atlasz térképei az alfejezetnél ---------- */
+.atlas-maps { margin: 12px 0 16px; }
+.atlas-maps h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.atlas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.atlas-card { display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: var(--fg); cursor: zoom-in; }
+.atlas-card img { width: 100%; height: 170px; object-fit: cover; object-position: top; border-radius: 6px; }
+.atlas-t { display: block; font-size: .85rem; line-height: 1.3; }
+.atlas-view { position: fixed; inset: 0; z-index: 3000; background: rgba(0,0,0,.85); overflow: auto; display: flex; flex-direction: column; align-items: center; padding: 10px; }
+.atlas-view img { max-width: min(1600px, 100%); height: auto; background: #fff; }
+.atlas-view-bar { position: sticky; top: 0; width: 100%; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; color: #fff; padding: 6px 4px 10px; font-size: .9rem; }
+.atlas-view-bar a { color: #ffd98a; }
