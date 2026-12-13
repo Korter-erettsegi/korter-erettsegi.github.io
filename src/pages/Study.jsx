@@ -426,6 +426,10 @@ export function StudyChapter() {
           // tankönyvi fejezet: a hozzá kapcsolt illusztrált tanulólap (ha van) lenyitható képként
           let sheet = [];
           if (secs.length && !from) {
+            // saját tankönyvi PDF: a fejléc linkje a PDF-et nyitja meg a fejezet első oldalán
+            const { data: ownF } = await supabase.from('material_files').select('path,name,mime').eq('material_id', mid).order('sort');
+            const ownPdf = (ownF || []).find((f) => /pdf/i.test(f.mime || '') || /\.pdf$/i.test(f.name || ''));
+            if (ownPdf) pdfLinks.push({ label: d.chapters?.[i]?.title || m?.title || 'Tananyag', url: `${fileUrl(ownPdf.path)}#page=${secs[0]?.page || 1}` });
             const { data: sh } = await supabase.from('material_digests').select('material_id,data').contains('data', { chapters: [{ pdf: [{ m: mid, idx: i }] }] });
             for (const row of sh || []) {
               const ch2 = (row.data?.chapters || []).find((c) => (c.pdf || []).some((l) => l.m === mid && l.idx === i));
@@ -495,9 +499,7 @@ export function StudyChapter() {
       <EraDesk era={era}>
       <p className="row space wrap"><Link to="/tanulas">← Idővonal</Link>{full.pdfLinks?.length
         ? <span className="small">{full.pdfLinks.map((l) => <a key={l.url} href={l.url} target="_blank" rel="noreferrer" style={{ marginLeft: 12 }}>📄 PDF: {l.label}</a>)}</span>
-        : full.images?.length
-          ? <a className="small" href={full.images[0].url} target="_blank" rel="noreferrer">🖼️ A tanulólap megnyitása</a>
-          : mat && !full.loading && full.secs?.length > 0 && <Link to={`/tananyagok/${mid}`} className="small">📄 Az eredeti PDF megnyitása</Link>}</p>
+        : mat && !full.loading && full.secs?.length > 0 && <Link to={`/tananyagok/${mid}`} className="small">📄 Az eredeti PDF megnyitása</Link>}</p>
       <p className="emp-kicker">{mat?.title}</p>
       <h1>{meta ? `${i + 1}. ${meta.title}` : 'Fejezet'}</h1>
       {meta && <p className="muted">{yearLabel(meta.from)} – {yearLabel(meta.to)} · {meta.summary}</p>}
