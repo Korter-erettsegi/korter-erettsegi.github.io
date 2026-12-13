@@ -64,12 +64,13 @@ async function whoIs(req: Request, body: any): Promise<{ kind: 'teacher' | 'stud
 }
 
 // ---------- Gemini ----------
-async function gemini(system: string, contents: any[], opts: { json?: any; temperature?: number; maxTokens?: number } = {}) {
+async function gemini(system: string, contents: any[], opts: { json?: any; temperature?: number; maxTokens?: number; prefer?: string[]; search?: boolean; meta?: any } = {}) {
   if (!GEMINI_KEY) throw new Error('A GEMINI_API_KEY nincs beállítva a Supabase titkos beállításai között.');
   let data: any = {};
   let lastErr = '';
   let busy = false;
-  outer: for (const model of MODELS) {
+  const models = [...(opts.prefer || []), ...MODELS].filter((m, i, a) => m && a.indexOf(m) === i);
+  outer: for (const model of models) {
     // túlterhelésnél (503, „high demand”) ugyanazt a modellt még kétszer, növekvő várakozással próbálja, utána a következő modellt
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
@@ -78,6 +79,7 @@ async function gemini(system: string, contents: any[], opts: { json?: any; tempe
         body: JSON.stringify({
           system_instruction: { parts: [{ text: system }] },
           contents,
+          ...(opts.search ? { tools: [{ google_search: {} }] } : {}),
           generationConfig: {
             temperature: opts.temperature ?? 0.4,
             maxOutputTokens: Math.max(opts.maxTokens ?? 1200, 2048),
@@ -105,6 +107,7 @@ async function gemini(system: string, contents: any[], opts: { json?: any; tempe
   if (!data) throw new Error(busy ? 'Az MI (Google Gemini) most nagyon túlterhelt. Várj 1–2 percet, és próbáld újra – a már elkészült részek megmaradnak.' : `MI-hiba: ${lastErr}`);
   const text = (data?.candidates?.[0]?.content?.parts || []).map((p: any) => p.text || '').join('');
   if (!text) throw new Error('Az MI nem adott választ. Fogalmazd meg másképp a kérdést.');
+  if (opts.meta) opts.meta.grounding = data?.candidates?.[0]?.groundingMetadata || null;
   return text;
 }
 
@@ -609,7 +612,9 @@ A megadott (tanár által feltöltött) dokumentumból dolgozd fel EZT a tételt
     sections: (out.sections || []).filter((x: any) => x?.title).map((x: any) => ({ title: String(x.title), minutes: Math.max(0.5, Math.min(5, Number(x.minutes) || 2)), keywords: (x.keywords || []).slice(0, 8).map(String), text: String(x.text || ''), part: String(x.part || 'A').toUpperCase().startsWith('B') ? 'B' : 'A' })),
     concepts: out.concepts || [], dates: out.dates || [], people: out.people || [], places: out.places || [], sources: out.sources || [], tips: (out.tips || []).map(String),
   };
-  const row = { idx: Number(body.idx) || 0, title: out.title || title, theme: out.theme || body.theme || null, level, data, material_id: body.material_id, updated_at: new Date().toISOString() };
+  const row: any = { idx: Number(body.idx) || 0, title: out.title || title, theme: out.theme || body.theme || null, level, data, material_id: body.material_id, updated_at: new Date().toISOString() };
+  if (body.subject === 'tortenelem' || body.subject === 'foldrajz') row.subject = body.subject;
+  else if (mp.meta?.subject) row.subject = mp.meta.subject;
   if (body.topic_id) {
     const { data: up, error } = await admin.from('oral_topics').update(row).eq('id', body.topic_id).select('id').single();
     if (error) throw new Error(error.message);
@@ -618,6 +623,104 @@ A megadott (tanár által feltöltött) dokumentumból dolgozd fel EZT a tételt
   const { data: ins, error } = await admin.from('oral_topics').insert(row).select('id').single();
   if (error) throw new Error(error.message);
   return { id: ins.id, ...row };
+}
+
+
+// ---------- Szóbeli tétel teljes kidolgozása: kutatás (webes ellenőrzés) + 12 perces felelet + jegyzetek ----------
+const ORAL_FULL_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    sections: { type: 'ARRAY', items: { type: 'OBJECT', properties: {
+      title: { type: 'STRING' }, minutes: { type: 'NUMBER' }, part: { type: 'STRING' }, keywords: { type: 'ARRAY', items: { type: 'STRING' } },
+      covers: { type: 'ARRAY', items: { type: 'INTEGER' } }, text: { type: 'STRING' },
+    }, required: ['title', 'minutes', 'keywords', 'covers', 'text'] } },
+    outline: CHAPTER_SCHEMA.properties.outline,
+    periods: CHAPTER_SCHEMA.properties.periods,
+    mindmap: CHAPTER_SCHEMA.properties.mindmap,
+    cornell: CHAPTER_SCHEMA.properties.cornell,
+    concepts: NX, dates: NX, people: NX, places: NX,
+    factcheck: { type: 'ARRAY', items: { type: 'OBJECT', properties: { claim: { type: 'STRING' }, ok: { type: 'BOOLEAN' }, note: { type: 'STRING' } }, required: ['claim', 'ok', 'note'] } },
+  },
+  required: ['sections', 'outline', 'periods', 'mindmap', 'cornell', 'concepts', 'dates', 'people', 'places', 'factcheck'],
+};
+
+const TRUSTED = 'Előnyben részesítendő források: egyetemi és akadémiai kiadványok, szakkönyvek, tankönyvek (OH/OFI, Mozaik, Nemzeti Tankönyvkiadó), szakfolyóiratok (Századok, Történelmi Szemle, Rubicon, BBC History magyar kiadás, Magyar Tudomány, Földrajzi Közlemények, Földrajzi Értesítő, Természet Világa), közgyűjtemények és adatbázisok (Arcanum, MEK, Nemzeti Örökség Intézete, KSH, Eurostat, NASA, USGS, ENSZ, Világbank), az Oktatási Hivatal érettségi anyagai. Kerüld a fórumokat, közösségi oldalakat, iskolai házi jegyzetoldalakat, és a Wikipédiát ne használd egyedüli forrásként.';
+
+async function oralResearch(body: any) {
+  const { data: t } = await admin.from('oral_topics').select('*').eq('id', String(body.topic_id || '')).maybeSingle();
+  if (!t) throw new Error('Nincs ilyen tétel.');
+  const d = t.data || {};
+  const geo = t.subject === 'foldrajz';
+  const system = `${geo ? 'Földrajz' : 'Történelem'}tanár és szakmai lektor vagy. Egy szóbeli érettségi tétel kidolgozását készíted elő: ellenőrizd a tényeket és gyűjtsd össze, ami a 12 perces feleléshez kell.
+Használd a Google-keresést, és csak megbízható, valós forrásokra támaszkodj. ${TRUSTED}
+Írj magyarul, tömör jegyzetet ezekkel a részekkel:
+## Ellenőrzött tények – a szempontok sorrendjében, pontos évszámokkal, nevekkel, adatokkal${geo ? ' (adatoknál az évszám és a forrás, pl. KSH 2023)' : ''}.
+## Javítandó a meglévő kidolgozásban – minden téves, pontatlan vagy értelmetlen állítás és a helyes változat.
+## Magyarázatok – amit egy diák nehezen ért, egyszerűen elmagyarázva.
+## Bővítés a 12 perchez – fontos tartalom, ami a szempontokhoz kell, de a meglévő kidolgozásból hiányzik.`;
+  const ref = `TÉTEL: ${t.title}\nFeladat: ${d.task || ''}\nSzempontok (a felelet-értékelő ezeket nézi):\n${(d.points || []).map((p: string, i: number) => `${i + 1}. ${p}`).join('\n')}\n\nMEGLÉVŐ KIDOLGOZÁS:\n${(d.sections || []).map((x: any) => `### ${x.title}\n${x.text}`).join('\n\n').slice(0, 20000)}`;
+  const meta: any = {};
+  const notes = await gemini(system, [{ role: 'user', parts: [{ text: ref }] }], { temperature: 0.2, maxTokens: 8000, search: true, meta, prefer: ['gemini-3.5-flash', 'gemini-flash-latest'] });
+  const chunks = meta.grounding?.groundingChunks || [];
+  const sources = chunks.map((c: any) => ({ title: String(c?.web?.title || c?.web?.domain || ''), uri: String(c?.web?.uri || '') })).filter((x: any) => x.uri).slice(0, 25);
+  const queries = (meta.grounding?.webSearchQueries || []).slice(0, 12);
+  const research = { notes: notes.slice(0, 30000), sources, queries, at: new Date().toISOString() };
+  const { error } = await admin.from('oral_topics').update({ data: { ...d, research }, updated_at: new Date().toISOString() }).eq('id', t.id);
+  if (error) throw new Error(error.message);
+  return { ok: true, sources: sources.length };
+}
+
+async function oralFull(body: any) {
+  const { data: t } = await admin.from('oral_topics').select('*').eq('id', String(body.topic_id || '')).maybeSingle();
+  if (!t) throw new Error('Nincs ilyen tétel.');
+  const d = t.data || {};
+  const geo = t.subject === 'foldrajz';
+  let docText = '';
+  if (t.material_id) { try { docText = (await materialParts(t.material_id)).text.slice(0, 25000); } catch { /* nincs forrásdokumentum */ } }
+  const points = (d.points || []).map((p: string, i: number) => `${i + 1}. ${p}`).join('\n');
+  const system = `${geo ? 'Földrajz' : 'Történelem'}tanár vagy, ${t.level === 'emelt' ? 'emelt' : 'közép'}szintű szóbeli érettségire készítesz fel. Elkészíted a tétel MINTAFELELETÉT és a hozzá tartozó tanulási jegyzeteket.
+ALAPELVEK:
+- A prioritás a meglévő kidolgozás és a felelet-értékelő SZEMPONTJAI: a felelet minden szempontot fejtsen ki részletesen, a szempontok sorrendjében.
+- Csak ellenőrzött tényt írj: a KUTATÁSI JEGYZET ellenőrzött tényeit és javításait kötelező átvenni; ami a jegyzet szerint téves, azt ne írd le. Ha valami bizonytalan, hagyd ki.
+- Használd a tétel forrásdokumentumát és forrásait (kép, térkép, szöveg, ábra) is: a feleletben mondd ki, hogyan használod a forrást.
+FELADAT:
+- sections: a 12 perces, élőszóban elmondható felelet, 6–9 szakaszban, egyes szám első személyben, választékos, de diák által elmondható nyelven.
+  Bevezetés (kb. 1 perc: a téma elhelyezése térben és időben) → a szempontok kifejtése (szakaszonként 1–2 szempont) → a forrás(ok) bevonása → Összegzés (kb. 1 perc, értékelés, összefüggés).
+  minutes: a szakasz becsült ideje, ÖSSZESEN 12 perc (beszédtempó kb. 120 szó/perc: a teljes szöveg 1350–1600 szó). text: a szakasz teljes, kimondható szövege.
+  covers: mely szempontokat fejti ki a szakasz (a szempontok sorszáma 1-től). keywords: 3–6 kulcsszó. part: ${geo ? '„A” vagy „B” (a tétel két része; előbb az A, utána a B)' : 'üresen hagyható'}.
+- outline: a felelet vázlata (címek + tömör pontok), periods: időszalag (korszak, szakaszok, ${geo ? 'fontos adatok évei' : 'uralkodók/kormányok'}, események; Kr. e. negatív)${geo ? ' – ha a témának nincs időbelisége, lehet üres' : ''}.
+- mindmap: gondolattérkép (center: a tétel témája${geo ? '' : ' a pontos időhatárokkal'}; 4–6 ág időrendben vagy logikai sorrendben, cat: politika | gazdasag | tarsadalom | konfliktus | kultura | allam; elemek: when, rövid t, icon emoji, x, who, why, result, key) és links (ok–okozat, rel).
+- cornell: részletes Cornell-jegyzet (sorok: cue + 2–3 kérdés + 5–12 részletes pont; summary 3–5 mondat).
+- concepts, dates, people, places: n + x (rövid magyarázat).
+- factcheck: 8–15 kulcsállítás a feleletből (évszám, adat, név) és hogy a kutatás alátámasztja-e (ok), note: honnan / mit kellett javítani.`;
+  const ctx = `TÉTEL: ${t.title}\nFeladat: ${d.task || ''}\nSZEMPONTOK (a felelet-értékelő ezeket kéri számon):\n${points}\n\nMEGLÉVŐ KIDOLGOZÁS:\n${(d.sections || []).map((x: any) => `### ${x.title}\n${x.text}`).join('\n\n').slice(0, 15000)}\n\nA TÉTEL FORRÁSAI:\n${(d.sources || []).map((x: any) => `- ${x.title}: ${x.use}`).join('\n')}\n\nKUTATÁSI JEGYZET (webes ellenőrzés):\n${d.research?.notes || '(nincs – csak biztos tankönyvi tudást használj)'}\n\nA TÉTEL FORRÁSDOKUMENTUMA:\n${docText || '(nincs)'}`;
+  const out = parseLoose(await gemini(system, [{ role: 'user', parts: [{ text: ctx }] }], { json: ORAL_FULL_SCHEMA, temperature: 0.3, maxTokens: 30000, prefer: ['gemini-3.5-flash', 'gemini-flash-latest'] }));
+  const sections = (out.sections || []).filter((x: any) => x?.text).map((x: any) => ({
+    title: String(x.title), minutes: Math.max(0.5, Math.min(4, Number(x.minutes) || 1.5)), part: String(x.part || '').toUpperCase().slice(0, 1),
+    keywords: (x.keywords || []).slice(0, 8).map(String), covers: (x.covers || []).map(Number).filter((n: number) => n > 0), text: String(x.text),
+  }));
+  if (sections.length < 4) throw new Error('A kidolgozás hiányos lett, próbáld újra.');
+  const words = sections.reduce((n: number, x: any) => n + x.text.split(/\s+/).length, 0);
+  const full = {
+    outline: (out.outline || []).filter((x: any) => x?.h),
+    periods: (out.periods || []).filter((p: any) => p?.label && Number.isFinite(Number(p.from))).map((p: any) => ({ label: String(p.label), from: Number(p.from), to: Number(p.to ?? p.from), kind: ['korszak', 'szakasz', 'kormany', 'esemeny'].includes(p.kind) ? p.kind : 'esemeny', x: String(p.x || '') })).sort((a: any, b: any) => a.from - b.from || b.to - a.to),
+    mindmap: out.mindmap?.branches?.length ? out.mindmap : null,
+    cornell: out.cornell?.rows?.length ? out.cornell : null,
+    factcheck: (out.factcheck || []).map((f: any) => ({ claim: String(f.claim), ok: !!f.ok, note: String(f.note || '') })),
+    words, at: new Date().toISOString(), v: 1,
+  };
+  const data = {
+    ...d,
+    sections_old: d.sections_old || d.sections,
+    sections,
+    concepts: out.concepts?.length ? out.concepts : d.concepts, dates: out.dates?.length ? out.dates : d.dates,
+    people: out.people?.length ? out.people : d.people, places: out.places?.length ? out.places : d.places,
+    full,
+    audio: undefined,
+  };
+  const { error } = await admin.from('oral_topics').update({ data, updated_at: new Date().toISOString() }).eq('id', t.id);
+  if (error) throw new Error(error.message);
+  return { ok: true, words, sections: sections.length };
 }
 
 const ORAL_CHECK_SCHEMA = {
@@ -897,6 +1000,8 @@ Deno.serve(async (req) => {
     if (body.action === 'oral_list') { if (who.kind !== 'teacher') return fail('Csak tanár.', 403); return json(await oralList(body)); }
     if (body.action === 'oral_topic') { if (who.kind !== 'teacher') return fail('Csak tanár.', 403); return json(await oralTopic(body)); }
     if (body.action === 'oral_check') return json(await oralCheck(body, who));
+    if (body.action === 'oral_research') { if (who.kind !== 'teacher') return fail('Csak tanár.', 403); return json(await oralResearch(body)); }
+    if (body.action === 'oral_full') { if (who.kind !== 'teacher') return fail('Csak tanár.', 403); return json(await oralFull(body)); }
     if (body.action === 'digest') { if (body.force && who.kind !== 'teacher') return fail('Csak tanár dolgoztathatja fel újra.', 403); return json(await digest(body)); }
     if (body.action === 'chapter') { if (body.force && who.kind !== 'teacher') return fail('Csak tanár dolgoztathatja fel újra.', 403); return json(await chapter(body)); }
     return fail('Ismeretlen művelet.');

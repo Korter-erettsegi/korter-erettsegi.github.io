@@ -2206,3 +2206,15 @@ mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; bor
 .study-panel.fs-on .mm2-center { width: 270px; height: 270px; font-size: 1.3rem; }
 .study-panel.fs-on .mm2-it { font-size: 1rem; }
 .study-panel > .fs-btn { float: right; margin: -4px -4px 6px 8px; }
+
+/* szóbeli: teljes kidolgozás */
+.oral-covers { display: flex; flex-wrap: wrap; gap: 4px 6px; font-size: .8rem; margin: 4px 0 8px; color: var(--ok); }
+.oral-covers span { background: var(--ok-bg); border-radius: 999px; padding: 1px 8px; }
+.oral-batch { border: 2px dashed #C9A34E; border-radius: 12px; padding: 10px 14px; margin: 10px 0 18px; }
+.oral-batch-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.oral-batch-list .ob { font-size: .8rem; border: 1px solid var(--border); border-radius: 999px; padding: 2px 8px; }
+.oral-batch-list .ob.ok { background: var(--ok-bg); border-color: var(--ok); }
+.oral-batch-list button.link { border: 0; background: none; cursor: pointer; color: var(--primary); }
+.oral-log { max-height: 220px; overflow: auto; background: var(--soft); border-radius: 8px; padding: 8px; font-size: .8rem; white-space: pre-wrap; }
+.fc-list { list-style: none; padding: 0; display: grid; gap: 4px; } .fc-list li { padding: 6px 10px; border-radius: 8px; background: var(--ok-bg); } .fc-list li.fix { background: var(--bad-bg); }
+.fc-src { line-height: 1.6; } .fc-notes { white-space: pre-wrap; font: inherit; font-size: .85rem; background: var(--soft); padding: 10px; border-radius: 8px; }
