@@ -9,6 +9,7 @@ if (typeof window !== 'undefined') {
 const standalone = () => window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
 // Alkalmazásba épített böngésző (Messenger, Facebook, Instagram, TikTok stb.): ezekből nem lehet telepíteni
 const inApp = () => /FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|MicroMessenger|TikTok|musical_ly|Snapchat|; wv\)/i.test(navigator.userAgent);
+const isBrave = () => !!navigator.brave;
 const isAndroid = () => /android/i.test(navigator.userAgent);
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
@@ -37,16 +38,16 @@ export default function InstallButton({ className = 'btn' }) {
             <div className="rp-head"><h2>📲 KorTér telepítése</h2><button className="icon-btn" onClick={() => setHelp(false)} aria-label="Bezárás">✕</button></div>
             {inApp() ? (
               <>
-                <p className="install-warn">⚠️ Most a <b>Messenger</b> (vagy más alkalmazás) <b>beépített böngészőjében</b> vagy – innen nem lehet telepíteni. Előbb nyisd meg az oldalt a {isIOS() ? <b>Safariban</b> : <b>Chrome-ban</b>}:</p>
+                <p className="install-warn">⚠️ Most a <b>Messenger</b> (vagy más alkalmazás) <b>beépített böngészőjében</b> vagy – innen nem lehet telepíteni. Előbb nyisd meg az oldalt {isIOS() ? <>a <b>Safariban</b></> : <>a saját böngésződben (<b>Chrome, Brave, Edge, Samsung Internet</b>)</>}:</p>
                 <ol>
                   <li>Koppints a jobb felső <b>⋯</b> (vagy ⋮) menüre → <b>{isIOS() ? 'Megnyitás Safariban' : 'Megnyitás böngészőben / Megnyitás Chrome-ban'}</b>.</li>
                   <li>A megnyílt böngészőben koppints újra a <b>📲 Telepítés</b> gombra{isIOS() ? ', majd: Megosztás → Hozzáadás a Főképernyőhöz' : ''}.</li>
                 </ol>
                 <div className="row gap wrap">
-                  {isAndroid() && <a className="btn btn-primary" href={`intent://${location.host}${location.pathname}${location.hash}#Intent;scheme=https;package=com.android.chrome;end`}>🌐 Megnyitás Chrome-ban</a>}
+                  {isAndroid() && <a className="btn btn-primary" href={`intent://${location.host}${location.pathname}${location.hash}#Intent;scheme=https;end`}>🌐 Megnyitás böngészőben</a>}
                   <button className="btn" onClick={() => { navigator.clipboard?.writeText(location.href).then(() => setCopied(true), () => {}); }}>{copied ? '✓ Link kimásolva' : '🔗 Link másolása'}</button>
                 </div>
-                {copied && <p className="small muted">Illeszd be a linket a {isIOS() ? 'Safari' : 'Chrome'} címsorába.</p>}
+                {copied && <p className="small muted">Illeszd be a linket a böngésződ címsorába.</p>}
               </>
             ) : isIOS() ? (
               <ol>
@@ -56,7 +57,9 @@ export default function InstallButton({ className = 'btn' }) {
               </ol>
             ) : (
               <ol>
-                <li><b>Android (Chrome):</b> jobb felső ⋮ menü → <b>Alkalmazás telepítése</b> / <b>Hozzáadás a kezdőképernyőhöz</b>.</li>
+                {isBrave() && isAndroid() && <li className="install-warn"><b>Brave (Android):</b> ⋮ menü (jobb felül vagy jobb alul) → <b>Hozzáadás a kezdőképernyőhöz</b> → <b>Telepítés</b>. Ha nem jelenik meg, kapcsold ki erre az oldalra a Brave Shields pajzsot (oroszlán ikon a címsorban), és töltsd újra.</li>}
+                <li><b>Android (Chrome, Brave, Edge):</b> ⋮ menü → <b>Alkalmazás telepítése</b> / <b>Hozzáadás a kezdőképernyőhöz</b>.</li>
+                <li><b>Samsung Internet:</b> ≡ menü → <b>Oldal hozzáadása</b> → <b>Kezdőképernyő</b>.</li>
                 <li><b>Számítógép (Chrome, Edge):</b> a címsor jobb oldalán a <b>telepítés ikon</b> (monitor nyíllal), vagy ⋮ menü → <b>KorTér telepítése</b>.</li>
                 <li>Mac Safari: <b>Fájl → Hozzáadás a Dockhoz</b>.</li>
               </ol>
