@@ -67,7 +67,7 @@ export default function MaterialDetail() {
     ]);
     // a korszakháttérhez: a feldolgozott tananyag időszaka
     const { data: dgr } = await supabase.from('material_digests').select('data').eq('material_id', id).maybeSingle();
-    if (m) m.dg = dgr?.data ? { from: dgr.data.from, to: dgr.data.to } : null;
+    if (m) m.dg = dgr?.data ? { from: dgr.data.from, to: dgr.data.to, geo: dgr.data.geo, chapters: dgr.data.chapters || [] } : null;
     if (error) throw error;
     if (e2) throw e2;
     return m ? { ...m, files: files || [] } : null;
@@ -107,6 +107,23 @@ export default function MaterialDetail() {
         <article className="prose">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.body}</ReactMarkdown>
         </article>
+      )}
+      {m.dg?.chapters?.some((c) => c.subs?.length) && (
+        <section className="md-lessons">
+          <h2>{m.dg.geo ? 'Leckék témakörönként' : 'Fejezetek és alfejezetek'}</h2>
+          {m.dg.chapters.map((c, i) => (
+            <div key={i} className="md-lesson-group">
+              <h3>{c.title}</h3>
+              <ul>
+                {(c.subs?.length ? c.subs : [null]).map((s, j) => (
+                  <li key={j}>
+                    <Link to={s ? `/tanulas/${m.id}/${i}?al=${j}` : `/tanulas/${m.id}/${i}`}>{s ? (s.label || `${s.num} ${s.title}`) : c.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
       )}
       <MaterialFigures material={m} />
       {m.files.length > 0 && (

@@ -2257,3 +2257,7 @@ mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; bor
 .gl-item { display: block; padding: 6px 8px; border-radius: 8px; font-size: .86rem; line-height: 1.25; color: #fff; text-decoration: none; }
 .gl-termeszet .gl-item { background: #2a9d8f; } .gl-tarsadalom .gl-item { background: #c8553d; } .gl-gazdasag .gl-item { background: #3d5a80; }
 .gl-item:hover { filter: brightness(1.1); } .gl-item.done { opacity: .75; } .gl-item.extra { font-style: italic; }
+.md-lessons h3{margin:1.1rem 0 .35rem;font-size:1.05rem}
+.md-lessons ul{margin:0;padding-left:1.2rem;columns:2;column-gap:2rem}
+.md-lessons li{break-inside:avoid;margin:.15rem 0}
+@media (max-width:640px){.md-lessons ul{columns:1}}
