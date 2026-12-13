@@ -26,6 +26,12 @@ export default function FullText({ secs, from, images, body, loading, error }) {
           <button className={view === 'szoveg' ? 'on' : ''} onClick={() => setView('szoveg')}>¶ Folyó szöveg</button>
         </div>
       </div>
+      {images?.length ? (
+        <details className="ft-sheet" open={false}>
+          <summary>🖼️ Az illusztrált tanulólap megnyitása</summary>
+          {images.map((im) => <a key={im.url} href={im.url} target="_blank" rel="noreferrer"><img src={im.url} alt={im.name} style={{ width: '100%', height: 'auto', borderRadius: 8, display: 'block', margin: '8px 0' }} /></a>)}
+        </details>
+      ) : null}
       {secs.map((s, k) => (
         <section key={k} className={`ft-sec lvl${s.level || 2}`}>
           {s.h && <h3>{s.h}</h3>}

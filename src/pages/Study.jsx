@@ -420,7 +420,7 @@ export function StudyChapter() {
             const part = parts.find((x) => normalize(x.split('\n')[0]).includes(want));
             if (!off) setFull({ secs, body: part || (d.chapters?.length === 1 ? m.body : '') });
           }
-          if (!secs.length && !(m?.body && m.body.length > 200)) {
+          if ((!secs.length || from?.length) && !(m?.body && m.body.length > 200)) {
             const { data: fl } = await supabase.from('material_files').select('path,name,mime,sort').eq('material_id', mid).order('sort');
             const imgs = (fl || []).filter((f) => /^image\//.test(f.mime || '') || /\.(jpe?g|png|webp|gif)$/i.test(f.name || ''));
             if (imgs.length) {
