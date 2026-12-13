@@ -498,7 +498,13 @@ async function chapter(body: any) {
   // újragenerálás, ha most van pontos PDF-szöveg, de a meglévő feldolgozás nélküle készült (pl. kapcsolt PDF, javított fejezetkivágás)
   if (have && !body.force && (full.length < 400 || (have.data?.v === 2 && have.data?.fromPdfText))) return have.data;
   const dg = await digest({ material_id: id });
-  const ch = dg.chapters?.[idx];
+  // alfejezet (a tankönyv x.y.z pontja): idx = 1000 + fejezet*50 + alfejezet
+  let ch = dg.chapters?.[idx];
+  if (idx >= 1000) {
+    const parent = dg.chapters?.[Math.floor((idx - 1000) / 50)];
+    const sub = parent?.subs?.[(idx - 1000) % 50];
+    ch = sub ? { ...parent, title: sub.label, from: sub.from, to: sub.to, pages: `${sub.p0}–${sub.p1}`, scope: sub.scope } : undefined;
+  }
   if (!ch) throw new Error('Nincs ilyen fejezet.');
   const mp = await materialParts(id);
   // általános iskolai (5–8. évfolyamos) tananyag: a korosztálynak szóló, egyszerűbb feldolgozás

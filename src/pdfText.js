@@ -178,6 +178,21 @@ export function chapterSections(struct, chapters, idx) {
   return chapters?.length === 1 ? secs : [];
 }
 
+// egy alfejezet (x.y.z) kivágása a fejezet szakaszaiból: a saját számától a következő alfejezet számáig;
+// ha a cím nem található, a tankönyvi oldalak szerint
+export function subSections(chSecs, subs, k) {
+  if (!chSecs?.length || !subs?.[k]) return [];
+  const first = (n) => String(n || '').split(/[-–]/)[0].replace(/\.$/, '');
+  const start = chSecs.findIndex((s) => numOf(s.h) === first(subs[k].num));
+  if (start < 0) return chSecs.filter((s) => s.page >= subs[k].p0 && s.page <= subs[k].p1);
+  let end = chSecs.length;
+  for (let j = k + 1; j < subs.length; j += 1) {
+    const e = chSecs.findIndex((s, x) => x > start && numOf(s.h) === first(subs[j].num));
+    if (e > 0) { end = e; break; }
+  }
+  return chSecs.slice(start, end);
+}
+
 // mondatokra bontás (rövidítések, évszámok, monogramok kímélésével)
 export function sentences(t) {
   const prot = String(t)
