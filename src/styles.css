@@ -2127,3 +2127,10 @@ mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; bor
 @media (max-width: 720px) { .mm { display: none; } .mm-list { display: block; } }
 @media print { .tl2, .mm-wrap { break-inside: avoid; } .mm { display: block !important; } .mm-list { display: none !important; } }
 .tl2-list { font-size: .82rem; margin: 4px 0 2px; line-height: 1.45; }
+
+/* vissza gomb minden oldalon */
+.back-btn { position: fixed; left: 14px; bottom: 68px; z-index: 55; max-width: min(420px, calc(100vw - 28px)); display: inline-flex; align-items: center; gap: 2px;
+  font: inherit; font-weight: 700; font-size: .9rem; padding: 7px 14px; border-radius: 999px; border: 2px solid #c9a35c; background: #2b1f14; color: #f6e7c8; cursor: pointer; box-shadow: 0 6px 18px rgb(0 0 0 / .28); }
+.back-btn span { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.back-btn:hover { background: #3b2a1b; }
+@media (max-width: 640px) { .back-btn span { display: none; } }

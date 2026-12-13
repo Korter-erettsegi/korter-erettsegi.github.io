@@ -370,12 +370,15 @@ export function StudyChapter() {
   const [mat, setMat] = useState(null);
   const [ch, setCh] = useState(null);
   const [err, setErr] = useState('');
-  const [tab, setTab] = useState('teljes');
+  // a választott fül a címben marad, így a forrásból visszalépve ugyanott folytatható a tanulás
+  const [sp2, setSp2] = useSearchParams();
+  const tab = TABS.some(([k]) => k === sp2.get('ful')) ? sp2.get('ful') : 'teljes';
+  const setTab = (k) => setSp2((p) => { const n = new URLSearchParams(p); if (k === 'teljes') n.delete('ful'); else n.set('ful', k); return n; }, { replace: true });
   const [full, setFull] = useState({ loading: true });
 
   useEffect(() => {
     let off = false;
-    setCh(null); setErr(''); setTab('teljes'); setFull({ loading: true });
+    setCh(null); setErr(''); setFull({ loading: true });
     (async () => {
       try {
         const { data: m } = await supabase.from('materials').select('id,title,subject,topic').eq('id', mid).single();

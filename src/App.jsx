@@ -6,6 +6,7 @@ import { getStudent, clearStudent, checkStudent } from './student.js';
 import { HeroProvider, HeroBadge, Toasts } from './hero.jsx';
 import Dock from './Dock.jsx';
 import RoomBackdrop from './RoomBackdrop.jsx';
+import BackButton from './BackButton.jsx';
 import { useFeatures } from './features.js';
 import Landing from './pages/Landing.jsx';
 import { supabase, hasBackend } from './supabase.js';
@@ -302,6 +303,7 @@ export default function App() {
       <HeroProvider>
       <ScrollTop />
       <RoomBackdrop />
+      <BackButton />
       <Header />
       <main>
         <Suspense fallback={<div className="container page"><p className="muted">Betöltés…</p></div>}>
