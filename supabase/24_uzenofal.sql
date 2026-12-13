@@ -4,3 +4,4 @@
 -- Tanár-függvények (is_teacher()): chat_t_overview, chat_t_class, chat_t_send, chat_t_announce, chat_t_announces, chat_t_delete.
 -- Kikapcsolás osztályonként: feature_classes sor 'nincs_chat' (a 🏫 Osztályok oldalon).
 -- Korlátok: 1–1000 karakter, diák legfeljebb 3 mp-enként és 10 percenként 40 üzenet; a törlés csak elrejt (deleted_at).
+-- A tanári üzenetek feladója: „Központ” (_chat_teacher_name).

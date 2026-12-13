@@ -38,7 +38,7 @@ function Messages({ list, onDelete, canDelete, empty, classNames }) {
       {list.map((m) => (
         <div key={m.id} className={`chat-msg ${m.mine ? 'mine' : ''} ${m.teacher ? 'teacher' : ''} ${m.deleted ? 'deleted' : ''}`}>
           <div className="chat-meta">
-            {m.teacher && <span className="chat-seal" title="Tanár">🎓</span>}
+            {m.teacher && <span className="chat-seal" title="Központ">🎓</span>}
             <b>{m.mine ? 'Én' : m.author}</b>
             <span>{fmtTime(m.at)}</span>
             {classNames && m.kind === 'announce' && (
