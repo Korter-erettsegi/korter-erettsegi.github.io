@@ -30,9 +30,10 @@ async function loadAll() {
     supabase.from('material_digests').select('material_id,data'),
   ]);
   const dmap = Object.fromEntries((digs || []).map((d) => [d.material_id, d.data]));
-  // a szóbeli érettségi tételek NEM tananyagok: azok a Szóbeli fülön vannak
+  // a szóbeli érettségi tételek NEM tananyagok: azok a Szóbeli fülön vannak;
+  // az illusztrált tanulólapok sem külön témák: a tankönyvi fejezetben jelennek meg, amelyhez kapcsolva vannak
   // csak a fájllal (PDF, Word, kép) rendelkező, vagy már fejezetekre bontott (pl. általános iskolai) tananyagok
-  const list = (mats || []).filter((m) => ((m.material_files || []).length > 0 || dmap[m.id]) && m.folder !== 'Archív' && !isExamMat(m))
+  const list = (mats || []).filter((m) => ((m.material_files || []).length > 0 || dmap[m.id]) && m.folder !== 'Archív' && !isExamMat(m) && m.folder !== 'Illusztrált tanulólapok')
     .sort((a, b) => (parseInt(a.title, 10) || 99) - (parseInt(b.title, 10) || 99) || a.title.localeCompare(b.title, 'hu'));
   return list.map((m, i) => ({ ...m, color: MAT_COLORS[i % MAT_COLORS.length], digest: dmap[m.id] || null }));
 }
@@ -415,7 +416,22 @@ export function StudyChapter() {
               if (part.length) { secs = secs.concat(part); from.push(`${m2?.title || 'Tananyag'}${ln.idx != null && chs[ln.idx] ? ` – ${chs[ln.idx].title}` : ''}`); }
             }
           }
-          if (!off) setFull({ secs, from, pdfLinks });
+          // tankönyvi fejezet: a hozzá kapcsolt illusztrált tanulólap (ha van) lenyitható képként
+          let sheet = [];
+          if (secs.length && !from) {
+            const { data: sh } = await supabase.from('material_digests').select('material_id,data').contains('data', { chapters: [{ pdf: [{ m: mid, idx: i }] }] });
+            for (const row of sh || []) {
+              const ch2 = (row.data?.chapters || []).find((c) => (c.pdf || []).some((l) => l.m === mid && l.idx === i));
+              if (!ch2) continue;
+              const { data: fl2 } = await supabase.from('material_files').select('path,name,mime').eq('material_id', row.material_id).order('sort');
+              const words = (t) => normalize(String(t || '').replace(/\.[a-z0-9]+$/i, '')).replace(/[^a-z0-9]+/g, ' ').split(' ').filter((w) => w.length > 3);
+              const want = new Set(words(ch2.title));
+              const best = (fl2 || []).filter((f) => /^image\//.test(f.mime || '') || /\.(jpe?g|png|webp)$/i.test(f.name || ''))
+                .map((f) => [words(f.name.replace(/_/g, ' ')).filter((w) => want.has(w)).length, f]).sort((a, b) => b[0] - a[0])[0];
+              if (best && best[0] >= Math.min(2, want.size)) sheet.push({ url: fileUrl(best[1].path), name: ch2.title });
+            }
+          }
+          if (!off) setFull({ secs, from, pdfLinks, images: sheet.length ? sheet : undefined });
           // nincs szöveges PDF (pl. illusztrált tanulólap): a fejezethez tartozó kép jelenjen meg
           // nincs PDF, de a tananyag szövegként van feltöltve (pl. általános iskolai anyagok): a fejezet része ebből
           if (!secs.length && m?.body && m.body.length > 200) {
