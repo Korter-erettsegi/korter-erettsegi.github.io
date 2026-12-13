@@ -433,8 +433,15 @@ const CHAPTER_SCHEMA = {
     periods: { type: 'ARRAY', items: { type: 'OBJECT', properties: { label: { type: 'STRING' }, from: { type: 'INTEGER' }, to: { type: 'INTEGER' }, kind: { type: 'STRING' }, x: { type: 'STRING' } }, required: ['label', 'from', 'to', 'kind'] } },
     mindmap: { type: 'OBJECT', properties: {
       center: { type: 'STRING' },
-      branches: { type: 'ARRAY', items: { type: 'OBJECT', properties: { label: { type: 'STRING' }, when: { type: 'STRING' }, items: { type: 'ARRAY', items: { type: 'OBJECT', properties: { when: { type: 'STRING' }, t: { type: 'STRING' } }, required: ['t'] } } }, required: ['label', 'items'] } },
-    }, required: ['center', 'branches'] },
+      branches: { type: 'ARRAY', items: { type: 'OBJECT', properties: {
+        label: { type: 'STRING' }, when: { type: 'STRING' }, cat: { type: 'STRING' },
+        items: { type: 'ARRAY', items: { type: 'OBJECT', properties: {
+          when: { type: 'STRING' }, t: { type: 'STRING' }, icon: { type: 'STRING' }, x: { type: 'STRING' },
+          who: { type: 'STRING' }, why: { type: 'STRING' }, result: { type: 'STRING' }, key: { type: 'BOOLEAN' },
+        }, required: ['t', 'icon', 'x'] } },
+      }, required: ['label', 'cat', 'items'] } },
+      links: { type: 'ARRAY', items: { type: 'OBJECT', properties: { a: { type: 'STRING' }, b: { type: 'STRING' }, rel: { type: 'STRING' } }, required: ['a', 'b', 'rel'] } },
+    }, required: ['center', 'branches', 'links'] },
     cornell: { type: 'OBJECT', properties: {
       rows: { type: 'ARRAY', items: { type: 'OBJECT', properties: { cue: { type: 'STRING' }, q: { type: 'ARRAY', items: { type: 'STRING' } }, notes: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['cue', 'q', 'notes'] } },
       summary: { type: 'STRING' },
@@ -485,7 +492,7 @@ async function chapter(body: any) {
   const idx = Number(body.idx) || 0;
   const { data: have } = await admin.from('material_chapters').select('data').eq('material_id', id).eq('idx', idx).maybeSingle();
   const full = typeof body.fulltext === 'string' ? body.fulltext.slice(0, 45000) : '';
-  if (have && !body.force && (have.data?.cornell || full.length < 400)) return have.data;
+  if (have && !body.force && (have.data?.v === 2 || full.length < 400)) return have.data;
   const dg = await digest({ material_id: id });
   const ch = dg.chapters?.[idx];
   if (!ch) throw new Error('Nincs ilyen fejezet.');
@@ -518,7 +525,13 @@ A fejezet MINDEN tartalmát dolgozd fel, ami a dokumentumban van: minden alfejez
 Semmi ne maradjon ki (pl. ha több kormány, uralkodó vagy szakasz szerepel, mindegyik kerüljön bele az évszámaival). Ne a szöveget rövidítsd: rendszerezd.
 A vázlat (outline) fedje le a fejezet egész szövegét a dokumentum sorrendjében, akár 8–12 címmel is.
 - periods: a téma IDŐSZALAGJA időrendben: a korszak határai (a teljes korszak, kind: korszak), a szakaszai (kind: szakasz), a kormányok / uralkodók / vezetők hivatali ideje (kind: kormany, label pl. „Bethlen István miniszterelnök”), a fontos események (kind: esemeny, from = to). x: egy rövid mondat. Évek: szám, Kr. e. negatív.
-- mindmap: GONDOLATTÉRKÉP. center: a téma neve a korszakhatárokkal (pl. „A Horthy-korszak (1920–1944)”). branches: 4–7 fő ág IDŐRENDBEN (mindegyik egy szakasz vagy fő terület, when: az időszak), items: az ághoz tartozó legfontosabb események, tények időrendben (when: évszám vagy dátum, t: rövid, 3–10 szavas tény).
+- mindmap: GONDOLATTÉRKÉP a fejezethez. center: a FEJEZET témája a FEJEZET saját időhatáraival (ne a teljes korszakéval, ha a fejezet csak egy részét tárgyalja; pl. „A Horthy-rendszer kialakulása és konszolidációja (1920–1931)”).
+  branches: 4–6 fő ág IDŐRENDBEN; label: rövid cím (évszám NÉLKÜL), when: az időszak; cat: politika | gazdasag | tarsadalom | konfliktus | kultura | allam.
+  Ha a fejezet egy rendszer jellegéről is szól, legyen egy „A rendszer jellege” ág is (pl. király nélküli királyság, kormányzói jogkör, korlátozott parlamentarizmus, korlátozott választójog, nyílt szavazás vidéken).
+  items: az ág elemei időrendben: when (évszám/dátum), t: KULCSSZAVAS, 2–6 szavas cím (évszámot ne ismételj benne), icon: EGY illő emoji (pl. 🗳️ választás, 🎓 egyetem, 🌾 föld, 👑 király, 🤝 megállapodás, 🏛️ parlament/párt, 💰 kölcsön, 🏦 bank, 🪙 pénz, 📉 válság),
+  x: 1–2 mondatos magyarázat, who: kik (ha van), why: mi volt a célja/oka, result: mi lett a következménye, key: true a 5–8 legfontosabb, „gyors áttekintésbe” való elemnél.
+  links: 4–8 ok-okozati kapcsolat az elemek között (a és b: az elemek t címe pontosan), rel: rövid kapcsolat, pl. „lehetővé tette”, „hozzájárult”, „következménye”, „megszakította”.
+  Használj pontos szakkifejezéseket (pl. 1920: NEMZETGYŰLÉSI választások; IV. Károly két visszatérési kísérlete = királypuccsok; 250 millió ARANYKORONÁS népszövetségi kölcsön; 1929: a gazdasági világválság kezdete; 1931: Bethlen LEMONDÁSA).
 - cornell: RÉSZLETES Cornell-jegyzet a tanuláshoz, a dokumentum teljes tartalmából. rows: a fejezet minden fő része egy sor (6–12 sor).
   cue: a bal oszlop kulcsszava (cím + időszak, pl. „Bethlen-kormány (1921–1931)”). q: 2–3 felidéző kérdés („Miért…?”, „Mi volt…?”, „Sorold fel…!”, „Mikor…?”).
   notes: a jobb oszlop RÉSZLETES jegyzete tömör pontokban (5–12 pont soronként), minden évszámmal, névvel, adattal, ami a szövegben van – a diák ebből tanul az érettségire.
@@ -541,7 +554,7 @@ A vázlat (outline) fedje le a fejezet egész szövegét a dokumentum sorrendjé
     periods: (out.periods || []).filter((p: any) => p?.label && Number.isFinite(Number(p.from))).map((p: any) => ({ label: String(p.label), from: Number(p.from), to: Number(p.to ?? p.from), kind: ['korszak', 'szakasz', 'kormany', 'esemeny'].includes(p.kind) ? p.kind : 'esemeny', x: String(p.x || '') })).sort((a: any, b: any) => a.from - b.from || b.to - a.to),
     mindmap: out.mindmap?.branches?.length ? out.mindmap : null,
     cornell: out.cornell?.rows?.length ? { rows: out.cornell.rows.map((r: any) => ({ cue: String(r.cue || ''), q: (r.q || []).map(String), notes: (r.notes || []).map(String) })), summary: String(out.cornell.summary || '') } : null,
-    fromPdfText: !!full,
+    fromPdfText: !!full, v: 2,
   };
   await admin.from('material_chapters').upsert({ material_id: id, idx, data });
   return data;
