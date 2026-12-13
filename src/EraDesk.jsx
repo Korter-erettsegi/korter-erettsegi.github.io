@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 
 export const ERA_BG = {
+  oskor: { name: 'Őskor – újkőkori falu', paper: '#edcda4' },
   egyiptom: { name: 'Ókor – Egyiptom', paper: '#edcb9e' },
   kozepkor: { name: 'Középkor – Európa', paper: '#e7d5b8' },
   felfedezesek: { name: 'Kora újkor – A nagy földrajzi felfedezések', paper: '#f0dab8' },
@@ -15,6 +16,7 @@ export const ERA_BG = {
   vilaghaboruk: { name: 'A világháborúk kora – Magyarország', paper: '#ebd9bd' },
   allamszoc: { name: 'Államszocializmus – Magyarország', paper: '#eed7b7' },
   jelenkor: { name: 'Jelenkor – Magyarország', paper: '#e7ddd2' },
+  jovo: { name: 'A jövő – Budapest 2150', paper: '#ecddcd' },
 };
 
 // évszám → háttér (magyar vagy egyetemes szál szerint)
@@ -29,6 +31,7 @@ function byYear(y, hu) {
     if (y < 1990) return 'allamszoc';
     return 'jelenkor';
   }
+  if (y < -3000) return 'oskor';
   if (y < 476) return 'egyiptom';
   if (y < 1492) return 'kozepkor';
   if (y < 1650) return 'felfedezesek';
@@ -52,6 +55,7 @@ const KEYS = [
   [/felvilágosod|abszolutizmus|angol polgári|francia forradalom|amerikai függetlenség|newton|kopernikusz/i, 'felvilagosodas'],
   [/felfedez|kolumbusz|reformáció|luther|kálvin|reneszánsz|gyarmat/i, 'felfedezesek'],
   [/középkor|feudal|lovag|kolostor|keresztes|frank|bizánc|iszlám|céh|gótik/i, 'kozepkor'],
+  [/őskor|kőkor|neolit|paleolit|ősember|bronzkor|vaskor/i, 'oskor'],
   [/ókor|egyiptom|mezopotámia|görög|athén|spárta|róma|római|biblia|kereszténység|őskor|népvándorlás/i, 'egyiptom'],
 ];
 
@@ -103,7 +107,7 @@ export function useRoomKey() {
   return k;
 }
 // szoba → a hozzá tartozó íróasztal-kép (feltöltött háttér); ha nincs, a szoba képe
-export const ROOM_DESK = { egyiptom: 'egyiptom', antik: 'egyiptom', kozepkor: 'kozepkor', felfedezesek: 'felfedezesek', felvilagosodas: 'felvilagosodas', reformkor: 'reformkor', vilaghaboruk: 'vilaghaboruk', hideghaboru: 'allamszoc', jelen: 'jelenkor' };
+export const ROOM_DESK = { oskor: 'oskor', jovo: 'jovo', egyiptom: 'egyiptom', antik: 'egyiptom', kozepkor: 'kozepkor', felfedezesek: 'felfedezesek', felvilagosodas: 'felvilagosodas', reformkor: 'reformkor', vilaghaboruk: 'vilaghaboruk', hideghaboru: 'allamszoc', jelen: 'jelenkor' };
 
 const abs = (f) => new URL(`${import.meta.env.BASE_URL || './'}bg/${f}`, document.baseURI).href;
 
