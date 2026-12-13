@@ -333,7 +333,7 @@ function TimeBands({ chapters, done }) {
     <g key={`${c.mat.id}-${c.idx}-${y0}`} className="tb-ch" onClick={() => nav(`/tanulas/${c.mat.id}/${c.idx}`)}>
       <title>{c.mat.title} – {c.title} ({yearLabel(c.from)}–{yearLabel(c.to)})</title>
       <rect x={c.x0} y={y0 + 70 + c.r * RH} width={c.x1 - c.x0} height={RH - 6} rx="6" fill={c.mat.color} />
-      <text x={c.x0 + 7} y={y0 + 70 + c.r * RH + 16} className="tb-chtext">{done.has(`${c.mat.id}:${c.idx}`) ? '✓ ' : ''}{c.title.length > 34 ? `${c.title.slice(0, 33)}…` : c.title}</text>
+      <text x={c.x0 + 7} y={y0 + 70 + c.r * RH + 16} className="tb-chtext">{done.has(`${c.mat.id}:${c.idx}`) ? '✓ ' : ''}{(() => { const t = c.short || c.title; return t.length > 34 ? `${t.slice(0, 33)}…` : t; })()}</text>
     </g>
   ));
 
@@ -368,6 +368,7 @@ const TABS = [['teljes', '📖 Teljes tananyag'], ['vazlat', '📋 Vázlat'], ['
 
 export function StudyChapter() {
   const { mid, idx } = useParams();
+  const go = useNavigate();
   const i = Number(idx) || 0;
   const { isTeacher, student } = useAuth();
   const hero = useHero();
@@ -386,9 +387,15 @@ export function StudyChapter() {
     setCh(null); setErr(''); setFull({ loading: true });
     (async () => {
       try {
-        const { data: m } = await supabase.from('materials').select('id,title,subject,topic,body').eq('id', mid).single();
+        const { data: m } = await supabase.from('materials').select('id,title,subject,topic,body,folder').eq('id', mid).single();
         if (!off) setMat(m);
         const d = await askAI({ action: 'digest', material_id: mid });
+        // illusztrált tanulólap témája: a tanuló a hozzá tartozó tankönyvi fejezetből tanul (pl. Anjou-kor → 3.4)
+        const own = d.chapters?.[i]?.pdf;
+        if (m?.folder === 'Illusztrált tanulólapok' && Array.isArray(own) && own[0]?.idx != null) {
+          go(`/tanulas/${own[0].m}/${own[0].idx}${sp2.get('ful') ? `?ful=${sp2.get('ful')}` : ''}`, { replace: true });
+          return;
+        }
         if (!off) setDig(d);
         // a fejezet pontos szövege a PDF-ből (MI nélkül); a Mentor is ebből dolgozik, hogy semmi ne maradjon ki
         let secs = [];
@@ -490,7 +497,7 @@ export function StudyChapter() {
         ? <span className="small">{full.pdfLinks.map((l) => <a key={l.url} href={l.url} target="_blank" rel="noreferrer" style={{ marginLeft: 12 }}>📄 PDF: {l.label}</a>)}</span>
         : full.images?.length
           ? <a className="small" href={full.images[0].url} target="_blank" rel="noreferrer">🖼️ A tanulólap megnyitása</a>
-          : mat && <Link to={`/tananyagok/${mid}`} className="small">📄 Az eredeti PDF megnyitása</Link>}</p>
+          : mat && !full.loading && full.secs?.length > 0 && <Link to={`/tananyagok/${mid}`} className="small">📄 Az eredeti PDF megnyitása</Link>}</p>
       <p className="emp-kicker">{mat?.title}</p>
       <h1>{meta ? `${i + 1}. ${meta.title}` : 'Fejezet'}</h1>
       {meta && <p className="muted">{yearLabel(meta.from)} – {yearLabel(meta.to)} · {meta.summary}</p>}
