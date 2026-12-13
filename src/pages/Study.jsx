@@ -423,26 +423,16 @@ export function StudyChapter() {
               if (part.length) { secs = secs.concat(part); from.push(`${m2?.title || 'Tananyag'}${ln.idx != null && chs[ln.idx] ? ` – ${chs[ln.idx].title}` : ''}`); }
             }
           }
-          // tankönyvi fejezet: a hozzá kapcsolt illusztrált tanulólap (ha van) lenyitható képként
-          let sheet = [];
           if (secs.length && !from) {
             // saját tankönyvi PDF: a fejléc linkje a PDF-et nyitja meg a fejezet első oldalán
             const { data: ownF } = await supabase.from('material_files').select('path,name,mime').eq('material_id', mid).order('sort');
             const ownPdf = (ownF || []).find((f) => /pdf/i.test(f.mime || '') || /\.pdf$/i.test(f.name || ''));
-            if (ownPdf) pdfLinks.push({ label: d.chapters?.[i]?.title || m?.title || 'Tananyag', url: `${fileUrl(ownPdf.path)}#page=${secs[0]?.page || 1}` });
-            const { data: sh } = await supabase.from('material_digests').select('material_id,data').contains('data', { chapters: [{ pdf: [{ m: mid, idx: i }] }] });
-            for (const row of sh || []) {
-              const ch2 = (row.data?.chapters || []).find((c) => (c.pdf || []).some((l) => l.m === mid && l.idx === i));
-              if (!ch2) continue;
-              const { data: fl2 } = await supabase.from('material_files').select('path,name,mime').eq('material_id', row.material_id).order('sort');
-              const words = (t) => normalize(String(t || '').replace(/\.[a-z0-9]+$/i, '')).replace(/[^a-z0-9]+/g, ' ').split(' ').filter((w) => w.length > 3);
-              const want = new Set(words(ch2.title));
-              const best = (fl2 || []).filter((f) => /^image\//.test(f.mime || '') || /\.(jpe?g|png|webp)$/i.test(f.name || ''))
-                .map((f) => [words(f.name.replace(/_/g, ' ')).filter((w) => want.has(w)).length, f]).sort((a, b) => b[0] - a[0])[0];
-              if (best && best[0] >= Math.min(2, want.size)) sheet.push({ url: fileUrl(best[1].path), name: ch2.title });
-            }
+            // ha a fejezet külön PDF-ként is fel van töltve, az nyílik meg (csak a fejezet oldalai, nem az egész könyvfejezet)
+            const chPdf = d.chapters?.[i]?.chapterPdf;
+            if (chPdf) pdfLinks.push({ label: d.chapters?.[i]?.title || 'Fejezet', url: fileUrl(chPdf) });
+            else if (ownPdf) pdfLinks.push({ label: d.chapters?.[i]?.title || m?.title || 'Tananyag', url: `${fileUrl(ownPdf.path)}#page=${secs[0]?.page || 1}` });
           }
-          if (!off) setFull({ secs, from, pdfLinks, images: sheet.length ? sheet : undefined });
+          if (!off) setFull({ secs, from, pdfLinks });
           // nincs szöveges PDF (pl. illusztrált tanulólap): a fejezethez tartozó kép jelenjen meg
           // nincs PDF, de a tananyag szövegként van feltöltve (pl. általános iskolai anyagok): a fejezet része ebből
           if (!secs.length && m?.body && m.body.length > 200) {
