@@ -17,8 +17,8 @@ export default function ChatBell() {
     const check = async () => {
       if (document.visibilityState !== 'visible') return;
       if (isTeacher) {
-        const { data } = await supabase.rpc('chat_t_overview');
-        if (alive) setN((data || []).filter((c) => c.last_id && c.last_id > getSeen(seenKey(c.id))).length);
+        const [{ data }, { data: fb }] = await Promise.all([supabase.rpc('chat_t_overview'), supabase.rpc('fb_t_new_count')]);
+        if (alive) setN((data || []).filter((c) => c.last_id && c.last_id > getSeen(seenKey(c.id))).length + (fb || 0));
       } else {
         const { data } = await supabase.rpc('chat_unread', { p_token: student.token });
         if (alive) setN(data && !data.off ? (data.class || 0) + (data.announce || 0) : -1);
@@ -26,8 +26,8 @@ export default function ChatBell() {
     };
     check();
     const t = setInterval(check, 45000);
-    window.addEventListener('korter-chat-seen', check);
-    return () => { alive = false; clearInterval(t); window.removeEventListener('korter-chat-seen', check); };
+    window.addEventListener('korter-chat-seen', check); window.addEventListener('korter-fb-seen', check);
+    return () => { alive = false; clearInterval(t); window.removeEventListener('korter-chat-seen', check); window.removeEventListener('korter-fb-seen', check); };
   }, [isTeacher, student]);
   if ((!isTeacher && !student) || n < 0) return null;
   return (
