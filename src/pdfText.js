@@ -226,6 +226,12 @@ export function subSections(chSecs, subs, k) {
   return chSecs.slice(start, end);
 }
 
+// előre kinyert sorokból (pl. a földrajz-tankönyvek leckéi) ugyanaz a szerkezet, mint a PDF-ből
+export function structureFromLines(lines) {
+  const secs = structure(dropRunning(lines || []));
+  return { secs, chars: secs.reduce((n, x) => n + x.paras.reduce((m, p) => m + p.t.length, 0), 0) };
+}
+
 // kiemelések visszaírása a (már HTML-escape-elt) szövegbe: félkövér fogalmak, dőlt kifejezések
 export function markup(html, para) {
   let out = html;

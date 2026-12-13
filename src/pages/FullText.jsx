@@ -6,7 +6,7 @@ import PdfPages from '../PdfPages.jsx';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-export default function FullText({ secs, from, images, body, loading, error, pdfUrl }) {
+export default function FullText({ secs, from, images, body, loading, error, pdfUrl, pageImgs }) {
   const [view, setView] = useState('pontok'); // pontok | szoveg | pdf
   if (loading) return <div className="study-loading"><span className="spinner" /> A PDF szövegének kinyerése és rendszerezése…</div>;
   if (error) return <p className="error">{error}</p>;
@@ -25,10 +25,10 @@ export default function FullText({ secs, from, images, body, loading, error, pdf
         <div className="seg" role="group" aria-label="Nézet">
           <button className={view === 'pontok' ? 'on' : ''} onClick={() => setView('pontok')}>• Pontokba szedve</button>
           <button className={view === 'szoveg' ? 'on' : ''} onClick={() => setView('szoveg')}>¶ Folyó szöveg</button>
-          {pdfUrl && <button className={view === 'pdf' ? 'on' : ''} onClick={() => setView('pdf')}>📄 Tankönyvi PDF</button>}
+          {(pdfUrl || pageImgs?.length) && <button className={view === 'pdf' ? 'on' : ''} onClick={() => setView('pdf')}>📄 {pageImgs?.length ? 'Tankönyvi oldalak' : 'Tankönyvi PDF'}</button>}
         </div>
       </div>
-      {view === 'pdf' && pdfUrl ? <PdfPages url={pdfUrl} /> : secs.map((s, k) => (
+      {view === 'pdf' && pageImgs?.length ? <div className="pdfp-pages">{pageImgs.map((u, k) => <img key={u} className="pdfp-page" src={new URL(u, document.baseURI).href} alt={`${k + 1}. oldal`} loading="lazy" style={{ width: '100%', maxWidth: 1000 }} />)}</div> : view === 'pdf' && pdfUrl ? <PdfPages url={pdfUrl} /> : secs.map((s, k) => (
         <section key={k} className={`ft-sec lvl${s.level || 2}`}>
           {s.h && <h3>{s.h}</h3>}
           {view === 'pontok' ? (
