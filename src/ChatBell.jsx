@@ -7,8 +7,8 @@ import { useAuth } from './App.jsx';
 export const seenKey = (cid) => `kortar-chat-seen-${cid}`;
 export const getSeen = (k) => { try { return +localStorage.getItem(k) || 0; } catch { return 0; } };
 
-// Fejléc-ikon olvasatlan jelzéssel
-export default function ChatBell() {
+// Olvasatlan üzenetek (+ tanárnál új visszajelzések) száma; -1: a diák osztályában ki van kapcsolva az üzenőfal
+export function useChatUnread() {
   const { isTeacher, student } = useAuth();
   const [n, setN] = useState(0);
   useEffect(() => {
@@ -29,6 +29,12 @@ export default function ChatBell() {
     window.addEventListener('korter-chat-seen', check); window.addEventListener('korter-fb-seen', check);
     return () => { alive = false; clearInterval(t); window.removeEventListener('korter-chat-seen', check); window.removeEventListener('korter-fb-seen', check); };
   }, [isTeacher, student]);
+  return n;
+}
+
+export default function ChatBell() {
+  const { isTeacher, student } = useAuth();
+  const n = useChatUnread();
   if ((!isTeacher && !student) || n < 0) return null;
   return (
     <Link to="/uzenofal" className="icon-btn chat-bell" title="Üzenőfal" aria-label="Üzenőfal">

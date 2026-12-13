@@ -4,7 +4,7 @@ import { SubjectSwitch, setAllowed, useAllowed, useSubject } from './subject.jsx
 import { NavLink, Navigate, Route, Routes, Link, useLocation } from 'react-router-dom';
 import { getStudent, clearStudent, checkStudent } from './student.js';
 import { HeroProvider, HeroBadge, Toasts } from './hero.jsx';
-import ChatBell from './ChatBell.jsx';
+import Dock from './Dock.jsx';
 import { useFeatures } from './features.js';
 import Landing from './pages/Landing.jsx';
 import { supabase, hasBackend } from './supabase.js';
@@ -169,7 +169,6 @@ function Header() {
         <div className="topbar-actions">
           {inside && <SubjectSwitch />}
           <InstallButton className="btn btn-sm install-top" />
-          <ChatBell />
           <button className="icon-btn" onClick={() => setDark(!dark)} title="Világos / sötét mód" aria-label="Világos / sötét mód">
             {dark ? '☀' : '☾'}
           </button>
@@ -293,7 +292,7 @@ function MentorSlot() {
   const { isTeacher, student } = useAuth();
   const { pathname } = useLocation();
   if (!(isTeacher || student) || /^\/(tanar\/jatek|jatek)\//.test(pathname)) return null;
-  return <Suspense fallback={null}><Mentor /></Suspense>;
+  return <><Dock /><Suspense fallback={null}><Mentor /></Suspense></>;
 }
 
 export default function App() {

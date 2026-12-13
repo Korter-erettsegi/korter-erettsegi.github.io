@@ -278,7 +278,8 @@ function TimeBands({ chapters, done }) {
         return (
           <g key={e.name}>
             <title>{`${e.name}\n▶ ${e.start}\n◀ ${e.end}`}</title>
-            <rect x={x(e.from)} y={y0} width={w} height={h} fill={e.color} opacity=".55" />
+            <rect x={x(e.from)} y={y0} width={w} height={h} fill={e.color} opacity=".55" stroke={e.color} strokeWidth="0" className="tb-era-bg" />
+            <rect x={x(e.from)} y={y0} width={w} height={5} fill={e.color} className="tb-era-top" />
             <line x1={x(e.from)} x2={x(e.from)} y1={y0 - 4} y2={y0 + h} className="tb-bound" />
             <text x={x(e.from) + 5} y={ly} className="tb-era">{wide || e.name.length * 7.4 < w ? e.name : `${e.name.slice(0, Math.max(3, Math.floor(w / 7.4) - 1))}…`}</text>
             <text x={x(e.from) + 5} y={ly + 13} className="tb-edge">{wide ? `▶ ${e.start}` : `${yearLabel(e.from)}–${e.to >= 2026 ? '' : yearLabel(e.to)}`}</text>

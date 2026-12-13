@@ -81,7 +81,7 @@ function Composer({ onSend, placeholder, disabled, extra }) {
 }
 
 // ---------------------------------------------------------------- diák
-function StudentChat({ student }) {
+export function StudentChat({ student, compact = false }) {
   const [tab, setTab] = useState('class');
   const [feed, setFeed] = useState({ class: [], announce: [] });
   const [err, setErr] = useState('');
@@ -107,9 +107,9 @@ function StudentChat({ student }) {
       <div className="chat-tabs">
         <button className={tab === 'class' ? 'on' : ''} onClick={() => setTab('class')}>💬 {student.className}</button>
         <button className={tab === 'announce' ? 'on' : ''} onClick={() => setTab('announce')}>📢 Tanári üzenetek{annNew > 0 && tab !== 'announce' && <span className="chat-badge">{annNew}</span>}</button>
-        <Link to="/visszajelzes" className="chat-tab-link">⭐ Értékelés, javaslat</Link>
+        {!compact && <Link to="/visszajelzes" className="chat-tab-link">⭐ Értékelés, javaslat</Link>}
       </div>
-      <Scroll>
+      <Scroll className={compact ? 'compact' : ''}>
         {tab === 'class' ? (
           <>
             <h2 className="scroll-title">{student.className} – osztályüzenőfal</h2>
@@ -133,7 +133,7 @@ function StudentChat({ student }) {
 }
 
 // ---------------------------------------------------------------- tanár
-function TeacherChat() {
+export function TeacherChat({ compact = false }) {
   const [classes, setClasses] = useState(null);
   const [sel, setSel] = useState('announce');
   const [list, setList] = useState([]);
@@ -165,7 +165,7 @@ function TeacherChat() {
     <>
       <div className="chat-tabs">
         <button className={sel === 'announce' ? 'on' : ''} onClick={() => setSel('announce')}>📢 Körüzenet</button>
-        <Link to="/visszajelzes" className="chat-tab-link">⭐ Visszajelzések</Link>
+        {!compact && <Link to="/visszajelzes" className="chat-tab-link">⭐ Visszajelzések</Link>}
         {(classes || []).map((c) => {
           const n = c.last_id && c.last_id > getSeen(seenKey(c.id)) && sel !== c.id;
           return (
@@ -175,7 +175,7 @@ function TeacherChat() {
           );
         })}
       </div>
-      <Scroll>
+      <Scroll className={compact ? 'compact' : ''}>
         {sel === 'announce' ? (
           <>
             <h2 className="scroll-title">Körüzenet</h2>
