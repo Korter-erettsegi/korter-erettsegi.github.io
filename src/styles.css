@@ -1806,3 +1806,9 @@ a.lex-ask { text-decoration: none; display: inline-block; margin-left: 6px; }
 [data-theme='dark'] .oral-part.p-B { background: hsl(150 30% 18%); color: var(--fg); }
 [data-theme='dark'] .topo-atl { background: hsl(212 30% 20%); color: var(--fg); }
 [data-theme='dark'] .topo-atl.link:hover { background: hsl(212 35% 26%); }
+.install-warn { background: var(--accent); color: var(--accent-fg); border-radius: 10px; padding: 10px 12px; margin: 4px 0 8px; line-height: 1.45; }
+.install-all { margin-top: 6px; font-size: .9rem; }
+.install-all summary { cursor: pointer; color: var(--primary); font-weight: 600; }
+.install-all dl { display: grid; gap: 6px; margin: 8px 0 0; }
+.install-all dt { font-weight: 700; }
+.install-all dd { margin: 0; color: var(--muted); }
