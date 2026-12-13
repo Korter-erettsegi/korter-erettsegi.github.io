@@ -119,7 +119,7 @@ export function StudyHome() {
         <button className={!alt ? 'on' : ''} onClick={() => setAlt(false)}>🎓 Érettségi</button>
         <button className={alt ? 'on' : ''} onClick={() => setAlt(true)}>🎒 Általános iskola 5–8.</button>
       </div>}
-      {alt && <p className="small muted">Az általános iskola 5–8. évfolyamának tananyaga a 2020-as kerettanterv szerint, évfolyamonként. Kattints egy témakörre: a Mentor korosztálynak megfelelően vázlatot, magyarázatot és gyakorló kérdéseket ad hozzá. <Link to="/lexikon?l=alt">📖 Fogalomtár 5–8.</Link></p>}
+      {alt && <p className="small muted">Az általános iskola 5–8. évfolyamának tananyaga a 2020-as kerettanterv szerint, évfolyamonként. Kattints egy témakörre: a Mentor korosztálynak megfelelően vázlatot, magyarázatot és gyakorló kérdéseket ad hozzá. <Link to="/kovetelmenyek?l=alt">📖 Fogalomtár 5–8.</Link></p>}
 
       <div className="row gap wrap center-v" style={{ marginBottom: 10 }}>
         <select className="input" value={filter} onChange={(e) => setFilter(e.target.value)}>

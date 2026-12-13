@@ -58,11 +58,11 @@ export default function Lexikon() {
         nevei rövid magyarázattal. Történelemből a középszint a kerettanterv témakörönkénti lexikáit, az emelt szint
         a vizsgakövetelmény többletelemeit jelenti.
       </p>}
-      <p className="small">
+      {level !== 'alt' && <p className="small">
         <a href="https://www.oktatas.hu/pub_bin/dload/kozoktatas/erettsegi/vizsgakovetelmenyek2024/tortenelem_2024_e.pdf" target="_blank" rel="noreferrer">Történelem részletes vizsgakövetelmény (OH)</a>
         {' · '}
         <a href="https://www.oktatas.hu/pub_bin/dload/kozoktatas/erettsegi/vizsgakovetelmenyek2024/foldrajz_2024_e.pdf" target="_blank" rel="noreferrer">Földrajz részletes vizsgakövetelmény (OH)</a>
-      </p>
+      </p>}
 
       <div className="toolbar">
         <div className="seg">
