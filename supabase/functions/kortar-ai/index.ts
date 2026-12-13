@@ -495,7 +495,8 @@ async function chapter(body: any) {
   const idx = Number(body.idx) || 0;
   const { data: have } = await admin.from('material_chapters').select('data').eq('material_id', id).eq('idx', idx).maybeSingle();
   const full = typeof body.fulltext === 'string' ? body.fulltext.slice(0, 45000) : '';
-  if (have && !body.force && (have.data?.v === 2 || full.length < 400)) return have.data;
+  // újragenerálás, ha most van pontos PDF-szöveg, de a meglévő feldolgozás nélküle készült (pl. kapcsolt PDF, javított fejezetkivágás)
+  if (have && !body.force && (full.length < 400 || (have.data?.v === 2 && have.data?.fromPdfText))) return have.data;
   const dg = await digest({ material_id: id });
   const ch = dg.chapters?.[idx];
   if (!ch) throw new Error('Nincs ilyen fejezet.');

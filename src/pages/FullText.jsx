@@ -5,7 +5,7 @@ import { mdToHtml } from '../ai.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-export default function FullText({ secs, images, body, loading, error }) {
+export default function FullText({ secs, from, images, body, loading, error }) {
   const [view, setView] = useState('pontok'); // pontok | szoveg
   if (loading) return <div className="study-loading"><span className="spinner" /> A PDF szövegének kinyerése és rendszerezése…</div>;
   if (error) return <p className="error">{error}</p>;
@@ -20,12 +20,18 @@ export default function FullText({ secs, images, body, loading, error }) {
   return (
     <div className="fulltext">
       <div className="row space wrap no-print">
-        <p className="small muted" style={{ margin: 0 }}>A fejezet <b>teljes szövege a PDF-ből</b>, szó szerint – csak rendszerezve. Semmi nem marad ki belőle. Az évszámok ki vannak emelve.</p>
+        <p className="small muted" style={{ margin: 0 }}>{from?.length ? <>Ez a téma illusztrált tanulólap; a hozzá tartozó <b>tananyag-PDF</b>: {from.join('; ')}. </> : null}A fejezet <b>teljes szövege a PDF-ből</b>, szó szerint – csak rendszerezve. Semmi nem marad ki belőle. Az évszámok ki vannak emelve.</p>
         <div className="seg" role="group" aria-label="Nézet">
           <button className={view === 'pontok' ? 'on' : ''} onClick={() => setView('pontok')}>• Pontokba szedve</button>
           <button className={view === 'szoveg' ? 'on' : ''} onClick={() => setView('szoveg')}>¶ Folyó szöveg</button>
         </div>
       </div>
+      {images?.length ? (
+        <details className="ft-sheet" open={false}>
+          <summary>🖼️ Az illusztrált tanulólap megnyitása</summary>
+          {images.map((im) => <a key={im.url} href={im.url} target="_blank" rel="noreferrer"><img src={im.url} alt={im.name} style={{ width: '100%', height: 'auto', borderRadius: 8, display: 'block', margin: '8px 0' }} /></a>)}
+        </details>
+      ) : null}
       {secs.map((s, k) => (
         <section key={k} className={`ft-sec lvl${s.level || 2}`}>
           {s.h && <h3>{s.h}</h3>}
