@@ -16,7 +16,7 @@ import FullText from './FullText.jsx';
 import { Timeline, periodsOf, mindmapOf } from './NoteVisuals.jsx';
 import MindMap from './MindMap.jsx';
 import FullscreenBox from '../FullscreenBox.jsx';
-import { materialStructure, chapterSections } from '../pdfText.js';
+import { materialStructure, chapterSections, subSections } from '../pdfText.js';
 import Skyline from '../Skyline.jsx';
 import { MaterialFigures } from '../FigureGallery.jsx';
 import { pageRange } from '../figures.js';
@@ -97,7 +97,10 @@ export function StudyHome() {
   const isAlt = (m) => m.level === 'alt';
   const subjMats = (mats || []).filter((m) => (subj === 'foldrajz') === isGeo(m) && isAlt(m) === alt && (!isExamMat(m) || examOk(m.subject)));
   const altCount = (mats || []).filter(isAlt).length;
-  const chapters = useMemo(() => subjMats.flatMap((m) => (m.digest?.chapters || []).map((c) => ({ ...c, mat: m }))), [mats, subj]);
+  // a tankönyvi fejezetek alfejezetenként (x.y.z) jelennek meg az idővonalon, mindegyik a saját PDF-jével
+  const chapters = useMemo(() => subjMats.flatMap((m) => (m.digest?.chapters || []).flatMap((c) => (c.subs?.length
+    ? c.subs.map((s, k) => ({ ...c, title: s.label, short: null, from: s.from, to: s.to, scope: s.scope, subK: k, key: 1000 + c.idx * 50 + k, mat: m }))
+    : [{ ...c, mat: m }]))), [mats, subj]);
   const shown = filter ? chapters.filter((c) => c.mat.id === filter) : chapters;
 
   return (
@@ -282,7 +285,7 @@ function TimeBands({ chapters, done }) {
   const rows = (list) => {
     const ends = [];
     return list.sort((a, b) => a.from - b.from).map((c) => {
-      const x0 = x(c.from), x1 = Math.max(x(c.to), x0 + 150);
+      const x0 = x(c.from), x1 = Math.max(x(c.to), x0 + (c.subK != null ? 290 : 150));
       let r = ends.findIndex((e) => e < x0 - 6);
       if (r < 0) { r = ends.length; ends.push(0); }
       ends[r] = x1;
@@ -330,10 +333,10 @@ function TimeBands({ chapters, done }) {
     </g>
   );
   const bars = (list, y0) => list.map((c) => (
-    <g key={`${c.mat.id}-${c.idx}-${y0}`} className="tb-ch" onClick={() => nav(`/tanulas/${c.mat.id}/${c.idx}`)}>
+    <g key={`${c.mat.id}-${c.key ?? c.idx}-${y0}`} className="tb-ch" onClick={() => nav(`/tanulas/${c.mat.id}/${c.idx}${c.subK != null ? `?al=${c.subK}` : ''}`)}>
       <title>{c.mat.title} – {c.title} ({yearLabel(c.from)}–{yearLabel(c.to)})</title>
       <rect x={c.x0} y={y0 + 70 + c.r * RH} width={c.x1 - c.x0} height={RH - 6} rx="6" fill={c.mat.color} />
-      <text x={c.x0 + 7} y={y0 + 70 + c.r * RH + 16} className="tb-chtext">{done.has(`${c.mat.id}:${c.idx}`) ? '✓ ' : ''}{(() => { const t = c.short || c.title; return t.length > 34 ? `${t.slice(0, 33)}…` : t; })()}</text>
+      <text x={c.x0 + 7} y={y0 + 70 + c.r * RH + 16} className="tb-chtext">{done.has(`${c.mat.id}:${c.key ?? c.idx}`) ? '✓ ' : ''}{(() => { const t = c.short || c.title; const n = Math.max(34, Math.floor((c.x1 - c.x0 - 14) / 6.6)); return t.length > n ? `${t.slice(0, n - 1)}…` : t; })()}</text>
     </g>
   ));
 
@@ -379,6 +382,10 @@ export function StudyChapter() {
   // a választott fül a címben marad, így a forrásból visszalépve ugyanott folytatható a tanulás
   const [sp2, setSp2] = useSearchParams();
   const tab = TABS.some(([k]) => k === sp2.get('ful')) ? sp2.get('ful') : 'teljes';
+  // alfejezet (?al=k): a tankönyv x.y.z pontja; a Mentor és a haladás saját sorszámot kap
+  const alRaw = sp2.get('al');
+  const al = alRaw != null && alRaw !== '' && Number.isFinite(Number(alRaw)) ? Number(alRaw) : null;
+  const key = al != null ? 1000 + i * 50 + al : i;
   const setTab = (k) => setSp2((p) => { const n = new URLSearchParams(p); if (k === 'teljes') n.delete('ful'); else n.set('ful', k); return n; }, { replace: true });
   const [full, setFull] = useState({ loading: true });
 
@@ -402,6 +409,8 @@ export function StudyChapter() {
         try {
           const st = await materialStructure(mid);
           secs = chapterSections(st, d.chapters || [], i);
+          const sub = al != null ? d.chapters?.[i]?.subs?.[al] : null;
+          if (sub) secs = subSections(secs, d.chapters[i].subs, al);
           let from = null;
           const pdfLinks = [];
           // képes tanulólap (nincs saját PDF): a fejezethez kapcsolt tananyag-PDF pontos szövege
@@ -423,22 +432,17 @@ export function StudyChapter() {
               if (part.length) { secs = secs.concat(part); from.push(`${m2?.title || 'Tananyag'}${ln.idx != null && chs[ln.idx] ? ` – ${chs[ln.idx].title}` : ''}`); }
             }
           }
-          // tankönyvi fejezet: a hozzá kapcsolt illusztrált tanulólap (ha van) lenyitható képként
-          let sheet = [];
           if (secs.length && !from) {
-            const { data: sh } = await supabase.from('material_digests').select('material_id,data').contains('data', { chapters: [{ pdf: [{ m: mid, idx: i }] }] });
-            for (const row of sh || []) {
-              const ch2 = (row.data?.chapters || []).find((c) => (c.pdf || []).some((l) => l.m === mid && l.idx === i));
-              if (!ch2) continue;
-              const { data: fl2 } = await supabase.from('material_files').select('path,name,mime').eq('material_id', row.material_id).order('sort');
-              const words = (t) => normalize(String(t || '').replace(/\.[a-z0-9]+$/i, '')).replace(/[^a-z0-9]+/g, ' ').split(' ').filter((w) => w.length > 3);
-              const want = new Set(words(ch2.title));
-              const best = (fl2 || []).filter((f) => /^image\//.test(f.mime || '') || /\.(jpe?g|png|webp)$/i.test(f.name || ''))
-                .map((f) => [words(f.name.replace(/_/g, ' ')).filter((w) => want.has(w)).length, f]).sort((a, b) => b[0] - a[0])[0];
-              if (best && best[0] >= Math.min(2, want.size)) sheet.push({ url: fileUrl(best[1].path), name: ch2.title });
-            }
+            // saját tankönyvi PDF: a fejléc linkje a PDF-et nyitja meg a fejezet első oldalán
+            const { data: ownF } = await supabase.from('material_files').select('path,name,mime').eq('material_id', mid).order('sort');
+            const ownPdf = (ownF || []).find((f) => /pdf/i.test(f.mime || '') || /\.pdf$/i.test(f.name || ''));
+            // ha a fejezet külön PDF-ként is fel van töltve, az nyílik meg (csak a fejezet oldalai, nem az egész könyvfejezet)
+            const chPdf = d.chapters?.[i]?.chapterPdf;
+            if (sub?.pdf) pdfLinks.push({ label: sub.label, url: fileUrl(sub.pdf) });
+            else if (chPdf) pdfLinks.push({ label: d.chapters?.[i]?.title || 'Fejezet', url: fileUrl(chPdf) });
+            else if (ownPdf) pdfLinks.push({ label: d.chapters?.[i]?.title || m?.title || 'Tananyag', url: `${fileUrl(ownPdf.path)}#page=${secs[0]?.page || 1}` });
           }
-          if (!off) setFull({ secs, from, pdfLinks, images: sheet.length ? sheet : undefined });
+          if (!off) setFull({ secs, from, pdfLinks });
           // nincs szöveges PDF (pl. illusztrált tanulólap): a fejezethez tartozó kép jelenjen meg
           // nincs PDF, de a tananyag szövegként van feltöltve (pl. általános iskolai anyagok): a fejezet része ebből
           if (!secs.length && m?.body && m.body.length > 200) {
@@ -463,14 +467,15 @@ export function StudyChapter() {
           }
         } catch (e) { if (!off) setFull({ error: `A PDF szövegét nem sikerült kinyerni: ${e.message}` }); }
         const fulltext = secsText(secs);
-        const c = await askAI({ action: 'chapter', material_id: mid, idx: i, fulltext });
+        const c = await askAI({ action: 'chapter', material_id: mid, idx: key, fulltext });
         if (!off) setCh(c);
       } catch (e) { if (!off) setErr(e.message); }
     })();
     return () => { off = true; };
-  }, [mid, i]);
+  }, [mid, i, al]);
 
-  const meta = dig?.chapters?.[i];
+  const sub0 = al != null ? dig?.chapters?.[i]?.subs?.[al] : null;
+  const meta = sub0 ? { ...dig.chapters[i], title: sub0.label, from: sub0.from, to: sub0.to, scope: sub0.scope } : dig?.chapters?.[i];
   const era = meta || mat ? eraFor({ from: meta?.from, to: meta?.to, scope: meta?.scope, subject: mat?.subject, text: `${meta?.title || ''} ${mat?.title || ''} ${mat?.topic || ''}` }) : null;
   const ctxText = useMemo(() => (ch ? [
     `Fejezet: ${ch.title}`,
@@ -483,8 +488,8 @@ export function StudyChapter() {
   const markDone = async (correctPct) => {
     if (!student) return;
     try {
-      const { data } = await supabase.rpc('study_mark', { p_token: student.token, p_material: mid, p_idx: i, p_step: ch?.steps?.length || 0, p_done: true, p_correct: correctPct });
-      hero?.earn?.('tanulas_fejezet', `${mid}:${i}`, null, 'a fejezet végigtanulásáért');
+      const { data } = await supabase.rpc('study_mark', { p_token: student.token, p_material: mid, p_idx: key, p_step: ch?.steps?.length || 0, p_done: true, p_correct: correctPct });
+      hero?.earn?.('tanulas_fejezet', `${mid}:${key}`, null, 'a fejezet végigtanulásáért');
       if (data?.reward) { toast(`Fejezet kész! +${data.reward} 🪙 és +25 XP`, 'ok'); hero?.refresh?.(); }
       else toast('Fejezet kész! ✓', 'ok');
     } catch { /* a haladás mentése nem kritikus */ }
@@ -495,16 +500,16 @@ export function StudyChapter() {
       <EraDesk era={era}>
       <p className="row space wrap"><Link to="/tanulas">← Idővonal</Link>{full.pdfLinks?.length
         ? <span className="small">{full.pdfLinks.map((l) => <a key={l.url} href={l.url} target="_blank" rel="noreferrer" style={{ marginLeft: 12 }}>📄 PDF: {l.label}</a>)}</span>
-        : full.images?.length
-          ? <a className="small" href={full.images[0].url} target="_blank" rel="noreferrer">🖼️ A tanulólap megnyitása</a>
-          : mat && !full.loading && full.secs?.length > 0 && <Link to={`/tananyagok/${mid}`} className="small">📄 Az eredeti PDF megnyitása</Link>}</p>
+        : mat && !full.loading && full.secs?.length > 0 && <Link to={`/tananyagok/${mid}`} className="small">📄 Az eredeti PDF megnyitása</Link>}</p>
       <p className="emp-kicker">{mat?.title}</p>
-      <h1>{meta ? `${i + 1}. ${meta.title}` : 'Fejezet'}</h1>
+      <h1>{meta ? (sub0 ? meta.title : `${i + 1}. ${meta.title}`) : 'Fejezet'}</h1>
       {meta && <p className="muted">{yearLabel(meta.from)} – {yearLabel(meta.to)} · {meta.summary}</p>}
 
       {dig && (
         <div className="study-chapnav">
-          {dig.chapters.map((c) => <Link key={c.idx} to={`/tanulas/${mid}/${c.idx}`} className={`study-chip${c.idx === i ? ' active' : ''}`}>{c.idx + 1}. {c.title}</Link>)}
+          {dig.chapters.flatMap((c) => (c.subs?.length
+            ? c.subs.map((s2, k2) => <Link key={`${c.idx}-${k2}`} to={`/tanulas/${mid}/${c.idx}?al=${k2}`} className={`study-chip${c.idx === i && k2 === al ? ' active' : ''}`}>{s2.label}</Link>)
+            : [<Link key={c.idx} to={`/tanulas/${mid}/${c.idx}`} className={`study-chip${c.idx === i ? ' active' : ''}`}>{c.idx + 1}. {c.title}</Link>]))}
         </div>
       )}
 
@@ -530,7 +535,7 @@ export function StudyChapter() {
                 ))}
               </div>
             )}
-            {ch && tab === 'terkep' && <MindMap map={mindmapOf(ch, meta)} storeKey={`${mid}:${i}`} />}
+            {ch && tab === 'terkep' && <MindMap map={mindmapOf(ch, meta)} storeKey={`${mid}:${key}`} />}
             {ch && tab === 'lepesek' && <Steps steps={ch.steps || []} onDone={markDone} />}
             {ch && tab === 'fogalmak' && <Cards items={(ch.concepts || []).map((c) => [c.t, c.x])} />}
             {ch && tab === 'evszamok' && <Dates dates={ch.dates || []} />}
@@ -548,7 +553,7 @@ export function StudyChapter() {
               </div>
             )}
             {ch && tab === 'forrasok' && meta && <TopicSources from={meta.from} to={meta.to} scope={meta.scope} title={meta.title} />}
-            {ch && tab === 'cornell' && <Cornell ch={ch} meta={meta} secs={full.secs} title={ch.title} storeKey={`${mid}:${i}`} />}
+            {ch && tab === 'cornell' && <Cornell ch={ch} meta={meta} secs={full.secs} title={ch.title} storeKey={`${mid}:${key}`} />}
             {ch && tab === 'kerdezz' && <Ask ctx={ctxText} title={ch.title} />}
             {ch && tab === 'video' && (
               <div>
@@ -564,11 +569,17 @@ export function StudyChapter() {
           </FullscreenBox>
           <div className="row gap wrap mt">
             <Link className="btn btn-primary" to={`/toronyostrom?anyag=${mid}&fejezet=${i}`}>🏰 Toronyostrom ebből a fejezetből</Link>
-            {dig && i + 1 < dig.chapters.length && <Link className="btn" to={`/tanulas/${mid}/${i + 1}`}>Következő fejezet →</Link>}
+            {dig && (() => {
+              const subs = dig.chapters[i]?.subs || [];
+              if (al != null && al + 1 < subs.length) return <Link className="btn" to={`/tanulas/${mid}/${i}?al=${al + 1}`}>Következő: {subs[al + 1].label} →</Link>;
+              const nx = dig.chapters[i + 1];
+              if (!nx) return null;
+              return <Link className="btn" to={`/tanulas/${mid}/${i + 1}${nx.subs?.length ? '?al=0' : ''}`}>Következő: {nx.subs?.length ? nx.subs[0].label : nx.title} →</Link>;
+            })()}
             {isTeacher && <button className="btn btn-sm" onClick={async () => {
               if (!confirm('Újra feldolgoztatod ezt a fejezetet?')) return;
               setCh(null);
-              try { setCh(await askAI({ action: 'chapter', material_id: mid, idx: i, force: true, fulltext: secsText(full.secs || []) })); } catch (e) { setErr(e.message); }
+              try { setCh(await askAI({ action: 'chapter', material_id: mid, idx: key, force: true, fulltext: secsText(full.secs || []) })); } catch (e) { setErr(e.message); }
             }}>↻ Fejezet újrafeldolgozása</button>}
           </div>
           {mat?.subject === 'foldrajz' && pageRange(meta?.pages) && <MaterialFigures material={mat} pages={pageRange(meta.pages)} title="🗺️ A fejezet ábrái, térképei, képei" />}
