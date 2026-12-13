@@ -36,7 +36,7 @@ export default function Ladder() {
   useEffect(() => {
     (async () => {
       const [{ data: m }, { data: d }] = await Promise.all([
-        supabase.from('materials').select('id,title,subject,folder,material_files(count)').order('title'),
+        supabase.from('materials').select('id,title,subject,folder,level,material_files(count)').order('title'),
         supabase.from('material_digests').select('material_id,data'),
       ]);
       const dm = Object.fromEntries((d || []).map((x) => [x.material_id, x.data]));
@@ -50,7 +50,7 @@ export default function Ladder() {
       const num = (x) => parseInt((x.title.match(/(\d+)/) || [])[1], 10) || 99;
       // feldolgozott tananyagok + a fájllal feltöltött, még fel nem dolgozott anyagok (pl. szóbeli tételek); a diasorok és útmutatók nem
       setMats((m || []).filter((x) => dm[x.id] || ((x.material_files?.[0]?.count || 0) > 0 && !/^Diasorok/.test(x.folder || '') && !/útmutató|utmutato|foldrajz 2024|vazlatok$/i.test(x.title)))
-        .map((x) => ({ ...x, digest: dm[x.id] || null, label: label(x), oral: /szóbeli/i.test(x.folder || ''), num: num(x) }))
+        .map((x) => ({ ...x, digest: dm[x.id] || null, label: (x.level === 'alt' ? '🎒 ' : '') + label(x), oral: /szóbeli/i.test(x.folder || ''), num: num(x) }))
         .sort((a, b) => Number(a.oral) - Number(b.oral) || a.num - b.num || a.title.localeCompare(b.title, 'hu')));
     })();
   }, []);

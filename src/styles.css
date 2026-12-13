@@ -1983,3 +1983,5 @@ a.lex-ask { text-decoration: none; display: inline-block; margin-left: 6px; }
   .dock-fab { padding: 10px; bottom: 76px; right: 12px; }
   .dock-panel { right: 6px; left: 6px; width: auto; bottom: 6px; height: calc(100vh - 70px); }
 }
+
+.study-szint { margin: 0 0 10px; }

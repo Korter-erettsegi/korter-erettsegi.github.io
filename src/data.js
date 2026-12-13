@@ -12,10 +12,15 @@ function load(name) {
 }
 
 export const loadLexika = () => load('lexika');
+// az általános iskolai (5–8. évfolyam) kerettantervi lexikák külön fájlban, hogy ne keveredjenek az érettségi anyagba
+export const loadLexikaAlt = () => load('lexika-alt');
+export const loadLexikaAll = () => Promise.all([loadLexika(), loadLexikaAlt().catch(() => [])]).then(([a, b]) => a.concat(b));
+// szintszűrés: a „Közös” az érettségi szinteket jelenti, az általános iskolai elemek csak a saját szintjükön látszanak
+export const levelMatch = (i, level) => (level === 'kozos' ? i.l !== 'alt' : i.l === level);
 export const loadEsszek = () => load('esszek');
 
 export const SUBJECTS = { tortenelem: 'Történelem', foldrajz: 'Földrajz' };
-export const LEVELS = { kozep: 'Középszint', emelt: 'Emelt szint', kozos: 'Közös' };
+export const LEVELS = { kozep: 'Középszint', emelt: 'Emelt szint', kozos: 'Közös', alt: '🎒 5–8. évfolyam' };
 export const CATEGORIES = [
   ['fogalom', 'Fogalmak', 'Fogalom'],
   ['évszám', 'Évszámok', 'Évszám'],
@@ -52,6 +57,7 @@ export function shuffle(a) {
 // Az alapmappák sorrendje; a tanár bármilyen új mappanevet is beírhat.
 export const FOLDERS = [
   ['Tananyagok', '📚', 'Órai összefoglalók, diák, dokumentumok'],
+  ['Általános iskola', '🎒', 'Az általános iskola 5–8. évfolyamának történelem- és földrajz-tananyaga a kerettanterv szerint'],
   ['Magyarázó lapok', '💡', 'Egy-egy fogalom, folyamat vagy összefüggés magyarázata'],
   ['Illusztrált tanulólapok', '🖼️', 'Rajzos, egyoldalas összefoglaló lapok egy-egy témáról'],
   ['Feladatlapok', '✏️', 'Gyakorló- és érettségi típusú feladatok'],

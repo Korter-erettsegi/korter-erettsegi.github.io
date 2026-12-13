@@ -18,12 +18,12 @@ const MAT_COLORS = ['#b5651d', '#2e86ab', '#7b4b94', '#2a9d8f', '#c8553d', '#5f7
 
 async function loadAll() {
   const [{ data: mats }, { data: digs }] = await Promise.all([
-    supabase.from('materials').select('id,title,subject,topic,folder,material_files(id,mime)').order('title'),
+    supabase.from('materials').select('id,title,subject,topic,folder,level,material_files(id,mime)').order('title'),
     supabase.from('material_digests').select('material_id,data'),
   ]);
   const dmap = Object.fromEntries((digs || []).map((d) => [d.material_id, d.data]));
-  // csak a fájllal (PDF, Word, kép) rendelkező tananyagok dolgozhatók fel
-  const list = (mats || []).filter((m) => (m.material_files || []).length > 0 && m.folder !== 'Archív')
+  // csak a fájllal (PDF, Word, kép) rendelkező, vagy már fejezetekre bontott (pl. általános iskolai) tananyagok
+  const list = (mats || []).filter((m) => ((m.material_files || []).length > 0 || dmap[m.id]) && m.folder !== 'Archív')
     .sort((a, b) => (parseInt(a.title, 10) || 99) - (parseInt(b.title, 10) || 99) || a.title.localeCompare(b.title, 'hu'));
   return list.map((m, i) => ({ ...m, color: MAT_COLORS[i % MAT_COLORS.length], digest: dmap[m.id] || null }));
 }
@@ -39,6 +39,9 @@ export function StudyHome() {
   const [subj] = useSubject();
   const examOk = useExamAccess();
   useEffect(() => { const t = sp.get('t'); if (t) setSubject(t); }, []);
+  // szint: érettségi vagy általános iskola (5–8. évfolyam)
+  const [alt, setAltRaw] = useState(() => sp.get('szint') === 'alt' || (() => { try { return localStorage.getItem('kortar-szint') === 'alt'; } catch { return false; } })());
+  const setAlt = (v) => { setAltRaw(v); setFilter(''); try { localStorage.setItem('kortar-szint', v ? 'alt' : 'erettsegi'); } catch { /* nincs tárhely */ } };
   useEffect(() => { setFilter(''); }, [subj]);
   const progress = useAsync(async () => {
     if (!student) return [];
@@ -80,7 +83,9 @@ export function StudyHome() {
   const failedHere = (mats || []).filter((m) => failed[m.id] && !m.digest && (m.subject === 'foldrajz') === (subj === 'foldrajz'));
 
   const isGeo = (m) => m.subject === 'foldrajz';
-  const subjMats = (mats || []).filter((m) => (subj === 'foldrajz') === isGeo(m) && (!isExamMat(m) || examOk(m.subject)));
+  const isAlt = (m) => m.level === 'alt';
+  const subjMats = (mats || []).filter((m) => (subj === 'foldrajz') === isGeo(m) && isAlt(m) === alt && (!isExamMat(m) || examOk(m.subject)));
+  const altCount = (mats || []).filter(isAlt).length;
   const chapters = useMemo(() => subjMats.flatMap((m) => (m.digest?.chapters || []).map((c) => ({ ...c, mat: m }))), [mats, subj]);
   const shown = filter ? chapters.filter((c) => c.mat.id === filter) : chapters;
 
@@ -109,7 +114,12 @@ export function StudyHome() {
       )}
       {mats && !busy && missing.length > 0 && !isTeacher && !student && <p className="muted">Néhány tananyag még nincs feldolgozva – lépj be, és a Mentor elkészíti.</p>}
 
-      <SubjectTabs counts={{ tortenelem: (mats || []).filter((m) => !isGeo(m)).length, foldrajz: (mats || []).filter(isGeo).length }} />
+      <SubjectTabs counts={{ tortenelem: (mats || []).filter((m) => !isGeo(m) && isAlt(m) === alt).length, foldrajz: (mats || []).filter((m) => isGeo(m) && isAlt(m) === alt).length }} />
+      {(altCount > 0 || alt) && <div className="seg study-szint" role="group" aria-label="Szint">
+        <button className={!alt ? 'on' : ''} onClick={() => setAlt(false)}>🎓 Érettségi</button>
+        <button className={alt ? 'on' : ''} onClick={() => setAlt(true)}>🎒 Általános iskola 5–8.</button>
+      </div>}
+      {alt && <p className="small muted">Az általános iskola 5–8. évfolyamának tananyaga a 2020-as kerettanterv szerint, évfolyamonként. Kattints egy témakörre: a Mentor korosztálynak megfelelően vázlatot, magyarázatot és gyakorló kérdéseket ad hozzá. <Link to="/kovetelmenyek?l=alt">📖 Fogalomtár 5–8.</Link></p>}
 
       <div className="row gap wrap center-v" style={{ marginBottom: 10 }}>
         <select className="input" value={filter} onChange={(e) => setFilter(e.target.value)}>
