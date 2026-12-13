@@ -3,13 +3,27 @@
 // A diák átírhatja (a gépén megmarad), kinyomtathatja, vagy füzetbe másolható szövegként viheti.
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from '../hero.jsx';
+import { sentences } from '../pdfText.js';
+import { Timeline, MindMap, periodsOf, mindmapOf } from './NoteVisuals.jsx';
 
 const strip = (s) => String(s || '').replace(/\*\*|__|`/g, '').replace(/\s+/g, ' ').trim();
 const firstSentence = (s) => { const t = strip(s); const m = t.match(/^(.{20,220}?[.!?])(\s|$)/); return m ? m[1] : t.slice(0, 220); };
 
 // a feldolgozott fejezetből összeálló Cornell-jegyzet
-export function buildCornell(ch, meta) {
+export function buildCornell(ch, meta, secs) {
   const rows = [];
+  // 1/a. a Mentor részletes Cornell-jegyzete (a PDF teljes szövegéből készült)
+  if (ch.cornell?.rows?.length) {
+    for (const r of ch.cornell.rows) rows.push({ cue: strip(r.cue), q: (r.q || []).map(strip).join('\n'), notes: (r.notes || []).map(strip).filter(Boolean) });
+  } else if (secs?.length) {
+    // 1/b. a PDF pontos szövegéből: minden cím egy sor, minden mondat egy pont
+    for (const s of secs) {
+      const notes = s.paras.flatMap((p) => (p.bullet ? [strip(p.t)] : sentences(p.t).map(strip))).filter(Boolean);
+      if (!notes.length) continue;
+      if (!s.h && rows.length) { rows[rows.length - 1].notes.push(...notes); continue; }
+      rows.push({ cue: strip(s.h) || 'Bevezetés', q: 'Mondd el a lényegét 2–3 mondatban!', notes });
+    }
+  }
   const checks = (ch.steps || []).flatMap((s) => (s.check || []).map((q) => q.q)).filter(Boolean);
   const used = new Set();
   const words = (t) => new Set(strip(t).toLowerCase().split(/[^a-záéíóöőúüű0-9]+/).filter((w) => w.length > 4).map((w) => w.slice(0, 6)));
@@ -21,7 +35,7 @@ export function buildCornell(ch, meta) {
     return 'Mondd el a lényegét 2–3 mondatban!';
   };
   // 1. a vázlat fő pontjai: bal oldalon a cím + egy felidéző kérdés, jobb oldalon a vázlatpontok
-  for (const o of ch.outline || []) {
+  if (!rows.length) for (const o of ch.outline || []) {
     const pts = (o.points || []).map(strip).filter(Boolean);
     if (!pts.length) continue;
     rows.push({ cue: strip(o.h), q: qFor(`${o.h} ${pts.join(' ')}`), notes: pts });
@@ -43,15 +57,16 @@ export function buildCornell(ch, meta) {
   const cs = (ch.causes || []).filter((c) => c.cause && c.effect);
   if (cs.length) rows.push({ cue: '🔗 Ok és okozat', q: 'Miért? Mi lett a következménye?', notes: cs.map((c) => `${strip(c.cause)} → ${strip(c.effect)}`), kind: 'causes' });
   // összefoglalás: a fejezet rövid leírása + a fő okozati szál
+  if (ch.cornell?.summary) return { rows, summary: strip(ch.cornell.summary) };
   const sum = [strip(meta?.summary), cs[0] ? `A legfontosabb összefüggés: ${strip(cs[0].cause)} → ${strip(cs[0].effect)}.` : ''].filter(Boolean).join(' ');
   return { rows, summary: sum || (ch.steps || []).slice(0, 2).map((s) => firstSentence(s.text)).join(' ') };
 }
 
 const md = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 
-export default function Cornell({ ch, meta, title, storeKey }) {
-  const base = useMemo(() => buildCornell(ch, meta), [ch, meta]);
-  const key = `kortar-cornell:${storeKey}`;
+export default function Cornell({ ch, meta, secs, title, storeKey }) {
+  const base = useMemo(() => buildCornell(ch, meta, secs), [ch, meta, secs]);
+  const key = `kortar-cornell2:${storeKey}`;
   const [mine, setMine] = useState(() => { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; } });
   const [edit, setEdit] = useState(false);
   const [hide, setHide] = useState(false); // felidézés: a jobb oszlop takarása
@@ -69,7 +84,7 @@ export default function Cornell({ ch, meta, title, storeKey }) {
   const plain = () => {
     const L = [`CORNELL-JEGYZET – ${title}`, ''];
     for (const r of data.rows) {
-      L.push(`▌ ${r.cue}${r.q ? `  (${r.q})` : ''}`);
+      L.push(`▌ ${r.cue}${r.q ? `  (${r.q.replace(/\n/g, ' · ')})` : ''}`);
       for (const n of notesOf(r)) L.push(`   • ${n.replace(/\*\*/g, '')}`);
       L.push('');
     }
@@ -100,6 +115,8 @@ export default function Cornell({ ch, meta, title, storeKey }) {
         A Cornell-módszer: a <b>jobb oldalra</b> jegyzetelsz, a <b>bal oldalra</b> kulcsszavakat és kérdéseket írsz, <b>alul</b> 2–3 mondatban összefoglalod.
         Tanuláskor takard le a jobb oldalt, és a bal oszlop alapján mondd fel. A „Füzetbe” változat rövidebb, hogy kézzel könnyen le tudd írni.
       </p>
+      <div className="cornell-print">
+      <Timeline periods={periodsOf(ch, meta)} />
       <div className="cornell">
         <div className="cornell-head"><b>{title}</b><span>Név: ………………… · Dátum: ………………</span></div>
         <div className="cornell-colhead"><span>Kulcsszavak, kérdések</span><span>Jegyzet</span></div>
@@ -107,7 +124,7 @@ export default function Cornell({ ch, meta, title, storeKey }) {
           <div key={i} className="cornell-row">
             <div className="cornell-cue">
               {edit ? <textarea value={r.cue} onChange={(e) => upd(i, 'cue', e.target.value)} rows={2} /> : <b>{r.cue}</b>}
-              {edit ? <textarea value={r.q} onChange={(e) => upd(i, 'q', e.target.value)} rows={2} placeholder="Kérdés…" /> : r.q && <span className="cornell-q">❓ {r.q}</span>}
+              {edit ? <textarea value={r.q} onChange={(e) => upd(i, 'q', e.target.value)} rows={2} placeholder="Kérdés…" /> : r.q && r.q.split('\n').filter(Boolean).map((q, k) => <span key={k} className="cornell-q">❓ {q}</span>)}
             </div>
             <div className={`cornell-notes${hide && !show[i] ? ' covered' : ''}`} onClick={() => hide && setShow((s) => ({ ...s, [i]: true }))}>
               {hide && !show[i] && <span className="cornell-cover no-print">Mondd fel! – kattints a felfedéshez</span>}
@@ -122,6 +139,8 @@ export default function Cornell({ ch, meta, title, storeKey }) {
           {edit ? <textarea value={data.summary} onChange={(e) => save({ ...data, summary: e.target.value })} rows={3} /> : <p>{data.summary}</p>}
           <p className="small muted no-print">Írd le saját szavaiddal is 2–3 mondatban – így marad meg igazán!</p>
         </div>
+      </div>
+      <MindMap map={mindmapOf(ch, meta)} />
       </div>
     </div>
   );

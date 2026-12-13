@@ -2084,7 +2084,46 @@ html:has(.room-backdrop) { background: var(--bg); }
 @media (max-width: 640px) { .cornell-row, .cornell-colhead { grid-template-columns: 1fr; } .cornell-cue, .cornell-colhead span:first-child { border-right: 0; border-bottom: 1px solid #e0c9a0; } }
 @media print {
   body.printing-cornell * { visibility: hidden; }
-  body.printing-cornell .cornell, body.printing-cornell .cornell * { visibility: visible; }
-  body.printing-cornell .cornell { position: absolute; left: 0; top: 0; width: 100%; border-width: 1px; font-size: 11pt; }
+  body.printing-cornell .cornell-print, body.printing-cornell .cornell-print * { visibility: visible; }
+  body.printing-cornell .cornell-print { position: absolute; left: 0; top: 0; width: 100%; font-size: 11pt; }
+  body.printing-cornell .cornell { border-width: 1px; }
   .cornell-row { break-inside: avoid; }
 }
+
+/* teljes tananyag a PDF-ből */
+.fulltext h3 { margin: 18px 0 6px; padding-left: 10px; border-left: 4px solid var(--hist); }
+.fulltext .lvl1 > h3 { font-size: 1.25rem; }
+.fulltext ul { margin: 0 0 6px; padding-left: 22px; line-height: 1.6; }
+.fulltext ul li { margin: 2px 0; }
+.fulltext p { line-height: 1.65; margin: 6px 0; }
+.fulltext .ft-bullet { padding-left: 14px; }
+mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; border-radius: 3px; font-weight: 600; }
+
+/* időszalag */
+.tl2 { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px 6px; margin: 6px 0 14px; background: var(--card); overflow-x: auto; }
+.tl2-title { display: block; margin-bottom: 6px; }
+.tl2-lane, .tl2-axis { display: grid; grid-template-columns: 120px 1fr; gap: 8px; min-width: 640px; }
+.tl2-name { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; padding-top: 6px; }
+.tl2-track { position: relative; }
+.tl2-row { position: relative; height: 40px; }
+.tl2-bar { position: absolute; top: 4px; height: 32px; border-radius: 6px; padding: 2px 6px; overflow: hidden; white-space: nowrap; font-size: .74rem; line-height: 1.15; color: #fff; box-shadow: inset 0 -2px 0 rgb(0 0 0 / .15); }
+.tl2-bar b { display: block; overflow: hidden; text-overflow: ellipsis; } .tl2-bar small { opacity: .9; }
+.tl2-korszak .tl2-bar { background: #7b2d26; } .tl2-szakasz .tl2-bar { background: #b9770e; } .tl2-kormany .tl2-bar { background: #1f5f8b; }
+.tl2-szakasz .tl2-bar:nth-child(even) { background: #9c640c; } .tl2-kormany .tl2-bar:nth-child(even) { background: #2874a6; }
+.tl2-esemeny .tl2-row { height: 54px; }
+.tl2-ev { position: absolute; top: 2px; transform: translateX(-6px); font-size: .7rem; line-height: 1.1; max-width: 150px; }
+.tl2-ev i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #c0392b; border: 2px solid #fff; box-shadow: 0 0 0 1px #c0392b; vertical-align: -1px; }
+.tl2-ev em { font-style: normal; font-weight: 700; margin-left: 3px; } .tl2-ev small { display: block; color: var(--muted); white-space: normal; }
+.tl2-axis .tl2-track { height: 20px; border-top: 2px solid var(--fg); }
+.tl2-axis .tl2-track span { position: absolute; top: 2px; transform: translateX(-50%); font-size: .7rem; color: var(--muted); }
+/* gondolattérkép */
+.mm-wrap { margin: 14px 0; border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: var(--card); }
+.mm { width: 100%; height: auto; display: block; }
+.mm-center { height: 100%; display: grid; place-items: center; text-align: center; background: #fff6dd; border: 3px solid #7b2d26; border-radius: 50%; font: 700 17px/1.2 var(--serif, serif); color: #3b2209; padding: 8px 18px; box-sizing: border-box; }
+.mm-node { height: 100%; box-sizing: border-box; border: 2px solid; border-radius: 12px; background: #fffdf6; overflow: hidden; font-size: 12.5px; color: #2b2116; }
+.mm-h { color: #fff; font-weight: 700; padding: 5px 8px; font-size: 13px; line-height: 1.2; } .mm-h small { font-weight: 400; }
+.mm-node ul { margin: 4px 0; padding-left: 18px; line-height: 1.3; } .mm-node li { margin: 2px 0; }
+.mm-list { display: none; padding-left: 0; list-style: none; } .mm-list ul { padding-left: 18px; margin: 2px 0 8px; }
+@media (max-width: 720px) { .mm { display: none; } .mm-list { display: block; } }
+@media print { .tl2, .mm-wrap { break-inside: avoid; } .mm { display: block !important; } .mm-list { display: none !important; } }
+.tl2-list { font-size: .82rem; margin: 4px 0 2px; line-height: 1.45; }
