@@ -7,6 +7,7 @@ import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { askAI, mdToHtml } from '../ai.js';
 import { toast, useHero } from '../hero.jsx';
+import EraDesk, { eraFor } from '../EraDesk.jsx';
 import { useReader, hasPartB, partIdx, partOf, buildMp3, mp3Name } from '../oralAudio.js';
 
 const load = (k, d) => { try { return localStorage.getItem(k) || d; } catch { return d; } };
@@ -117,6 +118,7 @@ function TopicView({ topic, topics, exam, isTeacher, student, onChange }) {
   const i = topics.indexOf(topic);
   return (
     <div className="container page oral-page">
+      <EraDesk era={eraFor({ subject: topic.subject, text: `${topic.title} ${themeOf(topic) || ''}` })}>
       <p className="row space wrap"><Link to="/szobeli">← Tételek</Link>
         <span className="row gap">{i > 0 && <Link to={`/szobeli/${topics[i - 1].id}`}>‹ Előző</Link>}{i < topics.length - 1 && <Link to={`/szobeli/${topics[i + 1].id}`}>Következő ›</Link>}</span></p>
       <p className="emp-kicker">{topic.subject === 'foldrajz' ? '🌍 Földrajz' : '🏛️ Történelem'} · {topic.idx}. tétel{themeOf(topic) ? ` · ${themeOf(topic)}` : ''} · {topic.level === 'emelt' ? 'emelt' : 'közép'}szint</p>
@@ -133,6 +135,7 @@ function TopicView({ topic, topics, exam, isTeacher, student, onChange }) {
         {tab === 'mondd' && <Speak topic={topic} kind="mondd" onDone={onChange} />}
         {tab === 'vizsga' && <Exam topic={topic} onDone={onChange} />}
       </div>
+      </EraDesk>
     </div>
   );
 }

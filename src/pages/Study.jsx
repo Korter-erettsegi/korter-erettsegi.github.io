@@ -9,6 +9,7 @@ import { useAuth } from '../App.jsx';
 import { useAsync } from '../useAsync.js';
 import { askAI, mdToHtml } from '../ai.js';
 import { toast, useHero } from '../hero.jsx';
+import EraDesk, { eraFor } from '../EraDesk.jsx';
 import Skyline from '../Skyline.jsx';
 import { MaterialFigures } from '../FigureGallery.jsx';
 import { pageRange } from '../figures.js';
@@ -36,6 +37,7 @@ export function StudyHome() {
   const [busy, setBusy] = useState(null);
   const [filter, setFilter] = useState('');
   const [sp] = useSearchParams();
+  const go = useNavigate();
   const [subj] = useSubject();
   const examOk = useExamAccess();
   useEffect(() => { const t = sp.get('t'); if (t) setSubject(t); }, []);
@@ -126,6 +128,18 @@ export function StudyHome() {
           <option value="">Minden tananyag</option>
           {[...subjMats].sort((a, b) => subj === 'foldrajz' ? geoNum(a) - geoNum(b) : 0).map((m) => <option key={m.id} value={m.id}>{subj === 'foldrajz' ? geoTitle(m) : m.title}</option>)}
         </select>
+        {(() => {
+          // a tananyag kiválasztása után a téma (fejezet) választásával azonnal megnyílik a tanulófelület
+          const fm = filter && subjMats.find((m) => m.id === filter);
+          const chs = fm?.digest?.chapters || [];
+          if (!fm || !chs.length) return null;
+          return (
+            <select className="input study-jump" value="" autoFocus onChange={(e) => { if (e.target.value !== '') go(`/tanulas/${fm.id}/${e.target.value}`); }}>
+              <option value="">👉 Válassz témát – azonnal megnyílik</option>
+              {chs.map((c) => <option key={c.idx} value={c.idx}>{done.has(`${fm.id}:${c.idx}`) ? '✓ ' : ''}{c.idx + 1}. {c.title}</option>)}
+            </select>
+          );
+        })()}
         <span className="small muted">{subj === 'foldrajz' ? '✓ = már feldolgoztad.' : 'Görgesd oldalra az idővonalat. ✓ = már feldolgoztad.'}</span>
       </div>
 
@@ -369,6 +383,7 @@ export function StudyChapter() {
   }, [mid, i]);
 
   const meta = dig?.chapters?.[i];
+  const era = meta || mat ? eraFor({ from: meta?.from, to: meta?.to, scope: meta?.scope, subject: mat?.subject, text: `${meta?.title || ''} ${mat?.title || ''} ${mat?.topic || ''}` }) : null;
   const ctxText = useMemo(() => (ch ? [
     `Fejezet: ${ch.title}`,
     ...(ch.outline || []).map((o) => `${o.h}: ${(o.points || []).join('; ')}`),
@@ -389,6 +404,7 @@ export function StudyChapter() {
 
   return (
     <div className="container page study-page">
+      <EraDesk era={era}>
       <p className="row space wrap"><Link to="/tanulas">← Idővonal</Link>{mat && <Link to={`/tananyagok/${mid}`} className="small">📄 Az eredeti PDF megnyitása</Link>}</p>
       <p className="emp-kicker">{mat?.title}</p>
       <h1>{meta ? `${i + 1}. ${meta.title}` : 'Fejezet'}</h1>
@@ -461,6 +477,7 @@ export function StudyChapter() {
           {mat?.subject === 'foldrajz' && pageRange(meta?.pages) && <MaterialFigures material={mat} pages={pageRange(meta.pages)} title="🗺️ A fejezet ábrái, térképei, képei" />}
         </>
       )}
+      </EraDesk>
     </div>
   );
 }

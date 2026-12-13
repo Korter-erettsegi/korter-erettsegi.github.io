@@ -7,6 +7,7 @@ import { useAsync } from '../useAsync.js';
 import { SUBJECTS, LEVELS, folderOf, folderIcon } from '../data.js';
 import { useAuth } from '../App.jsx';
 import { useVisitReward } from '../hero.jsx';
+import EraDesk, { eraFor } from '../EraDesk.jsx';
 import { MaterialFigures } from '../FigureGallery.jsx';
 
 export function fileKind(f) {
@@ -64,6 +65,9 @@ export default function MaterialDetail() {
       supabase.from('materials').select('*').eq('id', id).maybeSingle(),
       supabase.from('material_files').select('*').eq('material_id', id).order('sort').order('created_at'),
     ]);
+    // a korszakháttérhez: a feldolgozott tananyag időszaka
+    const { data: dgr } = await supabase.from('material_digests').select('data').eq('material_id', id).maybeSingle();
+    if (m) m.dg = dgr?.data ? { from: dgr.data.from, to: dgr.data.to } : null;
     if (error) throw error;
     if (e2) throw e2;
     return m ? { ...m, files: files || [] } : null;
@@ -81,6 +85,7 @@ export default function MaterialDetail() {
 
   return (
     <div className="container page narrow">
+      <EraDesk era={eraFor({ from: m.dg?.from, to: m.dg?.to, subject: m.subject, text: `${m.title} ${m.topic || ''}` })}>
       <p><Link to="/tananyagok">← Tananyagok</Link> / <Link to={`/tananyagok?mappa=${encodeURIComponent(folderOf(m))}`}>{folderIcon(folderOf(m))} {folderOf(m)}</Link></p>
       <div className="badges">
         <span className={`badge subj-${m.subject}`}>{SUBJECTS[m.subject]}</span>
@@ -110,6 +115,7 @@ export default function MaterialDetail() {
           {m.files.map((f) => <FileBlock key={f.id} f={f} />)}
         </section>
       )}
+      </EraDesk>
     </div>
   );
 }
