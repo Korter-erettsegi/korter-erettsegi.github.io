@@ -1,0 +1,173 @@
+// A tananyag-PDF szövegének PONTOS kinyerése és rendszerezése (mesterséges intelligencia nélkül).
+// A PDF-ből minden mondat visszajön; a program csak a szerkezetet állítja helyre:
+// címek (nagyobb betű vagy számozott cím), bekezdések, felsorolások, majd a fejezet kivágása a cím alapján.
+import { supabase, fileUrl } from './supabase.js';
+import { normalize } from './data.js';
+import { pageRange } from './figures.js';
+
+let pdfjsP = null;
+async function pdfjs() {
+  if (!pdfjsP) {
+    pdfjsP = Promise.all([
+      import('pdfjs-dist/legacy/build/pdf.mjs'),
+      import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url'),
+    ]).then(([lib, w]) => { lib.GlobalWorkerOptions.workerSrc = w.default; return lib; });
+  }
+  return pdfjsP;
+}
+
+const VER = 3;
+const mem = new Map();
+const norm = (s) => normalize(s).replace(/[^a-z0-9]+/g, ' ').trim();
+
+// egy PDF sorai: { t, size, page, gap } – a gap a sor előtti függőleges hézag a sormagassághoz mérve
+async function pdfLines(path, pageOffset) {
+  const lib = await pdfjs();
+  const r = await fetch(fileUrl(path));
+  if (!r.ok) throw new Error(`A PDF nem tölthető le (${r.status}).`);
+  const doc = await lib.getDocument({ data: new Uint8Array(await r.arrayBuffer()), isEvalSupported: false }).promise;
+  const out = [];
+  for (let p = 1; p <= doc.numPages; p += 1) {
+    const page = await doc.getPage(p);
+    const tc = await page.getTextContent();
+    const rows = new Map();
+    for (const it of tc.items) {
+      if (!it.str) continue;
+      const size = Math.round(Math.hypot(it.transform[2], it.transform[3]) * 10) / 10 || 10;
+      const y = Math.round(it.transform[5] / 2) * 2;
+      const row = rows.get(y) || { y, items: [] };
+      row.items.push({ x: it.transform[4], s: it.str, size, w: it.width });
+      rows.set(y, row);
+    }
+    const sorted = [...rows.values()].sort((a, b) => b.y - a.y);
+    let prevY = null;
+    for (const row of sorted) {
+      row.items.sort((a, b) => a.x - b.x);
+      let t = '';
+      let lastEnd = null;
+      for (const it of row.items) {
+        if (lastEnd != null && it.x - lastEnd > 1.5 && !t.endsWith(' ') && !it.s.startsWith(' ')) t += ' ';
+        t += it.s; lastEnd = it.x + (it.w || 0);
+      }
+      t = t.replace(/\s+/g, ' ').trim();
+      if (!t) continue;
+      const size = Math.max(...row.items.map((i) => i.size));
+      const gap = prevY == null ? 9 : (prevY - row.y) / size;
+      out.push({ t, size, page: pageOffset + p, gap });
+      prevY = row.y;
+    }
+    page.cleanup();
+  }
+  const n = doc.numPages;
+  await doc.destroy();
+  return { lines: out, pages: n };
+}
+
+// élőfej, élőláb, oldalszám kiszűrése: a sok oldalon azonos szövegű sorok és a puszta számok
+function dropRunning(lines) {
+  const cnt = new Map();
+  for (const l of lines) { const k = norm(l.t.replace(/\d+/g, '#')); cnt.set(k, (cnt.get(k) || 0) + 1); }
+  const pages = new Set(lines.map((l) => l.page)).size;
+  return lines.filter((l) => {
+    if (/^\s*[-–]?\s*\d{1,3}\s*[-–]?\s*$/.test(l.t)) return false;
+    const k = norm(l.t.replace(/\d+/g, '#'));
+    return !(pages >= 4 && (cnt.get(k) || 0) >= Math.max(3, pages * 0.4) && l.t.length < 90);
+  });
+}
+
+const BULLET = /^([•●▪■◆►▸–\-*]|\d{1,2}[.)]|[a-z][.)])\s+/;
+const endsSentence = (t) => /[.!?:;”"»)]$/.test(t);
+
+// sorokból szerkezet: [{ h, level, paras: [ { t, bullet } ] }]
+function structure(lines) {
+  const sizes = lines.map((l) => l.size).sort((a, b) => a - b);
+  const body = sizes[Math.floor(sizes.length * 0.5)] || 10;
+  const isHeading = (l) => {
+    const t = l.t;
+    if (t.length > 120 || t.length < 3) return false;
+    if (l.size >= body * 1.18) return /[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]/.test(t);
+    // számozott cím: „2.3. A reformkor”, „II. Az Árpád-kor” – rövid, nincs mondatvég
+    if (/^((\d+\.)+\d*|[IVX]+\.)\s+[A-ZÁÉÍÓÖŐÚÜŰ]/.test(t) && t.length < 90 && !/[.,;]$/.test(t) && !/^\d{3,4}\./.test(t)) return true;
+    // csupa nagybetűs rövid sor
+    if (t.length < 70 && t === t.toUpperCase() && /[A-ZÁÉÍÓÖŐÚÜŰ]{4}/.test(t)) return true;
+    return false;
+  };
+  const secs = [];
+  let cur = { h: '', level: 0, paras: [] };
+  let para = null;
+  const flush = () => { if (para && para.t.trim()) cur.paras.push(para); para = null; };
+  for (const l of lines) {
+    if (isHeading(l)) {
+      // többsoros cím összevonása
+      const last = secs.length ? secs[secs.length - 1] : null;
+      if (!cur.paras.length && !para && cur.h && l.gap < 1.6 && Math.abs(l.size - cur.size) < 0.6) { cur.h += ` ${l.t}`; continue; }
+      flush();
+      if (cur.h || cur.paras.length) secs.push(cur);
+      cur = { h: l.t, level: l.size >= body * 1.45 ? 1 : 2, size: l.size, paras: [], page: l.page };
+      void last;
+      continue;
+    }
+    const bullet = BULLET.test(l.t) && !/^\d{3,4}\./.test(l.t);
+    const newPara = !para || bullet || l.gap > 1.75 || (endsSentence(para.t) && l.gap > 1.45);
+    if (newPara) {
+      flush();
+      para = { t: bullet ? l.t.replace(BULLET, '') : l.t, bullet };
+    } else if (/[A-Za-zÁ-ű]-$/.test(para.t) && /^[a-záéíóöőúüű]/.test(l.t)) {
+      para.t = para.t.slice(0, -1) + l.t; // elválasztott szó összeillesztése
+    } else {
+      para.t += ` ${l.t}`;
+    }
+  }
+  flush();
+  if (cur.h || cur.paras.length) secs.push(cur);
+  return secs;
+}
+
+// a tananyag összes PDF-jének rendszerezett szövege (gyorsítótárral)
+export async function materialStructure(materialId) {
+  if (mem.has(materialId)) return mem.get(materialId);
+  const key = `kortar-pdftext:${VER}:${materialId}`;
+  try { const c = JSON.parse(localStorage.getItem(key) || 'null'); if (c) { mem.set(materialId, c); return c; } } catch { /* nincs */ }
+  const { data: files } = await supabase.from('material_files').select('path,name,mime,sort').eq('material_id', materialId).order('sort');
+  const pdfs = (files || []).filter((f) => /pdf/i.test(f.mime || '') || /\.pdf$/i.test(f.name || ''));
+  if (!pdfs.length) return null;
+  let all = []; let off = 0;
+  for (const f of pdfs) { const { lines, pages } = await pdfLines(f.path, off); all = all.concat(lines); off += pages; }
+  const secs = structure(dropRunning(all));
+  const res = { secs, chars: secs.reduce((n, s) => n + s.paras.reduce((m, p) => m + p.t.length, 0), 0) };
+  mem.set(materialId, res);
+  try { localStorage.setItem(key, JSON.stringify(res)); } catch { /* túl nagy a tárhelyhez */ }
+  return res;
+}
+
+const titleKey = (t) => norm(String(t || '').replace(/^\s*([\dIVX]+\.)+\s*/, '')).slice(0, 40);
+
+// egy fejezet kivágása: a fejezet címétől a következő fejezet címéig; ha a cím nem található, az oldalszámok szerint
+export function chapterSections(struct, chapters, idx) {
+  if (!struct?.secs?.length) return [];
+  const secs = struct.secs;
+  const want = titleKey(chapters?.[idx]?.title);
+  const others = (chapters || []).map((c, k) => (k === idx ? null : titleKey(c.title))).filter((x) => x && x.length > 5);
+  const match = (h, k) => { const n = norm(h); return k && k.length > 5 && (n.includes(k) || (n.length > 8 && k.includes(n.slice(0, 30)))); };
+  let start = want ? secs.findIndex((s) => match(s.h, want)) : -1;
+  if (start >= 0) {
+    let end = secs.length;
+    for (let k = start + 1; k < secs.length; k += 1) if (others.some((o) => match(secs[k].h, o))) { end = k; break; }
+    return secs.slice(start, end);
+  }
+  const pr = pageRange(chapters?.[idx]?.pages);
+  if (pr) return secs.filter((s) => !s.page || (s.page >= pr[0] && s.page <= pr[1]));
+  return chapters?.length === 1 ? secs : [];
+}
+
+// mondatokra bontás (rövidítések, évszámok, monogramok kímélésével)
+export function sentences(t) {
+  const prot = String(t)
+    .replace(/\b(Kr|kb|pl|stb|ill|ún|sz|kir|gr|br|dr|id|ifj|vö|i\. e|uő)\./gi, (m) => m.replace('.', '§'))
+    .replace(/\b(\d{1,4})\.(?=\s*(sz\.|században|századi|évben|évi|évtől|-ben|-ban|\s+[a-záéíóöőúüű]))/g, '$1§')
+    .replace(/\b([A-ZÁÉÍÓÖŐÚÜŰ])\.(?=\s*[A-ZÁÉÍÓÖŐÚÜŰ])/g, '$1§');
+  return prot.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÖŐÚÜŰ0-9„"(])/).map((s) => s.replace(/§/g, '.').trim()).filter(Boolean);
+}
+
+// évszámok és időszakok kiemelése (megjelenítéshez)
+export const hiYears = (html) => html.replace(/(\bKr\. ?[eu]\. ?\d{1,4}\b|\b\d{3,4}(?:\s?[–-]\s?\d{2,4})?\.?(?=[\s,;:)]|$)(?:\s?(?:január|február|március|április|május|június|július|augusztus|szeptember|október|november|december)\s?\d{0,2}\.?)?)/g, '<mark class="yr">$1</mark>');

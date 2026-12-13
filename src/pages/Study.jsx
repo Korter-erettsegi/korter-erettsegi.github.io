@@ -11,6 +11,9 @@ import { askAI, mdToHtml } from '../ai.js';
 import { toast, useHero } from '../hero.jsx';
 import EraDesk, { eraFor } from '../EraDesk.jsx';
 import Cornell from './Cornell.jsx';
+import FullText from './FullText.jsx';
+import { Timeline, MindMap, periodsOf, mindmapOf } from './NoteVisuals.jsx';
+import { materialStructure, chapterSections } from '../pdfText.js';
 import Skyline from '../Skyline.jsx';
 import { MaterialFigures } from '../FigureGallery.jsx';
 import { pageRange } from '../figures.js';
@@ -354,7 +357,9 @@ function TimeBands({ chapters, done }) {
 }
 
 // ---------- Egy fejezet feldolgozása ----------
-const TABS = [['vazlat', '📋 Vázlat'], ['lepesek', '🪜 Lépésről lépésre'], ['fogalmak', '💡 Fogalmak'], ['evszamok', '📅 Évszámok'], ['szemelyek', '👤 Személyek és helyek'], ['ok', '🔗 Ok és okozat'], ['cornell', '📓 Cornell-jegyzet'], ['forrasok', '📜 Források'], ['kerdezz', '🦉 Kérdezz'], ['video', '🎬 Videók']];
+const secsText = (secs) => secs.map((x) => `${x.h ? `## ${x.h}\n` : ''}${x.paras.map((p) => (p.bullet ? `- ${p.t}` : p.t)).join('\n')}`).join('\n\n').slice(0, 45000);
+
+const TABS = [['teljes', '📖 Teljes tananyag'], ['vazlat', '📋 Vázlat'], ['lepesek', '🪜 Lépésről lépésre'], ['fogalmak', '💡 Fogalmak'], ['evszamok', '📅 Évszámok'], ['szemelyek', '👤 Személyek és helyek'], ['ok', '🔗 Ok és okozat'], ['cornell', '📓 Cornell-jegyzet'], ['forrasok', '📜 Források'], ['kerdezz', '🦉 Kérdezz'], ['video', '🎬 Videók']];
 
 export function StudyChapter() {
   const { mid, idx } = useParams();
@@ -365,18 +370,27 @@ export function StudyChapter() {
   const [mat, setMat] = useState(null);
   const [ch, setCh] = useState(null);
   const [err, setErr] = useState('');
-  const [tab, setTab] = useState('vazlat');
+  const [tab, setTab] = useState('teljes');
+  const [full, setFull] = useState({ loading: true });
 
   useEffect(() => {
     let off = false;
-    setCh(null); setErr(''); setTab('vazlat');
+    setCh(null); setErr(''); setTab('teljes'); setFull({ loading: true });
     (async () => {
       try {
         const { data: m } = await supabase.from('materials').select('id,title,subject,topic').eq('id', mid).single();
         if (!off) setMat(m);
         const d = await askAI({ action: 'digest', material_id: mid });
         if (!off) setDig(d);
-        const c = await askAI({ action: 'chapter', material_id: mid, idx: i });
+        // a fejezet pontos szövege a PDF-ből (MI nélkül); a Mentor is ebből dolgozik, hogy semmi ne maradjon ki
+        let secs = [];
+        try {
+          const st = await materialStructure(mid);
+          secs = chapterSections(st, d.chapters || [], i);
+          if (!off) setFull({ secs });
+        } catch (e) { if (!off) setFull({ error: `A PDF szövegét nem sikerült kinyerni: ${e.message}` }); }
+        const fulltext = secsText(secs);
+        const c = await askAI({ action: 'chapter', material_id: mid, idx: i, fulltext });
         if (!off) setCh(c);
       } catch (e) { if (!off) setErr(e.message); }
     })();
@@ -418,15 +432,18 @@ export function StudyChapter() {
       )}
 
       {err && <p className="error">{err}</p>}
-      {!ch && !err && <div className="study-loading"><span className="spinner" /> A Mentor feldolgozza a fejezetet (először 20–60 másodperc, utána azonnal betölt)…</div>}
+      {!ch && !err && !full.secs?.length && <div className="study-loading"><span className="spinner" /> A Mentor feldolgozza a fejezetet (először 20–60 másodperc, utána azonnal betölt)…</div>}
 
-      {ch && (
+      {(ch || full.secs?.length) && (
         <>
           <div className="study-tabs" role="tablist">
             {TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
           </div>
           <div className="panel study-panel">
-            {tab === 'vazlat' && (
+            {!ch && tab !== 'teljes' && <div className="study-loading"><span className="spinner" /> A Mentor még dolgozik ezen a részen – addig olvasd a „📖 Teljes tananyag” fület!</div>}
+            {tab === 'teljes' && <FullText secs={full.secs} loading={full.loading} error={full.error} />}
+            {ch && tab === 'vazlat' && <Timeline periods={periodsOf(ch, meta)} />}
+            {ch && tab === 'vazlat' && (
               <div className="study-outline">
                 {(ch.outline || []).map((o, k) => (
                   <details key={k} open>
@@ -436,26 +453,27 @@ export function StudyChapter() {
                 ))}
               </div>
             )}
-            {tab === 'lepesek' && <Steps steps={ch.steps || []} onDone={markDone} />}
-            {tab === 'fogalmak' && <Cards items={(ch.concepts || []).map((c) => [c.t, c.x])} />}
-            {tab === 'evszamok' && <Dates dates={ch.dates || []} />}
-            {tab === 'szemelyek' && (
+            {ch && tab === 'vazlat' && <MindMap map={mindmapOf(ch, meta)} />}
+            {ch && tab === 'lepesek' && <Steps steps={ch.steps || []} onDone={markDone} />}
+            {ch && tab === 'fogalmak' && <Cards items={(ch.concepts || []).map((c) => [c.t, c.x])} />}
+            {ch && tab === 'evszamok' && <Dates dates={ch.dates || []} />}
+            {ch && tab === 'szemelyek' && (
               <>
                 <h3>👤 Személyek</h3><Cards items={(ch.people || []).map((p) => [p.n, p.x])} />
                 <h3 className="mt">📍 Helyszínek (topográfia)</h3><Cards items={(ch.places || []).map((p) => [p.n, p.x])} />
               </>
             )}
-            {tab === 'ok' && (
+            {ch && tab === 'ok' && (
               <div className="study-causes">
                 {(ch.causes || []).map((c, k) => (
                   <div key={k} className="study-cause"><span>{c.cause}</span><b>→</b><span>{c.effect}</span></div>
                 ))}
               </div>
             )}
-            {tab === 'forrasok' && meta && <TopicSources from={meta.from} to={meta.to} scope={meta.scope} title={meta.title} />}
-            {tab === 'cornell' && <Cornell ch={ch} meta={meta} title={ch.title} storeKey={`${mid}:${i}`} />}
-            {tab === 'kerdezz' && <Ask ctx={ctxText} title={ch.title} />}
-            {tab === 'video' && (
+            {ch && tab === 'forrasok' && meta && <TopicSources from={meta.from} to={meta.to} scope={meta.scope} title={meta.title} />}
+            {ch && tab === 'cornell' && <Cornell ch={ch} meta={meta} secs={full.secs} title={ch.title} storeKey={`${mid}:${i}`} />}
+            {ch && tab === 'kerdezz' && <Ask ctx={ctxText} title={ch.title} />}
+            {ch && tab === 'video' && (
               <div>
                 <p>Magyar nyelvű magyarázó videók a témához – a keresés a YouTube-on nyílik meg:</p>
                 <div className="study-chips">
@@ -473,7 +491,7 @@ export function StudyChapter() {
             {isTeacher && <button className="btn btn-sm" onClick={async () => {
               if (!confirm('Újra feldolgoztatod ezt a fejezetet?')) return;
               setCh(null);
-              try { setCh(await askAI({ action: 'chapter', material_id: mid, idx: i, force: true })); } catch (e) { setErr(e.message); }
+              try { setCh(await askAI({ action: 'chapter', material_id: mid, idx: i, force: true, fulltext: secsText(full.secs || []) })); } catch (e) { setErr(e.message); }
             }}>↻ Fejezet újrafeldolgozása</button>}
           </div>
           {mat?.subject === 'foldrajz' && pageRange(meta?.pages) && <MaterialFigures material={mat} pages={pageRange(meta.pages)} title="🗺️ A fejezet ábrái, térképei, képei" />}
