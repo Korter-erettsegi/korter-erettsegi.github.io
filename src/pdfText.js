@@ -16,7 +16,7 @@ export async function pdfjs() {
   return pdfjsP;
 }
 
-const VER = 3; // a gyorsítótár csak a kinyert szöveget tárolja, a fejezetkivágás mindig frissen fut
+const VER = 4; // a gyorsítótár csak a kinyert szöveget tárolja, a fejezetkivágás mindig frissen fut
 const mem = new Map();
 const norm = (s) => normalize(s).replace(/[^a-z0-9]+/g, ' ').trim();
 
@@ -27,20 +27,39 @@ async function pdfLines(path, pageOffset) {
   if (!r.ok) throw new Error(`A PDF nem tölthető le (${r.status}).`);
   const doc = await lib.getDocument({ data: new Uint8Array(await r.arrayBuffer()), isEvalSupported: false }).promise;
   const out = [];
+  // 1. kör: az összes szövegdarab oldalanként
+  const pages = [];
   for (let p = 1; p <= doc.numPages; p += 1) {
     const page = await doc.getPage(p);
     const tc = await page.getTextContent();
+    pages.push(tc.items.filter((it) => it.str).map((it) => ({ it, size: Math.round(Math.hypot(it.transform[2], it.transform[3]) * 10) / 10 || 10 })));
+    page.cleanup();
+  }
+  // 2. a betűtípusok szerepe: a legtöbbet használt a folyószöveg; a szélesebb betűs a félkövér, a többi betűs a dőlt
+  // (a PDF-ek betűneve rejtett, ezért a betűszélességből döntünk)
+  const fst = {};
+  pages.flat().forEach(({ it, size }) => {
+    const letters = it.str.replace(/[^A-Za-zÀ-ž]/g, '').length;
+    if (!letters) return;
+    const o = (fst[it.fontName] ||= { c: 0, w: 0, sizes: {} });
+    o.c += it.str.length; o.w += it.width / size; o.sizes[Math.round(size)] = (o.sizes[Math.round(size)] || 0) + it.str.length;
+  });
+  const bodyF = Object.entries(fst).sort((x, y) => y[1].c - x[1].c)[0]?.[0];
+  const ratio = (f) => (fst[f] && fst[bodyF] ? (fst[f].w / fst[f].c) / (fst[bodyF].w / fst[bodyF].c) : 1);
+  const style = (f) => (!f || f === bodyF || !fst[f] ? {} : ratio(f) > 1.06 ? { b: true } : { i: true });
+  // 3. sorok
+  pages.forEach((items, pi) => {
+    const p = pi + 1;
     const rows = new Map();
-    for (const it of tc.items) {
-      if (!it.str) continue;
-      const size = Math.round(Math.hypot(it.transform[2], it.transform[3]) * 10) / 10 || 10;
+    for (const { it, size } of items) {
       const y = Math.round(it.transform[5] / 2) * 2;
       const row = rows.get(y) || { y, items: [] };
-      row.items.push({ x: it.transform[4], s: it.str, size, w: it.width });
+      row.items.push({ x: it.transform[4], s: it.str, size, w: it.width, ...style(it.fontName) });
       rows.set(y, row);
     }
     const sorted = [...rows.values()].sort((a, b) => b.y - a.y);
     let prevY = null;
+    let pending = false;
     for (const row of sorted) {
       row.items.sort((a, b) => a.x - b.x);
       let t = '';
@@ -49,15 +68,27 @@ async function pdfLines(path, pageOffset) {
         if (lastEnd != null && it.x - lastEnd > 1.5 && !t.endsWith(' ') && !it.s.startsWith(' ')) t += ' ';
         t += it.s; lastEnd = it.x + (it.w || 0);
       }
-      t = t.replace(/\s+/g, ' ').trim();
+      // a szimbólumbetűs felsorolásjel (➢) magánhasználatú karakterként jön: egységes jelre cseréljük
+      t = t.replace(/[\uE000-\uF8FF\u2261\u25AA\u25BA\u27A2\u27A4]/g, '➢').replace(/\s+/g, ' ').trim();
+      if (t === '➢') { pending = true; continue; }
       if (!t) continue;
+      if (pending && !t.startsWith('➢')) t = `➢ ${t}`;
+      pending = false;
+      const marks = { b: [], i: [] };
+      for (const k of ['b', 'i']) {
+        let run = '';
+        for (const it of row.items) {
+          if (it[k]) run += it.s;
+          else { if (run.trim().length > 1) marks[k].push(run.replace(/\s+/g, ' ').trim()); run = ''; }
+        }
+        if (run.trim().length > 1) marks[k].push(run.replace(/\s+/g, ' ').trim());
+      }
       const size = Math.max(...row.items.map((i) => i.size));
       const gap = prevY == null ? 9 : (prevY - row.y) / size;
-      out.push({ t, size, page: pageOffset + p, gap });
+      out.push({ t, size, page: pageOffset + p, gap, b: marks.b, i: marks.i });
       prevY = row.y;
     }
-    page.cleanup();
-  }
+  });
   const n = doc.numPages;
   await doc.destroy();
   return { lines: out, pages: n };
@@ -75,7 +106,7 @@ function dropRunning(lines) {
   });
 }
 
-const BULLET = /^([•●▪■◆►▸–\-*]|\d{1,2}[.)]|[a-z][.)])\s+/;
+const BULLET = /^(?:[•●▪■◆►▸➢]\s*|[–\-*]\s+|\d{1,2}[.)]\s+|[a-z][.)]\s+)/;
 const endsSentence = (t) => /[.!?:;”"»)]$/.test(t);
 
 // sorokból szerkezet: [{ h, level, paras: [ { t, bullet } ] }]
@@ -111,11 +142,13 @@ function structure(lines) {
     const newPara = !para || bullet || l.gap > 1.75 || (endsSentence(para.t) && l.gap > 1.45);
     if (newPara) {
       flush();
-      para = { t: bullet ? l.t.replace(BULLET, '') : l.t, bullet };
+      para = { t: bullet ? l.t.replace(BULLET, '') : l.t, bullet, b: [...(l.b || [])], i: [...(l.i || [])] };
     } else if (/[A-Za-zÁ-ű]-$/.test(para.t) && /^[a-záéíóöőúüű]/.test(l.t)) {
       para.t = para.t.slice(0, -1) + l.t; // elválasztott szó összeillesztése
+      para.b.push(...(l.b || [])); para.i.push(...(l.i || []));
     } else {
       para.t += ` ${l.t}`;
+      para.b.push(...(l.b || [])); para.i.push(...(l.i || []));
     }
   }
   flush();
@@ -193,12 +226,30 @@ export function subSections(chSecs, subs, k) {
   return chSecs.slice(start, end);
 }
 
+// kiemelések visszaírása a (már HTML-escape-elt) szövegbe: félkövér fogalmak, dőlt kifejezések
+export function markup(html, para) {
+  let out = html;
+  const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const apply = (list, tag) => {
+    [...new Set((list || []).map((x) => x.replace(/^[\s,.;:–-]+|[\s,.;:–-]+$/g, '')).filter((x) => x.length > 1 && !/^\d+$/.test(x)))]
+      .sort((a, b) => b.length - a.length)
+      .forEach((ph) => {
+        const e = esc(ph).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        out = out.replace(new RegExp(`(^|[^\\wÁ-ű>])(${e})(?![\\wÁ-ű]|</${tag}>)`, 'g'), `$1<${tag}>$2</${tag}>`);
+      });
+  };
+  apply(para?.b, 'b'); apply(para?.i, 'i');
+  return out;
+}
+
 // mondatokra bontás (rövidítések, évszámok, monogramok kímélésével)
 export function sentences(t) {
   const prot = String(t)
     .replace(/\b(Kr|kb|pl|stb|ill|ún|sz|kir|gr|br|dr|id|ifj|vö|i\. e|uő)\./gi, (m) => m.replace('.', '§'))
     .replace(/\b(\d{1,4})\.(?=\s*(sz\.|században|századi|évben|évi|évtől|-ben|-ban|\s+[a-záéíóöőúüű]))/g, '$1§')
-    .replace(/\b([A-ZÁÉÍÓÖŐÚÜŰ])\.(?=\s*[A-ZÁÉÍÓÖŐÚÜŰ])/g, '$1§');
+    .replace(/\b([A-ZÁÉÍÓÖŐÚÜŰ])\.(?=\s*[A-ZÁÉÍÓÖŐÚÜŰ])/g, '$1§')
+    // római számos uralkodónév, sorszám (III. András, XIV. Lajos, II. világháború)
+    .replace(/\b([IVXLC]{1,6})\.(?=\s+[A-ZÁÉÍÓÖŐÚÜŰa-záéíóöőúüű])/g, '$1§');
   return prot.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÖŐÚÜŰ0-9„"(])/).map((s) => s.replace(/§/g, '.').trim()).filter(Boolean);
 }
 
