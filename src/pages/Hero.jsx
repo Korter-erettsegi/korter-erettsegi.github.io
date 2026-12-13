@@ -343,10 +343,94 @@ function Board() {
 }
 
 // ---------- Hős-oldal ----------
+// ---------- küldetések, osztálycél, jelvények ----------
+const EARN_WAYS = [
+  ['🔑', 'Napi belépés', '5 arany, minden egymást követő nappal +2 (legfeljebb +20)', '/'],
+  ['🎯', 'Pörgető', 'minden helyes válasz, a gyors válasz pontot is ér', '/porgeto'],
+  ['🏰', 'Toronyostrom', 'minden helyes emelet + a végén a nyeremény', '/toronyostrom'],
+  ['🗺️', 'Térkép-aréna', 'minden elfoglalt terület + közös arany a meccs végén', '/arena'],
+  ['📍', 'Topográfia', 'minden hely, amit tudtál', '/topografia'],
+  ['📚', 'Tanulás', 'minden helyes ellenőrző kérdés + a végigtanult fejezet', '/tanulas'],
+  ['📝', 'Vázlatkészítő', 'minden elkészített vázlat', '/vazlat'],
+  ['📜', 'Forráselemzés', 'az elért pontszámmal arányosan', '/forrasok'],
+  ['🎤', 'Szóbeli', 'a kártyák és a felelet értékelése szerint', '/szobeli'],
+  ['✍️', 'Esszéműhely', 'minden értékelt esszé', '/esszemuhely'],
+  ['🧩', 'Feladatok, élő játék', 'a pontszámod szerint + közös arany az osztálynak', '/feladatok'],
+  ['🔎', 'Felfedezés', 'földgömb, modellek, animációk, tananyagok, ábrák, Fogalomtár', '/foldgomb'],
+];
+const BADGES = [
+  ['elso', '🥉', 'Első lépés', 'Szerezz 100 aranyat', (s, a) => s.earned >= 100],
+  ['gyujto', '🥈', 'Gyűjtögető', 'Szerezz 1000 aranyat', (s) => s.earned >= 1000],
+  ['kincs', '🥇', 'Kincstárnok', 'Szerezz 5000 aranyat', (s) => s.earned >= 5000],
+  ['tudos', '📚', 'Kis tudós', 'Tanulj végig 5 fejezetet', (s) => s.chapters >= 5],
+  ['vazlat', '📝', 'Vázlatmester', 'Készíts 5 vázlatot', (s) => s.vazlat >= 5],
+  ['szonok', '🎤', 'Szónok', 'Felelj 5-ször szóban', (s) => s.szobeli >= 5],
+  ['hu', '🔥', 'Kitartó', '7 napos sorozat', (s, a) => a.streak >= 7],
+  ['valasz', '🎯', 'Mesterlövész', '500 helyes válasz', (s, a) => (a.totalCorrect || 0) >= 500],
+  ['csapat', '🤝', 'Csapatjátékos', 'Kapj 5-ször közös aranyat', (s) => s.team >= 5],
+  ['felfedezo', '🔎', 'Felfedező', 'Fedezz fel 20 dolgot', (s) => s.explore >= 20],
+  ['dicseret', '👏', 'Tanári dicséret', 'Kapj dicséretet a tanárodtól', (s) => s.praise >= 1],
+  ['osztaly', '🏆', 'Osztálybajnok', 'Teljesítsétek az osztálycélt', (s) => s.goals >= 1],
+];
+
+function Missions({ a }) {
+  const { call, refresh } = useHero();
+  const [d, setD] = useState(null);
+  const load = () => call('hero_missions').then(setD).catch(() => {});
+  useEffect(() => { load(); }, [a.coins]);
+  const claim = async (k) => {
+    try { const r = await call('hero_mission_claim', { p_key: k }); toast(`Küldetés teljesítve! +${r.coins} 🪙 Ügyes vagy! 🎉`, 'gold'); refresh(); load(); }
+    catch (e) { toast(e.message, 'bad'); }
+  };
+  if (!d) return <p className="muted">Betöltés…</p>;
+  const g = d.classGoal; const st = d.stats || {};
+  return (
+    <div className="gold-panel">
+      <h3>🎯 Mai küldetések</h3>
+      <div className="mission-list">
+        {d.missions.map((m) => {
+          const pct = Math.min(100, Math.round((m.have / m.need) * 100));
+          const ready = m.have >= m.need && !m.done;
+          return (
+            <div key={m.key} className={`mission ${m.done ? 'done' : ''}`}>
+              <div className="row space"><b>{m.title}</b><span>+{m.coins} 🪙</span></div>
+              <div className="mission-bar"><span style={{ width: `${pct}%` }} /></div>
+              <div className="row space small"><span className="muted">{Math.min(m.have, m.need)} / {m.need}</span>
+                {m.done ? <span>✅ Beváltva</span> : <button className={ready ? 'btn btn-sm btn-primary' : 'btn btn-sm'} disabled={!ready} onClick={() => claim(m.key)}>{ready ? 'Beváltom!' : 'Még dolgozz rajta'}</button>}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      {g && (
+        <>
+          <h3>🤝 Az osztály heti célja</h3>
+          <div className="mission">
+            <div className="row space"><b>Együtt: {g.sum} / {g.target} arany ezen a héten</b><span>+{g.bonus} 🪙 mindenkinek</span></div>
+            <div className="mission-bar team"><span style={{ width: `${Math.min(100, Math.round((g.sum / g.target) * 100))}%` }} /></div>
+            <p className="small muted">{g.paid ? '🎉 Ezen a héten már teljesítettétek – mindenki megkapta a bónuszt!' : 'Minden arany, amit bárki szerez az osztályból, közelebb visz a célhoz. Ha összejön, mindenki kap bónuszt.'}</p>
+          </div>
+        </>
+      )}
+      <h3>🏅 Jelvények</h3>
+      <div className="badge-grid">
+        {BADGES.map(([k, ic, t, desc, test]) => {
+          const got = test(st, a);
+          return <div key={k} className={`badge ${got ? 'got' : ''}`} title={desc}><span>{got ? ic : '🔒'}</span><b>{t}</b><small>{desc}</small></div>;
+        })}
+      </div>
+      <p className="small muted">Eddig összesen <b>{st.earned || 0} 🪙</b> aranyat szereztél munkával.</p>
+      <h3>💰 Hol szerezhetsz aranyat?</h3>
+      <ul className="earn-list">{EARN_WAYS.map(([ic, t, d2, to]) => <li key={t}><Link to={to}>{ic} <b>{t}</b></Link> – {d2}</li>)}</ul>
+      <p className="small muted">Nincs napi korlát: minél többet dolgozol, annál több aranyat kapsz. Csak a gépies, túl gyors kattintgatást lassítja a rendszer.</p>
+    </div>
+  );
+}
+
 function Dashboard({ a }) {
   const { act } = useHero();
   const fig = FIGURE_BY_ID[a.figure];
-  const [tab, setTab] = useState('bolt');
+  const [tab, setTab] = useState('kuldetes');
   const [preview, setPreview] = useState(null);
   const mood = heroMood(a);
   const look = full(preview || a.look);
@@ -372,7 +456,7 @@ function Dashboard({ a }) {
           🎁 {a.chestReady ? 'Napi láda kinyitása' : a.chestOpened ? 'A mai ládát kinyitottad' : 'Napi láda: egy helyes feladat után nyílik'}
         </button>
         <p className="muted small mt-s">
-          Minden helyes feladat aranyat, tapasztalatot és életerőt ad. A hős naponta kb. 20 egységnyit éhezik. Ha a gyomra
+          Minden tevékenység és helyes feladat aranyat, tapasztalatot és életerőt ad – nézd meg a Küldetések fület. A hős naponta kb. 20 egységnyit éhezik. Ha a gyomra
           kiürül, az életereje fogy, nagyjából egy hét gyakorlás nélkül elesik. Ha elesik, az aranya 15 százaléka elvész.
         </p>
         <div className="row gap wrap">
@@ -382,10 +466,11 @@ function Dashboard({ a }) {
       </div>
       <div>
         <div className="tabs">
-          {[['bolt', 'Bolt'], ['ruhatar', 'Ruhatár'], ['kepesseg', 'Képességek'], ['hosok', a.mode === 'hos' ? 'Hősök' : 'Mentorok'], ['rang', 'Ranglista']].map(([k, v]) => (
+          {[['kuldetes', '🎯 Küldetések'], ['bolt', 'Bolt'], ['ruhatar', 'Ruhatár'], ['kepesseg', 'Képességek'], ['hosok', a.mode === 'hos' ? 'Hősök' : 'Mentorok'], ['rang', 'Ranglista']].map(([k, v]) => (
             <button key={k} className={tab === k ? 'on' : ''} onClick={() => { setTab(k); setPreview(null); }}>{v}</button>
           ))}
         </div>
+        {tab === 'kuldetes' && <Missions a={a} />}
         {tab === 'bolt' && <Shop a={a} setPreview={setPreview} />}
         {tab === 'ruhatar' && <Wardrobe a={a} />}
         {tab === 'kepesseg' && <Skills a={a} fig={fig} />}

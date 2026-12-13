@@ -29,6 +29,48 @@ export function Toasts() {
   );
 }
 
+// ---------- biztatás és aranyjelzés ----------
+const PRAISE = {
+  3: ['Ügyes vagy! 🔥 3 helyes egymás után', 'Szép munka! 3/3 👏', 'Jó úton jársz! ✨'],
+  5: ['Szuper! 5 helyes zsinórban 🌟', 'Ez igen! Ötös sorozat 💪', 'Nagyon megy ez neked! 🚀'],
+  10: ['Lenyűgöző! 10 helyes egymás után 🏆', 'Mesterszint! 🔟 jó válasz zsinórban', 'Igazi bajnok vagy! 👑'],
+};
+const COMFORT = ['Semmi baj, gyakorolj még – minden próbálkozás számít! 💪', 'Kitartás! A hibákból tanulunk a legtöbbet. 🌱',
+  'Nézd meg a Fogalomtárban, és legközelebb menni fog! 📖', 'Ne add fel, egyre jobb leszel! ✨'];
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+let okRun = 0; let badRun = 0;
+// minden válasz után hívható: sorozatnál dicsér, egymás utáni hibáknál bátorít
+export function cheer(ok) {
+  if (ok) {
+    okRun += 1; badRun = 0;
+    const m = PRAISE[okRun] || (okRun > 10 && okRun % 5 === 0 ? [`Hihetetlen! ${okRun} helyes egymás után 🔥`] : null);
+    if (m) toast(pick(m), 'ok');
+  } else {
+    badRun += 1; okRun = 0;
+    if (badRun === 2 || badRun === 5) toast(pick(COMFORT), 'info');
+  }
+}
+// a gyorsan egymás után érkező aranyakat összegyűjtve, egy buborékban mutatjuk
+let goldSum = 0; let goldTimer = null;
+function goldToast(c, why) {
+  if (!c) return;
+  if (why) { toast(`+${c} 🪙 ${why}`, 'gold'); return; }
+  goldSum += c;
+  clearTimeout(goldTimer);
+  goldTimer = setTimeout(() => { toast(`+${goldSum} 🪙 arany a hősödnek`, 'gold'); goldSum = 0; }, 1200);
+}
+
+// felfedezés jutalma: ha a diák legalább ennyi ideig ténylegesen nézi (földgömb, modell, animáció, tananyag…)
+export function useVisitReward(kind, ref, why = 'felfedezésért 🔎', delay = 20000) {
+  const h = useHero();
+  const ok = !!h?.avatar && !!ref;
+  useEffect(() => {
+    if (!ok) return undefined;
+    const t = setTimeout(() => { if (document.visibilityState === 'visible') h.earn(kind, ref, null, why); }, delay);
+    return () => clearTimeout(t);
+  }, [ok, kind, ref]);
+}
+
 export function heroMood(a) {
   if (!a) return 'jo';
   if (a.dead) return 'elesett';
@@ -73,17 +115,69 @@ export function HeroProvider({ children }) {
     return () => clearInterval(id);
   }, [token, refresh]);
 
-  // Jutalom helyes válaszokért. A sikertelen hívás nem zavarja a játékot.
-  const reward = useCallback(async (correct, source, category) => {
+  // Jutalom helyes válaszokért (napi korlát nincs; a szerver csak a gépies gyorsítást lassítja).
+  const reward = useCallback(async (correct, source, category, opts = {}) => {
     if (!token || !state.avatar || correct <= 0) return null;
     try {
       const res = await call('hero_reward', { p_correct: correct, p_source: source, p_category: category });
       if (res?.avatar) apply(res.avatar);
+      if (!opts.silent) goldToast(res?.coins);
       if (res?.revived) toast('A hősöd visszatért! 🎉', 'ok');
       if (res?.levelUp) toast(`Szintlépés! Elérted a(z) ${res.avatar.level}. szintet ⭐`, 'ok');
+      if (res?.classGoal) toast(`🎉 Teljesítettétek az osztály heti célját! +${res.classGoal} 🪙 mindenkinek`, 'ok');
       return res;
     } catch { return null; }
   }, [token, state.avatar, call, apply]);
+
+  // egy válasz kiértékelése: biztatás + arany a helyes válaszért
+  const answer = useCallback((ok, source, category = 'ismeret', units = 1) => {
+    cheer(ok);
+    if (ok) return reward(units, source, category);
+    return Promise.resolve(null);
+  }, [reward]);
+
+  // egyszeri tevékenység (fejezet, vázlat, felfedezés, szóbeli…): hivatkozásonként naponta egyszer fizet
+  const earn = useCallback(async (kind, ref, units, why) => {
+    if (!token || !state.avatar) return null;
+    try {
+      const res = await call('hero_earn', { p_kind: kind, p_ref: ref ? String(ref) : null, p_units: units ?? null });
+      if (res?.avatar) apply(res.avatar);
+      if (res?.coins) goldToast(res.coins, why || '');
+      if (res?.levelUp) toast(`Szintlépés! Elérted a(z) ${res.avatar.level}. szintet ⭐`, 'ok');
+      if (res?.classGoal) toast(`🎉 Teljesítettétek az osztály heti célját! +${res.classGoal} 🪙 mindenkinek`, 'ok');
+      return res;
+    } catch { return null; }
+  }, [token, state.avatar, call, apply]);
+
+  // közös arany a csapatjátékok végén
+  const team = useCallback(async (kind, id) => {
+    if (!token || !state.avatar || !id) return null;
+    try {
+      const res = await call(kind === 'arena' ? 'hero_team_arena' : 'hero_team_game', kind === 'arena' ? { p_arena: id } : { p_game: id });
+      if (res?.avatar) apply(res.avatar);
+      if (res?.coins) toast(`🤝 Közös arany: +${res.coins} 🪙${res.acc != null ? ` (a csapat ${res.acc}%-ot ért el)` : ''}`, 'gold');
+      return res;
+    } catch { return null; }
+  }, [token, state.avatar, call, apply]);
+
+  // napi belépési jutalom és új értesítések (tanári dicséret, osztálycél)
+  const hasAvatar = !!state.avatar;
+  useEffect(() => {
+    if (!token || !hasAvatar) return undefined;
+    let stop = false;
+    call('hero_daily').then((r) => {
+      if (stop || !r?.coins) return;
+      if (r.avatar) apply(r.avatar);
+      toast(r.days > 1 ? `Üdv újra! ${r.days}. nap egymás után: +${r.coins} 🪙` : `Üdv! Napi belépési jutalom: +${r.coins} 🪙`, 'gold');
+    }).catch(() => {});
+    const inbox = () => call('hero_inbox').then((list) => {
+      (list || []).forEach((x) => toast(x.source === 'dicseret' ? `👏 A tanárod megdicsért: „${x.note}” +${x.coins} 🪙` : `${x.note} +${x.coins} 🪙`, 'gold'));
+      if ((list || []).length) refresh();
+    }).catch(() => {});
+    inbox();
+    const id = setInterval(inbox, 60000);
+    return () => { stop = true; clearInterval(id); };
+  }, [token, hasAvatar, call, apply, refresh]);
 
   // Művelet, amely a frissített hőst adja vissza (etetés, vásárlás, …)
   const act = useCallback(async (fn, args, okText) => {
@@ -99,7 +193,7 @@ export function HeroProvider({ children }) {
   }, [call, apply]);
 
   return (
-    <HeroCtx.Provider value={{ ...state, refresh, reward, act, call, token }}>
+    <HeroCtx.Provider value={{ ...state, refresh, reward, answer, earn, team, act, call, token }}>
       {children}
     </HeroCtx.Provider>
   );

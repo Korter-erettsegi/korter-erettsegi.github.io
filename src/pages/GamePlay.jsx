@@ -36,7 +36,8 @@ export default function GamePlay() {
   useEffect(() => {
     if (st?.state === 'end' && !rewarded.current) {
       rewarded.current = true;
-      hero.reward?.(Math.round((st.score || 0) / 700), 'kviz', 'ismeret');
+      hero.reward?.(Math.max(1, Math.round((st.score || 0) / 700)), 'jatek', 'ismeret');
+      hero.team?.('game', id);
     }
   }, [st?.state]);
 

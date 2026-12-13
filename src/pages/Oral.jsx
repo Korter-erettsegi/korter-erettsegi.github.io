@@ -6,7 +6,7 @@ import { useSubject, useAllowed, subjOf, setSubject as setGlobalSubject } from '
 import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { askAI, mdToHtml } from '../ai.js';
-import { toast } from '../hero.jsx';
+import { toast, useHero } from '../hero.jsx';
 import { useReader, hasPartB, partIdx, partOf, buildMp3, mp3Name } from '../oralAudio.js';
 
 const load = (k, d) => { try { return localStorage.getItem(k) || d; } catch { return d; } };
@@ -235,6 +235,7 @@ function Listen({ topic, secs, ab, rd, play }) {
 
 // Kulcsszókártyák – ötdobozos ismétlő rendszer
 function Flash({ topic, student, isTeacher }) {
+  const hero = useHero();
   const d = topic.data || {};
   const all = useMemo(() => [
     ...(d.dates || []).map((x) => ({ id: `d:${x.n}`, q: x.n, a: x.x, t: 'Mi történt ekkor?' })),
@@ -250,6 +251,7 @@ function Flash({ topic, student, isTeacher }) {
   if (!all.length) return <p className="muted">Ehhez a tételhez nincsenek kártyák.</p>;
   const c = deck[k];
   const answer = async (ok) => {
+    if (student && !isTeacher) hero?.answer?.(ok, 'szobeli_kartya', 'forras');
     const nb = { ...boxes, [c.id]: ok ? Math.min(5, (boxes[c.id] || 1) + 1) : 1 };
     setBoxes(nb); setFlip(false);
     if (k + 1 < deck.length) setK(k + 1);
@@ -312,6 +314,7 @@ function useSpeech() {
 }
 
 function Speak({ topic, kind, onDone, hideHelp }) {
+  const hero = useHero();
   const d = topic.data || {};
   const secs = d.sections || [];
   const sp = useSpeech();
@@ -332,6 +335,7 @@ function Speak({ topic, kind, onDone, hideHelp }) {
     try {
       const r = await askAI({ action: 'oral_check', topic_id: topic.id, transcript: sp.text, seconds: Math.round(sec), kind });
       setRes(r); onDone?.();
+      if (r?.score != null) hero?.earn?.('szobeli', `${topic.id}:${kind}`, Math.max(2, Math.round(r.score / 12)), r.score >= 80 ? '– kiváló felelet! 🌟' : r.score >= 50 ? '– szép munka, így tovább!' : '– gyakorolj még, egyre jobb leszel!');
     } catch (e) { toast(e.message, 'bad'); }
     finally { setBusy(false); }
   };

@@ -260,8 +260,8 @@ function Game({ game, setGame, onRestart }) {
     const ok = opt === q.correct;
     const secs = (Date.now() - askedAt.current) / 1000;
     const gain = ok ? 100 + Math.max(0, Math.round(50 - secs * 5)) : 0;
-    if (ok && hero?.avatar) {
-      hero.reward(1, 'porgeto', SKILL_OF[q.item.c] || 'ismeret').then((r) => {
+    if (hero?.answer) {
+      hero.answer(ok, 'porgeto', SKILL_OF[q.item.c] || 'ismeret').then((r) => {
         if (r?.coins) setGame((g) => ({ ...g, gold: (g.gold || 0) + r.coins, answered: g.answered ? { ...g.answered, coins: r.coins } : g.answered }));
       });
     }

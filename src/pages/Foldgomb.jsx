@@ -8,6 +8,7 @@ import { HISTORY_GEO, HISTORY_ERAS } from '../globe/historyGeo.js';
 import { HISTORY_PLACES } from '../globe/historyPlaces.js';
 import { GEO_ERAS, GEO_PERIODS, GEO_EVENTS } from '../globe/geologyEvents.js';
 import { loadLexika, LEVELS } from '../data.js';
+import { useVisitReward } from '../hero.jsx';
 import { useAsync } from '../useAsync.js';
 
 // ---------- Határtérképek (historical-basemaps) ----------
@@ -50,6 +51,7 @@ function maLabel(ma) {
 }
 
 export default function Foldgomb() {
+  useVisitReward('felfedezes', 'foldgomb', 'a földgömb felfedezéséért 🌍');
   // csak történelem; a földtörténet külön oldalon van (Földtörténeti földgömb)
   const mode = 'tort';
   const [level, setLevel] = useState('all'); // 'kozep' | 'all'

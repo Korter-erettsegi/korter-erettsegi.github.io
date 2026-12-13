@@ -381,6 +381,7 @@ export function StudyChapter() {
     if (!student) return;
     try {
       const { data } = await supabase.rpc('study_mark', { p_token: student.token, p_material: mid, p_idx: i, p_step: ch?.steps?.length || 0, p_done: true, p_correct: correctPct });
+      hero?.earn?.('tanulas_fejezet', `${mid}:${i}`, null, 'a fejezet végigtanulásáért');
       if (data?.reward) { toast(`Fejezet kész! +${data.reward} 🪙 és +25 XP`, 'ok'); hero?.refresh?.(); }
       else toast('Fejezet kész! ✓', 'ok');
     } catch { /* a haladás mentése nem kritikus */ }
@@ -503,6 +504,7 @@ function Dates({ dates }) {
 }
 
 function Steps({ steps, onDone }) {
+  const hero = useHero();
   const [k, setK] = useState(0);
   const [ans, setAns] = useState({});
   const [score, setScore] = useState(0);
@@ -526,7 +528,7 @@ function Steps({ steps, onDone }) {
               {q.o.map((o, n) => (
                 <button key={n} disabled={pick != null}
                   className={pick == null ? '' : n === q.c ? 'ok' : n === pick ? 'bad' : ''}
-                  onClick={() => { setAns((a) => ({ ...a, [`${k}-${j}`]: n })); if (n === q.c) setScore((x) => x + 1); }}>{o}</button>
+                  onClick={() => { setAns((a) => ({ ...a, [`${k}-${j}`]: n })); if (n === q.c) setScore((x) => x + 1); hero?.answer?.(n === q.c, 'tanulas'); }}>{o}</button>
               ))}
             </div>
           </div>

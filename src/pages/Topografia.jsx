@@ -8,7 +8,7 @@ import { useAsync } from '../useAsync.js';
 import { useAuth } from '../App.jsx';
 import { supabase } from '../supabase.js';
 import { publicUrl } from '../upload.js';
-import { toast } from '../hero.jsx';
+import { toast, useHero } from '../hero.jsx';
 
 // Seterra (GeoGuessr) térképkvízek, magyar nyelven
 const S = (id) => `https://www.geoguessr.com/vgp/${id}?locale=hu`;
@@ -121,6 +121,7 @@ export default function Topografia() {
   const [q, setQ] = useState('');
   const [known, setKnown] = useState(loadKnown);
   const [quiz, setQuiz] = useState(null); // { list, i, show, ok }
+  const hero = useHero();
   const [view, setView] = useState(null); // megnyitott atlaszoldal
   const [hasAtl, setHasAtl] = useState(false);
   const checkAtl = () => fetch(atlImg(5), { method: 'HEAD' }).then((r) => setHasAtl(r.ok)).catch(() => setHasAtl(false));
@@ -231,5 +232,5 @@ export default function Topografia() {
     </div>
   );
 
-  function next(ok) { setQuiz((z) => ({ ...z, i: z.i + 1, show: false, ok: z.ok + (ok ? 1 : 0) })); }
+  function next(ok) { hero?.answer?.(ok, 'topografia', 'topografia'); setQuiz((z) => ({ ...z, i: z.i + 1, show: false, ok: z.ok + (ok ? 1 : 0) })); }
 }

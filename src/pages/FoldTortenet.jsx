@@ -7,6 +7,7 @@ import PaleoGlobe, { loadTexture } from '../globe/PaleoGlobe.jsx';
 import Timeline, { makeScale } from '../globe/Timeline.jsx';
 import { GEO_ERAS, GEO_PERIODS, GEO_EVENTS } from '../globe/geologyEvents.js';
 import { loadLexika, LEVELS } from '../data.js';
+import { useVisitReward } from '../hero.jsx';
 import { useAsync } from '../useAsync.js';
 
 const BASE = './foldtortenet';
@@ -48,6 +49,7 @@ const SRC_INFO = {
 };
 
 export default function FoldTortenet() {
+  useVisitReward('felfedezes', 'foldtortenet', 'a Föld történetének felfedezéséért 🌋');
   const [level, setLevel] = useState('all');
   const [scope, setScope] = useState('all');
   const [selId, setSelId] = useState(null);

@@ -9,6 +9,7 @@ import { useExamAccess } from '../features.js';
 import { normalize } from '../data.js';
 import { KINDS, MENTOR_LIMIT, loadFigures, extractFigures, splitLargePdf, sourceLabel } from '../figures.js';
 import { FigureGrid, FigureViewer } from '../FigureGallery.jsx';
+import { useVisitReward } from '../hero.jsx';
 import { formatSize } from './MaterialDetail.jsx';
 
 function Extractor({ subject, figs, onDone }) {
@@ -80,6 +81,7 @@ export default function Abratar() {
   const [figs, setFigs] = useState(null);
   const [err, setErr] = useState('');
   const [open, setOpen] = useState(-1);
+  useVisitReward('felfedezes', open >= 0 ? `abra:${open}` : null, 'az ábra tanulmányozásáért 🖼️', 15000);
   const [q, setQ] = useState(sp.get('q') || '');
   const kind = sp.get('fajta') || '';
   const src = sp.get('forras') || '';

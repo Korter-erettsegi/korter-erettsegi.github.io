@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../supabase.js';
 import { toast } from '../hero.jsx';
+import TeacherGold from './TeacherGold.jsx';
 import Classes from './Classes.jsx';
 
 // oszlopok: [kulcs, fejléc, magyarázat]
@@ -101,6 +102,8 @@ export default function ClassAdmin() {
           </div>
         )}
       </section>
+
+      <TeacherGold classes={classes} />
 
       <div className="mt">
         <Classes onChange={() => setReload((r) => r + 1)} />

@@ -185,6 +185,7 @@ function Play({ game, setGame, rpc, isTeacher }) {
       const r = await rpc('ladder_answer', { p_id: game.id, p_pick: n });
       await new Promise((ok) => setTimeout(ok, 900));
       upd({ res: r });
+      hero?.answer?.(!!r.ok, 'toronyostrom', 'ismeret');
       if (r.status !== 'play') { upd({ over: true }); if (r.reward) { toast(`+${r.reward} 🪙 arany!`, 'ok'); hero?.refresh?.(); } }
     } catch (e) { toast(e.message, 'bad'); }
     finally { setLock(false); }

@@ -408,9 +408,11 @@ function MiniHex() {
 export function ArenaGame() {
   const { id } = useParams();
   const { isTeacher, student } = useAuth();
+  const teacher = isTeacher && !student;
   const [tok, setTok] = useState(() => (isTeacher && !student ? arenaToken(id) : undefined));
   const hero = useHero();
   const [st, setSt] = useState(null);
+  const teamPaid = useRef(false);
   const [err, setErr] = useState('');
   const [ask, setAsk] = useState(null);
   const [res, setRes] = useState(null);
@@ -465,12 +467,16 @@ export function ArenaGame() {
     } catch (e) { toast(e.message, 'bad'); }
     finally { setBusy(false); }
   };
+  useEffect(() => {
+    if (st?.state === 'end' && !teamPaid.current && !teacher && !st.result?.cancelled) { teamPaid.current = true; hero?.team?.('arena', id); }
+  }, [st?.state]);
   const answer = async (i) => {
     if (busy || !ask) return;
     setBusy(true);
     try {
       const r = await call('arena_answer', { p_arena: id, p_choice: i }, tok);
       setRes({ ...r, picked: i, ask });
+      if (!teacher) hero?.answer?.(!!r.ok, 'arena', 'topografia');
       if (r.ok) setFlash(ask.tile);
       setTimeout(() => { setRes(null); setAsk(null); setFlash(null); load(); }, r.ok ? 1300 : 2200);
     } catch (e) { toast(e.message, 'bad'); setAsk(null); }
