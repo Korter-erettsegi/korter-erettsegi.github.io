@@ -2185,3 +2185,24 @@ mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; bor
   .mm2-link { grid-template-columns: 1fr; } .mm2-arrow { transform: rotate(90deg); }
 }
 @media print { .mm2-card { display: none; } .mm2 { break-inside: avoid; } }
+
+/* évszámok: áttekintő sáv + függőleges idővonal (nincs egymásra csúszó felirat) */
+.dt-strip { position: relative; height: 46px; margin: 6px 8px 14px; }
+.dt-line { position: absolute; left: 0; right: 0; top: 14px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--hist), var(--primary)); }
+.dt-dot { position: absolute; top: 8px; transform: translateX(-50%); }
+.dt-dot i { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--card); border: 3px solid var(--hist); }
+.dt-dot sup { position: absolute; top: -12px; left: 10px; font-size: .65rem; font-weight: 800; color: var(--hist); }
+.dt-end { position: absolute; top: 26px; font-size: .78rem; font-weight: 700; color: var(--muted); } .dt-end.l { left: 0; } .dt-end.r { right: 0; }
+.dt-v { list-style: none; margin: 0; padding: 0 0 0 6px; position: relative; }
+.dt-v::before { content: ''; position: absolute; left: 66px; top: 6px; bottom: 6px; width: 3px; background: linear-gradient(var(--hist), var(--primary)); border-radius: 2px; }
+.dt-v > li { display: grid; grid-template-columns: 74px 1fr; gap: 16px; padding: 6px 0; position: relative; }
+.dt-v > li::before { content: ''; position: absolute; left: 61px; top: 13px; width: 13px; height: 13px; border-radius: 50%; background: var(--card); border: 3px solid var(--hist); box-sizing: border-box; }
+.dt-y { font-weight: 800; font-size: 1rem; text-align: right; padding-right: 14px; padding-top: 6px; white-space: nowrap; }
+.dt-evs { display: grid; gap: 6px; }
+.dt-ev { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 7px 12px; line-height: 1.45; }
+.dt-ev b { margin-right: 8px; color: var(--hist); white-space: nowrap; }
+/* teljes képernyő a tanulófelületen: papírszínű háttér, nagyobb betű */
+.study-panel.fs-on { background: #fbf5e8; color: #2b2116; --bg: #fbf5e8; --fg: hsl(25 35% 14%); --card: #fffdf6; --muted: hsl(25 18% 32%); --border: rgb(110 80 40 / .28); font-size: 1.08rem; padding: 18px clamp(14px, 3vw, 40px); }
+.study-panel.fs-on .mm2-center { width: 270px; height: 270px; font-size: 1.3rem; }
+.study-panel.fs-on .mm2-it { font-size: 1rem; }
+.study-panel > .fs-btn { float: right; margin: -4px -4px 6px 8px; }

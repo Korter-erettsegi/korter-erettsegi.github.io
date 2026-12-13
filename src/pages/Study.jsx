@@ -14,6 +14,7 @@ import Cornell from './Cornell.jsx';
 import FullText from './FullText.jsx';
 import { Timeline, periodsOf, mindmapOf } from './NoteVisuals.jsx';
 import MindMap from './MindMap.jsx';
+import FullscreenBox from '../FullscreenBox.jsx';
 import { materialStructure, chapterSections } from '../pdfText.js';
 import Skyline from '../Skyline.jsx';
 import { MaterialFigures } from '../FigureGallery.jsx';
@@ -443,7 +444,7 @@ export function StudyChapter() {
           <div className="study-tabs" role="tablist">
             {TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
           </div>
-          <div className="panel study-panel">
+          <FullscreenBox className="panel study-panel">
             {!ch && tab !== 'teljes' && <div className="study-loading"><span className="spinner" /> A Mentor még dolgozik ezen a részen – addig olvasd a „📖 Teljes tananyag” fület!</div>}
             {tab === 'teljes' && <FullText secs={full.secs} loading={full.loading} error={full.error} />}
             {ch && tab === 'vazlat' && <Timeline periods={periodsOf(ch, meta)} />}
@@ -488,7 +489,7 @@ export function StudyChapter() {
                 <p className="small muted mt">Tipp: a videó után gyere vissza, és a „🦉 Kérdezz” fülön kérdezz rá arra, ami nem volt világos.</p>
               </div>
             )}
-          </div>
+          </FullscreenBox>
           <div className="row gap wrap mt">
             <Link className="btn btn-primary" to={`/toronyostrom?anyag=${mid}&fejezet=${i}`}>🏰 Toronyostrom ebből a fejezetből</Link>
             {dig && i + 1 < dig.chapters.length && <Link className="btn" to={`/tanulas/${mid}/${i + 1}`}>Következő fejezet →</Link>}
@@ -522,54 +523,47 @@ function Cards({ items }) {
 }
 
 function Dates({ dates }) {
-  const ref = useRef(null);
-  const [w, setW] = useState(900);
-  useEffect(() => {
-    if (!ref.current) return undefined;
-    const ro = new ResizeObserver(([e]) => setW(e.contentRect.width || 900));
-    ro.observe(ref.current);
-    return () => ro.disconnect();
-  }, []);
   if (!dates.length) return <p className="muted">Ebben a fejezetben nincs évszám.</p>;
-  const ys = dates.map((d) => Number(d.year) || 0);
+  const list = [...dates].sort((x, y) => (Number(x.year) || 0) - (Number(y.year) || 0));
+  const ys = list.map((d) => Number(d.year) || 0);
   const lo = Math.min(...ys), hi = Math.max(...ys);
   const span = Math.max(1, hi - lo);
-  // a címkék ne takarják egymást: felváltva fent és lent, és ha kell, több sorban egymás fölött
-  const LW = 150; const gap = ((LW + 10) / Math.max(320, w)) * 100;
-  const ends = { up: [], down: [] };
-  const placed = dates.map((d) => {
-    const x = 4 + ((Number(d.year) - lo) / span) * 92;
-    let best = null;
-    for (let lvl = 0; lvl < 6 && !best; lvl += 1) {
-      for (const side of ['up', 'down']) {
-        if ((ends[side][lvl] ?? -1e9) + gap <= x) { best = { side, lvl }; break; }
-      }
-    }
-    if (!best) { best = { side: 'down', lvl: ends.down.length }; }
-    ends[best.side][best.lvl] = x;
-    return { d, x, ...best };
-  });
-  const LH = 64;
-  const upN = Math.max(0, ...placed.filter((p) => p.side === 'up').map((p) => p.lvl + 1));
-  const downN = Math.max(0, ...placed.filter((p) => p.side === 'down').map((p) => p.lvl + 1));
-  const top = upN * LH + 12; const height = top + downN * LH + 24;
+  const yl = (y) => (y < 0 ? `Kr. e. ${-y}` : String(y));
+  // ugyanabban az évben történt események egy csoportban
+  const groups = [];
+  for (const d of list) {
+    const y = Number(d.year) || 0;
+    const g = groups[groups.length - 1];
+    if (g && g.y === y) g.items.push(d); else groups.push({ y, items: [d] });
+  }
   return (
-    <div>
-      <div className="study-tline" ref={ref} style={{ height }}>
-        <div className="study-tline-bar" style={{ top }} />
-        {placed.map(({ d, x, side, lvl }, k) => (
-          <div key={k} className="study-tpoint" style={{ left: `${x}%`, top }}>
-            <span className="study-tdot" />
-            <span className="study-tstem" style={side === 'up' ? { bottom: 6, height: lvl * LH + 8 } : { top: 6, height: lvl * LH + 10 }} />
-            <span className="study-tlabel" style={{ ...(side === 'up' ? { bottom: 14 + lvl * LH } : { top: 16 + lvl * LH }), transform: `translateX(${x < 9 ? -12 : x > 91 ? -88 : -50}%)` }} title={`${d.when}: ${d.e}`}>
-              <b>{d.when}</b><br />{d.e.length > 60 ? `${d.e.slice(0, 58)}…` : d.e}
-            </span>
-          </div>
+    <div className="dt">
+      {/* áttekintő sáv: csak pontok, hogy semmi ne takarjon semmit */}
+      <div className="dt-strip" aria-hidden="true">
+        <div className="dt-line" />
+        {groups.map((g) => (
+          <span key={g.y} className="dt-dot" style={{ left: `${2 + ((g.y - lo) / span) * 96}%` }} title={`${yl(g.y)}: ${g.items.map((d) => d.e).join(' · ')}`}>
+            <i />{g.items.length > 1 && <sup>{g.items.length}</sup>}
+          </span>
         ))}
+        <span className="dt-end l">{yl(lo)}</span><span className="dt-end r">{yl(hi)}</span>
       </div>
-      <table className="table mt">
-        <tbody>{dates.map((d, k) => <tr key={k}><td style={{ whiteSpace: 'nowrap' }}><b>{d.when}</b></td><td>{d.e}</td></tr>)}</tbody>
-      </table>
+      {/* függőleges idővonal: minden esemény teljes szöveggel, időrendben */}
+      <ol className="dt-v">
+        {groups.map((g) => (
+          <li key={g.y}>
+            <span className="dt-y">{yl(g.y)}</span>
+            <div className="dt-evs">
+              {g.items.map((d, k) => (
+                <div key={k} className="dt-ev">
+                  {d.when && d.when !== yl(g.y) && <b>{d.when}</b>}
+                  <span>{d.e}</span>
+                </div>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
