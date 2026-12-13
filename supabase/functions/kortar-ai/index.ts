@@ -494,7 +494,7 @@ Rövid mondatokkal, barátságosan, tegezve írj; a nehéz szavakat magyarázd m
   lvl: mindig kozep. d: nehézség 1 = könnyű, 2 = közepes, 3 = nehezebb; főleg könnyű és közepes.
 - yt: 3 YouTube-keresőkifejezés magyarul, amivel a témához gyerekeknek szóló magyarázó videó található (pl. „honfoglalás 5. osztály történelem”).` : `Magyar történelem- és földrajzérettségire felkészítő tanár vagy. A megadott LEKTORÁLT tananyag EGYETLEN fejezetét dolgozod fel
 egy diák egyéni tanulásához: „${ch.title}”${ch.pages ? ` (${ch.pages}. oldal)` : ''}. Csak ennek a fejezetnek a tartalmát használd, és ne mondj neki ellent; ne találj ki adatot.
-- outline: a fejezet vázlata 3–7 címmel (h), mindegyik alatt 2–6 tömör vázlatponttal.
+- outline: a fejezet TELJES vázlata a dokumentum sorrendjében, 3–10 címmel (h), mindegyik alatt 2–7 tömör vázlatponttal; minden alfejezet szerepeljen.
 - steps: a fejezet lépésről lépésre, 4–8 lépésben, a dokumentum sorrendjében. text: 80–160 szavas, tegező, érthető magyarázat (markdown, **félkövér** a kulcsszavaknak).
   check: lépésenként 2 ellenőrző feleletválasztós kérdés (4 válasz, c = a helyes 0-tól számozott sorszáma).
 - concepts: a fejezet fogalmai rövid meghatározással (5–20 db). dates: az évszámok (when: ahogy írjuk, pl. „1222” vagy „Kr. e. 776”; year: szám, Kr. e. negatív; e: az esemény).
@@ -502,7 +502,11 @@ egy diák egyéni tanulásához: „${ch.title}”${ch.pages ? ` (${ch.pages}. o
 - quiz: 15–20 feleletválasztós kérdés a fejezetből (4 válasz, egy helyes; e: rövid magyarázat). cat: evszam | fogalom | szemely | topografia | kronologia | egyeb.
   lvl: kozep vagy emelt (érettségi szint). d: nehézség 1 = könnyű, 2 = közepes, 3 = nehéz. Vegyes nehézségben.
 - yt: 3 YouTube-keresőkifejezés magyarul, amivel a témához jó magyarázó videó található (pl. „Aranybulla 1222 történelem érettségi”).`;
-  const contents = [{ role: 'user', parts: [...mp.parts, { text: `${mp.text.slice(0, 60000)}\n\nDolgozd fel ezt a fejezetet: ${ch.title}` }] }];
+  const where = ch.pages ? ` (a dokumentum ${ch.pages}. oldalain)` : '';
+  const contents = [{ role: 'user', parts: [...mp.parts, { text: `${mp.text.slice(0, 60000)}\n\nDolgozd fel ezt a fejezetet: ${ch.title}${where}.
+Olvasd végig a csatolt dokumentum (PDF) ehhez a fejezethez tartozó TELJES részét, és a fejezet MINDEN lényeges tartalmát dolgozd fel:
+minden alfejezetet, adatot, nevet, évszámot, fogalmat és összefüggést, ami benne van – ne csak a bevezetőt vagy az első oldalakat.
+A vázlat (outline) fedje le a fejezet egész szövegét a dokumentum sorrendjében, akár 8–10 címmel is, ha a fejezet hosszú.` }] }];
   const out = parseLoose(await gemini(system, contents, { json: CHAPTER_SCHEMA, temperature: 0.3, maxTokens: 16000 }));
   const data = {
     title: ch.title, from: ch.from, to: ch.to,

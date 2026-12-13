@@ -2054,3 +2054,37 @@ html:has(.room-backdrop) { background: var(--bg); }
 /* a papírlapon sötét módban is világos elemek legyenek */
 [data-theme='dark'] .eradesk-sheet :is(.src-text, .src-fb.mid, .study-hero, .subj-switch, .geo-card, .geo-prog, .oral-part.p-A, .oral-part.p-B, .src-band, .src-hero) { background: var(--card) !important; color: var(--fg); }
 [data-theme='dark'] .eradesk-sheet .subj-switch button.on { background: var(--primary) !important; color: var(--primary-fg); }
+
+/* fülek és fejezetsor: tördelve, csúnya görgetősáv nélkül */
+@media (min-width: 760px) { .study-tabs, .study-chapnav { flex-wrap: wrap; overflow: visible; } }
+.study-tabs, .study-chapnav { scrollbar-width: thin; scrollbar-color: rgb(120 90 50 / .35) transparent; }
+.study-tabs::-webkit-scrollbar, .study-chapnav::-webkit-scrollbar { height: 6px; }
+.study-tabs::-webkit-scrollbar-thumb, .study-chapnav::-webkit-scrollbar-thumb { background: rgb(120 90 50 / .35); border-radius: 3px; }
+.study-tabs::-webkit-scrollbar-track, .study-chapnav::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Cornell-jegyzet ---------- */
+.cornell-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+.cornell { border: 2px solid #8a6a3d; border-radius: 6px; background: #fffdf6; color: #2b2116; font-size: .97rem;
+  background-image: repeating-linear-gradient(transparent 0 27px, rgb(90 120 170 / .18) 27px 28px); }
+.cornell-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 8px 12px; border-bottom: 2px solid #8a6a3d; background: #fffdf6; }
+.cornell-head span { color: #7a6a55; font-size: .85rem; }
+.cornell-colhead { display: grid; grid-template-columns: minmax(150px, 30%) 1fr; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: #8a6a3d; border-bottom: 1px solid #c9a35c; }
+.cornell-colhead span { padding: 4px 12px; } .cornell-colhead span:first-child { border-right: 2px solid #c0392b; }
+.cornell-row { display: grid; grid-template-columns: minmax(150px, 30%) 1fr; border-bottom: 1px dashed #c9b38a; }
+.cornell-cue { padding: 8px 12px; border-right: 2px solid #c0392b; display: grid; gap: 4px; align-content: start; }
+.cornell-q { font-size: .85rem; color: #5a4a35; font-style: italic; }
+.cornell-notes { padding: 6px 12px; position: relative; min-height: 48px; }
+.cornell-notes ul { margin: 0; padding-left: 18px; line-height: 28px; }
+.cornell-notes.covered { cursor: pointer; }
+.cornell-notes.covered > ul { visibility: hidden; }
+.cornell-cover { position: absolute; inset: 4px 8px; display: grid; place-items: center; background: repeating-linear-gradient(45deg, #efe3c8 0 10px, #e8d9b8 10px 20px); border-radius: 6px; color: #6b5532; font-weight: 600; font-size: .9rem; }
+.cornell-sum { padding: 10px 12px; border-top: 2px solid #8a6a3d; background: rgb(255 248 230 / .7); }
+.cornell-sum p { margin: 4px 0 0; line-height: 28px; }
+.cornell textarea { width: 100%; font: inherit; border: 1px solid #c9b38a; border-radius: 6px; padding: 4px 6px; background: #fff; color: #2b2116; resize: vertical; }
+@media (max-width: 640px) { .cornell-row, .cornell-colhead { grid-template-columns: 1fr; } .cornell-cue, .cornell-colhead span:first-child { border-right: 0; border-bottom: 1px solid #e0c9a0; } }
+@media print {
+  body.printing-cornell * { visibility: hidden; }
+  body.printing-cornell .cornell, body.printing-cornell .cornell * { visibility: visible; }
+  body.printing-cornell .cornell { position: absolute; left: 0; top: 0; width: 100%; border-width: 1px; font-size: 11pt; }
+  .cornell-row { break-inside: avoid; }
+}

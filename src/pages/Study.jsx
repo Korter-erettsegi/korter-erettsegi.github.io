@@ -10,6 +10,7 @@ import { useAsync } from '../useAsync.js';
 import { askAI, mdToHtml } from '../ai.js';
 import { toast, useHero } from '../hero.jsx';
 import EraDesk, { eraFor } from '../EraDesk.jsx';
+import Cornell from './Cornell.jsx';
 import Skyline from '../Skyline.jsx';
 import { MaterialFigures } from '../FigureGallery.jsx';
 import { pageRange } from '../figures.js';
@@ -353,7 +354,7 @@ function TimeBands({ chapters, done }) {
 }
 
 // ---------- Egy fejezet feldolgozása ----------
-const TABS = [['vazlat', '📋 Vázlat'], ['lepesek', '🪜 Lépésről lépésre'], ['fogalmak', '💡 Fogalmak'], ['evszamok', '📅 Évszámok'], ['szemelyek', '👤 Személyek és helyek'], ['ok', '🔗 Ok és okozat'], ['forrasok', '📜 Források'], ['kerdezz', '🦉 Kérdezz'], ['video', '🎬 Videók']];
+const TABS = [['vazlat', '📋 Vázlat'], ['lepesek', '🪜 Lépésről lépésre'], ['fogalmak', '💡 Fogalmak'], ['evszamok', '📅 Évszámok'], ['szemelyek', '👤 Személyek és helyek'], ['ok', '🔗 Ok és okozat'], ['forrasok', '📜 Források'], ['cornell', '📓 Cornell-jegyzet'], ['kerdezz', '🦉 Kérdezz'], ['video', '🎬 Videók']];
 
 export function StudyChapter() {
   const { mid, idx } = useParams();
@@ -452,6 +453,7 @@ export function StudyChapter() {
               </div>
             )}
             {tab === 'forrasok' && meta && <TopicSources from={meta.from} to={meta.to} scope={meta.scope} title={meta.title} />}
+            {tab === 'cornell' && <Cornell ch={ch} meta={meta} title={ch.title} storeKey={`${mid}:${i}`} />}
             {tab === 'kerdezz' && <Ask ctx={ctxText} title={ch.title} />}
             {tab === 'video' && (
               <div>
