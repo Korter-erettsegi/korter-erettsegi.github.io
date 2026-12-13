@@ -2261,3 +2261,7 @@ mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; bor
 .md-lessons ul{margin:0;padding-left:1.2rem;columns:2;column-gap:2rem}
 .md-lessons li{break-inside:avoid;margin:.15rem 0}
 @media (max-width:640px){.md-lessons ul{columns:1}}
+.gl-egyetemes { background: color-mix(in srgb, #3d5a80 10%, var(--card)); }
+.gl-magyar { background: color-mix(in srgb, #b5402f 10%, var(--card)); }
+.gl-egyeb { background: color-mix(in srgb, #7a6a3a 10%, var(--card)); }
+.gl-egyetemes .gl-item { background: #3d5a80; } .gl-magyar .gl-item { background: #b5402f; } .gl-egyeb .gl-item { background: #7a6a3a; }

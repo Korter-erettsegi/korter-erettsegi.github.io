@@ -20,7 +20,7 @@ export default function AtlasMaps({ maps }) {
           </button>
         ))}
       </div>
-      <p className="small muted">{maps[0].src.includes('oh-kozep') ? 'Forrás: Földrajzi atlasz középiskolásoknak, Oktatási Hivatal. Az oldalszám az atlasz oldala.' : 'Forrás: Történelmi atlasz középiskolásoknak (OH-TOR912ATL), Oktatási Hivatal. A betűjel a térkép jele az atlasz oldalán.'}</p>
+      <p className="small muted">{maps[0].src.includes('atlasz/alt-') ? 'Forrás: Képes történelmi atlasz általános iskolásoknak (NAT 2020), Oktatási Hivatal. A jel a térkép oldalszáma és betűjele az atlaszban.' : maps[0].src.includes('oh-kozep') ? 'Forrás: Földrajzi atlasz középiskolásoknak, Oktatási Hivatal. Az oldalszám az atlasz oldala.' : 'Forrás: Történelmi atlasz középiskolásoknak (OH-TOR912ATL), Oktatási Hivatal. A betűjel a térkép jele az atlasz oldalán.'}</p>
       {open && (
         <div className="atlas-view" role="dialog" aria-modal="true" onClick={() => setOpen(null)}>
           <div className="atlas-view-bar" onClick={(e) => e.stopPropagation()}>
