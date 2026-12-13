@@ -385,7 +385,7 @@ export function StudyChapter() {
     setCh(null); setErr(''); setFull({ loading: true });
     (async () => {
       try {
-        const { data: m } = await supabase.from('materials').select('id,title,subject,topic').eq('id', mid).single();
+        const { data: m } = await supabase.from('materials').select('id,title,subject,topic,body').eq('id', mid).single();
         if (!off) setMat(m);
         const d = await askAI({ action: 'digest', material_id: mid });
         if (!off) setDig(d);
@@ -396,7 +396,14 @@ export function StudyChapter() {
           secs = chapterSections(st, d.chapters || [], i);
           if (!off) setFull({ secs });
           // nincs szöveges PDF (pl. illusztrált tanulólap): a fejezethez tartozó kép jelenjen meg
-          if (!secs.length) {
+          // nincs PDF, de a tananyag szövegként van feltöltve (pl. általános iskolai anyagok): a fejezet része ebből
+          if (!secs.length && m?.body && m.body.length > 200) {
+            const parts = m.body.split(/\n(?=#{1,3} )/);
+            const want = normalize(String(d.chapters?.[i]?.title || '').replace(/^\s*[\d.]+\s*/, '')).slice(0, 25);
+            const part = parts.find((x) => normalize(x.split('\n')[0]).includes(want));
+            if (!off) setFull({ secs, body: part || (d.chapters?.length === 1 ? m.body : '') });
+          }
+          if (!secs.length && !(m?.body && m.body.length > 200)) {
             const { data: fl } = await supabase.from('material_files').select('path,name,mime,sort').eq('material_id', mid).order('sort');
             const imgs = (fl || []).filter((f) => /^image\//.test(f.mime || '') || /\.(jpe?g|png|webp|gif)$/i.test(f.name || ''));
             if (imgs.length) {
@@ -405,7 +412,7 @@ export function StudyChapter() {
               const score = (f) => words(f.name.replace(/_/g, ' ')).filter((w) => want.has(w)).length;
               let best = imgs.map((f) => [score(f), f]).sort((a, b) => b[0] - a[0]).filter(([n]) => n > 0 && n >= ([...want].length > 2 ? 2 : 1));
               let pick = best.length ? [best[0][1]] : [];
-              if (!pick.length) { const pr = pageRange(d.chapters?.[i]?.pages); if (pr && imgs[pr[0] - 1]) pick = [imgs[pr[0] - 1]]; }
+              if (!pick.length) { const pr = pageRange(d.chapters?.[i]?.pages); if (pr && imgs.length >= (d.chapters || []).length && imgs[pr[0] - 1]) pick = [imgs[pr[0] - 1]]; }
               if (!pick.length && imgs.length <= 3) pick = imgs;
               if (!off) setFull({ secs, images: pick.map((f) => ({ url: fileUrl(f.path), name: f.name })) });
             }
@@ -463,7 +470,7 @@ export function StudyChapter() {
           </div>
           <FullscreenBox className="panel study-panel">
             {!ch && tab !== 'teljes' && <div className="study-loading"><span className="spinner" /> A Mentor még dolgozik ezen a részen – addig olvasd a „📖 Teljes tananyag” fület!</div>}
-            {tab === 'teljes' && <FullText secs={full.secs} images={full.images} loading={full.loading} error={full.error} />}
+            {tab === 'teljes' && <FullText secs={full.secs} images={full.images} body={full.body} loading={full.loading} error={full.error} />}
             {ch && tab === 'vazlat' && <Timeline periods={periodsOf(ch, meta)} />}
             {ch && tab === 'vazlat' && (
               <div className="study-outline">
