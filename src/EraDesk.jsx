@@ -69,7 +69,7 @@ const KEYS = [
 const AMERICA = [
   [/\binka|machu picchu|cuzco|kipu|andok/i, 'inka'],
   [/azték|tenochtitl|cortés|moctezuma/i, 'aztek'],
-  [/\bmaják?\b|maja kultúr|maja birodalom|yucatán|tikal|chichén/i, 'maja'],
+  [/\bmaj(a|ák|ai)\b|maja kultúr|maja birodalom|yucatán|tikal|chichén/i, 'maja'],
   [/amerika ősi|kolumbusz előtti|prekolumbián/i, 'maja'],
 ];
 export function eraFor(p = {}) {
