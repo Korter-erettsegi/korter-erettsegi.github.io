@@ -13,6 +13,7 @@ import { toast, useHero } from '../hero.jsx';
 import EraDesk, { eraFor } from '../EraDesk.jsx';
 import Cornell from './Cornell.jsx';
 import FullText from './FullText.jsx';
+import AtlasMaps from '../AtlasMaps.jsx';
 import { Timeline, periodsOf, mindmapOf } from './NoteVisuals.jsx';
 import MindMap from './MindMap.jsx';
 import FullscreenBox from '../FullscreenBox.jsx';
@@ -513,6 +514,7 @@ export function StudyChapter() {
         </div>
       )}
 
+      <AtlasMaps maps={sub0?.maps} />
       {err && <p className="error">{err}</p>}
       {!ch && !err && !full.secs?.length && <div className="study-loading"><span className="spinner" /> A Mentor feldolgozza a fejezetet (először 20–60 másodperc, utána azonnal betölt)…</div>}
 
