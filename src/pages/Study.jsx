@@ -97,7 +97,7 @@ export function StudyHome() {
   const isGeo = (m) => m.subject === 'foldrajz';
   const isAlt = (m) => m.level === 'alt';
   // földrajz (érettségi): csak a tankönyvi leckékre bontott 9–10–11. évfolyamos tananyag
-  const subjMats = (mats || []).filter((m) => (subj === 'foldrajz') === isGeo(m) && isAlt(m) === alt && (!isExamMat(m) || examOk(m.subject)) && (subj !== 'foldrajz' || alt || m.digest?.geo));
+  const subjMats = (mats || []).filter((m) => (subj === 'foldrajz') === isGeo(m) && isAlt(m) === alt && (!isExamMat(m) || examOk(m.subject)) && (subj !== 'foldrajz' || alt || m.digest?.geo) && (subj !== 'tortenelem' || !alt || m.digest?.geo));
   const altCount = (mats || []).filter(isAlt).length;
   // a tankönyvi fejezetek alfejezetenként (x.y.z) jelennek meg az idővonalon, mindegyik a saját PDF-jével
   const chapters = useMemo(() => subjMats.flatMap((m) => (m.digest?.chapters || []).flatMap((c) => (c.subs?.length
@@ -111,7 +111,10 @@ export function StudyHome() {
         <Skyline />
         <div>
           <p className="emp-kicker">🧭 Tanulás</p>
-          {subj === 'foldrajz' ? <>
+          {subj === 'tortenelem' && alt ? <>
+            <h1>Történelem 5–8. osztály témakörönként</h1>
+            <p className="lead">Az 5., 6., 7. és 8. évfolyam tankönyvének leckéi egy vonalon, témakörönként, külön sávban az egyetemes és a magyar történelem. Kattints egy leckére: a tankönyv szövege, oldalai és a képes történelmi atlasz térképe nyílik meg, a Mentor pedig korosztálynak megfelelő vázlatot és magyarázatot ad hozzá.</p>
+          </> : subj === 'foldrajz' ? <>
             <h1>A földrajz tananyag témakörönként</h1>
             <p className="lead">A 9., 10. és 11. évfolyam tankönyveinek témakörei egy vonalon, a tankönyv sorrendjében, három sávban: természet-, társadalom- és gazdaságföldrajz. Kattints egy leckére: a tankönyv szövege, oldalai és a hozzá tartozó atlaszlap nyílik meg, a Mentor pedig vázlatot, fogalmakat és magyarázatot ad hozzá.</p>
           </> : <>
@@ -159,7 +162,8 @@ export function StudyHome() {
         <span className="small muted">{subj === 'foldrajz' ? '✓ = már feldolgoztad.' : 'Görgesd oldalra az idővonalat. ✓ = már feldolgoztad.'}</span>
       </div>
 
-      {mats && subj === 'tortenelem' && <TimeBands chapters={shown} done={done} />}
+      {mats && subj === 'tortenelem' && !alt && <TimeBands chapters={shown} done={done} />}
+      {mats && subj === 'tortenelem' && alt && <GeoLine mats={subjMats.filter((m) => !filter || m.id === filter)} done={done} lanes={ALT_LANES} note="Görgesd oldalra: balról jobbra az 5., 6., 7. és 8. évfolyam témakörei, a tankönyv sorrendjében, külön sávban az egyetemes és a magyar történelem. * = kiegészítő lecke. Forrás: Oktatási Hivatal, Történelem 5–8. tankönyv és Képes történelmi atlasz általános iskolásoknak." />}
       {mats && subj === 'foldrajz' && !alt && <GeoLine mats={subjMats.filter((m) => !filter || m.id === filter)} done={done} />}
       {mats && subj === 'foldrajz' && alt && <GeoBoard mats={subjMats.filter((m) => !filter || m.id === filter)} done={done} />}
 
@@ -283,9 +287,12 @@ function GeoBoard({ mats, done }) {
 // Földrajz: a 9–10–11. évfolyam tankönyveinek témakörei sorban egy vonalon, három sávban
 // (természet-, társadalom- és gazdaságföldrajz); minden lecke a saját tankönyvi oldalaival nyílik meg
 const GEO_LANES = [['termeszet', '🏔️ Természetföldrajz'], ['tarsadalom', '👥 Társadalomföldrajz'], ['gazdasag', '🏭 Gazdaságföldrajz']];
-function GeoLine({ mats, done }) {
+const ALT_LANES = [['egyetemes', '🌍 Egyetemes történelem'], ['magyar', '🇭🇺 Magyar történelem'], ['egyeb', '🧭 Személyes történelem']];
+function GeoLine({ mats, done, lanes = GEO_LANES, note }) {
   const list = mats.filter((m) => m.digest?.geo).sort((a, b) => (a.digest.grade || 0) - (b.digest.grade || 0));
-  if (!list.length) return <p className="muted">Még nincs feltöltött földrajz tankönyv.</p>;
+  if (!list.length) return <p className="muted">Még nincs feltöltött tankönyv.</p>;
+  // üres sáv (pl. nincs „személyes történelem” lecke a szűrt évfolyamon) nem jelenik meg
+  lanes = lanes.filter(([lane]) => list.some((m) => (m.digest.chapters || []).some((c) => (c.subs || []).some((x) => x.lane === lane))));
   const cols = list.flatMap((m) => (m.digest.chapters || []).map((c) => ({ m, c })));
   return (
     <div className="geoline-wrap">
@@ -297,7 +304,7 @@ function GeoLine({ mats, done }) {
             <b>{c.title}</b>
           </div>
         ))}
-        {GEO_LANES.map(([lane, name]) => [
+        {lanes.map(([lane, name]) => [
           <div key={`l-${lane}`} className={`gl-lane gl-${lane}`}>{name}</div>,
           ...cols.map(({ m, c }, k) => (
             <div key={`${lane}-${m.id}-${c.idx}`} className={`gl-cell gl-${lane}${k === 0 || cols[k - 1].m.id !== m.id ? ' gl-first' : ''}`}>
@@ -310,7 +317,7 @@ function GeoLine({ mats, done }) {
           )),
         ])}
       </div>
-      <p className="small muted">Görgesd oldalra: balról jobbra a 9., a 10. és a 11. évfolyam témakörei, a tankönyv sorrendjében. * = kiegészítő tananyag. Forrás: Oktatási Hivatal, Földrajz 9., 10. és 11. tankönyv.</p>
+      <p className="small muted">{note || 'Görgesd oldalra: balról jobbra a 9., a 10. és a 11. évfolyam témakörei, a tankönyv sorrendjében. * = kiegészítő tananyag. Forrás: Oktatási Hivatal, Földrajz 9., 10. és 11. tankönyv.'}</p>
     </div>
   );
 }
@@ -546,7 +553,7 @@ export function StudyChapter() {
       <EraDesk era={era}>
       <p className="row space wrap"><Link to="/tanulas">← Idővonal</Link>{full.pdfLinks?.length
         ? <span className="small">{full.pdfLinks.map((l) => <a key={l.url} href={l.url} target="_blank" rel="noreferrer" style={{ marginLeft: 12 }}>📄 PDF: {l.label}</a>)}</span>
-        : mat && !full.loading && full.secs?.length > 0 && <Link to={`/tananyagok/${mid}`} className="small">📄 Az eredeti PDF megnyitása</Link>}</p>
+        : mat && !full.loading && full.secs?.length > 0 && <Link to={`/tananyagok/${mid}`} className="small">{sub0?.imgs ? '📚 A tankönyv összes leckéje' : '📄 Az eredeti PDF megnyitása'}</Link>}</p>
       <p className="emp-kicker">{mat?.title}</p>
       <h1>{meta ? (sub0 ? meta.title : `${i + 1}. ${meta.title}`) : 'Fejezet'}</h1>
       {meta && (meta.from != null || meta.summary) && <p className="muted">{meta.from != null ? `${yearLabel(meta.from)} – ${yearLabel(meta.to)}` : ''}{meta.from != null && meta.summary ? ' · ' : ''}{meta.summary || ''}</p>}
