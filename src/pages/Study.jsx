@@ -521,18 +521,48 @@ function Cards({ items }) {
 }
 
 function Dates({ dates }) {
+  const ref = useRef(null);
+  const [w, setW] = useState(900);
+  useEffect(() => {
+    if (!ref.current) return undefined;
+    const ro = new ResizeObserver(([e]) => setW(e.contentRect.width || 900));
+    ro.observe(ref.current);
+    return () => ro.disconnect();
+  }, []);
   if (!dates.length) return <p className="muted">Ebben a fejezetben nincs évszám.</p>;
   const ys = dates.map((d) => Number(d.year) || 0);
   const lo = Math.min(...ys), hi = Math.max(...ys);
   const span = Math.max(1, hi - lo);
+  // a címkék ne takarják egymást: felváltva fent és lent, és ha kell, több sorban egymás fölött
+  const LW = 150; const gap = ((LW + 10) / Math.max(320, w)) * 100;
+  const ends = { up: [], down: [] };
+  const placed = dates.map((d) => {
+    const x = 4 + ((Number(d.year) - lo) / span) * 92;
+    let best = null;
+    for (let lvl = 0; lvl < 6 && !best; lvl += 1) {
+      for (const side of ['up', 'down']) {
+        if ((ends[side][lvl] ?? -1e9) + gap <= x) { best = { side, lvl }; break; }
+      }
+    }
+    if (!best) { best = { side: 'down', lvl: ends.down.length }; }
+    ends[best.side][best.lvl] = x;
+    return { d, x, ...best };
+  });
+  const LH = 64;
+  const upN = Math.max(0, ...placed.filter((p) => p.side === 'up').map((p) => p.lvl + 1));
+  const downN = Math.max(0, ...placed.filter((p) => p.side === 'down').map((p) => p.lvl + 1));
+  const top = upN * LH + 12; const height = top + downN * LH + 24;
   return (
     <div>
-      <div className="study-tline">
-        <div className="study-tline-bar" />
-        {dates.map((d, k) => (
-          <div key={k} className={`study-tpoint ${k % 2 ? 'down' : 'up'}`} style={{ left: `${4 + ((Number(d.year) - lo) / span) * 92}%` }}>
+      <div className="study-tline" ref={ref} style={{ height }}>
+        <div className="study-tline-bar" style={{ top }} />
+        {placed.map(({ d, x, side, lvl }, k) => (
+          <div key={k} className="study-tpoint" style={{ left: `${x}%`, top }}>
             <span className="study-tdot" />
-            <span className="study-tlabel"><b>{d.when}</b><br />{d.e.length > 48 ? `${d.e.slice(0, 47)}…` : d.e}</span>
+            <span className="study-tstem" style={side === 'up' ? { bottom: 6, height: lvl * LH + 8 } : { top: 6, height: lvl * LH + 10 }} />
+            <span className="study-tlabel" style={{ ...(side === 'up' ? { bottom: 14 + lvl * LH } : { top: 16 + lvl * LH }), transform: `translateX(${x < 9 ? -12 : x > 91 ? -88 : -50}%)` }} title={`${d.when}: ${d.e}`}>
+              <b>{d.when}</b><br />{d.e.length > 60 ? `${d.e.slice(0, 58)}…` : d.e}
+            </span>
           </div>
         ))}
       </div>
