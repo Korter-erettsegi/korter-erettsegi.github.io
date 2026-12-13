@@ -144,7 +144,7 @@ export default function Planner() {
         <div className="row gap wrap center-v">
           <select className="input" value={mat} onChange={(e) => loadDigest(e.target.value)}>
             <option value="">1. Válassz tananyagot…</option>
-            {mats.filter((m) => subjOf(m) === subject && (!isExamMat(m) || examOk(m.subject))).map((m) => <option key={m.id} value={m.id}>{m.folder ? `${m.folder} / ` : ''}{m.title}</option>)}
+            {mats.filter((m) => subjOf(m) === subject && !isExamMat(m)).map((m) => <option key={m.id} value={m.id}>{m.folder ? `${m.folder} / ` : ''}{m.title}</option>)}
           </select>
           {dg && <select className="input" value={chi} onChange={(e) => loadChapter(e.target.value)}>
             <option value="">2. Válassz témát (fejezetet)…</option>

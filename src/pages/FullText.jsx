@@ -4,11 +4,17 @@ import { hiYears, sentences } from '../pdfText.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-export default function FullText({ secs, loading, error }) {
+export default function FullText({ secs, images, loading, error }) {
   const [view, setView] = useState('pontok'); // pontok | szoveg
   if (loading) return <div className="study-loading"><span className="spinner" /> A PDF szövegének kinyerése és rendszerezése…</div>;
   if (error) return <p className="error">{error}</p>;
-  if (!secs?.length) return <p className="muted">Ehhez a fejezethez nem találtam szöveges PDF-et (lehet, hogy beszkennelt kép). Ilyenkor a Vázlat fül a Mentor feldolgozását mutatja.</p>;
+  if (!secs?.length && images?.length) return (
+    <div className="fulltext">
+      <p className="small muted">Ez a tananyag <b>illusztrált tanulólap</b> (kép), nem szöveges PDF. A teljes lap itt látható; a Vázlat, a Cornell-jegyzet és a többi fül a Mentor feldolgozását mutatja.</p>
+      {images.map((im) => <a key={im.url} href={im.url} target="_blank" rel="noreferrer"><img src={im.url} alt={im.name} style={{ width: '100%', height: 'auto', borderRadius: 8, display: 'block', margin: '8px 0' }} /></a>)}
+    </div>
+  );
+  if (!secs?.length) return <p className="muted">Ehhez a fejezethez nincs szöveges PDF (a tananyag Word-fájl, kép vagy beszkennelt oldal). Ilyenkor a Vázlat fül a Mentor feldolgozását mutatja.</p>;
   return (
     <div className="fulltext">
       <div className="row space wrap no-print">

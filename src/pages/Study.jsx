@@ -4,7 +4,8 @@ import TopicSources from '../TopicSources.jsx';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useSubject, SubjectTabs, setSubject, isExamMat } from '../subject.jsx';
 import { useExamAccess } from '../features.js';
-import { supabase } from '../supabase.js';
+import { supabase, fileUrl } from '../supabase.js';
+import { normalize } from '../data.js';
 import { useAuth } from '../App.jsx';
 import { useAsync } from '../useAsync.js';
 import { askAI, mdToHtml } from '../ai.js';
@@ -29,8 +30,9 @@ async function loadAll() {
     supabase.from('material_digests').select('material_id,data'),
   ]);
   const dmap = Object.fromEntries((digs || []).map((d) => [d.material_id, d.data]));
+  // a szóbeli érettségi tételek NEM tananyagok: azok a Szóbeli fülön vannak
   // csak a fájllal (PDF, Word, kép) rendelkező, vagy már fejezetekre bontott (pl. általános iskolai) tananyagok
-  const list = (mats || []).filter((m) => ((m.material_files || []).length > 0 || dmap[m.id]) && m.folder !== 'Archív')
+  const list = (mats || []).filter((m) => ((m.material_files || []).length > 0 || dmap[m.id]) && m.folder !== 'Archív' && !isExamMat(m))
     .sort((a, b) => (parseInt(a.title, 10) || 99) - (parseInt(b.title, 10) || 99) || a.title.localeCompare(b.title, 'hu'));
   return list.map((m, i) => ({ ...m, color: MAT_COLORS[i % MAT_COLORS.length], digest: dmap[m.id] || null }));
 }
@@ -393,6 +395,21 @@ export function StudyChapter() {
           const st = await materialStructure(mid);
           secs = chapterSections(st, d.chapters || [], i);
           if (!off) setFull({ secs });
+          // nincs szöveges PDF (pl. illusztrált tanulólap): a fejezethez tartozó kép jelenjen meg
+          if (!secs.length) {
+            const { data: fl } = await supabase.from('material_files').select('path,name,mime,sort').eq('material_id', mid).order('sort');
+            const imgs = (fl || []).filter((f) => /^image\//.test(f.mime || '') || /\.(jpe?g|png|webp|gif)$/i.test(f.name || ''));
+            if (imgs.length) {
+              const words = (t) => normalize(String(t || '').replace(/\.[a-z0-9]+$/i, '')).replace(/[^a-z0-9]+/g, ' ').split(' ').filter((w) => w.length > 3);
+              const want = new Set(words(d.chapters?.[i]?.title));
+              const score = (f) => words(f.name.replace(/_/g, ' ')).filter((w) => want.has(w)).length;
+              let best = imgs.map((f) => [score(f), f]).sort((a, b) => b[0] - a[0]).filter(([n]) => n > 0 && n >= ([...want].length > 2 ? 2 : 1));
+              let pick = best.length ? [best[0][1]] : [];
+              if (!pick.length) { const pr = pageRange(d.chapters?.[i]?.pages); if (pr && imgs[pr[0] - 1]) pick = [imgs[pr[0] - 1]]; }
+              if (!pick.length && imgs.length <= 3) pick = imgs;
+              if (!off) setFull({ secs, images: pick.map((f) => ({ url: fileUrl(f.path), name: f.name })) });
+            }
+          }
         } catch (e) { if (!off) setFull({ error: `A PDF szövegét nem sikerült kinyerni: ${e.message}` }); }
         const fulltext = secsText(secs);
         const c = await askAI({ action: 'chapter', material_id: mid, idx: i, fulltext });
@@ -446,7 +463,7 @@ export function StudyChapter() {
           </div>
           <FullscreenBox className="panel study-panel">
             {!ch && tab !== 'teljes' && <div className="study-loading"><span className="spinner" /> A Mentor még dolgozik ezen a részen – addig olvasd a „📖 Teljes tananyag” fület!</div>}
-            {tab === 'teljes' && <FullText secs={full.secs} loading={full.loading} error={full.error} />}
+            {tab === 'teljes' && <FullText secs={full.secs} images={full.images} loading={full.loading} error={full.error} />}
             {ch && tab === 'vazlat' && <Timeline periods={periodsOf(ch, meta)} />}
             {ch && tab === 'vazlat' && (
               <div className="study-outline">
