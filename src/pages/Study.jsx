@@ -395,6 +395,7 @@ export function StudyChapter() {
           const st = await materialStructure(mid);
           secs = chapterSections(st, d.chapters || [], i);
           let from = null;
+          const pdfLinks = [];
           // képes tanulólap (nincs saját PDF): a fejezethez kapcsolt tananyag-PDF pontos szövege
           const links = d.chapters?.[i]?.pdf;
           if (!secs.length && Array.isArray(links) && links.length) {
@@ -402,16 +403,19 @@ export function StudyChapter() {
             for (const ln of links) {
               const st2 = await materialStructure(ln.m);
               if (!st2) continue;
-              const [{ data: dg2 }, { data: m2 }] = await Promise.all([
+              const [{ data: dg2 }, { data: m2 }, { data: f2 }] = await Promise.all([
                 supabase.from('material_digests').select('data').eq('material_id', ln.m).maybeSingle(),
                 supabase.from('materials').select('title').eq('id', ln.m).maybeSingle(),
+                supabase.from('material_files').select('path,name,mime').eq('material_id', ln.m).order('sort'),
               ]);
+              const pdf2 = (f2 || []).find((f) => /pdf/i.test(f.mime || '') || /\.pdf$/i.test(f.name || ''));
               const chs = dg2?.data?.chapters || [];
               const part = ln.idx != null ? chapterSections(st2, chs, ln.idx) : st2.secs.filter((x) => x.page >= ln.from && x.page <= (ln.to ?? ln.from));
+              if (part.length && pdf2) pdfLinks.push({ label: chs[ln.idx]?.title || m2?.title || 'Tananyag', url: `${fileUrl(pdf2.path)}#page=${part[0].page || 1}` });
               if (part.length) { secs = secs.concat(part); from.push(`${m2?.title || 'Tananyag'}${ln.idx != null && chs[ln.idx] ? ` – ${chs[ln.idx].title}` : ''}`); }
             }
           }
-          if (!off) setFull({ secs, from });
+          if (!off) setFull({ secs, from, pdfLinks });
           // nincs szöveges PDF (pl. illusztrált tanulólap): a fejezethez tartozó kép jelenjen meg
           // nincs PDF, de a tananyag szövegként van feltöltve (pl. általános iskolai anyagok): a fejezet része ebből
           if (!secs.length && m?.body && m.body.length > 200) {
@@ -431,7 +435,7 @@ export function StudyChapter() {
               let pick = best.length ? [best[0][1]] : [];
               if (!pick.length) { const pr = pageRange(d.chapters?.[i]?.pages); if (pr && imgs.length >= (d.chapters || []).length && imgs[pr[0] - 1]) pick = [imgs[pr[0] - 1]]; }
               if (!pick.length && imgs.length <= 3) pick = imgs;
-              if (!off) setFull({ secs, from, images: pick.map((f) => ({ url: fileUrl(f.path), name: f.name })) });
+              if (!off) setFull({ secs, from, pdfLinks, images: pick.map((f) => ({ url: fileUrl(f.path), name: f.name })) });
             }
           }
         } catch (e) { if (!off) setFull({ error: `A PDF szövegét nem sikerült kinyerni: ${e.message}` }); }
@@ -466,7 +470,11 @@ export function StudyChapter() {
   return (
     <div className="container page study-page">
       <EraDesk era={era}>
-      <p className="row space wrap"><Link to="/tanulas">← Idővonal</Link>{mat && <Link to={`/tananyagok/${mid}`} className="small">📄 Az eredeti PDF megnyitása</Link>}</p>
+      <p className="row space wrap"><Link to="/tanulas">← Idővonal</Link>{full.pdfLinks?.length
+        ? <span className="small">{full.pdfLinks.map((l) => <a key={l.url} href={l.url} target="_blank" rel="noreferrer" style={{ marginLeft: 12 }}>📄 PDF: {l.label}</a>)}</span>
+        : full.images?.length
+          ? <a className="small" href={full.images[0].url} target="_blank" rel="noreferrer">🖼️ A tanulólap megnyitása</a>
+          : mat && <Link to={`/tananyagok/${mid}`} className="small">📄 Az eredeti PDF megnyitása</Link>}</p>
       <p className="emp-kicker">{mat?.title}</p>
       <h1>{meta ? `${i + 1}. ${meta.title}` : 'Fejezet'}</h1>
       {meta && <p className="muted">{yearLabel(meta.from)} – {yearLabel(meta.to)} · {meta.summary}</p>}
