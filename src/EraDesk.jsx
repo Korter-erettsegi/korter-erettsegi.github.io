@@ -118,7 +118,7 @@ export function useRoomKey() {
   return k;
 }
 // szoba → a hozzá tartozó íróasztal-kép (feltöltött háttér); ha nincs, a szoba képe
-export const ROOM_DESK = { oskor: 'oskor', jovo: 'jovo', egyiptom: 'egyiptom', antik: 'egyiptom', kozepkor: 'kozepkor', felfedezesek: 'felfedezesek', felvilagosodas: 'felvilagosodas', reformkor: 'reformkor', vilaghaboruk: 'vilaghaboruk', hideghaboru: 'allamszoc', jelen: 'jelenkor' };
+export const ROOM_DESK = { oskor: 'oskor', jovo: 'jovo', maja: 'maja', aztek: 'aztek', inka: 'inka', egyiptom: 'egyiptom', antik: 'egyiptom', kozepkor: 'kozepkor', felfedezesek: 'felfedezesek', felvilagosodas: 'felvilagosodas', reformkor: 'reformkor', vilaghaboruk: 'vilaghaboruk', hideghaboru: 'allamszoc', jelen: 'jelenkor' };
 
 const abs = (f) => new URL(`${import.meta.env.BASE_URL || './'}bg/${f}`, document.baseURI).href;
 
