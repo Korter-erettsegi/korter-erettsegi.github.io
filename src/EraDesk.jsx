@@ -17,6 +17,9 @@ export const ERA_BG = {
   allamszoc: { name: 'Államszocializmus – Magyarország', paper: '#eed7b7' },
   jelenkor: { name: 'Jelenkor – Magyarország', paper: '#e7ddd2' },
   jovo: { name: 'A jövő – Budapest 2150', paper: '#ecddcd' },
+  maja: { name: 'Maják – őserdei templomvárosok', paper: '#edd4b7' },
+  aztek: { name: 'Aztékok – Tenochtitlán', paper: '#eed2ac' },
+  inka: { name: 'Inkák – az Andok teraszai', paper: '#edd2b6' },
 };
 
 // évszám → háttér (magyar vagy egyetemes szál szerint)
@@ -63,8 +66,16 @@ const KEYS = [
  * A háttér kiválasztása.
  * @param {{from?:number,to?:number,scope?:string,subject?:string,text?:string}} p
  */
+const AMERICA = [
+  [/\binka|machu picchu|cuzco|kipu|andok/i, 'inka'],
+  [/azték|tenochtitl|cortés|moctezuma/i, 'aztek'],
+  [/\bmaják?\b|maja kultúr|maja birodalom|yucatán|tikal|chichén/i, 'maja'],
+  [/amerika ősi|kolumbusz előtti|prekolumbián/i, 'maja'],
+];
 export function eraFor(p = {}) {
-  if (p.subject === 'foldrajz') return 'felfedezesek';
+  const tx = p.text || '';
+  for (const [re, k] of AMERICA) if (re.test(tx)) return k;
+  if (p.subject === 'foldrajz') return /latin-amerik|dél-amerik|közép-amerik|mexikó/i.test(tx) ? 'inka' : 'felfedezesek';
   const hu = /^magyar$|hazai/i.test(p.scope || '');
   const t = p.text || '';
   // ha nem tudjuk, magyar vagy egyetemes-e a téma, előbb a kulcsszavak döntenek (pl. Mátyás → Hunyadiak kora)
