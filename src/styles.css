@@ -2002,3 +2002,49 @@ a.lex-ask { text-decoration: none; display: inline-block; margin-left: 6px; }
 .badge span { font-size: 1.6rem; }
 .badge small { color: var(--muted); font-size: .72rem; }
 .earn-list { padding-left: 18px; display: grid; gap: 4px; }
+
+/* ---------- korszakháttér: íróasztal + papírlap ---------- */
+.eradesk { position: relative; }
+.eradesk-bg { position: fixed; inset: 0; z-index: -1; background: #2b1f14; overflow: hidden; }
+/* az egész asztal látsszon a tárgyaival (contain), a maradék helyet ugyanennek elmosott változata tölti ki */
+.eradesk-bg::before { content: ''; position: absolute; inset: -30px; background: var(--era-img) center / cover no-repeat; filter: blur(18px) brightness(.7); }
+.eradesk-bg::after { content: ''; position: absolute; inset: 0; background: var(--era-img) center 60% / contain no-repeat; }
+@media (max-width: 800px) { .eradesk-bg::before, .eradesk-bg::after { background-image: var(--era-img-s); } .eradesk-bg::after { background-size: cover; } }
+.eradesk-toggle { position: absolute; top: -6px; right: 0; z-index: 3; font: inherit; font-size: .78rem; border: 1px solid rgb(0 0 0 / .15); background: rgb(255 255 255 / .85); color: #3b2a16; border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+.eradesk.on > .eradesk-toggle { top: 10px; right: 12px; }
+.eradesk-sheet {
+  position: relative; margin: 6px auto 24px; padding: 34px clamp(16px, 4vw, 48px) 40px;
+  background: var(--era-paper) var(--era-paper-img) repeat; background-size: 520px 410px;
+  border-radius: 6px; box-shadow: 0 2px 4px rgb(0 0 0 / .25), 0 18px 50px rgb(0 0 0 / .35), inset 0 0 60px rgb(120 80 30 / .18);
+  --bg: transparent; --fg: hsl(25 35% 14%); --muted: hsl(25 18% 32%); --card: rgb(255 252 244 / .72); --soft: rgb(120 90 50 / .10);
+  --border: rgb(110 80 40 / .28); --primary: hsl(218 45% 26%); --primary-fg: hsl(40 40% 97%); --accent: hsl(36 70% 88%); --accent-fg: hsl(28 60% 22%);
+  --ok: hsl(145 45% 28%); --bad: hsl(4 62% 40%); --hist: hsl(18 60% 36%); --geo: hsl(170 45% 26%);
+  color: var(--fg); color-scheme: light;
+}
+.eradesk-sheet :is(h1, h2, h3) { font-family: var(--serif); }
+@media (max-width: 640px) { .eradesk-sheet { padding: 26px 12px 28px; margin: 4px -8px 16px; } }
+body.has-eradesk footer { position: relative; background: rgb(20 14 8 / .72); color: #f3e6cf; }
+body.has-eradesk footer a { color: #ffd98a; }
+@media print { .eradesk-bg, .eradesk-toggle { display: none !important; } .eradesk-sheet { box-shadow: none; background: #fff; padding: 0; } }
+.study-jump { border-color: var(--primary); box-shadow: 0 0 0 3px rgb(40 70 140 / .15); font-weight: 600; }
+
+/* ---------- a választott szoba minden oldalon ---------- */
+.room-backdrop { position: fixed; inset: 0; z-index: -2; background: #2a2018 var(--era-img) center / cover no-repeat; }
+.room-backdrop::after { content: ''; position: absolute; inset: 0; --o: hsl(40 33% 96%); background: linear-gradient(90deg, color-mix(in srgb, var(--o) 25%, transparent), color-mix(in srgb, var(--o) 88%, transparent) 16%, color-mix(in srgb, var(--o) 88%, transparent) 84%, color-mix(in srgb, var(--o) 25%, transparent)); }
+[data-theme='dark'] .room-backdrop::after { --o: hsl(222 30% 9%); }
+@media (max-width: 900px) { .room-backdrop::after { background: color-mix(in srgb, var(--o) 86%, transparent); } }
+@media (max-width: 800px) { .room-backdrop { background-image: var(--era-img-s); } }
+body.has-eradesk .room-backdrop { display: none; }
+body:has(.room-backdrop) { background: transparent; }
+html:has(.room-backdrop) { background: var(--bg); }
+.room-dock { position: fixed; left: 14px; bottom: 14px; z-index: 60; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.room-dock-btn { display: flex; align-items: center; gap: 8px; font: inherit; font-weight: 700; font-size: .92rem; padding: 5px 14px 5px 5px; border-radius: 999px; border: 2px solid #c9a35c; background: #2b1f14; color: #f6e7c8; cursor: pointer; box-shadow: 0 6px 18px rgb(0 0 0 / .3); }
+.rd-thumb { width: 34px; height: 34px; border-radius: 50%; background: center / cover; border: 1px solid rgb(255 255 255 / .4); }
+.room-dock-panel { width: min(360px, calc(100vw - 28px)); max-height: 70vh; overflow: auto; background: var(--card); color: var(--fg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; box-shadow: 0 14px 40px rgb(0 0 0 / .3); }
+.room-dock-list { display: grid; gap: 6px; margin-top: 6px; }
+.room-dock-list button { display: flex; gap: 10px; align-items: center; text-align: left; font: inherit; padding: 7px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--soft); color: var(--fg); cursor: pointer; }
+.room-dock-list button:hover { border-color: var(--primary); }
+.room-dock-list small { display: block; color: var(--muted); font-size: .76rem; }
+.rd-ico { font-size: 1.3rem; }
+@media (max-width: 640px) { .room-dock-btn span:last-child { display: none; } .room-dock-btn { padding: 4px; } }
+@media print { .room-backdrop, .room-dock { display: none !important; } }

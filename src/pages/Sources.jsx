@@ -11,6 +11,7 @@ import { SUBJECTS } from '../data.js';
 import { toast, useHero } from '../hero.jsx';
 import Highlighter from '../Highlighter.jsx';
 import { KIND, kindOf, loadAll } from '../sourceKinds.js';
+import EraDesk, { eraFor } from '../EraDesk.jsx';
 import { UNIVERSAL, HUNGARIAN } from '../studyEras.js';
 
 const yl = (y) => (y == null ? '' : y < 0 ? `Kr. e. ${-y}` : `${y}`);
@@ -183,6 +184,7 @@ export function SourceView() {
 
   return (
     <div className="container page src-page">
+      <EraDesk era={eraFor({ from: s.year_from ?? s.from, to: s.year_to ?? s.to, subject: s.subject, text: `${s.title} ${s.topic || ''}` })}>
       <p className="row space wrap"><Link to="/forrasok">← Források</Link>{isTeacher && <Link className="btn btn-sm" to={`/tanar/forras/${s.id}`}>Szerkesztés és eredmények</Link>}</p>
       <h1>{s.title}</h1>
       <p className="muted small">{SUBJECTS[s.subject]}{s.topic ? ` · ${s.topic}` : ''}{s.exam ? ` · ${s.exam}` : ''}{yrs(s) ? ` · ${yrs(s)}` : ''} · {total} pont</p>
@@ -227,6 +229,7 @@ export function SourceView() {
           )}
         </div>
       </div>
+      </EraDesk>
     </div>
   );
 }

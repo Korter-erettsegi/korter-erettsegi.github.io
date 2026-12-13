@@ -26,12 +26,12 @@ export default function Room({ greeting }) {
   useEffect(() => {
     let off = false;
     const local = load(`kortar-room:${who}`, '');
-    if (local) { setEraKey(local); return undefined; } // ezen az eszközön már választott
+    if (local) { setEraKey(local); if (load('kortar-room-era2', '') !== local) { save('kortar-room-era2', local); window.dispatchEvent(new Event('kortar-room-change')); } return undefined; } // ezen az eszközön már választott
     (async () => {
       let era = null;
       try { const { data } = await supabase.rpc('room_get', { p_token: isTeacher ? null : (student?.token || null) }); era = data; } catch { /* nincs net */ }
       if (off) return;
-      if (era && ROOM_ERAS.some((e) => e.key === era)) { setEraKey(era); save(`kortar-room:${who}`, era); }
+      if (era && ROOM_ERAS.some((e) => e.key === era)) { setEraKey(era); save(`kortar-room:${who}`, era); save('kortar-room-era2', era); window.dispatchEvent(new Event('kortar-room-change')); }
       else setPicker(true); // még sosem választott: első belépés
     })();
     return () => { off = true; };
@@ -40,7 +40,7 @@ export default function Room({ greeting }) {
   const idx = ROOM_ERAS.indexOf(era);
 
   const remember = (k) => {
-    save(`kortar-room:${who}`, k); save('kortar-room-era2', k);
+    save(`kortar-room:${who}`, k); save('kortar-room-era2', k); window.dispatchEvent(new Event('kortar-room-change'));
     supabase.rpc('room_set', { p_token: isTeacher ? null : (student?.token || null), p_era: k }).then(() => {}, () => {});
   };
   const pickEra = (k) => { setEraKey(k); setHover(null); setView('szoba'); remember(k); };

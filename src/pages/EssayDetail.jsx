@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { loadEsszek, ESSAY_KINDS, LEVELS, normalize, wordCount } from '../data.js';
 import { useAsync } from '../useAsync.js';
+import EraDesk, { eraFor } from '../EraDesk.jsx';
 import { useHero } from '../hero.jsx';
 
 const GLOSS = [
@@ -246,6 +247,7 @@ function EssayPage({ id }) {
 
   return (
     <div className="container page">
+      <EraDesk era={eraFor({ scope: e.scope, text: `${e.title} ${e.tema || ''} ${e.tk || ''} ${e.task || ''}` })}>
       <p><Link to="/esszemuhely">← Esszéműhely</Link></p>
       <div className="badges">
         <span className="badge">{e.code}</span>
@@ -279,6 +281,7 @@ function EssayPage({ id }) {
       {tab === 'szoszedet' && <Glossary e={e} text={text} />}
       {tab === 'kulcs' && <Key e={e} />}
       {tab === 'minta' && <Sample e={e} />}
+      </EraDesk>
     </div>
   );
 }
