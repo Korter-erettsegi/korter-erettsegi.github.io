@@ -30,6 +30,7 @@ export async function lessonPool({ ch, meta, matId }) {
   const { data: mats } = await supabase.from('materials').select('id,title,topic,folder,material_files(path,name,mime,sort)');
   const imgs = [];
   (mats || []).forEach((m) => {
+    if (/^szóbeli érettségi/i.test(String(m.folder || '').trim()) && m.id !== matId) return;
     const inEra = m.id === matId || (m.topic && eras.has(m.topic));
     if (!inEra) return;
     const base = (m.id === matId ? 3 : 0) + scoreOf(m.title, keys, 2);

@@ -16,7 +16,7 @@ async function pdfjs() {
   return pdfjsP;
 }
 
-const VER = 3;
+const VER = 3; // a gyorsítótár csak a kinyert szöveget tárolja, a fejezetkivágás mindig frissen fut
 const mem = new Map();
 const norm = (s) => normalize(s).replace(/[^a-z0-9]+/g, ' ').trim();
 
@@ -142,18 +142,36 @@ export async function materialStructure(materialId) {
 
 const titleKey = (t) => norm(String(t || '').replace(/^\s*([\dIVX]+\.)+\s*/, '')).slice(0, 40);
 
-// egy fejezet kivágása: a fejezet címétől a következő fejezet címéig; ha a cím nem található, az oldalszámok szerint
+// egy fejezet kivágása: a fejezet címétől a következő fejezet címéig; ha a cím nem található, az oldalszámok szerint.
+// A fejezetek sorban követik egymást: a keresés mindig az előző fejezet kezdete után folytatódik, így a borító
+// vagy a tartalomjegyzék címei (pl. „10. Magyarország 1945-től a rendszerváltásig”) nem téveszthetők össze egy alfejezettel.
+const numOf = (t) => (String(t || '').match(/^\s*((?:\d+\.)+\d*)/) || [])[1]?.replace(/\.$/, '') || '';
+function chapterStarts(secs, chapters) {
+  const keys = (chapters || []).map((c) => ({ k: titleKey(c.title), num: numOf(c.title) }));
+  const hit = (s, { k, num }) => {
+    const hn = numOf(s.h);
+    if (num && num.includes('.') && hn) return hn === num; // számozott alfejezet: a szám dönt („10.6” ≠ „10.6.1”)
+    const n = norm(s.h);
+    return !!k && k.length > 5 && (n.includes(k) || (n.length >= Math.max(12, k.length * 0.7) && k.includes(n)));
+  };
+  const starts = []; let from = 0;
+  keys.forEach((key) => {
+    let at = -1;
+    for (let j = from; j < secs.length; j += 1) if (hit(secs[j], key)) { at = j; break; }
+    starts.push(at);
+    if (at >= 0) from = at + 1;
+  });
+  return starts;
+}
+
 export function chapterSections(struct, chapters, idx) {
   if (!struct?.secs?.length) return [];
   const secs = struct.secs;
-  const want = titleKey(chapters?.[idx]?.title);
-  const others = (chapters || []).map((c, k) => (k === idx ? null : titleKey(c.title))).filter((x) => x && x.length > 5);
-  const match = (h, k) => { const n = norm(h); return k && k.length > 5 && (n.includes(k) || (n.length > 8 && k.includes(n.slice(0, 30)))); };
-  let start = want ? secs.findIndex((s) => match(s.h, want)) : -1;
+  const starts = chapterStarts(secs, chapters);
+  const start = starts[idx];
   if (start >= 0) {
-    let end = secs.length;
-    for (let k = start + 1; k < secs.length; k += 1) if (others.some((o) => match(secs[k].h, o))) { end = k; break; }
-    return secs.slice(start, end);
+    const next = starts.slice(idx + 1).find((x) => x > start);
+    return secs.slice(start, next ?? secs.length);
   }
   const pr = pageRange(chapters?.[idx]?.pages);
   if (pr) return secs.filter((s) => !s.page || (s.page >= pr[0] && s.page <= pr[1]));
