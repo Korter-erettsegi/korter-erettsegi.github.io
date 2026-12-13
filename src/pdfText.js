@@ -6,7 +6,7 @@ import { normalize } from './data.js';
 import { pageRange } from './figures.js';
 
 let pdfjsP = null;
-async function pdfjs() {
+export async function pdfjs() {
   if (!pdfjsP) {
     pdfjsP = Promise.all([
       import('pdfjs-dist/legacy/build/pdf.mjs'),

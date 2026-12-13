@@ -523,7 +523,7 @@ export function StudyChapter() {
           </div>
           <FullscreenBox className="panel study-panel">
             {!ch && tab !== 'teljes' && <div className="study-loading"><span className="spinner" /> A Mentor még dolgozik ezen a részen – addig olvasd a „📖 Teljes tananyag” fület!</div>}
-            {tab === 'teljes' && <FullText secs={full.secs} from={full.from} images={full.images} body={full.body} loading={full.loading} error={full.error} />}
+            {tab === 'teljes' && <FullText key={`${mid}-${i}-${al}`} pdfUrl={full.pdfLinks?.find((l) => !l.url.includes('#page='))?.url} secs={full.secs} from={full.from} images={full.images} body={full.body} loading={full.loading} error={full.error} />}
             {ch && tab === 'vazlat' && <Timeline periods={periodsOf(ch, meta)} />}
             {ch && tab === 'vazlat' && (
               <div className="study-outline">
