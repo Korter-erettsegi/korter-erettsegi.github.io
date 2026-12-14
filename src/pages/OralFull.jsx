@@ -1,6 +1,6 @@
 // Szóbeli tétel teljes kidolgozása: jegyzetfülek (gondolattérkép, vázlat + időszalag, Cornell, ellenőrzés)
 // és a tanári tömeges kidolgozó (webes ellenőrzés + 12 perces mintafelelet).
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { supabase } from '../supabase.js';
 import { askAI } from '../ai.js';
 import { toast } from '../hero.jsx';
@@ -23,19 +23,53 @@ export function topicAsChapter(topic) {
   };
 }
 
-export function NotReady({ isTeacher }) {
-  return <p className="muted">Ennek a tételnek még nincs teljes kidolgozása (12 perces felelet, gondolattérkép, Cornell-jegyzet). {isTeacher ? 'A Tanári beállításoknál a „📚 Teljes kidolgozás” résznél készítheted el.' : 'Hamarosan elkészül.'}</p>;
+// ha a tételnek még nincs teljes kidolgozása, a Mentor most elkészíti (egyszer; utána mindenkinek azonnal betölt)
+const running = {};
+export function NotReady({ topic, onChange }) {
+  const [msg, setMsg] = useState('');
+  const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
+  const start = async () => {
+    if (!topic?.id) return;
+    setErr(''); setBusy(true);
+    if (!running[topic.id]) {
+      running[topic.id] = (async () => {
+        for (let k = 0; k < 8; k += 1) {
+          const r = await askAI({ action: 'oral_ensure', topic_id: topic.id });
+          if (r.done) return r;
+          if (r.busy) { setMsg('A Mentor már dolgozik ezen a tételen – mindjárt kész…'); await new Promise((ok) => setTimeout(ok, 20000)); continue; }
+          if (r.step === 'research') setMsg('2/2 · A 12 perces felelet, a gondolattérkép, a vázlat és a Cornell-jegyzet készül…');
+        }
+        throw new Error('A kidolgozás most nem készült el, próbáld újra később.');
+      })().finally(() => { delete running[topic.id]; });
+    }
+    setMsg((m) => m || `1/2 · A Mentor ellenőrzi a tényeket${topic.subject === 'foldrajz' ? ' a középiskolai földrajz tankönyvekből és megbízható forrásokból' : ' megbízható forrásokból'}…`);
+    try {
+      const r = await running[topic.id];
+      if (r?.words || !topic.data?.full?.v) { toast('A tétel kidolgozása elkészült ✓', 'ok'); onChange?.(); }
+      else setErr('Ennél a tételnél ez a rész nem készült el. A tanár a Tanári beállításoknál újra kidolgoztathatja.');
+    }
+    catch (e) { setErr(e.message); }
+    setBusy(false);
+  };
+  useEffect(() => { start(); }, [topic?.id]);
+  return (
+    <div className="study-loading-box">
+      {busy && <div className="study-loading"><span className="spinner" /> {msg || 'A Mentor kidolgozza a tételt…'} (először 1–3 perc, utána mindenkinek azonnal betölt)</div>}
+      {err && <p className="error">{err} <button className="btn btn-sm" onClick={start}>↻ Újra</button></p>}
+    </div>
+  );
 }
 
-export function TopicMap({ topic, isTeacher }) {
+export function TopicMap({ topic, isTeacher, onChange }) {
   const f = topic.data?.full;
-  if (!f?.mindmap) return <NotReady isTeacher={isTeacher} />;
+  if (!f?.mindmap) return <NotReady topic={topic} onChange={onChange} />;
   return <MindMap map={f.mindmap} storeKey={`oral:${topic.id}`} />;
 }
 
-export function TopicOutline({ topic, isTeacher }) {
+export function TopicOutline({ topic, isTeacher, onChange }) {
   const f = topic.data?.full;
-  if (!f?.outline?.length) return <NotReady isTeacher={isTeacher} />;
+  if (!f?.outline?.length) return <NotReady topic={topic} onChange={onChange} />;
   return (
     <div>
       {f.periods?.length > 1 && <Timeline periods={f.periods} />}
@@ -48,14 +82,14 @@ export function TopicOutline({ topic, isTeacher }) {
   );
 }
 
-export function TopicCornell({ topic, isTeacher }) {
-  if (!topic.data?.full?.cornell) return <NotReady isTeacher={isTeacher} />;
+export function TopicCornell({ topic, isTeacher, onChange }) {
+  if (!topic.data?.full?.cornell) return <NotReady topic={topic} onChange={onChange} />;
   return <Cornell ch={topicAsChapter(topic)} meta={null} title={topic.title} storeKey={`oral:${topic.id}`} />;
 }
 
-export function TopicCheck({ topic, isTeacher }) {
+export function TopicCheck({ topic, isTeacher, onChange }) {
   const d = topic.data || {}; const f = d.full; const r = d.research;
-  if (!f && !r) return <NotReady isTeacher={isTeacher} />;
+  if (!f && !r) return <NotReady topic={topic} onChange={onChange} />;
   return (
     <div className="oral-check">
       <p className="small muted">A kidolgozás a tétel eredeti anyagára, a felelet-értékelő szempontjaira és webes ellenőrzésre épül. Az alábbi állításokat a rendszer külön ellenőrizte; a források listája alább.

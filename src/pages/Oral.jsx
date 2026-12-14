@@ -132,10 +132,10 @@ function TopicView({ topic, topics, exam, isTeacher, student, onChange }) {
       )}
       <FullscreenBox className="panel study-panel">
         {tab === 'kartya' && <Card d={d} onListen={() => setTab('ut')} />}
-        {tab === 'terkep' && <TopicMap topic={topic} isTeacher={isTeacher} />}
-        {tab === 'vazlat' && <TopicOutline topic={topic} isTeacher={isTeacher} />}
-        {tab === 'cornell' && <TopicCornell topic={topic} isTeacher={isTeacher} />}
-        {tab === 'ellenorzes' && <TopicCheck topic={topic} isTeacher={isTeacher} />}
+        {tab === 'terkep' && <TopicMap topic={topic} isTeacher={isTeacher} onChange={onChange} />}
+        {tab === 'vazlat' && <TopicOutline topic={topic} isTeacher={isTeacher} onChange={onChange} />}
+        {tab === 'cornell' && <TopicCornell topic={topic} isTeacher={isTeacher} onChange={onChange} />}
+        {tab === 'ellenorzes' && <TopicCheck topic={topic} isTeacher={isTeacher} onChange={onChange} />}
         {tab === 'ut' && <Path topic={topic} />}
         {tab === 'kartyak' && <Flash topic={topic} student={student} isTeacher={isTeacher} />}
         {tab === 'mondd' && <Speak topic={topic} kind="mondd" onDone={onChange} />}
