@@ -1,0 +1,52 @@
+@ID 287eeab4-acbe-4c31-a9b5-c89c962aff52
+@TITLE A) Magyarország éghajlata · B) A levegőszennyezés
+#S Bevezetés | 1 | A | | termeszet | éghajlat; időjárás; medencehelyzet; légszennyezés
+Az A részben Magyarország éghajlatát és az azt módosító óceáni, kontinentális, mediterrán és domborzati hatásokat mutatom be. A B részben a légszennyezés fő forrásait, anyagait, következményeit, a társadalmi költségeket és a mérséklés lehetőségeit ismertetem egy általános városi példán keresztül.
+? Mi a különbség az időjárás és az éghajlat között? || Milyen hatások alakítják hazánk éghajlatát?
+#S Az éghajlat általános jellemzői | 1.5 | A | 1,2 | termeszet | mérsékelt öv; medence; négy évszak; 10–11 °C; január; július; évi középhőmérséklet
+Az időjárás a légkör pillanatnyi állapota, az éghajlat pedig egy terület hosszabb idő, legalább 30 év alatt jellemző időjárási viszonyainak összessége. Magyarország a mérsékelt övezet nedves kontinentális éghajlatú területén, a Kárpát-medence belsejében fekszik, négy évszak váltakozik. Az évi középhőmérséklet 10–11 °C körüli, a leghidegebb hónap a január, átlagosan −1 és −3 °C között, a legmelegebb a július, 20–22 °C körül. Az évi középhőmérsékleti ingás így mintegy 21–23 °C. A forrás szerint a hőmérsékletet a földrajzi szélesség, a tengerszint feletti magasság és a kitettség is befolyásolja: a magasabban fekvő területek hűvösebbek, a Kékes környékén az évi középhőmérséklet 6 °C körül van, a déli lejtők melegebbek.
+? Milyen a januári és a júliusi középhőmérséklet? || Hogyan befolyásolja a magasság a hőmérsékletet?
+#S Csapadék és napsütés | 1.5 | A | 3 | termeszet | 500–800 mm; nyugaton több; Alföld közepe szárazabb; június; napfénytartam; inverzió
+Az évi csapadék 500–800 mm körül van. A forrás szerint a nyugati, délnyugati határvidék és a hegyvidékek csapadékosabbak, ott 800 mm feletti is lehet, az Alföld középső része, a Tisza mentén, a legszárazabb, 500 mm körüli. A csapadék legtöbbje kora nyáron, május–júniusban hull, egy második, kisebb maximum ősszel, főleg délnyugaton jelentkezik. Az évi napfénytartam 1800–2100 óra, a legnaposabb terület az Alföld déli része. A csapadék évről évre nagyon változékony. Télen gyakori a hőmérsékleti inverzió: a medencékben megreked a hideg, párás levegő, köd és szmog alakulhat ki.
+? Hol a legtöbb és hol a legkevesebb a csapadék? || Mi a hőmérsékleti inverzió?
+#S Az éghajlatot módosító hatások | 2 | A | 4 | termeszet | óceáni hatás; kontinentális hatás; mediterrán hatás; nyugati szél; ciklonok; hidegbetörés
+Hazánk éghajlata három nagy hatás találkozásánál alakul. Az óceáni hatás nyugat felől, a nyugati szelekkel érkező nedves légtömegek révén érvényesül: enyhébb tél, hűvösebb nyár, több és egyenletesebb csapadék, főleg a Nyugat-Dunántúlon. A kontinentális hatás kelet felől érvényesül: hideg, száraz tél, forró, száraz nyár, nagyobb hőingás, főleg az Alföldön. A mediterrán hatás délről, a Földközi-tenger felől érkező ciklonokkal jelentkezik, ezek ősszel csapadékot hoznak, főleg a Dél-Dunántúlra. Északról időnként sarkvidéki hidegbetörések érkeznek. A Kárpátok koszorúja mérsékli az északi és keleti hideg hatását. Ezek a hatások évről évre és évszakonként eltérő erősségűek, ezért változékony az időjárásunk.
+? Hogyan érvényesül az óceáni és a kontinentális hatás? || Mit hoz a mediterrán hatás?
+#S Éghajlati kockázatok és alkalmazkodás | 1 | A | 5 | gazdasag | aszály; fagy; hőhullám; heves eső; villámárvíz; vízvisszatartás; klímaváltozás
+Az éghajlat változékonysága kockázatokkal jár. A mezőgazdaságot leginkább az aszály, a késő tavaszi fagy, a jégeső és a heves esőzések veszélyeztetik. A klímaváltozással egyre gyakoribbak a hőhullámok és az aszályok, különösen a Duna–Tisza közi homokhátságon. Az alkalmazkodás eszközei a víz visszatartása a tájban, az öntözés fejlesztése, a szárazságtűrő fajták, a hőségriasztás és a városi zöldfelületek növelése.
+? Mely éghajlati veszélyek fenyegetik a mezőgazdaságot? || Hogyan alkalmazkodhatunk az aszályhoz?
+#S A légszennyezés forrásai | 1.5 | B | 6 | gazdasag | ipar; energiatermelés; közlekedés; lakossági fűtés; mezőgazdaság; kibocsátás; koncentráció
+A légszennyezés a levegő olyan összetételbeli változása, amely káros az élőlényekre vagy a tárgyakra. A fő források az ipar és az energiatermelés, különösen a szénerőművek, a közlekedés, főleg a dízelüzemű járművek, a lakossági fűtés, például a rossz minőségű tüzelő és a hulladékégetés, valamint a mezőgazdaság, amely ammóniát és port bocsát ki. Fontos különbséget tenni a kibocsátás és a koncentráció között: a koncentrációt az időjárás is befolyásolja, szélcsendben és inverziós helyzetben a szennyezés megreked, ezért télen a városokban szmog alakulhat ki.
+? Melyek a légszennyezés fő forrásai? || Miért nő a szennyezés koncentrációja szélcsendben?
+#S A szennyező anyagok és egészségügyi hatásaik | 1.5 | B | 7 | tarsadalom | szálló por PM10; PM2,5; nitrogén-oxidok; kén-dioxid; szén-monoxid; talajközeli ózon; légúti betegségek
+A legfontosabb szennyező anyagok: a szálló por, a PM10 és a még kisebb PM2,5, amely mélyen bejut a tüdőbe; a nitrogén-oxidok, főleg a közlekedésből; a kén-dioxid, a szénégetésből; a szén-monoxid, a tökéletlen égésből; és a talajközeli ózon, amely nyáron, erős napsütésben a nitrogén-oxidokból és más anyagokból keletkezik. Ezek légúti és szív-érrendszeri megbetegedéseket, asztmát, allergiát okoznak, és növelik a korai halálozást. Az Egészségügyi Világszervezet szerint a légszennyezés világszerte évente több millió korai halálesetért felelős.
+? Miért különösen veszélyes a PM2,5? || Mikor keletkezik talajközeli ózon?
+#S Globális és regionális következmények | 1.5 | B | 8 | termeszet | savas ülepedés; üvegházhatás erősödése; ózonréteg elvékonyodása; freonok; Montreali jegyzőkönyv
+A légszennyezésnek nagyobb térségre kiterjedő következményei is vannak, ezeket külön folyamatként kell kezelni. A kén-dioxidból és a nitrogén-oxidokból savas ülepedés, savas eső keletkezik, amely károsítja az erdőket, a tavakat és az épületeket. A szén-dioxid és a metán az üvegházhatást erősíti, ez a globális felmelegedés oka. A sztratoszférában lévő ózonréteget a freonok károsították; ez a réteg az ultraibolya sugárzástól véd. Az 1987-es Montreali jegyzőkönyv betiltotta a freonokat, és az ózonréteg azóta lassan regenerálódik. A talajközeli ózon tehát káros, a magaslégköri ózon viszont védelmet nyújt.
+? Miben különbözik a talajközeli és a sztratoszférikus ózon szerepe? || Mi okozza a savas esőt?
+#S Társadalmi költségek és megoldások | 1.5 | B | 9,10 | gazdasag | externális költség; egészségügyi kiadás; munkakiesés; tiszta energia; közösségi közlekedés; fűtéskorszerűsítés; mérés
+A légszennyezés költségeit nem a szennyező fizeti meg, ezek az externális, vagyis külső költségek: az egészségügyi kiadások, a betegség miatti munkakiesés, az épületek, műemlékek és a termés károsodása. A mérséklés lehetőségei a tisztább energiaforrások, a megújulók, a szűrők az ipari kéményekben, az energiahatékonyság, az épületek szigetelése és a fűtés korszerűsítése, a közösségi közlekedés és a kerékpározás fejlesztése, az alacsony kibocsátású zónák, valamint a légminőség folyamatos mérése és a lakosság tájékoztatása.
+? Mit jelent az externális költség? || Milyen eszközökkel csökkenthető a városi légszennyezés?
+#S Összegzés | 1 | B | 1,4,6 | gazdasag | átmeneti éghajlat; inverzió és szmog; közös felelősség
+Összegezve: Magyarország éghajlata az óceáni, a kontinentális és a mediterrán hatás találkozása miatt átmeneti és változékony, ezt a Kárpát-medence domborzata is módosítja. A téli inverziós helyzetek összekötik a két részt: ilyenkor a medencében megreked a szennyezett levegő. A légszennyezés egészségügyi és gazdasági károkat okoz, ezért csökkentése közös felelősségünk.
+? Hogyan kapcsolódik az éghajlat a légszennyezéshez? || Mi a legfontosabb teendő a légszennyezés ellen?
+@CONCEPTS
+éghajlat | Legalább 30 év jellemző időjárási viszonyai
+inverzió | A hőmérséklet felfelé emelkedik, a hideg levegő a mélyben reked
+óceáni hatás | Nyugati, nedves, kiegyenlítő hatás
+kontinentális hatás | Keleti, száraz, szélsőséges hatás
+mediterrán hatás | Déli ciklonok, őszi csapadék
+szmog | Füstből és ködből álló szennyezett levegő
+PM2,5 | 2,5 mikrométernél kisebb szálló por
+savas ülepedés | Savas eső, a kén- és nitrogén-oxidokból
+externális költség | Nem a szennyező által viselt társadalmi költség
+@DATES
+1987 | Montreali jegyzőkönyv
+@PLACES
+Nyugat-Dunántúl | A legcsapadékosabb terület
+Alföld középső része | A legszárazabb terület
+Kékes | A leghűvösebb terület
+@TIPS
+Három hatás: óceáni (nyugat, nedves), kontinentális (kelet, száraz), mediterrán (dél, őszi eső).
+Számok: 10–11 °C évi közép, 500–800 mm csapadék.
+Ózon: lent káros, fent véd.

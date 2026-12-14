@@ -1,0 +1,68 @@
+@ID 7da4d1b1-33ae-48b0-bd71-bb215be83ec0
+@TITLE Károly Róbert új gazdasági alapjai (1308–1342)
+#S Bevezetés | 1 | A | | politika | 1301; Árpád-ház kihalása; Anjou; tartományurak
+1301-ben III. András halálával kihalt az Árpád-ház férfiága. Az ország ekkor gyakorlatilag szétesett: a nagy kiterjedésű területeket a tartományurak, más néven kiskirályok uralták, akik saját udvart tartottak, bíráskodtak és adót szedtek. A trónért több külföldi jelölt is küzdött, végül a nápolyi Anjou-házból származó Károly Róbert győzött, aki Árpád-házi leányági leszármazott volt. Feleletemben azt mutatom be, hogyan szerezte meg és erősítette meg a hatalmát, és milyen új gazdasági alapokra helyezte a királyi hatalmat, hiszen a régi alap, a királyi birtok, addigra jórészt elfogyott.
+? Miért került válságba a királyi hatalom 1301 után? || Kik voltak a tartományurak?
+#S A hatalom megszerzése és a tartományurak legyőzése | 2 | A | 1 | konfliktus | háromszori koronázás; Szent Korona; rozgonyi csata 1312; Csák Máté; familiárisok
+Károly Róbertet háromszor koronázták meg. Az első két koronázás nem volt teljesen törvényes, mert nem a Szent Koronával, illetve nem Székesfehérváron, nem az esztergomi érsek által történt. A Szent Korona ugyanis Kán László erdélyi vajdánál volt, akitől csak nehezen sikerült visszaszerezni. Az 1310-es harmadik koronázás már minden szokásjogi feltételnek megfelelt. A tartományurak elleni harcban a király az egyházra, a kisebb nemesekre és a városokra támaszkodott. Döntő győzelmet 1312-ben a rozgonyi csatában aratott az Aba család és szövetségeseik felett. A legerősebb tartományúr, Csák Máté, 1321-ben bekövetkezett haláláig ellenállt, utána a király gyorsan elfoglalta a területeit. A győzelem után Károly Róbert az elkobzott várakat és birtokokat nagyrészt királyi kézben tartotta, így országos szinten ismét ő lett a legnagyobb birtokos. A neki hűséges új bárói réteget tisztségekkel, honorbirtokkal jutalmazta, vagyis a tisztség idejére kapták a birtok jövedelmét. Ez a rendszer hűségre ösztönzött, mert aki elveszítette a király bizalmát, a birtokot is elveszítette. A katonaságot a bandériumok adták: a bárók saját zászlójuk alatt vonultak hadba.
+? Miért volt szükség háromszori koronázásra? || Mi a honorbirtok, és miért erősítette a királyi hatalmat?
+#S Az új bárói réteg és a királyi udvar | 1.5 | A | 1 | allam | új arisztokrácia; Drugeth; Szécsényi; visegrádi udvar; lovagi kultúra
+A tartományurak legyőzése után Károly Róbert nem a régi nagy családokra, hanem saját híveire építette uralmát. Ebből alakult ki az új arisztokrácia: olyan családok emelkedtek fel, mint a Drugethek, akik vele érkeztek Itáliából, vagy a hazai Szécsényiek és Lackfiak. A király udvarát Temesvárról Visegrádra helyezte, amely a korszak egyik legfényesebb európai udvara lett. Itt honosodott meg a lovagi kultúra: a király lovagrendet alapított, és lovagi tornákat rendezett. Az udvarban nevelkedett ifjú nemesek, az apródok, később a király hű emberei lettek. A nemesek a familiaritás rendszerében kapcsolódtak a bárókhoz: szolgálatot vállaltak egy nagyúr udvarában, cserébe védelmet és jövedelmet kaptak. Ez a rendszer egyszerre építette a hűséget és erősítette a király körüli politikai elitet.
+? Kik alkották az új arisztokráciát? || Mi a familiaritás?
+#S A királyi jövedelmek új alapja: a regálék | 1.5 | A | 2 | gazdasag | regálé; királyi birtok 20%; bányabér; harmincadvám; kapuadó 1336
+A forrásban szereplő kimutatás jól mutatja, hogy az Anjouk idején a királyi bevételeknek csak mintegy ötöde származott a királyi birtokokból. A jövedelmek nagyobb része a regálékból, azaz a felségjogon szedett jövedelmekből folyt be. Ilyen volt a bányabér, a pénzverésből származó haszon, a vámok, köztük a külkereskedelmi forgalom után fizetett harmincadvám, valamint a sóregálé, amely a sókereskedelem királyi monopóliuma volt. 1336-ban Károly Róbert bevezette az első rendszeres, állandó adót, a kapuadót. Ezt minden olyan jobbágytelek után kellett fizetni, amelynek kapuján egy szénával megrakott szekér be tudott fordulni. Az adó összege évi 18 dénár volt. Ezzel a király kiszámítható, évről évre beérkező jövedelemhez jutott.
+? Mi a regálé? Sorolj fel négyet! || Hogyan számították ki a kapuadót?
+#S Pénzreform és bányareform | 2 | A | 2 | gazdasag | aranyforint 1325; firenzei minta; kamarahaszna; bányabér; urbura; Körmöcbánya
+Az 1325-ös rendeletben Károly Róbert elrendelte az egységes értékű és súlyú aranyforint verését. A forrásként szereplő érme mintájára, a firenzei aranyforint szerint készült: egyik oldalán liliom, a másikon Keresztelő Szent János alakja látható. Az aranyforint értékálló pénz volt, ezért Európa-szerte elfogadták, és megkönnyítette a távolsági kereskedelmet. Mellette ezüstdénárt is vertek. A korábbi évenkénti pénzrontás helyett, amikor a rossz pénzt kötelező volt jóra cserélni, az állandó értékű pénzért a király a kamarahaszna nevű adót szedte. Fontos volt a bányareform is. Magyarország Európa legnagyobb aranytermelője volt, a kontinens aranytermelésének nagy része innen származott. Korábban a földesurak eltitkolták a bányákat, mert a bánya a király tulajdona volt. Károly Róbert ezért úgy döntött, hogy a földesúr is részesedjen a bevételből: a bányabér, az urbura harmadát megkapta a földbirtokos. Ez érdekeltté tette a földesurakat az új bányák feltárásában. A bányavárosok, például Körmöcbánya és Selmecbánya, kiváltságokat kaptak.
+? Miért volt értékálló pénz az aranyforint? || Hogyan tette érdekeltté a bányareform a földesurakat?
+#S A távolsági kereskedelem és a visegrádi királytalálkozó | 1.5 | A | 3 | politika | visegrádi királytalálkozó 1335; Bécs árumegállító joga; cseh és lengyel király; új kereskedelmi út
+A király a kereskedelem fellendítésére is gondolt. A magyar kereskedőket akadályozta Bécs árumegállító joga: a városon át haladó kereskedőknek ott ki kellett rakniuk és meghatározott ideig árulniuk kellett áruikat, így a haszon jelentős része a bécsiekhez került. 1335-ben Visegrádon királytalálkozót tartottak, ahol Károly Róbert, Luxemburgi János cseh király és III. Kázmér lengyel király vett részt. Megegyeztek egy Bécset elkerülő kereskedelmi útvonalban, amely Buda felől Brünnön, illetve Prágán át vezetett a német városok felé. Emellett rendezték a cseh–lengyel vitás kérdéseket, és a kölcsönös segítségnyújtásban is megállapodtak. A találkozó a térség első jelentős összefogása volt, ma erre emlékeztet a visegrádi együttműködés neve.
+? Mi volt Bécs árumegállító jogának hátránya? || Kik vettek részt a visegrádi királytalálkozón, és miben egyeztek meg?
+#S A források bevonása | 1.5 | A | 2,3 | gazdasag | 1325-ös rendelet; aranyforint képe; jövedelmi kimutatás; következtetés
+A feleletben mindhárom forrást felhasználom. Az 1325-ös rendelet szövegéből kiderül, hogy a király egységes, állandó értékű és súlyú pénzt akart, és megtiltotta a régi, rosszabb pénzek használatát; ez bizonyítja a pénzreform célját. Az aranyforint két oldalát ábrázoló kép a firenzei mintát mutatja: a liliom a firenzei címerre és egyben az Anjou-családra is utal, a másik oldalon Keresztelő Szent János látható. A királyi jövedelmeket bemutató kimutatásból pedig levonható a legfontosabb következtetés: a birtokokból származó jövedelem csak mintegy 20 százalék volt, a regálék adták a bevétel nagyobbik részét. Vagyis a királyi hatalom új alapja a felségjogokon nyugvó jövedelem lett, nem a földbirtok, ami jelentős eltérés az Árpád-kor első felétől, amikor a király a földbirtok túlnyomó részének ura volt.
+? Milyen következtetés vonható le a jövedelmi kimutatásból? || Mire utal a liliom az aranyforinton?
+#S Összegzés | 1 | A | 1,2,3 | allam | központosított királyi hatalom; stabil gazdaság; Nagy Lajos
+Összefoglalva: Károly Róbert a széthullott országot újra egyesítette, legyőzte a tartományurakat, és új, hűséges báróságot hozott létre. A királyi hatalom gazdasági alapja már nem a földbirtok volt, hanem a regálék, a pénzverés, a bányák és a kereskedelem jövedelme, valamint az állandó kapuadó. Ennek köszönhetően stabil, erős központi hatalmat hagyott fiára, Nagy Lajosra, aki erre építve folytathatta nagyhatalmi politikáját.
+? Miért nevezzük Károly Róbert reformjait „új gazdasági alapnak”? || Mit örökölt tőle Nagy Lajos?
+@DATES
+1301 | Az Árpád-ház kihalása (III. András halála)
+1310 | Károly Róbert harmadik, törvényes koronázása
+1312 | Rozgonyi csata: győzelem az Abák felett
+1321 | Csák Máté halála
+1325 | Az aranyforint bevezetése
+1335 | Visegrádi királytalálkozó
+1336 | A kapuadó bevezetése
+1342 | Károly Róbert halála, Nagy Lajos trónra lép
+@CONCEPTS
+tartományúr (kiskirály) | Az ország egy részét királyi hatalom nélkül, önállóan uraló főúr
+honorbirtok | Tisztséghez kötött birtok, amelynek jövedelme a tisztség viselésének idejére jár
+bandérium | Főúr saját zászlója alatt, saját költségén kiállított katonai egysége
+regálé | Felségjogon szedett királyi jövedelem (bányabér, pénzverés, vám, sóregálé)
+kamarahaszna | Az állandó értékű pénzért szedett királyi adó
+urbura | Bányabér; harmada a földesúré lett
+harmincadvám | Külkereskedelmi vám
+kapuadó | Az első állandó királyi adó, jobbágytelkenként 18 dénár
+árumegállító jog | A város kényszerítette az átutazó kereskedőket áruik ott történő árusítására
+@PEOPLE
+Károly Róbert | Anjou-házi magyar király (1308–1342)
+Csák Máté | A legerősebb tartományúr, a Felvidék nyugati részének ura
+Aba Amadé | Északkeleti tartományúr, fiai Rozgonynál vereséget szenvedtek
+Kán László | Erdélyi vajda, nála volt a Szent Korona
+Luxemburgi János | Cseh király, a visegrádi találkozó résztvevője
+III. Kázmér | Lengyel király, a visegrádi találkozó résztvevője
+@PLACES
+Rozgony | Itt győzött a király 1312-ben
+Visegrád | Királyi székhely, az 1335-ös királytalálkozó helyszíne
+Körmöcbánya | Aranybányászat és pénzverés központja
+Bécs | Árumegállító jogával akadályozta a magyar kereskedelmet
+Brünn | A Bécset elkerülő új kereskedelmi út állomása
+@PERIODS
+1301 | 1310 | szakasz | Trónharcok
+1308 | 1342 | kormany | Károly Róbert uralkodása
+1312 | 1321 | szakasz | Harc a tartományurak ellen
+1323 | 1342 | szakasz | Gazdasági reformok
+1335 | 1335 | esemeny | Visegrádi királytalálkozó
+@TIPS
+Sorrend: hatalom → pénz → kereskedelem (HPK).
+A pénzreform párja: aranyforint 1325 – kamarahaszna; a bányareform párja: urbura harmada a földesúré.
+Visegrád 1335: három király, egy út Bécs elkerülésére.

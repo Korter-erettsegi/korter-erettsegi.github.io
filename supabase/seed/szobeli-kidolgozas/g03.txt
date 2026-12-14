@@ -1,0 +1,53 @@
+@ID 9248f529-7b05-47af-9bc4-ebc5fee40c2c
+@TITLE A) A Hold · B) Magyarország gazdasága a rendszerváltás után
+#S Bevezetés | 1 | A | | termeszet | Hold; holdfázisok; fogyatkozások; rendszerváltás; piacgazdaság
+Az A részben a Földdel kísérőjét, a Holdat mutatom be: fizikai jellemzőit, mozgásait, a holdfázisokat, a nap- és holdfogyatkozásokat és a Hold földi hatásait, például az árapályt. A B részben Magyarország gazdasági szerkezetének átalakulását ismertetem az 1989–90-es rendszerváltozás után: a tervgazdaságból a piacgazdaságba való átmenetet, a privatizációt, a válságot, a működőtőke beáramlását és az EU-csatlakozás hatásait.
+? Milyen két témával foglalkozik a tétel? || Mi a rendszerváltás gazdasági lényege?
+#S A Hold fizikai jellemzői | 1.5 | A | 1 | termeszet | természetes kísérő; 384 000 km; 3476 km átmérő; légkör hiánya; kráterek
+A Hold a Föld egyetlen természetes kísérője, átlagosan mintegy 384 000 km-re kering tőlünk. Átmérője kb. 3476 km, a Földének alig több mint negyede, tömege a Földének mintegy nyolcvanad része, ezért gravitációja is sokkal gyengébb, a földinek körülbelül hatoda. A kis tömeg miatt nem tudott légkört megtartani. A légkör hiányában nincs időjárás és nincs hang, a hőmérséklet ingása szélsőséges: a napsütötte oldalon 100 °C fölé melegszik, az árnyékos oldalon −150 °C alá hűl. A légkör nem fékezi a meteoritokat, ezért felszínét számtalan kráter borítja. Sötétebb foltjai, a „tengerek”, megszilárdult bazaltos lávasíkságok.
+? Miért nincs a Holdnak légköre? || Mi következik a légkör hiányából?
+#S Kötött tengelyforgás és holdfázisok | 2 | A | 2,3 | termeszet | kötött tengelyforgás; 27,3 nap; 29,5 nap; újhold; telihold; első és utolsó negyed
+A Hold tengelyforgási ideje megegyezik a Föld körüli keringési idejével, mintegy 27,3 nappal. Ezt kötött tengelyforgásnak nevezzük, ahogy a forrás is mutatja; ennek következménye, hogy a Hold mindig ugyanazt az oldalát fordítja felénk, a túlsó oldalát csak űrszondák fényképezték le. A Hold nem világít, csak visszaveri a Nap fényét. Mivel kering a Föld körül, a Földről nézve napfényes felének más-más része látszik, ezek a holdfázisok. Újholdkor a Hold a Nap és a Föld között van, nem látszik; utána növekvő sarló, első negyed, majd telihold következik, amikor a Föld van a Nap és a Hold között; ezután fogyó Hold, utolsó negyed, és újra újhold. A fázisok teljes ciklusa, a szinodikus hónap, mintegy 29,5 nap; azért hosszabb a keringési időnél, mert közben a Föld is továbbhalad a Nap körül.
+? Mit jelent a kötött tengelyforgás? || Milyen helyzetben van a Hold újholdkor és teliholdkor?
+#S Nap- és holdfogyatkozás | 1.5 | A | 4 | termeszet | napfogyatkozás; holdfogyatkozás; pályahajlás 5°; újhold; telihold; árnyékkúp
+Napfogyatkozás akkor következik be, amikor a Hold a Nap és a Föld közé kerül, és árnyéka a Földre vetül; ez csak újholdkor lehetséges. Teljes napfogyatkozás csak egy keskeny sávban látható. Holdfogyatkozáskor a Föld kerül a Nap és a Hold közé, és a Hold a Föld árnyékába lép; ez csak teliholdkor lehetséges, és a Föld éjszakai oldaláról mindenhol látható, a Hold ilyenkor gyakran vöröses. Nem minden újhold és telihold idején van fogyatkozás, mert a Hold pályája mintegy 5 fokkal hajlik a Föld pályasíkjához, így a három égitest csak ritkán kerül pontosan egy vonalba.
+? Mikor lehet napfogyatkozás és mikor holdfogyatkozás? || Miért nincs minden hónapban fogyatkozás?
+#S Az árapály | 1 | A | 5 | termeszet | árapály; dagály; apály; vonzóerő; napi kétszer
+A Hold vonzóereje a Föld vízburkát megemeli: a Hold felőli oldalon és az ellentétes oldalon is dagály alakul ki, közöttük apály. Mivel a Föld forog, egy adott parton naponta általában kétszer van dagály és kétszer apály. A Nap is hat, újholdkor és teliholdkor, amikor a Nap és a Hold hatása összeadódik, nagyobb a szintkülönbség. A jelenség a hajózásban, a kikötők működésében és az árapály-erőművekben is fontos.
+? Mi okozza az árapályt? || Mikor a legnagyobb a szintkülönbség?
+#S A rendszerváltás gazdasági öröksége | 1.5 | B | 6,7 | gazdasag | állami tulajdon; tervgazdaság; KGST; eladósodás; piacgazdaság; privatizáció
+A B rész kiindulópontja a szocialista tervgazdaság öröksége. A forrás szerint az 1980-as években a gazdaság túlnyomó része állami tulajdonban volt, a termelést tervek szabályozták, a külkereskedelem nagy része a KGST-országokkal, főként a Szovjetunióval folyt, és az ország súlyosan eladósodott. A rendszerváltozás után ki kellett építeni a piacgazdaság intézményeit: a kétszintű bankrendszert, a tőzsdét, az új társasági és csődtörvényt. A privatizáció során az állami vállalatokat magánkézbe adták, jelentős részüket külföldi befektetők vásárolták meg.
+? Milyen gazdasági örökséget hagyott a szocializmus? || Mit jelent a privatizáció?
+#S Válság: a keleti piacok elvesztése | 1.5 | B | 8 | gazdasag | KGST felbomlása 1991; üzembezárások; munkanélküliség; nehézipar válsága; Borsod
+1991-ben felbomlott a KGST, és összeomlott a Szovjetunió, így a magyar vállalatok elvesztették keleti piacaikat. A forrásban szereplő korábbi iparág válsága, például a kohászat, a bányászat vagy a gépipar egyes ágai, jól mutatja a következményeket: a versenyképtelen üzemek bezártak, a termelés jelentősen visszaesett, a munkanélküliség pedig rövid idő alatt ismert jelenséggé vált, 1993-ban 12 százalék fölé emelkedett. Különösen súlyosan érintette ez a nehézipari térségeket, például Borsodot, Ózdot, Miskolcot és Salgótarjánt. Visszaesett a mezőgazdaság is a termelőszövetkezetek átalakítása és a kárpótlás miatt.
+? Miért vesztette el piacait a magyar ipar? || Mely térségeket érintette leginkább a válság?
+#S Működőtőke és új iparágak | 1.5 | B | 9 | gazdasag | külföldi működőtőke; multinacionális vállalatok; autóipar; elektronika; Győr; Kecskemét
+A forrásban szereplő külföldi beruházó példája jól mutatja a megújulás útját. A 1990-es években Magyarország a régió egyik legnagyobb működőtőke-vonzó országa lett. A multinacionális vállalatok új technológiát, menedzsmentet és munkahelyeket hoztak. Kiemelkedően fejlődött az autóipar, például Győrben az Audi, Esztergomban a Suzuki, Kecskeméten a Mercedes, valamint az elektronikai ipar és a gyógyszeripar. A gazdaság szerkezete átalakult: a szolgáltatások aránya a foglalkoztatásban és a GDP-ben meghaladta a felét, az ipar exportorientálttá vált.
+? Mit hozott a külföldi működőtőke? || Mely iparágak lettek a húzóágazatok?
+#S Területi különbségek és EU-csatlakozás | 1.5 | B | 10 | gazdasag | területi különbségek; nyugat–kelet lejtő; EU 2004; uniós források; egységes piac
+Az átalakulás területi különbségeket is okozott. A nyugati országrész és Budapest gyorsabban fejlődött, mert közelebb van a nyugati piacokhoz, jobb az infrastruktúrája, és több befektetést vonzott. A keleti és északkeleti térségek, valamint az aprófalvas vidékek lemaradtak. 2004-ben Magyarország az Európai Unió tagja lett: az egységes piac, a tőke, áru, szolgáltatás és munkaerő szabad mozgása, valamint az uniós fejlesztési források segítették az infrastruktúra, például az autópályák építését, ugyanakkor erősödött a munkaerő nyugatra vándorlása is.
+? Miért fejlődött gyorsabban a nyugati országrész? || Milyen hatásai voltak az EU-csatlakozásnak?
+#S Összegzés | 1 | B | 1,7,10 | gazdasag | Hold mozgásai; piacgazdaság; szerkezetváltás
+Összegezve: a Hold a Föld légkör nélküli kísérője, kötött tengelyforgása, fázisai, a fogyatkozások és az árapály mind a Föld–Hold–Nap rendszer mozgásaiból következnek. Magyarország gazdasága a rendszerváltás után súlyos válságon ment át, majd a privatizáció, a külföldi működőtőke és az EU-csatlakozás révén piacgazdasággá alakult, de a területi különbségek megmaradtak.
+? Hogyan foglalnád össze egy mondatban a gazdasági átalakulást? || Mely Hold-jelenségek következnek a mozgásaiból?
+@CONCEPTS
+kötött tengelyforgás | A forgási és keringési idő megegyezik, ezért mindig ugyanaz az oldal látszik
+holdfázis | A Hold megvilágított részének változó látszó alakja
+szinodikus hónap | A holdfázisok ciklusa, kb. 29,5 nap
+árapály | A tengerszint napi ingadozása a Hold (és Nap) vonzása miatt
+privatizáció | Állami tulajdon magánkézbe adása
+működőtőke | Termelő beruházás formájában érkező külföldi tőke
+KGST | A szocialista országok gazdasági együttműködési szervezete (1949–1991)
+munkanélküliség | Munkát kereső, de állást nem találó népesség aránya
+@DATES
+1989–1990 | Rendszerváltozás
+1991 | A KGST felbomlása
+1993 | A munkanélküliség csúcsa (12% felett)
+2004 | Magyarország EU-csatlakozása
+@PLACES
+Győr, Esztergom, Kecskemét | Autóipari központok
+Ózd, Miskolc, Salgótarján | A válság sújtotta nehézipari városok
+@TIPS
+Hold: 384 000 km, 27,3 nap keringés = forgás.
+Nap-fogyatkozás → ÚJhold; HOLD-fogyatkozás → TELIhold.
+Gazdaság: örökség → válság → tőke → EU.

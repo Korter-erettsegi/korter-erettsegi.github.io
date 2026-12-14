@@ -1,0 +1,53 @@
+@ID f8daa0b8-6a0d-4a6c-936f-1bde7c5c51fd
+@TITLE Egy XIII. századi nyugat-európai város élete
+#S Bevezetés | 1 | A | | gazdasag | 11–13. század; mezőgazdasági fejlődés; árutermelés; városok újjászületése
+A római városok a népvándorlás után jórészt elnéptelenedtek, a kora középkori Európa falusias, önellátó világ volt. A 11. századtól azonban fellendülés kezdődött: a háromnyomásos gazdálkodás, a nehézeke és a vízimalom elterjedése miatt nőtt a termelés és a népesség. Megjelent a felesleg, amelyet piacon lehetett értékesíteni, és ezzel együtt újjászülettek a városok. Feleletemben egy 13. századi nyugat-európai város életét mutatom be: a városfejlődés jellemzőit, a városi önkormányzatot, a város képét és a városi társadalmat.
+? Miért kezdtek újra fejlődni a városok a 11. századtól? || Mi a kapcsolat a mezőgazdasági fejlődés és a városok között?
+#S A városfejlődés általános jellemzői | 1.5 | A | 1 | gazdasag | kereskedelmi utak; folyami átkelő; püspöki székhely; vár; Hanza; Észak-Itália
+A városok olyan helyeken alakultak ki, ahol a kereskedelem számára kedvezők voltak a feltételek: kereskedelmi utak találkozásánál, folyami átkelőhelyeknél, kikötőkben, valamint várak, kolostorok és püspöki székhelyek közelében, ahol vásárlóerő és védelem volt. A legfejlettebb városi területek Észak-Itália, például Velence, Genova, Firenze, és Flandria voltak, ahol a posztókészítés virágzott. Az atlaszon jól látszik, hogy a fő kereskedelmi útvonalak a Földközi-tengert és az Északi- és Balti-tengert kötötték össze, utóbbi a Hanza-városok, például Lübeck és Hamburg szövetségének területe volt. A két nagy kereskedelmi térséget a champagne-i vásárok kapcsolták össze. A legtöbb város azonban kicsi volt, néhány ezer lakossal; a 13. század legnagyobb városai, például Párizs, Velence vagy Firenze, százezer körüli lakost számláltak.
+? Hol alakultak ki a középkori városok? || Melyek voltak Európa legfejlettebb városi területei?
+#S Városi kiváltságok és önkormányzat | 2 | A | 2 | allam | városi kiváltság; „a városi levegő szabaddá tesz”; polgármester; városi tanács; kommuna
+A városok lakói kezdetben a földesúr, a püspök vagy a király fennhatósága alatt éltek, de pénzért vagy harc árán kiváltságokat szereztek, ezt nevezzük kommunális mozgalomnak. A kiváltságlevél, mint a forrásként szereplő, I. Frigyes császár által Brémának adott 1164-es oklevél, rögzítette a város jogait. A legfontosabb elv az volt, hogy „a városi levegő szabaddá tesz”: ha egy jobbágy egy évig és egy napig a városban élt, és földesura nem követelte vissza, szabaddá vált. A kiváltságok közé tartozott a szabad bíróválasztás, a saját bíráskodás, az önálló adózás, amikor a város egy összegben fizette adóját a királynak, valamint a vásártartási és árumegállító jog. A várost a polgárok által választott tanács és polgármester vezette. A tanácsban azonban többnyire a leggazdagabb családok, a patríciusok ültek.
+? Mit jelent: „a városi levegő szabaddá tesz”? || Milyen jogokat tartalmazott egy városi kiváltságlevél?
+#S A város külső képe és szerkezete | 2 | A | 3 | kultura | városfal; főtér; templom; katedrális; városháza; szűk utcák; higiénia
+A középkori várost kőből épült városfal vette körül, kapuit éjszakára bezárták. A falak miatt a terület kicsi volt, ezért a házak szorosan egymás mellé épültek, emeletesek voltak, és felső szintjeik gyakran kiugrottak az utca fölé. Az utcák szűkek, kanyargósak és burkolatlanok voltak. A város központjában a piactér, a főtér volt, ide futottak be az utcák. A főtéren állt a plébániatemplom vagy püspöki városokban a katedrális, amely a 13. században már gótikus stílusban épült, csúcsíves ablakokkal, támpillérekkel és színes üvegablakokkal, ilyen például a párizsi Notre-Dame vagy a chartres-i katedrális. A főtéren épült fel a városháza is, a polgárok önállóságának jelképe, gyakran magas toronnyal. A céhek is saját házakat emeltek. A város higiéniai viszonyai rosszak voltak: a szennyvíz az utcára folyt, ezért gyakoriak voltak a járványok és a tűzvészek.
+? Hogyan nézett ki egy középkori város központja? || Miért voltak gyakoriak a járványok és tűzvészek?
+#S A városi társadalom | 1.5 | A | 4 | tarsadalom | patríciusok; céhmesterek; plebejusok; polgárjog; zsidó közösségek
+A városi társadalom rétegzett volt. A csúcson a patríciusok álltak: gazdag kereskedők és háztulajdonosok, akik a városi tanácsot is irányították. Alattuk a középréteget a kézművesmesterek alkották, akik céhekbe tömörültek; ők sokszor harcot folytattak a patríciusokkal a városi vezetésben való részvételért. Teljes jogú polgár az lehetett, akinek háza volt a városban és polgárjogot kapott. A legalsó réteg a plebejusok voltak: napszámosok, szolgák, koldusok, akik nem rendelkeztek polgárjoggal. A városokban élő zsidó közösségek külön negyedben laktak, és főként kereskedelemmel és pénzkölcsönzéssel foglalkoztak, mert a keresztényeknek az egyház tiltotta a kamatszedést.
+? Milyen rétegekből állt a városi társadalom? || Ki lehetett teljes jogú polgár?
+#S Foglalkozások és a céhek | 2 | A | 4 | gazdasag | céh; mester; legény; inas; céhszabályzat; minőség; vásár
+A városi lakosság fő foglalkozása a kézművesség és a kereskedelem volt. Az azonos mesterséget űzők céhekbe tömörültek. A céh célja a konkurencia kizárása és a megélhetés biztosítása volt. A forrásként szereplő 13. századi párizsi takácsok céhszabályzata jól mutatja ezt: előírta, hogy egy mester hány szövőszéket használhat, és hány segédet tarthat, meghatározta a munkaidőt, tiltotta az éjszakai munkát, mert gyertyafénynél rosszabb lett volna a minőség, és szabályozta a posztó méretét és minőségét. A céhen belül hierarchia volt: az inas tanulta a mesterséget, a legény már fizetést kapott és vándorútra ment, végül mesterremek elkészítésével lehetett valaki mester. A céh vallási és segélyező közösség is volt, segítette az özvegyeket és az elszegényedett tagokat. A kereskedők a heti piacokon és a nagy évi vásárokon árultak, a távolsági kereskedők pedig a céhekhez hasonló gildékbe szerveződtek.
+? Mi volt a céhek célja? || Milyen szabályokat tartalmazott a takácsok céhszabályzata?
+#S Összegzés | 1 | A | 1,2,3,4 | tarsadalom | árutermelés; polgárság; önkormányzat; középkori civilizáció
+Összefoglalva: a 13. századi nyugat-európai város a mezőgazdasági fejlődés és az árutermelés eredménye volt. Kiváltságai révén önkormányzatot alakított ki, lakói, a polgárok, szabad emberek voltak. A városfal, a főtér, a katedrális és a városháza határozta meg képét, a céhek pedig a gazdasági életét. A városokban formálódott ki az a polgárság, amely a későbbi évszázadokban Európa gazdasági és politikai fejlődésének egyik motorja lett.
+? Miért fontosak a középkori városok Európa későbbi fejlődése szempontjából? || Milyen jelképe volt a városháza?
+@DATES
+1164 | I. Frigyes kiváltságlevele Brémának
+1163–1345 | A párizsi Notre-Dame építése
+13. század | A céhes ipar és a gótika virágzása
+@CONCEPTS
+kommuna | Önkormányzattal rendelkező középkori város
+kiváltságlevél | Az uralkodó által a városnak adott jogokat rögzítő oklevél
+árumegállító jog | Az átutazó kereskedőknek a városban kellett árulniuk
+patrícius | Gazdag városi polgár, a városvezetés tagja
+plebejus | Polgárjoggal nem rendelkező városi szegény
+céh | Azonos mesterséget űző iparosok érdekvédelmi szervezete
+gilde | Kereskedők szervezete
+Hanza | Észak-német kereskedővárosok szövetsége
+gótika | 12–15. századi építészeti stílus: csúcsív, támpillér, üvegablak
+@PEOPLE
+I. (Barbarossa) Frigyes | Német-római császár, kiváltságot adott Brémának
+@PLACES
+Flandria | Posztókészítés központja
+Velence, Genova, Firenze | Észak-itáliai kereskedővárosok
+Lübeck, Hamburg | Hanza-városok
+Champagne | A nagy középkori vásárok vidéke
+Párizs | A 13. század egyik legnagyobb városa
+@PERIODS
+1050 | 1300 | korszak | A városok újjászületése
+1150 | 1300 | szakasz | Kommunális mozgalom
+1250 | 1350 | szakasz | A céhes ipar virágkora
+@TIPS
+4 lépés: miért és hol (fejlődés) → jogok (kiváltság) → kép (fal, tér, templom, városháza) → emberek (társadalom, céh).
+„Városi levegő szabaddá tesz”: 1 év és 1 nap.
+Céhlétra: inas → legény → mester (mesterremek).

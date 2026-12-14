@@ -1,0 +1,59 @@
+@ID dd1a9b71-eabc-4ded-8bd8-e46a6c09fa86
+@TITLE A Rákosi-diktatúra gazdaságpolitikai céljai (1949–1953)
+#S Bevezetés | 1 | A | | politika | 1948–49; fordulat éve; szovjet minta; tervgazdaság
+1948–49-re a Magyar Dolgozók Pártja, élén Rákosi Mátyással, teljesen kiépítette egypártrendszerű diktatúráját, ezt nevezzük a fordulat évének. Az 1949-es alkotmány szovjet mintára népköztársasággá alakította az országot. A gazdaságot is a Szovjetunió mintájára alakították át: a piacgazdaság helyett tervgazdaság jött létre, amelyben a központi tervhivatal határozta meg, mit, mennyit és milyen áron kell termelni. Feleletemben bemutatom a mezőgazdaság átalakítását, a nehézipar erőltetett fejlesztését, a munkaversenyt és az ellenőrzés rendszerét.
+? Mit jelent a tervgazdaság? || Miért nevezzük 1948-at a fordulat évének?
+#S Államosítás és tervgazdaság | 1.5 | A | 2 | gazdasag | államosítás; ötéves terv 1950; Országos Tervhivatal; KGST 1949
+Már 1948-ban államosították a száz főnél több munkást foglalkoztató üzemeket, 1949 végén pedig a tíz főnél nagyobb üzemeket is, sőt később a kisipart és a kiskereskedelem nagy részét is felszámolták. A gazdaságot öt évre szóló tervek szerint irányították: az első ötéves terv 1950-ben indult. A tervet 1951-ben jelentősen felemelték, mert a háborús készülődés miatt a Szovjetunió egyre nagyobb katonai és ipari teljesítményt várt el. 1949-ben Magyarország is tagja lett a KGST-nek, a Kölcsönös Gazdasági Segítség Tanácsának, amely a szocialista országok szovjet irányítású gazdasági szervezete volt.
+? Mit jelentett a tervutasításos rendszer? || Miért emelték fel az első ötéves tervet?
+#S A nehézipar erőltetett fejlesztése | 2 | A | 2 | gazdasag | vas és acél országa; Sztálinváros; nyersanyaghiány; beruházások; hadiipar
+A Rákosi-rendszer célja az volt, hogy Magyarország a „vas és acél országa” legyen, bár az országban alig volt vasérc és kokszolható szén. A forrásként megadott beruházási adatok jól mutatják ezt: 1950 és 1954 között a beruházások több mint 40 százaléka a nehéziparba került, miközben a mezőgazdaság és a könnyűipar jóval kevesebbet kapott. Új ipari városok épültek, a legismertebb Sztálinváros, a mai Dunaújváros, ahol hatalmas vasmű épült, valamint Komló és Kazincbarcika. Fejlesztették a hadiipart is, mert a hidegháborúban a szovjet tömb egy esetleges háborúra készült. A nehézipar erőltetése torz gazdasági szerkezetet hozott létre: a nyersanyagot importálni kellett, a termelés drága és pazarló volt, a lakosság pedig hiányt szenvedett a fogyasztási cikkekből. Az életszínvonal 1949 és 1953 között jelentősen csökkent, a reálbérek visszaestek.
+? Miért volt irracionális a „vas és acél országa” program? || Milyen hatással volt a nehézipar erőltetése az életszínvonalra?
+#S A mezőgazdaság kollektivizálása | 2 | A | 1 | tarsadalom | termelőszövetkezet; kulák; kuláklista; állami gazdaság; kitelepítés
+A mezőgazdaságban a cél a magángazdaságok felszámolása és a szovjet kolhozok mintájára termelőszövetkezetek, tsz-ek létrehozása volt. A parasztokat erőszakkal, fenyegetéssel kényszerítették a belépésre. Különösen súlyosan sújtották a módosabb parasztokat, akiket kuláknak bélyegeztek. A kuláklistára került gazdákat sokkal magasabb adóval és beszolgáltatással terhelték, gyakran letartóztatták, kitelepítették, például a Hortobágyra, vagy elvették a földjüket. Létrehoztak állami gazdaságokat is. Sok paraszt inkább otthagyta a földjét, és a városokba vagy az új ipari központokba ment dolgozni, ami munkaerőt adott az iparnak, de a mezőgazdaság termelése visszaesett.
+? Kiket nevezett a rendszer kuláknak? || Miért hagyták el sokan a földjüket?
+#S A beszolgáltatás | 1.5 | A | 1 | konfliktus | kötelező beszolgáltatás; padlássöprés; ÁVH; élelmiszerhiány; jegyrendszer
+A parasztokat kötelező beszolgáltatásra kötelezték: a megtermelt gabona, hús, tej és más termékek meghatározott részét alacsony, hatósági áron át kellett adniuk az államnak. Aki nem teljesítette, azt megbüntették, sőt elítélték. A forrásként megadott fénykép az úgynevezett padlássöprést mutatja, amikor az ÁVH és a karhatalom emberei a padlásokon kutattak az elrejtett gabona után, és gyakran a vetőmagot is elvitték. Ez a parasztság elleni nyílt erőszak volt. Az eredmény mégis élelmiszerhiány lett: a jegyrendszer újra bevezetésére is sor került, a városokban sorban kellett állni a kenyérért és a húsért.
+? Mit jelentett a padlássöprés? || Miért alakult ki élelmiszerhiány?
+#S Munkaverseny és ellenőrzés | 2 | A | 3 | tarsadalom | szocialista munkaverseny; sztahanovista; normaemelés; békekölcsön; ÁVH; besúgóhálózat
+Az iparban a termelés növelésére szocialista munkaversenyt szerveztek. A szovjet Sztahanov bányász példájára a normát túlteljesítő munkásokat sztahanovistának nevezték, és kitüntetésekkel, plakátokon ünnepelték őket. A kiemelkedő teljesítményeket azonban rendszeresen normaemelés követte, vagyis mindenkinek többet kellett dolgoznia ugyanazért a bérért. A dolgozóknak jegyezniük kellett a békekölcsönt, ami valójában a bérük egy részének elvonása volt. A gyárakban és a falvakban is szigorú ellenőrzés működött: az ÁVH, az Államvédelmi Hatóság besúgóhálózatot épített ki, a munkahelyi késést és a hiányzást súlyosan büntették. A személyi szabadságot korlátozták: az utazás nyugatra lehetetlen volt, a vallásgyakorlást akadályozták, a kitelepítések és a koncepciós perek, mint a Rajk-per, a félelem légkörét teremtették meg.
+? Mi volt a szocialista munkaverseny valódi célja? || Hogyan korlátozták a személyi szabadságot?
+#S A gazdaságpolitika társadalmi hatásai | 1.5 | A | 1,2,3 | tarsadalom | parasztság városba áramlása; nők munkába állása; lakáshiány; hiánygazdaság; társadalmi mobilitás
+Az erőltetett iparosítás a társadalmat is gyorsan átalakította. Több százezer ember hagyta el a falut, és lett ipari munkás, gyakran ingázóként vagy munkásszállón élve. A nőket is nagy számban bevonták a munkába, ezt a propaganda az egyenjogúság jeleként mutatta be, valójában a családok egy keresetből már nem tudtak megélni. Az új ipari központokban súlyos lakáshiány alakult ki. A boltokban a hiánygazdaság jelei mutatkoztak: hiányzott a hús, a cukor, a ruha. A régi elit tagjait, a nagypolgárokat, arisztokratákat, egykori tiszteket kitelepítették vagy deklasszálták, gyermekeik nem tanulhattak tovább. Ugyanakkor a munkás- és parasztszármazású fiatalok egy része a pártnak köszönhetően gyorsan felemelkedhetett, ezt nevezzük társadalmi mobilitásnak. A rendszer így egyszerre teremtett vesztes és nyertes csoportokat, de a többség életkörülményei romlottak.
+? Hogyan alakította át az iparosítás a társadalmat? || Kik voltak a rendszer vesztesei és nyertesei?
+#S Összegzés | 1 | A | 1,2,3 | allam | torz gazdaságszerkezet; életszínvonal-csökkenés; 1953 Nagy Imre; 1956 előzménye
+Összefoglalva: a Rákosi-diktatúra gazdaságpolitikájának célja a szovjet minta szerinti szocialista gazdaság gyors kiépítése és a háborús felkészülés volt. Ennek eszközei az államosítás, a nehézipar erőltetett fejlesztése, a mezőgazdaság kollektivizálása és a beszolgáltatás voltak. Az eredmény torz gazdasági szerkezet, az életszínvonal csökkenése és a társadalom elkeseredése lett. Sztálin halála után, 1953-ban maga a szovjet vezetés kényszerítette ki a változást: Nagy Imre miniszterelnökként enyhítette a terheket. A Rákosi-korszak gazdaságpolitikájának kudarca az 1956-os forradalom egyik fontos előzménye lett.
+? Mi lett a Rákosi-féle gazdaságpolitika eredménye? || Hogyan kapcsolódik 1956-hoz?
+@DATES
+1948 | A fordulat éve, az ipar államosítása
+1949 | KGST megalakulása, új alkotmány, Rajk-per
+1950 | Az első ötéves terv indulása
+1951 | A terv felemelése; kitelepítések
+1953 | Sztálin halála; Nagy Imre miniszterelnök
+@CONCEPTS
+tervgazdaság | A gazdaságot központi tervek és utasítások irányítják, nem a piac
+államosítás | Magántulajdonban lévő vállalatok állami tulajdonba vétele
+termelőszövetkezet (tsz) | Közös gazdálkodásra kényszerített parasztok szövetkezete
+kulák | A rendszer által üldözött módosabb paraszt elnevezése
+beszolgáltatás | A termény kötelező átadása az államnak alacsony áron
+padlássöprés | Erőszakos gabonaelkobzás a parasztok padlásairól
+sztahanovista | A normát túlteljesítő, propagandában ünnepelt munkás
+normaemelés | A teljesítménykövetelmény megemelése változatlan bérért
+békekölcsön | Kötelezően jegyzett állami kölcsön, valójában bérelvonás
+ÁVH | Államvédelmi Hatóság, politikai rendőrség
+@PEOPLE
+Rákosi Mátyás | Az MDP főtitkára, a diktatúra vezetője
+Gerő Ernő | A gazdaságpolitika irányítója
+Nagy Imre | 1953-tól miniszterelnök, enyhítette a terheket
+@PLACES
+Sztálinváros (Dunaújváros) | Az erőltetett iparosítás szimbóluma, vasmű
+Komló, Kazincbarcika | Szocialista ipari városok
+Hortobágy | Kitelepítések, kényszermunkatáborok helyszíne
+@PERIODS
+1949 | 1953 | korszak | A Rákosi-diktatúra csúcsa
+1950 | 1954 | szakasz | Az első ötéves terv
+1953 | 1955 | kormany | Nagy Imre első kormánya
+@TIPS
+Három szó: NEHÉZIPAR – TSZ – BESZOLGÁLTATÁS.
+Számadat a forrásból: a beruházások több mint 40%-a a nehéziparé.
+Ok–okozat: erőltetett ipar → hiány → elégedetlenség → 1953, majd 1956.

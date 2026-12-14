@@ -1,0 +1,49 @@
+@ID 4216d26d-eac0-4d0c-a177-961f304a0f20
+@TITLE A) A kőzetlemezek mozgása · B) Az észak-magyarországi régió
+#S Bevezetés | 1 | A | | termeszet | lemeztektonika; kőzetlemezek; Észak-Magyarország; szerkezetváltás
+Az A részben a lemeztektonikát mutatom be: a kőzetlemezek mozgásának okát, a lemezszegélyek típusait, példáit és következményeit, valamint a természeti veszélyeket. A B részben Észak-Magyarország régióját ismertetem: elhelyezkedését, természeti erőforrásait, a nehézipar válságát, a szerkezetváltást és a fejlesztési lehetőségeket.
+? Mi a lemeztektonika lényege? || Mely vármegyék alkotják Észak-Magyarországot?
+#S A lemezmozgás oka: köpenyáramlás | 1.5 | A | 1 | termeszet | litoszféralemez; asztenoszféra; köpenyáramlás; hőmérséklet-különbség; évi néhány cm
+A litoszféra nagy és kisebb kőzetlemezekre tagolódik, ilyen például az Eurázsiai-, az Afrikai-, a Csendes-óceáni vagy az Észak-amerikai-lemez. A lemezek az alattuk lévő képlékeny asztenoszférán mozognak. A mozgás hajtóereje a köpenyben zajló áramlás: a Föld belső hője miatt a mélyebb, melegebb anyag felemelkedik, a felszín közelében szétterül, lehűl, majd visszasüllyed. Ezt köpenyáramlásnak nevezzük. Szerepet játszik a lemezek saját súlya is, a lesüllyedő óceáni lemez húzza maga után a lemezt. A lemezek évente néhány centiméterrel mozdulnak el, ami földtörténeti léptékben hatalmas távolság.
+? Mi hajtja a kőzetlemezeket? || Milyen gyorsan mozognak a lemezek?
+#S Távolodó lemezszegélyek | 1.5 | A | 2 | termeszet | óceánközépi hátság; hasadékvölgy; Izland; Kelet-afrikai-árok; bazaltvulkanizmus
+Távolodó lemezszegélyeknél a köpenyáramlás felszálló ága szétfeszíti a kérget. Az óceánokban óceánközépi hátságok jönnek létre, például az Atlanti-óceán közepén húzódó Közép-atlanti-hátság. Itt a felnyomuló magma új óceáni kérget hoz létre, ezért nő az óceánfenék, és kifelé haladva egyre idősebbek a kőzetek. Jellemző a hasadékvulkanizmus, a bazaltos láva és a sekély fészkű földrengések. A hátság a felszínre is emelkedik Izlandon, ahol gejzírek és vulkánok vannak. A szárazföldön a távolodás árokrendszereket hoz létre: ilyen a Kelet-afrikai-árok, amely egyszer új óceánná válhat, vagy a Vörös-tenger, amely egy fiatal óceán.
+? Mi keletkezik a távolodó lemezszegélyeknél? || Hol láthatunk szárazföldön távolodó szegélyt?
+#S Közeledő lemezszegélyek | 2 | A | 3 | termeszet | alábukás; mélytengeri árok; szigetív; Andok; Himalája; ütközés; gyűrthegység
+Közeledő lemezszegélyeknél a lemezek egymásnak ütköznek. Ha óceáni és kontinentális lemez találkozik, a nagyobb sűrűségű óceáni lemez a kontinentális alá bukik. Itt mélytengeri árok keletkezik, például a Peru–chilei-árok, a kontinens peremén pedig gyűrthegység és andezitos tűzhányók, ilyen az Andok. Ha két óceáni lemez találkozik, szigetívek jönnek létre, például Japán vagy a Mariana-szigetek, mellettük a Mariana-árok a Föld legmélyebb pontja, kb. 11 km. Ha két kontinentális lemez ütközik, egyik sem bukik alá, a kőzetek összegyűrődnek, és magas gyűrthegység jön létre: így alakult ki az Indiai- és az Eurázsiai-lemez ütközéséből a Himalája. Az Alpok és a Kárpátok is az Afrikai- és az Eurázsiai-lemez közeledése során keletkeztek.
+? Mi történik, ha óceáni és kontinentális lemez ütközik? || Hogyan keletkezett a Himalája?
+#S Elcsúszó szegélyek, veszélyek és védekezés | 1.5 | A | 4,5 | termeszet | Szent András-törésvonal; földrengés; cunami; vulkánkitörés; rengésálló építés; előrejelzés
+Elcsúszó lemezszegélyeknél a lemezek egymás mellett, ellentétes irányban mozognak. Itt nem keletkezik és nem is pusztul kéreg, de a feszültség felhalmozódása miatt erős földrengések pattannak ki. A legismertebb példa a kaliforniai Szent András-törésvonal, amely San Francisco és Los Angeles térségét veszélyezteti. A lemezszegélyek mentén élő emberek számára a földrengés, a tengeri rengések okozta cunami és a vulkánkitörés jelent veszélyt. A kockázat a veszély és a sérülékenység együttese: ugyanaz a rengés egy szegény országban sokkal több áldozatot követel. A védekezés eszközei a rengésálló építkezés, a vulkánok megfigyelése, a cunami-figyelmeztető rendszerek, a kockázati térképek és a lakosság felkészítése.
+? Mi jellemzi az elcsúszó szegélyeket? || Hogyan lehet csökkenteni a földrengések kockázatát?
+#S Észak-Magyarország elhelyezkedése és adottságai | 1.5 | B | 6,7 | gazdasag | Borsod-Abaúj-Zemplén; Heves; Nógrád; Északi-középhegység; barnaszén; erdő; víz
+Észak-Magyarország statisztikai régiót Borsod-Abaúj-Zemplén, Heves és Nógrád vármegye alkotja, központja Miskolc, további fontos városai Eger és Salgótarján. Felszínét nagyrészt az Északi-középhegység és a medencék, folyóvölgyek, például a Sajó és a Hernád völgye határozzák meg. Természeti erőforrásai közül kiemelkedtek a barnaszén-telepek, például Borsodban és Nógrádban, a Rudabányán bányászott vasérc, a recski érc, a mészkő és az andezit, valamint az erdők és a jó minőségű víz. Kedvezők az adottságok a szőlőtermesztésre is: itt van a Tokaji és az Egri borvidék.
+? Mely vármegyék alkotják a régiót? || Milyen természeti erőforrásai vannak?
+#S Iparválság és szerkezetváltás | 2 | B | 8 | gazdasag | nehézipar; Ózd; Diósgyőr; Kazincbarcika; bányabezárások; munkanélküliség; vegyipar
+A szocialista korszakban a régió a nehézipar központja volt: Ózdon és Diósgyőrben kohászat, Kazincbarcikán és Tiszaújvárosban vegyipar, Salgótarjánban üveg- és öntödeipar működött, a bányák pedig a szenet adták. A rendszerváltás után a nehézipar nagy része versenyképtelenné vált: a szénbányák bezártak, Ózdon és Diósgyőrben leállt a kohászat. A forrás is mutatja, hogy ennek következménye a magas munkanélküliség, az elvándorlás és a leszakadó kistérségek kialakulása lett, különösen Borsod északi részén. Az átalakulás során megmaradt és fejlődött a vegyipar, például a BorsodChem Kazincbarcikán és a TVK Tiszaújvárosban, és új iparágak, főleg a gépjármű-alkatrészgyártás települtek a térségbe, például Miskolcra és Egerbe. A Mátrai Erőmű sokáig a hazai lignitre épült.
+? Miért omlott össze a nehézipar? || Mely iparágak tudtak megmaradni vagy megújulni?
+#S Településhálózat, munkaerő, turizmus és fejlesztés | 1.5 | B | 9,10 | tarsadalom | aprófalvak; elérhetőség; M3; Eger; Bükk; Aggtelek; Tokaj; felzárkózás
+A régió településhálózatában sok az aprófalu, különösen Borsodban és Nógrádban, amelyek rosszul elérhetők, ezért a munkahelyek elérése is nehéz. Az M3-as autópálya javította a régió déli részének közlekedését. A turizmus fontos kitörési pont: Eger a történelmi belvárossal és a borvidékkel, a Bükki Nemzeti Park, a világörökség részét képező Aggteleki-karszt barlangjai, a Tokaji borvidék, valamint Lillafüred és Miskolctapolca a barlangfürdővel sok látogatót vonz. A felzárkózás lehetőségei a képzés, a közlekedés fejlesztése, a befektetők vonzása, a helyi termékek és a fenntartható turizmus.
+? Miért nehéz a munkaerő elérhetősége az aprófalvas térségekben? || Milyen turisztikai vonzerői vannak a régiónak?
+#S Összegzés | 1 | B | 1,8 | gazdasag | belső erők; lemezszegélyek; szerkezetváltás; kitörési pontok
+Összegezve: a kőzetlemezek mozgását a köpenyáramlás hajtja, a távolodó, közeledő és elcsúszó szegélyeken különböző felszínformák és természeti veszélyek alakulnak ki. Észak-Magyarország a nehézipar egykori központjából válságrégió lett, ma a szerkezetváltás, a modern ipar és a turizmus jelenti a felzárkózás esélyét.
+? Hogyan foglalnád össze a lemezszegélyek típusait? || Mi a régió kitörési pontja?
+@CONCEPTS
+köpenyáramlás | A köpeny anyagának hőmérséklet-különbség okozta áramlása
+óceánközépi hátság | Távolodó szegélyen kialakult óceán alatti hegység
+alábukás (szubdukció) | A nagyobb sűrűségű lemez a másik alá süllyed
+szigetív | Két óceáni lemez közeledésekor kialakuló vulkáni szigetsor
+gyűrthegység | Ütközés során összegyűrődött kőzetekből álló hegység
+szerkezetváltás | Az elavult iparágak leépülése és új ágazatok megjelenése
+@PLACES
+Izland | Az óceánközépi hátság szárazföldi része
+Kelet-afrikai-árok | Szárazföldi távolodó szegély
+Andok | Alábukásos gyűrthegység
+Himalája | Kontinensek ütközésével keletkezett hegység
+Szent András-törésvonal | Elcsúszó szegély Kaliforniában
+Miskolc | Észak-Magyarország központja
+Ózd, Diósgyőr | Egykori kohászati központok
+Kazincbarcika, Tiszaújváros | Vegyipari központok
+@TIPS
+3 szegély: TÁVOLODÓ (hátság), KÖZELEDŐ (árok, hegység), ELCSÚSZÓ (rengés).
+Kockázat = veszély × sérülékenység.
+Régió: B-A-Z, Heves, Nógrád; nehézipar → válság → új ipar, turizmus.

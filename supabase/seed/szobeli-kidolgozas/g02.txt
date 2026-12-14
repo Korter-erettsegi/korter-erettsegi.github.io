@@ -1,0 +1,50 @@
+@ID 2f465f37-c833-4538-a00e-c12dca7c000b
+@TITLE A) A Föld a Naprendszerben · B) Hazánk korfája, népessége és népsűrűsége
+#S Bevezetés | 1 | A | | termeszet | Naprendszer; Föld mozgásai; korfa; Magyarország népessége
+A tétel első részében a Föld helyét mutatom be a Naprendszerben, valamint a Föld tengelyforgását és keringését, és ezek következményeit, az évszakokat és az időszámítást. A második részben Magyarország népességével foglalkozom: elemzem a korfát, bemutatom a születések és halálozások alakulását, az öregedést, a vándorlást és a népsűrűség területi különbségeit.
+? Mely mozgásokat végez a Föld? || Mit mutat a korfa?
+#S A Föld a Naprendszerben | 1.5 | A | 1 | termeszet | Nap harmadik bolygója; kőzetbolygó; 150 millió km; 6371 km; 40 000 km
+A Föld a Naprendszer egyik bolygója, a Naptól számítva a harmadik. A belső, kőzetbolygók közé tartozik a Merkúrral, a Vénusszal és a Marssal együtt, ezek kisebbek, nagy sűrűségűek, szilárd felszínűek, szemben a külső gázóriásokkal. Átlagos naptávolsága mintegy 150 millió km, ezt nevezzük csillagászati egységnek. A Föld közel gömb alakú, kissé lapult forgási ellipszoid: átlagos sugara 6371 km, az Egyenlítő hossza közel 40 000 km. A Föld egyetlen ismert életet hordozó bolygó; ennek feltétele a megfelelő naptávolság, a légkör és a folyékony víz.
+? Milyen bolygó a Föld, és hányadik a Naptól? || Mekkora a Föld átlagos sugara és naptávolsága?
+#S A tengelyforgás és következményei | 1.5 | A | 2 | termeszet | nyugat–keleti forgás; nappal és éjszaka; 24 óra; 23 óra 56 perc; Coriolis-erő
+A Föld nyugatról keletre forog a tengelye körül, ezért a Nap és a csillagok látszólag keletről nyugatra járnak az égen. A tengelyforgás következménye a nappalok és éjszakák váltakozása. A Nap egymást követő delelései között eltelt idő, a középnap 24 óra; a csillagokhoz viszonyított teljes körülfordulás ennél kicsit rövidebb, közel 23 óra 56 perc. A forgás következménye a mozgó testek eltérülése is, a Coriolis-erő hatása, amely az északi félgömbön jobbra, a délin balra téríti el a szeleket és a tengeráramlásokat.
+? Milyen irányban forog a Föld, és mi ennek a következménye? || Miért rövidebb a csillagnap a középnapnál?
+#S Keringés, tengelyferdeség, évszakok | 2 | A | 3,4 | termeszet | ellipszispálya; 365 nap; 66,5°; 23,5°; beesési szög; nappalhossz
+A Föld ellipszis alakú pályán, mintegy 365 nap és 6 óra alatt kerüli meg a Napot, a Nap az ellipszis egyik gyújtópontjában van. A forgástengely a pályasíkkal 66,5 fokos szöget zár be, vagyis a pályasík merőlegesétől 23,5 fokkal tér el, és iránya a keringés során állandó. A forrásként szereplő ábra szemlélteti, hogy emiatt a napsugarak beesési szöge és a nappalok hossza egész évben változik. Az évszakok oka tehát a keringés és a tengelyferdeség együttese, nem a naptávolság változása: a Föld éppen januárban van legközelebb a Naphoz, amikor nálunk tél van. Amikor az északi félgömb a Nap felé hajlik, ott nyár van, a déli félgömbön pedig tél, vagyis a két félgömb évszakai ellentétesek.
+? Mi az évszakok valódi oka? || Miért ellentétesek a két félgömb évszakai?
+#S Napfordulók, napéjegyenlőségek, időszámítás | 1.5 | A | 5 | termeszet | napéjegyenlőség; napforduló; térítők; 15° egy óra; időzónák
+Március 21. és szeptember 23. körül napéjegyenlőség van: a Nap az Egyenlítő felett delel merőlegesen, a nappal és az éjszaka mindenütt egyenlő hosszú. Június 21. körül a nyári napforduló idején a Nap a Ráktérítő felett delel merőlegesen, ekkor a leghosszabb nálunk a nappal; december 22. körül a Baktérítő felett, ekkor a legrövidebb. Az időszámítás a tengelyforgáson alapul: a Föld 24 óra alatt 360 fokot fordul el, így 15 hosszúsági fok egy óra helyi időkülönbséget jelent, ahogy a forrás is mutatja. Ezért osztották a Földet 24 időzónára; Magyarország a közép-európai időzónába tartozik.
+? Mikor és hol delel merőlegesen a Nap a napfordulókon? || Hány óra időkülönbséget jelent 45 hosszúsági fok?
+#S Magyarország népességének alakulása | 1.5 | B | 6 | tarsadalom | 1980 csúcs; 10,7 millió; természetes fogyás; 9,6 millió; vándorlás
+Magyarország népessége a 20. században nőtt, 1980 körül érte el csúcsát, mintegy 10,7 millió főt. 1981 óta tartós természetes fogyás jellemző, vagyis évente kevesebben születnek, mint ahányan meghalnak. Napjainkban az ország népessége 9,6 millió fő körül van. A forrás is jelzi, hogy a tényleges változást a nemzetközi vándorlás módosítja: a bevándorlás valamelyest mérsékli a fogyást, a fiatalok külföldre vándorlása viszont növeli.
+? Mikor volt Magyarország népessége a legnagyobb? || Mióta jellemző a természetes fogyás?
+#S A korfa elemzése | 2 | B | 7,10 | tarsadalom | korfa; férfiak és nők; korosztályok; nemzedéki hullámok; idősebb női többlet; öregedés
+A korfa a népesség kor és nem szerinti megoszlását mutatja: a függőleges tengelyen a korcsoportok, a vízszintesen a fő vagy százalék, bal oldalon általában a férfiak, jobbra a nők. Elemzéskor ellenőrizni kell az évszámot, a területet és a mértékegységet. Hazánk korfája szűkülő alapú, urna alakú, ami öregedő társadalomra utal. A korfán nemzedéki hullámok láthatók: az 1950-es évek Ratkó-korszakában született nagy létszámú nemzedék, majd az ő gyermekeik a 1970-es évek közepén szintén kiugró korcsoportot alkotnak. Az idősebb korcsoportokban nőtöbblet van, mert a nők várható élettartama több évvel hosszabb. Az öregedés következményei: nő az egészségügy és az idősgondozás terhe, a nyugdíjrendszer nyomás alá kerül, és csökkenhet a munkaerő. Fontos, hogy a 15–64 éves korcsoport nem azonos a foglalkoztatottakkal, és egy régi korfa nem mutatja a mai állapotot.
+? Milyen alakú hazánk korfája, és mire utal? || Mivel magyarázható az idősebb korosztályok nőtöbblete?
+#S Népsűrűség és belső vándorlás | 1.5 | B | 8,9 | tarsadalom | népsűrűség; 103 fő/km²; Budapest; agglomeráció; szuburbanizáció; aprófalvak
+Magyarország átlagos népsűrűsége mintegy 103–105 fő/km², de területi különbségek nagyok. A legsűrűbben Budapest és agglomerációja lakott, ahol a munkahelyek, szolgáltatások és a jó elérhetőség koncentrálódik; az ország népességének közel harmada itt él. Ritkábban lakottak az aprófalvas vidékek, például Baranya, Zala vagy Borsod egyes részei, valamint az Alföld tanyás területei. A belföldi vándorlás nem változtatja meg az ország népességét, csak eloszlását: a fiatalok a kistelepülésekről a nagyvárosok felé költöznek, Budapest körül pedig a szuburbanizáció, a kiköltözés miatt nőnek az agglomerációs települések. Sokan naponta ingáznak. A vármegyei átlagok mögött jelentős települési különbségek rejtőzhetnek.
+? Melyik terület a legsűrűbben lakott, és miért? || Mi a szuburbanizáció?
+#S Összegzés | 1 | B | 1,4,7 | tarsadalom | mozgások következményei; öregedő társadalom; kihívások
+Összegezve: a Föld a Naprendszer harmadik, kőzetbolygója, tengelyforgása a napszakok és az időszámítás, keringése és tengelyferdesége az évszakok oka. Magyarország népessége 1981 óta fogy és öregszik, ezt jól mutatja a korfa, a népesség pedig egyre inkább a fővárosban és környékén koncentrálódik. A népességfogyás és az öregedés a jövő legfontosabb társadalmi kihívása.
+? Mi az évszakok oka egy mondatban? || Mi Magyarország legnagyobb népesedési kihívása?
+@CONCEPTS
+csillagászati egység | A Föld átlagos naptávolsága, kb. 150 millió km
+tengelyforgás | A Föld nyugat–keleti forgása, 24 óra
+keringés | A Föld mozgása a Nap körül, kb. 365,25 nap
+tengelyferdeség | A forgástengely 66,5°-os szöge a pályasíkkal
+napéjegyenlőség | Nappal és éjszaka egyenlő hosszú (márc. 21., szept. 23.)
+napforduló | Leghosszabb/legrövidebb nappal (jún. 21., dec. 22.)
+korfa | A népesség kor és nem szerinti megoszlásának ábrája
+népsűrűség | Egy km²-re jutó lakosok száma
+szuburbanizáció | Kiköltözés a nagyvárosból a környező településekre
+@DATES
+1980 | Magyarország népességének csúcsa (kb. 10,7 millió)
+1981 | A tartós természetes fogyás kezdete
+@PLACES
+Ráktérítő | Északi szélesség 23,5°
+Baktérítő | Déli szélesség 23,5°
+Budapest és agglomerációja | A legsűrűbben lakott térség
+@TIPS
+Évszak = keringés + tengelyferdeség (NEM a naptávolság).
+15° = 1 óra; nyugatra korábban, keletre később van.
+Korfa: urna alak = öregedő; nemzedéki hullám = Ratkó-gyerekek.

@@ -1,0 +1,69 @@
+@ID b26d6d6e-a819-48f3-bdf3-f70d68ef51dd
+@TITLE A földrajzi felfedezések és következményeik (15–16. század)
+#S Bevezetés | 1 | A | | gazdasag | 15–16. század; Európa nyitása; Atlanti-óceán; új világkép
+A 15. század végén és a 16. század elején az európaiak olyan tengeri utakat tettek meg, amelyek alapjaiban változtatták meg a világról alkotott képet és a világ gazdaságát. Ezeket nevezzük földrajzi felfedezéseknek. Természetesen a felfedezett területeken már emberek éltek, a felfedezés tehát európai szemszögből értendő: az európaiak ekkor ismerték meg és kapcsolták be a saját gazdasági rendszerükbe ezeket a területeket. Feleletemben bemutatom a felfedezések okait, technikai és tudományos feltételeit, a legfontosabb utakat, végül a gyarmatosítás gazdasági következményeit.
+? Miért mondjuk, hogy a felfedezés európai szemszögű fogalom? || Milyen korszakhatárt jelentenek a felfedezések?
+#S A felfedezések okai | 2 | A | 1 | gazdasag | aranyhiány; fűszer; Oszmán Birodalom; levantei kereskedelem; hittérítés
+A felfedezéseknek gazdasági, politikai és vallási okai voltak. Európában nemesfémhiány alakult ki: a kereskedelem növekedéséhez egyre több arany- és ezüstpénz kellett, a bányák azonban kimerülőben voltak. Nagy volt a kereslet a keleti áruk, főként a fűszerek, például a bors, a szegfűszeg, a fahéj, valamint a selyem és a drágakövek iránt. A fűszereket a húsok tartósítására és ízesítésére használták, és nagyon drágák voltak. A keleti kereskedelem, a levantei kereskedelem, az itáliai városok, főleg Velence és Genova kezében volt. A hagyományos utakat azonban egyre inkább elzárta, illetve megdrágította az Oszmán Birodalom terjeszkedése, különösen Konstantinápoly 1453-as eleste után. Ezért új, tengeri utat kerestek Indiába, megkerülve a közvetítőket. Ösztönző tényező volt a kalandvágy, a meggazdagodás reménye és a kereszténység terjesztésének szándéka is. Az Ibériai-félszigeten befejeződő reconquista után sok harcos nemes, a hidalgók, kereste a meggazdagodás lehetőségét.
+? Miért volt szükség új útra Indiába? || Milyen vallási és társadalmi okai voltak a felfedezéseknek?
+#S Technikai és tudományos feltételek | 2 | A | 2 | kultura | karavella; iránytű; asztrolábium; portolán; gömb alakú Föld; Toscanelli
+A hosszú óceáni utakhoz megfelelő hajó kellett. A portugálok fejlesztették ki a karavellát: kisebb, gyors, jól irányítható hajó volt, háromszögletű latin vitorlával, amellyel szél ellenében is lehetett cirkálni, a négyszögletes vitorla pedig hátszélben adott nagy sebességet. Fontos navigációs eszköz volt az iránytű, amely az égtájak meghatározását tette lehetővé, és az asztrolábium vagy szextáns, amellyel a csillagok és a Nap magasságából a földrajzi szélességet lehetett megállapítani. A tengerészek portolánokat, vagyis pontos parti térképeket használtak. Tudományos feltétel volt a Föld gömb alakjának elfogadása: a forrásként szereplő Toscanelli-levél szerint nyugat felé hajózva is el lehet érni Indiát. Toscanelli azonban a Földet a valóságosnál jóval kisebbnek számította, ezért gondolta Kolumbusz, hogy Ázsia közel van. Fontos volt az állami támogatás is: Tengerész Henrik portugál herceg hajósiskolát szervezett, és rendszeresen indított expedíciókat Afrika partjai mentén.
+? Miben volt különleges a karavella? || Milyen tévedést tartalmazott Toscanelli elképzelése?
+#S A portugál felfedezések | 1.5 | A | 3 | politika | Bartolomeu Dias 1487; Jóreménység foka; Vasco da Gama 1498; Kalikut
+A portugálok Afrika megkerülésével keresték az utat Indiába. Bartolomeu Dias 1487–88-ban elérte Afrika déli csücskét, a Jóreménység fokát, így bebizonyosodott, hogy Afrika megkerülhető. Vasco da Gama 1498-ban eljutott Indiába, Kalikut kikötőjébe, és hatalmas haszonnal térhetett vissza a fűszerrakománnyal. A portugálok ezután kereskedelmi támaszpontokat létesítettek Afrika és Ázsia partjain, például Goában, és később Brazíliát is megszerezték.
+? Ki érte el először Indiát tengeri úton, és mikor? || Mit bizonyított Bartolomeu Dias útja?
+#S A spanyol felfedezések | 2 | A | 3 | politika | Kolumbusz 1492; Amerika; tordesillasi szerződés 1494; Magellán; földkerülés
+A spanyol uralkodók támogatásával Kolumbusz Kristóf nyugat felé indult, és 1492-ben elérte a Bahama-szigeteket, majd Kubát és Hispaniolát. Haláláig azt hitte, hogy Indiába érkezett, ezért nevezték az ott élőket indiánoknak. Az új kontinenst később Amerigo Vespucciról nevezték el Amerikának, aki felismerte, hogy új világrészről van szó. A spanyol–portugál ellentéteket a pápa közvetítésével 1494-ben a tordesillasi szerződés rendezte: egy, a Zöld-foki-szigetektől nyugatra húzott vonaltól nyugatra eső területek a spanyoloké, keletre a portugáloké lettek. Ezért lett Brazília portugál, Latin-Amerika többi része spanyol. A forrásként megadott szerződésrészlet jól mutatja, hogy a két ibériai hatalom a többi nép megkérdezése nélkül osztotta fel egymás között a világot. Magellán 1519-ben indult el, hogy nyugati irányban jusson el a Fűszer-szigetekre. Expedíciója a Csendes-óceánon átkelve 1522-re megkerülte a Földet, bár ő maga a Fülöp-szigeteken meghalt. Ezzel gyakorlatilag is bizonyítást nyert a Föld gömb alakja.
+? Mit rögzített a tordesillasi szerződés? || Mit bizonyított Magellán expedíciója?
+#S A gyarmatosítás módszerei | 1.5 | A | 4 | konfliktus | konkvisztádorok; Cortés; Pizarro; azték és inka birodalom; rabszolga-kereskedelem
+A felfedezéseket gyorsan követte a hódítás. A spanyol konkvisztádorok, Cortés a Mexikóban élő azték, Pizarro pedig az Andokban élő inka birodalmat döntötte meg kis létszámú, de tűzfegyverekkel és lovakkal rendelkező csapatokkal. Az őslakosokat kényszermunkára fogták a bányákban és ültetvényeken. Kolumbusz forrásként szereplő beszámolója már az első találkozáskor arról szól, hogy az őslakosok jámborak, és könnyen szolgává lehet tenni őket. Az őslakos népesség az európaiak által behurcolt betegségek, például a himlő, valamint a kegyetlen bánásmód miatt drasztikusan lecsökkent. A munkaerőhiány pótlására Afrikából rabszolgákat hurcoltak Amerikába, ez lett a háromszögkereskedelem egyik eleme.
+? Kik voltak a konkvisztádorok? || Miért kezdődött meg az afrikai rabszolga-kereskedelem?
+#S A gazdasági következmények Európában | 2 | A | 4 | gazdasag | árforradalom; kereskedelmi útvonalak áthelyeződése; világkereskedelem; új növények; Németalföld
+A felfedezések legfontosabb következménye a világkereskedelem kialakulása lett. A kereskedelmi útvonalak súlypontja a Földközi-tengerről az Atlanti-óceán partjára helyeződött át, így az itáliai városok jelentősége csökkent, Lisszabon, Sevilla, majd Antwerpen és Amszterdam került előtérbe. Amerikából hatalmas mennyiségű ezüst és arany áramlott Európába, ami árforradalmat, vagyis gyors és tartós áremelkedést okozott. Ebből azok húztak hasznot, akik a piacra termeltek, például a kereskedők és a manufaktúratulajdonosok, a fix jövedelműek viszont rosszul jártak. Különösen meglepő, hogy maga Spanyolország nem tudott gazdaságilag megerősödni, mert a nemesfém iparcikkek vásárlására ment ki, főleg Németalföldre és Angliába. Új növények érkeztek Európába, például a kukorica, a burgonya, a paradicsom, a dohány és a kakaó, amelyek hosszabb távon az élelmezést is javították. Európa nyugati része gyorsabban fejlődött, míg Közép- és Kelet-Európa inkább mezőgazdasági termékeket szállított a nyugatnak.
+? Mi az árforradalom, és kinek kedvezett? || Hogyan változott meg a kereskedelmi útvonalak súlypontja?
+#S Összegzés | 1 | A | 1,2,3,4 | kultura | világgazdaság; újkor kezdete; európai hegemónia
+Összefoglalva: a földrajzi felfedezéseket a nemesfémhiány, a keleti áruk iránti igény és a török terjeszkedés indította el, a karavella, az iránytű és a tudományos ismeretek tették lehetővé. Dias, Vasco da Gama, Kolumbusz és Magellán útjai összekapcsolták a kontinenseket. A felfedezések következtében kialakult a világkereskedelem és a gyarmati rendszer, Európa vezető szerephez jutott a világban, ugyanakkor az amerikai őslakosok és az afrikai rabszolgák számára a felfedezések pusztítást és szenvedést hoztak. Ezért szokás a felfedezésekkel kezdeni az újkort.
+? Miért tekintjük a felfedezéseket az újkor kezdetének? || Kik voltak a felfedezések vesztesei?
+@DATES
+1453 | Konstantinápoly eleste, a levantei kereskedelem nehezedik
+1487 | Bartolomeu Dias eléri a Jóreménység fokát
+1492 | Kolumbusz eléri Amerikát
+1494 | Tordesillasi szerződés
+1498 | Vasco da Gama eléri Indiát
+1519–1522 | Magellán expedíciója megkerüli a Földet
+1521 | Cortés elfoglalja az azték fővárost
+1533 | Pizarro meghódítja az inka birodalmat
+@CONCEPTS
+levantei kereskedelem | Kelet-mediterrán közvetítő kereskedelem a keleti árukkal
+karavella | Kisebb, gyors, latin és szögletes vitorlával felszerelt portugál hajó
+asztrolábium | Csillagászati műszer a földrajzi szélesség meghatározására
+portolán | Pontos part menti hajózási térkép
+konkvisztádor | Spanyol hódító Amerikában
+árforradalom | A nemesfém beáramlása okozta 16. századi tartós áremelkedés
+gyarmat | Más állam uralma alá vetett, kizsákmányolt terület
+háromszögkereskedelem | Európa–Afrika–Amerika közötti, rabszolgákra épülő kereskedelem
+@PEOPLE
+Tengerész Henrik | Portugál herceg, a felfedezőutak szervezője
+Bartolomeu Dias | Elérte a Jóreménység fokát
+Vasco da Gama | Elsőként jutott Indiába tengeri úton
+Kolumbusz Kristóf | Genovai hajós, 1492-ben elérte Amerikát
+Amerigo Vespucci | Felismerte, hogy új kontinensről van szó
+Magellán | Az első földkerülő expedíció vezetője
+Hernán Cortés | Az azték birodalom meghódítója
+Francisco Pizarro | Az inka birodalom meghódítója
+@PLACES
+Jóreménység foka | Afrika déli csücske
+Kalikut | Indiai kikötő, Vasco da Gama célja
+Hispaniola | Kolumbusz első útjainak szigete
+Lisszabon, Sevilla | A felfedezések korának új kereskedelmi központjai
+Antwerpen | A 16. századi világkereskedelem központja
+@PERIODS
+1415 | 1522 | korszak | A nagy földrajzi felfedezések kora
+1487 | 1498 | szakasz | Portugál út Indiába
+1492 | 1504 | szakasz | Kolumbusz négy útja
+1519 | 1522 | esemeny | Magellán földkerülése
+1519 | 1533 | szakasz | Spanyol hódítás Amerikában
+@TIPS
+OK–FELTÉTEL–ÚT–KÖVETKEZMÉNY: ezt a négy lépést kövesd.
+Portugál kelet (Dias, Da Gama), spanyol nyugat (Kolumbusz, Magellán) – ezt rögzíti Tordesillas.
+Arany be → árak fel: árforradalom.

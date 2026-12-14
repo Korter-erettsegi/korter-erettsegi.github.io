@@ -1,0 +1,57 @@
+@ID c3c05a58-448b-49ac-9ea8-48cd6538250c
+@TITLE A) Magyarország vízrajza · B) Az urbanizációs válság
+#S Bevezetés | 1 | A | | termeszet | Duna; Tisza; tavak; vízvédelem; urbanizáció
+Az A részben Magyarország vízrajzát mutatom be: a Dunát és a Tiszát mellékfolyóikkal, tavaink keletkezését, a folyószabályozás és a vízvédelem szerepét. A B részben az urbanizáció hajtóerőit, területi különbségeit, a városi életmód társadalmi és környezeti következményeit, valamint a megoldási lehetőségeket ismertetem nem magyarországi példákon.
+? Miért mondjuk, hogy Magyarország „a vizek országa”? || Mi az urbanizáció?
+#S Medencehelyzet és vízgyűjtő | 1.5 | A | 1 | termeszet | Kárpát-medence; Duna vízgyűjtője; felszíni vizek 95% külföldről; vízállás; vízhozam; vízjárás
+Magyarország a Kárpát-medence legmélyebb részén fekszik, egész területe a Duna vízgyűjtőjéhez tartozik. Folyóink szinte mind a szomszédos országokból érkeznek, a felszíni vizek mintegy 95 százaléka külföldről lép be az országba. Ezért vízgazdálkodásunk nemzetközi együttműködést igényel, és a szennyezések, árvizek is határokon át érkeznek. Fontos fogalmak: a vízállás a víz szintje egy adott ponton, a vízhozam az egy másodperc alatt átfolyó víz mennyisége, a vízjárás pedig a vízállás és a vízhozam időbeli változása.
+? Miért van szükség nemzetközi együttműködésre a vízgazdálkodásban? || Mi a különbség a vízállás és a vízhozam között?
+#S A Duna | 1.5 | A | 2 | termeszet | Duna; nemzetközi vízi út; Rába; Ipoly; Sió; Dráva; parti szűrésű kutak; Szigetköz
+A Duna Európa második leghosszabb folyója, nálunk mintegy 417 km hosszan folyik. Vízjárása kiegyenlítettebb, két árhulláma van: a tavaszi jeges ár és a kora nyári zöldár, amelyet az alpesi hóolvadás okoz. Nemzetközi vízi út, a Rajna–Majna–Duna-csatornán át az Északi-tengerig hajózható. Fő mellékfolyói jobbról a Rába, a Sió, amely a Balatont vezeti le, és a Dráva, balról az Ipoly. A Duna menti parti szűrésű kutak, például a Szentendrei-szigeten, adják Budapest ivóvizét. A szakaszjelleg változó: a Szigetközben hordalékot rak le, szigeteket épít, a Visegrádi-szorosban áttöri a hegységet.
+? Mi a Duna két árhulláma? || Melyek a Duna fő mellékfolyói?
+#S A Tisza és a folyószabályozás | 1.5 | A | 3 | termeszet | Tisza; szélsőséges vízjárás; Szamos; Bodrog; Sajó; Maros; Körösök; Vásárhelyi Pál; Tiszalök; Kisköre
+A Tisza hazánk leghosszabb belföldi folyója, kis esésű, kanyargós síksági folyó. Vízjárása szélsőséges, mert vízgyűjtője a Kárpátokban gyorsan reagál a hóolvadásra és a nagy esőkre, ezért gyakoriak az árvizek. Mellékfolyói jobbról a Szamos, a Bodrog, a Sajó és a Zagyva, balról a Körösök és a Maros. A 19. században Széchenyi kezdeményezésére és Vásárhelyi Pál tervei alapján szabályozták: a kanyarulatokat átvágták, töltéseket építettek, így a mocsarak helyén szántóföldek jöttek létre, de a folyó medre rövidebb és meredekebb lett. A 20. században a Tiszalöki és a Kiskörei vízlépcső épült, utóbbi létrehozta a Tisza-tavat, és az öntözést, valamint a hajózást is szolgálja.
+? Miért szélsőséges a Tisza vízjárása? || Milyen következményei voltak a Tisza-szabályozásnak?
+#S Tavaink keletkezése | 1.5 | A | 4 | termeszet | tektonikus tó; Balaton; Velencei-tó; morotva; szélformálta medence; Hévízi-tó; tározó; Tisza-tó
+Tavaink keletkezésük szerint többféle típusba tartoznak. A Balaton, Közép-Európa legnagyobb tava, összetett, főleg tektonikus eredetű: a medence a kőzetek süllyedésével jött létre, amelyet a szél is formált; átlagos mélysége csak 3–4 méter. A Velencei-tó és a Fertő tektonikus és szél által is formált sekély tó. A folyószabályozás után levágott kanyarulatokból morotvatavak jöttek létre, például a Tisza mentén. A Hévízi-tó forrástó, hévízforrás táplálja. A mesterséges tavak, a tározók, mint a Tisza-tó, az emberi tevékenység eredményei.
+? Hogyan keletkezett a Balaton? || Mi a morotvató?
+#S Árvíz, belvíz, aszály, vízvédelem | 1 | A | 5 | gazdasag | árvíz; belvíz; aszály; tározás; vízvisszatartás; szennyvíztisztítás
+Hazánkban három vízkárral kell számolni, amelyek egy éven belül is előfordulhatnak. Az árvíz a folyók megáradása, a belvíz a sík területeken a magas talajvíz és a csapadék miatti elöntés, az aszály pedig a csapadékhiány okozta vízhiány. A védekezés a töltések mellett a víz tájban tartása, a tározás, az árvizek levezetése a „Vásárhelyi-terv továbbfejlesztése” szerint, a talajvízvédelem és a szennyvíztisztítás.
+? Mi a különbség az árvíz és a belvíz között? || Miért fordulhat elő egy évben árvíz és aszály is?
+#S Az urbanizáció folyamata és hajtóerői | 1.5 | B | 6,7 | tarsadalom | városodás; városiasodás; vonzó tényezők; taszító tényezők; városi népesség aránya 55%
+Az urbanizációnak két oldala van: a városodás a városi népesség számának és arányának növekedése, a városiasodás pedig a városi életmód, infrastruktúra és szolgáltatások terjedése. Ma a világ népességének több mint fele, kb. 55–57 százaléka él városban. A városok vonzó tényezői a munkahely, a szolgáltatások, az oktatás és az egészségügy, a vidék taszító tényezői a mezőgazdaság gépesítése, a szegénység, a megélhetés hiánya. A városi népesség a természetes szaporodással és a települések várossá nyilvánításával is nő. Fontos, hogy a város fogalmát országonként eltérően határozzák meg.
+? Mi a különbség a városodás és a városiasodás között? || Mik a városba vándorlás okai?
+#S Az urbanizáció területi különbségei | 1.5 | B | 8 | tarsadalom | fejlett országok; szuburbanizáció; dezurbanizáció; Latin-Amerika; ázsiai és afrikai megavárosok; Lagos
+A fejlett országokban az urbanizáció korán lezajlott, a városi népesség aránya 75–80 százalék felett van, ma a szuburbanizáció, a kiköltözés a város környékére, sőt helyenként a dezurbanizáció, a vidékre költözés jellemző. Latin-Amerika szintén magas urbanizáltságú, ott hatalmas városok, például Mexikóváros és São Paulo alakultak ki. A leggyorsabban ma Ázsiában és Afrikában nőnek a városok: Lagos, Kinshasa, Dakka népessége évente százezrekkel gyarapszik, sokszor gyorsabban, mint ahogy a munkahelyek és a lakások létrejönnek. Ez az urbanizációs válság.
+? Mi jellemzi a fejlett országok urbanizációját? || Hol nőnek ma a leggyorsabban a városok?
+#S A városi élet problémái és megoldások | 2 | B | 9,10 | tarsadalom | nyomornegyed; közműhiány; zaj; légszennyezés; hulladék; városi hősziget; kompakt város; közösségi közlekedés; zöld-kék infrastruktúra
+A gyorsan növő városokban sokan nyomornegyedekben élnek, Latin-Amerikában favelának nevezik, ahol hiányzik a víz-, a csatorna- és az áramellátás, bizonytalan a lakhatás, gyakori a bűnözés. A városi környezeti problémák a zsúfolt közlekedés, a zaj, a légszennyezés, a hulladék, a városi hősziget, vagyis hogy a város melegebb a környékénél, és a beépítés miatti területfoglalás. Ugyanakkor a sűrű város hatékony közösségi közlekedést is lehetővé tesz. Megoldások: a kompakt várostervezés, a megfizethető lakhatás, a közösségi közlekedés és a kerékpározás, a zöld-kék infrastruktúra, parkok, fasorok, vízfelületek, és a lakosság bevonása a döntésekbe. Fontos, hogy egy történeti diagram nem mutatja a mai rangsort.
+? Mik a nyomornegyedek legfőbb problémái? || Hogyan tehetők élhetőbbé a nagyvárosok?
+#S Összegzés | 1 | B | 1,9 | gazdasag | vízkészlet; fenntartható város
+Összegezve: Magyarország a Duna vízgyűjtőjén fekszik, folyói nagyrészt külföldről érkeznek, ezért a vízgazdálkodás nemzetközi feladat; az árvíz, a belvíz és az aszály kezelése egyszerre szükséges. Az urbanizáció világszerte folytatódik, a fejlődő országok gyorsan növő városaiban válságjelenségekkel, ezért a fenntartható várostervezés az egyik legfontosabb globális feladat.
+? Hogyan kapcsolódik a víz a városok fenntarthatóságához? || Mi az urbanizációs válság lényege?
+@CONCEPTS
+vízhozam | A keresztmetszeten időegység alatt átfolyó víz mennyisége
+vízjárás | A vízállás és vízhozam időbeli változása
+zöldár | Kora nyári árhullám az alpesi hóolvadásból
+morotvató | Levágott folyókanyarulatból kialakult tó
+belvíz | Sík területen a magas talajvíz és csapadék miatti elöntés
+városodás | A városi népesség növekedése
+városiasodás | A városi életmód terjedése
+szuburbanizáció | Kiköltözés a város környékére
+városi hősziget | A város melegebb a környezeténél
+@DATES
+1846 | A Tisza-szabályozás kezdete
+1973 | A Kiskörei vízlépcső (Tisza-tó) elkészülte
+@PEOPLE
+Vásárhelyi Pál | A Tisza-szabályozás tervezője
+@PLACES
+Balaton | Közép-Európa legnagyobb tava
+Tisza-tó | Mesterséges tározó
+Szentendrei-sziget | Budapest ivóvízbázisa
+Lagos, Kinshasa, Dakka | Gyorsan növő megavárosok
+Mexikóváros, São Paulo | Latin-amerikai megavárosok
+@TIPS
+Duna: kiegyenlített, két árhullám; Tisza: szélsőséges.
+Vízkár hármas: ÁRVÍZ – BELVÍZ – ASZÁLY.
+Urbanizáció: városodás (szám) + városiasodás (életmód).
