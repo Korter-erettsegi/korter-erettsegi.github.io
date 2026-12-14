@@ -1,4 +1,5 @@
 // Tanulás: a lektorált tananyagok fejezetei idővonalon (egyetemes és magyar sáv), és fejezetenkénti feldolgozás a Mentorral
+import FgyPractice from '../FgyPractice.jsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import TopicSources from '../TopicSources.jsx';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
@@ -441,7 +442,7 @@ export function StudyChapter() {
     setCh(null); setErr(''); setFull({ loading: true });
     (async () => {
       try {
-        const { data: m } = await supabase.from('materials').select('id,title,subject,topic,body,folder').eq('id', mid).single();
+        const { data: m } = await supabase.from('materials').select('id,title,subject,topic,body,folder,level').eq('id', mid).single();
         if (!off) setMat(m);
         const d = await askAI({ action: 'digest', material_id: mid });
         // illusztrált tanulólap témája: a tanuló a hozzá tartozó tankönyvi fejezetből tanul (pl. Anjou-kor → 3.4)
@@ -621,6 +622,7 @@ export function StudyChapter() {
               </div>
             )}
           </FullscreenBox>
+          {mat?.subject === 'tortenelem' && mat?.level !== 'alt' && meta && <FgyPractice meta={meta} />}
           <div className="row gap wrap mt">
             <Link className="btn btn-primary" to={`/toronyostrom?anyag=${mid}&fejezet=${i}`}>🏰 Toronyostrom ebből a fejezetből</Link>
             {dig && (() => {
