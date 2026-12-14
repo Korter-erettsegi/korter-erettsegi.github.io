@@ -69,6 +69,7 @@ async function gemini(system: string, contents: any[], opts: { json?: any; tempe
   let data: any = {};
   let lastErr = '';
   let busy = false;
+  let quota = false;
   const models = [...(opts.prefer || []), ...MODELS].filter((m, i, a) => m && a.indexOf(m) === i);
   outer: for (const model of models) {
     // túlterhelésnél (503, „high demand”) ugyanazt a modellt még kétszer, növekvő várakozással próbálja, utána a következő modellt
@@ -92,7 +93,8 @@ async function gemini(system: string, contents: any[], opts: { json?: any; tempe
       const msg = data?.error?.message || res.statusText;
       console.error('Gemini hiba', model, res.status, attempt, msg);
       lastErr = msg;
-      if (res.status === 429 && !/high demand|overloaded/i.test(msg)) throw new Error('Elfogyott az MI napi kerete. Próbáld újra később.');
+      // egy modell kerete elfogyott → a következő modellel próbálkozik (mindegyiknek külön kerete van)
+      if (res.status === 429 && !/high demand|overloaded/i.test(msg)) { quota = true; data = null; continue outer; }
       // kivezetett / ismeretlen modell → a következő
       if (res.status === 404 || /no longer available|not found|not supported/i.test(msg)) { data = null; continue outer; }
       // ideiglenes túlterhelés vagy szerverhiba → várunk és újra
@@ -104,6 +106,7 @@ async function gemini(system: string, contents: any[], opts: { json?: any; tempe
       throw new Error(`MI-hiba: ${msg}`);
     }
   }
+  if (!data && quota && !busy) throw new Error('Elfogyott az MI napi kerete. Próbáld újra később.');
   if (!data) throw new Error(busy ? 'Az MI (Google Gemini) most nagyon túlterhelt. Várj 1–2 percet, és próbáld újra – a már elkészült részek megmaradnak.' : `MI-hiba: ${lastErr}`);
   const text = (data?.candidates?.[0]?.content?.parts || []).map((p: any) => p.text || '').join('');
   if (!text) throw new Error('Az MI nem adott választ. Fogalmazd meg másképp a kérdést.');
@@ -653,6 +656,50 @@ const ORAL_FULL_SCHEMA = {
 
 const TRUSTED = 'Előnyben részesítendő források: egyetemi és akadémiai kiadványok, szakkönyvek, tankönyvek (OH/OFI, Mozaik, Nemzeti Tankönyvkiadó), szakfolyóiratok (Századok, Történelmi Szemle, Rubicon, BBC History magyar kiadás, Magyar Tudomány, Földrajzi Közlemények, Földrajzi Értesítő, Természet Világa), közgyűjtemények és adatbázisok (Arcanum, MEK, Nemzeti Örökség Intézete, KSH, Eurostat, NASA, USGS, ENSZ, Világbank), az Oktatási Hivatal érettségi anyagai. Kerüld a fórumokat, közösségi oldalakat, iskolai házi jegyzetoldalakat, és a Wikipédiát ne használd egyedüli forrásként.';
 
+// ---------- Földrajz: a középiskolai tankönyvek leckéi és az OH-feladatgyűjtemény a tételhez ----------
+const SITE = 'https://korter-erettsegi.github.io/';
+const GEO_BOOKS = ['ecf3e58d-ab96-4112-a15b-ef89eda21471', '92db1fb3-5a0c-4515-9509-e115fd3d59f6', 'a14e4215-6740-4b45-b69d-1f7ef9e92969'];
+const GEO_STOP = new Set(['földr', 'magya', 'jelle', 'bemut', 'kapcs', 'tétel', 'válas', 'térje', 'mutas', 'fogal', 'segít', 'forrá', 'példá', 'ismer', 'helyz', 'alapj', 'szere', 'hogya', 'milye', 'továb', 'egyik', 'között', 'alatt']);
+const gstems = (s: string) => new Set((String(s || '').toLowerCase().match(/[a-záéíóöőúüű]{5,}/g) || []).map((w) => w.slice(0, 5)).filter((w) => !GEO_STOP.has(w)));
+async function geoContext(t: any) {
+  const d = t.data || {};
+  // a tétel két része (A, B) külön is keresünk, hogy mindkettőhöz jusson lecke
+  const parts = String(t.title || '').split(/·|\bB\)/).map((x) => x.replace(/^\s*A\)\s*/, ''));
+  const want = gstems(`${t.title} ${d.task || ''} ${(d.points || []).join(' ')}`);
+  const titleStems = parts.map((x) => gstems(x));
+  const { data: digs } = await admin.from('material_digests').select('material_id,data').in('material_id', GEO_BOOKS);
+  const subs: any[] = [];
+  for (const g of digs || []) for (const c of g.data?.chapters || []) for (const sb of c.subs || []) if (sb.json) subs.push(sb);
+  const score = (sb: any, ws: Set<string>) => [...gstems(`${sb.label} ${sb.title || ''}`)].filter((w) => ws.has(w)).length;
+  const picked = new Map<string, any>();
+  for (const ts of titleStems) {
+    subs.map((sb) => ({ sb, sc: score(sb, ts) * 3 + score(sb, want) })).filter((x) => x.sc >= 3).sort((a, b) => b.sc - a.sc).slice(0, 3)
+      .forEach((x) => picked.set(x.sb.json, x.sb));
+  }
+  let lessons = '';
+  for (const sb of [...picked.values()].slice(0, 6)) {
+    try {
+      const js = await fetch(SITE + sb.json).then((r) => (r.ok ? r.json() : null));
+      const txt = (js?.lines || []).map((l: any) => l.t).join('\n').replace(/-\n(?=[a-záéíóöőúüű])/g, '').slice(0, 7000);
+      if (txt) lessons += `\n\n### Tankönyvi lecke ${sb.num || ''} ${sb.label}\n${txt}`;
+    } catch { /* a lecke most nem érhető el */ }
+  }
+  // OH földrajz feladatgyűjtemény (megoldásokkal): a témához illő fejezetek
+  const { data: gy } = await admin.from('materials').select('id,title').eq('subject', 'foldrajz').ilike('title', 'OH Foldrajz gyujtemeny%');
+  const { data: gyd } = await admin.from('material_digests').select('material_id,data').in('material_id', (gy || []).map((x: any) => x.id));
+  const chs: any[] = [];
+  for (const g of gyd || []) for (const c of g.data?.chapters || []) {
+    const sc = [...gstems(`${c.title} ${(c.keywords || []).join(' ')} ${c.summary || ''}`)].filter((w) => want.has(w)).length;
+    if (sc >= 2) chs.push({ sc, mid: g.material_id, c, title: (gy || []).find((x: any) => x.id === g.material_id)?.title });
+  }
+  chs.sort((a, b) => b.sc - a.sc);
+  let gyText = chs.slice(0, 5).map((x) => `- ${x.title} – ${x.c.title} (${x.c.pages || ''} o.): ${x.c.summary || ''}`).join('\n');
+  // a legjobban illő gyűjteményfüzet szövege (feladatok + megoldások), korlátozott terjedelemben
+  const best = chs[0]?.mid;
+  if (best) { try { gyText += `\n\n${(await materialParts(best)).text.slice(0, 15000)}`; } catch { /* nincs szöveg */ } }
+  return { lessons: lessons.slice(0, 32000), gy: gyText, n: picked.size };
+}
+
 async function oralResearch(body: any) {
   const { data: t } = await admin.from('oral_topics').select('*').eq('id', String(body.topic_id || '')).maybeSingle();
   if (!t) throw new Error('Nincs ilyen tétel.');
@@ -665,7 +712,9 @@ Használd a Google-keresést, és csak megbízható, valós forrásokra támaszk
 ## Javítandó a meglévő kidolgozásban – minden téves, pontatlan vagy értelmetlen állítás és a helyes változat.
 ## Magyarázatok – amit egy diák nehezen ért, egyszerűen elmagyarázva.
 ## Bővítés a 12 perchez – fontos tartalom, ami a szempontokhoz kell, de a meglévő kidolgozásból hiányzik.`;
-  const ref = `TÉTEL: ${t.title}\nFeladat: ${d.task || ''}\nSzempontok (a felelet-értékelő ezeket nézi):\n${(d.points || []).map((p: string, i: number) => `${i + 1}. ${p}`).join('\n')}\n\nMEGLÉVŐ KIDOLGOZÁS:\n${(d.sections || []).map((x: any) => `### ${x.title}\n${x.text}`).join('\n\n').slice(0, 20000)}`;
+  const gc = geo ? await geoContext(t) : null;
+  const ref0 = `TÉTEL: ${t.title}\nFeladat: ${d.task || ''}\nSzempontok (a felelet-értékelő ezeket nézi):\n${(d.points || []).map((p: string, i: number) => `${i + 1}. ${p}`).join('\n')}\n\nMEGLÉVŐ KIDOLGOZÁS:\n${(d.sections || []).map((x: any) => `### ${x.title}\n${x.text}`).join('\n\n').slice(0, 20000)}`;
+  const ref = gc ? `${ref0}\n\nA KÖZÉPISKOLAI FÖLDRAJZ TANKÖNYVEK (OH, 9–11.) IDEVÁGÓ LECKÉI – ez az elsődleges tananyag, ehhez igazodj:${gc.lessons || ' (nem található)'}\n\nOH FÖLDRAJZ FELADATGYŰJTEMÉNY (megoldásokkal):\n${gc.gy || '(nem található)'}` : ref0;
   const meta: any = {};
   const notes = await gemini(system, [{ role: 'user', parts: [{ text: ref }] }], { temperature: 0.2, maxTokens: 8000, search: true, meta, prefer: ['gemini-3.5-flash', 'gemini-flash-latest'] });
   const chunks = meta.grounding?.groundingChunks || [];
@@ -685,11 +734,14 @@ async function oralFull(body: any) {
   let docText = '';
   if (t.material_id) { try { docText = (await materialParts(t.material_id)).text.slice(0, 25000); } catch { /* nincs forrásdokumentum */ } }
   const points = (d.points || []).map((p: string, i: number) => `${i + 1}. ${p}`).join('\n');
+  const gc = geo ? await geoContext(t) : null;
   const system = `${geo ? 'Földrajz' : 'Történelem'}tanár vagy, ${t.level === 'emelt' ? 'emelt' : 'közép'}szintű szóbeli érettségire készítesz fel. Elkészíted a tétel MINTAFELELETÉT és a hozzá tartozó tanulási jegyzeteket.
 ALAPELVEK:
 - A prioritás a meglévő kidolgozás és a felelet-értékelő SZEMPONTJAI: a felelet minden szempontot fejtsen ki részletesen, a szempontok sorrendjében.
 - Csak ellenőrzött tényt írj: a KUTATÁSI JEGYZET ellenőrzött tényeit és javításait kötelező átvenni; ami a jegyzet szerint téves, azt ne írd le. Ha valami bizonytalan, hagyd ki.
-- Használd a tétel forrásdokumentumát és forrásait (kép, térkép, szöveg, ábra) is: a feleletben mondd ki, hogyan használod a forrást.
+- Használd a tétel forrásdokumentumát és forrásait (kép, térkép, szöveg, ábra) is: a feleletben mondd ki, hogyan használod a forrást.${geo ? `
+- FÖLDRAJZ: a tétel forrásdokumentuma (a tanár által feltöltött tételsor) a MEGOLDÓKULCS – a benne lévő elvárt válaszokat, adatokat és szempontokat kötelező lefedni, és nem mondhatsz nekik ellent.
+  A tartalmat a feltöltött KÖZÉPISKOLAI FÖLDRAJZ TANKÖNYVEK (OH 9., 10., 11.) leckéiből és az OH földrajz feladatgyűjteményből állítsd elő: az ő fogalmaikat, adataikat, magyarázataikat és példáikat használd; ami ezekben nincs, azt csak akkor írd, ha a kutatási jegyzet ellenőrizte.` : ''}
 FELADAT:
 - sections: a 12 perces, élőszóban elmondható felelet, 6–9 szakaszban, egyes szám első személyben, választékos, de diák által elmondható nyelven.
   Bevezetés (kb. 1 perc: a téma elhelyezése térben és időben) → a szempontok kifejtése (szakaszonként 1–2 szempont) → a forrás(ok) bevonása → Összegzés (kb. 1 perc, értékelés, összefüggés).
@@ -700,7 +752,7 @@ FELADAT:
 - cornell: részletes Cornell-jegyzet (sorok: cue + 2–3 kérdés + 5–12 részletes pont; summary 3–5 mondat).
 - concepts, dates, people, places: n + x (rövid magyarázat).
 - factcheck: 8–15 kulcsállítás a feleletből (évszám, adat, név) és hogy a kutatás alátámasztja-e (ok), note: honnan / mit kellett javítani.`;
-  const ctx = `TÉTEL: ${t.title}\nFeladat: ${d.task || ''}\nSZEMPONTOK (a felelet-értékelő ezeket kéri számon):\n${points}\n\nMEGLÉVŐ KIDOLGOZÁS:\n${(d.sections || []).map((x: any) => `### ${x.title}\n${x.text}`).join('\n\n').slice(0, 15000)}\n\nA TÉTEL FORRÁSAI:\n${(d.sources || []).map((x: any) => `- ${x.title}: ${x.use}`).join('\n')}\n\nKUTATÁSI JEGYZET (webes ellenőrzés):\n${d.research?.notes || '(nincs – csak biztos tankönyvi tudást használj)'}\n\nA TÉTEL FORRÁSDOKUMENTUMA:\n${docText || '(nincs)'}`;
+  const ctx = `TÉTEL: ${t.title}\nFeladat: ${d.task || ''}\nSZEMPONTOK (a felelet-értékelő ezeket kéri számon):\n${points}\n\nMEGLÉVŐ KIDOLGOZÁS:\n${(d.sections || []).map((x: any) => `### ${x.title}\n${x.text}`).join('\n\n').slice(0, 15000)}\n\nA TÉTEL FORRÁSAI:\n${(d.sources || []).map((x: any) => `- ${x.title}: ${x.use}`).join('\n')}\n\nKUTATÁSI JEGYZET (webes ellenőrzés):\n${d.research?.notes || '(nincs – csak biztos tankönyvi tudást használj)'}\n\nA TÉTEL FORRÁSDOKUMENTUMA${geo ? ' (MEGOLDÓKULCS)' : ''}:\n${docText || '(nincs)'}${gc ? `\n\nKÖZÉPISKOLAI FÖLDRAJZ TANKÖNYVEK (OH) – A TÉTELHEZ TARTOZÓ LECKÉK:${gc.lessons || ' (nem található)'}\n\nOH FÖLDRAJZ FELADATGYŰJTEMÉNY (megoldásokkal):\n${gc.gy || '(nem található)'}` : ''}`;
   const out = parseLoose(await gemini(system, [{ role: 'user', parts: [{ text: ctx }] }], { json: ORAL_FULL_SCHEMA, temperature: 0.3, maxTokens: 30000, prefer: ['gemini-3.5-flash', 'gemini-flash-latest'] }));
   const sections = (out.sections || []).filter((x: any) => x?.text).map((x: any) => ({
     title: String(x.title), minutes: Math.max(0.5, Math.min(4, Number(x.minutes) || 1.5)), part: String(x.part || '').toUpperCase().slice(0, 1),
@@ -714,7 +766,7 @@ FELADAT:
     mindmap: out.mindmap?.branches?.length ? out.mindmap : null,
     cornell: out.cornell?.rows?.length ? out.cornell : null,
     factcheck: (out.factcheck || []).map((f: any) => ({ claim: String(f.claim), ok: !!f.ok, note: String(f.note || '') })),
-    words, at: new Date().toISOString(), v: 1,
+    words, at: new Date().toISOString(), v: 1, ...(gc ? { geoLessons: gc.n } : {}),
   };
   const data = {
     ...d,
@@ -724,6 +776,7 @@ FELADAT:
     people: out.people?.length ? out.people : d.people, places: out.places?.length ? out.places : d.places,
     full,
     audio: undefined,
+    gen_at: undefined,
   };
   const { error } = await admin.from('oral_topics').update({ data, updated_at: new Date().toISOString() }).eq('id', t.id);
   if (error) throw new Error(error.message);
@@ -739,6 +792,33 @@ const ORAL_CHECK_SCHEMA = {
   },
   required: ['points', 'score', 'structure', 'language', 'strengths', 'improve', 'next'],
 };
+
+// Ha egy tételnek még nincs teljes kidolgozása, bárki (diák is) megnyitáskor elindíthatja – egyszer, zárolással.
+async function oralEnsure(body: any, who: { kind: string; id: string }) {
+  const { data: t } = await admin.from('oral_topics').select('id,data,subject').eq('id', String(body.topic_id || '')).maybeSingle();
+  if (!t) throw new Error('Nincs ilyen tétel.');
+  const d = t.data || {};
+  if (d.full?.v) return { done: true };
+  if (who.kind === 'student') {
+    const { data: m } = await admin.from('class_members').select('class_id').eq('id', who.id).maybeSingle();
+    const { data: ok } = await admin.from('feature_classes').select('feature').in('feature', ['szobeli', 'szobeli_tortenelem', 'szobeli_foldrajz']).eq('class_id', m?.class_id || '').limit(1);
+    if (!ok?.length) throw new Error('A szóbeli modul ennek az osztálynak nincs megnyitva.');
+  }
+  const step = d.research ? 'full' : 'research';
+  const lock = d.gen_at ? Date.parse(d.gen_at) : 0;
+  if (lock && Date.now() - lock < 4 * 60 * 1000 && d.gen_step === step) return { busy: true, step };
+  await admin.from('oral_topics').update({ data: { ...d, gen_at: new Date().toISOString(), gen_step: step } }).eq('id', t.id);
+  try {
+    if (step === 'research') { await oralResearch({ topic_id: t.id }); return { step, next: true }; }
+    const r = await oralFull({ topic_id: t.id });
+    return { step, done: true, ...r };
+  } catch (e) {
+    // hiba esetén a zárolás feloldása, hogy azonnal újra lehessen próbálni
+    const { data: cur } = await admin.from('oral_topics').select('data').eq('id', t.id).maybeSingle();
+    if (cur?.data) await admin.from('oral_topics').update({ data: { ...cur.data, gen_at: null } }).eq('id', t.id);
+    throw e;
+  }
+}
 
 async function oralCheck(body: any, who: { kind: string; id: string }) {
   const { data: t } = await admin.from('oral_topics').select('*').eq('id', String(body.topic_id || '')).maybeSingle();
@@ -1008,6 +1088,7 @@ Deno.serve(async (req) => {
     if (body.action === 'oral_topic') { if (who.kind !== 'teacher') return fail('Csak tanár.', 403); return json(await oralTopic(body)); }
     if (body.action === 'oral_check') return json(await oralCheck(body, who));
     if (body.action === 'oral_research') { if (who.kind !== 'teacher') return fail('Csak tanár.', 403); return json(await oralResearch(body)); }
+    if (body.action === 'oral_ensure') return json(await oralEnsure(body, who));
     if (body.action === 'oral_full') { if (who.kind !== 'teacher') return fail('Csak tanár.', 403); return json(await oralFull(body)); }
     if (body.action === 'digest') { if (body.force && who.kind !== 'teacher') return fail('Csak tanár dolgoztathatja fel újra.', 403); return json(await digest(body)); }
     if (body.action === 'chapter') { if (body.force && who.kind !== 'teacher') return fail('Csak tanár dolgoztathatja fel újra.', 403); return json(await chapter(body)); }
