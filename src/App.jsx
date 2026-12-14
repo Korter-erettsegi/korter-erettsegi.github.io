@@ -32,6 +32,7 @@ const SourceImport = lazy(() => import('./pages/SourceImport.jsx'));
 const Decks = lazy(() => import('./pages/Decks.jsx'));
 const Planner = lazy(() => import('./pages/Planner.jsx'));
 const Topografia = lazy(() => import('./pages/Topografia.jsx'));
+const Feladatgyujtemeny = lazy(() => import('./pages/Feladatgyujtemeny.jsx'));
 const Abratar = lazy(() => import('./pages/Abratar.jsx'));
 const PptImport = lazy(() => import('./pages/PptImport.jsx'));
 const Slides = lazy(() => import('./pages/Slides.jsx'));
@@ -111,7 +112,7 @@ function AuthProvider({ children }) {
 // két sor: tanulás és anyagok / gyakorlás és játék
 const NAV_ROWS = [
   ['📚', 'Tanulás', [['/tanulas', 'Tanulás'], ['/tananyagok', 'Tananyagok'], ['/diasorok', 'Diasorok'], ['/forrasok', 'Források'], ['/vazlat', 'Vázlatok'], ['/kovetelmenyek', 'Fogalomtár'], ['/topografia', 'Topográfia'], ['/abratar', 'Ábratár'], ['/modellek', 'Labor'], ['/esszemuhely', 'Esszék']]],
-  ['🎮', 'Gyakorlás', [['/feladatok', 'Feladatok'], ['/hos', 'Hősöm'], ['/toronyostrom', 'Toronyostrom'], ['/birodalom', 'Birodalom'], ['/arena', 'Térkép-aréna'], ['/porgeto', 'Pörgető'], ['/foldgomb', 'Földgömb']]],
+  ['🎮', 'Gyakorlás', [['/erettsegi-feladatok', 'Érettségi feladatok'], ['/feladatok', 'Feladatok'], ['/hos', 'Hősöm'], ['/toronyostrom', 'Toronyostrom'], ['/birodalom', 'Birodalom'], ['/arena', 'Térkép-aréna'], ['/porgeto', 'Pörgető'], ['/foldgomb', 'Földgömb']]],
 ];
 
 function useTheme() {
@@ -138,7 +139,7 @@ function Header() {
   useEffect(() => { setAllowed(allowKey.split(',')); }, [allowKey]);
   const okSubj = useAllowed();
   const [curSubj] = useSubject();
-  const NAV_SUBJ = { '/topografia': 'foldrajz', '/abratar': 'foldrajz', '/modellek': 'foldrajz', '/esszemuhely': 'tortenelem' };
+  const NAV_SUBJ = { '/topografia': 'foldrajz', '/abratar': 'foldrajz', '/modellek': 'foldrajz', '/esszemuhely': 'tortenelem', '/erettsegi-feladatok': 'tortenelem' };
 
   return (
     <header className="topbar">
@@ -278,6 +279,8 @@ function AppRoutes() {
       <Route path="/tanar/eredmenyek" element={<Progress />} />
       <Route path="/vazlat" element={<Planner />} />
       <Route path="/topografia" element={<Topografia />} />
+      <Route path="/erettsegi-feladatok" element={<Feladatgyujtemeny />} />
+      <Route path="/erettsegi-feladatok/:id" element={<Feladatgyujtemeny />} />
       <Route path="/abratar" element={<Abratar />} />
       <Route path="/tanar/kviz/:id" element={<QuizEditor />} />
       <Route path="/tanar/jatek/:id" element={<GameHost />} />

@@ -1,0 +1,128 @@
+@III-3.1-1
+txt|a) 1.|nemesfém beáramlása|nemesfémbeáramlás;nemesfém
+txt|a) 2.|bővülő piac|piac bővülése
+txt|a) 3.|manufaktúra|manufaktúrák||Az árforradalom és a növekvő kereslet ösztönözte a nagyobb termelést: manufaktúrák jöttek létre.
+set|b) A két nem illő tagmondat|2, 4||A gyáripar az ipari forradalom, a háromnyomásos gazdálkodás a középkor eredménye.
+txt|c) A kibontakozó új gazdasági folyamat|gyarmatosítás|gyarmatbirodalmak kiépülése;világkereskedelem;világkereskedelem kialakulása;gyarmati rendszer;gyarmatosítás és világkereskedelem
+txt|d) Elsőként tengeri úton Indiába|Vasco da Gama|
+@III-3.1-2
+txt|1. A levél írója az uralkodótól vár jogorvoslatot (A / B / mindkettő / egyik sem)|A
+txt|2. A panaszos földesura földjének bérlője|A
+txt|3. Tulajdonjoga megsértéséről panaszkodik|egyik sem||Az angol parasztok bérlők voltak (bérleti, használati jog), a magyar jobbágyok a robot növekedése miatt panaszkodnak – egyik sem saját tulajdonáról ír.
+txt|4. A majorsági gazdálkodás jellemzői|B
+txt|5. Uralkodói rendelet korlátozta a visszaéléseket|B||Magyarországon Mária Terézia úrbéri rendelete (1767) szabályozta a jobbágyterheket.
+@III-3.1-3
+txt|a)|bankrendszer és hitelezés|bankrendszer;hitelezés;hitel;bankok;váltók;papírpénz
+txt|b)|pénzbőség|pénzbőség (bőséges tőke);tőke
+txt|c)|kézműipar|fejlődő kézműipar;ipar;manufaktúra
+txt|d)|kereskedelem|távolsági kereskedelem;tengerentúli kereskedelem;világkereskedelem
+txt|e)|haszon|profit;nyereség
+txt|f)|tőkefelhalmozás|tőke növekedése;tőkefelhalmozódás
+@III-3.2-4
+txt|A) augsburgi hitvallás (sorszám)|5||Augsburgi vallásbéke (1555), Német-római Birodalom.
+txt|B) eleve elrendelés (sorszám)|4||Kálvin tanítása, Genf (Svájc).
+txt|C) az uralkodó mint egyházfő (sorszám)|2||Angol egyházfőségi törvény (VIII. Henrik, 1534).
+txt|D) prédikátorok szabad választása (sorszám)|1||Tordai országgyűlés (1568), Erdély.
+@III-3.2-5
+set|a) Az „eretnek” irányzat (sorszám)|2||Nádasdy Ferenc evangélikus (lutheránus) volt.
+set|b) A gróf megtérésének jelentősége (sorszám)|2||„Akié a föld, azé a vallás”: a földesúr megtérése jobbágyai áttérését is magával hozta.
+set|c) Az egyetem legfőbb célja (sorszám)|3
+txt|d) A levélíró egyházi méltósága|esztergomi érsek|érsek;bíboros;esztergomi érsek, bíboros;prímás
+open|e) Pázmány viszonya a protestánsokhoz|Az ellenreformáció vezetőjeként a protestánsok ellenfele, a források szerint „nagy üldözője” volt; elsősorban meggyőzéssel, vitairatokkal, prédikációval és a főurak megnyerésével térített.
+open|f) Erdély közjogi helyzete|Erdély a török szultán hűbéres (adófizető) fejedelemsége volt; Pázmány a török fennhatóságot Erdély biztonsága szempontjából elfogadhatónak tartotta.
+@III-3.3-6
+txt|a) A szöveges forrásnak megfelelő ábra|1||Az 1. ábra a magyar roham kezdeti sikerét (a ruméliai hadtest bekerítését) mutatja.
+set|b) A C) forrás a … fölényét mutatja (sorszám)|2
+txt|c) A csata éve|1526|1526. augusztus 29.
+set|d) A két közvetlen következmény|2, 5||Kettős királyválasztás (Szapolyai János és Habsburg Ferdinánd), a török sok foglyot hurcolt el; Buda tartós megszállása csak 1541-ben történt.
+@III-3.3-7
+txt|a) Magyarország törvényes királya volt (Szapolyai / Ferdinánd / mindkettő / egyik sem)|mindkettő||Mindkettőjüket megválasztották és a Szent Koronával koronázták meg.
+txt|b) Döntő győzelmet aratott a török felett|egyik sem
+txt|c) Titkos szerződést kötött Váradon|mindkettő||A váradi béke (1538) kettejük megállapodása volt.
+txt|d) Több mint 10 évig birtokolta Budát|Szapolyai||Szapolyai János 1529-től 1540-ig, haláláig birtokolta Budát.
+txt|e) Királyságát külső nagyhatalom is támogatta|mindkettő||Szapolyait a szultán, Ferdinándot a Habsburgok (V. Károly) támogatták.
+open|f) Szapolyai szerződésszegésének következménye|Szapolyai halála után a rendek fiát, János Zsigmondot választották királlyá; Ferdinánd seregei Buda ellen vonultak, ezért Szulejmán 1541-ben cselvetéssel elfoglalta Budát, és az ország három részre szakadt.
+@III-3.3-8
+txt|a) Habsburg örökösödés Magyarország egész területén|B
+txt|b) Fölülírta az 1505-ös megállapodást|E||A rendek a Habsburgok örökösödését is elfogadták, szemben a rákosi végzés nemzeti királyságot előíró elvével.
+txt|c) A Magyar Királyság területére vonatkozott|E
+txt|d) A királyi központ török közigazgatás alá került|D
+txt|e) Az Erdélyi Fejedelemség különállása|C
+txt|f) Erre hivatkozva választották Szapolyait királlyá|A
+@III-3.3-9
+set|a) Az újolasz bástyarendszerű vár (sorszám)|3
+set|b) Az újolasz bástya két előnye|3, 6
+txt|c) A sikeresen védekező felső-magyarországi vár|Eger|egri vár;Eger (1552)
+@III-3.3-10
+txt|a) Kőszeg (Jurisics Miklós) – sorszám|5
+txt|b) Szigetvár (Zrínyi Miklós) – sorszám|4
+txt|c) Eger – sorszám|2
+txt|d) Temesvár (Losonczy István) – sorszám|3
+txt|e) A b) forrás várának eleste|1566|
+@III-3.4-11
+txt|a) Az országgyűlésen képviselet nélküli etnikum|románok|román;vlachok;oláhok
+txt|b) 1. nem bevett vallás|zsidó|zsidók;zsidó vallás;izraelita
+txt|b) 2. nem bevett vallás|anabaptista|anabaptisták;újrakeresztelők
+txt|c) A forrás szerint kiváltságot élvező felekezet|anabaptisták|anabaptista;újrakeresztelők;zsidók;zsidó
+@III-3.4-12
+txt|a) Református magyarországi részek (sorszám)|1||Partium.
+txt|b) Kollektív nemesség katonai szolgálatért (sorszám)|3||Székelyek.
+txt|c) Lutheránus etnikum (sorszám)|4||Szászok.
+txt|d) Nagyrészt katolikus maradt, kisebb részben kálvinista (sorszám)|3||A székelyek nagy része (pl. Csík) katolikus maradt.
+@III-3.5-13
+txt|a) A levél címzettje|XIV. Lajos|XIV. Lajos francia király;Napkirály;francia király
+open|b) A levél célja|Rákóczi katonai (és pénzügyi) segítséget, szövetséget kért a francia királytól a Habsburgok elleni harchoz.
+txt|c) Az aláhúzott törvény (a bevett vallások egyenlősége) születése|1568|1568 (tordai országgyűlés);1571;tordai országgyűlés
+txt|d) A hitlevél elfogadásával elnyert méltóság|erdélyi fejedelem|fejedelem;Erdély fejedelme
+txt|e) Az „Ausztriai Ház”|Habsburgok|Habsburg-ház;Habsburg uralkodóház;Habsburg család;I. József
+@III-3.5-14
+set|14. a) Nem törli el a nemesi kiváltságokat|1
+set|14. b) A robot alóli felmentés csak a katonai szolgálat idejére|4
+set|14. c) A rendi sérelmek orvoslása|2
+set|14. d) Nem szünteti meg a jobbágyságot|3
+set|15. a) Ónod a) → áprilisi törvény sorszáma|2||Közös teherviselés: „senkit ki nem vévén”.
+set|15. b) Ónod b) → áprilisi törvény sorszáma|3||A hajdúszabadság a földesúri szolgáltatások alóli mentességet jelentette.
+set|15. c) Ónod c) → áprilisi törvény sorszáma|4||A földesurak kártalanítása.
+txt|15. d) A szabadságharc lezárulásának éve|1711|
+@III-3.5-16
+open|a) Miért utasíthatta el Rákóczi a kegyelmet?|A béke csak személyes kegyelmet és hűségesküt kínált: nem biztosította Erdély önállóságát és fejedelemségét, sem a szabadságharc fő céljait (a függetlenséget, a rendi jogok teljes helyreállítását), ezért Rákóczi nem fogadta el, emigrációba ment.
+txt|b) A büntetés alóli felmentés szakkifejezése|amnesztia|közkegyelem;kegyelem;általános amnesztia
+txt|c) A visszaállított kormányzati rendszer|rendi monarchia|
+txt|d) A békekötés helyszíne|Szatmár|Szatmárnémeti;szatmári béke
+@III-3.5-17
+txt|a) Vándorlásuk irányát a 2-es nyíl jelöli (B / C / D / egyikre sem / mindegyikre)|B||A 2-es nyíl északról dél felé mutat: a Felvidékről az Alföldre (Szarvasra) költöző szlovákok.
+txt|b) Vallási szempontok is szerepet játszottak|D||A katolikus németek betelepítését Kollonich a Habsburg-hű, katolikus lakosság növelése érdekében javasolta.
+txt|c) Többségük jobbágyi szolgálatot végzett|mindegyikre
+txt|d) Követeik részt vettek a rendi országgyűléseken|egyikre sem
+txt|e) Csökkentette a bevett vallásokhoz tartozók arányát|C||Az ortodox románok vallása Erdélyben nem tartozott a bevett vallások közé.
+@III-3.6-18
+txt|a) Társadalmi szerződés (A / B / mindkettő / egyik sem)|B
+txt|b) Hatalommegosztás elve|mindkettő
+txt|c) Általános választójog|egyik sem||Az angol rendszerben vagyoni cenzus volt, Locke sem beszél általános választójogról.
+txt|d) A törvényhozó hatalom felépítése|A||Az ábra mutatja a kétkamarás parlamentet (alsóház, felsőház).
+txt|e) A népszuverenitás közvetetten érvényesül|mindkettő
+@III-3.6-19
+set|a) Eltérés az A) és F) forrásban|1||Isteni eredetű hatalom (I. Jakab) – társadalmi szerződés (Locke).
+set|b) Eltérés a C) és D) forrásban|2||Képviseleti törvényhozás (Montesquieu) – közvetlen népi jóváhagyás (Rousseau).
+set|c) Eltérés a G) és H) forrásban|3||Hobbes: „mindenki háborúja mindenki ellen”; Rousseau: a természeti állapot erkölcsileg semleges.
+set|d) Eltérés a B) és E) forrásban|2||Montesquieunál a szabadság a hatalommegosztás biztosítéka, Rousseau-nál az egyént „kényszeríteni lehet, hogy szabad legyen”.
+@III-3.6-20
+txt|a) Nem minden tisztességes, amit szabad|IV
+txt|b) Magántulajdon szentsége|XVII
+txt|c) Ártatlanság vélelme|IX
+txt|d) Törvény előtti egyenlőség|I|VI
+@III-3.6-21
+set|a) Érv a magyar nyelv ellen (sorszám)|1
+txt|b) Nem szereplő érv (sorszám)|3|4;6||A rendelet a latint holt nyelvnek nevezi, a monarchia egységére és a nyugat-európai gyakorlatra hivatkozik; a modern tudományokról és arról, hogy a legtöbben németül beszélnének, nem szól.
+txt|c) Iskolatípus (szó szerint a szövegből)|népiskolákban|népiskola;népiskolák
+set|d) A nyelvrendelet érvényessége (sorszám)|2||II. József halálos ágyán (1790) visszavonta rendeleteit, a három kivételével.
+@III-E-22
+essay|Szempontok a rövid esszéhez|• Kialakulás okai: a földrajzi felfedezések nyomán bővülő piac, növekvő kereslet, árforradalom; a céhes ipar korlátai (kötött termelés, kevés áru); a tőkefelhalmozás – a tőkés (kereskedő, vállalkozó) a felhalmozott tőkét a termelésbe fektette; olcsó munkaerő (a földjüktől megfosztott angol parasztok, bekerítések).\n• Fogalmak: manufaktúra = kézi munkán alapuló, munkamegosztásos nagyüzem; tőkés, bérmunkás, munkamegosztás.\n• Munkaszervezés (az ábra alapján): a tőkés biztosítja a nyersanyagot (gyapjú), a helyiséget és az eszközöket; a munkafolyamatot részműveletekre bontják (fésülés – fonás – szövés – festés), mindegyiket más bérmunkás végzi; a termék (szövet) a tőkésé, aki eladja a piacon.\n• Típusok: központosított (egy épületben) és szétszórt (bedolgozói, kiadási rendszer) manufaktúra.\n• Következmények: termelékenység növekedése, olcsóbb áru, a kapitalista gazdaság kialakulása; később az ipari forradalom előzménye.
+@III-E-23
+essay|Szempontok a hosszú esszéhez|• Történelmi körülmények: a mohácsi vereség után a központi hatalom és a katolikus egyházszervezet meggyengült (főpapok elestek, egyházi birtokok világi kézbe kerültek), kettős királyválasztás, majd az ország három részre szakadása (1541); a török nem üldözte a protestánsokat; „akié a föld, azé a vallás” – a földesurak áttérése.\n• Irányzatok és területi elterjedés (atlasz): lutheri (evangélikus) – főleg a német ajkú városok, szászok, Felvidék (Confessio Pentapolitana, 1549), Nyugat-Dunántúl; helvét (református, kálvinista) – Tiszántúl, Debrecen („kálvinista Róma”), Partium, Alföldi mezővárosok, magyarság; unitárius (antitrinitárius) – Erdély, Kolozsvár (Dávid Ferenc).\n• Erdély: a tordai országgyűlés (1568) – a forrás szerint a vallás szabad gyakorlása, a négy bevett vallás (katolikus, evangélikus, református, unitárius); vallási türelem.\n• Hatás az oktatásra: protestáns iskolák, kollégiumok (Debrecen, Sárospatak, Pápa, Eperjes) – anyanyelvi oktatás, a népiskolák terjedése.\n• Hatás a kultúrára: anyanyelvű igehirdetés és könyvkiadás, nyomdák (Sylvester János Újszövetség-fordítása, 1541; Károli Gáspár vizsolyi Bibliája, 1590), Heltai Gáspár, Szenci Molnár Albert zsoltárai; a magyar irodalmi nyelv fejlődése.\n• Fogalmak: reformáció, protestáns, evangélikus, református, unitárius, bevett vallás, vallásszabadság.
+@III-E-24
+essay|Szempontok a rövid esszéhez|• Előzmény: a reformáció terjedése (Luther, 1517) és a katolikus egyház válsága.\n• Tridenti zsinat (1545–1563) – a forrás alapján: a katolikus tanítás megerősítése (a búcsú engedélyezésének joga, a hierarchia, a szentek közbenjárása és az ereklyék tisztelete), a protestáns tanok elítélése (kiközösítés); belső reformok: a visszaélések (búcsúcédulák árusítása) megszüntetése, a latin nyelvű mise megtartása mellett a hívek népnyelvű oktatása, prédikáció; papnevelés (szemináriumok), a püspökök helyben lakása.\n• Eszközök: jezsuita rend (Loyolai Szent Ignác, 1540) – oktatás, térítés, gimnáziumok, egyetemek; az inkvizíció, a tiltott könyvek jegyzéke (index); az uralkodók és földesurak támogatása, erőszakos térítés is.\n• Megújulás: barokk művészet (a hit dicsőségének kifejezése), új egyházi intézmények, karitatív tevékenység.\n• Magyarországi példa: Pázmány Péter (főurak visszatérítése, nagyszombati egyetem, 1635).\n• Fogalmak: ellenreformáció, katolikus megújulás, zsinat, jezsuita, barokk.
+@III-E-25
+essay|Szempontok a hosszú esszéhez|• Előzmények, okok: a török kiűzése után a Habsburg abszolutizmus (Kollonich, újszerzeményi bizottság, adóterhek, katonai beszállásolás, protestánsüldözés); a lakosság minden rétegének elégedetlensége (jobbágyok, kurucok, nemesség) – a forrás szerint a jobbágyok hívták Rákóczit.\n• Kezdet: 1703, „Cum Deo pro Patria et Libertate”, a brezáni kiáltvány, Tiszahát; a nemesség csatlakozása; Bercsényi Miklós.\n• Diplomácia: a spanyol örökösödési háború kihasználása; XIV. Lajos francia király támogatása (pénz, tisztek), követek Varsóba, Danzigba (forrás), svéd, orosz (I. Péter) kapcsolatok kísérlete; a Habsburg-ellenes szövetség reménye; Höchstädt (1704) – a francia–bajor vereség, a nyugati csatlakozás terve meghiúsult.\n• Belpolitika: erdélyi fejedelemmé választás (1704, Gyulafehérvár), vezérlő fejedelem (szécsényi országgyűlés, 1705 – rendi konföderáció, szenátus, vallásszabadság); hadsereg szervezése (reguláris ezredek, dandárnokok, tisztikar – a forrás a nehézségekről), a hajdúszabadság ígérete a katonáskodó jobbágyoknak; pénzügyek: rézpénz (libertás), bányák.\n• Ónodi országgyűlés (1707): a Habsburg-ház trónfosztása, interregnum (forrás); a közös teherviselés elve (adó), Turóc követeinek meggyilkolása.\n• Atlasz: a szabadságharc fő hadszínterei, a kuruc területek kiterjedése 1705 körül.\n• Fogalmak: szabadságharc, kuruc, labanc, rendi konföderáció, trónfosztás, interregnum, vezérlő fejedelem.
+@III-E-26
+essay|Szempontok a rövid esszéhez|• Az alkotmány (1787) és a hatalommegosztás (Montesquieu): végrehajtó (elnök), törvényhozó (Kongresszus: Szenátus és Képviselőház), bírói (Legfelsőbb Bíróság); fékek és ellensúlyok.\n• Az elnökválasztás lényegi eleme (forrás): közvetett választás – az elektorok rendszere: minden tagállam annyi elektort jelöl, ahány szenátort és képviselőt küld a Kongresszusba; négyéves mandátum.\n• Az elnök jogkörei (forrás): a végrehajtó hatalom feje (államfő és kormányfő egyben – prezidenciális rendszer); a fegyveres erők főparancsnoka; kegyelmezési jog; nemzetközi szerződések kötése (a Szenátus jóváhagyásával); kinevezések; vétójog a törvényekkel szemben.\n• Korlátok: a Kongresszus felülbírálhatja a vétót, alkotmányos vád (impeachment), a Legfelsőbb Bíróság.\n• Fogalmak: köztársaság, elnöki rendszer, elektor, hatalommegosztás, szövetségi állam.
