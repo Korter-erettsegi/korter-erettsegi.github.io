@@ -2299,3 +2299,4 @@ mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; bor
 .fgy-practice li{margin:.2rem 0}
 .fgy-practice .lvl{display:inline-block;font-size:.72rem;padding:0 .4rem;border-radius:6px;background:#e8eefc;margin-right:.35rem}
 .fgy-practice .lvl.e{background:#fde9d9}
+.seg button.on:hover:not(:disabled) { background: var(--primary); color: var(--primary-fg); }
