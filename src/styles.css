@@ -2283,3 +2283,9 @@ mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; bor
 .fgy-item.ok .fgy-mark { color: #2a9d8f; } .fgy-item.bad .fgy-mark { color: #c8553d; }
 .fgy-score { align-self: center; }
 @media (max-width: 640px) { .fgy-item { grid-template-columns: 1fr auto; } .fgy-label { grid-column: 1 / -1; } }
+.tt-map { height: 62vh; min-height: 380px; border-radius: 12px; border: 1px solid var(--border); margin: 10px 0; z-index: 0; }
+.tt-q { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
+.tt-q h2 { font-size: 1.2rem; margin: 4px 0; }
+.tt-res { margin-top: 8px; padding: 8px 10px; border-radius: 8px; }
+.tt-res.ok { background: color-mix(in srgb, #2a9d8f 14%, var(--card)); }
+.tt-res.bad { background: color-mix(in srgb, #c8553d 14%, var(--card)); }

@@ -1,6 +1,7 @@
 // Érettségi feladatgyűjtemény – Történelem középszint (Oktatási Hivatal, OH-TOR912FGY)
 // A feladatok a könyv oldalairól, mellettük kitölthető válaszmezők, ellenőrzés és kidolgozott megoldás.
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+const ToriTopo = lazy(() => import('./ToriTopo.jsx'));
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
 const abs = (src) => new URL(src, document.baseURI).href;
@@ -44,6 +45,7 @@ const accentWarn = (it, val) => ['txt', ''].includes(it.t || '') && check(it, va
 export default function Feladatgyujtemeny() {
   const { id } = useParams();
   const list = useTasks();
+  if (id === 'topografia') return <Suspense fallback={<div className="container page"><p className="muted">Betöltés…</p></div>}><ToriTopo /></Suspense>;
   if (!list) return <div className="container page"><p className="muted">Betöltés…</p></div>;
   if (id) {
     const k = list.findIndex((t) => t.id === id);
@@ -70,6 +72,7 @@ function TaskList({ list }) {
           <p className="emp-kicker">📝 Érettségi feladatok</p>
           <h1>Történelem középszint – feladatgyűjtemény</h1>
           <p className="lead">Az Oktatási Hivatal érettségire felkészítő feladatgyűjteményének feladatai, témakörönként. Minden feladatnál a könyv oldala, alatta kitölthető válaszmezők: az <b>Ellenőrzés</b> gomb megmutatja, mi jó, a <b>Megoldás</b> pedig a kidolgozott választ és a magyarázatot.</p>
+          <p><Link className="btn btn-primary" to="/erettsegi-feladatok/topografia">🗺️ Topográfia gyakorló – térképes feladatok megoldással</Link></p>
           <p className="small muted">{list.length} feladat · {solved} kidolgozott megoldással · {doneN} kész nálad</p>
         </div>
       </section>
