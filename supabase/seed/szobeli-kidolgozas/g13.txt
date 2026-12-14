@@ -1,0 +1,56 @@
+@ID 4f806e83-e595-4aa3-881b-5a0bd12e9ce4
+@TITLE A) A talaj · B) Pénzügyi folyamatok, szolgáltatások, a tőke
+#S Bevezetés | 1 | A | | termeszet | talaj; termékenység; pénz; hitel; tőke
+Az A részben a talajjal foglalkozom: a talajképződés tényezőivel, a talaj alkotóival, a zonális és azonális talajokkal, valamint a talajvédelemmel. A B részben a pénz funkcióit, a bankszámlát, a hitelt, az értékpapírokat, a tőkeáramlás típusait, az infláció és az árfolyam hatásait, valamint a hitelfelvétel kockázatait mutatom be.
+? Miért fontos a talaj? || Mi a pénz szerepe a gazdaságban?
+#S A talajképződés tényezői | 1.5 | A | 1 | termeszet | alapkőzet; éghajlat; domborzat; élőlények; idő; ember; geoszférák kölcsönhatása
+A talaj a földkéreg legfelső, laza, termékeny rétege. A termékenység azt jelenti, hogy képes a növényeket vízzel és tápanyaggal ellátni. A talaj a geoszférák kölcsönhatásának terméke, kialakulását több tényező együtt határozza meg. Az alapkőzet adja az ásványi anyagot, például löszön, homokon vagy mészkövön más-más talaj alakul ki. Az éghajlat, a hőmérséklet és a csapadék, határozza meg a mállás erősségét és a víz mozgását a talajban. A domborzat befolyásolja a lepusztulást és a víz felhalmozódását. Az élőlények, a növények, a talajlakó állatok és a mikroorganizmusok bontják le a szerves anyagot. Az idő is fontos: egy néhány centiméteres talajréteg kialakulásához évszázadok kellenek. Végül az ember művelésével, öntözéssel, trágyázással jelentősen alakítja a talajt.
+? Mik a talajképződés tényezői? || Mit jelent a talaj termékenysége?
+#S A talaj alkotói | 1 | A | 2 | termeszet | ásványi részecskék; humusz; víz; levegő; talajszerkezet; morzsalékos szerkezet
+A talaj négy fő alkotóból áll. Az ásványi anyag a kőzet mállásából származó homok-, iszap- és agyagszemcsék. A szerves anyag legfontosabb része a humusz, az elhalt növényi és állati maradványok lebomlásából keletkező sötét anyag, amely tápanyagot tárol és javítja a talaj szerkezetét. A talaj pórusaiban víz és levegő található. A jó talaj morzsalékos szerkezetű, ez jól tárolja a vizet, de levegős is marad.
+? Milyen alkotókból áll a talaj? || Mi a humusz szerepe?
+#S Zonális talajok | 2 | A | 3 | termeszet | zonális talaj; csernozjom; barna erdőtalaj; podzol; trópusi vörösföld; éghajlati övezetesség
+A zonális talajok kialakulásában az éghajlat és a természetes növényzet a meghatározó, ezért övezetesen helyezkednek el, mint a forrás is mutatja. A mérsékelt öv füves pusztáin, például az ukrán sztyeppéken és Magyarországon az Alföld löszös területein, a csernozjom, a mezőségi talaj alakult ki. Ez vastag, humuszban gazdag, a legtermékenyebb talaj. A lombhullató erdők alatt a barna erdőtalaj jellemző, például a Dunántúlon; közepesen termékeny. A hideg mérsékelt öv tajgáján a savanyú, kilúgozott, tápanyagszegény podzol, a trópusokon pedig erős mállás és kilúgozás miatt a vöröses színű trópusi vörösföld, laterit alakul ki.
+? Mi határozza meg a zonális talajok elhelyezkedését? || Miért a csernozjom a legtermékenyebb?
+#S Azonális talajok | 1 | A | 4 | termeszet | azonális talaj; öntéstalaj; váztalaj; szikes talaj; réti talaj
+Az azonális talajok kialakulásában nem az éghajlat, hanem valamely helyi tényező, például az alapkőzet, a víz vagy a lejtő a meghatározó, ezért bármely övezetben előfordulhatnak. Ilyen a folyók árterein a fiatal öntéstalaj, a meredek lejtőkön a vékony, kőzetdarabos váztalaj, a magas talajvizű területeken a réti talaj, és a sók felhalmozódásával kialakult szikes talaj, amely nálunk például a Hortobágyon jellemző.
+? Mi a különbség a zonális és az azonális talajok között? || Hol találunk szikes talajt?
+#S Talajpusztulás és talajvédelem | 1.5 | A | 5 | gazdasag | erózió; defláció; tömörödés; szennyezés; talajlezárás; vetésforgó; szintvonalas művelés; erdősávok
+A talaj lassan képződik, de gyorsan pusztulhat. A forrásként szereplő fedetlen lejtő példája mutatja, hogy a növényzet nélküli talajt a víz elhordja, ez a talajerózió; a szél okozta pusztítás a defláció. A nehéz gépek tömörítik a talajt, a vegyszerek és a hulladék szennyezik, az utak és épületek pedig lezárják. A talajvédelem eszközei: a talajt folyamatosan fedő növényzet, a vetésforgó, a szerves trágya, a lejtőkön a szintvonalakkal párhuzamos művelés és a teraszolás, a szél ellen fasorok, erdősávok telepítése, valamint a talajkímélő, kevesebb szántással járó művelés.
+? Mi a talajerózió és a defláció? || Hogyan védhetjük a talajt?
+#S A pénz funkciói és a bankszámla | 1.5 | B | 6 | gazdasag | értékmérő; csereeszköz; fizetési eszköz; megtakarítás; bankszámlapénz; bankkártya
+A pénz több funkciót tölt be. Értékmérő: segítségével kifejezhetjük az áruk és szolgáltatások értékét. Csere- és fizetési eszköz: ezzel vásárolunk és fizetjük ki az adósságainkat. Felhalmozási, megtakarítási eszköz is: félretehetjük későbbi felhasználásra. A pénz ma nagyrészt nem készpénz, hanem bankszámlapénz: a bankszámlán lévő összeg, amellyel bankkártyával, átutalással vagy mobiltelefonnal fizethetünk. A bankszámla biztonságos, kényelmes, a kereskedelmi bankok pedig a betéteket hitelezésre használják.
+? Mik a pénz funkciói? || Mi a bankszámlapénz?
+#S A hitel és kockázatai | 1.5 | B | 7 | gazdasag | hitel; kamat; THM; futamidő; törlesztőrészlet; fix és változó kamat; túlzott eladósodás
+A hitel olyan pénzösszeg, amelyet a bank kölcsön ad, és amelyet meghatározott idő, a futamidő alatt, kamattal és díjakkal együtt kell visszafizetni. A teljes hiteldíj mutató, a THM, a hitel összes költségét mutatja meg egy évre vetítve, ezért ez alapján lehet összehasonlítani a hiteleket. A forrásként szereplő modellhitel példája mutatja, hogy a teljes visszafizetendő összeg jóval nagyobb a felvett összegnél, és minél hosszabb a futamidő, annál több kamatot fizetünk. Fix kamatozásnál a törlesztőrészlet nem változik, változó kamatnál viszont emelkedhet. A hitel kockázata, hogy jövedelemcsökkenés, munkanélküliség vagy kamatemelés esetén nem tudjuk fizetni, ezért csak akkora hitelt érdemes felvenni, amelynek törlesztése a jövedelem kisebb részét teszi ki.
+? Mit mutat meg a THM? || Mi a hitelfelvétel legnagyobb kockázata?
+#S Értékpapírok és tőkeáramlás | 1.5 | B | 8,10 | gazdasag | betét; kötvény; részvény; hozam; kockázat; likviditás; működőtőke; portfólióbefektetés
+A megtakarítások befektetésének több formája van. A betét a bankban elhelyezett pénz, alacsony kockázatú, de kis hozamú. A kötvény hitelviszonyt megtestesítő értékpapír: kibocsátója, például az állam vagy egy vállalat, kölcsönt vesz fel, és kamatot fizet. A részvény tulajdonjogot jelent egy részvénytársaságban, tulajdonosa osztalékot kaphat, árfolyama a tőzsdén változik, ezért nagyobb a kockázata, de magasabb lehet a hozama. A befektetéseknél mindig mérlegelni kell a hozamot, a kockázatot és a likviditást, vagyis hogy milyen gyorsan lehet pénzzé tenni. A nemzetközi tőkeáramlásban megkülönböztetjük a működőtőkét, amely gyárak, telephelyek létesítése, valamint a pénztőkét és az értékpapír-befektetéseket, amelyek gyorsan mozognak, és válság esetén gyorsan ki is vonulhatnak.
+? Mi a különbség a kötvény és a részvény között? || Miben különbözik a működőtőke és a portfólióbefektetés?
+#S Infláció és árfolyam | 1 | B | 9 | gazdasag | infláció; vásárlóerő; árfolyam; forintgyengülés; import drágulása
+Az infláció az árak általános, tartós emelkedése, amely csökkenti a pénz vásárlóerejét: ugyanannyi pénzért kevesebbet vehetünk. A megtakarítások ezért csak akkor őrzik meg értéküket, ha kamatuk legalább akkora, mint az infláció. Az árfolyam a hazai pénz ára más devizában. Ha a forint gyengül, az import termékek, például az üzemanyag vagy az elektronikai cikkek drágulnak, a devizahitelek törlesztése nő, viszont az exportálók jobban járnak.
+? Hogyan hat az infláció a megtakarításokra? || Kinek jó és kinek rossz a forint gyengülése?
+#S Összegzés | 1 | B | 1,7 | gazdasag | megújulásra lassan képes erőforrás; tudatos pénzügyek
+Összegezve: a talaj a geoszférák kölcsönhatásának lassan képződő, de gyorsan pusztuló terméke, ezért védelme a mezőgazdaság és az élelmezés alapja. A pénzügyi rendszerben a hitel, az értékpapírok és a tőkeáramlás a gazdaság működésének motorjai, de kockázatokat is hordoznak, ezért fontos a tudatos pénzügyi döntéshozatal.
+? Miért nevezhetjük a talajt korlátozottan megújuló erőforrásnak? || Mit jelent a tudatos pénzügyi döntés?
+@CONCEPTS
+talaj | A földkéreg laza, termékeny felső rétege
+humusz | Lebomlott szerves anyag a talajban
+zonális talaj | Az éghajlat és a növényzet szerint övezetesen elhelyezkedő talaj
+azonális talaj | Helyi tényező (kőzet, víz, lejtő) alakította talaj
+csernozjom | Mezőségi talaj, a legtermékenyebb
+erózió | A talaj lepusztulása víz hatására
+defláció | Szél okozta talajpusztulás
+THM | Teljes hiteldíj mutató
+kötvény | Hitelviszonyt megtestesítő értékpapír
+részvény | Tulajdonrészt megtestesítő értékpapír
+infláció | Az árszínvonal tartós emelkedése
+árfolyam | Egy pénznem ára más pénznemben
+@PLACES
+Alföld löszös területei | Csernozjom
+Hortobágy | Szikes talaj
+Dunántúl | Barna erdőtalaj
+@TIPS
+Talaj = kőzet + éghajlat + domborzat + élőlény + idő + ember.
+Zonális = éghajlattól függ; azonális = helyi tényezőtől.
+Hitel: THM-et nézd! Kötvény = kölcsön, részvény = tulajdon.

@@ -1,0 +1,50 @@
+@ID 37c24b17-1e7e-4a8a-ad6a-b9a4e565b946
+@TITLE A) A levegő felmelegedése · B) India regionális földrajza
+#S Bevezetés | 1 | A | | termeszet | napsugárzás; üvegházhatás; India; monszun; népesség
+Az A részben azt magyarázom el, hogyan melegszik fel a levegő, mi az üvegházhatás, és milyen tényezők módosítják a felmelegedést. A B részben Indiát mutatom be: népesedését, a monszunhoz alkalmazkodó mezőgazdaságot, az élelmezés kérdését és duális gazdasági szerkezetét.
+? Honnan kapja a levegő a hőt? || Miért nevezzük India gazdaságát duálisnak?
+#S A napsugárzás útja és a felszín felmelegedése | 1.5 | A | 1 | termeszet | rövidhullámú sugárzás; visszaverődés; elnyelés; hosszúhullámú kisugárzás; albedó
+A Napból érkező sugárzás nagy része rövidhullámú, látható fény és közeli infravörös sugárzás. Ezen a légkör nagy része átengedi, egy részét a felhők és a felszín visszaverik, kisebb részét a légkör elnyeli. A felszínre jutó sugárzást a talaj és a víz elnyeli és felmelegszik. A felmelegedett felszín hosszúhullámú hősugárzást bocsát ki, és ez melegíti a levegőt. Ezért a troposzféra jelentős részben alulról melegszik, és a magassággal általában csökken a hőmérséklet, átlagosan 100 méterenként mintegy 0,5–0,6 °C-kal. Az albedó a visszavert sugárzás aránya: a friss hó sokat, akár 80–90 százalékot is visszaver, a sötét erdő vagy a tenger keveset.
+? Miért melegszik a levegő alulról? || Mi az albedó?
+#S A hő továbbítása a légkörben | 1 | A | 2 | termeszet | hővezetés; turbulencia; feláramlás; párolgás; kondenzáció; látens hő
+A felszín hője több módon jut a levegőbe. Közvetlenül a felszín közelében hővezetéssel, majd a felmelegedett levegő feláramlásával és a kavargó, turbulens mozgással. Fontos szerepe van a víznek: a párolgáshoz hő kell, amelyet a víz a felszínről von el, majd amikor a vízgőz a magasban kicsapódik, ez a hő felszabadul, és melegíti a levegőt.
+? Milyen módokon jut a hő a levegőbe? || Hogyan szállít hőt a víz halmazállapot-változása?
+#S Az üvegházhatás | 1.5 | A | 3 | termeszet | üvegházgázok; vízgőz; szén-dioxid; metán; természetes üvegházhatás; erősödő üvegházhatás
+Az üvegházhatás azt jelenti, hogy a légkör bizonyos gázai, az üvegházgázok, átengedik a rövidhullámú napsugárzást, a felszín hosszúhullámú kisugárzását viszont elnyelik, és egy részét visszasugározzák a felszínre. A legfontosabb üvegházgáz a vízgőz, emellett a szén-dioxid, a metán és a dinitrogén-oxid. A természetes üvegházhatás nélkül a Föld átlaghőmérséklete −18 °C körül lenne a mai kb. +15 °C helyett, tehát ez az élet feltétele. Az emberi tevékenység, a fosszilis tüzelőanyagok égetése, az erdőirtás és az állattartás azonban növeli az üvegházgázok mennyiségét, ez erősíti az üvegházhatást, és hozzájárul a globális felmelegedéshez. A két dolgot el kell különíteni.
+? Miért szükséges a természetes üvegházhatás? || Mivel erősíti az ember az üvegházhatást?
+#S A felmelegedést módosító tényezők | 1.5 | A | 4,5 | termeszet | beesési szög; nappalhossz; felhőzet; tengerszint feletti magasság; kitettség; víz hőtárolása; napi és évi járás
+A felmelegedés mértékét több tényező módosítja. A forrásként szereplő ábra mutatja, hogy minél nagyobb a napsugarak beesési szöge, annál kisebb felületre jut ugyanannyi energia, ezért erősebb a melegedés. Fontos a nappalhossz, a felhőzet, amely nappal hűt, éjszaka melegen tart, a tengerszint feletti magasság, a lejtők kitettsége, a déli lejtők melegebbek, valamint a felszín anyaga és nedvessége. A víz lassan melegszik fel és lassan hűl le, ezért a tengerparti területeken kisebb a hőingás, mint a kontinensek belsejében. A hőmérséklet napi járásában a maximum nem délben, hanem kora délután, kb. 14 órakor van, mert a felszín még ekkor is több energiát kap, mint amennyit lead; a minimum napkelte körül alakul ki. Az évi járásban hasonlóan késik a maximum, nálunk július a legmelegebb hónap.
+? Miért kora délután a legmelegebb? || Miért kisebb a hőingás a tengerparton?
+#S India népesedése | 1.5 | B | 6 | tarsadalom | legnépesebb ország 2023; 1,4 milliárd; csökkenő termékenység; fiatal népesség; területi különbségek
+India az ENSZ becslése szerint 2023-ban megelőzte Kínát, és a világ legnépesebb országa lett, népessége meghaladja az 1,4 milliárd főt. A termékenység az elmúlt évtizedekben jelentősen csökkent, ma már a népesség reprodukcióját biztosító szint közelében van, a népesség mégis tovább nő, mert a korábbi nagy születésszám miatt sok a fiatal szülőképes korú, ezt nevezzük demográfiai tehetetlenségnek. Nagyok a területi különbségek: északon, például Bihár államban magasabb, délen, például Keralában alacsonyabb a termékenység. A fiatal népesség lehetőség is, demográfiai osztalék, ha elegendő munkahely és oktatás jut nekik.
+? Mikor lett India a legnépesebb ország? || Miért nő a népesség csökkenő termékenység mellett?
+#S Monszun és mezőgazdaság, zöld forradalom | 2 | B | 7,8 | gazdasag | monszun; nyári esős évszak; rizs; búza; tea; gyapot; öntözés; zöld forradalom
+India mezőgazdasága a monszunhoz igazodik. Nyáron az óceán felől érkező nedves monszun bőséges csapadékot hoz, télen a szárazföld felől fújó szél száraz időt. A monszun évenként ingadozik: késése vagy gyengesége aszályt, túl erős volta árvizet okoz. A csapadékos keleti és déli területeken, például a Gangesz-deltában, rizst, Asszámban teát termesztenek, a szárazabb északnyugaton, a Pandzsábban, öntözéssel búzát, a Dekkán-fennsíkon gyapotot, kölest és cukornádat. A zöld forradalom az 1960-as évektől új, nagy hozamú fajtákat, öntözést és műtrágyázást hozott, így India önellátóvá vált gabonából. Előnyei azonban egyenlőtlenül oszlottak el, a gazdagabb gazdák jártak jól, és környezeti problémákat okozott, például a talajvízszint süllyedését és a talaj szikesedését.
+? Hogyan befolyásolja a monszun a mezőgazdaságot? || Mik voltak a zöld forradalom eredményei és hátrányai?
+#S Élelmezés és duális gazdaság | 1.5 | B | 9,10 | gazdasag | élelmezés; jövedelem; szent tehén; informális gazdaság; IT-szolgáltatások; Bangalore
+A forrás rámutat, hogy az élelmezés nemcsak a megtermelt élelmiszer mennyiségén, hanem a jövedelmen, az elosztáson, a tároláson és a higiénián is múlik: India gabonát exportál, mégis sokan alultápláltak, főleg a gyermekek. A szarvasmarha szerepe vallási okokból nem a hús: tejet, igaerőt, trágyát ad. India gazdasága duális: egymás mellett él a hagyományos, kis termelékenységű mezőgazdaság és informális gazdaság, ahol a lakosság nagy része dolgozik, és a korszerű, tudásintenzív ágazatok. Bangalore az informatikai szolgáltatások világközpontja, fejlett a gyógyszeripar, az autóipar és a filmipar is. A felzárkózás kulcsa az oktatás, az infrastruktúra és a foglalkoztatás bővítése.
+? Miért lehet éhezés gabonaexport mellett? || Mit jelent a duális gazdaság?
+#S Összegzés | 1 | B | 3,10 | tarsadalom | energiaháztartás; monszun; népesség és élelmezés
+Összegezve: a levegő a felszín hosszúhullámú kisugárzásától alulról melegszik fel, ezt az üvegházhatás, a beesési szög és a felszín tulajdonságai módosítják. India a világ legnépesebb országa, mezőgazdasága a monszunhoz kötött, gazdasága egyszerre hagyományos és modern, legnagyobb feladata, hogy fiatal népességének munkát és megfelelő élelmezést biztosítson.
+? Hogyan kapcsolódik a monszun az A rész ismereteihez? || Mi India legnagyobb kihívása?
+@CONCEPTS
+albedó | A felszín által visszavert sugárzás aránya
+üvegházhatás | A hosszúhullámú kisugárzás elnyelése és visszasugárzása a légkörben
+hőingás | A legmagasabb és legalacsonyabb hőmérséklet különbsége
+monszun | Évszakosan irányt váltó szél, nyáron csapadékot hoz
+zöld forradalom | Nagy hozamú fajták, öntözés, műtrágyázás a fejlődő országokban
+demográfiai tehetetlenség | A népesség a csökkenő termékenység ellenére is nő a fiatal korszerkezet miatt
+duális gazdaság | Hagyományos és modern szektor egymás mellett
+@DATES
+1960-as évek | A zöld forradalom kezdete
+2023 | India a világ legnépesebb országa (ENSZ-becslés)
+@PLACES
+Gangesz-alföld és -delta | Rizstermesztés, sűrű népesség
+Pandzsáb | Öntözéses búzatermesztés
+Dekkán-fennsík | Gyapot, köles
+Asszám | Teatermesztés
+Bangalore | Informatikai központ
+@TIPS
+Napfény → felszín melegszik → hősugárzás → levegő (alulról).
+Természetes üvegházhatás: −18 °C helyett +15 °C.
+India: népes – monszunos – duális.

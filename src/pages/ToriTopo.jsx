@@ -32,11 +32,16 @@ export default function ToriTopo() {
 
   useEffect(() => {
     if (map.current || !mapEl.current) return;
-    map.current = L.map(mapEl.current, { worldCopyJump: true, zoomSnap: 0.5 }).setView([47, 19], 4);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
-      maxZoom: 12, subdomains: 'abcd',
-      attribution: '&copy; OpenStreetMap közreműködők &copy; CARTO',
-    }).addTo(map.current);
+    map.current = L.map(mapEl.current, { worldCopyJump: true, zoomSnap: 0.5, maxZoom: 9 }).setView([47, 19], 4);
+    // saját, felirat nélküli domborzati csempék (Natural Earth) – nem kell hozzá külső szolgáltatás vagy API-kulcs
+    const tiles = new URL('./map/relief/{z}/{x}/{y}.webp', document.baseURI).href.replace('%7Bz%7D', '{z}').replace('%7Bx%7D', '{x}').replace('%7By%7D', '{y}');
+    L.tileLayer(tiles, { maxNativeZoom: 5, maxZoom: 9, attribution: 'Domborzat: Natural Earth' }).addTo(map.current);
+    L.tileLayer(tiles, { minZoom: 6, maxNativeZoom: 6, maxZoom: 9, bounds: [[24, -25], [72, 62]] }).addTo(map.current);
+    L.tileLayer(tiles, { minZoom: 7, maxNativeZoom: 7, maxZoom: 9, bounds: [[38, 4], [55, 36]] }).addTo(map.current);
+    // folyók és tavak a tájékozódáshoz (felirat nélkül)
+    const geo = (f) => fetch(new URL(`./map/${f}`, document.baseURI)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    geo('lakes.geojson').then((j) => { if (j && map.current) L.geoJSON(j, { filter: (ft) => (ft.properties?.r ?? 9) <= 5, style: { color: '#2f72b8', weight: 0.8, fillColor: '#8fbde0', fillOpacity: 0.9 }, interactive: false }).addTo(map.current); });
+    geo('rivers.geojson').then((j) => { if (j && map.current) L.geoJSON(j, { filter: (ft) => (ft.properties?.r ?? 9) <= 6, style: (ft) => ({ color: '#3b7fc4', weight: Math.max(0.7, 2.4 - (ft.properties?.r ?? 5) * 0.3), opacity: 0.8 }), interactive: false }).addTo(map.current); });
     layer.current = L.layerGroup().addTo(map.current);
     return () => { map.current?.remove(); map.current = null; };
   }, []);
@@ -50,7 +55,7 @@ export default function ToriTopo() {
 
   const dot = (p, color, withName) => {
     const g = L.layerGroup();
-    if (p.r > 60) L.circle([p.lat, p.lon], { radius: p.r * 1000, color, weight: 2, fillOpacity: 0.12 }).addTo(g);
+    if (p.r > 60) L.circle([p.lat, p.lon], { radius: p.r * 1000, color, weight: 1.5, dashArray: '4 4', fillOpacity: 0.06 }).addTo(g);
     L.circleMarker([p.lat, p.lon], { radius: 7, color: '#fff', weight: 2, fillColor: color, fillOpacity: 1 }).addTo(g);
     if (withName) g.eachLayer((l) => l.bindTooltip?.(p.name, { permanent: true, direction: 'top', offset: [0, -6] }));
     return g;

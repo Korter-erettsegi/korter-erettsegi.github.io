@@ -1,0 +1,50 @@
+@ID 8f65b10b-c39b-4255-b92b-c43c0cac8f0e
+@TITLE A) Tengeráramlások és tengerjárás · B) Japán gazdasága
+#S Bevezetés | 1 | A | | termeszet | tengeráramlás; tengerjárás; Japán; szigetország
+Az A részben a világtenger vízmozgásai közül a tengeráramlásokat és a tengerjárást mutatom be, kialakulásukat és következményeiket. A B részben Japán gazdaságát ismertetem: a szigethelyzet és az erőforráshiány következményeit, a humán erőforrás és az innováció szerepét, valamint a mai kihívásokat.
+? Milyen vízmozgásai vannak a tengernek? || Miben különleges Japán gazdasága?
+#S A tengeráramlás fogalma és kialakító tényezői | 2 | A | 1,2 | termeszet | tengeráramlás; állandó szelek; passzát; nyugati szél; Coriolis-erő; kontinensek helyzete
+A tengeráramlás a tengervíz nagy tömegeinek tartós, meghatározott irányú mozgása. Különbözik a hullámzástól, amely a víz helyben körző mozgása, és az árapálytól, amely időszakos szintingadozás. A felszíni áramlásokat főként a tartós szelek hajtják: a trópusokon a passzátszelek nyugat felé, a mérsékelt övben a nyugati szelek kelet felé sodorják a vizet. Az áramlások irányát a Föld forgásából eredő Coriolis-erő téríti el, az északi félgömbön jobbra, a délin balra, a kontinensek pedig eltérítik és körbefordítják őket. Így az óceánokban nagy áramlási körök alakulnak ki, amelyek az északi félgömbön az óramutató járásával megegyezően keringenek.
+? Miben különbözik a tengeráramlás a hullámzástól? || Mely tényezők alakítják a felszíni áramlásokat?
+#S Meleg és hideg áramlások, sűrűségi áramlás | 1.5 | A | 3 | termeszet | Golf-áramlás; Észak-atlanti-áramlás; Humboldt-áramlás; Labrador-áramlás; sótartalom; hőmérséklet
+Az áramlások lehetnek meleg és hideg áramlások. A meleg áramlások az Egyenlítő felől a sarkok felé szállítják a vizet, ilyen a Golf-áramlás és folytatása, az Észak-atlanti-áramlás, amely enyhíti Nyugat- és Észak-Európa éghajlatát: Norvégia partjai télen sem fagynak be, Murmanszk kikötője egész évben használható. A hideg áramlások a sarkvidékek felől érkeznek, például a Labrador-, a Kanári- vagy a Humboldt-áramlás. Hűtik a partvidéket, csökkentik a párolgást, ezért mellettük partmenti sivatagok alakulnak ki, például az Atacama. A mélyben a sűrűségkülönbség is áramlást okoz: a forrás szerint a hidegebb és sósabb víz nagyobb sűrűségű, ezért lesüllyed, így alakul ki a világtengert átszelő mélységi körforgás.
+? Hogyan hat az Észak-atlanti-áramlás Európa éghajlatára? || Miért alakulnak ki partmenti sivatagok a hideg áramlások mentén?
+#S Tengerjárás, szökőár és vakár | 1.5 | A | 4,5 | termeszet | dagály; apály; szökőár; vakár; árapály-erőmű; kikötők
+A tengerjárás, más néven árapály, a tengerszint napi, szabályos ingadozása, amelyet a Hold és kisebb mértékben a Nap vonzása okoz. Naponta általában kétszer van dagály és kétszer apály. Újholdkor és teliholdkor, amikor a Nap és a Hold egy vonalban van, a hatások összeadódnak, ez a szökőár; első és utolsó negyedkor gyengítik egymást, ez a vakár. A tengerjárás gazdasági jelentősége nagy: a kikötők működését, a hajók be- és kifutását befolyásolja, öblökben, például Franciaországban a Rance torkolatában, árapály-erőművet is építettek. Az árapály által szabályosan elöntött partvidék, a watt, gazdag élővilágú terület, fontos a halászat szempontjából is.
+? Mi a szökőár és a vakár? || Milyen gazdasági jelentősége van a tengerjárásnak?
+#S Japán természeti adottságai | 1.5 | B | 6 | termeszet | szigetország; hegyvidék; szűk síkság; földrengés; cunami; vulkánok; tenger
+Japán négy nagy szigetből és sok kisebből álló szigetország a Csendes-óceán nyugati peremén. Felszínének mintegy háromnegyede hegyvidék, a szűk tengerparti síkságokon tömörül a népesség és a gazdaság. Négy kőzetlemez határán fekszik, ezért gyakoriak a földrengések, a cunamik és a vulkánkitörések, emlékezetes a 2011-es Tóhoku-földrengés és cunami, amely a fukusimai atomerőmű-balesetet is okozta. A tenger meghatározó szerepet játszik: a közlekedés, a halászat és a kereskedelem alapja.
+? Milyen természeti veszélyek fenyegetik Japánt, és miért? || Hol koncentrálódik Japán népessége?
+#S Erőforráshiány és kikötői ipar | 2 | B | 7,9 | gazdasag | nyersanyagimport; energiaimport; feldolgozóipar; kikötői ipar; Tokió–Oszaka megalopolisz; rizs
+Japán szegény ásványkincsekben és energiahordozókban, ezért a forrás szerint nyersanyagát és energiáját nagyrészt importálja, például kőolajat, földgázt, vasércet. Ezt az ipar feldolgozza, és a késztermékeket exportálja. Ehhez alkalmazkodva a nehézipar a tengerparton, a kikötőkben települt meg: a forrás szerint a tengeri szállítás és a partvidéki ipar szorosan összekapcsolódik. A fő ipari körzetek a Tokió–Jokohama, Nagoja, Oszaka–Kobe térsége és Észak-Kjúsú, amelyek a Csendes-óceáni ipari övezetben, egy megalopoliszban kapcsolódnak össze. A mezőgazdaság a kevés síkságon intenzív: a fő növény a rizs, nagy szerepe van a halászatnak is. Japán élelmiszerből is jelentős importra szorul.
+? Miért települt az ipar a tengerpartra? || Hol vannak Japán fő ipari körzetei?
+#S Humán erőforrás és innováció | 1.5 | B | 8 | tarsadalom | oktatás; K+F; csúcstechnológia; robotika; autóipar; elektronika; Toyota
+Japán legfőbb erőforrása az ember: a magas színvonalú oktatás, a fegyelmezett, szorgalmas munkaerő és a vállalatokhoz való hűség. A második világháború után előbb a könnyű- és nehézipar, majd az autóipar és az elektronika révén lett a világ egyik vezető gazdasága. A kutatás-fejlesztésre a GDP magas hányadát fordítja. Világhírű vállalatai, például a Toyota, a Honda, a Sony vagy a Panasonic, a csúcstechnológiát képviselik. Kiemelkedő a robotika és az ipari automatizálás. Japán a világ egyik legnagyobb exportőre és tőkebefektetője, gyárai az egész világon, különösen Kelet- és Délkelet-Ázsiában működnek.
+? Miért mondják, hogy Japán fő erőforrása az ember? || Mely ágazatokban vezető Japán?
+#S Az öregedő társadalom kihívásai | 1 | B | 10 | tarsadalom | öregedés; alacsony termékenység; munkaerőhiány; automatizálás; ápolórobotok
+A forrás egy fontos problémára hívja fel a figyelmet: Japán társadalma a világon az egyik leggyorsabban öregszik. A termékenység alacsony, a várható élettartam nagyon magas, a népesség csökken. Ennek következménye a munkaerőhiány és az idősellátás iránti növekvő igény. Japán erre az automatizálással, robotokkal, a nők és az idősek munkavállalásának ösztönzésével, újabban korlátozott bevándorlással reagál.
+? Mi okozza Japán népességének öregedését? || Hogyan próbál ezen enyhíteni?
+#S Összegzés | 1 | B | 1,7,8 | gazdasag | áramlások és éghajlat; tenger mint erőforrás; tudás-alapú gazdaság
+Összegezve: a tengeráramlásokat a szelek, a Coriolis-erő és a sűrűségkülönbség alakítja, és döntően befolyásolják a partvidékek éghajlatát, a tengerjárás pedig a Hold és a Nap vonzásából ered. Japán példája mutatja, hogy erőforráshiány mellett is lehet vezető gazdaság: a tengeri kapcsolatok, a feldolgozóipar, a tudás és az innováció tették sikeressé, ma azonban az öregedés jelenti a legnagyobb kihívást.
+? Mi köti össze a két részt? || Mi Japán sikerének titka?
+@CONCEPTS
+tengeráramlás | A tengervíz tartós, irányított mozgása
+Coriolis-erő | A Föld forgása miatti eltérítő hatás
+meleg áramlás | Az Egyenlítő felől a sarkok felé tartó áramlás
+hideg áramlás | A sarkvidék felől érkező áramlás
+szökőár | A Nap és a Hold összeadódó hatása miatti nagy árapály
+vakár | Kis árapály, amikor a hatások gyengítik egymást
+megalopolisz | Összenőtt nagyvárosi övezet
+kikötői ipar | Importált nyersanyagot feldolgozó, tengerparti nehézipar
+@DATES
+2011 | Tóhoku-földrengés és cunami, fukusimai baleset
+@PLACES
+Golf-áramlás | Meleg áramlás az Atlanti-óceánon
+Humboldt-áramlás | Hideg áramlás Dél-Amerika nyugati partján
+Atacama | Partmenti sivatag
+Tokió–Jokohama | Japán legnagyobb ipari és városi körzete
+Oszaka–Kobe | Ipari és kikötői körzet
+@TIPS
+Áramlás = szél + Coriolis + kontinens + sűrűség.
+Meleg áramlás enyhít, hideg áramlás szárít (partmenti sivatag).
+Japán: import → feldolgozás → export; ember a fő erőforrás.

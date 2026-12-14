@@ -1,0 +1,54 @@
+@ID 8f2509e6-077c-48b8-967f-44e2d2f0b90d
+@TITLE A) Felhő- és csapadékképződés · B) Az Egyesült Királyság földrajza
+#S Bevezetés | 1 | A | | termeszet | páratartalom; felhő; csapadék; Egyesült Királyság; ipar; mezőgazdaság
+Az A részben a levegő páratartalmát, a felhő- és a csapadékképződés folyamatát, valamint a hulló és a talaj menti csapadékfajtákat mutatom be. A B részben az Egyesült Királyság iparát és mezőgazdaságát ismertetem, a források és az atlasz felhasználásával.
+? Milyen feltételei vannak a csapadékképződésnek? || Milyen részekből áll az Egyesült Királyság?
+#S A levegő páratartalma | 1.5 | A | 1,5 | termeszet | tényleges vízgőztartalom; telítettség; relatív páratartalom; harmatpont; kondenzációs mag
+A levegő mindig tartalmaz láthatatlan vízgőzt. A tényleges vízgőztartalom megmutatja, hány gramm vízgőz van egy köbméter levegőben. A levegő csak meghatározott mennyiségű vízgőzt tud befogadni, ez a telítettség, amely a hőmérséklettől függ: a meleg levegő több vízgőzt tud tartalmazni. A relatív páratartalom a tényleges és a telítési vízgőztartalom aránya százalékban. A forrásként szereplő példában 8,5 gramm tényleges és 17 gramm telítési vízgőztartalom esetén a relatív páratartalom 8,5 osztva 17-tel, szorozva százzal, vagyis 50 százalék. Ha a levegő lehűl, a relatív páratartalom nő, és amikor eléri a 100 százalékot, megkezdődik a kicsapódás. Ezt a hőmérsékletet nevezzük harmatpontnak. A kicsapódáshoz apró szilárd részecskék, kondenzációs magok, például por, sókristály szükségesek.
+? Hogyan számolod ki a relatív páratartalmat? || Mi a harmatpont?
+#S A felhőképződés | 1.5 | A | 2 | termeszet | felemelkedés; tágulás; lehűlés; kicsapódás; front; domborzat; felszabaduló hő
+A felhő apró vízcseppek és jégkristályok együttese, nem vízgőz, hiszen a vízgőz láthatatlan. A felhőképződés feltétele, hogy a levegő lehűljön a harmatpont alá, és ez leggyakrabban felemelkedéssel történik. A levegő felemelkedhet, mert a felszín erősen felmelegítette, mert hegység állja útját, vagy mert egy front mentén hideg levegő emeli meg. A felemelkedő levegő a csökkenő nyomás miatt kitágul és lehűl, telítődik, majd a vízgőz kicsapódik. Kicsapódáskor hő szabadul fel, ez mérsékli a további lehűlést, és erősítheti a feláramlást.
+? Miért hűl le a felemelkedő levegő? || Milyen okok miatt emelkedhet fel a levegő?
+#S Hulló csapadékfajták | 1.5 | A | 3 | termeszet | eső; hó; jégeső; ónos eső; feláramlás; túlhűlt cseppek
+A felhőben a cseppek és a jégkristályok összeolvadnak, egyesülnek, és amikor már nem tudja őket a feláramlás megtartani, kihullanak, ez a csapadék. Az eső folyékony csapadék. A hó akkor esik, ha a felhőtől a felszínig hideg a levegő, és a jégkristályok nem olvadnak el. A jégeső zivatarfelhőkben keletkezik, ahol erős feláramlás többször felragadja a jégszemeket, ezek újabb rétegekkel bővülnek, míg kihullanak; nyáron okoz nagy károkat. Az ónos eső akkor alakul ki, ha a túlhűlt esőcseppek a fagypont alatti hőmérsékletű felszínre érve azonnal ráfagynak, jégpáncélt képezve.
+? Hogyan keletkezik a jégeső? || Mi a különbség a jégeső és az ónos eső között?
+#S Talaj menti csapadék és a csapadék gazdasági hatásai | 1 | A | 4 | termeszet | harmat; dér; zúzmara; aszály; felhőszakadás
+A talaj menti csapadék a felszínen vagy a tárgyakon válik ki. A harmat folyékony, akkor keletkezik, ha a felszín közeli levegő éjszaka a harmatpont alá hűl. A dér ugyanez fagypont alatt: a vízgőz közvetlenül jéggé fagy. A zúzmara a túlhűlt ködcseppek ráfagyása a tárgyakra, főleg szélben. A csapadék hiánya aszályt, szélsőséges intenzitása árvizet, villámárvizet, erózió okoz, ez súlyos mezőgazdasági és gazdasági károkkal jár.
+? Mi a különbség a dér és a zúzmara között? || Milyen gazdasági következményei vannak a csapadék szélsőségeinek?
+#S Az Egyesült Királyság részei és helyzete | 1 | B | 6 | tarsadalom | Anglia; Skócia; Wales; Észak-Írország; Nagy-Britannia; szigetország; kikötők
+Az Egyesült Királyság négy országrészből áll: Angliából, Skóciából, Walesből és Észak-Írországból. Nagy-Britannia csak a legnagyobb szigetet jelenti, Észak-Írország nélkül, tehát nem azonos a teljes állammal. Szigetország, a tenger mindig meghatározta életét: a hajózás és a kereskedelem révén alakult ki a világ legnagyobb gyarmatbirodalma, nagy kikötői, például London, Liverpool, Southampton, ma is fontosak.
+? Milyen részekből áll az Egyesült Királyság? || Miért nem azonos Nagy-Britannia az Egyesült Királysággal?
+#S Az ipari forradalom és a régi iparvidékek | 1.5 | B | 7 | gazdasag | ipari forradalom; szén; vasérc; Manchester; Birmingham; textilipar; válság
+Az Egyesült Királyságban kezdődött a 18. század második felében az ipari forradalom. Ennek feltételei a szén- és vasérckészletek, a gyarmatokról származó tőke és nyersanyag, a nagy piac és az újítások, például a gőzgép voltak. A szénmezőkön alakultak ki a régi iparvidékek: Manchester környékén a textilipar, Birmingham térségében a vas- és gépipar, Newcastle és Glasgow körzetében a hajógyártás, Dél-Walesben a szén- és acélipar. A forrás szerint a 20. század második felében ezek a szénre épülő iparágak válságba kerültek, a bányákat bezárták, nagy lett a munkanélküliség, ezért a régiók szerkezetváltásra kényszerültek.
+? Miért itt kezdődött az ipari forradalom? || Miért kerültek válságba a régi iparvidékek?
+#S Modern ipar, energia, szolgáltatások | 1.5 | B | 8,9 | gazdasag | repülőgépipar; gyógyszeripar; járműipar; K+F; London City; északi-tengeri olaj és gáz; szélenergia
+Ma az ipar súlypontja a kutatásigényes, korszerű ágazatokra helyeződött: repülőgépipar, például a Rolls-Royce hajtóművei, a gyógyszeripar, a vegyipar, a járműipar és az elektronika. Ezek főleg Dél-Angliában, London környékén és a nagy egyetemek, Oxford és Cambridge közelében települtek. Az Északi-tenger alatt az 1970-es évektől kőolajat és földgázt termelnek, a feldolgozás és a vegyipar Skócia keleti partján, például Aberdeen körzetében fejlődött. Napjainkban a tengeri szélerőművek is jelentősek. A gazdaság legfontosabb ága a szolgáltatás: London, a City a világ egyik vezető pénzügyi központja.
+? Hol koncentrálódik a modern ipar? || Miért fontos London a világgazdaságban?
+#S Mezőgazdaság és nemzetközi kapcsolatok | 1.5 | B | 9,10 | gazdasag | óceáni éghajlat; legelő; juh; szarvasmarha; búza; árpa; Brexit 2020
+Az Egyesült Királyság éghajlata óceáni: enyhe tél, hűvös nyár, egész évben bőséges csapadék, főleg a nyugati oldalon. Ezért nyugaton és északon, a csapadékos, hegyes vidékeken a gyep és a legelőn alapuló állattenyésztés, juh- és szarvasmarhatartás, a szárazabb, síkabb keleti területeken pedig a szántóföldi termesztés, búza, árpa, cukorrépa a jellemző. A mezőgazdaság nagyon gépesített, de a foglalkoztatásban kis arányú, az ország élelmiszerből is behozatalra szorul. Az ország 2020-ban kilépett az Európai Unióból, ez a Brexit, de az EU továbbra is fő kereskedelmi partnere.
+? Miért nyugaton jellemző az állattenyésztés? || Milyen hatásai vannak a Brexitnek?
+#S Összegzés | 1 | B | 2,8 | gazdasag | csapadékképződés folyamata; óceáni éghajlat; átalakult gazdaság
+Összegezve: a csapadék akkor képződik, ha a felemelkedő levegő a harmatpont alá hűl, kicsapódik, és a cseppek, kristályok megnőnek. Az Egyesült Királyság, ahol az ipari forradalom kezdődött, ma a tudásra és a szolgáltatásokra épülő gazdaság, mezőgazdaságát pedig a csapadékos óceáni éghajlat határozza meg.
+? Hogyan kapcsolódik az óceáni éghajlat a csapadékképződéshez? || Hogyan változott meg a brit gazdaság szerkezete?
+@CONCEPTS
+relatív páratartalom | Tényleges és telítési vízgőztartalom aránya %-ban
+harmatpont | Az a hőmérséklet, amelyen a levegő telítetté válik
+kondenzációs mag | Apró részecske, amelyen a vízgőz kicsapódik
+felhő | Vízcseppek és jégkristályok együttese a levegőben
+ónos eső | Túlhűlt cseppek felszínre fagyása
+zúzmara | Túlhűlt ködcseppek ráfagyása a tárgyakra
+Brexit | Az Egyesült Királyság kilépése az EU-ból (2020)
+@DATES
+18. sz. második fele | Az ipari forradalom kezdete Angliában
+1970-es évek | Az északi-tengeri olaj- és gáztermelés kezdete
+2020 | Brexit
+@PLACES
+London (City) | Világ pénzügyi központ
+Manchester | Régi textilipari központ
+Birmingham | Gépipari központ
+Aberdeen | Az északi-tengeri olajipar központja
+Dél-Wales | Egykori szén- és acélipar
+@TIPS
+Relatív páratartalom = tényleges / telítési × 100 (8,5/17 → 50%).
+Csapadék lánc: felemelkedés → tágulás → lehűlés → harmatpont → kicsapódás.
+UK: szén-ipar → válság → tudás, pénzügy, energia.

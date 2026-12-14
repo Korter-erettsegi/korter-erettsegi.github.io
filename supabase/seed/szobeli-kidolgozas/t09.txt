@@ -1,0 +1,60 @@
+@ID cf0a4dc7-244b-4123-8368-bca38d8eb2f3
+@TITLE Széchenyi István programja és gyakorlati tevékenysége
+#S Bevezetés | 1 | A | | politika | reformkor 1830–1848; „a legnagyobb magyar”; polgári átalakulás
+A reformkor, az 1830 és 1848 közötti időszak, a magyar polgári átalakulás előkészítésének korszaka volt. Ennek első és egyik legjelentősebb alakja gróf Széchenyi István, akit Kossuth Lajos „a legnagyobb magyarnak” nevezett. Feleletemben bemutatom származását és útját a reformmozgalomig, elméleti műveit, gyakorlati alkotásait, végül jelentőségét a reformkorban.
+? Miért nevezte Kossuth Széchenyit a legnagyobb magyarnak? || Mi a reformkor?
+#S Származás, ifjúság, nyugati utazások | 2 | A | 1 | tarsadalom | Széchenyi Ferenc; arisztokrata család; huszártiszt; Anglia; Akadémia 1825
+Széchenyi István 1791-ben született Bécsben, ősi arisztokrata családban. Apja, Széchenyi Ferenc, a Magyar Nemzeti Múzeum és az Országos Széchényi Könyvtár alapítója volt. Fiatalon huszártisztként részt vett a napóleoni háborúkban. Utazásai során, különösen Angliában, megismerte a fejlett polgári gazdaságot, a gépeket, a gőzhajókat, a hitelrendszert, és szembesült Magyarország elmaradottságával. 1825-ben, a pozsonyi országgyűlésen egyévi jövedelmét ajánlotta fel a Magyar Tudós Társaság, a későbbi Magyar Tudományos Akadémia alapítására. Ezzel vált ismertté és kapcsolódott be a reformmozgalomba.
+? Milyen hatással voltak rá angliai utazásai? || Hogyan kapcsolódott be a reformmozgalomba?
+#S Elméleti művei: a Hitel | 2 | A | 2 | gazdasag | Hitel 1830; ősiség; hitelhiány; robotmunka; „Sokan azt gondolják: Magyarország – volt”
+1830-ban jelent meg leghíresebb műve, a Hitel. Ebben azt bizonyította, hogy a magyar gazdaság elmaradottságának fő oka a hitelhiány. A forrásként szereplő részlet arról szól, hogy a földbirtokosok nem kaptak kölcsönt, mert az ősiség törvénye miatt földjüket nem lehetett elzálogosítani és végrehajtani, a hitelező tehát nem tudta behajtani tartozását. Az ősiség, vagyis az 1351-es törvény szerint a nemesi birtok a családé maradt, nem lehetett szabadon eladni. Ezért javasolta az ősiség eltörlését. Bírálta a robotmunkát is, mert a jobbágy kényszermunkája nem hatékony, a bérmunka sokkal termelékenyebb. Művének szellemét jól mutatja a mondat: „Sokan azt gondolják: Magyarország – volt; én azt szeretném hinni: lesz!”
+? Mi az ősiség, és miért akadályozta a hitelt? || Miért bírálta a robotot?
+#S További művei és programja | 1.5 | A | 2 | politika | Világ 1831; Stádium 1833; 12 pont; közteherviselés; Kelet népe; fokozatosság
+1831-ben jelent meg a Világ, 1833-ban pedig a Stádium, amelyben 12 pontban foglalta össze programját. Ebben szerepelt az ősiség eltörlése, a hitelrendszer megteremtése, a törvény előtti egyenlőség, a közteherviselés, a jobbágyok saját földhöz juttatása önkéntes örökváltsággal és a céhek, monopóliumok megszüntetése. Széchenyi a változásokat fokozatosan, a Habsburgokkal együttműködve, az arisztokrácia vezetésével képzelte el, és félt a radikális változásoktól. Ezért szállt később vitába Kossuthtal, akit a Kelet népe című, 1841-es művében bírált, mert úgy vélte, a Pesti Hírlap izgatása forradalomhoz vezet.
+? Mit tartalmazott a Stádium 12 pontja? || Miben tért el Széchenyi és Kossuth felfogása?
+#S Gyakorlati alkotásai | 2.5 | A | 3 | gazdasag | Lánchíd 1842–1849; Hengermalom; Duna-szabályozás; Tisza-szabályozás; gőzhajózás; lóverseny; Kaszinó
+Széchenyi nemcsak írt, hanem cselekedett is. A forrásként szereplő kép a Lánchíd alapkőletételét ábrázolja 1842-ben. A Lánchíd volt az első állandó híd Pest és Buda között; építésénél kimondatta, hogy a hídvámot a nemeseknek is fizetniük kell, ami a közteherviselés első gyakorlati megvalósulása volt. A híd 1849-re készült el, és Pest-Buda egyesülésének, a főváros fejlődésének alapja lett. A második forrás, a József Hengermalom Pesten, az első gőzhajtású malmok egyike volt, ami bizonyítja, hogy Széchenyi a tőkés vállalkozásokat és a modern ipart is szorgalmazta. Kezdeményezte a Duna gőzhajózását, a Vaskapu-szakasz szabályozását, majd az Al-Duna hajózhatóvá tételét, és 1846-ban megindult a Tisza-szabályozás is az ő vezetésével. Létrehozta a Pesti Nemzeti Kaszinót, a társasági élet és a véleménycsere központját, és megszervezte az első lóversenyeket, hogy fejlődjön a lótenyésztés. Támogatta az Óbudai Hajógyár alapítását és a Balaton gőzhajózását is.
+? Miért volt jelentős a Lánchíd? || Milyen vállalkozásokat indított Széchenyi?
+#S Jelentősége a reformkorban | 1.5 | A | 4 | allam | reformkor elindítója; mérsékelt reformer; 1848 minisztere; Döbling
+Széchenyi jelentősége abban áll, hogy ő indította el a reformkort: műveivel felrázta a nemességet, és megfogalmazta a polgári átalakulás első programját. Gyakorlati alkotásaival megmutatta, hogyan lehet a gazdaságot modernizálni. Mérsékelt reformer volt, aki a Habsburgokkal együttműködve, fokozatosan akarta végrehajtani a változásokat. 1848-ban a Batthyány-kormány közlekedési és közmunkaügyi minisztere lett, de a forradalmi változások és a háború veszélye megviselte idegeit, ezért a döblingi elmegyógyintézetbe került, ahol 1860-ban meghalt.
+? Mi volt Széchenyi helye a reformkori politikában? || Milyen szerepet vállalt 1848-ban?
+#S Összegzés | 1 | A | 1,2,3,4 | kultura | Hitel; Lánchíd; Akadémia; modernizáció
+Összefoglalva: Széchenyi István az arisztokrácia tagjaként vállalta a polgári átalakulás ügyét. A Hitelben és a Stádiumban megfogalmazta a gazdasági és társadalmi reformok programját, a Lánchíddal, a gőzhajózással, a folyószabályozással és az Akadémiával pedig a gyakorlatban is megmutatta az utat. Ő tette a reformot nemzeti üggyé, ezért kezdődik vele a reformkor.
+? Mely alkotásai maradtak fenn máig? || Miért kezdődik vele a reformkor?
+@DATES
+1791 | Széchenyi születése
+1825 | Felajánlás a Magyar Tudós Társaság alapítására
+1830 | A Hitel megjelenése
+1831 | A Világ
+1833 | A Stádium
+1841 | A Kelet népe
+1842 | A Lánchíd alapkőletétele
+1846 | A Tisza-szabályozás kezdete
+1849 | A Lánchíd átadása
+1860 | Széchenyi halála Döblingben
+@CONCEPTS
+ősiség | A nemesi birtok elidegeníthetetlensége (1351-es törvény)
+hitel | Kölcsön, amelyet később kamatostul vissza kell fizetni
+robot | A jobbágy ingyenes munkája a földesúr számára
+közteherviselés | Mindenki, a nemes is adózik
+örökváltság | A jobbágy megváltja magát a földesúri terhek alól
+reformkor | 1830–1848, a polgári átalakulás előkészítése
+@PEOPLE
+Széchenyi István | „A legnagyobb magyar”, reformer
+Széchenyi Ferenc | Apja, a Nemzeti Múzeum alapítója
+Kossuth Lajos | Radikálisabb reformer, Széchenyi vitapartnere
+Clark Ádám | A Lánchíd építésvezetője
+William Tierney Clark | A Lánchíd tervezője
+@PLACES
+Pest-Buda | A Lánchíd és a Hengermalom helyszíne
+Vaskapu | Al-dunai szoros, szabályozása Széchenyi nevéhez fűződik
+Döbling | Bécs melletti elmegyógyintézet
+@PERIODS
+1825 | 1848 | korszak | Reformkor (tágabb értelemben)
+1830 | 1833 | szakasz | A nagy művek: Hitel, Világ, Stádium
+1842 | 1849 | esemeny | A Lánchíd építése
+1848 | 1848 | esemeny | Közlekedési miniszter
+@TIPS
+Művek sorban: Hitel (1830) – Világ (1831) – Stádium (1833) – HVS.
+A Lánchíd = közteherviselés gyakorlatban (nemes is fizet hídvámot).
+Fő gond: ősiség → nincs hitel → nincs fejlődés.

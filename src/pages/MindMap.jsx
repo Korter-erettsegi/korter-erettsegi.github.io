@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from 'react';
 
 export const CATS = {
   politika: ['Politika', '#234E70'], allam: ['Államszervezet', '#234E70'], gazdasag: ['Gazdaság', '#167D60'],
-  tarsadalom: ['Társadalom', '#C65D12'], konfliktus: ['Konfliktus, válság', '#A83246'], kultura: ['Kultúra, oktatás', '#70489B'],
+  tarsadalom: ['Társadalom', '#C65D12'], konfliktus: ['Konfliktus, válság', '#A83246'], kultura: ['Kultúra, oktatás', '#70489B'], termeszet: ['Természetföldrajz', '#2F7D4F'],
 };
 const catOf = (c) => CATS[c] || ['Egyéb', '#7a5c2e'];
 const NUM = '①②③④⑤⑥⑦⑧⑨';
