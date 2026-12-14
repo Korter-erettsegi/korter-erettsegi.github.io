@@ -69,6 +69,7 @@ async function gemini(system: string, contents: any[], opts: { json?: any; tempe
   let data: any = {};
   let lastErr = '';
   let busy = false;
+  let quota = false;
   const models = [...(opts.prefer || []), ...MODELS].filter((m, i, a) => m && a.indexOf(m) === i);
   outer: for (const model of models) {
     // túlterhelésnél (503, „high demand”) ugyanazt a modellt még kétszer, növekvő várakozással próbálja, utána a következő modellt
@@ -92,7 +93,8 @@ async function gemini(system: string, contents: any[], opts: { json?: any; tempe
       const msg = data?.error?.message || res.statusText;
       console.error('Gemini hiba', model, res.status, attempt, msg);
       lastErr = msg;
-      if (res.status === 429 && !/high demand|overloaded/i.test(msg)) throw new Error('Elfogyott az MI napi kerete. Próbáld újra később.');
+      // egy modell kerete elfogyott → a következő modellel próbálkozik (mindegyiknek külön kerete van)
+      if (res.status === 429 && !/high demand|overloaded/i.test(msg)) { quota = true; data = null; continue outer; }
       // kivezetett / ismeretlen modell → a következő
       if (res.status === 404 || /no longer available|not found|not supported/i.test(msg)) { data = null; continue outer; }
       // ideiglenes túlterhelés vagy szerverhiba → várunk és újra
@@ -104,6 +106,7 @@ async function gemini(system: string, contents: any[], opts: { json?: any; tempe
       throw new Error(`MI-hiba: ${msg}`);
     }
   }
+  if (!data && quota && !busy) throw new Error('Elfogyott az MI napi kerete. Próbáld újra később.');
   if (!data) throw new Error(busy ? 'Az MI (Google Gemini) most nagyon túlterhelt. Várj 1–2 percet, és próbáld újra – a már elkészült részek megmaradnak.' : `MI-hiba: ${lastErr}`);
   const text = (data?.candidates?.[0]?.content?.parts || []).map((p: any) => p.text || '').join('');
   if (!text) throw new Error('Az MI nem adott választ. Fogalmazd meg másképp a kérdést.');
@@ -805,9 +808,16 @@ async function oralEnsure(body: any, who: { kind: string; id: string }) {
   const lock = d.gen_at ? Date.parse(d.gen_at) : 0;
   if (lock && Date.now() - lock < 4 * 60 * 1000 && d.gen_step === step) return { busy: true, step };
   await admin.from('oral_topics').update({ data: { ...d, gen_at: new Date().toISOString(), gen_step: step } }).eq('id', t.id);
-  if (step === 'research') { await oralResearch({ topic_id: t.id }); return { step, next: true }; }
-  const r = await oralFull({ topic_id: t.id });
-  return { step, done: true, ...r };
+  try {
+    if (step === 'research') { await oralResearch({ topic_id: t.id }); return { step, next: true }; }
+    const r = await oralFull({ topic_id: t.id });
+    return { step, done: true, ...r };
+  } catch (e) {
+    // hiba esetén a zárolás feloldása, hogy azonnal újra lehessen próbálni
+    const { data: cur } = await admin.from('oral_topics').select('data').eq('id', t.id).maybeSingle();
+    if (cur?.data) await admin.from('oral_topics').update({ data: { ...cur.data, gen_at: null } }).eq('id', t.id);
+    throw e;
+  }
 }
 
 async function oralCheck(body: any, who: { kind: string; id: string }) {
