@@ -92,7 +92,7 @@ export function TopicCheck({ topic, isTeacher, onChange }) {
   if (!f && !r) return <NotReady topic={topic} onChange={onChange} />;
   return (
     <div className="oral-check">
-      <p className="small muted">A kidolgozás a tétel eredeti anyagára, a felelet-értékelő szempontjaira és webes ellenőrzésre épül. Az alábbi állításokat a rendszer külön ellenőrizte; a források listája alább.
+      <p className="small muted">{f?.by ? 'A kidolgozás a tétel eredeti anyagára, a felelet-értékelő szempontjaira, a középiskolai OH-tankönyvekre és a tételhez feltöltött forrásokra épül.' : 'A kidolgozás a tétel eredeti anyagára, a felelet-értékelő szempontjaira és webes ellenőrzésre épül. Az alábbi állításokat a rendszer külön ellenőrizte; a források listája alább.'}
         {f?.words ? ` A mintafelelet ${f.words} szó, ez kb. ${Math.round(f.words / 120)} perc beszéd.` : ''}</p>
       {f?.factcheck?.length > 0 && (
         <>

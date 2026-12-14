@@ -38,7 +38,7 @@ def build(T,title):
         for j,k in enumerate(s['keywords'][:5]):
             x=find(k,s['text']); x=x if len(x)<260 else x[:257]+'…'
             items.append(dict(t=k,icon=ICON.get(s['cat'],'📌'),x=x,key=j==0))
-        branches.append(dict(label=s['title'],cat=s['cat'] if s['cat']!='termeszet' else 'kultura',items=items))
+        branches.append(dict(label=s['title'],cat=s['cat'],items=items))
     mindmap=dict(center=title,branches=branches,links=[])
     outline=[dict(h=s['title'],points=[x for x in sents(s['text'])][:6] if False else [f"{k}" for k in s['keywords']]) for s in secs]
     # vázlat: kulcsszavak + a szakasz tömörített mondatai
