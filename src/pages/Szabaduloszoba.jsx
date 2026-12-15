@@ -1,0 +1,107 @@
+// Szabadulószoba: történelmi szabadulószobák listája, játék (egyéni / csapat / osztály) és tanári szerkesztő.
+// Beépített minta: „Az utolsó levonat” (1848. március 15.). A tanár újakat készíthet, a tananyagból gyors szoba is generálható.
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { supabase } from '../supabase.js';
+import { useAuth } from '../App.jsx';
+import { useGameScope } from '../games/ui.jsx';
+import Player from '../escape/Player.jsx';
+import { ROOM_1848 } from '../escape/rooms.js';
+import { generateRoom } from '../escape/generate.js';
+
+const Editor = lazy(() => import('../escape/Editor.jsx'));
+const GEN_KEY = 'kortar-szoba-gen';
+const fromRow = (d) => ({ ...d.data, id: d.id, dbId: d.id, title: d.title, published: d.published });
+
+export default function Szabaduloszoba() {
+  const { id, mode } = useParams();
+  const nav = useNavigate();
+  const { isTeacher } = useAuth();
+  const [rooms, setRooms] = useState([]);
+  const [room, setRoom] = useState(null);
+  const scope = useGameScope();
+
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.from('escape_rooms').select('id,title,data,published,updated_at').order('updated_at', { ascending: false })
+      .then(({ data }) => setRooms((data || []).map(fromRow)));
+  }, []);
+  useEffect(() => {
+    if (!id) { setRoom(null); return; }
+    if (id === ROOM_1848.id) { setRoom(ROOM_1848); return; }
+    if (id === 'gen') { try { setRoom(JSON.parse(sessionStorage.getItem(GEN_KEY) || 'null')); } catch { setRoom(null); } return; }
+    if (id === 'uj-masolat') {
+      let r = null; try { r = JSON.parse(sessionStorage.getItem(GEN_KEY) || 'null'); } catch { /* nincs */ }
+      setRoom(r ? { ...r, id: 'uj', dbId: null, published: false, generated: false, title: `${r.title} (másolat)` } : null); return;
+    }
+    if (id === 'uj') { setRoom({ ...JSON.parse(JSON.stringify(ROOM_1848)), id: 'uj', title: 'Új szabadulószoba', published: false }); return; }
+    const r = rooms.find((x) => x.id === id);
+    if (r) setRoom(r);
+    else if (supabase) supabase.from('escape_rooms').select('id,title,data,published').eq('id', id).maybeSingle().then(({ data }) => setRoom(data ? fromRow(data) : null));
+  }, [id, rooms]);
+
+  const quick = () => {
+    const r = generateRoom(scope.items, scope.pool, null);
+    if (!r) { alert('Ebben a körben kevés az elem – válassz tágabb korszakot!'); return; }
+    sessionStorage.setItem(GEN_KEY, JSON.stringify(r));
+    nav('/szabaduloszoba/gen');
+  };
+
+  if (id && mode === 'szerkeszt' && isTeacher && room) {
+    return (
+      <Suspense fallback={<div className="container page">Betöltés…</div>}>
+        <Editor room={room} onBack={() => nav('/szabaduloszoba')}
+          onSaved={(r) => { setRooms((rs) => [r, ...rs.filter((x) => x.id !== r.id)]); if (id !== r.id) nav(`/szabaduloszoba/${r.id}/szerkeszt`, { replace: true }); }}
+          onPlay={(r) => { sessionStorage.setItem(GEN_KEY, JSON.stringify(r)); nav('/szabaduloszoba/gen'); }} />
+      </Suspense>
+    );
+  }
+  if (id && room) {
+    const editable = isTeacher && (room.dbId || room.id === ROOM_1848.id || room.generated);
+    return <Player key={room.id} room={room} onExit={() => nav('/szabaduloszoba')}
+      onEdit={editable ? () => {
+        if (room.dbId) nav(`/szabaduloszoba/${room.dbId}/szerkeszt`);
+        else { sessionStorage.setItem(GEN_KEY, JSON.stringify({ ...room, id: 'gen' })); nav('/szabaduloszoba/uj-masolat/szerkeszt'); }
+      } : null} />;
+  }
+  if (id) return <div className="container page"><p className="muted">Betöltés…</p></div>;
+
+  const list = [ROOM_1848, ...rooms];
+  return (
+    <div className="container page sz-list-page">
+      <h1>🔐 Szabadulószoba</h1>
+      <p className="lead">Történelmi szabadulószobák: fedezd fel a szobát, kattints a tárgyakra, oldd meg az öt bizonyíték feladatát, nyisd ki a ládát, és juss ki az időkorláton belül! Egyedül, csapatban (1–5 fő) vagy az egész osztállyal kivetítve is játszható.</p>
+      <div className="sz-cards">
+        {list.map((r) => (
+          <div key={r.id} className="sz-card">
+            <div className="sz-card-img" style={{ backgroundImage: `url(${String(r.bg).includes('/szobak/') || String(r.bg).startsWith('szobak/') ? r.bg.replace('.jpg', '-kicsi.jpg') : r.bg})` }} />
+            <div className="sz-card-body">
+              <small>{r.place || r.era}</small>
+              <h3>{r.title}{isTeacher && r.dbId && !r.published ? ' · 📝 piszkozat' : ''}</h3>
+              <p>{String(r.intro || '').slice(0, 150)}…</p>
+              <div className="row gap wrap">
+                <button type="button" className="btn btn-primary btn-sm" onClick={() => nav(`/szabaduloszoba/${r.id}`)}>🔓 Belépés</button>
+                {isTeacher && r.dbId && <button type="button" className="btn btn-sm" onClick={() => nav(`/szabaduloszoba/${r.id}/szerkeszt`)}>✏️ Szerkesztés</button>}
+                {isTeacher && !r.dbId && <button type="button" className="btn btn-sm" onClick={() => { sessionStorage.setItem(GEN_KEY, JSON.stringify(r)); nav('/szabaduloszoba/uj-masolat/szerkeszt'); }}>📄 Másolat szerkesztése</button>}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="panel mt">
+        <h2>⚡ Gyors szabadulószoba a tananyagból</h2>
+        <p className="small muted">A választott korszak és témák fogalmaiból, évszámaiból, személyeiből és helyszíneiből a gép összeállít egy szobát a szabványos hét tárggyal (időrend, térkép, forrás, összefüggések, hamis állítások, láda, ajtó).</p>
+        {scope.ui}
+        <button type="button" className="btn btn-primary mt" disabled={scope.loading} onClick={quick}>🎲 Szoba összeállítása és indítás</button>
+      </div>
+      {isTeacher && (
+        <div className="panel mt">
+          <h2>✏️ Tanári szerkesztő</h2>
+          <p className="small">Új szobát készíthetsz: háttérkép (történelmi szobakép vagy saját feltöltés), kattintható tárgyak kijelölése egérrel, történet, feladatok, megoldások, háromfokozatú segítségek és feloldási feltételek. A feladatokat a KorTér feladatbankjából is betöltheted. A közzétett szobákat a diákok is látják.</p>
+          <button type="button" className="btn btn-primary" onClick={() => nav('/szabaduloszoba/uj/szerkeszt')}>+ Új szabadulószoba</button>
+        </div>
+      )}
+    </div>
+  );
+}
