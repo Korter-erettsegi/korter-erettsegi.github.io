@@ -73,6 +73,8 @@ export default function Cornell({ ch, meta, secs, title, storeKey }) {
   const [hide, setHide] = useState(false); // felidézés: a jobb oszlop takarása
   const [show, setShow] = useState({}); // takarásnál egyenként felfedett sorok
   const [mode, setMode] = useState('teljes'); // teljes | rovid (füzetbe)
+  const [fz, setFz] = useState(() => { try { return Number(localStorage.getItem('kortar-cornell-zoom')) || 1; } catch { return 1; } });
+  const setZoom = (f) => { const v = Math.round(Math.min(2.2, Math.max(0.8, f)) * 10) / 10; setFz(v); try { localStorage.setItem('kortar-cornell-zoom', String(v)); } catch { /* nincs */ } };
   const data = mine || base;
   useEffect(() => { setShow({}); }, [hide]);
 
@@ -110,6 +112,11 @@ export default function Cornell({ ch, meta, secs, title, storeKey }) {
         <button className="btn btn-sm" onClick={() => setEdit((e) => !e)}>{edit ? '✅ Kész' : '✏️ Átírom'}</button>
         <button className="btn btn-sm" onClick={() => { document.body.classList.add('printing-cornell'); setTimeout(() => { window.print(); document.body.classList.remove('printing-cornell'); }, 50); }}>🖨️ Nyomtatás</button>
         <button className="btn btn-sm" onClick={copy}>📋 Másolás</button>
+        <span className="cn-zoom" role="group" aria-label="Betűméret">
+          <button className="btn btn-sm" onClick={() => setZoom(fz - 0.1)} aria-label="Kisebb betű" disabled={fz <= 0.8}>A−</button>
+          <span className="small">{Math.round(fz * 100)}%</span>
+          <button className="btn btn-sm" onClick={() => setZoom(fz + 0.1)} aria-label="Nagyobb betű" disabled={fz >= 2.2}>A＋</button>
+        </span>
         {mine && <button className="btn btn-sm" onClick={reset}>↺ Eredeti</button>}
       </div>
       <p className="small muted no-print">
@@ -118,7 +125,7 @@ export default function Cornell({ ch, meta, secs, title, storeKey }) {
       </p>
       <div className="cornell-print">
       <Timeline periods={periodsOf(ch, meta)} />
-      <div className="cornell">
+      <div className="cornell" style={fz !== 1 ? { fontSize: `${fz}em` } : undefined}>
         <div className="cornell-head"><b>{title}</b><span>Név: ………………… · Dátum: ………………</span></div>
         <div className="cornell-colhead"><span>Kulcsszavak, kérdések</span><span>Jegyzet</span></div>
         {data.rows.map((r, i) => (

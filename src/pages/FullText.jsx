@@ -1,4 +1,5 @@
 // „📖 Teljes tananyag”: a fejezet szövege pontosan a PDF-ből, rendszerezve (címek, bekezdések, mondatonként pontokba szedve).
+import PageZoom from '../PageZoom.jsx';
 import { useState } from 'react';
 import { hiYears, sentences, markup } from '../pdfText.js';
 import { mdToHtml } from '../ai.js';
@@ -7,13 +8,14 @@ import PdfPages from '../PdfPages.jsx';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 export default function FullText({ secs, from, images, body, loading, error, pdfUrl, pageImgs }) {
+  const [zoomAt, setZoomAt] = useState(null);
   const [view, setView] = useState('pontok'); // pontok | szoveg | pdf
   if (loading) return <div className="study-loading"><span className="spinner" /> A PDF szövegének kinyerése és rendszerezése…</div>;
   if (error) return <p className="error">{error}</p>;
   if (!secs?.length && images?.length) return (
     <div className="fulltext">
       <p className="small muted">Ez a tananyag <b>illusztrált tanulólap</b> (kép), nem szöveges PDF. A teljes lap itt látható; a Vázlat, a Cornell-jegyzet és a többi fül a Mentor feldolgozását mutatja.</p>
-      {images.map((im) => <a key={im.url} href={im.url} target="_blank" rel="noreferrer"><img src={im.url} alt={im.name} style={{ width: '100%', height: 'auto', borderRadius: 8, display: 'block', margin: '8px 0' }} /></a>)}
+      <div className="zoomable">{images.map((im) => <img key={im.url} src={im.url} alt={im.name} style={{ width: '100%', height: 'auto', borderRadius: 8, display: 'block', margin: '8px 0', cursor: 'zoom-in' }} />)}</div>
     </div>
   );
   if (!secs?.length && body) return <div className="fulltext"><p className="small muted">A fejezet <b>teljes szövege</b>, ahogy a tananyagba fel lett töltve.</p><div dangerouslySetInnerHTML={{ __html: mdToHtml(body) }} /></div>;
@@ -28,7 +30,7 @@ export default function FullText({ secs, from, images, body, loading, error, pdf
           {(pdfUrl || pageImgs?.length) && <button className={view === 'pdf' ? 'on' : ''} onClick={() => setView('pdf')}>📄 {pageImgs?.length ? 'Tankönyvi oldalak' : 'Tankönyvi PDF'}</button>}
         </div>
       </div>
-      {view === 'pdf' && pageImgs?.length ? <div className="pdfp-pages">{pageImgs.map((u, k) => <img key={u} className="pdfp-page" src={new URL(u, document.baseURI).href} alt={`${k + 1}. oldal`} loading="lazy" style={{ width: '100%', maxWidth: 1000 }} />)}</div> : view === 'pdf' && pdfUrl ? <PdfPages url={pdfUrl} /> : secs.map((s, k) => (
+      {view === 'pdf' && pageImgs?.length ? <div className="pdfp-pages"><p className="small muted no-print" style={{ margin: 0 }}>🔍 Koppints egy oldalra a nagyításhoz – nagyítva húzással mozgathatod.</p>{pageImgs.map((u, k) => <img key={u} className="pdfp-page pz-open" src={new URL(u, document.baseURI).href} alt={`${k + 1}. oldal`} loading="lazy" style={{ width: '100%', maxWidth: 1000 }} onClick={() => setZoomAt(k)} />)}{zoomAt != null && <PageZoom srcs={pageImgs.map((u) => new URL(u, document.baseURI).href)} start={zoomAt} onClose={() => setZoomAt(null)} />}</div> : view === 'pdf' && pdfUrl ? <PdfPages url={pdfUrl} /> : secs.map((s, k) => (
         <section key={k} className={`ft-sec lvl${s.level || 2}`}>
           {s.h && <h3>{s.h}</h3>}
           {view === 'pontok' ? (

@@ -1,5 +1,6 @@
 // A Történelmi atlasz (OH-TOR912ATL) térképei az alfejezetnél: oldalanként egy kép, rajta a térképek betűjelei és címei.
 import { useState } from 'react';
+import PageZoom from './PageZoom.jsx';
 
 const abs = (src) => new URL(src, document.baseURI).href;
 
@@ -21,15 +22,7 @@ export default function AtlasMaps({ maps }) {
         ))}
       </div>
       <p className="small muted">{maps[0].src.includes('atlasz/alt-') ? 'Forrás: Képes történelmi atlasz általános iskolásoknak (NAT 2020), Oktatási Hivatal. A jel a térkép oldalszáma és betűjele az atlaszban.' : maps[0].src.includes('oh-kozep') ? 'Forrás: Földrajzi atlasz középiskolásoknak, Oktatási Hivatal. Az oldalszám az atlasz oldala.' : 'Forrás: Történelmi atlasz középiskolásoknak (OH-TOR912ATL), Oktatási Hivatal. A betűjel a térkép jele az atlasz oldalán.'}</p>
-      {open && (
-        <div className="atlas-view" role="dialog" aria-modal="true" onClick={() => setOpen(null)}>
-          <div className="atlas-view-bar" onClick={(e) => e.stopPropagation()}>
-            <span>{open.items.map((m) => `${m.ref}: ${m.title}`).join(' · ')}</span>
-            <span><a href={abs(open.src)} target="_blank" rel="noreferrer">Megnyitás új lapon</a> <button type="button" className="btn btn-sm" onClick={() => setOpen(null)}>✕ Bezárás</button></span>
-          </div>
-          <img src={abs(open.src)} alt="" onClick={(e) => e.stopPropagation()} className={open.items[0].rot ? 'rot90' : ''} />
-        </div>
-      )}
+      {open && <PageZoom srcs={[abs(open.src)]} rots={[open.items[0].rot || 0]} captions={[open.items.map((m) => `${m.ref}: ${m.title}`).join(' · ')]} onClose={() => setOpen(null)} />}
     </section>
   );
 }
