@@ -6,6 +6,7 @@ import { ContentZoom } from '../PageZoom.jsx';
 import { toast } from '../hero.jsx';
 import { sentences } from '../pdfText.js';
 import { Timeline, periodsOf, mindmapOf } from './NoteVisuals.jsx';
+import { artFor } from '../cornellArt.js';
 import MindMap from './MindMap.jsx';
 
 const strip = (s) => String(s || '').replace(/\*\*|__|`/g, '').replace(/\s+/g, ' ').trim();
@@ -118,7 +119,8 @@ const shrinkImage = (file) => new Promise((ok, bad) => {
 const keyWords = (t) => [...new Set(String(t).toLowerCase().split(/[^a-záéíóöőúüű0-9]+/).filter((w) => w.length >= 5 || /^\d{3,4}$/.test(w)).map((w) => w.slice(0, 6)))];
 const overlap = (ans, note) => { const K = keyWords(note); if (!K.length) return 0; const A = new Set(keyWords(ans)); return Math.round((K.filter((k) => A.has(k)).length / K.length) * 100); };
 
-export default function Cornell({ ch, meta, secs, title, storeKey }) {
+export default function Cornell({ ch, meta, secs, title, storeKey, subject }) {
+  const art = useMemo(() => artFor({ title, ch, meta, subject }), [title, ch, meta, subject]);
   const base = useMemo(() => buildCornell(ch, meta, secs), [ch, meta, secs]);
   const key = `kortar-cornell2:${storeKey}`;
   const srKey = `kortar-cornell-sr:${storeKey}`;
@@ -312,10 +314,16 @@ export default function Cornell({ ch, meta, secs, title, storeKey }) {
           );
         })}
         {edit && !only && <button type="button" className="cn2-add no-print" onClick={addRow}>＋ Új kérdés</button>}
-        <div className="cornell-sum cn2-sum">
-          <b>📜 Összefoglalás saját szavaimmal</b>
-          <textarea className="cn2-in cn2-own" rows={3} placeholder="Mi volt a három legfontosabb gondolat?" value={data.mySum || ''} onChange={(e) => save({ ...data, mySum: e.target.value })} />
-          <details className="cn2-model"><summary>Minta-összefoglalás</summary>{edit ? <textarea className="cn2-in" value={data.summary} onChange={(e) => save({ ...data, summary: e.target.value })} rows={3} /> : <p>{data.summary}</p>}</details>
+        <div className={`cornell-sum cn2-sum${art ? ' has-art' : ''}`}>
+          <div className="cn2-sumbody">
+            <b>📜 Összefoglalás</b>
+            <p key={`${storeKey}:${edit}`} className={`cn2-sumtxt${edit ? ' editable' : ''}`} contentEditable={edit} suppressContentEditableWarning spellCheck={edit} title={edit ? 'Ide kattintva átírhatod' : undefined} onBlur={(e) => { const t = e.currentTarget.innerText.trim(); if (edit && t !== (data.summary || '').trim()) save({ ...data, summary: t }); }}>{data.summary}</p>
+            <details className="cn2-model" open={!!data.mySum}>
+              <summary>✍️ Saját szavaimmal is összefoglalom</summary>
+              <textarea className="cn2-in cn2-own" rows={3} placeholder="Mi volt a három legfontosabb gondolat?" value={data.mySum || ''} onChange={(e) => save({ ...data, mySum: e.target.value })} />
+            </details>
+          </div>
+          {art && <img className="cn2-art" src={art.src} alt="" title={art.alt} aria-hidden="true" loading="lazy" draggable="false" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
         </div>
       </div>
       <MindMap map={mindmapOf(ch, meta)} storeKey={storeKey} />

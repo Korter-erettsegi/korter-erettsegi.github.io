@@ -653,7 +653,7 @@ export function StudyChapter() {
               </div>
             )}
             {ch && tab === 'forrasok' && meta && <TopicSources from={meta.from} to={meta.to} scope={meta.scope} title={meta.title} />}
-            {ch && tab === 'cornell' && <Cornell ch={ch} meta={meta} secs={full.secs} title={ch.title} storeKey={`${mid}:${key}`} />}
+            {ch && tab === 'cornell' && <Cornell ch={ch} meta={meta} secs={full.secs} title={ch.title} storeKey={`${mid}:${key}`} subject={mat?.subject} />}
             {ch && tab === 'kerdezz' && <Ask ctx={ctxText} title={ch.title} />}
             {ch && tab === 'video' && (
               <div>
