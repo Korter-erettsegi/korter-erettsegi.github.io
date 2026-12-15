@@ -163,7 +163,7 @@ function Header() {
           <nav className={open ? 'nav open' : 'nav'}>
             <div className="nav-row nav-doors">
               {DOORS.map(([to, ic, label]) => (
-                <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive || (to !== '/' && doorOf(loc.pathname) === to) ? 'active' : '')}>{ic} {label}</NavLink>
+                <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `door-${to.replace('/', '') || 'home'}${isActive || (to !== '/' && doorOf(loc.pathname) === to) ? ' active' : ''}`}>{ic} {label}</NavLink>
               ))}
               {isTeacher && <NavLink to="/tanar/eredmenyek" className="nav-teacher" title="Diákok eredményei">📊<span className="nt-l"> Eredmények</span></NavLink>}
               {isTeacher && <NavLink to="/tanar/osztalyok" className="nav-teacher" title="Osztályok és láthatóság">🏫<span className="nt-l"> Osztályok</span></NavLink>}

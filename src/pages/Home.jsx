@@ -5,24 +5,25 @@ import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import Room from '../Room.jsx';
 import Kereso from '../Kereso.jsx';
-import { DOORS } from './Hub.jsx';
 
-// a belépés utáni első képernyő teteje: kereső, „Folytasd”, a három főajtó
+// a belépés utáni első képernyő teteje: kérdés + kereső egy sorban, alatta „Itt tartottál” sáv a folytatáshoz
 function StartPanel({ name }) {
   let last = null;
   try { last = JSON.parse(localStorage.getItem('kortar-folytasd') || 'null'); } catch { /* nincs */ }
   return (
     <section className="start-panel">
-      {name && <h1 className="start-hi">Szia, {name}! 👋</h1>}
-      <Kereso />
-      {last?.to && (
-        <Link to={last.to} className="start-continue">
-          <span>▶</span><span><small>Folytasd, ahol abbahagytad</small><b>{last.title}</b></span>
-        </Link>
-      )}
-      <div className="start-doors">
-        {DOORS.slice(1).map(([to, ic, label]) => <Link key={to} to={to} className="start-door"><span>{ic}</span><b>{label}</b></Link>)}
+      <div className="start-row">
+        <div>{name && <p className="start-hi">Szia, {name}! 👋</p>}<h1 className="start-q">Mit szeretnél ma csinálni?</h1></div>
+        <Kereso compact />
       </div>
+      {last?.to && (
+        <div className="start-continue">
+          <svg viewBox="0 0 48 32" width="44" height="30" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M24 7c-5-4-13-4-20-2v22c7-2 15-2 20 2 5-4 13-4 20-2V5c-7-2-15-2-20 2zM24 7v22" /></svg>
+          <span className="start-sep" />
+          <span className="start-where">Itt tartottál · <b>{last.title}</b></span>
+          <Link to={last.to} className="start-go">Folytatás →</Link>
+        </div>
+      )}
     </section>
   );
 }

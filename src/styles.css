@@ -2764,3 +2764,50 @@ mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; bor
 .ca-ev { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 3px; max-height: 360px; overflow: auto; }
 .ca-ev li { display: grid; grid-template-columns: 120px 26px 1fr; gap: 6px; font-size: .92rem; padding: 3px 0; border-bottom: 1px dashed var(--border); }
 .ca-ev time { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ===== Belépés utáni kezdőlap (új elrendezés) ===== */
+.start-panel { max-width: none; margin: 0 0 16px; }
+.start-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 28px; flex-wrap: wrap; margin-bottom: 14px; }
+.start-hi { margin: 0 0 2px; color: var(--muted); font-size: 1rem; }
+.start-q { margin: 0; font: 700 clamp(1.6rem, 3.2vw, 2.6rem)/1.1 var(--serif, Georgia, serif); border-bottom: 2px solid color-mix(in srgb, #c9a04a 55%, transparent); padding-bottom: 4px; }
+.start-row .kereso { flex: 1 1 360px; max-width: 640px; margin: 0; min-width: min(100%, 300px); }
+@media (min-width: 900px) { .start-row { flex-wrap: nowrap; align-items: center; } }
+.start-row .kereso input { border: 1px solid var(--border); border-radius: 999px; padding: 11px 20px; }
+.start-continue { display: flex; align-items: center; gap: 16px; padding: 10px 12px 10px 24px; border-radius: 14px; background: color-mix(in srgb, var(--card, #fff) 70%, #9fb59b 30%); color: var(--fg); margin-bottom: 18px; }
+.start-continue svg { color: #2d4a52; flex: none; }
+.start-sep { width: 1px; align-self: stretch; background: color-mix(in srgb, var(--fg) 25%, transparent); }
+.start-where { flex: 1; min-width: 0; font-size: 1.05rem; } .start-where b { font: 700 1.3rem var(--serif, Georgia, serif); color: #173f37; }
+[data-theme='dark'] .start-where b { color: #d9efe6; } [data-theme='dark'] .start-continue svg { color: #cfe3dc; }
+.start-go { flex: none; background: #0f4a3d; color: #fff; text-decoration: none; padding: 10px 22px; border-radius: 10px; font-weight: 700; font-size: 1.1rem; }
+.start-go:hover { background: #0c3a30; }
+@media (max-width: 640px) { .start-continue { flex-wrap: wrap; padding: 10px 12px; } .start-sep { display: none; } .start-go { width: 100%; text-align: center; } }
+/* a szoba fejléce: sötétzöld sáv, sorozatos fülek aláhúzással */
+.escape { background: #0f3b30; padding: 0; overflow: hidden; }
+.escape .esc-head { padding: 14px clamp(14px, 3vw, 40px) 0; align-items: flex-end; }
+.escape .esc-title { font: 700 clamp(1.2rem, 2.3vw, 1.9rem)/1.15 var(--serif, Georgia, serif); font-variant: normal; letter-spacing: 0; color: #fbf3df; }
+.escape .esc-sub { font-size: 1rem; color: #cfd8cc; margin: 2px 0 12px; }
+.esc-tabs { display: flex; flex-wrap: wrap; gap: 4px clamp(10px, 2.6vw, 40px); }
+.esc-tabs button { background: none; border: 0; border-bottom: 3px solid transparent; color: #f3ead2; font: 500 1.08rem system-ui, sans-serif; padding: 8px 2px 12px; cursor: pointer; }
+.esc-tabs button:hover { color: #fff; border-bottom-color: rgb(232 190 110 / .5); }
+.esc-tabs button.on { border-bottom-color: #e2b65f; color: #fff; }
+.escape .esc-stage { border: 0; border-radius: 0 0 18px 18px; }
+.escape > :not(.esc-head):not(.esc-stage):not(.room-stage) { margin-left: 12px; margin-right: 12px; }
+/* főajtók a fejlécben: színes, lekerekített gombok */
+.nav-doors a.door-tanulok { background: #dfe8d8; color: #1f3a2e !important; }
+.nav-doors a.door-gyakorlok { background: #f6e3cc; color: #5a3410 !important; }
+.nav-doors a.door-jatek { background: #dbe4f6; color: #1f2f5a !important; }
+.nav-doors a.door-tanulok.active { background: #2f5d46; color: #fff !important; }
+.nav-doors a.door-gyakorlok.active { background: #b0682a; color: #fff !important; }
+.nav-doors a.door-jatek.active { background: #34508f; color: #fff !important; }
+.nav-doors a.door-home { background: none; border-radius: 0 !important; border-bottom: 2px solid transparent; }
+.nav-doors a.door-home.active { background: none; color: var(--fg) !important; border-bottom-color: #c9a04a; }
+[data-theme='dark'] .nav-doors a.door-tanulok:not(.active) { background: #23392f; color: #dfeee5 !important; }
+[data-theme='dark'] .nav-doors a.door-gyakorlok:not(.active) { background: #3d2c1b; color: #f3dfc6 !important; }
+[data-theme='dark'] .nav-doors a.door-jatek:not(.active) { background: #222f4a; color: #dbe4f6 !important; }
+.nav-doors { gap: 8px !important; }
+@media (max-width: 640px) {
+  .esc-tabs { flex-wrap: nowrap; overflow-x: auto; gap: 16px; scrollbar-width: none; } .esc-tabs::-webkit-scrollbar { display: none; }
+  .esc-tabs button { font-size: .95rem; padding: 6px 0 9px; white-space: nowrap; }
+  .escape .esc-sub { margin-bottom: 6px; font-size: .88rem; }
+  .start-where b { font-size: 1.1rem; }
+}

@@ -25,13 +25,14 @@ export default function Room({ greeting }) {
   const [picker, setPicker] = useState(false);
   useEffect(() => {
     let off = false;
+    if (who === 'x') return undefined; // még töltődik a bejelentkezés: ne nyissunk szobaválasztót feleslegesen
     const local = load(`kortar-room:${who}`, '');
-    if (local) { setEraKey(local); if (load('kortar-room-era2', '') !== local) { save('kortar-room-era2', local); window.dispatchEvent(new Event('kortar-room-change')); } return undefined; } // ezen az eszközön már választott
+    if (local) { setEraKey(local); setPicker(false); if (load('kortar-room-era2', '') !== local) { save('kortar-room-era2', local); window.dispatchEvent(new Event('kortar-room-change')); } return undefined; } // ezen az eszközön már választott
     (async () => {
       let era = null;
       try { const { data } = await supabase.rpc('room_get', { p_token: isTeacher ? null : (student?.token || null) }); era = data; } catch { /* nincs net */ }
       if (off) return;
-      if (era && ROOM_ERAS.some((e) => e.key === era)) { setEraKey(era); save(`kortar-room:${who}`, era); save('kortar-room-era2', era); window.dispatchEvent(new Event('kortar-room-change')); }
+      if (era && ROOM_ERAS.some((e) => e.key === era)) { setEraKey(era); setPicker(false); save(`kortar-room:${who}`, era); save('kortar-room-era2', era); window.dispatchEvent(new Event('kortar-room-change')); }
       else setPicker(true); // még sosem választott: első belépés
     })();
     return () => { off = true; };
@@ -86,14 +87,14 @@ export default function Room({ greeting }) {
       <div className="esc-head">
         <div>
           <div className="esc-title">{greeting ? `${greeting} · ` : ''}{era.place}</div>
-          <div className="esc-sub">{era.icon} {era.short} · {era.years}</div>
+          <div className="esc-sub">{era.short} · {era.years}</div>
         </div>
-        <div className="esc-tools">
-          <button className={`esc-btn${tab === 'szoba' ? ' on' : ''}`} onClick={() => setTab('szoba')}>🖼️ Szoba</button>
-          <button className={`esc-btn${tab === 'info' ? ' on' : ''}`} onClick={() => setTab('info')}>ℹ️ A korszakról</button>
-          {tab === 'szoba' && sit && <button className={`esc-btn${zoom ? ' on' : ''}`} onClick={() => setView(zoom ? 'szoba' : 'asztal')}>{zoom ? '⬅ Felállok' : '🪑 Leülök az asztalhoz'}</button>}
-          <button className="esc-btn" onClick={() => setPicker(true)}>🔄 Szobaváltás</button>
-        </div>
+        <nav className="esc-tabs" aria-label="Szoba">
+          <button type="button" className={tab === 'szoba' && !zoom ? 'on' : ''} onClick={() => { setTab('szoba'); setView('szoba'); }}>Szoba</button>
+          <button type="button" className={tab === 'info' ? 'on' : ''} onClick={() => setTab('info')}>A korszakról</button>
+          {sit && <button type="button" className={tab === 'szoba' && zoom ? 'on' : ''} onClick={() => { setTab('szoba'); setView(zoom ? 'szoba' : 'asztal'); }}>Asztal</button>}
+          <button type="button" onClick={() => setPicker(true)}>Szobaváltás</button>
+        </nav>
       </div>
 
       {tab === 'info' ? (
