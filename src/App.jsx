@@ -25,6 +25,7 @@ const Idoutazo = lazy(() => import('./pages/Idoutazo.jsx'));
 const KiVagyokEn = lazy(() => import('./pages/KiVagyokEn.jsx'));
 const Vetelkedo = lazy(() => import('./pages/Vetelkedo.jsx'));
 const Tarsas = lazy(() => import('./pages/Tarsas.jsx'));
+const Szabaduloszoba = lazy(() => import('./pages/Szabaduloszoba.jsx'));
 const Foldgomb = lazy(() => import('./pages/Foldgomb.jsx'));
 const FoldTortenet = lazy(() => import('./pages/FoldTortenet.jsx'));
 const Modellek = lazy(() => import('./pages/Modellek.jsx'));
@@ -319,6 +320,9 @@ function AppRoutes() {
       <Route path="/kivagyoken" element={<KiVagyokEn />} />
       <Route path="/vetelkedo" element={<Vetelkedo />} />
       <Route path="/tarsas" element={<Tarsas />} />
+      <Route path="/szabaduloszoba" element={<Szabaduloszoba />} />
+      <Route path="/szabaduloszoba/:id" element={<Szabaduloszoba />} />
+      <Route path="/szabaduloszoba/:id/:mode" element={<Szabaduloszoba />} />
       <Route path="/foldgomb" element={<Foldgomb />} />
       <Route path="/foldtortenet" element={<FoldTortenet />} />
       <Route path="/modellek" element={<Modellek />} />

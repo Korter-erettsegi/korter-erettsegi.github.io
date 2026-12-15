@@ -33,6 +33,7 @@ export const FEATURES = [
   ['jatek', '/kivagyoken', '🎭', 'Álarc mögött', 'Fejtsd meg a személyt, helyet vagy fogalmat minél kevesebb nyomból!'],
   ['jatek', '/vetelkedo', '📺', 'Kvízcsata', 'Válasszatok kategóriát és tétet a kvízfalon!'],
   ['jatek', '/tarsas', '🎲', 'Idővándor', 'Dobj, válassz útvonalat, és gyűjtsd össze a hat ereklyét!'],
+  ['jatek', '/szabaduloszoba', '🔐', 'Szabadulószoba', 'Fedezd fel a szobát, gyűjtsd össze az öt bizonyítékot, és juss ki időben!'],
 ];
 
 // a Játéktér kártyái: [sorszám, régi név, típus, szín] útvonal szerint (ikon: /jatek-ikon/{sorszám}.webp)
@@ -46,6 +47,7 @@ export const GAMES = {
   '/kivagyoken': [7, 'Ki vagyok én?', 'Nyomozás', '#ca83ff'],
   '/vetelkedo': [8, 'Tudásfal – vetélkedő', 'Csapatjáték', '#ff6754'],
   '/tarsas': [9, 'Időút társasjáték', 'Társasjáték', '#13ddca'],
+  '/szabaduloszoba': [10, '', 'Nyomozás', '#e3a43a'],
 };
 
 export const DOORS = [
@@ -82,7 +84,7 @@ function GameGrid({ list }) {
                 <small>{String(num).padStart(2, '0')} / {type}</small>
                 <span className="jt-t">{title}</span>
                 <span className="jt-d">{desc}</span>
-                {old && <span className="jt-old">Korábban · {oldName}</span>}
+                {old && oldName && <span className="jt-old">Korábban · {oldName}</span>}
               </span>
             </Link>
           );
