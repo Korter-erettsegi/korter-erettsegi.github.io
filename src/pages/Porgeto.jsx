@@ -71,7 +71,7 @@ export default function Porgeto() {
 
   return (
     <div className="container page">
-      <h1>Pörgető</h1>
+      <h1>🎡 Korpörgető</h1>
       <p className="lead">
         Pörgesd meg a kereket, és válaszolj a kidobott évszámra, fogalomra, személyre vagy topográfiai névre!
         Minden jó válasszal előrébb futsz, a gyors válasz több pontot ér, és a hősöd aranyat kap.

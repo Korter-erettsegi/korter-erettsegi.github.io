@@ -55,7 +55,7 @@ export default function Vetelkedo() {
   if (game) return <Play game={game} setGame={setGame} onRestart={start} />;
   return (
     <div className="container page">
-      <h1>📺 Tudásfal – tévés vetélkedő</h1>
+      <h1>📺 Kvízcsata</h1>
       <p className="lead">Mint a tévében: a csapatok felváltva választanak egy mezőt a falon (kategória és pontérték). A nagyobb érték nehezebb kérdést rejt. Ha a csapat rosszul válaszol, a következő csapat fél pontért „lecsaphat” a kérdésre. Valahol egy <b>dupla</b> mező is lapul! Kivetítve, teljes képernyőn az igazi.</p>
       <div className="panel">
         {scope.ui}

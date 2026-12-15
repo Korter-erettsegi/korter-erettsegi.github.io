@@ -28,7 +28,7 @@ export default function Idoutazo() {
   if (game) return <Play game={game} setGame={setGame} onRestart={start} title={scope.title} best={best} />;
   return (
     <div className="container page">
-      <h1>⏳ Időutazó</h1>
+      <h1>⏳ Időzavar</h1>
       <p className="lead">Eseménykártyákat kapsz évszám nélkül. Illeszd mindegyiket a saját idővonaladon a jó helyre – a korábbi események fölé, a későbbiek alá! Minden jó lerakás után felfordul az évszám. Három életed van, és minél több kártya kerül az idővonalra, annál szűkebbek a rések.</p>
       <div className="panel">
         {scope.ui}

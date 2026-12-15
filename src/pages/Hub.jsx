@@ -1,5 +1,6 @@
 // A négy főajtó (Kezdőlap · Tanulok · Gyakorlok · Játék) gyűjtőoldalai: nagy, egyértelmű kártyák
 // rövid leírással, hogy a diák mindig tudja, hová kattintson.
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../App.jsx';
 import { useFeatures } from '../features.js';
@@ -23,16 +24,29 @@ export const FEATURES = [
   ['gyakorlok', '/topografia', '🗺️', 'Topográfia (földrajz)', 'Térképes gyakorlás földrajzból.', 'foldrajz'],
   ['gyakorlok', '/feladatok', '🧩', 'Feladatok, kvízek', 'A tanár által kiadott feladatok és kvízek.'],
   ['gyakorlok', '/esszemuhely', '🖋️', 'Esszéműhely', 'Esszék, kifejtős feladatok szempontokkal.', 'tortenelem'],
-  ['jatek', '/hos', '🦸', 'Hősöm', 'A saját hősöd – tanulással fejlődik.'],
-  ['jatek', '/toronyostrom', '🏰', 'Toronyostrom', 'Kérdésről kérdésre egyre feljebb.'],
-  ['jatek', '/birodalom', '👑', 'Birodalom', 'Építsd a birodalmad a megszerzett tudással.'],
-  ['jatek', '/arena', '⚔️', 'Térkép-aréna', 'Térképes párbaj osztálytársakkal.'],
-  ['jatek', '/porgeto', '🎡', 'Pörgető', 'Szerencsekerék gyors kérdésekkel.'],
-  ['jatek', '/idoutazo', '⏳', 'Időutazó', 'Illeszd az eseményeket a jó helyre az idővonaladon!', 'tortenelem', null, true],
-  ['jatek', '/kivagyoken', '🎭', 'Ki vagyok én?', 'Találd ki a személyt, fogalmat, helyet minél kevesebb tippből!', null, null, true],
-  ['jatek', '/vetelkedo', '📺', 'Tudásfal – vetélkedő', 'Tévés vetélkedő csapatoknak, kivetítve az órán.'],
-  ['jatek', '/tarsas', '🎲', 'Időút társasjáték', 'Dobókocka, kérdésmezők, Időkapu, Párbaj – 2–4 játékos.'],
+  ['jatek', '/hos', '🦸', 'KorHős', 'Minden jó válasszal aranyat és tapasztalatot kap a hősöd – szintlépéskor új képességet szerzel.'],
+  ['jatek', '/toronyostrom', '🏰', 'Toronyroham', 'Jó válasz, új emelet. Felérsz a zászlóig?'],
+  ['jatek', '/birodalom', '👑', 'Trónra fel!', 'Építs várat a megszerzett aranyból, és szerezz új tartományokat!'],
+  ['jatek', '/arena', '⚔️', 'TérHarc', 'Foglald el a Kárpát-medencét! Jó válasszal tiéd a térkép mezője.'],
+  ['jatek', '/porgeto', '🎡', 'Korpörgető', 'Pörgesd meg a kereket! Fogalom, évszám, személy vagy helyszín jön?'],
+  ['jatek', '/idoutazo', '⏳', 'Időzavar', 'Összekeveredtek az események. Rakj rendet az idővonalon!', 'tortenelem'],
+  ['jatek', '/kivagyoken', '🎭', 'Álarc mögött', 'Fejtsd meg a személyt, helyet vagy fogalmat minél kevesebb nyomból!'],
+  ['jatek', '/vetelkedo', '📺', 'Kvízcsata', 'Válasszatok kategóriát és tétet a kvízfalon!'],
+  ['jatek', '/tarsas', '🎲', 'Idővándor', 'Dobj, válassz útvonalat, és gyűjtsd össze a hat ereklyét!'],
 ];
+
+// a Játéktér kártyái: [sorszám, régi név, típus, szín] útvonal szerint (ikon: /jatek-ikon/{sorszám}.webp)
+export const GAMES = {
+  '/hos': [1, 'Hősöm', 'Karakter', '#11e5cb'],
+  '/toronyostrom': [2, 'Toronyostrom', 'Kihívás', '#b480ff'],
+  '/birodalom': [3, 'Birodalom', 'Stratégia', '#ffc338'],
+  '/arena': [4, 'Térkép-aréna', 'Párbaj', '#ff8154'],
+  '/porgeto': [5, 'Pörgető', 'Villámkvíz', '#ffc338'],
+  '/idoutazo': [6, 'Időutazó', 'Időrend', '#1ce3ec'],
+  '/kivagyoken': [7, 'Ki vagyok én?', 'Nyomozás', '#ca83ff'],
+  '/vetelkedo': [8, 'Tudásfal – vetélkedő', 'Csapatjáték', '#ff6754'],
+  '/tarsas': [9, 'Időút társasjáték', 'Társasjáték', '#13ddca'],
+};
 
 export const DOORS = [
   ['/', '🏠', 'Kezdőlap'],
@@ -46,6 +60,37 @@ export function useVisibleFeatures() {
   const ok = useAllowed();
   const [subj] = useSubject();
   return FEATURES.filter(([, , , , , s, f]) => (!f || has(f)) && (!s || (ok.includes(s) && s === subj)));
+}
+
+// Játéktér: illusztrált kártyák sorszámmal, típussal; a régi nevek kérésre látszanak
+function GameGrid({ list }) {
+  const [old, setOld] = useState(() => { try { return localStorage.getItem('kortar-regi-nevek') === '1'; } catch { return false; } });
+  const tog = () => setOld((o) => { try { localStorage.setItem('kortar-regi-nevek', o ? '0' : '1'); } catch { /* nincs */ } return !o; });
+  return (
+    <>
+      <div className="row space center-v wrap gap jt-bar">
+        <h2 className="jt-h">Játéktér <em>/</em> Válassz kihívást!</h2>
+        <button type="button" className="btn btn-sm" onClick={tog}>{old ? 'Régi nevek elrejtése' : 'Régi nevek mutatása'}</button>
+      </div>
+      <div className="jt-grid">
+        {list.map(([, to, , title, desc]) => {
+          const [num, oldName, type, color] = GAMES[to] || [0, '', 'Játék', '#13ddca'];
+          return (
+            <Link key={to} to={to} className="jt-card" style={{ '--c': color }}>
+              {num ? <img className="jt-ic" src={`jatek-ikon/${num}.webp`} alt="" loading="lazy" /> : null}
+              <span className="jt-body">
+                <small>{String(num).padStart(2, '0')} / {type}</small>
+                <span className="jt-t">{title}</span>
+                <span className="jt-d">{desc}</span>
+                {old && <span className="jt-old">Korábban · {oldName}</span>}
+              </span>
+            </Link>
+          );
+        })}
+      </div>
+      <p className="small muted jt-foot">KorTér / Történelem és földrajz · {String(list.length).padStart(2, '0')} játék</p>
+    </>
+  );
 }
 
 const TITLES = {
@@ -65,6 +110,7 @@ export default function Hub({ door }) {
       <p className="lead">{lead}</p>
       {door !== 'jatek' && <SubjectTabs />}
       {door !== 'jatek' && <Kereso compact />}
+      {door === 'jatek' ? <GameGrid list={list} /> : (
       <div className="hub-grid">
         {list.map(([, to0, ic, title, desc, , , big]) => { const to = to0 === '/foldgomb' && subj === 'foldrajz' ? '/foldtortenet' : to0; return (
           <Link key={to} to={to} className={`hub-card${big ? ' big' : ''}`}>
@@ -73,7 +119,7 @@ export default function Hub({ door }) {
             <span className="hub-d">{desc}</span>
           </Link>
         ); })}
-      </div>
+      </div>)}
       {isTeacher && <p className="small muted mt">Tanárként minden funkciót látsz; a diákok az osztályuknak bekapcsolt részeket látják.</p>}
     </div>
   );

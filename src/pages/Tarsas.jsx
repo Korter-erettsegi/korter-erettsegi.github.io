@@ -1,189 +1,455 @@
-// Időút társasjáték: kanyargó ösvény a választott korszakon át, dobókockával, színes kérdésmezőkkel
-// és különleges mezőkkel (Időkapu, Párbaj, Szerencsekártya, Vár). 2–4 játékos egy eszközön vagy kivetítve.
-import { useMemo, useState } from 'react';
+// Idővándor – történelmi társasjáték (a korábbi „Időút” helyén, ugyanazon az útvonalon: /tarsas).
+// 36 mezős út a barlangtól a koronáig, hat állomás ereklyékkel, három elágazás (kockázatos rövidítés),
+// egyéni játék gépi ellenfelekkel, helyi többjátékos mód, és legfeljebb 30 fős osztálytermi csapatjáték
+// szóvivőváltással, A–B–C válaszkártyákkal. A kérdések az Idővándor saját bankjából vagy a KorTér tananyagából jönnek.
+// A tábla nappali / éjszakai képe az alkalmazás világos / sötét módját követi.
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { shuffle } from '../data.js';
-import FullscreenBox from '../FullscreenBox.jsx';
-import { useGameScope, TeamSetup, teamName, TEAM_COLORS, TEAM_TOKENS, QCard } from '../games/ui.jsx';
-import { makeQuestion, parseYear, CAT_COLOR, CAT_ICON, CAT_LABEL } from '../games/pool.js';
+import { useHero } from '../hero.jsx';
+import { useFullscreen } from '../FullscreenBox.jsx';
+import { useGameScope } from '../games/ui.jsx';
+import { makeQuestion, CAT_LABEL } from '../games/pool.js';
+import BANK from '../games/idovandorKerdesek.js';
 
-const N = 36; const COLS = 6;
-const SPECIAL = { 5: 'kapu', 19: 'kapu', 9: 'parbaj', 26: 'parbaj', 13: 'szerencse', 23: 'szerencse', 31: 'szerencse', 16: 'var', 29: 'var' };
-const SP_INFO = {
-  kapu: ['⏳', 'Időkapu', 'Rakj sorba 3 eseményt – ha sikerül, 4 mezőt ugrasz előre!'],
-  parbaj: ['⚔️', 'Párbaj', 'Ha jól válaszolsz, a hozzád legközelebbi ellenfél 2 mezőt visszalép. Ha rosszul, te lépsz vissza 2-t.'],
-  szerencse: ['📜', 'Szerencsekártya', 'Húzz egy kártyát!'],
-  var: ['🏰', 'Vár', 'Biztonságban vagy, pihenhetsz.'],
-};
-const FORTUNE = [
-  ['Királyi adományt kaptál – lépj előre 2 mezőt!', 2], ['Kitört a pestis – lépj vissza 2 mezőt!', -2],
-  ['Új kereskedelmi út nyílt – lépj előre 3 mezőt!', 3], ['Árvíz pusztított – lépj vissza 1 mezőt!', -1],
-  ['Győztes csata – lépj előre 1 mezőt!', 1], ['Elfogtak a határon – lépj vissza 3 mezőt!', -3],
-  ['A krónikás megörökítette tetteidet – dobj még egyszer!', 'again'], ['Országgyűlést hívtak össze – egy körből kimaradsz.', 'skip'],
-  ['Felfedezőútra indultál – lépj előre 2 mezőt!', 2], ['Lázadás tört ki – lépj vissza 2 mezőt!', -2],
-];
+const COLORS = ['#ba342c', '#1858b1', '#087253', '#87388d', '#a95a05', '#176573'];
+const HOUSES = ['Sólyom', 'Holló', 'Szarvas', 'Griff', 'Oroszlán', 'Delfin'];
+const LETTERS = 'ABC';
+const RELICS = ['🪨 Tűzkő', '🪲 Szkarabeusz', '🌿 Babérkoszorú', '👑 Korona', '🧭 Iránytű', '⏱️ Zsebóra'];
+const GATES = [6, 12, 18, 24, 30, 36];
+const FORKS = [8, 20, 32];
+const LEVELS = ['Vegyes', 'Alap', 'Haladó'];
+const MODES = ['Egyedül', 'Többen', 'Osztály'];
 
-// a mező típusa: különleges, vagy egy kategória kérdése (a játékban lévő kategóriák körbe)
-const fieldType = (k, cats) => (k === 0 ? 'start' : k === N - 1 ? 'cel' : SPECIAL[k] || cats[k % cats.length]);
-// kígyózó elrendezés: soronként váltakozó irány
-const cellPos = (k) => { const r = Math.floor(k / COLS); const c = r % 2 ? COLS - 1 - (k % COLS) : k % COLS; return { r, c }; };
+// a saját kérdésbank: 13 soros blokkok (témacím + 6 alap + 6 haladó kérdés)
+const LINES = BANK.trim().split('\n');
+const TOPICS = LINES.filter((x) => !x.includes('|'));
+const OWN = LINES.map((s, i) => ({ s, i })).filter(({ s }) => s.includes('|')).map(({ s, i }) => {
+  const [text, a, ...w] = s.split('|');
+  const t = Math.floor(i / 13); const lvl = i % 13 <= 6 ? 1 : 2;
+  return { text, correct: a, wrong: w, topic: t, lvl, tag: `${TOPICS[t]} · ${lvl === 1 ? 'Alap' : 'Haladó'}` };
+});
+
+// az út mezőinek helye a 1536×1024-es táblán (kígyózó sorok, enyhe hullámzással)
+const COORDS = (() => {
+  const pts = [];
+  for (let i = 0; i < 36; i++) {
+    const r = Math.floor(i / 6); const c = r % 2 ? 5 - (i % 6) : i % 6;
+    const x = [480, 442, 360, 470, 325, 465][r] + c * [111, 133, 164, 119, 178, 132][r];
+    const y = [823, 692, 563, 425, 295, 165][r] + Math.round(20 * Math.sin(c * 1.35 + r));
+    pts.push([x, y]);
+  }
+  return [null, ...pts];
+})();
+
+// a KorTér tananyagából háromválasztós kérdések (alap: leírásból a fogalom, haladó: fogalomból a magyarázat)
+function korterQuestions(items, pool, level) {
+  const out = [];
+  for (const it of shuffle(items)) {
+    const rev = level === 1 ? true : level === 2 ? false : Math.random() < 0.6;
+    const q = makeQuestion(it, pool, it.c === 'évszám' ? undefined : rev);
+    if (!q) continue;
+    out.push({ text: q.prompt, ask: q.ask, correct: q.correct, wrong: q.options.filter((o) => o !== q.correct).slice(0, 2), tag: `${CAT_LABEL[it.c]} · ${it.tk || ''}`, long: q.promptIsLong });
+    if (out.length >= 240) break;
+  }
+  return out;
+}
+
+// az alkalmazás világos / sötét módja (a <html data-theme> figyelésével)
+function useDark() {
+  const get = () => document.documentElement.dataset.theme === 'dark';
+  const [dark, setDark] = useState(get);
+  useEffect(() => {
+    const mo = new MutationObserver(() => setDark(get()));
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => mo.disconnect();
+  }, []);
+  return dark;
+}
+const toggleAppTheme = () => document.querySelector('button[aria-label="Világos / sötét mód"]')?.click();
+
+const loadCfg = () => { try { return JSON.parse(localStorage.getItem('kortar-idovandor') || 'null'); } catch { return null; } };
+const teamSize = (i, n, kids) => Math.floor(kids / n) + (i < kids % n ? 1 : 0);
 
 export default function Tarsas() {
   const scope = useGameScope();
-  const [n, setN] = useState(2);
-  const [names, setNames] = useState([]);
-  const [game, setGame] = useState(null);
-  const cats = useMemo(() => ['fogalom', 'évszám', 'személy', 'topográfia'].filter((c) => scope.items.filter((i) => i.c === c).length >= 3), [scope.items]);
-  const start = () => setGame({ pos: Array(n).fill(0), skip: Array(n).fill(false), turn: 0, phase: 'roll', die: null, n, names, cats, used: [], log: 'Dobj a kockával!', title: scope.title });
-  if (game) return <Play game={game} setGame={setGame} items={scope.items} pool={scope.pool} onRestart={start} />;
-  return (
-    <div className="container page">
-      <h1>🎲 Időút – társasjáték</h1>
-      <p className="lead">Kanyargó ösvény a korszakon át! Dobj a kockával, lépj, és válaszolj a mező színe szerinti kérdésre: 🔵 fogalom, 🟡 évszám, 🟢 személy, 🔴 helyszín. Jó válasz után még egy mezőt léphetsz, rossz válasz után kettőt vissza kell lépned. Vigyázz a különleges mezőkkel: ⏳ Időkapu, ⚔️ Párbaj, 📜 Szerencsekártya, 🏰 Vár. Aki elsőként ér a korszak végére, nyer!</p>
-      <div className="panel">
-        {scope.ui}
-        <TeamSetup n={n} setN={setN} names={names} setNames={setNames} min={2} label="Játékosok / csapatok" />
-        <div className="row gap center-v mt">
-          <button className="btn btn-primary btn-lg" onClick={start} disabled={scope.loading || !cats.length}>▶ Kezdődjön a játék!</button>
-          <span className="muted">{scope.loading ? 'Betöltés…' : !cats.length ? 'Ebben a körben kevés az elem – válassz tágabb korszakot!' : `Kérdések: ${cats.map((c) => CAT_LABEL[c]).join(', ')}`}</span>
-        </div>
-      </div>
-    </div>
-  );
-}
+  const hero = useHero();
+  const dark = useDark();
+  const fs = useFullscreen();
+  const saved = useMemo(loadCfg, []);
+  const [mode, setMode] = useState(saved?.mode ?? 0);
+  const [n, setN] = useState(saved?.n ?? 2);
+  const [bots, setBots] = useState(saved?.bots ?? 1);
+  const [kids, setKids] = useState(saved?.kids ?? 30);
+  const [mins, setMins] = useState(saved?.mins ?? 20);
+  const [level, setLevel] = useState(saved?.level ?? 0);
+  const [src, setSrc] = useState(saved?.src ?? 'sajat');
+  const [chosen, setChosen] = useState(() => (saved?.chosen?.length === TOPICS.length ? saved.chosen : TOPICS.map(() => true)));
+  const [names, setNames] = useState(saved?.names || []);
+  const [g, setG] = useState(null);
+  const [dlg, setDlg] = useState(null);
+  const [clock, setClock] = useState(0);
+  const timers = useRef({ token: 0, last: Date.now() });
+  const gRef = useRef(g); gRef.current = g;
+  const dlgRef = useRef(dlg); dlgRef.current = dlg;
 
-function Play({ game, setGame, items, pool, onRestart }) {
-  const { pos, turn, phase } = game;
-  const me = teamName(game.names, turn);
-  const nextTurn = (g, extra = {}) => {
-    let t = (g.turn + 1) % g.n; const skip = [...(extra.skip || g.skip)];
-    for (let i = 0; i < g.n && skip[t]; i++) { skip[t] = false; t = (t + 1) % g.n; }
-    return { ...g, ...extra, skip, turn: t, phase: 'roll', q: null, order: null, fortune: null };
-  };
-  const clamp = (x) => Math.max(0, Math.min(N - 1, x));
-  const winCheck = (g) => (g.pos.some((p) => p >= N - 1) ? { ...g, phase: 'win', winner: g.pos.findIndex((p) => p >= N - 1) } : g);
+  useEffect(() => { try { localStorage.setItem('kortar-idovandor', JSON.stringify({ mode, n, bots, kids, mins, level, src, chosen, names })); } catch { /* nincs */ } }, [mode, n, bots, kids, mins, level, src, chosen, names]);
 
-  const pickQ = (g, cat) => {
-    const used = new Set(g.used);
-    const cand = shuffle(items.filter((i) => (!cat || i.c === cat) && !used.has(i.id)));
-    for (const it of cand.length ? cand : shuffle(items)) { const q = makeQuestion(it, pool); if (q) return { q, used: [...g.used, it.id] }; }
-    return { q: null, used: g.used };
-  };
+  const teams = mode === 2 ? Math.max(2, Math.min(n, kids, 6)) : n;
+  const ownPool = useMemo(() => OWN.filter((q) => chosen[q.topic] && (!level || q.lvl === level)), [chosen, level]);
+  const total = src === 'sajat' ? ownPool.length : scope.items.length;
 
-  const roll = () => {
-    const d = 1 + Math.floor(Math.random() * 6);
-    setGame((g) => {
-      const p = [...g.pos]; p[g.turn] = clamp(p[g.turn] + d);
-      let s = winCheck({ ...g, pos: p, die: d });
-      if (s.phase === 'win') return s;
-      const ft = fieldType(p[g.turn], g.cats);
-      if (ft === 'var') return { ...s, phase: 'info', log: `${d}-ast dobtál. 🏰 Várba értél – pihenhetsz.` };
-      if (ft === 'szerencse') { const f = FORTUNE[Math.floor(Math.random() * FORTUNE.length)]; return { ...s, phase: 'fortune', fortune: f, log: `${d}-ast dobtál. 📜 Szerencsekártya:` }; }
-      if (ft === 'kapu') {
-        const ev = shuffle(items.filter((i) => i.c === 'évszám' && i.e && parseYear(i.t) != null));
-        const three = []; const ys = new Set();
-        for (const e of ev) { const y = parseYear(e.t); if (!ys.has(y)) { ys.add(y); three.push({ ...e, y }); } if (three.length === 3) break; }
-        if (three.length === 3) return { ...s, phase: 'kapu', order: { cards: three, picked: [] }, log: `${d}-ast dobtál. ⏳ Időkapu! Kattints az eseményekre időrendben, a legkorábbival kezdve.` };
+  const finish = useCallback(() => {
+    timers.current.token++;
+    setG((s) => (s && s.phase !== 'end' ? { ...s, phase: 'end' } : s));
+  }, []);
+
+  // időmérő: szünet (párbeszédablak) alatt áll; lejártakor a folyamatban lévő kérdés még befejeződik
+  useEffect(() => {
+    const id = setInterval(() => {
+      const now = Date.now(); const s = gRef.current;
+      if (s && s.mins && !dlgRef.current && ['ready', 'ask', 'show', 'rolling'].includes(s.phase)) {
+        s.remaining = Math.max(0, s.remaining - (now - timers.current.last));
+        setClock(s.remaining);
+        if (!s.remaining && ['ready', 'show'].includes(s.phase)) finish();
       }
-      const { q, used } = pickQ(s, ft === 'parbaj' || ft === 'kapu' ? null : ft);
-      if (!q) return nextTurn(s, { log: 'Nincs több kérdés ezen a mezőn.' });
-      return { ...s, used, q, duel: ft === 'parbaj', phase: 'q', log: `${d}-ast dobtál. ${ft === 'parbaj' ? '⚔️ Párbaj!' : `${CAT_ICON[ft] || ''} ${CAT_LABEL[ft] || 'Kérdés'}`}` };
-    });
+      timers.current.last = now;
+    }, 250);
+    const t = timers.current;
+    return () => { clearInterval(id); t.token++; };
+  }, [finish]);
+
+  const start = () => {
+    const pool = src === 'sajat' ? ownPool : korterQuestions(scope.items, scope.pool, level);
+    if (pool.length < 3) { setDlg({ kind: 'msg', text: src === 'sajat' ? 'Válassz legalább egy témát!' : 'Ebben a körben kevés a kérdés – válassz tágabb korszakot vagy témát!' }); return; }
+    const count = mode ? teams : bots + 1;
+    const players = Array.from({ length: count }, (_, i) => ({
+      name: !mode && i ? `${HOUSES[i]} · gép` : (names[i] || '').trim() || (mode === 2 ? HOUSES[i] : `Vándor ${i + 1}`),
+      pos: 1, hits: 0, used: [], bag: [], bot: !mode && i > 0, delta: 0, loot: [],
+    }));
+    timers.current.token++;
+    timers.current.last = Date.now();
+    setClock(mins * 60000);
+    setDlg(null);
+    setG({ mode, n: count, kids, mins, level, players, pool, deck: [], round: 0, die: 0, phase: 'ready', q: null, opts: [], votes: [], risks: [], mistakes: [], remaining: mins * 60000 });
+    window.scrollTo(0, 0);
   };
 
-  const answered = (ok) => {
-    setGame((g) => {
-      const p = [...g.pos];
-      let log;
-      if (g.duel) {
-        if (ok) {
-          const others = p.map((x, k) => [Math.abs(x - p[g.turn]), k]).filter(([, k]) => k !== g.turn).sort((a, b) => a[0] - b[0]);
-          const foe = others[0][1]; p[foe] = clamp(p[foe] - 2);
-          log = `⚔️ Megnyerted a párbajt! ${teamName(g.names, foe)} 2 mezőt visszalép.`;
-        } else { p[g.turn] = clamp(p[g.turn] - 2); log = '⚔️ Elvesztetted a párbajt – 2 mezőt visszalépsz.'; }
-      } else if (ok) { p[g.turn] = clamp(p[g.turn] + 1); log = '✓ Helyes! Egy mezőt előreléphetsz.'; } else { p[g.turn] = clamp(p[g.turn] - 2); log = '✗ Nem talált – 2 mezőt visszalépsz.'; }
-      const s = winCheck({ ...g, pos: p });
-      return s.phase === 'win' ? s : nextTurn(s, { log });
+  const fork = (p, die) => FORKS.find((x) => p.pos <= x && p.pos + die >= x && !p.used.includes(x));
+
+  const roll = useCallback(() => {
+    const s = gRef.current;
+    if (!s || !['ready', 'show'].includes(s.phase)) return;
+    const die = 1 + Math.floor(Math.random() * 6);
+    setG({ ...s, round: s.round + 1, phase: 'rolling', die, votes: s.players.map(() => -1), risks: s.players.map(() => false) });
+    const id = ++timers.current.token;
+    setTimeout(() => {
+      if (timers.current.token !== id) return;
+      setG((t) => {
+        if (!t || t.phase !== 'rolling') return t;
+        const deck = t.deck.length ? [...t.deck] : shuffle(t.pool);
+        const q = deck.pop();
+        return { ...t, deck, q, opts: shuffle([q.correct, ...q.wrong]), phase: 'ask' };
+      });
+    }, 560);
+  }, []);
+
+  const vote = (i, j) => setG((s) => (s.phase !== 'ask' ? s : { ...s, votes: s.votes.map((v, k) => (k === i ? j : v)) }));
+  const setRisk = (i, on) => setG((s) => ({ ...s, risks: s.risks.map((v, k) => (k === i ? on : v)) }));
+
+  const reveal = useCallback(() => {
+    const s = gRef.current;
+    if (!s || s.phase !== 'ask' || s.players.some((p, i) => !p.bot && s.votes[i] < 0)) return;
+    const answer = s.opts.indexOf(s.q.correct);
+    const votes = [...s.votes]; const risks = [...s.risks]; const bad = [];
+    const players = s.players.map((p0, i) => {
+      const p = { ...p0, used: [...p0.used], bag: [...p0.bag] };
+      const f = fork(p, s.die);
+      if (p.bot) {
+        votes[i] = Math.random() < (s.level === 2 ? 0.55 : 0.72) ? answer : (answer + 1 + Math.floor(Math.random() * 2)) % 3;
+        risks[i] = !!f && Math.random() < 0.5;
+      }
+      const ok = votes[i] === answer; const old = p.pos;
+      if (f && (risks[i] || (ok && p.pos + s.die > f))) p.used.push(f);
+      if (ok) p.hits++; else if (!p.bot) bad.push(p.name);
+      p.pos = Math.min(36, Math.max(1, p.pos + (ok ? s.die + (risks[i] ? 2 : 0) : risks[i] ? -1 : 0)));
+      p.delta = p.pos - old;
+      p.loot = GATES.map((gt, j) => (old < gt && p.pos >= gt && !p.bag.includes(j) ? j : -1)).filter((j) => j >= 0);
+      p.bag = p.bag.concat(p.loot);
+      return p;
     });
+    if (s.mode === 0) hero?.answer?.(votes[0] === answer, 'jatek', 'ismeret');
+    const mistakes = bad.length ? [...s.mistakes, [s.q.text, s.q.correct, bad.join(', ')]] : s.mistakes;
+    setG({ ...s, players, votes, risks, mistakes, phase: 'show' });
+  }, [hero]);
+
+  // billentyűzet: A/B/C vagy 1/2/3 – az első még nem szavazott játékosnak; Enter / szóköz: felfedés vagy dobás
+  useEffect(() => {
+    const k = (e) => {
+      const s = gRef.current; if (!s || dlgRef.current || /input|select|textarea|button/i.test(e.target.tagName)) return;
+      const key = e.key.toLowerCase(); const map = { a: 0, b: 1, c: 2, 1: 0, 2: 1, 3: 2 };
+      if (s.phase === 'ask' && key in map) { const i = s.players.findIndex((p, j) => !p.bot && s.votes[j] < 0); if (i >= 0) vote(i, map[key]); }
+      else if (e.key === 'Enter' || e.key === ' ') {
+        if (s.phase === 'ask') { e.preventDefault(); reveal(); }
+        else if (['ready', 'show'].includes(s.phase) && !s.players.some((p) => p.pos === 36) && !(s.mins && !s.remaining)) { e.preventDefault(); roll(); }
+      }
+    };
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, [reveal, roll]);
+
+  const home = () => { timers.current.token++; setG(null); setDlg(null); };
+  const printCards = () => {
+    document.body.classList.add('iv-printing');
+    setTimeout(() => { window.print(); document.body.classList.remove('iv-printing'); }, 60);
   };
+  useEffect(() => () => document.body.classList.remove('iv-printing'), []);
 
-  const applyFortune = () => setGame((g) => {
-    const [, eff] = g.fortune;
-    if (eff === 'again') return { ...g, phase: 'roll', fortune: null, log: `${me} még egyszer dobhat!` };
-    if (eff === 'skip') { const skip = [...g.skip]; skip[g.turn] = true; return nextTurn(g, { skip, log: `${me} egy körből kimarad.` }); }
-    const p = [...g.pos]; p[g.turn] = clamp(p[g.turn] + eff);
-    const s = winCheck({ ...g, pos: p });
-    return s.phase === 'win' ? s : nextTurn(s, { log: g.fortune[0] });
-  });
-
-  const pickOrder = (k) => setGame((g) => {
-    const o = g.order; if (o.picked.includes(k) || o.res) return g;
-    const picked = [...o.picked, k];
-    if (picked.length < 3) return { ...g, order: { ...o, picked } };
-    const ys = picked.map((x) => o.cards[x].y);
-    const ok = ys[0] <= ys[1] && ys[1] <= ys[2];
-    return { ...g, order: { ...o, picked, res: { ok } } };
-  });
-  const finishKapu = () => setGame((g) => {
-    const p = [...g.pos]; if (g.order.res.ok) p[g.turn] = clamp(p[g.turn] + 4);
-    const s = winCheck({ ...g, pos: p });
-    return s.phase === 'win' ? s : nextTurn(s, { log: g.order.res.ok ? '⏳ Átjutottál az Időkapun – 4 mezőt ugrottál!' : '⏳ Az Időkapu zárva maradt.' });
-  });
+  const secs = Math.ceil(clock / 1000);
+  const clockText = g ? (g.mins ? `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}` : '∞') : '';
+  const printTeams = Math.max(teams, 2);
 
   return (
-    <div className="container page">
-      <FullscreenBox className="panel ts-box">
-        <div className="tv-head"><b>🎲 Időút</b><span className="muted small">{game.title}</span></div>
-        <div className="ts-wrap">
-          <Board pos={pos} cats={game.cats} turn={turn} />
-          <div className="ts-side">
-            <div className="ts-players">
-              {pos.map((p, k) => <div key={k} className={`ts-pl${k === turn && phase !== 'win' ? ' on' : ''}`} style={{ '--tc': TEAM_COLORS[k] }}>{TEAM_TOKENS[k]} {teamName(game.names, k)} <b>{p + 1}/{N}</b>{game.skip[k] && ' 💤'}</div>)}
-            </div>
-            {phase === 'win' ? (
-              <div className="tv-end"><h2>🏆 {teamName(game.names, game.winner)} nyert!</h2><p>Elsőként ért a korszak végére.</p>
-                <div className="row gap"><button className="btn btn-primary" onClick={onRestart}>Új játék</button><button className="btn" onClick={() => setGame(null)}>Beállítások</button></div></div>
-            ) : (
+    <div className="container page iv-page">
+      <div ref={fs.ref} className={`iv${dark ? ' n' : ''}${g ? ' play' : ''}${g && ['ask', 'show'].includes(g.phase) ? ' asking' : ''}${fs.on ? ' iv-fs' : ''}${fs.pseudo ? ' iv-pseudo' : ''}`}>
+        <header className="iv-head">
+          <strong>✦ IDŐVÁNDOR</strong>
+          <div className="iv-row">
+            {clockText && <span className="iv-clock" aria-label="Hátralévő idő">⏱ {clockText}</span>}
+            <button type="button" onClick={toggleAppTheme}>{dark ? '☀ Nappali királyság' : '☾ Éjféli királyság'}</button>
+            <button type="button" onClick={() => setDlg({ kind: 'help' })}>Szabályok</button>
+            <button type="button" onClick={fs.toggle}>{fs.on ? '✕ Kilépés' : '⛶ Teljes képernyő'}</button>
+          </div>
+        </header>
+        <main className="iv-main">
+          <div className="iv-left">
+            <Board players={g?.players || []} dark={dark} />
+            {g && <QuestionPanel g={g} />}
+            <footer className="iv-foot">
+              <span>⚑ Rajt &nbsp; ◆ Ereklye &nbsp; ⋯ Kockázatos rövidítés &nbsp; ♛ Cél</span>
+              <span>{g ? `${g.round}. kör · ${g.mode === 2 ? `${g.kids} fő` : `${g.players.length} bábu`}` : '36 mező · 6 állomás'}</span>
+            </footer>
+          </div>
+          <aside className="iv-side">
+            {!g && (
               <>
-                <p className="ts-turn" style={{ color: TEAM_COLORS[turn] }}>▶ {me} következik</p>
-                {game.log && <p className="ts-log">{game.log}</p>}
-                {phase === 'roll' && <button className="btn btn-primary btn-lg ts-roll" onClick={roll}>🎲 Dobás{game.die ? <span className="ts-die">{'⚀⚁⚂⚃⚄⚅'[game.die - 1]}</span> : ''}</button>}
-                {phase === 'info' && <button className="btn btn-primary" onClick={() => setGame((g) => nextTurn(g, { log: '' }))}>Tovább ↵</button>}
-                {phase === 'fortune' && <div className="ts-card"><p>📜 {game.fortune[0]}</p><button className="btn btn-primary" onClick={applyFortune}>Rendben ↵</button></div>}
-                {phase === 'kapu' && (
-                  <div className="ts-order">
-                    {game.order.cards.map((c, k) => {
-                      const at = game.order.picked.indexOf(k);
-                      return <button key={k} className={`option${at >= 0 ? ' on' : ''}`} onClick={() => pickOrder(k)} disabled={!!game.order.res}>{at >= 0 && <b className="ts-n">{at + 1}.</b>} {c.e}{game.order.res && <span className="muted"> – {c.t}</span>}</button>;
-                    })}
-                    {game.order.res && <div className={game.order.res.ok ? 'feedback ok' : 'feedback bad'}><b>{game.order.res.ok ? 'Jó sorrend! ⏳ +4 mező' : 'Nem jó a sorrend.'}</b><button className="btn btn-primary mt-s" onClick={finishKapu}>Tovább ↵</button></div>}
+                <div><div className="iv-tag">Történelmi társasjáték</div><h1>Kalandok a múltban</h1><div>Juss el a barlangtól a koronáig!</div></div>
+                <div className="iv-modes">
+                  {MODES.map((m, i) => <button key={m} type="button" className={i === mode ? 'active' : ''} onClick={() => { setMode(i); setN(i === 2 ? Math.min(6, kids) : 2); }}>{m}</button>)}
+                </div>
+                {mode === 2 && (
+                  <label className="iv-row">Diákok száma (2–30)
+                    <input type="number" min={2} max={30} value={kids} onChange={(e) => { const k = Math.min(30, Math.max(2, Math.floor(+e.target.value || 2))); setKids(k); setN((x) => Math.min(k, x, 6)); }} />
+                  </label>
+                )}
+                <label className="iv-row">{['Gépi ellenfelek', 'Játékosok', 'Csapatok'][mode]}
+                  <select style={{ width: 90 }} value={mode ? teams : bots} onChange={(e) => (mode ? setN(+e.target.value) : setBots(+e.target.value))}>
+                    {(mode ? Array.from({ length: (mode === 2 ? Math.min(kids, 6) : 6) - 1 }, (_, j) => j + 2) : [0, 1, 2, 3, 4, 5]).map((i) => <option key={i} value={i}>{i}</option>)}
+                  </select>
+                </label>
+                {mode === 2 && (
+                  <div className="iv-notice">Oszd ki sorban az 1–{teams} számokat. Az azonos számú diákok alkotnak csapatot. Kivetítő és csapatonként három válaszkártya (A, B, C) kell.
+                    <div className="iv-row iv-mt"><button type="button" onClick={printCards}>🖨️ A–B–C kártyák nyomtatása</button><a href="idovandor/Valaszkartyak.pdf" target="_blank" rel="noreferrer">PDF letöltése</a></div>
                   </div>
                 )}
+                <div className="iv-grid">
+                  {Array.from({ length: mode ? teams : 1 }, (_, i) => (
+                    <label key={i}>{mode === 2 ? `${i + 1}. csapat · ${teamSize(i, teams, kids)} fő` : `${i + 1}. játékos`}
+                      <input type="text" maxLength={18} value={names[i] || ''} placeholder={mode === 2 ? HOUSES[i] : `Vándor ${i + 1}`} onChange={(e) => setNames((a) => { const b = [...a]; b[i] = e.target.value; return b; })} />
+                    </label>
+                  ))}
+                </div>
+                <div className="iv-grid">
+                  <label>Játékidő<select value={mins} onChange={(e) => setMins(+e.target.value)}>{[10, 20, 40, 0].map((t) => <option key={t} value={t}>{t ? `${t} perc` : 'Időkorlát nélkül'}</option>)}</select></label>
+                  <label>Nehézség<select value={level} onChange={(e) => setLevel(+e.target.value)}>{LEVELS.map((s, i) => <option key={s} value={i}>{s}</option>)}</select></label>
+                </div>
+                <div>
+                  <div className="iv-label">Kérdések forrása</div>
+                  <div className="iv-modes iv-two">
+                    <button type="button" className={src === 'sajat' ? 'active' : ''} onClick={() => setSrc('sajat')}>Idővándor kérdései</button>
+                    <button type="button" className={src === 'korter' ? 'active' : ''} onClick={() => setSrc('korter')}>KorTér tananyaga</button>
+                  </div>
+                </div>
+                {src === 'sajat' ? (
+                  <details>
+                    <summary>Tanári témaválasztás · {total} kérdés</summary>
+                    {TOPICS.map((s, i) => <label key={s} className="iv-check"><input type="checkbox" checked={chosen[i]} onChange={(e) => setChosen((c) => c.map((v, k) => (k === i ? e.target.checked : v)))} /> {s}</label>)}
+                  </details>
+                ) : (
+                  <details open className="iv-scope">
+                    <summary>Tananyag kiválasztása · {scope.loading ? 'betöltés…' : `${total} elem`}</summary>
+                    {scope.ui}
+                    <p className="small">Alap: a leírásból kell felismerni a fogalmat, személyt, helyet. Haladó: a fogalomhoz kell kiválasztani a helyes magyarázatot.</p>
+                  </details>
+                )}
+                <button type="button" className="iv-cta" onClick={start} disabled={src === 'korter' && scope.loading}>Indulás →</button>
               </>
             )}
+            {g && g.phase !== 'end' && <Side g={g} fork={fork} vote={vote} setRisk={setRisk} reveal={reveal} roll={roll} finish={finish} pause={() => setDlg({ kind: 'pause' })} />}
+            {g && g.phase === 'end' && <Result g={g} again={start} home={home} />}
+          </aside>
+        </main>
+        {dlg && (
+          <div className="iv-dlg-back" role="dialog" aria-modal="true" onClick={(e) => e.target === e.currentTarget && setDlg(null)}>
+            <div className="iv-dlg">
+              {dlg.kind === 'help' && <Help close={() => setDlg(null)} />}
+              {dlg.kind === 'msg' && <><p>{dlg.text}</p><button type="button" className="iv-cta" onClick={() => setDlg(null)}>Rendben</button></>}
+              {dlg.kind === 'pause' && (
+                <>
+                  <h2>Szünet</h2><p>Az óra áll. A beállításokhoz visszatérve az aktuális játék elvész.</p>
+                  <button type="button" className="iv-cta" onClick={() => { timers.current.last = Date.now(); setDlg(null); }}>Folytatás</button>
+                  <div className="iv-row iv-mt">
+                    {g && ['ready', 'show'].includes(g.phase) && <button type="button" onClick={() => { finish(); setDlg(null); }}>Eredmények</button>}
+                    <button type="button" onClick={home}>Vissza a beállításokhoz</button>
+                  </div>
+                </>
+              )}
+            </div>
           </div>
-        </div>
-        {phase === 'q' && game.q && <QCard key={game.used.length} q={game.q} onDone={answered} extra={<span className="badge" style={{ background: TEAM_COLORS[turn], color: '#fff' }}>{me}</span>} />}
-      </FullscreenBox>
-      <button className="btn btn-ghost mt" onClick={() => setGame(null)}>Kilépés</button>
+        )}
+      </div>
+      {createPortal(
+        <div className="iv-printcards" aria-hidden="true">
+          {Array.from({ length: Math.ceil(printTeams / 3) }, (_, o) => (
+            <div key={o} className="iv-sheet">
+              {Array.from({ length: 9 }, (_, i) => { const t = o * 3 + 1 + Math.floor(i / 3); return t <= printTeams ? <div key={i} className="iv-pcard">{LETTERS[i % 3]}<span>Idővándor · {t}. csapat</span></div> : <div key={i} />; })}
+            </div>
+          ))}
+        </div>,
+        document.body,
+      )}
     </div>
   );
 }
 
-function Board({ pos, cats, turn }) {
+const ROAD = COORDS.slice(1).map((p) => p.join(',')).join(' ');
+
+function Board({ players, dark }) {
   return (
-    <div className="ts-board" style={{ gridTemplateColumns: `repeat(${COLS}, 1fr)` }}>
-      {Array.from({ length: N }, (_, k) => {
-        const { r, c } = cellPos(k); const ft = fieldType(k, cats);
-        const sp = SP_INFO[ft];
-        const bg = CAT_COLOR[ft] || (ft === 'start' ? '#6b5a45' : ft === 'cel' ? '#8a6a3d' : '#fffdf6');
-        return (
-          <div key={k} className={`ts-cell ts-${ft}`} style={{ gridRow: r + 1, gridColumn: c + 1, background: bg }} title={sp ? `${sp[1]}: ${sp[2]}` : CAT_LABEL[ft] || ''}>
-            <span className="ts-num">{k + 1}</span>
-            <span className="ts-ic">{ft === 'start' ? '🚩' : ft === 'cel' ? '🏆' : sp ? sp[0] : CAT_ICON[ft]}</span>
-            <span className="ts-tokens">{pos.map((p, i) => (p === k ? <span key={i} className={i === turn ? 'cur' : ''}>{TEAM_TOKENS[i]}</span> : null))}</span>
-          </div>
-        );
-      })}
+    <div className="iv-map" style={{ backgroundImage: `url(idovandor/${dark ? 'ejjel' : 'nappal'}.webp), ${dark ? 'linear-gradient(#102342, #20556d)' : 'linear-gradient(#77b9c9, #7ba363)'}` }}>
+      <svg viewBox="0 0 1536 1024" role="img" aria-label="36 mezős útvonal a barlangtól a koronáig">
+        {[['#492e23', 36], ['#f5c980', 26], ['#b97d40', 5]].map(([stroke, w]) => <polyline key={stroke} stroke={stroke} strokeWidth={w} strokeLinejoin="round" fill="none" points={ROAD} />)}
+        {FORKS.map((f) => {
+          const [x, y] = COORDS[f]; const [u, v] = COORDS[f + 2];
+          const d = `M${x} ${y} Q${(x + u) / 2} ${(y + v) / 2 + 150} ${u} ${v}`;
+          return <g key={f}><path d={d} stroke="#42281a" strokeWidth="16" fill="none" /><path d={d} stroke="#ffcd55" strokeDasharray="14 9" strokeWidth="10" fill="none" /></g>;
+        })}
+        {COORDS.slice(1).map(([x, y], j) => {
+          const i = j + 1; const gate = GATES.includes(i); const fk = FORKS.includes(i);
+          return (
+            <g key={i} transform={`translate(${x} ${y})`}>
+              <ellipse cy="8" rx="40" ry="33" fill="#613d21" />
+              <ellipse rx="39" ry="33" stroke="#f8d07d" strokeWidth="5" fill={gate ? '#8a3026' : fk ? '#196063' : '#ffedbd'} />
+              <text textAnchor="middle" y="11" fontSize="32" fill={gate || fk ? '#fff' : '#362821'} fontWeight="800">{i}</text>
+              {(gate || i === 1) && <text y="-38" fontSize="46" textAnchor="middle" stroke="#432615" strokeWidth="5" paintOrder="stroke" fill="#ffda66">{i === 1 ? '⚑' : i === 36 ? '♛' : '◆'}</text>}
+            </g>
+          );
+        })}
+        <g>
+          {players.map((p, i) => {
+            const same = players.filter((t) => t.pos === p.pos); const j = same.indexOf(p);
+            const [x, y] = COORDS[p.pos];
+            const tx = x + ((j % 3) - (Math.min(same.length, 3) - 1) / 2) * 44; const ty = y - 18 - 54 * Math.floor(j / 3);
+            return (
+              <g key={i} className="iv-pawn" style={{ transform: `translate(${tx}px, ${ty}px)` }}>
+                <path d="M-12 -40 Q-13 -21 -24 -12 Q-24 4 0 4 Q24 4 24 -12 Q13 -21 12 -40" fill={COLORS[i]} stroke="#fff" strokeWidth="3" />
+                <circle cy="-46" r="23" fill={COLORS[i]} stroke="white" strokeWidth="4" />
+                <text y="-36" textAnchor="middle" fill="white" fontSize="28" fontWeight="bold">{i + 1}</text>
+              </g>
+            );
+          })}
+        </g>
+      </svg>
     </div>
+  );
+}
+
+function QuestionPanel({ g }) {
+  if (!['ask', 'show'].includes(g.phase) || !g.q) return null;
+  const answer = g.phase === 'show' ? g.opts.indexOf(g.q.correct) : -1;
+  return (
+    <section className="iv-q">
+      <div className="iv-tag">{g.q.tag}</div>
+      {g.q.ask && <div className="iv-ask">{g.q.ask}</div>}
+      <div className={`iv-question${g.q.long ? ' long' : ''}`}>{g.q.text}</div>
+      <div className="iv-opts">
+        {g.opts.map((a, i) => <div key={i} className={`iv-option${i === answer ? ' ok' : ''}`}><strong>{LETTERS[i]}</strong> {a}{i === answer ? ' ✓' : ''}</div>)}
+      </div>
+    </section>
+  );
+}
+
+const Dot = ({ i }) => <span className="iv-dot" style={{ background: COLORS[i] }}>{i + 1}</span>;
+
+function Side({ g, fork, vote, setRisk, reveal, roll, finish, pause }) {
+  const asking = g.phase === 'ask'; const show = g.phase === 'show';
+  const end = g.players.some((p) => p.pos === 36) || (g.mins && !g.remaining);
+  const waiting = g.players.some((p, i) => !p.bot && g.votes[i] < 0);
+  return (
+    <>
+      <div className="iv-row">
+        <h2 className="iv-tight">{g.round || 1}. kör</h2>
+        <span className={`iv-die${g.phase === 'rolling' ? ' spin' : ''}`} aria-label={`Dobás: ${g.die || 0}`}>{'⚀⚁⚂⚃⚄⚅'[(g.die || 1) - 1]}</span>
+        <b>{g.die ? `${g.die} lépés` : 'Rajt'}</b>
+      </div>
+      {asking && <div>{g.mode === 2 ? 'Mutassátok fel egyszerre a betűket! A tanár rögzíti a tippeket.' : 'Jelöld a választ a neved mellett!'}</div>}
+      {asking && g.players.some((p) => fork(p, g.die)) && <small className="iv-notice">A +2 jelölés gyorsút. Jó tippért +2, hibánál egyet vissza.</small>}
+      {g.players.map((p, i) => (
+        <div key={i} className="iv-score">
+          <div><Dot i={i} /><strong>{p.name}</strong> <small>{p.pos}/36 · ◆ {p.bag.length}</small>
+            {g.mode === 2 && asking && <><br /><small>Szóvivő: {((g.round - 1) % teamSize(i, g.n, g.kids)) + 1}. diák</small></>}
+          </div>
+          {asking && !p.bot ? (g.votes[i] < 0 ? (
+            <div className="iv-votes">
+              {LETTERS.split('').map((a, j) => <button key={a} type="button" className="iv-opt" onClick={() => vote(i, j)} aria-label={`${p.name}: ${a}`}>{a}</button>)}
+              {fork(p, g.die) && <label className="iv-check"><input type="checkbox" checked={!!g.risks[i]} onChange={(e) => setRisk(i, e.target.checked)} /> +2</label>}
+            </div>
+          ) : <button type="button" className="iv-opt" onClick={() => vote(i, -1)}>✓ Javítás</button>)
+            : show ? <strong>{LETTERS[g.votes[i]]} {p.delta > 0 ? `✓ +${p.delta}` : `✕ ${p.delta}`}{p.loot.length ? ` · ${p.loot.map((j) => RELICS[j]).join(', ')}` : ''}</strong>
+              : <small>{p.hits} jó válasz</small>}
+        </div>
+      ))}
+      {show && <div className="iv-notice">Helyes válasz<br /><strong>{g.q.correct}</strong></div>}
+      {asking ? <button type="button" className="iv-cta" onClick={reveal} disabled={waiting}>Válaszok felfedése</button>
+        : g.phase === 'rolling' ? <button type="button" className="iv-cta" disabled>Gurul a kocka…</button>
+          : show && end ? <button type="button" className="iv-cta" onClick={finish}>Eredményhirdetés</button>
+            : <button type="button" className="iv-cta" onClick={roll}>{show ? 'Következő dobás' : 'Dobás'} →</button>}
+      <div className="iv-row"><button type="button" onClick={pause}>Szünet / Kilépés</button><small>{g.mins ? `${g.mins} perces játék` : 'Nincs időkorlát'}</small></div>
+    </>
+  );
+}
+
+function Result({ g, again, home }) {
+  const a = [...g.players].sort((x, y) => y.pos - x.pos || y.hits - x.hits);
+  const w = a.filter((p) => p.pos === a[0].pos && p.hits === a[0].hits);
+  return (
+    <>
+      <div className="iv-tag">Végeredmény · {g.round} kör</div>
+      <h2>{g.players.length === 1 ? (a[0].pos === 36 ? 'Célba értél!' : 'Az utad véget ért') : `${w.length > 1 ? 'Holtverseny' : 'Győztes'} · ${w.map((p) => p.name).join(', ')}`}</h2>
+      {a.map((p) => {
+        const i = g.players.indexOf(p);
+        return <div key={i} className="iv-score"><strong><Dot i={i} />{p.name}</strong> {p.pos}/36 · {p.hits}/{g.round} jó válasz<small className="iv-relics">{p.bag.map((j) => RELICS[j]).join(' · ')}</small></div>;
+      })}
+      <button type="button" className="iv-cta" onClick={again}>Új játék</button>
+      <button type="button" onClick={home}>Beállítások</button>
+      <section className="iv-q iv-review">
+        <h3>Közös ismétlés</h3>
+        {g.mistakes.length ? g.mistakes.map(([s, ans, who], k) => <p key={k}>{s}<br /><b>{ans}</b><br /><small>Gyakorolhatja: {who}</small></p>) : <p>Nem volt hibás játékosválasz.</p>}
+      </section>
+    </>
+  );
+}
+
+function Help({ close }) {
+  return (
+    <>
+      <h2>Hogyan játsszátok?</h2>
+      <p><b>1. Közös dobás.</b> Mindenki ugyanazt a kérdést kapja. Helyes válasszal a dobott értéket léped, hibával maradsz. A bábuk az 1-es mezőről indulnak.</p>
+      <p><b>2. Titkos választás.</b> Egy gépen felváltva kattintsatok (vagy nyomjátok meg az A, B, C billentyűt). Osztályban mindenki előbb írja le a saját tippjét, majd egyeztessetek. A szóvivők egyszerre mutassanak A, B vagy C kártyát. A tanár rögzíti a válaszokat. A csapatban a tagok ülésrendben kapnak sorszámot, a szóvivő körönként vált.</p>
+      <p><b>3. Elágazás.</b> Ha a 8., 20. vagy 32. mezőt elérnéd vagy onnan indulsz, a gyorsút jó válasszal két extra lépést ad, hibánál egyet visszalépsz. Minden elágazás egyszer használható csapatonként.</p>
+      <p><b>4. Győzelem.</b> Minden hatodik mező elérésekor ereklyét kapsz. Aki először eléri a 36-ot, nyer. Ha lejár az idő, az aktuális kérdést még befejezitek. A távolság dönt, egyezéskor a több jó válasz, végül közös győzelem. Egyedül a cél az időn belüli beérkezés.</p>
+      <p>A kérdések az Idővándor saját bankjából vagy a KorTér tananyagából jönnek; a kiválasztott készlet elfogyása után újrakeverednek. A tábla a KorTér világos / sötét módját követi.</p>
+      <button type="button" className="iv-cta" onClick={close}>Vissza</button>
+    </>
   );
 }

@@ -346,9 +346,9 @@ function Board() {
 // ---------- küldetések, osztálycél, jelvények ----------
 const EARN_WAYS = [
   ['🔑', 'Napi belépés', '5 arany, minden egymást követő nappal +2 (legfeljebb +20)', '/'],
-  ['🎯', 'Pörgető', 'minden helyes válasz, a gyors válasz pontot is ér', '/porgeto'],
-  ['🏰', 'Toronyostrom', 'minden helyes emelet + a végén a nyeremény', '/toronyostrom'],
-  ['🗺️', 'Térkép-aréna', 'minden elfoglalt terület + közös arany a meccs végén', '/arena'],
+  ['🎯', 'Korpörgető', 'minden helyes válasz, a gyors válasz pontot is ér', '/porgeto'],
+  ['🏰', 'Toronyroham', 'minden helyes emelet + a végén a nyeremény', '/toronyostrom'],
+  ['🗺️', 'TérHarc', 'minden elfoglalt terület + közös arany a meccs végén', '/arena'],
   ['📍', 'Topográfia', 'minden hely, amit tudtál', '/topografia'],
   ['📚', 'Tanulás', 'minden helyes ellenőrző kérdés + a végigtanult fejezet', '/tanulas'],
   ['📝', 'Vázlatkészítő', 'minden elkészített vázlat', '/vazlat'],
@@ -460,7 +460,7 @@ function Dashboard({ a }) {
           kiürül, az életereje fogy, nagyjából egy hét gyakorlás nélkül elesik. Ha elesik, az aranya 15 százaléka elvész.
         </p>
         <div className="row gap wrap">
-          <Link className="btn btn-sm" to="/porgeto">🎯 Pörgető</Link>
+          <Link className="btn btn-sm" to="/porgeto">🎯 Korpörgető</Link>
           <Link className="btn btn-sm" to="/esszemuhely">✍️ Esszé</Link>
         </div>
       </div>

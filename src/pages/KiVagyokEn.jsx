@@ -43,7 +43,7 @@ export default function KiVagyokEn() {
   if (game) return <Play game={game} setGame={setGame} pool={scope.pool} onRestart={start} />;
   return (
     <div className="container page">
-      <h1>🎭 Ki vagyok én?</h1>
+      <h1>🎭 Álarc mögött</h1>
       <p className="lead">Egy személy, fogalom vagy helyszín beszél magáról – először csak homályosan, aztán egyre konkrétabban. Találd ki minél kevesebb tippből! Az első tippnél még 5 pont jár, minden újabb tipp eggyel kevesebbet ér. Csapatokban kivetítve is játszhatjátok.</p>
       <div className="panel">
         {scope.ui}
