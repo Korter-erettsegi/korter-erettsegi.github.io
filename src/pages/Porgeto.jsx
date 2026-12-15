@@ -5,55 +5,11 @@ import { useAsync } from '../useAsync.js';
 import { useHero } from '../hero.jsx';
 import { useSearchParams } from 'react-router-dom';
 import { supabase } from '../supabase.js';
+import { makeQuestion, lessonItems } from '../games/pool.js';
 
 const SKILL_OF = { fogalom: 'fogalom', 'évszám': 'kronologia', 'személy': 'ismeret', 'topográfia': 'topografia' };
 
 const CAT_LABEL = Object.fromEntries(CATEGORIES.map(([k, , one]) => [k, one]));
-const REVERSE_ASK = {
-  fogalom: 'Melyik fogalomra illik a leírás?',
-  személy: 'Kire illik a leírás?',
-  topográfia: 'Melyik helyre illik a leírás?',
-};
-
-// Kérdés készítése egy elemből. Két irány: kifejezés → magyarázat, vagy magyarázat → kifejezés.
-function makeQuestion(item, pool) {
-  const same = pool.filter((p) => p.c === item.c && p.id !== item.id);
-  const sameTopic = same.filter((p) => p.tk === item.tk);
-  const isYear = item.c === 'évszám' && item.e;
-  const reverse = Math.random() < 0.5;
-
-  // mit kérdezünk és mit kell választani
-  const prompt = isYear ? (reverse ? item.t : item.e) : reverse ? item.x : item.t;
-  const answerOf = (p) => (isYear ? (reverse ? p.e : p.t) : reverse ? p.t : p.x);
-  const correct = answerOf(item);
-
-  const candidates = shuffle(sameTopic.length >= 6 ? sameTopic : same).concat(shuffle(same));
-  const wrong = [];
-  const seen = new Set([correct]);
-  for (const c of candidates) {
-    const a = answerOf(c);
-    if (a && !seen.has(a)) {
-      seen.add(a);
-      wrong.push(a);
-    }
-    if (wrong.length === 3) break;
-  }
-  if (wrong.length < 3) return null;
-
-  let ask;
-  if (isYear) ask = reverse ? 'Mi történt ekkor?' : 'Mikor történt?';
-  else if (reverse) ask = REVERSE_ASK[item.c] || 'Melyikre illik a leírás?';
-  else ask = 'Mi a helyes magyarázat?';
-
-  return {
-    item,
-    ask,
-    prompt,
-    promptIsLong: !isYear && reverse,
-    options: shuffle([correct, ...wrong]),
-    correct,
-  };
-}
 
 function Track({ pos, total }) {
   const pct = Math.min(100, (pos / total) * 100);
@@ -64,22 +20,6 @@ function Track({ pos, total }) {
       <span className="finish">🏁</span>
     </div>
   );
-}
-
-// egy tanulási lecke (Tanulás → fejezet) fogalmai, évszámai, személyei, helyei mint játékelemek
-async function lessonItems(spec) {
-  const [mid, idx, al] = String(spec).split(':');
-  const key = al != null && al !== '' ? 1000 + Number(idx) * 50 + Number(al) : Number(idx);
-  const { data } = await supabase.from('material_chapters').select('data').eq('material_id', mid).eq('idx', key).maybeSingle();
-  const c = data?.data;
-  if (!c) return null;
-  const tk = c.title || 'Lecke';
-  const out = [];
-  (c.concepts || []).forEach((x, k) => x.t && x.x && out.push({ id: `L-c${k}`, c: 'fogalom', t: x.t, x: x.x, tk }));
-  (c.dates || []).forEach((x, k) => x.when && x.e && out.push({ id: `L-d${k}`, c: 'évszám', t: x.when, e: x.e, x: x.e, tk }));
-  (c.people || []).forEach((x, k) => x.n && x.x && out.push({ id: `L-p${k}`, c: 'személy', t: x.n, x: x.x, tk }));
-  (c.places || []).forEach((x, k) => x.n && x.x && out.push({ id: `L-h${k}`, c: 'topográfia', t: x.n, x: x.x, tk }));
-  return { title: tk, items: out };
 }
 
 export default function Porgeto() {

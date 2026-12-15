@@ -28,6 +28,10 @@ export const FEATURES = [
   ['jatek', '/birodalom', '👑', 'Birodalom', 'Építsd a birodalmad a megszerzett tudással.'],
   ['jatek', '/arena', '⚔️', 'Térkép-aréna', 'Térképes párbaj osztálytársakkal.'],
   ['jatek', '/porgeto', '🎡', 'Pörgető', 'Szerencsekerék gyors kérdésekkel.'],
+  ['jatek', '/idoutazo', '⏳', 'Időutazó', 'Illeszd az eseményeket a jó helyre az idővonaladon!', 'tortenelem', null, true],
+  ['jatek', '/kivagyoken', '🎭', 'Ki vagyok én?', 'Találd ki a személyt, fogalmat, helyet minél kevesebb tippből!', null, null, true],
+  ['jatek', '/vetelkedo', '📺', 'Tudásfal – vetélkedő', 'Tévés vetélkedő csapatoknak, kivetítve az órán.'],
+  ['jatek', '/tarsas', '🎲', 'Időút társasjáték', 'Dobókocka, kérdésmezők, Időkapu, Párbaj – 2–4 játékos.'],
 ];
 
 export const DOORS = [

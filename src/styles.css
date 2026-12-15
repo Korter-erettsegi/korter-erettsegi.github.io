@@ -2450,3 +2450,73 @@ mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; bor
 .fs-on .fs-zoom-btn { position: fixed; top: 10px; right: 132px; }
 .pz-content { background: #1f1a14; }
 .fs-on:has(> .pz) > .fs-btn, .fs-on:has(> .pz) > .fs-zoom-btn { display: none; }
+
+/* ===== közös játékelemek ===== */
+.gm-names { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 6px; margin-top: 6px; }
+.gm-timer { position: relative; height: 22px; background: #eee3cc; border-radius: 11px; overflow: hidden; margin-top: 8px; }
+.gm-timer i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #c0392b, #d99a1e); transition: width 1s linear; }
+.gm-timer span { position: relative; display: block; text-align: center; font-size: .8rem; font-weight: 700; line-height: 22px; color: #2b2116; }
+.gm-podium { list-style: none; padding: 0; display: grid; gap: 8px; font-size: 1.15rem; }
+.gm-podium li { border-left: 8px solid; background: var(--card); padding: 10px 14px; border-radius: 8px; }
+.gm-teams { display: flex; flex-wrap: wrap; gap: 6px; }
+.gm-teams span { border: 2px solid; border-radius: 999px; padding: 2px 10px; font-size: .9rem; opacity: .7; }
+.gm-teams span.on { opacity: 1; font-weight: 700; }
+
+/* Időutazó */
+.to-cur { position: sticky; top: 4px; z-index: 5; background: var(--bg); padding: 6px 0; }
+.to-line { display: grid; gap: 0; margin-top: 8px; border-left: 4px solid #8a6a3d; padding-left: 12px; }
+.to-card { display: flex; gap: 12px; align-items: center; background: #fffdf6; color: #2b2116; border: 1px solid #d8c49a; border-radius: 10px; padding: 10px 12px; margin: 4px 0; box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
+.to-card .to-year { flex: 0 0 auto; min-width: 70px; font-weight: 800; color: #8a6a3d; font-size: 1.05rem; }
+.to-new { border: 2px dashed #d99a1e; background: #fff8e1; }
+.to-q { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #d99a1e; color: #fff; font-size: 1.5rem; font-weight: 800; }
+.to-ok { border: 2px solid #3f8f5a; background: #eaf6ec; animation: to-pop .4s; }
+.to-bad { border: 2px solid #c0392b; background: #fbeaea; animation: to-pop .4s; }
+@keyframes to-pop { from { transform: scale(.9); } to { transform: scale(1); } }
+.to-gap { display: block; width: 100%; margin: 2px 0; padding: 6px; border: 2px dashed #c9a35c; border-radius: 8px; background: transparent; color: #8a6a3d; font-weight: 700; cursor: pointer; }
+.to-gap:hover, .to-gap:focus { background: #fff1cc; border-style: solid; }
+
+/* Ki vagyok én? */
+.kv-who { font-size: 1.7rem; margin: 8px 0; }
+.kv-turn, .tv-turn, .ts-turn { font-weight: 800; font-size: 1.15rem; margin: 6px 0; }
+.kv-clues { display: grid; gap: 8px; padding-left: 1.4em; font-size: 1.1rem; }
+.kv-clues li { background: #fffdf6; color: #2b2116; border: 1px solid #e2d3b0; border-radius: 8px; padding: 8px 12px; }
+.kv-clues li.new { border-color: #d99a1e; box-shadow: 0 0 0 3px #f5dfa6; animation: to-pop .4s; }
+.kv-pts { font-size: 1rem; }
+.kv-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin: 12px 0; }
+.fs-on .kv-clues { font-size: 1.35rem; } .fs-on .kv-opts .option { font-size: 1.15rem; }
+
+/* Tudásfal */
+.tv-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-size: 1.2rem; padding-right: 220px; }
+.tv-teams { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.tv-team { flex: 1 1 140px; display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 3px solid var(--tc); border-radius: 10px; padding: 8px 12px; background: var(--card); opacity: .75; }
+.tv-team b { font-size: 1.5rem; } .tv-team.on { opacity: 1; box-shadow: 0 0 0 4px color-mix(in srgb, var(--tc) 30%, transparent); }
+.tv-board { display: grid; gap: 6px; }
+.tv-cat { background: #1f3a68; color: #fff; text-align: center; font-weight: 800; padding: 10px 4px; border-radius: 8px; font-size: .95rem; }
+.tv-cell { background: #2f5d9b; color: #ffd76a; font-weight: 900; font-size: clamp(1.1rem, 3.4vw, 2.2rem); border: 0; border-radius: 8px; padding: clamp(10px, 2.4vw, 26px) 4px; cursor: pointer; text-shadow: 0 2px 0 rgb(0 0 0 / .3); }
+.tv-cell:hover:not(:disabled) { filter: brightness(1.15); transform: scale(1.03); }
+.tv-cell.used { background: #9aa3ad; color: #fff; cursor: default; }
+.tv-double { text-align: center; padding: 30px 10px; }
+.tv-double > div { font-size: clamp(2rem, 7vw, 4rem); font-weight: 900; color: #d99a1e; }
+.tv-end { padding: 10px 0; }
+.fs-on .gm-q .quiz-prompt { font-size: 1.6rem; } .fs-on .gm-q .option { font-size: 1.2rem; }
+@media (max-width: 600px) { .tv-cat { font-size: .7rem; padding: 6px 2px; } .tv-head { padding-right: 0; } }
+
+/* Időút társas */
+.ts-wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(240px, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 760px) { .ts-wrap { grid-template-columns: 1fr; } }
+.ts-board { display: grid; gap: 4px; }
+.ts-cell { position: relative; aspect-ratio: 1; border-radius: 10px; color: #fff; display: grid; place-items: center; border: 2px solid rgb(0 0 0 / .15); min-width: 0; }
+.ts-cell.ts-kapu, .ts-cell.ts-parbaj, .ts-cell.ts-szerencse, .ts-cell.ts-var { color: #2b2116; border: 2px solid #c9a35c; }
+.ts-num { position: absolute; top: 2px; left: 5px; font-size: .65rem; opacity: .8; }
+.ts-ic { font-size: clamp(1rem, 3vw, 1.6rem); }
+.ts-tokens { position: absolute; bottom: 1px; right: 2px; left: 2px; text-align: center; font-size: clamp(.8rem, 2.4vw, 1.3rem); line-height: 1; }
+.ts-tokens .cur { display: inline-block; animation: ts-bob 1s infinite; }
+@keyframes ts-bob { 50% { transform: translateY(-4px); } }
+.ts-players { display: grid; gap: 6px; }
+.ts-pl { border: 2px solid var(--tc); border-radius: 8px; padding: 6px 10px; display: flex; gap: 6px; align-items: center; opacity: .7; }
+.ts-pl b { margin-left: auto; } .ts-pl.on { opacity: 1; font-weight: 700; }
+.ts-log { background: #fff8e1; color: #2b2116; border-radius: 8px; padding: 8px 10px; }
+.ts-roll { width: 100%; font-size: 1.3rem; }
+.ts-die { font-size: 2rem; margin-left: 10px; vertical-align: middle; }
+.ts-card { background: #f6ecd2; color: #2b2116; border: 2px solid #8a6a3d; border-radius: 10px; padding: 12px; font-size: 1.05rem; }
+.ts-order { display: grid; gap: 6px; } .ts-order .option.on { border-color: #d99a1e; background: #fff1cc; } .ts-n { color: #8a6a3d; margin-right: 4px; }
