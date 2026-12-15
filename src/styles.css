@@ -2441,3 +2441,4 @@ mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; bor
 .pz-stage img.pz-rot { max-width: 100vh; max-height: 100vw; }
 .cn-zoom { display: inline-flex; align-items: center; gap: 4px; }
 .cn-fig-grid img { cursor: zoom-in; }
+.tk-lesson { margin: 10px 0 22px; } .tk-lesson h3 { font-size: 1.05rem; margin: 6px 0 10px; }
