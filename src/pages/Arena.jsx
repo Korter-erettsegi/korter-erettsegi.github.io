@@ -498,6 +498,10 @@ export function ArenaGame() {
     } catch (e) { toast(e.message, 'bad'); }
   };
 
+  const bot = async (lv, remove) => {
+    try { await call('arena_bot', { p_arena: id, p_level: lv || 2, p_remove: remove || null }, tok); load(); }
+    catch (e) { toast(e.message, 'bad'); }
+  };
   const control = async (fn, okMsg) => {
     try { await call(fn, { p_arena: id }, tok); if (okMsg) toast(okMsg, 'ok'); load(); hero?.refresh?.(); }
     catch (e) { toast(e.message, 'bad'); }
@@ -531,9 +535,21 @@ export function ArenaGame() {
         <div className="card arena-lobby">
           <h2>Várakozás a játékosokra…</h2>
           <div className="arena-players">
-            {st.players.map((p) => <span key={p.id} className="arena-pl" style={{ '--pc': COLORS[p.color % 12] }}>{p.nickname}{p.hero ? ` · ${p.hero}` : ''}</span>)}
+            {st.players.map((p) => (
+              <span key={p.id} className="arena-pl" style={{ '--pc': COLORS[p.color % 12] }}>
+                {p.bot ? '🤖 ' : ''}{p.nickname}{p.hero ? ` · ${p.hero}` : ''}
+                {p.bot && (st.host || st.teacher) && <button type="button" className="arena-pl-x" aria-label="Gépi ellenfél eltávolítása" onClick={() => bot(null, p.id)}>✕</button>}
+              </span>
+            ))}
           </div>
-          <p className="small muted">Legalább 2 játékos kell. Tét: {st.settings.stake} arany fejenként.</p>
+          {(st.host || st.teacher) && (
+            <div className="arena-bots row gap wrap center-v">
+              <b>🤖 Gépi ellenfél:</b>
+              {[[1, 'Kezdő'], [2, 'Haladó'], [3, 'Mester']].map(([lv, l]) => <button key={lv} type="button" className="btn btn-sm" onClick={() => bot(lv)}>+ {l}</button>)}
+              <span className="small muted">Egyedül is játszhatsz: adj hozzá egy vagy több gépi ellenfelet. Gépi meccsen nincs tét és jutalom, csak gyakorlás.</span>
+            </div>
+          )}
+          <p className="small muted">Legalább 2 játékos kell (a gépi ellenfél is számít). {st.settings.bots ? 'Gyakorlómeccs – nincs tét.' : `Tét: ${st.settings.stake} arany fejenként.`}</p>
           <div className="row gap wrap">
             {!st.teacher && !me && <button className="btn btn-primary" onClick={() => control('arena_join', 'Beléptél!')}>Belépés ({st.settings.stake} 🪙)</button>}
             {st.teacher && <button className="btn btn-primary" onClick={teacherJoin}>🎮 Beszállok én is</button>}
@@ -552,8 +568,9 @@ export function ArenaGame() {
               <>
                 <div className="arena-trophy">🏆</div>
                 <h2>{st.result?.winners?.map((w) => w.nickname).join(' és ')} nyert!</h2>
-                <p>{st.result?.top} pont · a kassza ({st.result?.pot} 🪙) a győztesé{st.result?.winners?.length > 1 ? 'ké, egyenlő részben' : ''}, és új tartomány a birodalmába.</p>
-                {me && leader && st.result?.winners?.some((w) => w.nickname === st.players.find((p) => p.id === me)?.nickname) && <p className="arena-win">Gratulálok! +{st.result.share} 🪙 és +1 🗺️ tartomány – alapíts új várat a <Link to="/birodalom">Birodalomban</Link>!</p>}
+                {st.settings.bots ? <p>{st.result?.top} pont · gyakorlómeccs gépi ellenféllel (nincs tét és jutalom).</p>
+                  : <p>{st.result?.top} pont · a kassza ({st.result?.pot} 🪙) a győztesé{st.result?.winners?.length > 1 ? 'ké, egyenlő részben' : ''}, és új tartomány a birodalmába.</p>}
+                {me && leader && !st.settings.bots && st.result?.winners?.some((w) => w.nickname === st.players.find((p) => p.id === me)?.nickname) && <p className="arena-win">Gratulálok! +{st.result.share} 🪙 és +1 🗺️ tartomány – alapíts új várat a <Link to="/birodalom">Birodalomban</Link>!</p>}
               </>
             )}
           <Link className="btn" to="/arena">Új meccs</Link>

@@ -11,6 +11,7 @@ import { useFullscreen } from '../FullscreenBox.jsx';
 import { useGameScope } from '../games/ui.jsx';
 import { makeQuestion, CAT_LABEL } from '../games/pool.js';
 import BANK from '../games/idovandorKerdesek.js';
+import { BOT_LEVELS, botHit } from '../games/bots.js';
 
 const COLORS = ['#ba342c', '#1858b1', '#087253', '#87388d', '#a95a05', '#176573'];
 const HOUSES = ['Sólyom', 'Holló', 'Szarvas', 'Griff', 'Oroszlán', 'Delfin'];
@@ -80,6 +81,7 @@ export default function Tarsas() {
   const [mode, setMode] = useState(saved?.mode ?? 0);
   const [n, setN] = useState(saved?.n ?? 2);
   const [bots, setBots] = useState(saved?.bots ?? 1);
+  const [botLv, setBotLv] = useState(saved?.botLv ?? 2);
   const [kids, setKids] = useState(saved?.kids ?? 30);
   const [mins, setMins] = useState(saved?.mins ?? 20);
   const [level, setLevel] = useState(saved?.level ?? 0);
@@ -93,7 +95,7 @@ export default function Tarsas() {
   const gRef = useRef(g); gRef.current = g;
   const dlgRef = useRef(dlg); dlgRef.current = dlg;
 
-  useEffect(() => { try { localStorage.setItem('kortar-idovandor', JSON.stringify({ mode, n, bots, kids, mins, level, src, chosen, names })); } catch { /* nincs */ } }, [mode, n, bots, kids, mins, level, src, chosen, names]);
+  useEffect(() => { try { localStorage.setItem('kortar-idovandor', JSON.stringify({ mode, n, bots, botLv, kids, mins, level, src, chosen, names })); } catch { /* nincs */ } }, [mode, n, bots, botLv, kids, mins, level, src, chosen, names]);
 
   const teams = mode === 2 ? Math.max(2, Math.min(n, kids, 6)) : n;
   const ownPool = useMemo(() => OWN.filter((q) => chosen[q.topic] && (!level || q.lvl === level)), [chosen, level]);
@@ -124,14 +126,14 @@ export default function Tarsas() {
     if (pool.length < 3) { setDlg({ kind: 'msg', text: src === 'sajat' ? 'Válassz legalább egy témát!' : 'Ebben a körben kevés a kérdés – válassz tágabb korszakot vagy témát!' }); return; }
     const count = mode ? teams : bots + 1;
     const players = Array.from({ length: count }, (_, i) => ({
-      name: !mode && i ? `${HOUSES[i]} · gép` : (names[i] || '').trim() || (mode === 2 ? HOUSES[i] : `Vándor ${i + 1}`),
+      name: !mode && i ? `${HOUSES[i]} · ${BOT_LEVELS[botLv - 1][1].replace(/^\S+\s/, '').toLowerCase()} gép` : (names[i] || '').trim() || (mode === 2 ? HOUSES[i] : `Vándor ${i + 1}`),
       pos: 1, hits: 0, used: [], bag: [], bot: !mode && i > 0, delta: 0, loot: [],
     }));
     timers.current.token++;
     timers.current.last = Date.now();
     setClock(mins * 60000);
     setDlg(null);
-    setG({ mode, n: count, kids, mins, level, players, pool, deck: [], round: 0, die: 0, phase: 'ready', q: null, opts: [], votes: [], risks: [], mistakes: [], remaining: mins * 60000 });
+    setG({ mode, n: count, kids, mins, level, botLv, players, pool, deck: [], round: 0, die: 0, phase: 'ready', q: null, opts: [], votes: [], risks: [], mistakes: [], remaining: mins * 60000 });
     window.scrollTo(0, 0);
   };
 
@@ -166,8 +168,8 @@ export default function Tarsas() {
       const p = { ...p0, used: [...p0.used], bag: [...p0.bag] };
       const f = fork(p, s.die);
       if (p.bot) {
-        votes[i] = Math.random() < (s.level === 2 ? 0.55 : 0.72) ? answer : (answer + 1 + Math.floor(Math.random() * 2)) % 3;
-        risks[i] = !!f && Math.random() < 0.5;
+        votes[i] = botHit(s.botLv || 2, s.level === 2 ? 0.12 : 0) ? answer : (answer + 1 + Math.floor(Math.random() * 2)) % 3;
+        risks[i] = !!f && Math.random() < [0.3, 0.5, 0.7][(s.botLv || 2) - 1];
       }
       const ok = votes[i] === answer; const old = p.pos;
       if (f && (risks[i] || (ok && p.pos + s.die > f))) p.used.push(f);
@@ -237,6 +239,12 @@ export default function Tarsas() {
                 <div className="iv-modes">
                   {MODES.map((m, i) => <button key={m} type="button" className={i === mode ? 'active' : ''} onClick={() => { setMode(i); setN(i === 2 ? Math.min(6, kids) : 2); }}>{m}</button>)}
                 </div>
+                {mode === 0 && bots > 0 && (
+                  <div>
+                    <div className="iv-label">A gépi ellenfelek erőssége</div>
+                    <div className="iv-modes">{BOT_LEVELS.map(([k, l, d]) => <button key={k} type="button" title={d} className={botLv === k ? 'active' : ''} onClick={() => setBotLv(k)}>{l}</button>)}</div>
+                  </div>
+                )}
                 {mode === 2 && (
                   <label className="iv-row">Diákok száma (2–30)
                     <input type="number" min={2} max={30} value={kids} onChange={(e) => { const k = Math.min(30, Math.max(2, Math.floor(+e.target.value || 2))); setKids(k); setN((x) => Math.min(k, x, 6)); }} />

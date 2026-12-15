@@ -1,5 +1,7 @@
 // Toronyostrom: 15 emeletes vártorony, emeletenként egy kérdés a lektorált tananyagokból és a Követelmények lexikonból
 import { useEffect, useState } from 'react';
+import { BotPicker } from '../games/ui.jsx';
+import { botHit, botName } from '../games/bots.js';
 import { Link, useSearchParams } from 'react-router-dom';
 import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
@@ -21,6 +23,7 @@ export default function Ladder() {
   const { isTeacher, student } = useAuth();
   const [sp] = useSearchParams();
   const [mats, setMats] = useState([]);
+  const [rival, setRival] = useState(0);
   const [cfg, setCfg] = useState(() => ({
     materials: sp.get('anyag') ? [sp.get('anyag')] : [],
     chapters: sp.get('anyag') && sp.get('fejezet') != null ? [{ m: sp.get('anyag'), i: Number(sp.get('fejezet')) }] : [],
@@ -91,7 +94,7 @@ export default function Ladder() {
       const okT = new Set(lexi.filter((i) => i.s === subject).map((i) => i.tm));
       const topics = cfg.topics.filter((t) => okT.has(t));
       const d = await rpc('ladder_start', { p_cfg: { ...cfg, topics, lex: cfg.lex || topics.length > 0, subject } });
-      setGame({ ...d, k: 0, used: [], removed: [], votes: null, hint: '', pick: null, res: null, over: false });
+      setGame({ ...d, k: 0, used: [], removed: [], votes: null, hint: '', pick: null, res: null, over: false, rival: rival ? { lv: rival, k: 0, out: false } : null });
     } catch (e) { toast(e.message, 'bad'); }
     finally { setBusy(false); }
   };
@@ -175,6 +178,7 @@ export default function Ladder() {
           <h3 className="mt">{geo ? '4' : '5'}. Nehézség</h3>
           <div className="seg">{[['konnyu', '🙂 Könnyű'], ['kozepes', '😐 Közepes'], ['nehez', '😤 Nehéz']].map(([k, l]) => <button key={k} type="button" className={cfg.diff === k ? 'on' : ''} onClick={() => setCfg({ ...cfg, diff: k })}>{l}</button>)}</div>
           <label className="row gap center-v mt"><input type="checkbox" checked={cfg.lex} onChange={(e) => setCfg({ ...cfg, lex: e.target.checked })} /> Kérdések a Követelmények lexikonból is (ha kevés a tananyagkérdés)</label>
+          <BotPicker lv={rival} setLv={setRival} label="🤖 Gépi kihívó (ugyanazt a tornyot ostromolja)" />
           <button className="btn btn-primary btn-lg mt" disabled={busy} onClick={start}>{busy ? 'Épül a torony…' : '🏰 Indulhat az ostrom!'}</button>
         </div>
       </div>
@@ -191,6 +195,10 @@ export default function Ladder() {
   );
 }
 
+// a gépi kihívó egy emeletet próbál meg / a hátralévőket végigjátssza
+const rivalStep = (x) => (botHit(x.lv, x.k * 0.018) ? { ...x, k: x.k + 1 } : { ...x, out: true });
+const rivalRest = (x) => { let R = x; while (R && !R.out && R.k < 15) R = rivalStep(R); return R; };
+
 function Play({ game, setGame, rpc, isTeacher }) {
   const hero = useHero();
   const [lock, setLock] = useState(false);
@@ -204,7 +212,13 @@ function Play({ game, setGame, rpc, isTeacher }) {
     try {
       const r = await rpc('ladder_answer', { p_id: game.id, p_pick: n });
       await new Promise((ok) => setTimeout(ok, 900));
-      upd({ res: r });
+      // a gépi kihívó is megpróbálja ezt az emeletet; ha a játéknak vége, a hátralévő emeleteket is
+      setGame((g) => {
+        let R = g.rival; if (!R || R.out) return { ...g, res: r };
+        if (R.k <= g.k) R = rivalStep(R);
+        if (r.status !== 'play') R = rivalRest(R);
+        return { ...g, res: r, rival: R };
+      });
       hero?.answer?.(!!r.ok, 'toronyostrom', 'ismeret');
       if (r.status !== 'play') { upd({ over: true }); if (r.reward) { toast(`+${r.reward} 🪙 arany!`, 'ok'); hero?.refresh?.(); } }
     } catch (e) { toast(e.message, 'bad'); }
@@ -230,12 +244,13 @@ function Play({ game, setGame, rpc, isTeacher }) {
     if (!confirm(`Visszavonulsz? Megtartod a ${game.k ? vals[game.k - 1] : 0} pontot.`)) return;
     try {
       const r = await rpc('ladder_quit', { p_id: game.id });
-      upd({ res: { ...r, ok: null }, over: true });
+      setGame((g) => ({ ...g, res: { ...r, ok: null }, over: true, rival: rivalRest(g.rival) }));
       if (r.reward) { toast(`+${r.reward} 🪙 arany!`, 'ok'); hero?.refresh?.(); }
     } catch (e) { toast(e.message, 'bad'); }
   };
 
   const res = game.res;
+  const userK = res ? (res.status === 'won' ? 15 : res.ok ? (res.k ?? game.k + 1) : game.k) : game.k;
   return (
     <div className="container page ladder-page">
       <div className="ladder-play">
@@ -267,6 +282,7 @@ function Play({ game, setGame, rpc, isTeacher }) {
               {game.over ? (
                 <div className="mt">
                   <h2>{res.status === 'won' ? '🏰 Bevetted a tornyot! A zászlód a csúcson leng.' : `Eredmény: ${res.prize} pont`}</h2>
+                  {game.rival && <p className="ladder-rival-res">{botName(0, game.rival.lv)}: {game.rival.k}. emeletig jutott. <b>{userK > game.rival.k ? '🏆 Magasabbra jutottál!' : userK === game.rival.k ? '🤝 Ugyanoda jutottatok.' : '🤖 A gép most magasabbra jutott.'}</b></p>}
                   {res.reward ? <p>Jutalom: <b>+{res.reward} 🪙</b></p> : isTeacher ? <p className="muted">Tanári próbajáték – jutalom nélkül.</p> : res.prize ? <p className="muted">Mára elérted az 5 jutalmazott játékot.</p> : null}
                   <div className="row gap"><button className="btn btn-primary" onClick={() => setGame(null)}>Új játék</button><Link className="btn" to="/tanulas">📚 Tanulás</Link></div>
                 </div>
@@ -285,7 +301,7 @@ function Play({ game, setGame, rpc, isTeacher }) {
         <ol className="ladder-steps" reversed>
           {vals.map((v, i) => i).reverse().map((i) => (
             <li key={i} className={`${i === game.k && !game.over ? 'now' : ''} ${i < game.k ? 'done' : ''} ${SAFE.includes(i) ? 'safe' : ''}`}>
-              <span>{i + 1}</span><b>{vals[i]}</b>
+              <span>{i + 1}</span><b>{vals[i]}</b>{game.rival && Math.min(game.rival.k, 14) === i && <em className="ladder-bot" title={botName(0, game.rival.lv)}>🤖{game.rival.out ? '✖' : ''}</em>}
             </li>
           ))}
         </ol>

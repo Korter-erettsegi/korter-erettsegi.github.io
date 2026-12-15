@@ -6,6 +6,7 @@ import { useAsync } from '../useAsync.js';
 import { useSubject } from '../subject.jsx';
 import { supabase } from '../supabase.js';
 import { lessonItems, CAT_LABEL } from './pool.js';
+import { BOT_LEVELS } from './bots.js';
 
 // Témaválasztó: visszaadja a játék elemeit (items: a kiválasztott körből, pool: a tantárgy/szint egésze a rossz válaszokhoz)
 export function useGameScope() {
@@ -129,5 +130,23 @@ export function QCard({ q, onDone, extra, doneLabel = 'Tovább', timer = 0 }) {
         </div>
       )}
     </div>
+  );
+}
+
+// Gépi ellenfél választó: nincs / kezdő / haladó / mester (+ opcionálisan darabszám)
+export function BotPicker({ lv, setLv, count, setCount, max = 3, label = '🤖 Gépi ellenfél', allowNone = true }) {
+  return (
+    <>
+      <label className="field-label">{label}</label>
+      <div className="seg wrap">
+        {allowNone && <button type="button" className={!lv ? 'on' : ''} onClick={() => setLv(0)}>Nincs</button>}
+        {BOT_LEVELS.map(([k, l, d]) => <button key={k} type="button" className={lv === k ? 'on' : ''} title={d} onClick={() => setLv(k)}>{l}</button>)}
+      </div>
+      {lv > 0 && setCount && (
+        <div className="seg mt-s">
+          {Array.from({ length: max }, (_, i) => i + 1).map((k) => <button key={k} type="button" className={count === k ? 'on' : ''} onClick={() => setCount(k)}>{k} gép</button>)}
+        </div>
+      )}
+    </>
   );
 }

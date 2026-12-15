@@ -4,7 +4,8 @@ import { useMemo, useState } from 'react';
 import { CATEGORIES, shuffle } from '../data.js';
 import { useHero } from '../hero.jsx';
 import FullscreenBox from '../FullscreenBox.jsx';
-import { useGameScope, TeamSetup, teamName, TEAM_COLORS } from '../games/ui.jsx';
+import { useGameScope, TeamSetup, teamName, TEAM_COLORS, BotPicker } from '../games/ui.jsx';
+import { botHit, botName } from '../games/bots.js';
 import { CAT_LABEL, CAT_ICON, mask, sentencesOf, similar } from '../games/pool.js';
 
 const KINDS = ['személy', 'fogalom', 'topográfia'];
@@ -30,12 +31,13 @@ export default function KiVagyokEn() {
   const [n, setN] = useState(1);
   const [names, setNames] = useState([]);
   const [game, setGame] = useState(null);
+  const [rival, setRival] = useState(0);
   const playable = useMemo(() => scope.items.filter((i) => kinds.includes(i.c) && i.x && i.x.length > 40), [scope.items, kinds]);
   const counts = useMemo(() => Object.fromEntries(KINDS.map((k) => [k, scope.items.filter((i) => i.c === k).length])), [scope.items]);
 
   const start = () => {
     const deck = shuffle(playable).slice(0, rounds);
-    setGame({ deck, i: 0, cur: buildRound(deck[0], scope.pool), scores: Array(n).fill(0), n, names });
+    setGame({ deck, i: 0, cur: buildRound(deck[0], scope.pool), scores: Array(n).fill(0), n, names, rival: n === 1 && rival ? { lv: rival, score: 0, last: null } : null });
   };
 
   if (game) return <Play game={game} setGame={setGame} pool={scope.pool} onRestart={start} />;
@@ -54,6 +56,7 @@ export default function KiVagyokEn() {
         <label className="field-label">Körök száma</label>
         <div className="seg">{[5, 10, 15, 20].map((k) => <button key={k} className={rounds === k ? 'on' : ''} onClick={() => setRounds(k)}>{k}</button>)}</div>
         <TeamSetup n={n} setN={setN} names={names} setNames={setNames} />
+        {n === 1 && <BotPicker lv={rival} setLv={setRival} label="🤖 Gépi ellenfél (ugyanazokat a rejtvényeket fejti)" />}
         <div className="row gap center-v mt">
           <button className="btn btn-primary btn-lg" onClick={start} disabled={scope.loading || playable.length < 6}>▶ Kezdjük!</button>
           <span className="muted">{scope.loading ? 'Betöltés…' : `${playable.length} rejtvény`}</span>
@@ -76,11 +79,18 @@ function Play({ game, setGame, pool, onRestart }) {
     if (r.res || r.out.includes(opt)) return;
     if (opt === r.item.t) {
       if (game.n === 1) hero?.answer?.(true, 'jatek', r.item.c === 'topográfia' ? 'topografia' : r.item.c === 'fogalom' ? 'fogalom' : 'ismeret');
-      setGame((g) => ({ ...g, scores: g.scores.map((s, k) => (k === team ? s + pts : s)), cur: { ...g.cur, res: { ok: true, pts }, shown: max } }));
+      setGame((g) => ({ ...g, rival: botRound(g), scores: g.scores.map((s, k) => (k === team ? s + pts : s)), cur: { ...g.cur, res: { ok: true, pts }, shown: max } }));
       return;
     }
-    if (r.shown >= max) { setGame((g) => ({ ...g, cur: { ...g.cur, out: [...g.cur.out, opt], res: { ok: false } } })); return; }
+    if (r.shown >= max) { setGame((g) => ({ ...g, rival: botRound(g), cur: { ...g.cur, out: [...g.cur.out, opt], res: { ok: false } } })); return; }
     set((c) => ({ out: [...c.out, opt], shown: c.shown + 1 }));
+  };
+  // a gép a forduló végén „fejti meg” ugyanezt: minél több tippet lát, annál biztosabb
+  const botRound = (g) => {
+    if (!g.rival) return g.rival;
+    let pts = 0;
+    for (let k = 1; k <= max; k++) if (botHit(g.rival.lv, 0.42 - k * 0.1)) { pts = Math.max(1, 5 - (k - 1)); break; }
+    return { ...g.rival, score: g.rival.score + pts, last: pts };
   };
   const next = () => setGame((g) => (g.i + 1 >= g.deck.length ? { ...g, done: true } : { ...g, i: g.i + 1, cur: buildRound(g.deck[g.i + 1], pool) }));
 
@@ -90,7 +100,11 @@ function Play({ game, setGame, pool, onRestart }) {
       <div className="container page narrow">
         <h1>Vége a játéknak! 🎉</h1>
         {game.n === 1
-          ? <div className="stat-row"><div className="stat"><b>{game.scores[0]}</b><span>pont ({game.deck.length * 5}-ből)</span></div></div>
+          ? <>
+            <div className="stat-row"><div className="stat"><b>{game.scores[0]}</b><span>pont ({game.deck.length * 5}-ből)</span></div>
+              {game.rival && <div className="stat"><b>🤖 {game.rival.score}</b><span>a gép pontja</span></div>}</div>
+            {game.rival && <h2>{game.scores[0] > game.rival.score ? '🏆 Legyőzted a gépi ellenfelet!' : game.scores[0] === game.rival.score ? '🤝 Döntetlen a géppel.' : '🤖 Most a gép nyert – próbáld újra!'}</h2>}
+          </>
           : <ol className="gm-podium">{order.map(([s, k], p) => <li key={k} style={{ borderColor: TEAM_COLORS[k] }}>{['🥇', '🥈', '🥉', '4.'][p]} <b>{teamName(game.names, k)}</b> – {s} pont</li>)}</ol>}
         <div className="row gap mt"><button className="btn btn-primary" onClick={onRestart}>Új játék</button><button className="btn" onClick={() => setGame(null)}>Beállítások</button></div>
       </div>
@@ -104,7 +118,7 @@ function Play({ game, setGame, pool, onRestart }) {
           <span className="muted">{game.i + 1}. rejtvény / {game.deck.length}</span>
           {game.n > 1
             ? <span className="gm-teams">{game.scores.map((s, k) => <span key={k} className={k === team ? 'on' : ''} style={{ borderColor: TEAM_COLORS[k] }}>{teamName(game.names, k)}: <b>{s}</b></span>)}</span>
-            : <span className="score">{game.scores[0]} pont</span>}
+            : <span className="score">{game.scores[0]} pont{game.rival ? ` · 🤖 ${game.rival.score}` : ''}</span>}
         </div>
         {game.n > 1 && <p className="kv-turn" style={{ color: TEAM_COLORS[team] }}>▶ {teamName(game.names, team)} következik</p>}
         <h2 className="kv-who">{CAT_ICON[r.item.c]} {WHO[r.item.c]}</h2>
@@ -126,6 +140,7 @@ function Play({ game, setGame, pool, onRestart }) {
           <div className={r.res.ok ? 'feedback ok' : 'feedback bad'}>
             <b>{r.res.ok ? `Eltaláltad! +${r.res.pts} pont` : 'Ez most nem sikerült.'}</b>
             <div className="mt-s"><b>{r.item.t}</b>: {r.item.x}</div>
+            {game.rival && <div className="small mt-s">{botName(0, game.rival.lv)}: {game.rival.last ? `+${game.rival.last} pont` : 'nem találta ki'}</div>}
             <button className="btn btn-primary mt-s" onClick={next} autoFocus>{game.i + 1 >= game.deck.length ? 'Eredmény' : 'Következő rejtvény'} ↵</button>
           </div>
         )}

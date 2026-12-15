@@ -6,17 +6,21 @@ import { useHero } from '../hero.jsx';
 import { useSearchParams } from 'react-router-dom';
 import { supabase } from '../supabase.js';
 import { makeQuestion, lessonItems } from '../games/pool.js';
+import { BotPicker } from '../games/ui.jsx';
+import { botHit, botName } from '../games/bots.js';
 
 const SKILL_OF = { fogalom: 'fogalom', 'évszám': 'kronologia', 'személy': 'ismeret', 'topográfia': 'topografia' };
 
 const CAT_LABEL = Object.fromEntries(CATEGORIES.map(([k, , one]) => [k, one]));
 
-function Track({ pos, total }) {
+function Track({ pos, total, rival }) {
   const pct = Math.min(100, (pos / total) * 100);
+  const rp = rival != null ? Math.min(100, (rival / total) * 100) : null;
   return (
     <div className="track" aria-label={`${pos} / ${total}`}>
       <div className="track-fill" style={{ width: `${pct}%` }} />
       <span className="runner" style={{ left: `calc(${pct}% - 14px)` }}>🏃</span>
+      {rp != null && <span className="runner runner-bot" style={{ left: `calc(${rp}% - 14px)` }}>🤖</span>}
       <span className="finish">🏁</span>
     </div>
   );
@@ -54,6 +58,7 @@ export default function Porgeto() {
   const toggleCat = (k) => setCats((c) => (c.includes(k) ? c.filter((x) => x !== k) : [...c, k]));
 
   const [auto, setAuto] = useState(true);
+  const [rival, setRival] = useState(0);
 
   const start = () => {
     const activeCats = cats.filter((c) => playable.some((i) => i.c === c));
@@ -62,6 +67,7 @@ export default function Porgeto() {
       pool, playable, cats: activeCats, rounds: Math.min(rounds, playable.length), auto,
       qs: [], used: [], i: 0, phase: 'spin', rot: 0, landed: null,
       score: 0, right: 0, answered: null, wrong: [], done: false,
+      rival: rival ? { lv: rival, right: 0, score: 0 } : null,
     });
   };
 
@@ -128,6 +134,8 @@ export default function Porgeto() {
             <button key={n} className={rounds === n ? 'on' : ''} onClick={() => setRounds(n)}>{n}</button>
           ))}
         </div>
+
+        <BotPicker lv={rival} setLv={setRival} label="🤖 Gépi ellenfél (versenyfutás)" />
 
         <label className="check mt">
           <input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} /> A kerék magától pörög a következő kérdés előtt
@@ -240,8 +248,12 @@ function Game({ game, setGame, onRestart }) {
         if (r?.coins) setGame((g) => ({ ...g, gold: (g.gold || 0) + r.coins, answered: g.answered ? { ...g.answered, coins: r.coins } : g.answered }));
       });
     }
+    // a gépi ellenfél ugyanerre a kérdésre válaszol
+    const bok = game.rival ? botHit(game.rival.lv, q.item.l === 'emelt' ? 0.08 : 0) : null;
+    const bgain = bok ? 100 + Math.round(Math.random() * 15 * game.rival.lv) : 0;
     setGame((g) => ({
       ...g,
+      rival: g.rival ? { ...g.rival, right: g.rival.right + (bok ? 1 : 0), score: g.rival.score + bgain, last: bok } : null,
       answered: { opt, ok, gain },
       score: g.score + gain,
       right: g.right + (ok ? 1 : 0),
@@ -288,7 +300,9 @@ function Game({ game, setGame, onRestart }) {
           <div className="stat"><b>{game.right}/{asked}</b><span>helyes</span></div>
           <div className="stat"><b>{pct}%</b><span>pontosság</span></div>
           {game.gold > 0 && <div className="stat"><b>🪙 {game.gold}</b><span>arany a hősödnek</span></div>}
+          {game.rival && <div className="stat"><b>🤖 {game.rival.score}</b><span>a gép pontja</span></div>}
         </div>
+        {game.rival && <h2>{game.score > game.rival.score ? '🏆 Legyőzted a gépi ellenfelet!' : game.score === game.rival.score ? '🤝 Döntetlen a géppel.' : '🤖 Most a gép nyert – próbáld újra!'}</h2>}
         <div className="row gap mt">
           <button className="btn btn-primary" onClick={onRestart}>Új futam ugyanezzel</button>
           <button className="btn" onClick={() => setGame(null)}>Beállítások</button>
@@ -317,7 +331,8 @@ function Game({ game, setGame, onRestart }) {
         <span className="muted">{game.i + 1}. kérdés / {game.rounds}</span>
         <span className="score">{game.score} pont</span>
       </div>
-      <Track pos={game.right} total={game.rounds} />
+      <Track pos={game.right} total={game.rounds} rival={game.rival ? game.rival.right : null} />
+      {game.rival && <p className="small muted">{botName(0, game.rival.lv)}: <b>{game.rival.score}</b> pont · {game.rival.right} helyes</p>}
 
       {game.phase === 'spin' && (
         <div className="quiz-card center">
@@ -359,6 +374,7 @@ function Game({ game, setGame, onRestart }) {
           <div className={a.ok ? 'feedback ok' : 'feedback bad'}>
             <b>{a.ok ? `Helyes! +${a.gain} pont${a.coins ? ` · +${a.coins} 🪙` : ''}` : 'Nem ez a helyes válasz.'}</b>
             <div className="mt-s"><b>{q.item.t}</b>{q.item.e ? ` – ${q.item.e}` : ''}: {q.item.x}</div>
+            {game.rival && <div className="small mt-s">🤖 A gépi ellenfél {game.rival.last ? 'is eltalálta.' : 'most hibázott.'}</div>}
             <button className="btn btn-primary mt-s" onClick={next} autoFocus>
               {game.i + 1 >= game.rounds ? 'Eredmény' : 'Pörgetés'} ↵
             </button>
