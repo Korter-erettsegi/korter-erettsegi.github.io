@@ -49,7 +49,7 @@ function korterQuestions(items, pool, level) {
     const rev = level === 1 ? true : level === 2 ? false : Math.random() < 0.6;
     const q = makeQuestion(it, pool, it.c === 'évszám' ? undefined : rev);
     if (!q) continue;
-    out.push({ text: q.prompt, ask: q.ask, correct: q.correct, wrong: q.options.filter((o) => o !== q.correct).slice(0, 2), tag: `${CAT_LABEL[it.c]} · ${it.tk || ''}`, long: q.promptIsLong });
+    out.push({ text: q.prompt, ask: q.ask, correct: q.correct, wrong: q.wrong.slice(0, 2), tag: `${CAT_LABEL[it.c]} · ${it.tk || ''}`, long: q.promptIsLong });
     if (out.length >= 240) break;
   }
   return out;

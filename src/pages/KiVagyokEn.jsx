@@ -5,7 +5,7 @@ import { CATEGORIES, shuffle } from '../data.js';
 import { useHero } from '../hero.jsx';
 import FullscreenBox from '../FullscreenBox.jsx';
 import { useGameScope, TeamSetup, teamName, TEAM_COLORS } from '../games/ui.jsx';
-import { CAT_LABEL, CAT_ICON, mask, sentencesOf } from '../games/pool.js';
+import { CAT_LABEL, CAT_ICON, mask, sentencesOf, similar } from '../games/pool.js';
 
 const KINDS = ['személy', 'fogalom', 'topográfia'];
 const WHO = { személy: 'Ki vagyok én?', fogalom: 'Mi vagyok én?', topográfia: 'Hol vagyok én?' };
@@ -18,10 +18,8 @@ function buildRound(item, pool) {
     ss[0],
     `Kezdőbetűm: „${item.t.trim()[0].toUpperCase()}”, ${item.t.trim().length} karakter vagyok.`,
   ].filter(Boolean);
-  const same = pool.filter((p) => p.c === item.c && p.t !== item.t);
-  const near = shuffle(same.filter((p) => p.tk === item.tk));
-  const names = [];
-  for (const p of [...near, ...shuffle(same)]) { if (!names.includes(p.t)) names.push(p.t); if (names.length === 5) break; }
+  // a legjobban összetéveszthető nevek: azonos fajta (pl. város–város, uralkodó–uralkodó), téma, korszak
+  const names = similar(item, pool, 5);
   return { item, clues, options: shuffle([item.t, ...names]), shown: 1, out: [], res: null };
 }
 
