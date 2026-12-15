@@ -13,7 +13,7 @@ import { askAI, mdToHtml } from '../ai.js';
 import { toast, useHero } from '../hero.jsx';
 import EraDesk, { eraFor } from '../EraDesk.jsx';
 import Cornell from './Cornell.jsx';
-import FullText from './FullText.jsx';
+import FullText, { TkPages } from './FullText.jsx';
 import AtlasMaps from '../AtlasMaps.jsx';
 import { Timeline, periodsOf, mindmapOf } from './NoteVisuals.jsx';
 import MindMap from './MindMap.jsx';
@@ -420,7 +420,7 @@ function TimeBands({ chapters, done }) {
 // ---------- Egy fejezet feldolgozása ----------
 const secsText = (secs) => secs.map((x) => `${x.h ? `## ${x.h}\n` : ''}${x.paras.map((p) => (p.bullet ? `- ${p.t}` : p.t)).join('\n')}`).join('\n\n').slice(0, 45000);
 
-const TABS = [['teljes', '📖 Teljes tananyag'], ['vazlat', '📋 Vázlat'], ['terkep', '🧠 Gondolattérkép'], ['lepesek', '🪜 Lépésről lépésre'], ['fogalmak', '💡 Fogalmak'], ['evszamok', '📅 Évszámok'], ['szemelyek', '👤 Személyek és helyek'], ['ok', '🔗 Ok és okozat'], ['cornell', '📓 Cornell-jegyzet'], ['forrasok', '📜 Források'], ['kerdezz', '🦉 Kérdezz'], ['video', '🎬 Videók']];
+const TABS = [['teljes', '📖 Teljes tananyag'], ['tankonyv', '📗 Tankönyv'], ['vazlat', '📋 Vázlat'], ['terkep', '🧠 Gondolattérkép'], ['lepesek', '🪜 Lépésről lépésre'], ['fogalmak', '💡 Fogalmak'], ['evszamok', '📅 Évszámok'], ['szemelyek', '👤 Személyek és helyek'], ['ok', '🔗 Ok és okozat'], ['cornell', '📓 Cornell-jegyzet'], ['forrasok', '📜 Források'], ['kerdezz', '🦉 Kérdezz'], ['video', '🎬 Videók']];
 
 // „Ezt kell tudnod”: a fejezet legfontosabb pontjai egy pillantásra
 function KnowBox({ ch }) {
@@ -440,7 +440,7 @@ function KnowBox({ ch }) {
 
 // a 12 fül három tanulási lépésbe rendezve (+ továbbiak)
 const STEPS = [
-  ['megertem', '1. Megértem', 'Olvasd el, lásd át', ['vazlat', 'terkep', 'teljes']],
+  ['megertem', '1. Megértem', 'Olvasd el, lásd át', ['vazlat', 'terkep', 'teljes', 'tankonyv']],
   ['megtanulom', '2. Megtanulom', 'Jegyzet és kártyák', ['cornell', 'fogalmak', 'evszamok', 'szemelyek']],
   ['ellenorzom', '3. Ellenőrzöm', 'Kérdések, feladatok', ['lepesek', 'ok']],
   ['tobb', '➕ Továbbiak', 'Források, Mentor, videók', ['forrasok', 'kerdezz', 'video']],
@@ -612,14 +612,15 @@ export function StudyChapter() {
             ))}
           </div>
           <div className="study-tabs" role="tablist">
-            {STEPS.find((g) => g[0] === stepOf(tab))[3].map((k) => TABS.find((t) => t[0] === k)).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
+            {STEPS.find((g) => g[0] === stepOf(tab))[3].filter((k) => k !== 'tankonyv' || sub0?.tk?.length).map((k) => TABS.find((t) => t[0] === k)).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
             {stepOf(tab) === 'ellenorzom' && ch && <Link role="tab" className="study-tab-link" to={`/porgeto?lecke=${mid}:${i}${al != null ? `:${al}` : ''}`}>🎡 Pörgető ebből</Link>}
             {stepOf(tab) === 'ellenorzom' && ch && <Link role="tab" className="study-tab-link" to={`/toronyostrom?anyag=${mid}&fejezet=${key}`}>🏰 Toronyostrom ebből</Link>}
             {stepOf(tab) === 'ellenorzom' && <button role="tab" onClick={() => document.querySelector('.fgy-practice')?.scrollIntoView({ behavior: 'smooth' })}>✍️ Érettségi feladatok</button>}
           </div>
           <FullscreenBox className="panel study-panel">
-            {!ch && tab !== 'teljes' && <div className="study-loading"><span className="spinner" /> A Mentor még dolgozik ezen a részen – addig olvasd a „📖 Teljes tananyag” fület!</div>}
-            {tab === 'teljes' && <FullText key={`${mid}-${i}-${al}`} pageImgs={sub0?.imgs} pdfUrl={full.pdfLinks?.find((l) => !l.url.includes('#page='))?.url} secs={full.secs} from={full.from} images={full.images} body={full.body} loading={full.loading} error={full.error} />}
+            {!ch && tab !== 'teljes' && tab !== 'tankonyv' && <div className="study-loading"><span className="spinner" /> A Mentor még dolgozik ezen a részen – addig olvasd a „📖 Teljes tananyag” fület!</div>}
+            {tab === 'tankonyv' && <TkPages tk={sub0?.tk} />}
+            {tab === 'teljes' && <FullText key={`${mid}-${i}-${al}`} tk={sub0?.tk} pageImgs={sub0?.imgs} pdfUrl={full.pdfLinks?.find((l) => !l.url.includes('#page='))?.url} secs={full.secs} from={full.from} images={full.images} body={full.body} loading={full.loading} error={full.error} />}
             {ch && tab === 'vazlat' && <Timeline periods={periodsOf(ch, meta)} />}
             {ch && tab === 'vazlat' && (
               <div className="study-outline">
