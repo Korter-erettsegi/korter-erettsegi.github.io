@@ -2639,7 +2639,7 @@ mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; bor
 .sz-story { font-size: 1.08rem; line-height: 1.5; background: color-mix(in srgb, var(--card, #fff) 85%, #8a6a3d 15%); border-left: 5px solid #b07a1e; padding: 12px 14px; border-radius: 10px; }
 .sz-roles ul { margin: 4px 0; padding-left: 1.2em; } .sz-roles, .sz-class { font-size: .92rem; }
 .sz-main { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 12px; align-items: start; }
-.sz-room { position: relative; aspect-ratio: 1600 / 922; background-size: cover; background-position: center; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 18px rgb(0 0 0 / .18); }
+.sz-room { position: relative; aspect-ratio: 16 / 9; background-size: 100% 100%; background-position: center; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 18px rgb(0 0 0 / .18); }
 .sz-spot { position: absolute; border: 2px dashed rgb(255 220 120 / .0); background: transparent; border-radius: 10px; cursor: pointer; padding: 0; transition: background .2s, border-color .2s; }
 .sz-spot:hover, .sz-spot:focus-visible { background: rgb(255 214 102 / .18); border-color: rgb(255 214 102 / .95); outline: none; }
 .sz-pin { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: clamp(28px, 3.4vw, 46px); height: clamp(28px, 3.4vw, 46px); display: grid; place-items: center; border-radius: 50%;
@@ -2691,7 +2691,7 @@ mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; bor
 .sz-card-body { padding: 12px 14px; display: grid; gap: 6px; } .sz-card-body h3 { margin: 0; } .sz-card-body small { color: #b07a1e; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; font-size: .72rem; } .sz-card-body p { margin: 0; font-size: .92rem; color: var(--muted); }
 .sz-editor .sz-ed-grid { display: grid; grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.4fr); gap: 14px; align-items: start; }
 @media (max-width: 1000px) { .sz-editor .sz-ed-grid, .sz-main, .sz-intro { grid-template-columns: 1fr; } }
-.sz-ed-img { position: relative; aspect-ratio: 1600 / 922; background-size: cover; background-position: center; border-radius: 12px; cursor: crosshair; touch-action: none; user-select: none; }
+.sz-ed-img { position: relative; aspect-ratio: 16 / 9; background-size: 100% 100%; background-position: center; border-radius: 12px; cursor: crosshair; touch-action: none; user-select: none; }
 .sz-ed-rect { position: absolute; border: 2px dashed #ffd466; background: rgb(255 212 102 / .12); border-radius: 6px; pointer-events: none; }
 .sz-ed-rect.on { border: 3px solid #ff7a2e; background: rgb(255 122 46 / .22); }
 .sz-ed-rect span { position: absolute; left: 0; top: -20px; font-size: .72rem; background: rgb(20 16 12 / .78); color: #fff; padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
@@ -2708,3 +2708,4 @@ mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; bor
   .sz-psheet { break-after: page; font-size: 11pt; } .sz-psheet:last-child { break-after: auto; }
   .sz-pbox { border: 1px solid #999; border-radius: 6px; padding: 6px 8px; margin: 6px 0; } .sz-pline { border-bottom: 1px dotted #888; height: 18px; }
 }
+.kv-ctx { margin: -4px 0 8px; font-size: .85rem; opacity: .75; }

@@ -137,7 +137,7 @@ export function sentencesOf(x) {
   const out = [];
   for (const p of parts) {
     const prev = out[out.length - 1];
-    if (prev && (/(\b(Kr|e|u|i|sz|kb|stb|pl|ún|ill|vö|St|Szt|[IVXLC]+|\d+))\.$/u.test(prev) || /^[a-záéíóöőúüű0-9(]/u.test(p))) out[out.length - 1] = `${prev} ${p}`;
+    if (prev && (/(\b(Kr|e|u|i|sz|kb|stb|pl|ún|ill|vö|St|Szt|[IVXLC]+|\d+))\.$/u.test(prev) || /^[a-záéíóöőúüű(]/u.test(p))) out[out.length - 1] = `${prev} ${p}`;
     else out.push(p);
   }
   return out.map((s) => s.trim()).filter(Boolean);

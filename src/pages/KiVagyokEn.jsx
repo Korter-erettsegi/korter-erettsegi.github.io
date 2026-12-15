@@ -11,17 +11,34 @@ import { CAT_LABEL, CAT_ICON, mask, sentencesOf, similar } from '../games/pool.j
 const KINDS = ['személy', 'fogalom', 'topográfia'];
 const WHO = { személy: 'Ki vagyok én?', fogalom: 'Mi vagyok én?', topográfia: 'Hol vagyok én?' };
 
+// A leírás tagmondatokra bontva, a név kitakarva: minden tipp a fogalomhoz/személyhez/helyhez kötődő információ.
+// Sorrend: a mellékes részletektől a meghatározásig (az első mondat eleje a legárulkodóbb), végül a kezdőbetű.
+const LINK = /^(amely(et|nek|ben|re|ről|ből|hez|től|ek)?|aki(t|nek|vel|ről)?|ahol|ahonnan|ahova|és|de|majd|ezzel|ezért|mert|illetve|valamint|így|ekkor|mivel)\s+/i;
+const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+function cluesOf(item) {
+  const out = [];
+  sentencesOf(item.x).forEach((sent, si) => {
+    const parts = sent.replace(/[.!?]+$/, '').split(/,\s+(?=(?:és|de|majd|ezzel|ezért|mert|illetve|valamint|így|ekkor|mivel)(?!\p{L}))|;\s+/iu);
+    let buf = '';
+    parts.forEach((pt, pi) => {
+      buf = buf ? `${buf}, ${pt}` : pt;
+      if (buf.length >= 28 || pi === parts.length - 1) { out.push({ si, pi, t: buf }); buf = ''; }
+    });
+  });
+  const clean = (x) => { const m = mask(x, item.t).replace(LINK, '').trim(); return m.replace(/▒▒▒/g, '').replace(/[\s,.()–-]/g, '').length > 12 ? `${cap(m)}.` : null; };
+  const head = out.find((o) => o.si === 0 && o.pi === 0);
+  const rest = out.filter((o) => o !== head).reverse().map((o) => clean(o.t)).filter(Boolean);
+  const def = head ? clean(head.t) : null;
+  return [...rest.slice(0, 3), def].filter(Boolean);
+}
+
 function buildRound(item, pool) {
-  const ss = sentencesOf(item.x).map((s) => mask(s, item.t)).filter((s) => s.replace(/▒▒▒/g, '').trim().length > 12);
-  const clues = [
-    `${CAT_LABEL[item.c]} vagyok · ${item.tk}${item.tm ? ` · ${item.tm}` : ''}`,
-    ...ss.slice(1).reverse().slice(0, 2),
-    ss[0],
-    `Kezdőbetűm: „${item.t.trim()[0].toUpperCase()}”, ${item.t.trim().length} karakter vagyok.`,
-  ].filter(Boolean);
+  const content = cluesOf(item);
+  const clues = [...content, `Kezdőbetűm: „${item.t.trim()[0].toUpperCase()}”, ${item.t.trim().length} karakter vagyok.`];
+  const ctx = [CAT_LABEL[item.c], item.tk, item.tm && !item.tk.includes(item.tm) && !item.tm.includes(item.tk.replace(/^\d+\.\s*/, '')) ? item.tm : null].filter(Boolean).join(' · ');
   // a legjobban összetéveszthető nevek: azonos fajta (pl. város–város, uralkodó–uralkodó), téma, korszak
   const names = similar(item, pool, 5);
-  return { item, clues, options: shuffle([item.t, ...names]), shown: 1, out: [], res: null };
+  return { item, clues, ctx, options: shuffle([item.t, ...names]), shown: 1, out: [], res: null };
 }
 
 export default function KiVagyokEn() {
@@ -122,6 +139,7 @@ function Play({ game, setGame, pool, onRestart }) {
         </div>
         {game.n > 1 && <p className="kv-turn" style={{ color: TEAM_COLORS[team] }}>▶ {teamName(game.names, team)} következik</p>}
         <h2 className="kv-who">{CAT_ICON[r.item.c]} {WHO[r.item.c]}</h2>
+        <p className="kv-ctx">{r.ctx}</p>
         <ol className="kv-clues">
           {r.clues.slice(0, r.shown).map((c, k) => <li key={k} className={k === r.shown - 1 && !r.res ? 'new' : ''}>{c}</li>)}
         </ol>
