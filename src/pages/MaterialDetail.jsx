@@ -1,3 +1,4 @@
+import { AttachedCornell } from './CornellMaker.jsx';
 import { Link, useParams } from 'react-router-dom';
 import FullscreenBox from '../FullscreenBox.jsx';
 import ReactMarkdown from 'react-markdown';
@@ -108,6 +109,7 @@ export default function MaterialDetail() {
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.body}</ReactMarkdown>
         </article>
       )}
+      <AttachedCornell materialId={m.id} />
       {m.dg?.chapters?.some((c) => c.subs?.length) && (
         <section className="md-lessons">
           <h2>{m.dg.geo ? 'Leckék témakörönként' : 'Fejezetek és alfejezetek'}</h2>

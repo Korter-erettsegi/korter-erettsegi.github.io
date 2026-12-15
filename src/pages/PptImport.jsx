@@ -105,7 +105,7 @@ async function chartData(zip, path) {
 }
 
 // egy kép kicsinyítése (max. 1600 px) és JPG-tömörítése; ha a böngésző nem tudja megnyitni (pl. EMF), null
-async function shrink(blob) {
+export async function shrink(blob) {
   try {
     const bmp = await createImageBitmap(blob);
     if (bmp.width < 160 || bmp.height < 120) return null; // ikon, logó
@@ -116,7 +116,7 @@ async function shrink(blob) {
   } catch { return null; }
 }
 
-async function readPptx(JSZip, name, data) {
+export async function readPptx(JSZip, name, data) {
   const zip = await JSZip.loadAsync(data);
   const pres = 'ppt/presentation.xml';
   const pd = await xml(zip, pres); if (!pd) return null;

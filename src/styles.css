@@ -2300,3 +2300,48 @@ mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; bor
 .fgy-practice .lvl{display:inline-block;font-size:.72rem;padding:0 .4rem;border-radius:6px;background:#e8eefc;margin-right:.35rem}
 .fgy-practice .lvl.e{background:#fde9d9}
 .seg button.on:hover:not(:disabled) { background: var(--primary); color: var(--primary-fg); }
+
+/* Cornell-jegyzet készítő */
+.cn-form label { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; font-weight: 600; }
+.cn-form select, .cn-form input[type=text], .cn-form input:not([type]) { font: inherit; padding: 6px 8px; }
+.cn-row { display: flex; flex-wrap: wrap; gap: 12px; } .cn-row label { flex: 1 1 220px; }
+.cn-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.cn-figs { margin-top: 18px; }
+.cn-fig-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.cn-fig { margin: 0; background: #fffdf6; border: 1px solid #d8c59a; border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 6px; break-inside: avoid; }
+.cn-fig.wide { grid-column: 1 / -1; }
+.cn-fig.off { opacity: .4; }
+.cn-fig img { width: 100%; max-height: 420px; object-fit: contain; background: #fff; border-radius: 6px; }
+.cn-fig figcaption { display: flex; flex-direction: column; gap: 3px; font-size: .9rem; color: #2b2116; }
+.cn-fig figcaption input[type=text], .cn-fig figcaption input:not([type]) { font: inherit; padding: 4px 6px; }
+.cn-kind { font-size: .75rem; color: #8a6a3d; text-transform: uppercase; letter-spacing: .03em; }
+.cn-table-wrap { overflow-x: auto; }
+.cn-table { border-collapse: collapse; width: 100%; font-size: .9rem; background: #fff; }
+.cn-table th, .cn-table td { border: 1px solid #c9a35c; padding: 4px 8px; text-align: left; vertical-align: top; }
+.cn-table th { background: #1f3a33; color: #fff; }
+.cn-list li { margin: 4px 0; }
+.cn-attach { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
+.cn-attach label { display: flex; gap: 6px; align-items: center; }
+.md-cornell { margin: 16px 0; } .md-cornell li { margin: 4px 0; }
+/* kivetítés */
+.cn-proj { position: fixed; inset: 0; z-index: 9999; background: #1f3a33; display: flex; flex-direction: column; color: #2b2116; }
+.cn-slide { flex: 1; margin: 2.5vh 3vw 0; background: #f6efdc; border-radius: 14px; padding: 3vh 4vw; overflow: auto; display: flex; flex-direction: column; }
+.cn-slide h2 { font-size: clamp(1.6rem, 3.4vw, 3rem); margin: 0 0 2vh; color: #1f3a33; border-bottom: 4px solid #c9a04a; padding-bottom: 1vh; }
+.cn-slide.cn-title { justify-content: center; background: #1f3a33; color: #fff; }
+.cn-slide.cn-title h1 { font-size: clamp(2.2rem, 5vw, 4.4rem); margin: 0; } .cn-slide.cn-title p { color: #c9a04a; font-size: 1.6rem; }
+.cn-sl-body { display: flex; gap: 3vw; } .cn-sl-body ul { flex: 1; font-size: clamp(1.1rem, 2.1vw, 2rem); line-height: 1.45; }
+.cn-sl-body aside { flex: 0 0 28%; background: #ede3c8; border-radius: 10px; padding: 1.5vh 1.5vw; font-size: clamp(1rem, 1.6vw, 1.5rem); }
+.cn-sl-fig { flex: 1; display: flex; gap: 2vw; min-height: 0; } .cn-sl-fig img { flex: 1; min-width: 0; max-height: 70vh; object-fit: contain; background: #fff; border-radius: 8px; }
+.cn-sl-fig aside { flex: 0 0 28%; font-size: clamp(1rem, 1.6vw, 1.5rem); }
+.cn-sl-tab .cn-table { font-size: clamp(.9rem, 1.4vw, 1.4rem); }
+.cn-pairs { border-collapse: collapse; font-size: clamp(1rem, 1.8vw, 1.7rem); } .cn-pairs th, .cn-pairs td { border-bottom: 1px solid #c9a04a; padding: 1vh 1vw; text-align: left; vertical-align: top; } .cn-pairs th { width: 28%; color: #1f3a33; }
+.cn-sum { font-size: clamp(1.2rem, 2.2vw, 2.1rem); line-height: 1.5; }
+.cn-proj-bar { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 1.2vh; color: #fff; }
+.cn-proj-bar button { background: #c9a04a; border: 0; border-radius: 8px; padding: 6px 14px; font: inherit; cursor: pointer; } .cn-proj-bar button:disabled { opacity: .4; }
+@media print {
+  body.printing-cn * { visibility: hidden; }
+  body.printing-cn .cn-print, body.printing-cn .cn-print * { visibility: visible; }
+  body.printing-cn .cn-print { position: absolute; left: 0; top: 0; width: 100%; font-size: 11pt; }
+  body.printing-cn .cornell-tools, body.printing-cn .cn-print .no-print { display: none; }
+  .cn-fig img { max-height: 9cm; }
+}
