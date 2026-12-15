@@ -59,7 +59,7 @@ function TeacherEmpires() {
       <section className={`emp-head era-${shown.era}`}>
         <Skyline />
         <div className="emp-head-main">
-          <p className="emp-kicker">🏰 Birodalom · tanári nézet</p>
+          <p className="emp-kicker">👑 Trónra fel! · tanári nézet</p>
           <h1>{view ? `${view.name} – ${view.nickname}` : 'Az osztály birodalmai'}</h1>
           <p style={{ margin: 0 }}>{view ? `${ROLES[view.role]?.icon} ${ROLES[view.role]?.name} · ${ERAS[view.era - 1]?.name} · 🪙 ${view.coins} · 👥 ${view.pop}` : 'A diákok a hősükkel alapítanak birodalmat; itt látod, ki hol tart. Kattints egy sorra a birodalma térképéért.'}</p>
         </div>
@@ -128,7 +128,7 @@ function StudentEmpire() {
   if (err) {
     return (
       <div className="container page">
-        <h1>🏰 Birodalom</h1>
+        <h1>👑 Trónra fel!</h1>
         <p className="error">{/function|Could not find/i.test(err) ? 'A Birodalom még nincs bekapcsolva (a tanárnak le kell futtatnia a 08_birodalom_arena.sql fájlt).' : err}</p>
       </div>
     );
@@ -137,7 +137,7 @@ function StudentEmpire() {
   if (emp.nohero) {
     return (
       <div className="container page narrow">
-        <h1>🏰 Birodalom</h1>
+        <h1>👑 Trónra fel!</h1>
         <p>A birodalmat a hősöd alapítja. Előbb hozd létre a hősödet!</p>
         <Link className="btn btn-primary" to="/hos">Hősöm</Link>
       </div>

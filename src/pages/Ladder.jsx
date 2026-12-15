@@ -96,7 +96,7 @@ export default function Ladder() {
     finally { setBusy(false); }
   };
 
-  if (!isTeacher && !student) return <div className="container page"><h1>🏰 Toronyostrom</h1><p>Lépj be a játékhoz.</p></div>;
+  if (!isTeacher && !student) return <div className="container page"><h1>🏰 Toronyroham</h1><p>Lépj be a játékhoz.</p></div>;
   if (game) return <Play game={game} setGame={setGame} rpc={rpc} isTeacher={isTeacher} />;
 
   // a Követelmények témái (korszakonként), a kijelölt korszakokra szűkítve
@@ -114,7 +114,7 @@ export default function Ladder() {
     <div className="container page ladder-page">
       <section className="ladder-hero">
         <Skyline />
-        <p className="emp-kicker">🏰 Toronyostrom</p>
+        <p className="emp-kicker">🏰 Toronyroham</p>
         <h1>Vedd be a vártornyot!</h1>
         <p className="lead">A torony 15 emeletét kell egymás után elfoglalnod: minden emeleten egy egyre nehezebb kérdés vár a tananyagból. Az 5. és a 10. emelet megerősített őrhely – ha elbuksz, onnan nem dobnak vissza. Három segítséged van: felezés, a Mentor tippje és az osztály szavazata. {isTeacher && <b>Tanárként jutalom nélkül, kipróbálásra játszol.</b>}</p>
       </section>

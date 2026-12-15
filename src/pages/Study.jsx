@@ -613,10 +613,10 @@ export function StudyChapter() {
           </div>
           <div className="study-tabs" role="tablist">
             {STEPS.find((g) => g[0] === stepOf(tab))[3].filter((k) => k !== 'tankonyv' || sub0?.tk?.length).map((k) => TABS.find((t) => t[0] === k)).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
-            {stepOf(tab) === 'ellenorzom' && ch && <Link role="tab" className="study-tab-link" to={`/porgeto?lecke=${mid}:${i}${al != null ? `:${al}` : ''}`}>🎡 Pörgető ebből</Link>}
-            {stepOf(tab) === 'ellenorzom' && ch && <Link role="tab" className="study-tab-link" to={`/toronyostrom?anyag=${mid}&fejezet=${key}`}>🏰 Toronyostrom ebből</Link>}
-            {stepOf(tab) === 'ellenorzom' && ch && <Link role="tab" className="study-tab-link" to={`/idoutazo?lecke=${mid}:${i}${al != null ? `:${al}` : ''}`}>⏳ Időutazó</Link>}
-            {stepOf(tab) === 'ellenorzom' && ch && <Link role="tab" className="study-tab-link" to={`/kivagyoken?lecke=${mid}:${i}${al != null ? `:${al}` : ''}`}>🎭 Ki vagyok én?</Link>}
+            {stepOf(tab) === 'ellenorzom' && ch && <Link role="tab" className="study-tab-link" to={`/porgeto?lecke=${mid}:${i}${al != null ? `:${al}` : ''}`}>🎡 Korpörgető ebből</Link>}
+            {stepOf(tab) === 'ellenorzom' && ch && <Link role="tab" className="study-tab-link" to={`/toronyostrom?anyag=${mid}&fejezet=${key}`}>🏰 Toronyroham ebből</Link>}
+            {stepOf(tab) === 'ellenorzom' && ch && <Link role="tab" className="study-tab-link" to={`/idoutazo?lecke=${mid}:${i}${al != null ? `:${al}` : ''}`}>⏳ Időzavar</Link>}
+            {stepOf(tab) === 'ellenorzom' && ch && <Link role="tab" className="study-tab-link" to={`/kivagyoken?lecke=${mid}:${i}${al != null ? `:${al}` : ''}`}>🎭 Álarc mögött</Link>}
             {stepOf(tab) === 'ellenorzom' && <button role="tab" onClick={() => document.querySelector('.fgy-practice')?.scrollIntoView({ behavior: 'smooth' })}>✍️ Érettségi feladatok</button>}
           </div>
           <FullscreenBox className="panel study-panel">
@@ -668,7 +668,7 @@ export function StudyChapter() {
           </FullscreenBox>
           {mat?.subject === 'tortenelem' && mat?.level !== 'alt' && meta && <FgyPractice meta={meta} />}
           <div className="row gap wrap mt">
-            <Link className="btn btn-primary" to={`/toronyostrom?anyag=${mid}&fejezet=${i}`}>🏰 Toronyostrom ebből a fejezetből</Link>
+            <Link className="btn btn-primary" to={`/toronyostrom?anyag=${mid}&fejezet=${i}`}>🏰 Toronyroham ebből a fejezetből</Link>
             {dig && (() => {
               const subs = dig.chapters[i]?.subs || [];
               if (al != null && al + 1 < subs.length) return <Link className="btn" to={`/tanulas/${mid}/${i}?al=${al + 1}`}>Következő: {subs[al + 1].label} →</Link>;

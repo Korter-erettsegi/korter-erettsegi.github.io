@@ -108,7 +108,7 @@ export function ArenaList() {
     <div className="container page arena-page">
       <section className="arena-hero">
         <div>
-          <p className="emp-kicker">⚔️ Aréna</p>
+          <p className="emp-kicker">⚔️ TérHarc</p>
           <h1>Foglald el a Kárpát-medencét!</h1>
           <p className="lead">Válaszolj helyesen, és a mező a tiéd. Ellenfél mezőjét is elfoglalhatod – ő pontot veszít. A győztes elviszi a teljes tétet, és új tartományt kap a birodalmába.</p>
         </div>
