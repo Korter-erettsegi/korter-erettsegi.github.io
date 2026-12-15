@@ -1,4 +1,5 @@
 // MI- és kvízhívások közös segédfüggvényei
+import { isPreview } from './previewFetch.js';
 import { supabase } from './supabase.js';
 import { getStudent } from './student.js';
 
@@ -7,7 +8,7 @@ export async function askAI(body) {
   if (!supabase) throw new Error('A tárhely nincs beállítva.');
   const st = getStudent();
   const { data, error } = await supabase.functions.invoke('kortar-ai', {
-    body: { ...body, ...(st ? { token: st.token } : {}) },
+    body: { ...body, ...(st ? { token: st.token } : {}), ...(isPreview() ? { as_student: true } : {}) },
   });
   if (error) {
     let msg = '';

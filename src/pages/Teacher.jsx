@@ -1,3 +1,4 @@
+import { PreviewPicker } from '../App.jsx';
 import { useEffect, useMemo, useState } from 'react';
 import { ensureLexikon } from '../lexikonSync.js';
 import { Link } from 'react-router-dom';
@@ -73,6 +74,7 @@ function SetPassword() {
 }
 
 function Dashboard() {
+  const [pv, setPv] = useState(false);
   const { session } = useAuth();
   const [q, setQ] = useState('');
   const [folder, setFolder] = useState('');
@@ -137,6 +139,8 @@ function Dashboard() {
         <Link to="/tanar/kvizek" className="btn">🧩 Kvízek és élő játék</Link>
         <Link to="/tanar/oraterv" className="btn">📝 Óratervező, vázlat</Link>
         <Link to="/tanar/cornell" className="btn">🗒️ Cornell-jegyzet készítő</Link>
+        <button className="btn" onClick={() => setPv(true)}>👁️ Diáknézet (így látják a diákok)</button>
+        {pv && <PreviewPicker onClose={() => setPv(false)} />}
         <Link to="/tanar/diasor" className="btn">🎞️ Diasor (Canva)</Link>
         <Link to="/tanar/ppt-import" className="btn">📥 Diasorok feltöltése</Link>
         <Link to="/szobeli#feltoltes" className="btn">🎓 Érettségi tételek</Link>

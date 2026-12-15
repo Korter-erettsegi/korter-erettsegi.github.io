@@ -1,3 +1,4 @@
+import { isPreview, previewInfo, startPreview, stopPreview } from './preview.js';
 import Hub, { FEATURES, DOORS, useVisibleFeatures } from './pages/Hub.jsx';
 import { createContext, lazy, Suspense, useContext, useEffect, useState } from 'react';
 import InstallButton from './Install.jsx';
@@ -104,8 +105,13 @@ function AuthProvider({ children }) {
   }, [student?.token]);
 
   const logoutStudent = () => { clearStudent(); setStudent(null); };
+  // diáknézet: a valódi tanár diákként látja az alkalmazást (a kiválasztott osztály beállításaival)
+  const preview = state.isTeacher && isPreview() ? previewInfo() : null;
+  const value = preview
+    ? { ...state, isTeacher: false, realTeacher: true, preview, student, setStudent, logoutStudent: stopPreview }
+    : { ...state, realTeacher: state.isTeacher, preview: null, student, setStudent, logoutStudent };
   return (
-    <AuthCtx.Provider value={{ ...state, student, setStudent, logoutStudent }}>
+    <AuthCtx.Provider value={value}>
       {children}
     </AuthCtx.Provider>
   );
@@ -136,6 +142,7 @@ function Header() {
   const allowKey = isTeacher || !student ? 'tortenelem,foldrajz' : ['tortenelem', 'foldrajz'].filter((k) => !has(`nincs_${k}`)).join(',');
   useEffect(() => { setAllowed(allowKey.split(',')); }, [allowKey]);
   const feats = useVisibleFeatures();
+  const [pv, setPv] = useState(false);
 
   return (
     <header className="topbar">
@@ -173,6 +180,8 @@ function Header() {
             {dark ? '☀' : '☾'}
           </button>
           {isTeacher && <Link to="/tanar" className="btn btn-primary btn-sm">Tanári felület</Link>}
+          {isTeacher && <button className="btn btn-sm pv-btn" onClick={() => setPv(true)} title="Nézd meg, hogyan látják a diákok">👁️<span className="nt-l"> Diáknézet</span></button>}
+          {pv && <PreviewPicker onClose={() => setPv(false)} />}
           {student && !isTeacher && <HeroBadge />}
           {student && !isTeacher && (
             <span className="student-chip" title={student.className}>
@@ -184,6 +193,40 @@ function Header() {
         </div>
       </div>
     </header>
+  );
+}
+
+// diáknézet: osztályválasztó (tanár) és felső sáv (diáknézetben)
+export function PreviewPicker({ onClose }) {
+  const [list, setList] = useState(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { supabase.from('classes').select('id,name,active').order('name').then(({ data }) => setList((data || []).filter((c) => c.active !== false))); }, []);
+  const go = async (c) => { setBusy(true); try { await startPreview(c); } catch (e) { alert(e.message); setBusy(false); } };
+  return (
+    <div className="pv-modal" onClick={onClose}>
+      <div className="pv-box" onClick={(e) => e.stopPropagation()}>
+        <h2>👁️ Diáknézet</h2>
+        <p>Válaszd ki, melyik osztály szemével nézd a KorTért. Pontosan azt fogod látni, amit az osztály diákjai: csak az ott bekapcsolt funkciókat és tantárgyakat, csak a közzétett anyagokat, tanári gombok nélkül. A „Tanár” nevű osztálytagként jársz benn, a diákok statisztikáit ez nem befolyásolja.</p>
+        {!list ? <p className="muted">Betöltés…</p> : !list.length ? <p>Még nincs osztály. Az „Osztályok” oldalon hozhatsz létre egyet.</p> : (
+          <div className="pv-list">{list.map((c) => <button key={c.id} className="btn" disabled={busy} onClick={() => go(c)}>{c.name}</button>)}</div>
+        )}
+        <button className="btn btn-ghost mt" onClick={onClose}>Mégse</button>
+      </div>
+    </div>
+  );
+}
+
+function PreviewBar() {
+  const { preview } = useAuth();
+  const [pick, setPick] = useState(false);
+  if (!preview) return null;
+  return (
+    <div className="pv-bar no-print">
+      <span>👁️ <b>Diáknézet</b> · {preview.className} – így látják a diákok</span>
+      <button className="btn btn-sm" onClick={() => setPick(true)}>Másik osztály</button>
+      <button className="btn btn-sm btn-primary" onClick={stopPreview}>✕ Vissza a tanári nézetbe</button>
+      {pick && <PreviewPicker onClose={() => setPick(false)} />}
+    </div>
   );
 }
 
@@ -213,11 +256,11 @@ function BottomBar() {
 }
 
 function Footer() {
-  const { isTeacher, student } = useAuth();
+  const { isTeacher, student, preview } = useAuth();
   return (
     <footer className="footer">
       <div className="container footer-inner">
-        {!isTeacher && <Link to="/tanar">Tanári belépés</Link>}
+        {!isTeacher && !preview && <Link to="/tanar">Tanári belépés</Link>}
         {(isTeacher || student) && <Link to="/visszajelzes">⭐ {isTeacher ? 'Visszajelzések' : 'Értékelés, javaslat'}</Link>}
         <span>KorTér · érettségi felkészítő történelemből és földrajzból</span>
         <span>A lexikon és az esszék magyarázatai MI segítségével készültek, tanári ellenőrzésük folyamatos.</span>
@@ -334,6 +377,7 @@ export default function App() {
       <ScrollTop />
       <RoomBackdrop />
       <BackButton />
+      <PreviewBar />
       <Header />
       <main>
         <Suspense fallback={<div className="container page"><p className="muted">Betöltés…</p></div>}>
