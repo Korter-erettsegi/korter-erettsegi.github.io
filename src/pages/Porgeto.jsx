@@ -3,6 +3,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { loadLexikaAll, levelMatch, SUBJECTS, LEVELS, CATEGORIES, shuffle, uniqueInOrder } from '../data.js';
 import { useAsync } from '../useAsync.js';
 import { useHero } from '../hero.jsx';
+import { useSearchParams } from 'react-router-dom';
+import { supabase } from '../supabase.js';
 
 const SKILL_OF = { fogalom: 'fogalom', 'évszám': 'kronologia', 'személy': 'ismeret', 'topográfia': 'topografia' };
 
@@ -64,31 +66,50 @@ function Track({ pos, total }) {
   );
 }
 
+// egy tanulási lecke (Tanulás → fejezet) fogalmai, évszámai, személyei, helyei mint játékelemek
+async function lessonItems(spec) {
+  const [mid, idx, al] = String(spec).split(':');
+  const key = al != null && al !== '' ? 1000 + Number(idx) * 50 + Number(al) : Number(idx);
+  const { data } = await supabase.from('material_chapters').select('data').eq('material_id', mid).eq('idx', key).maybeSingle();
+  const c = data?.data;
+  if (!c) return null;
+  const tk = c.title || 'Lecke';
+  const out = [];
+  (c.concepts || []).forEach((x, k) => x.t && x.x && out.push({ id: `L-c${k}`, c: 'fogalom', t: x.t, x: x.x, tk }));
+  (c.dates || []).forEach((x, k) => x.when && x.e && out.push({ id: `L-d${k}`, c: 'évszám', t: x.when, e: x.e, x: x.e, tk }));
+  (c.people || []).forEach((x, k) => x.n && x.x && out.push({ id: `L-p${k}`, c: 'személy', t: x.n, x: x.x, tk }));
+  (c.places || []).forEach((x, k) => x.n && x.x && out.push({ id: `L-h${k}`, c: 'topográfia', t: x.n, x: x.x, tk }));
+  return { title: tk, items: out };
+}
+
 export default function Porgeto() {
   const lex = useAsync(loadLexikaAll, []);
+  const [sp] = useSearchParams();
   const [subject, setSubject] = useSubject();
   const [level, setLevel] = useState('kozep');
   const [cats, setCats] = useState(['fogalom', 'évszám', 'személy', 'topográfia']);
-  const [topic, setTopic] = useState('');
+  const [topic, setTopic] = useState(sp.get('tk') || '');
+  const [themes, setThemes] = useState(() => (sp.get('tema') ? sp.get('tema').split('|') : []));
   const [rounds, setRounds] = useState(20);
   const [game, setGame] = useState(null);
+  const [lesson, setLesson] = useState(null); // { title, items } – egy lecke anyagából
+  useEffect(() => { if (sp.get('lecke') && supabase) lessonItems(sp.get('lecke')).then((l) => setLesson(l && l.items.length >= 4 ? l : false)); }, []);
 
-  const pool = useMemo(
-    () => (lex.data || []).filter((i) => i.s === subject && levelMatch(i, level)),
-    [lex.data, subject, level]
-  );
-  const topics = useMemo(() => uniqueInOrder(pool.map((i) => i.tk)), [pool]);
+  const all = useMemo(() => (lex.data || []).filter((i) => i.s === subject && levelMatch(i, level)), [lex.data, subject, level]);
+  const pool = useMemo(() => (lesson ? [...lesson.items, ...all] : all), [all, lesson]);
+  const topics = useMemo(() => uniqueInOrder(all.map((i) => i.tk)), [all]);
+  const themeList = useMemo(() => uniqueInOrder(all.filter((i) => !topic || i.tk === topic).map((i) => i.tm).filter(Boolean)), [all, topic]);
+  const inScope = useCallback((i) => (lesson ? String(i.id).startsWith('L-') : (!topic || i.tk === topic) && (!themes.length || themes.includes(i.tm))), [lesson, topic, themes]);
   const counts = useMemo(() => {
     const c = {};
-    pool.filter((i) => !topic || i.tk === topic).forEach((i) => (c[i.c] = (c[i.c] || 0) + 1));
+    pool.filter(inScope).forEach((i) => (c[i.c] = (c[i.c] || 0) + 1));
     return c;
-  }, [pool, topic]);
-  const playable = useMemo(
-    () => pool.filter((i) => cats.includes(i.c) && (!topic || i.tk === topic)),
-    [pool, cats, topic]
-  );
+  }, [pool, inScope]);
+  const playable = useMemo(() => pool.filter((i) => cats.includes(i.c) && inScope(i)), [pool, cats, inScope]);
 
-  useEffect(() => { setTopic(''); }, [subject, level]);
+  const first = useRef(true);
+  useEffect(() => { if (first.current) { first.current = false; return; } setTopic(''); setThemes([]); }, [subject, level]);
+  useEffect(() => { setThemes((t) => t.filter((x) => themeList.includes(x))); }, [themeList]);
 
   const toggleCat = (k) => setCats((c) => (c.includes(k) ? c.filter((x) => x !== k) : [...c, k]));
 
@@ -141,11 +162,25 @@ export default function Porgeto() {
           ))}
         </div>
 
-        <label className="field-label">Témakör</label>
-        <select className="input" value={topic} onChange={(e) => setTopic(e.target.value)}>
-          <option value="">Minden témakör</option>
-          {topics.map((t) => <option key={t} value={t}>{t}</option>)}
-        </select>
+        {lesson ? (
+          <div className="pg-lesson">
+            <b>📚 Ebből a leckéből játszol:</b> {lesson.title}
+            <button className="btn btn-sm" onClick={() => setLesson(false)}>Inkább korszakot, témát választok</button>
+          </div>
+        ) : (
+          <>
+            {lesson === false && sp.get('lecke') && <p className="small muted">Ebben a leckében még kevés a játszható elem – válassz korszakot vagy témát!</p>}
+            <label className="field-label">Korszak (témakör)</label>
+            <select className="input" value={topic} onChange={(e) => { setTopic(e.target.value); setThemes([]); }}>
+              <option value="">Minden korszak</option>
+              {topics.map((t) => <option key={t} value={t}>{t}</option>)}
+            </select>
+            <label className="field-label">Témák <span className="muted small">(egyet vagy többet is kijelölhetsz; ha egyiket sem, mindegyikből kérdez)</span></label>
+            <div className="study-chips pg-themes">
+              {themeList.map((t) => <button key={t} type="button" className={`study-chip${themes.includes(t) ? ' active' : ''}`} onClick={() => setThemes((x) => (x.includes(t) ? x.filter((y) => y !== t) : [...x, t]))}>{t}</button>)}
+            </div>
+          </>
+        )}
 
         <label className="field-label">Kérdések száma</label>
         <div className="seg">
