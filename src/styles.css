@@ -2345,3 +2345,17 @@ mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; bor
   body.printing-cn .cornell-tools, body.printing-cn .cn-print .no-print { display: none; }
   .cn-fig img { max-height: 9cm; }
 }
+
+/* keskeny (álló) telefonok: minden fül látszódjon görgetés nélkül, semmi ne lógjon ki */
+html, body { overflow-x: clip; max-width: 100%; }
+.atlas-card { overflow: hidden; }
+.atlas-card img[style*="rotate"] { object-fit: contain; object-position: center; }
+@media (max-width: 760px) {
+  .study-tabs { flex-wrap: wrap; overflow-x: visible; gap: 2px 4px; }
+  .study-tabs button { padding: 7px 9px; font-size: .86rem; flex: 1 1 auto; text-align: center; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 4px; }
+  .study-tabs button.active { border-color: var(--hist); background: var(--card); }
+  .tl2-lane, .tl2-axis { grid-template-columns: 70px 1fr; min-width: 520px; }
+  .tl2 { -webkit-overflow-scrolling: touch; }
+  .study-panel img, .cornell-wrap img { max-width: 100%; height: auto; }
+  .cornell-colhead, .cornell-row { grid-template-columns: minmax(96px, 34%) 1fr; }
+}
