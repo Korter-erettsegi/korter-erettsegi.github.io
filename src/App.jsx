@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { ZoomHost } from './PageZoom.jsx';
 import { isPreview, previewInfo, startPreview, stopPreview } from './preview.js';
 import Hub, { FEATURES, DOORS, useVisibleFeatures } from './pages/Hub.jsx';
@@ -208,7 +209,8 @@ export function PreviewPicker({ onClose }) {
   const [busy, setBusy] = useState(false);
   useEffect(() => { supabase.from('classes').select('id,name,active').order('name').then(({ data }) => setList((data || []).filter((c) => c.active !== false))); }, []);
   const go = async (c) => { setBusy(true); try { await startPreview(c); } catch (e) { alert(e.message); setBusy(false); } };
-  return (
+  // a dokumentum gyökerébe rajzoljuk, hogy görgethető sáv vagy áttetsző szülő ne vágja le
+  return createPortal(
     <div className="pv-modal" onClick={onClose}>
       <div className="pv-box" onClick={(e) => e.stopPropagation()}>
         <h2>👁️ Diáknézet</h2>
@@ -218,7 +220,8 @@ export function PreviewPicker({ onClose }) {
         )}
         <button className="btn btn-ghost mt" onClick={onClose}>Mégse</button>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
