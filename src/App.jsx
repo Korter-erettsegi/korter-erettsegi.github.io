@@ -1,4 +1,5 @@
 import { createPortal } from 'react-dom';
+import ClassPicker from './ClassPicker.jsx';
 import { ZoomHost } from './PageZoom.jsx';
 import { isPreview, previewInfo, startPreview, stopPreview } from './preview.js';
 import Hub, { FEATURES, DOORS, useVisibleFeatures } from './pages/Hub.jsx';
@@ -162,7 +163,7 @@ function Header() {
           <nav className={open ? 'nav open' : 'nav'}>
             <div className="nav-row nav-doors">
               {DOORS.map(([to, ic, label]) => (
-                <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive || (to !== '/' && doorOf(loc.pathname) === to) ? 'active' : '')}>{ic} {label}</NavLink>
+                <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `door-${to.replace('/', '') || 'home'}${isActive || (to !== '/' && doorOf(loc.pathname) === to) ? ' active' : ''}`}>{ic} {label}</NavLink>
               ))}
               {isTeacher && <NavLink to="/tanar/eredmenyek" className="nav-teacher" title="Diákok eredményei">📊<span className="nt-l"> Eredmények</span></NavLink>}
               {isTeacher && <NavLink to="/tanar/osztalyok" className="nav-teacher" title="Osztályok és láthatóság">🏫<span className="nt-l"> Osztályok</span></NavLink>}
@@ -206,19 +207,16 @@ function Header() {
 // diáknézet: osztályválasztó (tanár) és felső sáv (diáknézetben)
 export function PreviewPicker({ onClose }) {
   const [list, setList] = useState(null);
+  const [sel, setSel] = useState(null);
   const [busy, setBusy] = useState(false);
   useEffect(() => { supabase.from('classes').select('id,name,active').order('name').then(({ data }) => setList((data || []).filter((c) => c.active !== false))); }, []);
-  const go = async (c) => { setBusy(true); try { await startPreview(c); } catch (e) { alert(e.message); setBusy(false); } };
+  const go = async (c) => { if (!c) return; setBusy(true); try { await startPreview(c); } catch (e) { alert(e.message); setBusy(false); } };
   // a dokumentum gyökerébe rajzoljuk, hogy görgethető sáv vagy áttetsző szülő ne vágja le
   return createPortal(
     <div className="pv-modal" onClick={onClose}>
-      <div className="pv-box" onClick={(e) => e.stopPropagation()}>
-        <h2>👁️ Diáknézet</h2>
-        <p>Válaszd ki, melyik osztály szemével nézd a KorTért. Pontosan azt fogod látni, amit az osztály diákjai: csak az ott bekapcsolt funkciókat és tantárgyakat, csak a közzétett anyagokat, tanári gombok nélkül. A „Tanár” nevű osztálytagként jársz benn, a diákok statisztikáit ez nem befolyásolja.</p>
-        {!list ? <p className="muted">Betöltés…</p> : !list.length ? <p>Még nincs osztály. Az „Osztályok” oldalon hozhatsz létre egyet.</p> : (
-          <div className="pv-list">{list.map((c) => <button key={c.id} className="btn" disabled={busy} onClick={() => go(c)}>{c.name}</button>)}</div>
-        )}
-        <button className="btn btn-ghost mt" onClick={onClose}>Mégse</button>
+      <div onClick={(e) => e.stopPropagation()} className="pv-wrap">
+        <ClassPicker classes={list} value={sel} onChange={(c) => setSel(c.id)} onConfirm={go} onClose={onClose} busy={busy}
+          title="Diáknézet" note="A diákok statisztikái nem változnak." />
       </div>
     </div>,
     document.body,
@@ -279,6 +277,25 @@ function Footer() {
       </div>
     </footer>
   );
+}
+
+// Diák tevékenységnapló: oldalváltáskor (kis késleltetéssel) elküldi, melyik oldalon jár, az oldal címével.
+// A tanár az Osztályok oldalon látja. Diáknézetben (tanár) nem naplóz.
+const KINDS = { tanulas: 'Tanulás', tanulok: 'Tanulok', gyakorlok: 'Gyakorlok', jatek: 'Játék', szobeli: 'Szóbeli', feladatgyujtemeny: 'Érettségi feladatok', lexikon: 'Fogalomtár', topografia: 'Topográfia', porgeto: 'Korpörgető', toronyostrom: 'Toronyroham', arena: 'TérHarc', birodalom: 'Trónra fel!', hos: 'KorHős', idoutazo: 'Időzavar', kivagyoken: 'Álarc mögött', vetelkedo: 'Kvízcsata', tarsas: 'Idővándor', szabaduloszoba: 'Szabadulószoba', forrasok: 'Forráselemzés', kviz: 'Kvíz' };
+function ActivityLog() {
+  const loc = useLocation();
+  useEffect(() => {
+    if (!supabase || isPreview()) return undefined;
+    let st = null; try { st = JSON.parse(localStorage.getItem('kortar-student') || 'null'); } catch { /* nincs */ }
+    if (!st?.token) return undefined;
+    const t = setTimeout(() => {
+      const seg = loc.pathname.split('/')[1] || 'kezdolap';
+      const h1 = document.querySelector('main h1, .page h1, h1')?.textContent?.trim() || '';
+      supabase.rpc('student_activity', { p_token: st.token, p_kind: KINDS[seg] || (seg === 'kezdolap' ? 'Kezdőlap' : seg), p_title: h1.slice(0, 160), p_path: loc.pathname + loc.search }).then(() => {}, () => {});
+    }, 1800);
+    return () => clearTimeout(t);
+  }, [loc.pathname, loc.search]);
+  return null;
 }
 
 function ScrollTop() {
@@ -395,6 +412,7 @@ export default function App() {
       <BackButton />
       <PreviewBar />
       <ZoomHost />
+      <ActivityLog />
       <Header />
       <main>
         <Suspense fallback={<div className="container page"><p className="muted">Betöltés…</p></div>}>
