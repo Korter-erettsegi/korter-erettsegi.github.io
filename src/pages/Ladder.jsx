@@ -9,6 +9,7 @@ import Skyline from '../Skyline.jsx';
 import { UNIVERSAL } from '../studyEras.js';
 import { useSubject, SubjectTabs, subjOf } from '../subject.jsx';
 import { geoTitle } from './Study.jsx';
+import { loadLexikaAll, uniqueInOrder } from '../data.js';
 
 const ERAS = UNIVERSAL.map((e, i) => [i + 1, e.name.replace(/ \(.*\)| „.*”/, '')]);
 const GEO_CATS = ['fogalom', 'topografia', 'egyeb'];
@@ -23,11 +24,13 @@ export default function Ladder() {
   const [cfg, setCfg] = useState(() => ({
     materials: sp.get('anyag') ? [sp.get('anyag')] : [],
     chapters: sp.get('anyag') && sp.get('fejezet') != null ? [{ m: sp.get('anyag'), i: Number(sp.get('fejezet')) }] : [],
-    eras: [], cats: [], lvl: 'vegyes', diff: 'kozepes', lex: true,
+    eras: [], topics: sp.get('tema') ? sp.get('tema').split('|') : [], cats: [], lvl: 'vegyes', diff: 'kozepes', lex: true,
   }));
   const [game, setGame] = useState(null);
   const [busy, setBusy] = useState(false);
   const [mine, setMine] = useState([]);
+  const [lexi, setLexi] = useState([]);
+  useEffect(() => { loadLexikaAll().then((d) => setLexi(d.filter((i) => i.l !== 'alt'))).catch(() => {}); }, []);
   const [subject] = useSubject();
   const geo = subject === 'foldrajz';
   // tantárgyváltáskor a másik tantárgy kijelölései törlődnek
@@ -85,7 +88,9 @@ export default function Ladder() {
         const { data } = await supabase.from('material_chapters').select('idx').eq('material_id', c.m).eq('idx', c.i).maybeSingle();
         if (!data) { toast('A Mentor feldolgozza a fejezetet…'); await askAI({ action: 'chapter', material_id: c.m, idx: c.i }); }
       }
-      const d = await rpc('ladder_start', { p_cfg: { ...cfg, subject } });
+      const okT = new Set(lexi.filter((i) => i.s === subject).map((i) => i.tm));
+      const topics = cfg.topics.filter((t) => okT.has(t));
+      const d = await rpc('ladder_start', { p_cfg: { ...cfg, topics, lex: cfg.lex || topics.length > 0, subject } });
       setGame({ ...d, k: 0, used: [], removed: [], votes: null, hint: '', pick: null, res: null, over: false });
     } catch (e) { toast(e.message, 'bad'); }
     finally { setBusy(false); }
@@ -94,6 +99,11 @@ export default function Ladder() {
   if (!isTeacher && !student) return <div className="container page"><h1>🏰 Toronyostrom</h1><p>Lépj be a játékhoz.</p></div>;
   if (game) return <Play game={game} setGame={setGame} rpc={rpc} isTeacher={isTeacher} />;
 
+  // a Követelmények témái (korszakonként), a kijelölt korszakokra szűkítve
+  const themeGroups = (() => {
+    const L = lexi.filter((i) => i.s === subject && (geo || !cfg.eras.length || cfg.eras.includes(parseInt(i.tk, 10))));
+    return uniqueInOrder(L.map((i) => i.tk)).map((tk) => [tk, uniqueInOrder(L.filter((i) => i.tk === tk).map((i) => i.tm).filter(Boolean))]);
+  })();
   const toggle = (key, v) => setCfg((c) => ({ ...c, [key]: c[key].includes(v) ? c[key].filter((x) => x !== v) : [...c[key], v] }));
   const toggleCh = (m, i) => setCfg((c) => {
     const has = c.chapters.some((x) => x.m === m && x.i === i);
@@ -147,7 +157,17 @@ export default function Ladder() {
         <div className="panel">
           {!geo && <><h3>2. Korszak</h3>
           <div className="study-chips">{ERAS.map(([n, l]) => <button key={n} type="button" className={`study-chip${cfg.eras.includes(n) ? ' active' : ''}`} onClick={() => toggle('eras', n)}>{l}</button>)}</div></>}
-          <h3 className={geo ? '' : 'mt'}>{geo ? '2' : '3'}. Kérdéstípus</h3>
+          <h3 className={geo ? '' : 'mt'}>{geo ? 'Témák' : 'Témák a korszakon belül'} <span className="small muted">(egy vagy több; üresen mindegyik)</span></h3>
+          <div className="ladder-themes">
+            {themeGroups.map(([tk, tms]) => (
+              <details key={tk} open={tms.some((t) => cfg.topics.includes(t)) || themeGroups.length <= 2}>
+                <summary>{tk}{tms.filter((t) => cfg.topics.includes(t)).length ? ` · ${tms.filter((t) => cfg.topics.includes(t)).length} kijelölve` : ''}</summary>
+                <div className="study-chips">{tms.map((t) => <button key={t} type="button" className={`study-chip${cfg.topics.includes(t) ? ' active' : ''}`} onClick={() => toggle('topics', t)}>{t}</button>)}</div>
+              </details>
+            ))}
+          </div>
+          {cfg.topics.length > 0 && <p className="small muted">A kijelölt témák kérdései a Követelményekből jönnek{cfg.materials.length || cfg.chapters.length ? ', a bejelölt tananyagok kérdéseivel együtt' : ''}.</p>}
+          <h3 className="mt">{geo ? '2' : '3'}. Kérdéstípus</h3>
           <div className="study-chips">{CATS.filter(([k]) => !geo || GEO_CATS.includes(k)).map(([k, l]) => <button key={k} type="button" className={`study-chip${cfg.cats.includes(k) ? ' active' : ''}`} onClick={() => toggle('cats', k)}>{l}</button>)}</div>
           <p className="small muted">Semmi bejelölve = vegyes.</p>
           <h3 className="mt">{geo ? '3' : '4'}. Érettségi szint</h3>
