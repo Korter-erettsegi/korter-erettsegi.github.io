@@ -2617,3 +2617,8 @@ mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; bor
   .iv-pcard { height: 87mm; border: 1px dashed #666; text-align: center; font: bold 85pt/1.6 Georgia, serif; color: #000; }
   .iv-pcard span { display: block; font: 14pt system-ui, sans-serif; }
 }
+.arena-bots { margin: 8px 0; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--card, #fff) 80%, #2f5d9b 20%); }
+.arena-pl-x { margin-left: 6px; border: 0; background: transparent; color: inherit; cursor: pointer; font-weight: 700; }
+.runner-bot { top: 18px; transform: none; opacity: .9; }
+.tv-think { font-weight: 700; animation: ts-bob 1s infinite; }
+.ladder-bot { font-style: normal; margin-left: 6px; } .ladder-rival-res { margin: 6px 0; }
