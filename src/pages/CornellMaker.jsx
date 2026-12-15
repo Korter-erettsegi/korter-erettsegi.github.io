@@ -195,7 +195,7 @@ function Projector({ note, onClose }) {
                 {d.q?.length > 0 && <aside>{d.q.map((q, k) => <p key={k}>❓ {q}</p>)}</aside>}
               </div>
             )}
-            {d.type === 'figure' && <div className="cn-sl-fig"><img src={figUrl(d.fig)} alt={d.fig.caption || ''} /><aside><b>{d.fig.caption}</b><p>{d.fig.note}</p></aside></div>}
+            {d.type === 'figure' && <div className="cn-sl-fig zoomable"><img src={figUrl(d.fig)} alt={d.fig.caption || ''} /><aside><b>{d.fig.caption}</b><p>{d.fig.note}</p></aside></div>}
             {d.type === 'table' && <div className="cn-sl-tab"><FigTable rows={d.fig.table} />{d.fig.note && <p><i>{d.fig.note}</i></p>}</div>}
             {d.type === 'pairs' && <table className="cn-pairs"><tbody>{d.rows.map((r, k) => <tr key={k}><th dangerouslySetInnerHTML={{ __html: md(r[0]) }} /><td dangerouslySetInnerHTML={{ __html: md(r[1]) }} /></tr>)}</tbody></table>}
             {d.type === 'summary' && <p className="cn-sum">{d.text}</p>}
@@ -227,7 +227,7 @@ function Figures({ figs, rows, edit, onChange }) {
   return (
     <section className="cn-figs">
       <h3>🖼️ Ábrák, képek, táblázatok a jegyzethez</h3>
-      <div className="cn-fig-grid">
+      <div className="cn-fig-grid zoomable">
         {figs.map((f, k) => (
           <figure key={k} className={`cn-fig${f.table ? ' wide' : ''}${f.on === false ? ' off' : ''}`}>
             {f.table ? <FigTable rows={f.table} /> : <img src={figUrl(f)} alt={f.caption || ''} loading="lazy" />}

@@ -1,3 +1,4 @@
+import { ZoomHost } from './PageZoom.jsx';
 import { isPreview, previewInfo, startPreview, stopPreview } from './preview.js';
 import Hub, { FEATURES, DOORS, useVisibleFeatures } from './pages/Hub.jsx';
 import { createContext, lazy, Suspense, useContext, useEffect, useState } from 'react';
@@ -378,6 +379,7 @@ export default function App() {
       <RoomBackdrop />
       <BackButton />
       <PreviewBar />
+      <ZoomHost />
       <Header />
       <main>
         <Suspense fallback={<div className="container page"><p className="muted">Betöltés…</p></div>}>

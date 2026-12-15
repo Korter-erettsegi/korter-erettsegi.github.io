@@ -15,7 +15,7 @@ export default function FullText({ secs, from, images, body, loading, error, pdf
   if (!secs?.length && images?.length) return (
     <div className="fulltext">
       <p className="small muted">Ez a tananyag <b>illusztrált tanulólap</b> (kép), nem szöveges PDF. A teljes lap itt látható; a Vázlat, a Cornell-jegyzet és a többi fül a Mentor feldolgozását mutatja.</p>
-      {images.map((im) => <a key={im.url} href={im.url} target="_blank" rel="noreferrer"><img src={im.url} alt={im.name} style={{ width: '100%', height: 'auto', borderRadius: 8, display: 'block', margin: '8px 0' }} /></a>)}
+      <div className="zoomable">{images.map((im) => <img key={im.url} src={im.url} alt={im.name} style={{ width: '100%', height: 'auto', borderRadius: 8, display: 'block', margin: '8px 0', cursor: 'zoom-in' }} />)}</div>
     </div>
   );
   if (!secs?.length && body) return <div className="fulltext"><p className="small muted">A fejezet <b>teljes szövege</b>, ahogy a tananyagba fel lett töltve.</p><div dangerouslySetInnerHTML={{ __html: mdToHtml(body) }} /></div>;

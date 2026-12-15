@@ -2437,3 +2437,7 @@ mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; bor
 .pz-stage:active { cursor: grabbing; }
 .pz-stage img { max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; transform-origin: center; will-change: transform; }
 .pz-help { margin: 0; padding: 6px; text-align: center; color: #d8c9a8; font-size: .8rem; }
+.pz-cap { margin: 0; padding: 4px 10px; text-align: center; color: #fff; font-size: .9rem; }
+.pz-stage img.pz-rot { max-width: 100vh; max-height: 100vw; }
+.cn-zoom { display: inline-flex; align-items: center; gap: 4px; }
+.cn-fig-grid img { cursor: zoom-in; }

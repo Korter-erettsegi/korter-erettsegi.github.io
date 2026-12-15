@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
-export default function PageZoom({ srcs, start = 0, onClose }) {
+export default function PageZoom({ srcs, start = 0, onClose, rots = [], captions = [] }) {
   const [k, setK] = useState(start);
   const [v, setV] = useState({ s: 1, x: 0, y: 0 });
   const box = useRef(null);
@@ -47,7 +47,7 @@ export default function PageZoom({ srcs, start = 0, onClose }) {
   };
   const up = (e) => { ptrs.current.delete(e.pointerId); last.current = null; };
   return createPortal(
-    <div className="pz" role="dialog" aria-label="Tankönyvi oldal nagyítva">
+    <div className="pz" role="dialog" aria-label="Nagyítás">
       <div className="pz-bar">
         <button className="btn btn-sm" onClick={() => zoomAt(0.8)} aria-label="Kicsinyítés">－</button>
         <span>{Math.round(v.s * 100)}%</span>
@@ -62,10 +62,29 @@ export default function PageZoom({ srcs, start = 0, onClose }) {
       </div>
       <div className="pz-stage" ref={box} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
         onDoubleClick={(e) => (v.s > 1 ? reset() : zoomAt(2.5, e.clientX, e.clientY))}>
-        <img src={srcs[k]} alt={`${k + 1}. oldal`} draggable={false} style={{ transform: `translate(${v.x}px, ${v.y}px) scale(${v.s})` }} />
+        <img src={srcs[k]} alt={`${k + 1}. oldal`} draggable={false} style={{ transform: `translate(${v.x}px, ${v.y}px) scale(${v.s})${rots[k] ? ` rotate(${rots[k]}deg)` : ''}` }} className={rots[k] ? 'pz-rot' : ''} />
       </div>
+      {captions[k] && <p className="pz-cap">{captions[k]}</p>}
       <p className="pz-help">Húzd az oldalt a mozgatáshoz · két ujjal vagy görgővel nagyíts · dupla kattintás: nagyítás / vissza</p>
     </div>,
     document.fullscreenElement || document.body,
   );
+}
+
+// Bárhol az alkalmazásban: a „zoomable” jelölésű dobozokban lévő képekre koppintva nagyító nyílik
+// (a doboz többi képe között lapozni is lehet).
+export function ZoomHost() {
+  const [z, setZ] = useState(null);
+  useEffect(() => {
+    const click = (e) => {
+      const img = e.target.closest?.('.zoomable img');
+      if (!img || img.closest('.pz') || e.defaultPrevented) return;
+      const group = [...img.closest('.zoomable').querySelectorAll('img')].filter((x) => x.currentSrc || x.src);
+      e.preventDefault(); e.stopPropagation();
+      setZ({ srcs: group.map((x) => x.currentSrc || x.src), captions: group.map((x) => x.alt || ''), start: Math.max(0, group.indexOf(img)) });
+    };
+    document.addEventListener('click', click, true);
+    return () => document.removeEventListener('click', click, true);
+  }, []);
+  return z ? <PageZoom {...z} onClose={() => setZ(null)} /> : null;
 }

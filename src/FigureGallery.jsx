@@ -1,4 +1,5 @@
 // Ábrák, térképek, képek rácsban + nagyító/kivetítő nézet (a tanár itt szerkesztheti is őket)
+import PageZoom from './PageZoom.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase, fileUrl } from './supabase.js';
@@ -59,15 +60,16 @@ export function FigureViewer({ figs, index, onClose, onChange, materials = [] })
         <span className="fig-count">{i + 1} / {figs.length}</span>
         <span className="fig-title">{KINDS[f.kind]} · {f.caption || `${f.page}. oldal`}</span>
         <span className="row gap">
-          <button className="btn btn-sm" onClick={() => setZoom((z) => !z)}>{zoom ? '🔍 Illesztés' : '🔍 Nagyítás'}</button>
+          <button className="btn btn-sm" onClick={() => setZoom(true)}>🔍 Nagyítás</button>
           <button className="btn btn-sm" onClick={full}>⛶ Kivetítés</button>
           <a className="btn btn-sm" href={figUrl(f)} download target="_blank" rel="noreferrer">⬇️</a>
           <button className="btn btn-sm" onClick={onClose} aria-label="Bezárás">✕</button>
         </span>
       </div>
-      <div className={`fig-stage${zoom ? ' zoom' : ''}`} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      {zoom && <PageZoom srcs={figs.map(figUrl)} start={i} captions={figs.map((x) => x.caption || '')} onClose={() => setZoom(false)} />}
+      <div className="fig-stage" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
         {i > 0 && <button className="fig-nav prev" onClick={() => setI(i - 1)} aria-label="Előző">‹</button>}
-        <img src={figUrl(f)} alt={f.caption || 'ábra'} onClick={() => setZoom((z) => !z)} />
+        <img src={figUrl(f)} alt={f.caption || 'ábra'} onClick={() => setZoom(true)} style={{ cursor: 'zoom-in' }} />
         {i < figs.length - 1 && <button className="fig-nav next" onClick={() => setI(i + 1)} aria-label="Következő">›</button>}
       </div>
       <div className="fig-foot">
