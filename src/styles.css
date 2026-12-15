@@ -2811,3 +2811,63 @@ mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; bor
   .escape .esc-sub { margin-bottom: 6px; font-size: .88rem; }
   .start-where b { font-size: 1.1rem; }
 }
+
+/* ===== Cornell-jegyzet (új megjelenés) ===== */
+.cn2-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.cn2-modes { display: inline-flex; border: 1px solid #0f4a3d; border-radius: 12px; overflow: hidden; }
+.cn2-modes button { border: 0; background: transparent; color: var(--fg); font: 600 1rem system-ui, sans-serif; padding: 9px 16px; cursor: pointer; }
+.cn2-modes button.on { background: #0f4a3d; color: #fff; }
+.cn2-saved { color: #2d5a50; font-weight: 600; } [data-theme='dark'] .cn2-saved { color: #9fd3c3; }
+.cn2-sheet { border: 0 !important; border-radius: 18px !important; overflow: hidden; background: #fffdf8 !important; box-shadow: 0 8px 24px rgb(0 0 0 / .12); }
+.cn2-sheet .cornell-head { background: transparent; border-bottom: 0; }
+.cn2-bar { display: grid; grid-template-columns: minmax(150px, 30%) 1fr; background: #0f3b30; color: #fff; border-bottom: 4px solid #d79a2b; font: 700 clamp(1rem, 1.6vw, 1.3rem) var(--serif, Georgia, serif); }
+.cn2-bar > span { display: flex; align-items: center; gap: 10px; padding: 10px 16px; flex-wrap: wrap; }
+.cn2-bar-l { border-right: 2px solid #d79a2b; }
+.cn2-ic { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 2px solid #e2b65f; border-radius: 50%; color: #e2b65f; font: 700 1rem system-ui; }
+.cn2-tools { margin-left: auto; display: inline-flex; flex-wrap: wrap; gap: 2px; align-items: center; }
+.cn2-tools button { background: transparent; border: 0; color: #fff; font: 700 1.05rem system-ui, sans-serif; min-width: 34px; height: 34px; border-radius: 8px; cursor: pointer; }
+.cn2-tools button:hover { background: rgb(255 255 255 / .14); }
+.cn2-hl { position: relative; } .cn2-hl::after { content: ''; position: absolute; left: 7px; right: 7px; bottom: 4px; height: 5px; border-radius: 2px; background: var(--hl); }
+.cn2-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 6px 16px; font-size: .8rem; color: #4a5a52; background: #f4f1e6; }
+.cn2-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
+.cn2-sheet .cornell-colhead { display: none; }
+.cn2-row { grid-template-columns: minmax(150px, 30%) 1fr !important; border-bottom: 1px solid #e3dccb !important; }
+.cn2-row .cornell-cue { background: #eef1e3; border-right: 1px solid #d6d0bd !important; padding: 12px 16px; font-size: 1.08em; }
+.cn2-row .cornell-cue b { font-weight: 600; }
+.cn2-row.rate-tudom .cornell-cue { box-shadow: inset 5px 0 0 #2f8a55; } .cn2-row.rate-bizonytalan .cornell-cue { box-shadow: inset 5px 0 0 #e0b02a; } .cn2-row.rate-gyakorolni .cornell-cue { box-shadow: inset 5px 0 0 #c0392b; }
+.cn2-row .cornell-notes { padding: 10px 16px; font-size: 1.05em; }
+.cn2-cell { outline: none; min-height: 28px; line-height: 1.7; } .cn2-cell[contenteditable='true'] { border-radius: 6px; box-shadow: inset 0 0 0 1px #e1d8c2; padding: 2px 6px; }
+.cn2-cell[contenteditable='true']:focus { box-shadow: inset 0 0 0 2px #d79a2b; }
+.cn2-cell ul, .cn2-cell ol { margin: 0; padding-left: 20px; } .cn2-cell img { max-width: 100%; border-radius: 8px; margin: 6px 0; display: block; }
+.cornell mark, .cn2-cards mark, .cn2-qs mark { padding: 0 3px; border-radius: 4px; color: inherit; background: #ffe58a; }
+mark[data-c='evszam'] { background: #bfdcff; } mark[data-c='fogalom'] { background: #ffe58a; } mark[data-c='szemely'] { background: #c8efc2; }
+mark[data-c='esemeny'] { background: #ffd2a6; } mark[data-c='tenyezo'] { background: #ffc6dd; } mark[data-c='hely'] { background: #d9ccff; }
+.cn2-rate { display: inline-flex; gap: 4px; margin-top: 4px; } .cn2-rate button { border: 1px solid transparent; background: rgb(255 255 255 / .6); border-radius: 8px; padding: 2px 6px; cursor: pointer; font-size: 1rem; opacity: .55; }
+.cn2-rate button.on, .cn2-rate button:hover { opacity: 1; border-color: #9aa58d; }
+.cn2-in { width: 100%; font: inherit; border: 1px solid #d6cdb5; border-radius: 6px; padding: 4px 8px; background: #fff; color: #2b2116; }
+.cn2-cue { font-weight: 600; }
+.cn2-del { justify-self: start; background: none; border: 0; cursor: pointer; opacity: .6; }
+.cn2-add { display: block; width: 30%; min-width: 150px; text-align: left; padding: 12px 16px; background: #eef1e3; border: 0; border-bottom: 1px solid #e3dccb; color: #1f3a2e; font: 600 1.05rem system-ui, sans-serif; cursor: pointer; }
+.cn2-sum { background: #fbf3e2 !important; border-top: 1px solid #e3dccb !important; padding: 14px 18px !important; }
+.cn2-sum > b { font: 700 1.25rem var(--serif, Georgia, serif); }
+.cn2-own { margin-top: 8px; border-left: 3px solid #d79a2b; background: transparent; }
+.cn2-model { margin-top: 8px; font-size: .92em; }
+.cn2-check { display: grid; gap: 6px; } .cn2-cmp { font-size: .92em; margin-bottom: 6px; padding: 6px 8px; background: #f4f1e6; border-radius: 6px; }
+.cn2-pct { display: inline-block; margin-left: 6px; font-weight: 700; color: #0f4a3d; }
+.cn2-filter { margin: 0; padding: 8px 16px; background: #fff4d6; color: #4a3a10; }
+.cn2-qs { margin: 8px 0; padding: 10px 14px; border-radius: 12px; background: color-mix(in srgb, var(--card, #fff) 85%, #0f4a3d 15%); }
+.cn2-qs details { display: inline; margin-left: 6px; } .cn2-qs summary { display: inline; cursor: pointer; color: #0f4a3d; font-weight: 600; }
+.cn2-cards-back { position: fixed; inset: 0; z-index: 4300; background: rgb(0 0 0 / .55); display: grid; place-items: center; padding: 12px; }
+.cn2-cards { width: min(640px, 100%); background: var(--card, #fffaf0); color: var(--fg); border-radius: 18px; padding: 16px; display: grid; gap: 12px; }
+.cn2-card { min-height: 240px; border-radius: 16px; border: 2px solid #0f4a3d; background: #fffdf8; color: #2b2116; padding: 18px; cursor: pointer; font: inherit; text-align: left; overflow: auto; max-height: 60vh; }
+.cn2-card.flip { background: #eef1e3; } .cn2-front { display: grid; gap: 10px; place-items: center; text-align: center; min-height: 200px; } .cn2-front b { font: 700 1.5rem var(--serif, Georgia, serif); } .cn2-front small { color: #7a6a55; }
+.cn2-backside ul { padding-left: 20px; margin: 0; line-height: 1.6; }
+[data-theme='dark'] .cn2-legend { background: #26302b; color: #cfd8cc; }
+@media (max-width: 640px) {
+  .cn2-bar, .cn2-row { grid-template-columns: 1fr !important; } .cn2-bar-l { border-right: 0; border-bottom: 1px solid #d79a2b; }
+  .cn2-row .cornell-cue { border-right: 0 !important; } .cn2-add { width: 100%; } .cn2-modes button { padding: 8px 10px; font-size: .9rem; }
+}
+@media print { .cn2-legend, .cn2-rate, .cn2-tools { display: none !important; } .cn2-sheet { box-shadow: none; } mark { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+.cn2-top { padding-right: 170px; justify-content: flex-start; gap: 16px; }
+@media (max-width: 640px) { .cn2-top { padding-right: 0; padding-top: 34px; } }
+.cn2-row .cornell-cue textarea.cn2-in { min-height: 34px; }

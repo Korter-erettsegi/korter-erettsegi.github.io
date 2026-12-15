@@ -671,9 +671,9 @@ export function StudyChapter() {
           <div className="row gap wrap mt">
             <Link className="btn btn-primary" to={`/toronyostrom?anyag=${mid}&fejezet=${i}`}>🏰 Toronyroham ebből a fejezetből</Link>
             {dig && (() => {
-              const subs = dig.chapters[i]?.subs || [];
+              const subs = dig.chapters?.[i]?.subs || [];
               if (al != null && al + 1 < subs.length) return <Link className="btn" to={`/tanulas/${mid}/${i}?al=${al + 1}`}>Következő: {subs[al + 1].label} →</Link>;
-              const nx = dig.chapters[i + 1];
+              const nx = dig.chapters?.[i + 1];
               if (!nx) return null;
               return <Link className="btn" to={`/tanulas/${mid}/${i + 1}${nx.subs?.length ? '?al=0' : ''}`}>Következő: {nx.subs?.length ? nx.subs[0].label : nx.title} →</Link>;
             })()}
