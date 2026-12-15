@@ -1047,6 +1047,82 @@ async function oralTtsSave(body: any, who: { kind: 'teacher' | 'student'; id: st
   return { k, h, path };
 }
 
+// ---------- Tanári Cornell-jegyzet készítő (feltöltött PDF/PPTX + korábbi tananyag) ----------
+const FIGS_SCHEMA = { type: 'ARRAY', items: { type: 'OBJECT', properties: {
+  page: { type: 'INTEGER' }, box: { type: 'ARRAY', items: { type: 'INTEGER' } },
+  kind: { type: 'STRING', enum: ['abra', 'kep', 'tablazat', 'terkep', 'diagram'] }, caption: { type: 'STRING' },
+}, required: ['page', 'box', 'kind', 'caption'] } };
+
+// a PDF oldalképein megkeresi az ábrákat, képeket, táblázatokat (befoglaló téglalap 0–1000 skálán: ymin, xmin, ymax, xmax)
+async function cornellFigs(body: any) {
+  const pages = (Array.isArray(body.pages) ? body.pages : []).slice(0, 8).filter((x: any) => x?.img && x?.n);
+  if (!pages.length) return { figs: [] };
+  const parts: any[] = [];
+  for (const pg of pages) { parts.push({ text: `--- ${pg.n}. oldal ---` }); parts.push({ inline_data: { mime_type: 'image/jpeg', data: String(pg.img) } }); }
+  parts.push({ text: 'Keresd meg ezeken az oldalakon a tanulás szempontjából értékes ábrákat, fényképeket, festményeket, térképeket, diagramokat és TÁBLÁZATOKAT. Mindegyikhez add meg az oldal számát, a befoglaló téglalapot [ymin, xmin, ymax, xmax] 0–1000 skálán (a feliratot/címet is foglald bele, ha közvetlenül alatta vagy fölötte van), a típust és egy rövid magyar képaláírást (mit ábrázol; ha van felirata, azt használd). NE jelöld: díszítőelemeket, ikonokat, logókat, fejlécet, lábléc-csíkot, oldalszámot, puszta szövegdobozt. Ha egy oldalon nincs ilyen, ne adj róla semmit.' });
+  const out = parseLoose(await gemini('Pontos dokumentumelemző vagy. Csak JSON-t adsz vissza.', [{ role: 'user', parts }], { json: FIGS_SCHEMA, temperature: 0.1, maxTokens: 4000, prefer: ['gemini-3.5-flash', 'gemini-flash-latest'] }));
+  const ok = (b: any) => Array.isArray(b) && b.length === 4 && b.every((v: any) => Number.isFinite(v)) && b[2] - b[0] > 40 && b[3] - b[1] > 40;
+  return { figs: (Array.isArray(out) ? out : []).filter((f: any) => ok(f.box) && pages.some((p: any) => p.n === f.page)).slice(0, 40) };
+}
+
+const CORNELL_SCHEMA = { type: 'OBJECT', properties: {
+  title: { type: 'STRING' },
+  rows: { type: 'ARRAY', items: { type: 'OBJECT', properties: { cue: { type: 'STRING' }, q: { type: 'ARRAY', items: { type: 'STRING' } }, notes: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['cue', 'q', 'notes'] } },
+  summary: { type: 'STRING' },
+  concepts: { type: 'ARRAY', items: { type: 'OBJECT', properties: { t: { type: 'STRING' }, x: { type: 'STRING' } }, required: ['t', 'x'] } },
+  dates: { type: 'ARRAY', items: { type: 'OBJECT', properties: { when: { type: 'STRING' }, e: { type: 'STRING' } }, required: ['when', 'e'] } },
+  figs: { type: 'ARRAY', items: { type: 'OBJECT', properties: { i: { type: 'INTEGER' }, row: { type: 'INTEGER' }, note: { type: 'STRING' } }, required: ['i', 'row', 'note'] } },
+}, required: ['title', 'rows', 'summary', 'concepts', 'dates', 'figs'] };
+
+// a korábban feltöltött tananyag tömör háttere (a feldolgozott fejezetekből; a kiválasztott fejezetnél részletesen)
+async function materialContext(materialId: string, chapter: number | null) {
+  const { data: m } = await admin.from('materials').select('id,title,subject,topic,level').eq('id', materialId).maybeSingle();
+  if (!m) return '';
+  const { data: dg } = await admin.from('material_digests').select('data').eq('material_id', materialId).maybeSingle();
+  const chs: any[] = dg?.data?.chapters || [];
+  let out = `KORÁBBI TANANYAG: ${m.title}${m.topic ? ` (${m.topic})` : ''}\n`;
+  chs.forEach((c: any, i: number) => {
+    const sel = chapter === i;
+    if (chapter != null && !sel && chs.length > 3) { out += `- ${c.title}\n`; return; }
+    out += `\n## ${c.title}${c.from ? ` (${c.from}–${c.to ?? ''})` : ''}\n${c.summary || ''}\n`;
+    if (sel || chapter == null) {
+      for (const o of c.outline || []) out += `• ${o.h}: ${(o.points || []).join('; ')}\n`;
+      if (c.concepts?.length) out += `Fogalmak: ${c.concepts.map((x: any) => `${x.t} – ${x.x}`).join('; ')}\n`;
+      if (c.dates?.length) out += `Évszámok: ${c.dates.map((x: any) => `${x.when} ${x.e}`).join('; ')}\n`;
+    }
+  });
+  // a kiválasztott fejezet leckéinek szövege (ha a tankönyv leckénként fel van dolgozva)
+  if (chapter != null) for (const sb of (chs[chapter]?.subs || []).slice(0, 6)) {
+    if (!sb.json) continue;
+    try {
+      const js = await fetch(SITE + sb.json).then((r) => (r.ok ? r.json() : null));
+      const txt = (js?.lines || []).map((l: any) => l.t).join('\n').slice(0, 6000);
+      if (txt) out += `\n### Lecke: ${sb.label}\n${txt}\n`;
+    } catch { /* nem érhető el */ }
+  }
+  return out.slice(0, 40000);
+}
+
+async function cornellMake(body: any) {
+  const text = String(body.text || '').slice(0, 70000);
+  if (text.length < 200) throw new Error('A feltöltött fájlból túl kevés szöveget sikerült kinyerni.');
+  const ctx = body.material_id ? await materialContext(String(body.material_id), Number.isInteger(body.chapter) ? body.chapter : null) : '';
+  const figs = (Array.isArray(body.figs) ? body.figs : []).slice(0, 60).map((f: any, i: number) => `[${i}] ${f.kind || 'ábra'} (${f.where || ''}): ${String(f.caption || '').slice(0, 300)}`).join('\n');
+  const subj = body.subject === 'foldrajz' ? 'földrajz' : 'történelem';
+  const system = `Tapasztalt ${subj}tanár vagy, magyar technikumi és felnőttoktatási diákoknak készítesz Cornell-jegyzetet érettségire.
+A Cornell-jegyzet sorai: bal oszlop (cue) rövid kulcsszó vagy alcím, (q) 1–3 felidéző kérdés; jobb oszlop (notes) tömör, pontos jegyzetpontok (egy pont egy gondolat, 8–25 szó, a fontos fogalom **félkövér**); alul összefoglalás (4–6 mondat).
+Szabályok:
+- Az ÚJ FELTÖLTÖTT ANYAG a jegyzet gerince: annak szerkezetét és minden lényeges tartalmát dolgozd fel (6–14 sor, soronként 4–10 pont).
+- A KORÁBBI TANANYAGBÓL egészítsd ki és pontosítsd (fogalmak, évszámok, összefüggések), de ne vigyél be oda nem illő témát, és ne mondj ellent egyiknek sem; ha ellentmondást látsz, a pontosabb adatot használd.
+- Ne találj ki adatot, évszámot, nevet. Közérthető, tegező-semleges, tankönyvi magyarsággal írj.
+- concepts: 5–15 fontos fogalom rövid meghatározással; dates: a fontos évszámok (ha a témában vannak).
+- figs: az ábralista minden eleméhez (i = sorszám) add meg, melyik jegyzetsorhoz tartozik (row = 0-tól számozott sorindex), és egy 1–2 mondatos tanulási megjegyzést (mit figyeljen meg rajta a diák).`;
+  const user = `CÍM (ha megadták): ${body.title || '–'}\n\nÚJ FELTÖLTÖTT ANYAG (${body.kind || 'fájl'}):\n${text}\n\n${ctx ? ctx : '(Korábbi tananyag nincs kiválasztva.)'}\n\nÁBRÁK, KÉPEK, TÁBLÁZATOK A FELTÖLTÖTT ANYAGBÓL:\n${figs || '(nincs)'}`;
+  const out = parseLoose(await gemini(system, [{ role: 'user', parts: [{ text: user }] }], { json: CORNELL_SCHEMA, temperature: 0.3, maxTokens: 16000, prefer: ['gemini-3.5-flash', 'gemini-flash-latest'] }));
+  if (!out?.rows?.length) throw new Error('Az MI nem adott használható jegyzetet. Próbáld újra.');
+  return out;
+}
+
 // ---------- Belépési pont ----------
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
@@ -1089,6 +1165,8 @@ Deno.serve(async (req) => {
     if (body.action === 'oral_check') return json(await oralCheck(body, who));
     if (body.action === 'oral_research') { if (who.kind !== 'teacher') return fail('Csak tanár.', 403); return json(await oralResearch(body)); }
     if (body.action === 'oral_ensure') return json(await oralEnsure(body, who));
+    if (body.action === 'cornell_figs') { if (who.kind !== 'teacher') return fail('Csak tanár.', 403); return json(await cornellFigs(body)); }
+    if (body.action === 'cornell_make') { if (who.kind !== 'teacher') return fail('Csak tanár.', 403); return json(await cornellMake(body)); }
     if (body.action === 'oral_full') { if (who.kind !== 'teacher') return fail('Csak tanár.', 403); return json(await oralFull(body)); }
     if (body.action === 'digest') { if (body.force && who.kind !== 'teacher') return fail('Csak tanár dolgoztathatja fel újra.', 403); return json(await digest(body)); }
     if (body.action === 'chapter') { if (body.force && who.kind !== 'teacher') return fail('Csak tanár dolgoztathatja fel újra.', 403); return json(await chapter(body)); }

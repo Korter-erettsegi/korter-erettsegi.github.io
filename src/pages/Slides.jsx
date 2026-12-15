@@ -14,7 +14,7 @@ import { requirements, filterChapter } from '../kovetelmeny.js';
 import { loadLexika } from '../data.js';
 import { lessonPool } from '../lessonPool.js';
 
-const THEMES = {
+export const THEMES = {
   klasszikus: { name: 'Érettségi vázlat (pergamen, a te stílusod)', bg: 'F3E1A6', head: '7B2A1C', accent: 'D9B45A', text: '1A1A1A', soft: 'FFF7DC' },
   korter: { name: 'KorTér (zöld–arany)', bg: 'F6EFDC', head: '1F3A33', accent: 'C9A04A', text: '2B2116', soft: 'EDE3C8' },
   pergamen: { name: 'Pergamen (barna)', bg: 'F4ECD8', head: '5A3B1E', accent: 'A8742C', text: '2E2114', soft: 'E8DCBF' },

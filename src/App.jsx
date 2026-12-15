@@ -13,6 +13,8 @@ import { supabase, hasBackend } from './supabase.js';
 import Home from './pages/Home.jsx';
 import Materials from './pages/Materials.jsx';
 const MaterialDetail = lazy(() => import('./pages/MaterialDetail.jsx'));
+const CornellMaker = lazy(() => import('./pages/CornellMaker.jsx'));
+const CornellView = lazy(() => import('./pages/CornellMaker.jsx').then((m) => ({ default: m.CornellView })));
 const Hero = lazy(() => import('./pages/Hero.jsx'));
 const Lexikon = lazy(() => import('./pages/Lexikon.jsx'));
 const Porgeto = lazy(() => import('./pages/Porgeto.jsx'));
@@ -273,6 +275,8 @@ function AppRoutes() {
       <Route path="/tanar/forras-import" element={<SourceImport />} />
       <Route path="/tanar/ppt-import" element={<PptImport />} />
       <Route path="/tanar/oraterv" element={<Planner />} />
+      <Route path="/tanar/cornell" element={<CornellMaker />} />
+      <Route path="/cornell/:id" element={<CornellView />} />
       <Route path="/diasorok" element={<Decks />} />
       <Route path="/tanar/osztalyok" element={<ClassAdmin />} />
       <Route path="/tanar/diakok" element={<Progress />} />
