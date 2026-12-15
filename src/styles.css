@@ -2347,7 +2347,6 @@ mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; bor
 }
 
 /* keskeny (álló) telefonok: minden fül látszódjon görgetés nélkül, semmi ne lógjon ki */
-html, body { overflow-x: clip; max-width: 100%; }
 .atlas-card { overflow: hidden; }
 .atlas-card img[style*="rotate"] { object-fit: contain; object-position: center; }
 @media (max-width: 760px) {
@@ -2429,3 +2428,12 @@ html, body { overflow-x: clip; max-width: 100%; }
 .pg-lesson { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 10px; background: #fff8e1; border: 1px solid #e6cf8f; margin: 10px 0; color: #2b2116; }
 .pg-themes, .ladder-themes { max-height: 260px; overflow: auto; }
 .ladder-themes details { margin: 4px 0; } .ladder-themes summary { cursor: pointer; font-weight: 600; }
+
+/* tankönyvi oldal nagyító */
+.pz-open { cursor: zoom-in; }
+.pz { position: fixed; inset: 0; z-index: 4000; background: rgb(20 16 12 / .94); display: flex; flex-direction: column; }
+.pz-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 8px; padding: 8px; color: #fff; }
+.pz-stage { flex: 1; overflow: hidden; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: grab; user-select: none; }
+.pz-stage:active { cursor: grabbing; }
+.pz-stage img { max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; transform-origin: center; will-change: transform; }
+.pz-help { margin: 0; padding: 6px; text-align: center; color: #d8c9a8; font-size: .8rem; }

@@ -1,10 +1,12 @@
 // A tankönyvi (al)fejezet PDF-je oldalanként, képként megjelenítve – telefonon és gépen is ugyanúgy látszik.
 import { useEffect, useRef, useState } from 'react';
 import { pdfjs } from './pdfText.js';
+import PageZoom from './PageZoom.jsx';
 
 export default function PdfPages({ url }) {
   const box = useRef(null);
   const [state, setState] = useState({ loading: true });
+  const [zoom, setZoom] = useState(null); // { srcs, k }
   useEffect(() => {
     let off = false;
     const el = box.current;
@@ -27,7 +29,8 @@ export default function PdfPages({ url }) {
           const c = document.createElement('canvas');
           c.width = vp.width; c.height = vp.height;
           c.style.width = `${width}px`; c.style.height = `${vp.height / dpr}px`;
-          c.className = 'pdfp-page';
+          c.className = 'pdfp-page pz-open';
+          c.addEventListener('click', () => { const cs = [...el.querySelectorAll('canvas')]; setZoom({ srcs: cs.map((x) => x.toDataURL('image/jpeg', 0.92)), k: cs.indexOf(c) }); });
           c.setAttribute('aria-label', `${p}. oldal`);
           el.appendChild(c);
           await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
@@ -41,9 +44,10 @@ export default function PdfPages({ url }) {
   return (
     <div className="pdfp">
       <p className="small muted no-print" style={{ margin: '0 0 8px' }}>
-        {state.loading ? 'A PDF betöltése…' : state.error ? <span className="error">{state.error}</span> : `${state.pages} oldal`} · <a href={url} target="_blank" rel="noreferrer">Megnyitás új lapon / letöltés</a>
+        {state.loading ? 'A PDF betöltése…' : state.error ? <span className="error">{state.error}</span> : `${state.pages} oldal · 🔍 koppints egy oldalra a nagyításhoz`} · <a href={url} target="_blank" rel="noreferrer">Megnyitás új lapon / letöltés</a>
       </p>
       <div ref={box} className="pdfp-pages" />
+      {zoom && <PageZoom srcs={zoom.srcs} start={zoom.k} onClose={() => setZoom(null)} />}
     </div>
   );
 }
