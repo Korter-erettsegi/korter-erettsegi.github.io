@@ -1,10 +1,11 @@
 import { createClient } from '@supabase/supabase-js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY, STORAGE_BUCKET } from './config.js';
+import { previewFetch } from './previewFetch.js';
 
 export const hasBackend = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 
 export const supabase = hasBackend
-  ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true } })
+  ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true }, global: { fetch: previewFetch } })
   : null;
 
 export function fileUrl(path) {

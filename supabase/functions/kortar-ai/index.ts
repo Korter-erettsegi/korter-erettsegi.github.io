@@ -47,6 +47,11 @@ const LIMITS = { student: 60, teacher: 300 }; // kérés / nap
 
 // ---------- Ki hív? ----------
 async function whoIs(req: Request, body: any): Promise<{ kind: 'teacher' | 'student'; id: string } | null> {
+  // tanári diáknézet: a tanár a saját osztálytagjaként, diákként kér
+  if (body?.as_student && body?.token) {
+    const { data } = await admin.rpc('student_check', { p_token: body.token });
+    if (data?.member_id) return { kind: 'student', id: data.member_id };
+  }
   const auth = req.headers.get('Authorization') || '';
   const jwt = auth.replace(/^Bearer\s+/i, '');
   if (jwt) {
