@@ -6,6 +6,8 @@ import { supabase } from '../supabase.js';
 import { toast } from '../hero.jsx';
 import TeacherGold from './TeacherGold.jsx';
 import Classes from './Classes.jsx';
+import ClassPicker from '../ClassPicker.jsx';
+import ClassActivity from '../ClassActivity.jsx';
 
 // oszlopok: [kulcs, fejléc, magyarázat]
 const COLS = [
@@ -21,6 +23,8 @@ export default function ClassAdmin() {
   const [rows, setRows] = useState(new Set()); // `${feature}:${class_id}`
   const [busy, setBusy] = useState('');
   const [reload, setReload] = useState(0);
+  const [sel, setSel] = useState(() => { try { return localStorage.getItem('kortar-osztaly-valasztott'); } catch { return null; } });
+  const pick = (c) => { setSel(c.id); try { localStorage.setItem('kortar-osztaly-valasztott', c.id); } catch { /* nincs */ } };
 
   useEffect(() => {
     (async () => {
@@ -66,14 +70,35 @@ export default function ClassAdmin() {
     setBusy('');
   };
 
+  const cur = (classes || []).find((c) => c.id === sel);
   return (
     <div className="container page">
       <p><Link to="/tanar">← Tanári felület</Link></p>
       <h1>🏫 Osztályok</h1>
       <p className="lead">Itt veszel fel új osztályt, itt találod a belépési kódokat és a diákokat, és itt kapcsolod be vagy ki, mit lát az egyes osztály.</p>
 
-      <section className="panel">
-        <h2 className="h3">Mit lát az osztály?</h2>
+      <ClassPicker inline classes={classes} value={sel} onChange={pick} title="Osztályok" subtitle="Válassz osztályt vagy csoportot: mit lásson, és mit csináltak a diákjai?" />
+      {cur && (
+        <section className="panel cls-one">
+          <h2 className="h3">Mit lát a(z) {cur.name}?</h2>
+          <p className="small muted">Kattints egy kapcsolóra. A változás a diákoknál a következő oldalbetöltéskor érvényes.</p>
+          <div className="cls-cards">
+            {COLS.map(([k, h, x]) => {
+              const on = isOn(k, cur.id);
+              return (
+                <button key={k} type="button" className={`cls-card${on ? ' on' : ''}`} disabled={busy === `${k}:${cur.id}`} onClick={() => toggle(k, cur.id)} aria-pressed={on}>
+                  <span className="cls-card-h">{h}</span><span className="small">{x}</span>
+                  <span className={`cls-sw${on ? ' on' : ''}`}><span className="cls-knob" />{on ? 'Látja' : 'Rejtve'}</span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+      {cur && <ClassActivity cls={cur} />}
+
+      <details className="panel">
+        <summary><b>Összes osztály egy táblázatban</b></summary>
         <p className="small muted">Az „Érettségizik” oszlop alapból rejtett: ahol bekapcsolod, ott a diákok látják a Szóbeli menüt és a Tananyagoknál az „Érettségi tételek” fület. Kattints egy cellára a ki- és bekapcsoláshoz. A változás a diákoknál a következő oldalbetöltéskor érvényes.</p>
         {!classes && <p className="muted">Betöltés…</p>}
         {classes && !classes.length && <p className="muted">Még nincs osztály – lent veheted fel az elsőt.</p>}
@@ -101,7 +126,8 @@ export default function ClassAdmin() {
             </table>
           </div>
         )}
-      </section>
+
+      </details>
 
       <TeacherGold classes={classes} />
 
