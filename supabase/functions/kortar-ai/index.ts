@@ -1105,7 +1105,7 @@ async function materialContext(materialId: string, chapter: number | null) {
 
 async function cornellMake(body: any) {
   const text = String(body.text || '').slice(0, 70000);
-  if (text.length < 200) throw new Error('A feltöltött fájlból túl kevés szöveget sikerült kinyerni.');
+  if (text.length < 80) throw new Error('A feltöltött fájlból túl kevés szöveget sikerült kinyerni (szkennelt PDF-nél nincs kinyerhető szöveg).');
   const ctx = body.material_id ? await materialContext(String(body.material_id), Number.isInteger(body.chapter) ? body.chapter : null) : '';
   const figs = (Array.isArray(body.figs) ? body.figs : []).slice(0, 60).map((f: any, i: number) => `[${i}] ${f.kind || 'ábra'} (${f.where || ''}): ${String(f.caption || '').slice(0, 300)}`).join('\n');
   const subj = body.subject === 'foldrajz' ? 'földrajz' : 'történelem';
