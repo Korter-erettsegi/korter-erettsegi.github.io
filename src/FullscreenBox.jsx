@@ -1,6 +1,7 @@
 // Teljes képernyős doboz: a benne lévő tartalmat (modell, földgömb, idősáv, vezérlők) együtt teszi teljes képernyőre.
 // Ha a böngésző nem ismeri a Fullscreen API-t (pl. iPhone Safari), az ablakot tölti ki.
 import { useEffect, useRef, useState } from 'react';
+import { ContentZoom } from './PageZoom.jsx';
 
 export function useFullscreen() {
   const ref = useRef(null);
@@ -47,9 +48,13 @@ export function FsButton({ fs, className = 'btn btn-sm' }) {
 export default function FullscreenBox({ children, className = '', ...rest }) {
   const fs = useFullscreen();
   const { ref, on, pseudo } = fs;
+  const [zoom, setZoom] = useState(false);
+  useEffect(() => { if (!on) setZoom(false); }, [on]);
   return (
     <div ref={ref} {...rest} className={`fs-box ${on ? 'fs-on' : ''} ${pseudo ? 'fs-pseudo' : ''} ${className}`}>
       <FsButton fs={fs} className="btn btn-sm fs-btn" />
+      {on && !className.includes('fs-media') && <button type="button" className="btn btn-sm fs-zoom-btn" onClick={() => setZoom(true)} title="Nagyító: mozgasd és nagyítsd ki bármely részét">🔍 Nagyító</button>}
+      {zoom && <ContentZoom node={ref.current} wrapClass={className} onClose={() => setZoom(false)} />}
       {children}
     </div>
   );

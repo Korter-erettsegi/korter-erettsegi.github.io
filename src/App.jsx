@@ -21,6 +21,10 @@ const CornellView = lazy(() => import('./pages/CornellMaker.jsx').then((m) => ({
 const Hero = lazy(() => import('./pages/Hero.jsx'));
 const Lexikon = lazy(() => import('./pages/Lexikon.jsx'));
 const Porgeto = lazy(() => import('./pages/Porgeto.jsx'));
+const Idoutazo = lazy(() => import('./pages/Idoutazo.jsx'));
+const KiVagyokEn = lazy(() => import('./pages/KiVagyokEn.jsx'));
+const Vetelkedo = lazy(() => import('./pages/Vetelkedo.jsx'));
+const Tarsas = lazy(() => import('./pages/Tarsas.jsx'));
 const Foldgomb = lazy(() => import('./pages/Foldgomb.jsx'));
 const FoldTortenet = lazy(() => import('./pages/FoldTortenet.jsx'));
 const Modellek = lazy(() => import('./pages/Modellek.jsx'));
@@ -311,6 +315,10 @@ function AppRoutes() {
       <Route path="/tananyagok/:id" element={<MaterialDetail />} />
       <Route path="/kovetelmenyek" element={<Lexikon />} />
       <Route path="/porgeto" element={<Porgeto />} />
+      <Route path="/idoutazo" element={<Idoutazo />} />
+      <Route path="/kivagyoken" element={<KiVagyokEn />} />
+      <Route path="/vetelkedo" element={<Vetelkedo />} />
+      <Route path="/tarsas" element={<Tarsas />} />
       <Route path="/foldgomb" element={<Foldgomb />} />
       <Route path="/foldtortenet" element={<FoldTortenet />} />
       <Route path="/modellek" element={<Modellek />} />

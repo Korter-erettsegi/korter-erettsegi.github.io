@@ -1,7 +1,8 @@
 // Cornell-jegyzet a feldolgozott fejezetből – további MI-hívás nélkül.
 // Bal oszlop: kulcsszavak és kérdések (a felidézéshez), jobb oszlop: jegyzet, alul: összefoglalás.
 // A diák átírhatja (a gépén megmarad), kinyomtathatja, vagy füzetbe másolható szövegként viheti.
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ContentZoom } from '../PageZoom.jsx';
 import { toast } from '../hero.jsx';
 import { sentences } from '../pdfText.js';
 import { Timeline, periodsOf, mindmapOf } from './NoteVisuals.jsx';
@@ -76,6 +77,8 @@ export default function Cornell({ ch, meta, secs, title, storeKey }) {
   const [fz, setFz] = useState(() => { try { return Number(localStorage.getItem('kortar-cornell-zoom')) || 1; } catch { return 1; } });
   const setZoom = (f) => { const v = Math.round(Math.min(2.2, Math.max(0.8, f)) * 10) / 10; setFz(v); try { localStorage.setItem('kortar-cornell-zoom', String(v)); } catch { /* nincs */ } };
   const data = mine || base;
+  const sheet = useRef(null);
+  const [zoom, setZoomOpen] = useState(false);
   useEffect(() => { setShow({}); }, [hide]);
 
   const save = (d) => { setMine(d); try { localStorage.setItem(key, JSON.stringify(d)); } catch { /* nincs tárhely */ } };
@@ -117,13 +120,15 @@ export default function Cornell({ ch, meta, secs, title, storeKey }) {
           <span className="small">{Math.round(fz * 100)}%</span>
           <button className="btn btn-sm" onClick={() => setZoom(fz + 0.1)} aria-label="Nagyobb betű" disabled={fz >= 2.2}>A＋</button>
         </span>
+        <button className="btn btn-sm" onClick={() => setZoomOpen(true)} title="Nagyító: mozgasd és nagyítsd ki a jegyzet bármely részét">🔍 Nagyító</button>
         {mine && <button className="btn btn-sm" onClick={reset}>↺ Eredeti</button>}
       </div>
       <p className="small muted no-print">
         A Cornell-módszer: a <b>jobb oldalra</b> jegyzetelsz, a <b>bal oldalra</b> kulcsszavakat és kérdéseket írsz, <b>alul</b> 2–3 mondatban összefoglalod.
         Tanuláskor takard le a jobb oldalt, és a bal oszlop alapján mondd fel. A „Füzetbe” változat rövidebb, hogy kézzel könnyen le tudd írni.
       </p>
-      <div className="cornell-print">
+      {zoom && <ContentZoom node={sheet.current} onClose={() => setZoomOpen(false)} />}
+      <div className="cornell-print" ref={sheet}>
       <Timeline periods={periodsOf(ch, meta)} />
       <div className="cornell" style={fz !== 1 ? { fontSize: `${fz}em` } : undefined}>
         <div className="cornell-head"><b>{title}</b><span>Név: ………………… · Dátum: ………………</span></div>

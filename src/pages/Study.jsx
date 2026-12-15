@@ -615,6 +615,8 @@ export function StudyChapter() {
             {STEPS.find((g) => g[0] === stepOf(tab))[3].filter((k) => k !== 'tankonyv' || sub0?.tk?.length).map((k) => TABS.find((t) => t[0] === k)).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
             {stepOf(tab) === 'ellenorzom' && ch && <Link role="tab" className="study-tab-link" to={`/porgeto?lecke=${mid}:${i}${al != null ? `:${al}` : ''}`}>🎡 Pörgető ebből</Link>}
             {stepOf(tab) === 'ellenorzom' && ch && <Link role="tab" className="study-tab-link" to={`/toronyostrom?anyag=${mid}&fejezet=${key}`}>🏰 Toronyostrom ebből</Link>}
+            {stepOf(tab) === 'ellenorzom' && ch && <Link role="tab" className="study-tab-link" to={`/idoutazo?lecke=${mid}:${i}${al != null ? `:${al}` : ''}`}>⏳ Időutazó</Link>}
+            {stepOf(tab) === 'ellenorzom' && ch && <Link role="tab" className="study-tab-link" to={`/kivagyoken?lecke=${mid}:${i}${al != null ? `:${al}` : ''}`}>🎭 Ki vagyok én?</Link>}
             {stepOf(tab) === 'ellenorzom' && <button role="tab" onClick={() => document.querySelector('.fgy-practice')?.scrollIntoView({ behavior: 'smooth' })}>✍️ Érettségi feladatok</button>}
           </div>
           <FullscreenBox className="panel study-panel">

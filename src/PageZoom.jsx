@@ -88,3 +88,92 @@ export function ZoomHost() {
   }, []);
   return z ? <PageZoom {...z} onClose={() => setZ(null)} /> : null;
 }
+
+// Szöveges tartalom (Cornell-jegyzet, vázlat, teljes képernyős panel) nagyítója: a megadott elem
+// másolatát mutatja, húzással mozgatható, csippentéssel, Ctrl+görgővel vagy gombokkal nagyítható.
+export function ContentZoom({ node, onClose, wrapClass = '' }) {
+  const [v, setV] = useState({ s: 1, x: 0, y: 0 });
+  const box = useRef(null);
+  const inner = useRef(null);
+  const ptrs = useRef(new Map());
+  const last = useRef(null);
+  const moved = useRef(0);
+  // a tartalom másolata (a vásznakat képként visszük át)
+  useEffect(() => {
+    if (!node || !inner.current) return;
+    const c = node.cloneNode(true);
+    c.querySelectorAll('.pz, .fs-btn, .fs-zoom-btn, .no-zoom, .cornell-tools, .cornell-wrap > p.no-print').forEach((x) => x.remove());
+    c.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id'));
+    const src = node.querySelectorAll('canvas'); const dst = c.querySelectorAll('canvas');
+    dst.forEach((cv, i) => { try { const img = document.createElement('img'); img.src = src[i].toDataURL('image/png'); img.className = cv.className; img.style.cssText = cv.style.cssText; img.style.width = `${src[i].clientWidth}px`; cv.replaceWith(img); } catch { /* idegen vászon */ } });
+    c.style.width = `${Math.min(node.scrollWidth || node.clientWidth, 1100)}px`;
+    c.style.maxWidth = 'none';
+    c.classList.remove('fs-on', 'fs-pseudo'); c.style.height = 'auto'; c.style.maxHeight = 'none'; c.style.overflow = 'visible'; c.style.position = 'static';
+    inner.current.replaceChildren(c);
+    const r = box.current.getBoundingClientRect(); const w = c.getBoundingClientRect().width;
+    const s0 = Math.min(1, (r.width - 16) / w);
+    setV({ s: s0, x: Math.max(8, (r.width - w * s0) / 2), y: 8 });
+  }, [node]);
+  const fit = () => {
+    const r = box.current.getBoundingClientRect(); const w = inner.current.firstChild?.offsetWidth || r.width;
+    const s0 = Math.min(1, (r.width - 16) / w);
+    setV({ s: s0, x: Math.max(8, (r.width - w * s0) / 2), y: 8 });
+  };
+  const zoomAt = (f, cx, cy) => setV((o) => {
+    const r = box.current.getBoundingClientRect();
+    const s = Math.min(6, Math.max(0.25, o.s * f)); const q = s / o.s;
+    const px = (cx ?? r.left + r.width / 2) - r.left; const py = (cy ?? r.top + r.height / 2) - r.top;
+    return { s, x: px - (px - o.x) * q, y: py - (py - o.y) * q };
+  });
+  useEffect(() => {
+    const key = (e) => {
+      if (e.key === 'Escape') { e.stopPropagation(); onClose(); }
+      if (e.key === '+' || e.key === '=') zoomAt(1.25);
+      if (e.key === '-') zoomAt(0.8);
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') setV((o) => ({ ...o, y: o.y - (e.key === 'PageDown' ? 400 : 60) }));
+      if (e.key === 'ArrowUp' || e.key === 'PageUp') setV((o) => ({ ...o, y: o.y + (e.key === 'PageUp' ? 400 : 60) }));
+    };
+    window.addEventListener('keydown', key, true);
+    const el = box.current;
+    const wheel = (e) => {
+      e.preventDefault();
+      if (e.ctrlKey || e.metaKey) zoomAt(e.deltaY < 0 ? 1.12 : 0.89, e.clientX, e.clientY);
+      else setV((o) => ({ ...o, x: o.x - e.deltaX, y: o.y - e.deltaY }));
+    };
+    el.addEventListener('wheel', wheel, { passive: false });
+    const ov = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    return () => { window.removeEventListener('keydown', key, true); el.removeEventListener('wheel', wheel); document.body.style.overflow = ov; };
+  }, []);
+  const down = (e) => { ptrs.current.set(e.pointerId, { x: e.clientX, y: e.clientY }); last.current = null; moved.current = 0; };
+  const move = (e) => {
+    const P = ptrs.current; if (!P.has(e.pointerId)) return;
+    const prev = P.get(e.pointerId); P.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    moved.current += Math.abs(e.clientX - prev.x) + Math.abs(e.clientY - prev.y);
+    if (moved.current > 4 && !box.current.hasPointerCapture(e.pointerId)) { try { box.current.setPointerCapture(e.pointerId); } catch { /* nincs */ } }
+    if (P.size === 2) {
+      const [a, b] = [...P.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (last.current) zoomAt(d / last.current, (a.x + b.x) / 2, (a.y + b.y) / 2);
+      last.current = d;
+    } else if (P.size === 1 && moved.current > 4) {
+      setV((o) => ({ ...o, x: o.x + e.clientX - prev.x, y: o.y + e.clientY - prev.y }));
+    }
+  };
+  const up = (e) => { ptrs.current.delete(e.pointerId); last.current = null; };
+  return createPortal(
+    <div className="pz pz-content" role="dialog" aria-label="Nagyító">
+      <div className="pz-bar">
+        <button className="btn btn-sm" onClick={() => zoomAt(0.8)} aria-label="Kicsinyítés">－</button>
+        <span>{Math.round(v.s * 100)}%</span>
+        <button className="btn btn-sm" onClick={() => zoomAt(1.25)} aria-label="Nagyítás">＋</button>
+        <button className="btn btn-sm" onClick={fit}>↺ Teljes szélesség</button>
+        <button className="btn btn-sm btn-primary" onClick={onClose}>✕ Bezárás</button>
+      </div>
+      <div className="pz-stage pz-cstage" ref={box} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
+        onDoubleClick={(e) => zoomAt(v.s >= 1.6 ? 0.5 : 2, e.clientX, e.clientY)}>
+        <div className={`pz-inner ${wrapClass}`} ref={inner} style={{ transform: `translate(${v.x}px, ${v.y}px) scale(${v.s})` }} />
+      </div>
+      <p className="pz-help">Húzd a mozgatáshoz · két ujjal, Ctrl+görgővel vagy a ＋/－ gombbal nagyíts · görgő: fel-le · dupla kattintás: ráközelítés</p>
+    </div>,
+    document.fullscreenElement || document.body,
+  );
+}
