@@ -12,29 +12,79 @@ const REVERSE_ASK = {
   topográfia: 'Melyik helyre illik a leírás?',
 };
 
+// ---- hasonló, megtévesztő rossz válaszok ----
+// Az elem „fajtája” a leírás első részéből: pl. város / ország / táj / víz / hegy; uralkodó / hadvezér / politikus …
+const KINDS = {
+  'topográfia': [['varos', /(fő)?város|település|kikötő|falu\b|falva|\bvára\b|erőd|bánya|apátság|kolostor/], ['orszag', /ország|állam|királyság|birodalom|köztársaság|fejedelemség|kánság|szultánság|császárság|kalifátus/],
+    ['regio', /tartomány|terület|térség|vidék|\btáj|régió|medence|félsziget|vármegye|megye|alföld|síkság|fennsík|dombság/], ['viz', /folyó(?!köz)|tenger|\btó\b|tava|öböl|szoros|óceán|csatorna|patak/],
+    ['hegy', /hegy|hágó|vulkán|csúcs/], ['sziget', /sziget/], ['csata', /csata|ütközet|ostrom/]],
+  'személy': [['uralkodo', /király|császár|fejedelem|\bcár|szultán|fáraó|uralkodó|\bkán\b|herceg|nádor|kormányzó|dózse/], ['hadvezer', /hadvezér|tábornok|vezér|kapitány|katona|\bhős|flotta|admirális|marsall/],
+    ['politikus', /politikus|államférfi|miniszter|elnök|kancellár|diktátor|forradalmár|pártfő|képviselő|szónok|diplomata|főtitkár/], ['egyhazi', /pápa|püspök|érsek|szerzetes|reformátor|próféta|prédikátor|teológus|\bszent|apostol|hittérítő/],
+    ['kultura', /író|költő|festő|szobrász|tudós|filozófus|feltaláló|zeneszerző|felfedező|hajós|építész|csillagász|orvos|történetíró|közgazdász|nyomdász/]],
+  fogalom: [['intezmeny', /szervezet|testület|hivatal|tanács|gyűlés|\bpárt\b|párt,|szövetség|bíróság|intézmény|hivatal|kormány/], ['folyamat', /folyamat|mozgalom|háború|forradalom|reform|politika|felkelés|hadjárat|változás|átalakulás/],
+    ['eszme', /eszme|irányzat|ideológia|stílus|vallás|\btan\b|tanítás|elmélet|világnézet|művészeti/], ['tarsadalom', /réteg|csoport|osztály|\brend\b|rendek|jobbágy|nemes|polgár|paraszt|népesség/],
+    ['gazdasag', /adó|pénz|termel|kereskedelem|gazdálkod|gazdaság|vám|piac|ipar|mezőgazdaság|föld/], ['allam', /államforma|uralkodás|hatalom|rendszer|állam\b/]],
+};
+export function kindOf(it) {
+  const list = KINDS[it.c]; if (!list) return '';
+  const x = String(it.x || '').toLowerCase().slice(0, 140);
+  let best = ''; let at = 1e9;
+  for (const [k, re] of list) { const m = x.search(re); if (m >= 0 && m < at) { at = m; best = k; } }
+  return best;
+}
+const isCap = (s) => /^[A-ZÁÉÍÓÖŐÚÜŰ]/.test(String(s || '').trim());
+const words = (s) => String(s || '').trim().split(/\s+/).length;
+const norm = (s) => String(s || '').toLowerCase().replace(/[^a-záéíóöőúüű0-9]/g, '');
+const fmt = (t) => `${/–|-/.test(t) ? 'r' : ''}${/[a-z]/i.test(String(t).replace(/Kr\.\s*[eu]\./g, '')) ? 'm' : ''}${/Kr\.\s*e\./.test(t) ? 'e' : ''}`;
+
+// a legjobban összetéveszthető elemek: azonos fajta, téma, korszak, hasonló alak; évszámnál közeli évek
+export function similar(item, pool, n, answerOf = (p) => p.t, prompt = '') {
+  const ans = answerOf(item); const seen = new Set([norm(ans)]);
+  const k0 = kindOf(item); const y0 = item.c === 'évszám' ? parseYear(item.t) : null;
+  const P = String(prompt).toLowerCase();
+  const scored = [];
+  for (const p of pool) {
+    if (p.c !== item.c || p.id === item.id) continue;
+    const a = answerOf(p); const na = norm(a);
+    if (!a || seen.has(na) || na.length < 1) continue;
+    if (P && a.length > 3 && P.includes(String(a).toLowerCase())) continue; // ami a kérdésben szerepel, azt ne kínáljuk
+    let sc = Math.random() * 2.2;
+    if (y0 != null) {
+      const y = parseYear(p.t); if (y == null || Math.abs(y - y0) < 0.5) continue;
+      sc += 9 / (1 + Math.abs(y - y0) / 25) + (fmt(p.t) === fmt(item.t) ? 2 : 0) + (p.tk === item.tk ? 1 : 0);
+    } else {
+      if (k0 && kindOf(p) === k0) sc += 6;
+      if (item.tm && p.tm === item.tm) sc += 3;
+      if (p.tk === item.tk) sc += 2;
+      if (isCap(a) === isCap(ans)) sc += 2.5;
+      sc += Math.max(0, 1.5 - Math.abs(words(a) - words(ans)) * 0.5);
+      sc += Math.max(0, 1 - Math.abs(String(a).length - String(ans).length) / Math.max(20, String(ans).length));
+    }
+    scored.push([sc, a, na]);
+  }
+  scored.sort((x, y) => y[0] - x[0]);
+  const out = [];
+  for (const [, a, na] of scored) { if (seen.has(na)) continue; seen.add(na); out.push(a); if (out.length === n) break; }
+  return out;
+}
+
 // Kérdés egy elemből. Két irány: kifejezés → magyarázat, vagy magyarázat → kifejezés (rev; ha nincs megadva, véletlen).
+// A rossz válaszok a legjobban összetéveszthető elemekből jönnek (lásd similar).
 export function makeQuestion(item, pool, rev) {
-  const same = pool.filter((p) => p.c === item.c && p.id !== item.id);
-  const sameTopic = same.filter((p) => p.tk === item.tk);
   const isYear = item.c === 'évszám' && item.e;
   const reverse = rev ?? Math.random() < 0.5;
-  const prompt = isYear ? (reverse ? item.t : item.e) : reverse ? item.x : item.t;
+  let prompt = isYear ? (reverse ? item.t : item.e) : reverse ? mask(item.x, item.t) : item.t;
   const answerOf = (p) => (isYear ? (reverse ? p.e : p.t) : reverse ? p.t : p.x);
   const correct = answerOf(item);
-  const candidates = shuffle(sameTopic.length >= 6 ? sameTopic : same).concat(shuffle(same));
-  const wrong = [];
-  const seen = new Set([correct]);
-  for (const c of candidates) {
-    const a = answerOf(c);
-    if (a && !seen.has(a)) { seen.add(a); wrong.push(a); }
-    if (wrong.length === 3) break;
-  }
-  if (!correct || wrong.length < 3) return null;
+  if (!correct || !prompt) return null;
+  const wrong = similar(item, pool, 3, answerOf, reverse && !isYear ? prompt : '');
+  if (wrong.length < 3) return null;
   let ask;
   if (isYear) ask = reverse ? 'Mi történt ekkor?' : 'Mikor történt?';
   else if (reverse) ask = REVERSE_ASK[item.c] || 'Melyikre illik a leírás?';
   else ask = 'Mi a helyes magyarázat?';
-  return { item, ask, prompt, promptIsLong: !isYear && reverse, options: shuffle([correct, ...wrong]), correct };
+  if (reverse && !isYear) prompt = prompt.replace(/▒▒▒/g, '…');
+  return { item, ask, prompt, promptIsLong: !isYear && reverse, options: shuffle([correct, ...wrong]), correct, wrong };
 }
 
 // egy tanulási lecke (Tanulás → fejezet) fogalmai, évszámai, személyei, helyei mint játékelemek
