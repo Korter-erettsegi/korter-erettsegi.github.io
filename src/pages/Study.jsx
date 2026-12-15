@@ -106,6 +106,11 @@ export function StudyHome() {
     : [{ ...c, mat: m }]))), [mats, subj]);
   const shown = filter ? chapters.filter((c) => c.mat.id === filter) : chapters;
 
+  useEffect(() => {
+    if (!meta?.title) return;
+    try { localStorage.setItem('kortar-folytasd', JSON.stringify({ to: `/tanulas/${mid}/${i}${sp2.get('al') ? `?al=${sp2.get('al')}` : ''}`, title: meta.title, mat: mat?.title || '', at: Date.now() })); } catch { /* nincs tárhely */ }
+  }, [meta?.title, mid, i, sp2.get('al')]);
+
   return (
     <div className="container page study-page">
       <section className="study-hero">
@@ -417,6 +422,31 @@ const secsText = (secs) => secs.map((x) => `${x.h ? `## ${x.h}\n` : ''}${x.paras
 
 const TABS = [['teljes', '📖 Teljes tananyag'], ['vazlat', '📋 Vázlat'], ['terkep', '🧠 Gondolattérkép'], ['lepesek', '🪜 Lépésről lépésre'], ['fogalmak', '💡 Fogalmak'], ['evszamok', '📅 Évszámok'], ['szemelyek', '👤 Személyek és helyek'], ['ok', '🔗 Ok és okozat'], ['cornell', '📓 Cornell-jegyzet'], ['forrasok', '📜 Források'], ['kerdezz', '🦉 Kérdezz'], ['video', '🎬 Videók']];
 
+// „Ezt kell tudnod”: a fejezet legfontosabb pontjai egy pillantásra
+function KnowBox({ ch }) {
+  const heads = (ch.outline || []).map((o) => o.h).filter(Boolean).slice(0, 5);
+  const dates = (ch.dates || []).slice(0, 4);
+  const cons = (ch.concepts || []).slice(0, 6);
+  if (!heads.length && !dates.length && !cons.length) return null;
+  return (
+    <details className="know-box" open>
+      <summary>🎯 Ezt kell tudnod</summary>
+      {heads.length > 0 && <ol>{heads.map((h, k) => <li key={k}>{h}</li>)}</ol>}
+      {dates.length > 0 && <p className="know-chips">📅 {dates.map((d, k) => <span key={k}><b>{d.when}</b> {d.e}</span>)}</p>}
+      {cons.length > 0 && <p className="know-chips">💡 {cons.map((c, k) => <span key={k} title={c.x}>{c.t}</span>)}</p>}
+    </details>
+  );
+}
+
+// a 12 fül három tanulási lépésbe rendezve (+ továbbiak)
+const STEPS = [
+  ['megertem', '1. Megértem', 'Olvasd el, lásd át', ['vazlat', 'terkep', 'teljes']],
+  ['megtanulom', '2. Megtanulom', 'Jegyzet és kártyák', ['cornell', 'fogalmak', 'evszamok', 'szemelyek']],
+  ['ellenorzom', '3. Ellenőrzöm', 'Kérdések, feladatok', ['lepesek', 'ok']],
+  ['tobb', '➕ Továbbiak', 'Források, Mentor, videók', ['forrasok', 'kerdezz', 'video']],
+];
+const stepOf = (k) => STEPS.find((g) => g[3].includes(k))?.[0] || 'megertem';
+
 export function StudyChapter() {
   const { mid, idx } = useParams();
   const go = useNavigate();
@@ -429,12 +459,12 @@ export function StudyChapter() {
   const [err, setErr] = useState('');
   // a választott fül a címben marad, így a forrásból visszalépve ugyanott folytatható a tanulás
   const [sp2, setSp2] = useSearchParams();
-  const tab = TABS.some(([k]) => k === sp2.get('ful')) ? sp2.get('ful') : 'teljes';
+  const tab = TABS.some(([k]) => k === sp2.get('ful')) ? sp2.get('ful') : (ch ? 'vazlat' : 'teljes');
   // alfejezet (?al=k): a tankönyv x.y.z pontja; a Mentor és a haladás saját sorszámot kap
   const alRaw = sp2.get('al');
   const al = alRaw != null && alRaw !== '' && Number.isFinite(Number(alRaw)) ? Number(alRaw) : null;
   const key = al != null ? 1000 + i * 50 + al : i;
-  const setTab = (k) => setSp2((p) => { const n = new URLSearchParams(p); if (k === 'teljes') n.delete('ful'); else n.set('ful', k); return n; }, { replace: true });
+  const setTab = (k) => setSp2((p) => { const n = new URLSearchParams(p); n.set('ful', k); return n; }, { replace: true });
   const [full, setFull] = useState({ loading: true });
 
   useEffect(() => {
@@ -573,8 +603,17 @@ export function StudyChapter() {
 
       {(ch || full.secs?.length) && (
         <>
+          {ch && <KnowBox ch={ch} />}
+          <div className="study-steps" role="tablist" aria-label="Tanulási lépések">
+            {STEPS.map(([g, l, d, ks]) => (
+              <button key={g} role="tab" aria-selected={stepOf(tab) === g} className={`step-btn${stepOf(tab) === g ? ' active' : ''}${g === 'tobb' ? ' more' : ''}`} onClick={() => stepOf(tab) !== g && setTab(ks[0])}>
+                <b>{l}</b><small>{d}</small>
+              </button>
+            ))}
+          </div>
           <div className="study-tabs" role="tablist">
-            {TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
+            {STEPS.find((g) => g[0] === stepOf(tab))[3].map((k) => TABS.find((t) => t[0] === k)).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
+            {stepOf(tab) === 'ellenorzom' && <button role="tab" onClick={() => document.querySelector('.fgy-practice')?.scrollIntoView({ behavior: 'smooth' })}>✍️ Érettségi feladatok</button>}
           </div>
           <FullscreenBox className="panel study-panel">
             {!ch && tab !== 'teljes' && <div className="study-loading"><span className="spinner" /> A Mentor még dolgozik ezen a részen – addig olvasd a „📖 Teljes tananyag” fület!</div>}

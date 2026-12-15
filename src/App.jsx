@@ -1,3 +1,4 @@
+import Hub, { FEATURES, DOORS, useVisibleFeatures } from './pages/Hub.jsx';
 import { createContext, lazy, Suspense, useContext, useEffect, useState } from 'react';
 import InstallButton from './Install.jsx';
 import { SubjectSwitch, setAllowed, useAllowed, useSubject } from './subject.jsx';
@@ -111,11 +112,6 @@ function AuthProvider({ children }) {
 }
 
 // ---------- Elrendezés ----------
-// két sor: tanulás és anyagok / gyakorlás és játék
-const NAV_ROWS = [
-  ['📚', 'Tanulás', [['/tanulas', 'Tanulás'], ['/tananyagok', 'Tananyagok'], ['/diasorok', 'Diasorok'], ['/forrasok', 'Források'], ['/vazlat', 'Vázlatok'], ['/kovetelmenyek', 'Fogalomtár'], ['/topografia', 'Topográfia'], ['/abratar', 'Ábratár'], ['/modellek', 'Labor'], ['/esszemuhely', 'Esszék']]],
-  ['🎮', 'Gyakorlás', [['/erettsegi-feladatok', 'Érettségi feladatok'], ['/feladatok', 'Feladatok'], ['/hos', 'Hősöm'], ['/toronyostrom', 'Toronyostrom'], ['/birodalom', 'Birodalom'], ['/arena', 'Térkép-aréna'], ['/porgeto', 'Pörgető'], ['/foldgomb', 'Földgömb']]],
-];
 
 function useTheme() {
   const [dark, setDark] = useState(() => {
@@ -139,9 +135,7 @@ function Header() {
   // az osztálynak engedélyezett tantárgyak (a tanár a „Tanári felület → Osztályok” részben állítja be)
   const allowKey = isTeacher || !student ? 'tortenelem,foldrajz' : ['tortenelem', 'foldrajz'].filter((k) => !has(`nincs_${k}`)).join(',');
   useEffect(() => { setAllowed(allowKey.split(',')); }, [allowKey]);
-  const okSubj = useAllowed();
-  const [curSubj] = useSubject();
-  const NAV_SUBJ = { '/topografia': 'foldrajz', '/abratar': 'foldrajz', '/modellek': 'foldrajz', '/esszemuhely': 'tortenelem', '/erettsegi-feladatok': 'tortenelem' };
+  const feats = useVisibleFeatures();
 
   return (
     <header className="topbar">
@@ -152,19 +146,20 @@ function Header() {
         </Link>
         {inside && (
           <nav className={open ? 'nav open' : 'nav'}>
-            {NAV_ROWS.map(([ic, name, items], ri) => (
-              <div key={name} className="nav-row">
-                <span className="nav-group" title={name}>{ic} <b>{name}</b></span>
-                {ri === 0 && has('szobeli') && <NavLink to="/szobeli" className="nav-szobeli">🎓 Szóbeli</NavLink>}
-                {items.filter(([to]) => !NAV_SUBJ[to] || (okSubj.includes(NAV_SUBJ[to]) && NAV_SUBJ[to] === curSubj)).map(([to, label]) => (to === '/foldgomb' && curSubj === 'foldrajz'
-                  ? <NavLink key={to} to="/foldtortenet" title="Földtörténeti földgömb">Földgömb</NavLink>
-                  : to === '/modellek'
-                    ? <NavLink key={to} to={to} title="Modellek, terepasztal, animációk" className={() => (/^\/(modellek|terepasztal|animaciok)/.test(loc.pathname) ? 'active' : '')}>{label}</NavLink>
-                    : <NavLink key={to} to={to}>{label}</NavLink>))}
-                {ri === 1 && isTeacher && <NavLink to="/tanar/eredmenyek" className="nav-teacher" title="Diákok eredményei">📊<span className="nt-l"> Eredmények</span></NavLink>}
-                {ri === 1 && isTeacher && <NavLink to="/tanar/osztalyok" className="nav-teacher" title="Osztályok és láthatóság">🏫<span className="nt-l"> Osztályok</span></NavLink>}
+            <div className="nav-row nav-doors">
+              {DOORS.map(([to, ic, label]) => (
+                <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive || (to !== '/' && doorOf(loc.pathname) === to) ? 'active' : '')}>{ic} {label}</NavLink>
+              ))}
+              {isTeacher && <NavLink to="/tanar/eredmenyek" className="nav-teacher" title="Diákok eredményei">📊<span className="nt-l"> Eredmények</span></NavLink>}
+              {isTeacher && <NavLink to="/tanar/osztalyok" className="nav-teacher" title="Osztályok és láthatóság">🏫<span className="nt-l"> Osztályok</span></NavLink>}
+            </div>
+            {open && (
+              <div className="nav-all">
+                {[['tanulok', '📚 Tanulok'], ['gyakorlok', '✍️ Gyakorlok'], ['jatek', '🎮 Játék']].map(([d, h]) => (
+                  <div key={d}><b>{h}</b>{feats.filter((f) => f[0] === d).map(([, to, ic, label]) => <NavLink key={to} to={to}>{ic} {label}</NavLink>)}</div>
+                ))}
               </div>
-            ))}
+            )}
             <InstallButton className="nav-logout nav-install" />
             {student && !isTeacher && (
               <button className="nav-logout" onClick={logoutStudent}>Kilépés ({student.nickname})</button>
@@ -189,6 +184,31 @@ function Header() {
         </div>
       </div>
     </header>
+  );
+}
+
+// melyik főajtóhoz tartozik az oldal (a kiemeléshez)
+function doorOf(path) {
+  const f = FEATURES.find(([, to]) => to !== '/' && (path === to || path.startsWith(`${to}/`)));
+  if (f) return `/${f[0]}`;
+  if (/^\/(tananyagok|tanulas|foldtortenet|terepasztal|animaciok)/.test(path)) return '/tanulok';
+  if (/^\/(szobeli|erettsegi)/.test(path)) return '/gyakorlok';
+  return '';
+}
+
+// telefonon alul, nagy ikonokkal a négy főajtó
+function BottomBar() {
+  const { isTeacher, student } = useAuth();
+  const loc = useLocation();
+  if (!(isTeacher || student)) return null;
+  return (
+    <nav className="bottombar" aria-label="Fő menü">
+      {DOORS.map(([to, ic, label]) => (
+        <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive || (to !== '/' && doorOf(loc.pathname) === to) ? 'active' : '')}>
+          <span>{ic}</span><b>{label}</b>
+        </NavLink>
+      ))}
+    </nav>
   );
 }
 
@@ -241,6 +261,9 @@ function AppRoutes() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/tananyagok" element={<Materials />} />
+      <Route path="/tanulok" element={<Hub door="tanulok" />} />
+      <Route path="/gyakorlok" element={<Hub door="gyakorlok" />} />
+      <Route path="/jatek" element={<Hub door="jatek" />} />
       <Route path="/tananyagok/:id" element={<MaterialDetail />} />
       <Route path="/kovetelmenyek" element={<Lexikon />} />
       <Route path="/porgeto" element={<Porgeto />} />
@@ -318,6 +341,7 @@ export default function App() {
         </Suspense>
       </main>
       <Footer />
+      <BottomBar />
       <MentorSlot />
       <Toasts />
       </HeroProvider>
