@@ -106,11 +106,6 @@ export function StudyHome() {
     : [{ ...c, mat: m }]))), [mats, subj]);
   const shown = filter ? chapters.filter((c) => c.mat.id === filter) : chapters;
 
-  useEffect(() => {
-    if (!meta?.title) return;
-    try { localStorage.setItem('kortar-folytasd', JSON.stringify({ to: `/tanulas/${mid}/${i}${sp2.get('al') ? `?al=${sp2.get('al')}` : ''}`, title: meta.title, mat: mat?.title || '', at: Date.now() })); } catch { /* nincs tárhely */ }
-  }, [meta?.title, mid, i, sp2.get('al')]);
-
   return (
     <div className="container page study-page">
       <section className="study-hero">
@@ -561,6 +556,12 @@ export function StudyChapter() {
   const sub0 = al != null ? dig?.chapters?.[i]?.subs?.[al] : null;
   const meta = sub0 ? { ...dig.chapters[i], title: sub0.label, from: sub0.from, to: sub0.to, scope: sub0.scope } : dig?.chapters?.[i];
   const era = meta || mat ? eraFor({ from: meta?.from, to: meta?.to, scope: meta?.scope, subject: mat?.subject, text: `${meta?.title || ''} ${mat?.title || ''} ${mat?.topic || ''}` }) : null;
+  // „Folytasd” a kezdőlapon: az utoljára megnyitott lecke
+  useEffect(() => {
+    if (!meta?.title) return;
+    try { localStorage.setItem('kortar-folytasd', JSON.stringify({ to: `/tanulas/${mid}/${i}${sp2.get('al') ? `?al=${sp2.get('al')}` : ''}`, title: meta.title, mat: mat?.title || '', at: Date.now() })); } catch { /* nincs tárhely */ }
+  }, [meta?.title, mid, i, sp2.get('al')]);
+
   const ctxText = useMemo(() => (ch ? [
     `Fejezet: ${ch.title}`,
     ...(ch.outline || []).map((o) => `${o.h}: ${(o.points || []).join('; ')}`),
@@ -591,7 +592,7 @@ export function StudyChapter() {
 
       {dig && (
         <div className="study-chapnav">
-          {dig.chapters.flatMap((c) => (c.subs?.length
+          {(dig.chapters || []).flatMap((c) => (c.subs?.length
             ? c.subs.map((s2, k2) => <Link key={`${c.idx}-${k2}`} to={`/tanulas/${mid}/${c.idx}?al=${k2}`} className={`study-chip${c.idx === i && k2 === al ? ' active' : ''}`}>{s2.label}</Link>)
             : [<Link key={c.idx} to={`/tanulas/${mid}/${c.idx}`} className={`study-chip${c.idx === i ? ' active' : ''}`}>{c.idx + 1}. {c.title}</Link>]))}
         </div>
