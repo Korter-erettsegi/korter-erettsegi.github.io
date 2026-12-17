@@ -213,14 +213,17 @@ begin
     corr := L.t;
     select array_agg(t) into opts from (
       select t from (select distinct on (lower(x.t)) x.t, x.tk, x.e from public.lexikon x
-        where x.s = L.s and x.c = L.c and x.id <> L.id and lower(x.t) <> lower(L.t) order by lower(x.t), random()) d
+        where x.s = L.s and x.c = L.c and x.id <> L.id and lower(x.t) <> lower(L.t)
+          and position(lower(x.t) in lower(L.t)) = 0 and position(lower(L.t) in lower(x.t)) = 0
+          and split_part(lower(x.t), '-', 1) <> split_part(lower(L.t), '-', 1)
+        order by lower(x.t), random()) d
       order by (d.tk = L.tk) desc, random() limit 3) z;
     prompt := case qt
       when 'def2term' then 'Melyik fogalomra illik a meghatározás? ' || public._hp_mask(public._hp_lead(L.x), L.t)
       when 'bio2person' then 'Kire illik a rövid életút? ' || public._hp_mask(public._hp_lead(L.x), L.t)
       when 'desc2place' then 'Melyik helyszínre illik a leírás? ' || public._hp_mask(public._hp_lead(L.x), L.t)
       else 'Mikor történt: ' || coalesce(L.e, L.t) || '?' end;
-    sec := case qt when 'def2term' then 15 when 'bio2person' then 20 when 'desc2place' then 22 else 18 end;
+    sec := case qt when 'def2term' then (case when char_length(public._hp_lead(L.x)) > 180 then 18 else 15 end) when 'bio2person' then 20 when 'desc2place' then 22 else 18 end;
   elsif qt = 'year2event' then
     corr := L.e;
     select array_agg(e) into opts from (select e from (select distinct on (lower(x.e)) x.e, x.tk from public.lexikon x
@@ -232,7 +235,10 @@ begin
     corr := public._hp_mask(public._hp_first(L.x), L.t);
     select array_agg(public._hp_mask(public._hp_first(x), t)) into opts from (
       select t, x from (select distinct on (lower(x.t)) x.t, x.x, x.tk from public.lexikon x
-        where x.s = L.s and x.c = L.c and x.id <> L.id and lower(x.t) <> lower(L.t) order by lower(x.t), random()) d
+        where x.s = L.s and x.c = L.c and x.id <> L.id and lower(x.t) <> lower(L.t)
+          and position(lower(x.t) in lower(L.t)) = 0 and position(lower(L.t) in lower(x.t)) = 0
+          and split_part(lower(x.t), '-', 1) <> split_part(lower(L.t), '-', 1)
+        order by lower(x.t), random()) d
       order by (d.tk = L.tk) desc, random() limit 3) z;
     prompt := case qt when 'term2def' then 'Mit jelent: ' || L.t || '?' else 'Mi volt a szerepe: ' || L.t || '?' end;
     sec := case qt when 'term2def' then 18 else 20 end;
