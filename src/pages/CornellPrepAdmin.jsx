@@ -127,12 +127,12 @@ export default function CornellPrepAdmin() {
     setRun(null); load();
   };
 
-  if (!st) return null;
-  if (st.err) return <section className="panel"><h2 className="h3">📓 Cornell-jegyzetek</h2><div className="notice error small">{st.err}</div></section>;
+  if (!st) return <section id="cornell-elo" className="panel"><h2 className="h3">📓 Cornell-jegyzetek előkészítése</h2><p className="small muted">Betöltés…</p></section>;
+  if (st.err) return <section id="cornell-elo" className="panel"><h2 className="h3">📓 Cornell-jegyzetek</h2><div className="notice error small">{st.err}</div></section>;
   const cnt = (s, a = false) => { const L = st.lessons.filter((l) => l.subject === s && !!l.alt === a); return [L.filter((l) => st.done.has(l.key)).length, L.length]; };
   const [th, tt] = cnt('tortenelem'); const [fh, ft] = cnt('foldrajz'); const [ah, at] = cnt('tortenelem', true); const [gh, gt] = cnt('foldrajz', true);
   return (
-    <section className="panel">
+    <section id="cornell-elo" className="panel">
       <h2 className="h3">📓 Cornell-jegyzetek előkészítése</h2>
       <p className="muted small">
         Minden leckéhez és szóbeli tételhez előre elkészül a Cornell-jegyzet, így a diáknak nem kell lekérnie.

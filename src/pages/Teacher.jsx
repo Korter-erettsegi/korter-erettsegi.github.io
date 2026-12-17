@@ -141,6 +141,7 @@ function Dashboard() {
         <Link to="/tanar/kvizek" className="btn">🧩 Kvízek és élő játék</Link>
         <Link to="/tanar/oraterv" className="btn">📝 Óratervező, vázlat</Link>
         <Link to="/tanar/cornell" className="btn">🗒️ Cornell-jegyzet készítő</Link>
+        <button type="button" className="btn" onClick={() => document.getElementById('cornell-elo')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>📓 Cornell-jegyzetek előkészítése</button>
         <button className="btn" onClick={() => setPv(true)}>👁️ Diáknézet (így látják a diákok)</button>
         {pv && <PreviewPicker onClose={() => setPv(false)} />}
         <Link to="/tanar/diasor" className="btn">🎞️ Diasor (Canva)</Link>
