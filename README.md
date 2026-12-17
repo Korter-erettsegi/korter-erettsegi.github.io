@@ -63,6 +63,19 @@ soronként áthelyezhetők.
 5. A függvény beállításainál kapcsold **ki** a JWT-ellenőrzést (*Verify JWT* / *Enforce JWT verification*):
    a diákok nem Supabase-felhasználók, a függvény maga ellenőrzi, ki hívja. Napi keret: diák 60, tanár 300 MI-kérés.
 
+### 1f. A Mentor keresése a tananyagban (nem kötelező, de ajánlott)
+1. **SQL Editor**-ban futtasd le a `supabase/27_mentor_kereses.sql` fájlt (bekapcsolja a pgvector bővítményt).
+2. Tanári felület → **🔎 Mentor: keresés a tananyagban** → *Keresés felépítése*. A feldolgozott tankönyvi
+   fejezetekből keresődarabok készülnek; a Mentor ezekből válaszol, és a válasz alatt linkkel jelzi, melyik fejezetből vette.
+   Új fejezetek után nyomd meg újra a *Frissítés* gombot (csak a változásokat dolgozza fel).
+   (Nem kötelező titok: `GEMINI_EMBED_MODEL`, alapból `gemini-embedding-001`.)
+
+### 1g. Hibakövetés – Sentry (nem kötelező)
+1. https://sentry.io → ingyenes fiók → új projekt, platform: **React** → másold ki a **DSN**-t.
+2. GitHub-repó → **Settings → Secrets and variables → Actions → Variables** → új változó: `SENTRY_DSN` = a DSN.
+3. A következő közzététel után a diákoknál és tanároknál előforduló hibák megjelennek a Sentryben.
+   Nevet, becenevet, belépési tokent, IP-címet nem küld; DSN nélkül ki van kapcsolva.
+
 ### 2. Kulcsok
 A `src/config.js` fájlban: `SUPABASE_URL` és `SUPABASE_ANON_KEY` (Project Settings → API Keys,
 *publishable / anon* kulcs). Ezek nyilvánosak. A *secret / service_role* kulcs soha ne kerüljön ide.

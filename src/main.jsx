@@ -4,6 +4,9 @@ import { HashRouter } from 'react-router-dom';
 import App from './App.jsx';
 import './styles.css';
 import './fabAutoHide.js';
+import { initSentry } from './sentry.js';
+
+initSentry();
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

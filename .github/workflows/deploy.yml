@@ -31,6 +31,7 @@ jobs:
           # alatt felülírhatók; ha nincsenek megadva, a src/config.js értékei érvényesek.
           VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+          VITE_SENTRY_DSN: ${{ vars.SENTRY_DSN }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

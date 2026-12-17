@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { getSubject, useSubject } from './subject.jsx';
 import { askAI, mdToHtml } from './ai.js';
 import { loadLexika, normalize, SUBJECTS, LEVELS } from './data.js';
@@ -26,6 +27,21 @@ async function lexContext(question) {
     return '';
   }
 }
+
+// a diák szintje (a Tanulás oldalon választott): általános iskola vagy érettségi
+function szint() {
+  try { return localStorage.getItem('kortar-szint') === 'alt' ? 'alt' : 'erettsegi'; } catch { return 'erettsegi'; }
+}
+
+// a forrás fejezetének címe a Tanulás oldalon (alfejezetnél ?al=)
+function chapterLink(s) {
+  const i = Number(s.chapter_idx);
+  if (i >= 1000) return `/tanulas/${s.material_id}/${Math.floor((i - 1000) / 50)}?al=${(i - 1000) % 50}`;
+  return `/tanulas/${s.material_id}/${i}`;
+}
+
+// a válaszban lévő [1] hivatkozások felső indexként jelennek meg
+const withCites = (html) => html.replace(/\[(\d{1,2})\]/g, '<sup class="mentor-cite">$1</sup>');
 
 const STARTERS = [
   'Mi az a hűbériség? Magyarázd el egyszerűen!',
@@ -69,8 +85,11 @@ export default function Mentor() {
     setBusy(true);
     try {
       const context = await lexContext(q);
-      const { answer } = await askAI({ action: 'explain', messages: next, context, mentor_name: persona.name });
-      setMsgs([...next, { role: 'assistant', content: answer }]);
+      const { answer, sources } = await askAI({
+        action: 'explain', messages: next.map(({ role, content }) => ({ role, content })), context,
+        mentor_name: persona.name, szint: szint(), subject: getSubject(),
+      });
+      setMsgs([...next, { role: 'assistant', content: answer, sources: sources || [] }]);
     } catch (e) {
       setErr(e.message);
     } finally {
@@ -125,7 +144,7 @@ export default function Mentor() {
           <div className="mentor-list" ref={listRef}>
             {msgs.length === 0 && (
               <div className="mentor-hello">
-                <p>Szia! Kérdezz bármit, amit nem értesz a tananyagból: egy fogalmat, egy eseményt vagy egy folyamatot. A Követelmények szócikkeire építve válaszolok.</p>
+                <p>Szia! Kérdezz bármit, amit nem értesz a tananyagból: egy fogalmat, egy eseményt vagy egy folyamatot. A tankönyvi fejezetekre és a Követelmények szócikkeire építve válaszolok, és megmutatom, melyik fejezetben olvashatsz róla.</p>
                 <div className="mentor-starters">
                   {STARTERS.map((s) => <button key={s} className="chip" onClick={() => send(s)}>{s}</button>)}
                 </div>
@@ -134,7 +153,21 @@ export default function Mentor() {
             {msgs.map((m, i) => (
               m.role === 'user'
                 ? <div key={i} className="mentor-msg me">{m.content}</div>
-                : <div key={i} className="mentor-msg bot" dangerouslySetInnerHTML={{ __html: mdToHtml(m.content) }} />
+                : (
+                  <div key={i} className="mentor-msg bot">
+                    <div dangerouslySetInnerHTML={{ __html: withCites(mdToHtml(m.content)) }} />
+                    {m.sources?.length > 0 && (
+                      <div className="mentor-sources small">
+                        <b>📚 Forrás a tananyagból:</b>
+                        {m.sources.map((s) => (
+                          <Link key={s.n} to={chapterLink(s)} onClick={() => setOpen(false)}>
+                            <sup>{s.n}</sup> {s.chapter_title}{s.material_title ? <span className="muted"> – {s.material_title}</span> : null}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )
             ))}
             {busy && <div className="mentor-msg bot typing"><span /><span /><span /></div>}
             {err && <div className="notice error small">{err}</div>}
