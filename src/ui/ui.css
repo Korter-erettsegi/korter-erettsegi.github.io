@@ -220,3 +220,17 @@ a { color: inherit; }
 .ah-fit2 .ah-nav a, .ah-fit3 .ah-nav a { padding: 0 11px; }
 .ah-fit3 .ah-pill span { display: none; }
 .ah-fit3 .ah-pill { width: 44px; padding: 0; justify-content: center; border: 0; }
+
+/* Tanulok oldal kártyája és a kezdőlap kiemelése */
+.kt-lcard-img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; box-shadow: 0 0 0 1px rgb(244 199 120 / .35); }
+.tt-home { position: relative; display: grid; align-items: center; min-height: 170px; overflow: hidden; margin: 14px 0; border-radius: 20px; background: #0b0905; color: #f6e7c3; text-decoration: none; box-shadow: 0 8px 24px rgb(0 0 0 / .22); }
+.tt-home img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; transition: transform .6s; }
+.tt-home:hover img.bg { transform: scale(1.03); }
+.tt-home::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 6 3 / .94) 0%, rgb(8 6 3 / .72) 45%, rgb(8 6 3 / .1) 80%); }
+.tt-home-in { position: relative; z-index: 1; display: flex; gap: 16px; align-items: center; padding: 20px 24px; max-width: 640px; }
+.tt-home-in img { width: 76px; height: 76px; border-radius: 16px; flex: none; box-shadow: 0 0 0 1px rgb(244 199 120 / .4); }
+.tt-home-in b { display: block; font-family: var(--serif, Georgia, serif); font-size: 1.45rem; color: #fbecc8; }
+.tt-home-in span { color: #dccaa2; }
+.tt-home-in em { display: inline-block; margin-top: 8px; font-style: normal; font-weight: 700; color: #e5b862; }
+
+@media (max-width: 760px) { .tt-home-in { padding: 16px; } .tt-home-in img { width: 56px; height: 56px; } .tt-home-in b { font-size: 1.2rem; } }

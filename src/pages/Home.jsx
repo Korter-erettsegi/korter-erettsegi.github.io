@@ -50,6 +50,13 @@ export default function Home() {
           ))}
         </div>
       )}
+      <Link to="/tanulj-tanulni" className="tt-home">
+        <img className="bg" src="./assets/korter/tanulj/dolgozoszoba-800.webp" srcSet="./assets/korter/tanulj/dolgozoszoba-800.webp 800w, ./assets/korter/tanulj/dolgozoszoba.webp 1600w" sizes="(max-width: 900px) 100vw, 1180px" alt="" aria-hidden decoding="async" />
+        <span className="tt-home-in">
+          <img src="./assets/korter/tanulj/ikon.webp" alt="" aria-hidden width="76" height="76" />
+          <span><b>Tanulj meg tanulni!</b><span>Hogyan tanulj történelmet és földrajzot hatékonyan? Technikák, kártyák, ismétlési naptár.</span><br /><em>Megnézem →</em></span>
+        </span>
+      </Link>
       <Room greeting={null} />
     </div>
   );

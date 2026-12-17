@@ -63,10 +63,10 @@ export function SubjectSwitcher({ className = '', children }) {
 }
 
 // Tananyagkártya: ikon · függőleges elválasztó · cím és rövid magyarázat; az egész kártya kattintható
-export function LearningCard({ to, icon, title, desc, subIcon, featured = false, className = '' }) {
+export function LearningCard({ to, icon, title, desc, subIcon, img, featured = false, className = '' }) {
   return (
     <Link to={to} className={`kt-lcard${featured ? ' featured' : ''} ${className}`}>
-      <span className="kt-lcard-ic">{subIcon ? <SubIcon id={subIcon} size={52} /> : <MenuIcon name={icon} size={featured ? 52 : 46} />}</span>
+      <span className="kt-lcard-ic">{img ? <img className="kt-lcard-img" src={img} alt="" aria-hidden loading="lazy" /> : subIcon ? <SubIcon id={subIcon} size={52} /> : <MenuIcon name={icon} size={featured ? 52 : 46} />}</span>
       <span className="kt-lcard-sep" aria-hidden />
       <span className="kt-lcard-body">
         <span className="kt-lcard-t">{title}</span>

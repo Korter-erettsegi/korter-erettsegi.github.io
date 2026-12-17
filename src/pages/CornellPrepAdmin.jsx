@@ -11,6 +11,9 @@ import { reqsForText } from '../reqHighlight.js';
 // földrajz: a tankönyvi lecke + az OH emelt szintű földrajz érettségi gyűjtemény illő része.
 // Amit egyszer elkészített (v3), azt nem csinálja újra; megszakítás után folytatható.
 const V = 3;
+const sleep = (ms, stop) => new Promise((ok) => { const t0 = Date.now(); const iv = setInterval(() => { if (stop?.current || Date.now() - t0 >= ms) { clearInterval(iv); ok(); } }, 500); });
+// a szerver nyers hibaüzenetei érthetően
+const friendly = (m) => (/non-2xx|546|Failed to fetch|timeout|túlterhelt/i.test(m || '') ? 'Az MI most túlterhelt vagy lassú.' : /kerete|quota/i.test(m || '') ? 'Elfogyott az MI napi kerete – holnap folytasd.' : m);
 const secsText = (secs) => (secs || []).map((x) => `${x.h ? `## ${x.h}\n` : ''}${x.paras.map((p) => (p.bullet ? `- ${p.t}` : p.t)).join('\n')}`).join('\n\n');
 const stems = (t) => new Set(String(t || '').toLowerCase().split(/[^a-záéíóöőúüű0-9]+/).filter((w) => w.length >= 5).map((w) => w.slice(0, 6)));
 
@@ -103,11 +106,32 @@ export default function CornellPrepAdmin() {
       const r = await askAI({ action: 'cornell_build', material_id: l.mid, idx: l.idx, fulltext: text, extra, reqs: reqs.slice(0, 160), alt: !!l.alt });
       return `${r.rows} sor${r.tk ? `, ${r.tk} tankönyvi oldal` : ''}${extra ? ', gyűjtemény' : ''}, ${reqs.length} követelmény`;
     };
+    // hiba esetén nem lép tovább: vár, és újrapróbálja ugyanazt a leckét (az MI gyakran csak pár percig túlterhelt)
+    const name = (l) => `${l.num ? `${l.num} ` : ''}${l.label}`;
+    const later = [];
     for (const l of todo) {
       if (stop.current) break;
-      try { const res = await one(l); ok += 1; streak = 0; st.done.add(l.key); say(`✔ ${l.num ? `${l.num} ` : ''}${l.label} – ${res}`); }
-      catch (e) { bad += 1; streak += 1; say(`✖ ${l.num ? `${l.num} ` : ''}${l.label} – ${e.message}`); if (streak >= 4) { say('Négy egymás utáni hiba – leállítottam. Később folytasd.'); stop.current = true; } }
+      let done = false;
+      for (let k = 0; k < 3 && !done && !stop.current; k += 1) {
+        try { const res = await one(l); ok += 1; streak = 0; st.done.add(l.key); done = true; say(`✔ ${name(l)} – ${res}`); }
+        catch (e) {
+          const m = friendly(e.message);
+          if (/napi kerete/.test(m)) { say(`⏸ ${m}`); stop.current = true; break; }
+          streak += 1;
+          const wait = Math.min(180, 30 * (k + 1) * (streak > 3 ? 2 : 1));
+          say(`… ${name(l)} – ${m} ${k < 2 ? `Újrapróbálom ${wait} mp múlva.` : 'A kör végén még egyszer megpróbálom.'}`);
+          if (k < 2) await sleep(wait * 1000, stop);
+        }
+      }
+      if (!done && !stop.current) later.push(l);
+      if (streak >= 9) { say('Az MI most tartósan túlterhelt – leállítottam. Pár óra múlva folytasd ugyanezzel a gombbal.'); stop.current = true; }
       setRun((r) => ({ ...r, n: r.n + 1 }));
+      await sleep(4000, stop); // kis szünet két lecke között, hogy ne terheljük túl az MI-t
+    }
+    for (const l of later) {
+      if (stop.current) break;
+      try { const res = await one(l); ok += 1; st.done.add(l.key); say(`✔ ${name(l)} – ${res}`); }
+      catch (e) { bad += 1; say(`✖ ${name(l)} – ${friendly(e.message)}`); await sleep(20000, stop); }
     }
     if (!only) {
       for (const o of st.oral.filter((x) => Number(x.v) < V || x.v == null)) {
@@ -119,7 +143,7 @@ export default function CornellPrepAdmin() {
           const reqs = await reqsForText(o.subject || 'tortenelem', null, null, txt);
           const r = await askAI({ action: 'oral_cornell', topic_id: o.id, reqs: reqs.slice(0, 160) });
           ok += 1; streak = 0; say(`✔ Szóbeli: ${o.title} – ${r.rows ?? '?'} sor`);
-        } catch (e) { bad += 1; streak += 1; say(`✖ Szóbeli: ${o.title} – ${e.message}`); if (streak >= 4) { stop.current = true; say('Négy egymás utáni hiba – leállítottam.'); } }
+        } catch (e) { bad += 1; streak += 1; const m = friendly(e.message); say(`✖ Szóbeli: ${o.title} – ${m}`); if (/napi kerete/.test(m) || streak >= 6) { stop.current = true; say('Leállítottam – később folytasd ugyanezzel a gombbal.'); } else await sleep(30000, stop); }
         setRun((r) => ({ ...r, n: r.n + 1 }));
       }
     }
@@ -127,12 +151,12 @@ export default function CornellPrepAdmin() {
     setRun(null); load();
   };
 
-  if (!st) return null;
-  if (st.err) return <section className="panel"><h2 className="h3">📓 Cornell-jegyzetek</h2><div className="notice error small">{st.err}</div></section>;
+  if (!st) return <section id="cornell-elo" className="panel"><h2 className="h3">📓 Cornell-jegyzetek előkészítése</h2><p className="small muted">Betöltés…</p></section>;
+  if (st.err) return <section id="cornell-elo" className="panel"><h2 className="h3">📓 Cornell-jegyzetek</h2><div className="notice error small">{st.err}</div></section>;
   const cnt = (s, a = false) => { const L = st.lessons.filter((l) => l.subject === s && !!l.alt === a); return [L.filter((l) => st.done.has(l.key)).length, L.length]; };
   const [th, tt] = cnt('tortenelem'); const [fh, ft] = cnt('foldrajz'); const [ah, at] = cnt('tortenelem', true); const [gh, gt] = cnt('foldrajz', true);
   return (
-    <section className="panel">
+    <section id="cornell-elo" className="panel">
       <h2 className="h3">📓 Cornell-jegyzetek előkészítése</h2>
       <p className="muted small">
         Minden leckéhez és szóbeli tételhez előre elkészül a Cornell-jegyzet, így a diáknak nem kell lekérnie.

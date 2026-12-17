@@ -70,6 +70,7 @@ const Learn = lazy(() => import('./pages/Learn.jsx'));
 const TopicPage = lazy(() => import('./pages/Topics.jsx').then((m) => ({ default: m.TopicPage })));
 const SubtopicPage = lazy(() => import('./pages/Topics.jsx').then((m) => ({ default: m.SubtopicPage })));
 const MyProgress = lazy(() => import('./pages/MyProgress.jsx'));
+const LearnToLearn = lazy(() => import('./pages/LearnToLearn.jsx'));
 const ScoreCalc = lazy(() => import('./pages/ScoreCalc.jsx'));
 const ArenaGame = lazy(() => import('./pages/Arena.jsx').then((m) => ({ default: m.ArenaGame })));
 
@@ -293,7 +294,7 @@ function PreviewBar() {
 function doorOf(path) {
   const f = FEATURES.find(([, to]) => to !== '/' && (path === to || path.startsWith(`${to}/`)));
   if (f) return `/${f[0]}`;
-  if (/^\/(tananyagok|tanulas|temakor|foldtortenet|terepasztal|animaciok)/.test(path)) return '/tanulok';
+  if (/^\/(tananyagok|tanulas|tanulj-tanulni|temakor|foldtortenet|terepasztal|animaciok)/.test(path)) return '/tanulok';
   if (/^\/(szobeli|erettsegi)/.test(path)) return '/gyakorlok';
   return '';
 }
@@ -423,6 +424,7 @@ function AppRoutes() {
       <Route path="/temakor/:key" element={<TopicPage />} />
       <Route path="/temakor/:key/:sub" element={<SubtopicPage />} />
       <Route path="/haladasom" element={<MyProgress />} />
+      <Route path="/tanulj-tanulni" element={<LearnToLearn />} />
       <Route path="/pontszamito" element={<ScoreCalc />} />
       <Route path="/tanulas/:mid/:idx" element={<StudyChapter />} />
       <Route path="/toronyostrom" element={<Ladder />} />
