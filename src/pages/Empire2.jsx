@@ -298,7 +298,8 @@ function Game({ st, update, hero, saved }) {
     if (!view) return;
     if (drag.current) {
       const dx = e.clientX - drag.current.x; const dy = e.clientY - drag.current.y;
-      if (Math.abs(dx) + Math.abs(dy) > 6) { drag.current.moved = true; setView((v) => ({ ...v, panX: drag.current.px + dx, panY: drag.current.py + dy })); return; }
+      // a húzás értékeit most olvassuk ki: a setView később fut le, amikor az egér már elengedve lehet (drag.current = null)
+      if (Math.abs(dx) + Math.abs(dy) > 6) { drag.current.moved = true; const nx = drag.current.px + dx; const ny = drag.current.py + dy; setView((v) => ({ ...v, panX: nx, panY: ny })); return; }
     }
     const c = toCell(view, ...pos(e)); if (c && (c[0] !== cur?.[0] || c[1] !== cur?.[1])) setCur(c);
   };
