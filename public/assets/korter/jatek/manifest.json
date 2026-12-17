@@ -1,0 +1,3015 @@
+{
+ "_info": "KorTér játékgrafika – az atlaszokból automatikusan kivágott, tisztított sprite-ok. anchor = talppont (x, y) a kép bal felső sarkától; size = kép mérete px-ben.",
+ "atlases": {
+  "tort_ruha": {
+   "source": "02_Karakter_kiegeszitok/Tortenelem_ruha_es_felszereles.png",
+   "kind": "item",
+   "items": {
+    "tunika": {
+     "file": "tort_ruha/tunika.webp",
+     "size": [
+      265,
+      320
+     ],
+     "anchor": [
+      132,
+      160
+     ],
+     "src_rect": [
+      41,
+      20,
+      312,
+      349
+     ],
+     "kind": "item"
+    },
+    "tudoskabat": {
+     "file": "tort_ruha/tudoskabat.webp",
+     "size": [
+      268,
+      320
+     ],
+     "anchor": [
+      134,
+      160
+     ],
+     "src_rect": [
+      400,
+      16,
+      682,
+      354
+     ],
+     "kind": "item"
+    },
+    "mesterkopeny": {
+     "file": "tort_ruha/mesterkopeny.webp",
+     "size": [
+      298,
+      320
+     ],
+     "anchor": [
+      149,
+      160
+     ],
+     "src_rect": [
+      748,
+      16,
+      1062,
+      354
+     ],
+     "kind": "item"
+    },
+    "kalap": {
+     "file": "tort_ruha/kalap.webp",
+     "size": [
+      320,
+      237
+     ],
+     "anchor": [
+      160,
+      118
+     ],
+     "src_rect": [
+      1095,
+      62,
+      1429,
+      307
+     ],
+     "kind": "item"
+    },
+    "bortaska": {
+     "file": "tort_ruha/bortaska.webp",
+     "size": [
+      302,
+      320
+     ],
+     "anchor": [
+      151,
+      160
+     ],
+     "src_rect": [
+      24,
+      378,
+      331,
+      704
+     ],
+     "kind": "item"
+    },
+    "tekercs": {
+     "file": "tort_ruha/tekercs.webp",
+     "size": [
+      320,
+      249
+     ],
+     "anchor": [
+      160,
+      124
+     ],
+     "src_rect": [
+      380,
+      420,
+      704,
+      670
+     ],
+     "kind": "item"
+    },
+    "kronika": {
+     "file": "tort_ruha/kronika.webp",
+     "size": [
+      267,
+      320
+     ],
+     "anchor": [
+      133,
+      160
+     ],
+     "src_rect": [
+      778,
+      379,
+      1052,
+      709
+     ],
+     "kind": "item"
+    },
+    "asztrolabium": {
+     "file": "tort_ruha/asztrolabium.webp",
+     "size": [
+      262,
+      320
+     ],
+     "anchor": [
+      131,
+      160
+     ],
+     "src_rect": [
+      1131,
+      372,
+      1403,
+      706
+     ],
+     "kind": "item"
+    },
+    "toll_tinta": {
+     "file": "tort_ruha/toll_tinta.webp",
+     "size": [
+      263,
+      320
+     ],
+     "anchor": [
+      131,
+      160
+     ],
+     "src_rect": [
+      51,
+      733,
+      328,
+      1072
+     ],
+     "kind": "item"
+    },
+    "medal": {
+     "file": "tort_ruha/medal.webp",
+     "size": [
+      266,
+      320
+     ],
+     "anchor": [
+      133,
+      160
+     ],
+     "src_rect": [
+      406,
+      738,
+      669,
+      1056
+     ],
+     "kind": "item"
+    },
+    "cimer": {
+     "file": "tort_ruha/cimer.webp",
+     "size": [
+      268,
+      320
+     ],
+     "anchor": [
+      134,
+      160
+     ],
+     "src_rect": [
+      764,
+      735,
+      1041,
+      1067
+     ],
+     "kind": "item"
+    },
+    "pecset": {
+     "file": "tort_ruha/pecset.webp",
+     "size": [
+      304,
+      320
+     ],
+     "anchor": [
+      152,
+      160
+     ],
+     "src_rect": [
+      1129,
+      747,
+      1427,
+      1061
+     ],
+     "kind": "item"
+    }
+   }
+  },
+  "foldr_ruha": {
+   "source": "02_Karakter_kiegeszitok/Foldrajz_ruha_es_felszereles.png",
+   "kind": "item",
+   "items": {
+    "terepkabat": {
+     "file": "foldr_ruha/terepkabat.webp",
+     "size": [
+      272,
+      320
+     ],
+     "anchor": [
+      136,
+      160
+     ],
+     "src_rect": [
+      40,
+      19,
+      317,
+      346
+     ],
+     "kind": "item"
+    },
+    "expedicios_kabat": {
+     "file": "foldr_ruha/expedicios_kabat.webp",
+     "size": [
+      265,
+      320
+     ],
+     "anchor": [
+      132,
+      160
+     ],
+     "src_rect": [
+      400,
+      13,
+      676,
+      348
+     ],
+     "kind": "item"
+    },
+    "mesterkabat": {
+     "file": "foldr_ruha/mesterkabat.webp",
+     "size": [
+      269,
+      320
+     ],
+     "anchor": [
+      134,
+      160
+     ],
+     "src_rect": [
+      767,
+      12,
+      1051,
+      352
+     ],
+     "kind": "item"
+    },
+    "terepkalap": {
+     "file": "foldr_ruha/terepkalap.webp",
+     "size": [
+      320,
+      272
+     ],
+     "anchor": [
+      160,
+      136
+     ],
+     "src_rect": [
+      1108,
+      66,
+      1435,
+      343
+     ],
+     "kind": "item"
+    },
+    "hatizsak": {
+     "file": "foldr_ruha/hatizsak.webp",
+     "size": [
+      296,
+      320
+     ],
+     "anchor": [
+      148,
+      160
+     ],
+     "src_rect": [
+      17,
+      378,
+      316,
+      702
+     ],
+     "kind": "item"
+    },
+    "terkep": {
+     "file": "foldr_ruha/terkep.webp",
+     "size": [
+      320,
+      251
+     ],
+     "anchor": [
+      160,
+      125
+     ],
+     "src_rect": [
+      362,
+      405,
+      713,
+      679
+     ],
+     "kind": "item"
+    },
+    "iranytu": {
+     "file": "foldr_ruha/iranytu.webp",
+     "size": [
+      288,
+      320
+     ],
+     "anchor": [
+      144,
+      160
+     ],
+     "src_rect": [
+      750,
+      370,
+      1054,
+      709
+     ],
+     "kind": "item"
+    },
+    "tavcso": {
+     "file": "foldr_ruha/tavcso.webp",
+     "size": [
+      320,
+      251
+     ],
+     "anchor": [
+      160,
+      125
+     ],
+     "src_rect": [
+      1099,
+      417,
+      1432,
+      676
+     ],
+     "kind": "item"
+    },
+    "idojaras_muszer": {
+     "file": "foldr_ruha/idojaras_muszer.webp",
+     "size": [
+      187,
+      320
+     ],
+     "anchor": [
+      93,
+      160
+     ],
+     "src_rect": [
+      90,
+      731,
+      281,
+      1063
+     ],
+     "kind": "item"
+    },
+    "kozetvizsgalo": {
+     "file": "foldr_ruha/kozetvizsgalo.webp",
+     "size": [
+      320,
+      305
+     ],
+     "anchor": [
+      160,
+      152
+     ],
+     "src_rect": [
+      376,
+      738,
+      702,
+      1048
+     ],
+     "kind": "item"
+    },
+    "terkepes_tablet": {
+     "file": "foldr_ruha/terkepes_tablet.webp",
+     "size": [
+      320,
+      254
+     ],
+     "anchor": [
+      160,
+      127
+     ],
+     "src_rect": [
+      743,
+      771,
+      1072,
+      1030
+     ],
+     "kind": "item"
+    },
+    "fenykepezo": {
+     "file": "foldr_ruha/fenykepezo.webp",
+     "size": [
+      320,
+      263
+     ],
+     "anchor": [
+      160,
+      131
+     ],
+     "src_rect": [
+      1118,
+      770,
+      1435,
+      1029
+     ],
+     "kind": "item"
+    }
+   }
+  },
+  "arc": {
+   "source": "02_Karakter_kiegeszitok/Arc_es_haj_presetek.png",
+   "kind": "portrait",
+   "items": {
+    "no1": {
+     "file": "arc/no1.webp",
+     "size": [
+      299,
+      320
+     ],
+     "anchor": [
+      149,
+      160
+     ],
+     "src_rect": [
+      22,
+      5,
+      350,
+      357
+     ],
+     "kind": "portrait"
+    },
+    "no2": {
+     "file": "arc/no2.webp",
+     "size": [
+      320,
+      320
+     ],
+     "anchor": [
+      160,
+      160
+     ],
+     "src_rect": [
+      377,
+      19,
+      715,
+      357
+     ],
+     "kind": "portrait"
+    },
+    "no3": {
+     "file": "arc/no3.webp",
+     "size": [
+      312,
+      320
+     ],
+     "anchor": [
+      156,
+      160
+     ],
+     "src_rect": [
+      740,
+      17,
+      1071,
+      357
+     ],
+     "kind": "portrait"
+    },
+    "no4": {
+     "file": "arc/no4.webp",
+     "size": [
+      320,
+      317
+     ],
+     "anchor": [
+      160,
+      158
+     ],
+     "src_rect": [
+      1098,
+      19,
+      1439,
+      357
+     ],
+     "kind": "portrait"
+    },
+    "no5": {
+     "file": "arc/no5.webp",
+     "size": [
+      315,
+      320
+     ],
+     "anchor": [
+      157,
+      160
+     ],
+     "src_rect": [
+      17,
+      373,
+      356,
+      717
+     ],
+     "kind": "portrait"
+    },
+    "no6": {
+     "file": "arc/no6.webp",
+     "size": [
+      320,
+      318
+     ],
+     "anchor": [
+      160,
+      159
+     ],
+     "src_rect": [
+      374,
+      377,
+      716,
+      717
+     ],
+     "kind": "portrait"
+    },
+    "ferfi1": {
+     "file": "arc/ferfi1.webp",
+     "size": [
+      315,
+      320
+     ],
+     "anchor": [
+      157,
+      160
+     ],
+     "src_rect": [
+      734,
+      369,
+      1076,
+      717
+     ],
+     "kind": "portrait"
+    },
+    "ferfi2": {
+     "file": "arc/ferfi2.webp",
+     "size": [
+      314,
+      320
+     ],
+     "anchor": [
+      157,
+      160
+     ],
+     "src_rect": [
+      1096,
+      367,
+      1439,
+      717
+     ],
+     "kind": "portrait"
+    },
+    "ferfi3": {
+     "file": "arc/ferfi3.webp",
+     "size": [
+      311,
+      320
+     ],
+     "anchor": [
+      155,
+      160
+     ],
+     "src_rect": [
+      14,
+      726,
+      356,
+      1078
+     ],
+     "kind": "portrait"
+    },
+    "ferfi4": {
+     "file": "arc/ferfi4.webp",
+     "size": [
+      312,
+      320
+     ],
+     "anchor": [
+      156,
+      160
+     ],
+     "src_rect": [
+      377,
+      726,
+      720,
+      1078
+     ],
+     "kind": "portrait"
+    },
+    "ferfi5": {
+     "file": "arc/ferfi5.webp",
+     "size": [
+      315,
+      320
+     ],
+     "anchor": [
+      157,
+      160
+     ],
+     "src_rect": [
+      738,
+      731,
+      1080,
+      1078
+     ],
+     "kind": "portrait"
+    },
+    "ferfi6": {
+     "file": "arc/ferfi6.webp",
+     "size": [
+      317,
+      320
+     ],
+     "anchor": [
+      158,
+      160
+     ],
+     "src_rect": [
+      1097,
+      732,
+      1440,
+      1078
+     ],
+     "kind": "portrait"
+    }
+   }
+  },
+  "terep": {
+   "source": "03_Birodalom_alapterkep/Terep_es_folyo_csempek.png",
+   "kind": "tile",
+   "items": {
+    "fu": {
+     "file": "terep/fu.webp",
+     "size": [
+      320,
+      242
+     ],
+     "anchor": [
+      159,
+      239
+     ],
+     "src_rect": [
+      10,
+      39,
+      376,
+      314
+     ],
+     "kind": "tile"
+    },
+    "homok": {
+     "file": "terep/homok.webp",
+     "size": [
+      320,
+      243
+     ],
+     "anchor": [
+      159,
+      240
+     ],
+     "src_rect": [
+      395,
+      41,
+      757,
+      314
+     ],
+     "kind": "tile"
+    },
+    "szikla": {
+     "file": "terep/szikla.webp",
+     "size": [
+      320,
+      243
+     ],
+     "anchor": [
+      160,
+      240
+     ],
+     "src_rect": [
+      778,
+      40,
+      1141,
+      314
+     ],
+     "kind": "tile"
+    },
+    "erdo": {
+     "file": "terep/erdo.webp",
+     "size": [
+      320,
+      269
+     ],
+     "anchor": [
+      159,
+      266
+     ],
+     "src_rect": [
+      1161,
+      7,
+      1528,
+      314
+     ],
+     "kind": "tile"
+    },
+    "folyo_egyenes_a": {
+     "file": "terep/folyo_egyenes_a.webp",
+     "size": [
+      320,
+      246
+     ],
+     "anchor": [
+      161,
+      243
+     ],
+     "src_rect": [
+      10,
+      359,
+      374,
+      637
+     ],
+     "kind": "tile"
+    },
+    "folyo_egyenes_b": {
+     "file": "terep/folyo_egyenes_b.webp",
+     "size": [
+      320,
+      246
+     ],
+     "anchor": [
+      159,
+      243
+     ],
+     "src_rect": [
+      394,
+      360,
+      757,
+      637
+     ],
+     "kind": "tile"
+    },
+    "folyo_kanyar": {
+     "file": "terep/folyo_kanyar.webp",
+     "size": [
+      320,
+      245
+     ],
+     "anchor": [
+      161,
+      242
+     ],
+     "src_rect": [
+      777,
+      360,
+      1141,
+      637
+     ],
+     "kind": "tile"
+    },
+    "folyo_elagazas": {
+     "file": "terep/folyo_elagazas.webp",
+     "size": [
+      320,
+      243
+     ],
+     "anchor": [
+      158,
+      240
+     ],
+     "src_rect": [
+      1161,
+      359,
+      1529,
+      637
+     ],
+     "kind": "tile"
+    },
+    "to_forras": {
+     "file": "terep/to_forras.webp",
+     "size": [
+      320,
+      253
+     ],
+     "anchor": [
+      158,
+      248
+     ],
+     "src_rect": [
+      10,
+      677,
+      376,
+      965
+     ],
+     "kind": "tile"
+    },
+    "torkolat": {
+     "file": "terep/torkolat.webp",
+     "size": [
+      320,
+      256
+     ],
+     "anchor": [
+      157,
+      252
+     ],
+     "src_rect": [
+      395,
+      676,
+      759,
+      966
+     ],
+     "kind": "tile"
+    },
+    "tengerpart": {
+     "file": "terep/tengerpart.webp",
+     "size": [
+      320,
+      254
+     ],
+     "anchor": [
+      160,
+      250
+     ],
+     "src_rect": [
+      779,
+      681,
+      1141,
+      967
+     ],
+     "kind": "tile"
+    },
+    "domb": {
+     "file": "terep/domb.webp",
+     "size": [
+      320,
+      246
+     ],
+     "anchor": [
+      159,
+      241
+     ],
+     "src_rect": [
+      1163,
+      684,
+      1528,
+      963
+     ],
+     "kind": "tile"
+    }
+   }
+  },
+  "okor_kozepkor": {
+   "source": "04_Epuletek/Okori_es_kozepkori_epuletek.png",
+   "kind": "building",
+   "items": {
+    "valyoghaz": {
+     "file": "okor_kozepkor/valyoghaz.webp",
+     "size": [
+      320,
+      272
+     ],
+     "anchor": [
+      160,
+      269
+     ],
+     "src_rect": [
+      16,
+      51,
+      341,
+      326
+     ],
+     "kind": "building"
+    },
+    "magtar": {
+     "file": "okor_kozepkor/magtar.webp",
+     "size": [
+      320,
+      289
+     ],
+     "anchor": [
+      160,
+      286
+     ],
+     "src_rect": [
+      379,
+      34,
+      703,
+      326
+     ],
+     "kind": "building"
+    },
+    "okori_templom": {
+     "file": "okor_kozepkor/okori_templom.webp",
+     "size": [
+      320,
+      286
+     ],
+     "anchor": [
+      160,
+      283
+     ],
+     "src_rect": [
+      740,
+      36,
+      1066,
+      326
+     ],
+     "kind": "building"
+    },
+    "ontozott_fold": {
+     "file": "okor_kozepkor/ontozott_fold.webp",
+     "size": [
+      320,
+      277
+     ],
+     "anchor": [
+      158,
+      274
+     ],
+     "src_rect": [
+      1100,
+      40,
+      1432,
+      326
+     ],
+     "kind": "building"
+    },
+    "paraszthaz": {
+     "file": "okor_kozepkor/paraszthaz.webp",
+     "size": [
+      320,
+      280
+     ],
+     "anchor": [
+      160,
+      277
+     ],
+     "src_rect": [
+      16,
+      404,
+      342,
+      688
+     ],
+     "kind": "building"
+    },
+    "kezmuves_muhely": {
+     "file": "okor_kozepkor/kezmuves_muhely.webp",
+     "size": [
+      320,
+      307
+     ],
+     "anchor": [
+      160,
+      304
+     ],
+     "src_rect": [
+      377,
+      375,
+      704,
+      688
+     ],
+     "kind": "building"
+    },
+    "piacter": {
+     "file": "okor_kozepkor/piacter.webp",
+     "size": [
+      320,
+      292
+     ],
+     "anchor": [
+      160,
+      288
+     ],
+     "src_rect": [
+      739,
+      387,
+      1070,
+      688
+     ],
+     "kind": "building"
+    },
+    "vizimalom": {
+     "file": "okor_kozepkor/vizimalom.webp",
+     "size": [
+      320,
+      294
+     ],
+     "anchor": [
+      156,
+      291
+     ],
+     "src_rect": [
+      1099,
+      377,
+      1438,
+      688
+     ],
+     "kind": "building"
+    },
+    "vartorony": {
+     "file": "okor_kozepkor/vartorony.webp",
+     "size": [
+      295,
+      320
+     ],
+     "anchor": [
+      148,
+      316
+     ],
+     "src_rect": [
+      16,
+      714,
+      345,
+      1071
+     ],
+     "kind": "building"
+    },
+    "kapu_varosfal": {
+     "file": "okor_kozepkor/kapu_varosfal.webp",
+     "size": [
+      320,
+      298
+     ],
+     "anchor": [
+      157,
+      293
+     ],
+     "src_rect": [
+      376,
+      764,
+      708,
+      1073
+     ],
+     "kind": "building"
+    },
+    "kozepkori_templom": {
+     "file": "okor_kozepkor/kozepkori_templom.webp",
+     "size": [
+      296,
+      320
+     ],
+     "anchor": [
+      150,
+      315
+     ],
+     "src_rect": [
+      739,
+      714,
+      1069,
+      1072
+     ],
+     "kind": "building"
+    },
+    "kastely": {
+     "file": "okor_kozepkor/kastely.webp",
+     "size": [
+      320,
+      313
+     ],
+     "anchor": [
+      163,
+      308
+     ],
+     "src_rect": [
+      1097,
+      742,
+      1433,
+      1071
+     ],
+     "kind": "building"
+    }
+   }
+  },
+  "ujkor_jelenkor": {
+   "source": "04_Epuletek/Ujkor_ipari_kor_jelenkor_epuletek.png",
+   "kind": "building",
+   "items": {
+    "reneszansz_palota": {
+     "file": "ujkor_jelenkor/reneszansz_palota.webp",
+     "size": [
+      320,
+      299
+     ],
+     "anchor": [
+      159,
+      294
+     ],
+     "src_rect": [
+      9,
+      31,
+      354,
+      353
+     ],
+     "kind": "building"
+    },
+    "nyomda": {
+     "file": "ujkor_jelenkor/nyomda.webp",
+     "size": [
+      320,
+      314
+     ],
+     "anchor": [
+      158,
+      309
+     ],
+     "src_rect": [
+      374,
+      22,
+      711,
+      353
+     ],
+     "kind": "building"
+    },
+    "csillagvizsgalo": {
+     "file": "ujkor_jelenkor/csillagvizsgalo.webp",
+     "size": [
+      320,
+      285
+     ],
+     "anchor": [
+      159,
+      280
+     ],
+     "src_rect": [
+      735,
+      53,
+      1072,
+      352
+     ],
+     "kind": "building"
+    },
+    "kikotoi_raktar": {
+     "file": "ujkor_jelenkor/kikotoi_raktar.webp",
+     "size": [
+      320,
+      277
+     ],
+     "anchor": [
+      167,
+      274
+     ],
+     "src_rect": [
+      1093,
+      57,
+      1439,
+      355
+     ],
+     "kind": "building"
+    },
+    "gyar": {
+     "file": "ujkor_jelenkor/gyar.webp",
+     "size": [
+      320,
+      315
+     ],
+     "anchor": [
+      159,
+      312
+     ],
+     "src_rect": [
+      10,
+      373,
+      354,
+      712
+     ],
+     "kind": "building"
+    },
+    "vasutallomas": {
+     "file": "ujkor_jelenkor/vasutallomas.webp",
+     "size": [
+      320,
+      299
+     ],
+     "anchor": [
+      160,
+      296
+     ],
+     "src_rect": [
+      373,
+      394,
+      714,
+      712
+     ],
+     "kind": "building"
+    },
+    "varosi_lakohaz": {
+     "file": "ujkor_jelenkor/varosi_lakohaz.webp",
+     "size": [
+      320,
+      310
+     ],
+     "anchor": [
+      158,
+      307
+     ],
+     "src_rect": [
+      734,
+      384,
+      1073,
+      712
+     ],
+     "kind": "building"
+    },
+    "iskola_konyvtar": {
+     "file": "ujkor_jelenkor/iskola_konyvtar.webp",
+     "size": [
+      320,
+      275
+     ],
+     "anchor": [
+      159,
+      272
+     ],
+     "src_rect": [
+      1089,
+      408,
+      1444,
+      712
+     ],
+     "kind": "building"
+    },
+    "egyetem": {
+     "file": "ujkor_jelenkor/egyetem.webp",
+     "size": [
+      320,
+      260
+     ],
+     "anchor": [
+      162,
+      255
+     ],
+     "src_rect": [
+      4,
+      763,
+      353,
+      1045
+     ],
+     "kind": "building"
+    },
+    "modern_lakohaz": {
+     "file": "ujkor_jelenkor/modern_lakohaz.webp",
+     "size": [
+      320,
+      288
+     ],
+     "anchor": [
+      159,
+      283
+     ],
+     "src_rect": [
+      371,
+      738,
+      714,
+      1046
+     ],
+     "kind": "building"
+    },
+    "kutatointezet": {
+     "file": "ujkor_jelenkor/kutatointezet.webp",
+     "size": [
+      320,
+      280
+     ],
+     "anchor": [
+      158,
+      275
+     ],
+     "src_rect": [
+      732,
+      747,
+      1075,
+      1046
+     ],
+     "kind": "building"
+    },
+    "napelempark": {
+     "file": "ujkor_jelenkor/napelempark.webp",
+     "size": [
+      320,
+      242
+     ],
+     "anchor": [
+      159,
+      237
+     ],
+     "src_rect": [
+      1091,
+      783,
+      1442,
+      1046
+     ],
+     "kind": "building"
+    }
+   }
+  },
+  "kornyezet": {
+   "source": "05_Termeszet_es_infrastruktura/Foldrajzi_kornyezet_es_infrastruktura.png",
+   "kind": "building",
+   "items": {
+    "gabonafold": {
+     "file": "kornyezet/gabonafold.webp",
+     "size": [
+      320,
+      241
+     ],
+     "anchor": [
+      160,
+      237
+     ],
+     "src_rect": [
+      9,
+      69,
+      354,
+      327
+     ],
+     "kind": "building"
+    },
+    "teraszos_muveles": {
+     "file": "kornyezet/teraszos_muveles.webp",
+     "size": [
+      320,
+      285
+     ],
+     "anchor": [
+      159,
+      280
+     ],
+     "src_rect": [
+      373,
+      24,
+      714,
+      327
+     ],
+     "kind": "building"
+    },
+    "gyumolcsos": {
+     "file": "kornyezet/gyumolcsos.webp",
+     "size": [
+      320,
+      262
+     ],
+     "anchor": [
+      159,
+      258
+     ],
+     "src_rect": [
+      735,
+      50,
+      1075,
+      327
+     ],
+     "kind": "building"
+    },
+    "erdo_tomb": {
+     "file": "kornyezet/erdo_tomb.webp",
+     "size": [
+      320,
+      274
+     ],
+     "anchor": [
+      157,
+      271
+     ],
+     "src_rect": [
+      1097,
+      35,
+      1439,
+      327
+     ],
+     "kind": "building"
+    },
+    "hegy": {
+     "file": "kornyezet/hegy.webp",
+     "size": [
+      320,
+      288
+     ],
+     "anchor": [
+      160,
+      284
+     ],
+     "src_rect": [
+      9,
+      375,
+      354,
+      685
+     ],
+     "kind": "building"
+    },
+    "banya": {
+     "file": "kornyezet/banya.webp",
+     "size": [
+      320,
+      279
+     ],
+     "anchor": [
+      160,
+      275
+     ],
+     "src_rect": [
+      371,
+      387,
+      714,
+      685
+     ],
+     "kind": "building"
+    },
+    "vulkan": {
+     "file": "kornyezet/vulkan.webp",
+     "size": [
+      320,
+      300
+     ],
+     "anchor": [
+      161,
+      297
+     ],
+     "src_rect": [
+      734,
+      367,
+      1074,
+      685
+     ],
+     "kind": "building"
+    },
+    "vizes_elohely": {
+     "file": "kornyezet/vizes_elohely.webp",
+     "size": [
+      320,
+      281
+     ],
+     "anchor": [
+      160,
+      277
+     ],
+     "src_rect": [
+      1093,
+      381,
+      1440,
+      685
+     ],
+     "kind": "building"
+    },
+    "hid": {
+     "file": "kornyezet/hid.webp",
+     "size": [
+      320,
+      302
+     ],
+     "anchor": [
+      160,
+      297
+     ],
+     "src_rect": [
+      9,
+      748,
+      356,
+      1075
+     ],
+     "kind": "building"
+    },
+    "csatorna": {
+     "file": "kornyezet/csatorna.webp",
+     "size": [
+      316,
+      320
+     ],
+     "anchor": [
+      159,
+      315
+     ],
+     "src_rect": [
+      368,
+      724,
+      714,
+      1075
+     ],
+     "kind": "building"
+    },
+    "szelturbina": {
+     "file": "kornyezet/szelturbina.webp",
+     "size": [
+      302,
+      320
+     ],
+     "anchor": [
+      151,
+      315
+     ],
+     "src_rect": [
+      733,
+      712,
+      1076,
+      1076
+     ],
+     "kind": "building"
+    },
+    "villamosmegallo": {
+     "file": "kornyezet/villamosmegallo.webp",
+     "size": [
+      320,
+      311
+     ],
+     "anchor": [
+      160,
+      306
+     ],
+     "src_rect": [
+      1091,
+      735,
+      1440,
+      1074
+     ],
+     "kind": "building"
+    }
+   }
+  },
+  "lakok": {
+   "source": "06_Lakok/Lakok_es_foglalkozasok.png",
+   "kind": "person",
+   "items": {
+    "okori_gazdalkodo_no": {
+     "file": "lakok/okori_gazdalkodo_no.webp",
+     "size": [
+      169,
+      320
+     ],
+     "anchor": [
+      71,
+      315
+     ],
+     "src_rect": [
+      129,
+      9,
+      304,
+      347
+     ],
+     "kind": "person"
+    },
+    "ontozo_munkas": {
+     "file": "lakok/ontozo_munkas.webp",
+     "size": [
+      169,
+      320
+     ],
+     "anchor": [
+      75,
+      317
+     ],
+     "src_rect": [
+      457,
+      9,
+      632,
+      347
+     ],
+     "kind": "person"
+    },
+    "kozepkori_kereskedo_no": {
+     "file": "lakok/kozepkori_kereskedo_no.webp",
+     "size": [
+      180,
+      320
+     ],
+     "anchor": [
+      76,
+      315
+     ],
+     "src_rect": [
+      808,
+      9,
+      994,
+      346
+     ],
+     "kind": "person"
+    },
+    "kezmuves_ferfi": {
+     "file": "lakok/kezmuves_ferfi.webp",
+     "size": [
+      163,
+      320
+     ],
+     "anchor": [
+      79,
+      315
+     ],
+     "src_rect": [
+      1156,
+      6,
+      1325,
+      346
+     ],
+     "kind": "person"
+    },
+    "kozepkori_tudos_no": {
+     "file": "lakok/kozepkori_tudos_no.webp",
+     "size": [
+      167,
+      320
+     ],
+     "anchor": [
+      80,
+      316
+     ],
+     "src_rect": [
+      113,
+      370,
+      286,
+      709
+     ],
+     "kind": "person"
+    },
+    "gazdalkodo_ferfi": {
+     "file": "lakok/gazdalkodo_ferfi.webp",
+     "size": [
+      184,
+      320
+     ],
+     "anchor": [
+      97,
+      316
+     ],
+     "src_rect": [
+      436,
+      367,
+      629,
+      709
+     ],
+     "kind": "person"
+    },
+    "koraujkori_polgar_no": {
+     "file": "lakok/koraujkori_polgar_no.webp",
+     "size": [
+      173,
+      320
+     ],
+     "anchor": [
+      82,
+      316
+     ],
+     "src_rect": [
+      804,
+      369,
+      984,
+      709
+     ],
+     "kind": "person"
+    },
+    "kereskedo_ferfi": {
+     "file": "lakok/kereskedo_ferfi.webp",
+     "size": [
+      185,
+      320
+     ],
+     "anchor": [
+      82,
+      317
+     ],
+     "src_rect": [
+      1154,
+      366,
+      1349,
+      709
+     ],
+     "kind": "person"
+    },
+    "ipari_munkas_no": {
+     "file": "lakok/ipari_munkas_no.webp",
+     "size": [
+      156,
+      320
+     ],
+     "anchor": [
+      75,
+      315
+     ],
+     "src_rect": [
+      120,
+      727,
+      285,
+      1074
+     ],
+     "kind": "person"
+    },
+    "vasuti_dolgozo": {
+     "file": "lakok/vasuti_dolgozo.webp",
+     "size": [
+      160,
+      320
+     ],
+     "anchor": [
+      75,
+      315
+     ],
+     "src_rect": [
+      454,
+      725,
+      624,
+      1074
+     ],
+     "kind": "person"
+    },
+    "modern_kutato_no": {
+     "file": "lakok/modern_kutato_no.webp",
+     "size": [
+      160,
+      320
+     ],
+     "anchor": [
+      75,
+      315
+     ],
+     "src_rect": [
+      804,
+      723,
+      976,
+      1074
+     ],
+     "kind": "person"
+    },
+    "varostervezo": {
+     "file": "lakok/varostervezo.webp",
+     "size": [
+      180,
+      320
+     ],
+     "anchor": [
+      75,
+      315
+     ],
+     "src_rect": [
+      1154,
+      721,
+      1350,
+      1076
+     ],
+     "kind": "person"
+    }
+   }
+  },
+  "maja": {
+   "source": "08_Civilizaciok/Maja_civilizacio.png",
+   "kind": "building",
+   "items": {
+    "templompiramis": {
+     "file": "maja/templompiramis.webp",
+     "size": [
+      320,
+      291
+     ],
+     "anchor": [
+      159,
+      288
+     ],
+     "src_rect": [
+      6,
+      36,
+      357,
+      354
+     ],
+     "kind": "building"
+    },
+    "palota": {
+     "file": "maja/palota.webp",
+     "size": [
+      320,
+      265
+     ],
+     "anchor": [
+      158,
+      262
+     ],
+     "src_rect": [
+      368,
+      66,
+      717,
+      354
+     ],
+     "kind": "building"
+    },
+    "szetele": {
+     "file": "maja/szetele.webp",
+     "size": [
+      320,
+      262
+     ],
+     "anchor": [
+      158,
+      259
+     ],
+     "src_rect": [
+      729,
+      69,
+      1079,
+      354
+     ],
+     "kind": "building"
+    },
+    "labdapalya": {
+     "file": "maja/labdapalya.webp",
+     "size": [
+      320,
+      257
+     ],
+     "anchor": [
+      158,
+      254
+     ],
+     "src_rect": [
+      1090,
+      71,
+      1445,
+      354
+     ],
+     "kind": "building"
+    },
+    "lakohaz": {
+     "file": "maja/lakohaz.webp",
+     "size": [
+      320,
+      256
+     ],
+     "anchor": [
+      159,
+      253
+     ],
+     "src_rect": [
+      6,
+      411,
+      356,
+      689
+     ],
+     "kind": "building"
+    },
+    "kukoricafold": {
+     "file": "maja/kukoricafold.webp",
+     "size": [
+      320,
+      264
+     ],
+     "anchor": [
+      160,
+      261
+     ],
+     "src_rect": [
+      367,
+      401,
+      718,
+      689
+     ],
+     "kind": "building"
+    },
+    "viztarozo": {
+     "file": "maja/viztarozo.webp",
+     "size": [
+      320,
+      265
+     ],
+     "anchor": [
+      160,
+      262
+     ],
+     "src_rect": [
+      729,
+      400,
+      1079,
+      689
+     ],
+     "kind": "building"
+    },
+    "ut": {
+     "file": "maja/ut.webp",
+     "size": [
+      320,
+      288
+     ],
+     "anchor": [
+      158,
+      285
+     ],
+     "src_rect": [
+      1091,
+      373,
+      1443,
+      689
+     ],
+     "kind": "building"
+    },
+    "megfigyelo": {
+     "file": "maja/megfigyelo.webp",
+     "size": [
+      320,
+      287
+     ],
+     "anchor": [
+      160,
+      282
+     ],
+     "src_rect": [
+      8,
+      730,
+      357,
+      1042
+     ],
+     "kind": "building"
+    },
+    "fazekasmuhely": {
+     "file": "maja/fazekasmuhely.webp",
+     "size": [
+      320,
+      286
+     ],
+     "anchor": [
+      159,
+      281
+     ],
+     "src_rect": [
+      368,
+      732,
+      717,
+      1043
+     ],
+     "kind": "building"
+    },
+    "piac": {
+     "file": "maja/piac.webp",
+     "size": [
+      320,
+      283
+     ],
+     "anchor": [
+      160,
+      278
+     ],
+     "src_rect": [
+      729,
+      734,
+      1079,
+      1043
+     ],
+     "kind": "building"
+    },
+    "erdo": {
+     "file": "maja/erdo.webp",
+     "size": [
+      320,
+      306
+     ],
+     "anchor": [
+      159,
+      302
+     ],
+     "src_rect": [
+      1091,
+      711,
+      1443,
+      1047
+     ],
+     "kind": "building"
+    }
+   }
+  },
+  "inka": {
+   "source": "08_Civilizaciok/Inka_civilizacio.png",
+   "kind": "building",
+   "items": {
+    "kohaz": {
+     "file": "inka/kohaz.webp",
+     "size": [
+      320,
+      280
+     ],
+     "anchor": [
+      146,
+      277
+     ],
+     "src_rect": [
+      19,
+      40,
+      399,
+      371
+     ],
+     "kind": "building"
+    },
+    "teraszos_epuletegyuttes": {
+     "file": "inka/teraszos_epuletegyuttes.webp",
+     "size": [
+      320,
+      210
+     ],
+     "anchor": [
+      134,
+      207
+     ],
+     "src_rect": [
+      426,
+      12,
+      972,
+      368
+     ],
+     "kind": "building"
+    },
+    "muvelesi_terasz": {
+     "file": "inka/muvelesi_terasz.webp",
+     "size": [
+      320,
+      259
+     ],
+     "anchor": [
+      153,
+      255
+     ],
+     "src_rect": [
+      1006,
+      29,
+      1427,
+      368
+     ],
+     "kind": "building"
+    },
+    "hosszu_koepulet": {
+     "file": "inka/hosszu_koepulet.webp",
+     "size": [
+      320,
+      277
+     ],
+     "anchor": [
+      122,
+      274
+     ],
+     "src_rect": [
+      10,
+      387,
+      353,
+      683
+     ],
+     "kind": "building"
+    },
+    "kout": {
+     "file": "inka/kout.webp",
+     "size": [
+      320,
+      282
+     ],
+     "anchor": [
+      137,
+      277
+     ],
+     "src_rect": [
+      368,
+      396,
+      686,
+      675
+     ],
+     "kind": "building"
+    },
+    "fuggohid": {
+     "file": "inka/fuggohid.webp",
+     "size": [
+      320,
+      259
+     ],
+     "anchor": [
+      144,
+      254
+     ],
+     "src_rect": [
+      704,
+      381,
+      1074,
+      679
+     ],
+     "kind": "building"
+    },
+    "lamakaravan": {
+     "file": "inka/lamakaravan.webp",
+     "size": [
+      320,
+      255
+     ],
+     "anchor": [
+      119,
+      250
+     ],
+     "src_rect": [
+      1094,
+      396,
+      1437,
+      668
+     ],
+     "kind": "building"
+    },
+    "vizcsatorna": {
+     "file": "inka/vizcsatorna.webp",
+     "size": [
+      320,
+      309
+     ],
+     "anchor": [
+      226,
+      304
+     ],
+     "src_rect": [
+      10,
+      711,
+      353,
+      1042
+     ],
+     "kind": "building"
+    },
+    "piac": {
+     "file": "inka/piac.webp",
+     "size": [
+      320,
+      273
+     ],
+     "anchor": [
+      153,
+      268
+     ],
+     "src_rect": [
+      357,
+      712,
+      727,
+      1026
+     ],
+     "kind": "building"
+    },
+    "szovomuhely": {
+     "file": "inka/szovomuhely.webp",
+     "size": [
+      320,
+      320
+     ],
+     "anchor": [
+      143,
+      315
+     ],
+     "src_rect": [
+      731,
+      723,
+      1065,
+      1057
+     ],
+     "kind": "building"
+    },
+    "andoki_taj": {
+     "file": "inka/andoki_taj.webp",
+     "size": [
+      304,
+      320
+     ],
+     "anchor": [
+      149,
+      316
+     ],
+     "src_rect": [
+      1083,
+      690,
+      1438,
+      1064
+     ],
+     "kind": "building"
+    }
+   }
+  },
+  "aztek": {
+   "source": "08_Civilizaciok/Aztek_civilizacio.png",
+   "kind": "building",
+   "items": {
+    "kettos_piramis": {
+     "file": "aztek/kettos_piramis.webp",
+     "size": [
+      320,
+      310
+     ],
+     "anchor": [
+      157,
+      307
+     ],
+     "src_rect": [
+      5,
+      10,
+      356,
+      350
+     ],
+     "kind": "building"
+    },
+    "palota": {
+     "file": "aztek/palota.webp",
+     "size": [
+      320,
+      295
+     ],
+     "anchor": [
+      167,
+      291
+     ],
+     "src_rect": [
+      366,
+      20,
+      720,
+      346
+     ],
+     "kind": "building"
+    },
+    "haz": {
+     "file": "aztek/haz.webp",
+     "size": [
+      320,
+      297
+     ],
+     "anchor": [
+      156,
+      293
+     ],
+     "src_rect": [
+      731,
+      23,
+      1080,
+      346
+     ],
+     "kind": "building"
+    },
+    "ter": {
+     "file": "aztek/ter.webp",
+     "size": [
+      320,
+      260
+     ],
+     "anchor": [
+      160,
+      256
+     ],
+     "src_rect": [
+      1092,
+      44,
+      1445,
+      329
+     ],
+     "kind": "building"
+    },
+    "chinampa": {
+     "file": "aztek/chinampa.webp",
+     "size": [
+      320,
+      287
+     ],
+     "anchor": [
+      140,
+      284
+     ],
+     "src_rect": [
+      5,
+      380,
+      356,
+      694
+     ],
+     "kind": "building"
+    },
+    "csatorna": {
+     "file": "aztek/csatorna.webp",
+     "size": [
+      320,
+      257
+     ],
+     "anchor": [
+      106,
+      253
+     ],
+     "src_rect": [
+      366,
+      388,
+      719,
+      670
+     ],
+     "kind": "building"
+    },
+    "toltesut": {
+     "file": "aztek/toltesut.webp",
+     "size": [
+      320,
+      272
+     ],
+     "anchor": [
+      158,
+      268
+     ],
+     "src_rect": [
+      729,
+      392,
+      1082,
+      691
+     ],
+     "kind": "building"
+    },
+    "piac": {
+     "file": "aztek/piac.webp",
+     "size": [
+      320,
+      279
+     ],
+     "anchor": [
+      159,
+      275
+     ],
+     "src_rect": [
+      1091,
+      381,
+      1445,
+      688
+     ],
+     "kind": "building"
+    },
+    "vizvezetek": {
+     "file": "aztek/vizvezetek.webp",
+     "size": [
+      320,
+      309
+     ],
+     "anchor": [
+      99,
+      305
+     ],
+     "src_rect": [
+      5,
+      731,
+      356,
+      1070
+     ],
+     "kind": "building"
+    },
+    "muhely": {
+     "file": "aztek/muhely.webp",
+     "size": [
+      320,
+      302
+     ],
+     "anchor": [
+      154,
+      298
+     ],
+     "src_rect": [
+      365,
+      723,
+      718,
+      1056
+     ],
+     "kind": "building"
+    },
+    "kikotohely": {
+     "file": "aztek/kikotohely.webp",
+     "size": [
+      320,
+      310
+     ],
+     "anchor": [
+      159,
+      306
+     ],
+     "src_rect": [
+      728,
+      736,
+      1081,
+      1078
+     ],
+     "kind": "building"
+    },
+    "termofold": {
+     "file": "aztek/termofold.webp",
+     "size": [
+      320,
+      306
+     ],
+     "anchor": [
+      137,
+      302
+     ],
+     "src_rect": [
+      1091,
+      738,
+      1443,
+      1074
+     ],
+     "kind": "building"
+    }
+   }
+  },
+  "elelmiszer": {
+   "source": "09_Elelmiszerek/Elelmiszer_es_eroforras.png",
+   "kind": "item",
+   "items": {
+    "buza": {
+     "file": "elelmiszer/buza.webp",
+     "size": [
+      309,
+      293
+     ],
+     "anchor": [
+      154,
+      146
+     ],
+     "src_rect": [
+      9,
+      21,
+      310,
+      306
+     ],
+     "kind": "item"
+    },
+    "kenyer": {
+     "file": "elelmiszer/kenyer.webp",
+     "size": [
+      283,
+      230
+     ],
+     "anchor": [
+      141,
+      115
+     ],
+     "src_rect": [
+      332,
+      67,
+      607,
+      289
+     ],
+     "kind": "item"
+    },
+    "alma": {
+     "file": "elelmiszer/alma.webp",
+     "size": [
+      279,
+      282
+     ],
+     "anchor": [
+      139,
+      141
+     ],
+     "src_rect": [
+      639,
+      29,
+      910,
+      303
+     ],
+     "kind": "item"
+    },
+    "hal": {
+     "file": "elelmiszer/hal.webp",
+     "size": [
+      317,
+      211
+     ],
+     "anchor": [
+      158,
+      105
+     ],
+     "src_rect": [
+      941,
+      69,
+      1250,
+      272
+     ],
+     "kind": "item"
+    },
+    "sajt": {
+     "file": "elelmiszer/sajt.webp",
+     "size": [
+      277,
+      245
+     ],
+     "anchor": [
+      138,
+      122
+     ],
+     "src_rect": [
+      22,
+      371,
+      291,
+      608
+     ],
+     "kind": "item"
+    },
+    "oliva": {
+     "file": "elelmiszer/oliva.webp",
+     "size": [
+      295,
+      286
+     ],
+     "anchor": [
+      147,
+      143
+     ],
+     "src_rect": [
+      316,
+      340,
+      603,
+      618
+     ],
+     "kind": "item"
+    },
+    "szaritott_hus": {
+     "file": "elelmiszer/szaritott_hus.webp",
+     "size": [
+      301,
+      245
+     ],
+     "anchor": [
+      150,
+      122
+     ],
+     "src_rect": [
+      632,
+      372,
+      925,
+      609
+     ],
+     "kind": "item"
+    },
+    "viz": {
+     "file": "elelmiszer/viz.webp",
+     "size": [
+      245,
+      286
+     ],
+     "anchor": [
+      122,
+      143
+     ],
+     "src_rect": [
+      970,
+      342,
+      1207,
+      620
+     ],
+     "kind": "item"
+    },
+    "kukorica": {
+     "file": "elelmiszer/kukorica.webp",
+     "size": [
+      315,
+      292
+     ],
+     "anchor": [
+      157,
+      146
+     ],
+     "src_rect": [
+      7,
+      643,
+      314,
+      927
+     ],
+     "kind": "item"
+    },
+    "bab": {
+     "file": "elelmiszer/bab.webp",
+     "size": [
+      279,
+      237
+     ],
+     "anchor": [
+      139,
+      118
+     ],
+     "src_rect": [
+      331,
+      676,
+      602,
+      905
+     ],
+     "kind": "item"
+    },
+    "tok": {
+     "file": "elelmiszer/tok.webp",
+     "size": [
+      303,
+      270
+     ],
+     "anchor": [
+      151,
+      135
+     ],
+     "src_rect": [
+      626,
+      653,
+      921,
+      915
+     ],
+     "kind": "item"
+    },
+    "burgonya": {
+     "file": "elelmiszer/burgonya.webp",
+     "size": [
+      303,
+      242
+     ],
+     "anchor": [
+      151,
+      121
+     ],
+     "src_rect": [
+      942,
+      675,
+      1237,
+      909
+     ],
+     "kind": "item"
+    },
+    "quinoa": {
+     "file": "elelmiszer/quinoa.webp",
+     "size": [
+      290,
+      244
+     ],
+     "anchor": [
+      145,
+      122
+     ],
+     "src_rect": [
+      19,
+      987,
+      301,
+      1223
+     ],
+     "kind": "item"
+    },
+    "kakao": {
+     "file": "elelmiszer/kakao.webp",
+     "size": [
+      304,
+      289
+     ],
+     "anchor": [
+      152,
+      144
+     ],
+     "src_rect": [
+      315,
+      950,
+      611,
+      1231
+     ],
+     "kind": "item"
+    },
+    "chili": {
+     "file": "elelmiszer/chili.webp",
+     "size": [
+      305,
+      257
+     ],
+     "anchor": [
+      152,
+      128
+     ],
+     "src_rect": [
+      629,
+      973,
+      926,
+      1222
+     ],
+     "kind": "item"
+    },
+    "paradicsom": {
+     "file": "elelmiszer/paradicsom.webp",
+     "size": [
+      299,
+      242
+     ],
+     "anchor": [
+      149,
+      121
+     ],
+     "src_rect": [
+      948,
+      976,
+      1239,
+      1210
+     ],
+     "kind": "item"
+    }
+   }
+  },
+  "hosok": {
+   "source": "01_Hosok/*_fejlodes.png",
+   "kind": "hero",
+   "items": {
+    "idovandor_ferfi_1": {
+     "file": "hosok/idovandor_ferfi_1.webp",
+     "size": [
+      246,
+      640
+     ],
+     "anchor": [
+      113,
+      639
+     ],
+     "kind": "hero",
+     "stage": 1
+    },
+    "idovandor_ferfi_2": {
+     "file": "hosok/idovandor_ferfi_2.webp",
+     "size": [
+      228,
+      640
+     ],
+     "anchor": [
+      123,
+      639
+     ],
+     "kind": "hero",
+     "stage": 2
+    },
+    "idovandor_ferfi_3": {
+     "file": "hosok/idovandor_ferfi_3.webp",
+     "size": [
+      255,
+      640
+     ],
+     "anchor": [
+      132,
+      639
+     ],
+     "kind": "hero",
+     "stage": 3
+    },
+    "idovandor_ferfi_4": {
+     "file": "hosok/idovandor_ferfi_4.webp",
+     "size": [
+      292,
+      640
+     ],
+     "anchor": [
+      148,
+      639
+     ],
+     "kind": "hero",
+     "stage": 4
+    },
+    "idovandor_no_1": {
+     "file": "hosok/idovandor_no_1.webp",
+     "size": [
+      216,
+      640
+     ],
+     "anchor": [
+      97,
+      639
+     ],
+     "kind": "hero",
+     "stage": 1
+    },
+    "idovandor_no_2": {
+     "file": "hosok/idovandor_no_2.webp",
+     "size": [
+      207,
+      640
+     ],
+     "anchor": [
+      113,
+      639
+     ],
+     "kind": "hero",
+     "stage": 2
+    },
+    "idovandor_no_3": {
+     "file": "hosok/idovandor_no_3.webp",
+     "size": [
+      242,
+      640
+     ],
+     "anchor": [
+      127,
+      639
+     ],
+     "kind": "hero",
+     "stage": 3
+    },
+    "idovandor_no_4": {
+     "file": "hosok/idovandor_no_4.webp",
+     "size": [
+      293,
+      640
+     ],
+     "anchor": [
+      145,
+      639
+     ],
+     "kind": "hero",
+     "stage": 4
+    },
+    "vilagjaro_ferfi_1": {
+     "file": "hosok/vilagjaro_ferfi_1.webp",
+     "size": [
+      246,
+      640
+     ],
+     "anchor": [
+      153,
+      639
+     ],
+     "kind": "hero",
+     "stage": 1
+    },
+    "vilagjaro_ferfi_2": {
+     "file": "hosok/vilagjaro_ferfi_2.webp",
+     "size": [
+      252,
+      640
+     ],
+     "anchor": [
+      153,
+      639
+     ],
+     "kind": "hero",
+     "stage": 2
+    },
+    "vilagjaro_ferfi_3": {
+     "file": "hosok/vilagjaro_ferfi_3.webp",
+     "size": [
+      256,
+      640
+     ],
+     "anchor": [
+      146,
+      639
+     ],
+     "kind": "hero",
+     "stage": 3
+    },
+    "vilagjaro_ferfi_4": {
+     "file": "hosok/vilagjaro_ferfi_4.webp",
+     "size": [
+      297,
+      640
+     ],
+     "anchor": [
+      63,
+      639
+     ],
+     "kind": "hero",
+     "stage": 4
+    },
+    "vilagjaro_no_1": {
+     "file": "hosok/vilagjaro_no_1.webp",
+     "size": [
+      245,
+      640
+     ],
+     "anchor": [
+      148,
+      639
+     ],
+     "kind": "hero",
+     "stage": 1
+    },
+    "vilagjaro_no_2": {
+     "file": "hosok/vilagjaro_no_2.webp",
+     "size": [
+      245,
+      640
+     ],
+     "anchor": [
+      108,
+      639
+     ],
+     "kind": "hero",
+     "stage": 2
+    },
+    "vilagjaro_no_3": {
+     "file": "hosok/vilagjaro_no_3.webp",
+     "size": [
+      243,
+      640
+     ],
+     "anchor": [
+      123,
+      639
+     ],
+     "kind": "hero",
+     "stage": 3
+    },
+    "vilagjaro_no_4": {
+     "file": "hosok/vilagjaro_no_4.webp",
+     "size": [
+      298,
+      640
+     ],
+     "anchor": [
+      127,
+      639
+     ],
+     "kind": "hero",
+     "stage": 4
+    }
+   }
+  },
+  "menu": {
+   "source": "10_Menu_ikonok/Menu_ikonok.png",
+   "kind": "icon",
+   "items": {
+    "kuldetesek": {
+     "file": "menu/kuldetesek.webp",
+     "size": [
+      228,
+      256
+     ],
+     "anchor": [
+      114,
+      128
+     ],
+     "kind": "icon"
+    },
+    "bolt": {
+     "file": "menu/bolt.webp",
+     "size": [
+      256,
+      237
+     ],
+     "anchor": [
+      128,
+      118
+     ],
+     "kind": "icon"
+    },
+    "ruhatar": {
+     "file": "menu/ruhatar.webp",
+     "size": [
+      233,
+      256
+     ],
+     "anchor": [
+      116,
+      128
+     ],
+     "kind": "icon"
+    },
+    "kepessegek": {
+     "file": "menu/kepessegek.webp",
+     "size": [
+      256,
+      244
+     ],
+     "anchor": [
+      128,
+      122
+     ],
+     "kind": "icon"
+    },
+    "hosok": {
+     "file": "menu/hosok.webp",
+     "size": [
+      256,
+      231
+     ],
+     "anchor": [
+      128,
+      115
+     ],
+     "kind": "icon"
+    },
+    "ranglista": {
+     "file": "menu/ranglista.webp",
+     "size": [
+      256,
+      253
+     ],
+     "anchor": [
+      128,
+      126
+     ],
+     "kind": "icon"
+    }
+   }
+  }
+ }
+}
