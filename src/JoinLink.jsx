@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 
 const base = () => window.location.href.split('#')[0];
-// Osztálylink: az osztálykód előre ki van töltve a belépésnél
-export const classLink = (code) => `${base()}#/?kod=${encodeURIComponent(code)}`;
+// Osztálylink: az osztálykód előre ki van töltve a belépésnél, és telefonon magától felugrik a telepítési útmutató
+export const classLink = (code) => `${location.origin}${location.pathname}?telepit=1#/?kod=${encodeURIComponent(code)}`;
 // Játéklink: belépés után egyből a PIN-kódos játékba visz
 export const gameLink = (pin) => `${base()}#/feladatok?pin=${encodeURIComponent(pin)}`;
 

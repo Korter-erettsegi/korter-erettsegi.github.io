@@ -128,7 +128,7 @@ export default function Classes({ onChange }) {
         <JoinLinkModal
           title={`Tanulói link – ${linkFor.name}`}
           url={classLink(linkFor.code)}
-          note="A link megnyitásakor az osztálykód már ki van töltve: a diáknak csak a becenevét és a PIN-kódját kell megadnia. Küldd el a linket (pl. KRÉTA-üzenetben vagy e-mailben), vagy vetítsd ki a QR-kódot."
+          note="A link megnyitásakor az osztálykód már ki van töltve, és telefonon rögtön felugrik a telepítési útmutató (Androidon egy gomb, iPhone-on 3 koppintás). A diáknak csak a becenevét és a PIN-kódját kell megadnia. Küldd el a linket (pl. KRÉTA-üzenetben vagy e-mailben), vagy vetítsd ki a QR-kódot."
           onClose={() => setLinkFor(null)}
         />
       )}
