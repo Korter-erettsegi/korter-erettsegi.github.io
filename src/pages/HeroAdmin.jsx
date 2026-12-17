@@ -68,7 +68,7 @@ export default function HeroAdmin() {
         <ul className="member-list">
           {list.data.map((a) => (
             <li key={a.member_id}>
-              <span className="board-av"><HeroSvg look={{ ...DEFAULT_LOOK, ...a.look, hatter: 'bg_alap' }} size={34} animate={false} mood={a.dead ? 'elesett' : 'jo'} /></span>
+              <span className="board-av">{a.look2 ? <img className="h2-portrait" src={`./assets/korter/jatek/arc/${a.look2.arc}.webp`} alt="" width="34" height="34" /> : <HeroSvg look={{ ...DEFAULT_LOOK, ...a.look, hatter: 'bg_alap' }} size={34} animate={false} mood={a.dead ? 'elesett' : 'jo'} />}</span>
               <span className="grow">
                 <b>{a.class_members?.nickname}</b> · {a.name}
                 <span className="muted small"> · {a.class_members?.classes?.name} · {a.mode === 'hos' ? 'A' : `B (${FIGURE_BY_ID[a.figure]?.name})`} · {a.level}. szint · 🔥 {a.streak} · {a.total_correct} ✓</span>

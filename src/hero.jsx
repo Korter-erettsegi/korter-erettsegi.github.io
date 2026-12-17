@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { supabase } from './supabase.js';
 import { useAuth } from './App.jsx';
 import { HeroSvg, DEFAULT_LOOK } from './heroArt.js';
+import { useSubject } from './subject.jsx';
 
 const HeroCtx = createContext(null);
 export const useHero = () => useContext(HeroCtx);
@@ -180,6 +181,15 @@ export function HeroProvider({ children }) {
   }, [token, hasAvatar, call, apply, refresh]);
 
   // Művelet, amely a frissített hőst adja vissza (etetés, vásárlás, …)
+  // az aktív hős (Idővándor / Világjáró) követi a választott tantárgyat, így a tapasztalat a megfelelő hőst fejleszti
+  const [subj] = useSubject();
+  const want = subj === 'foldrajz' ? 'vilagjaro' : 'idovandor';
+  const look2 = state.avatar?.look2;
+  useEffect(() => {
+    if (!look2 || look2.aktiv === want) return;
+    call('hero2_set', { p_look: { aktiv: want } }).then(apply).catch(() => {});
+  }, [want, look2?.aktiv]);
+
   const act = useCallback(async (fn, args, okText) => {
     try {
       const res = await call(fn, args);
@@ -210,7 +220,8 @@ export function HeroBadge() {
   return (
     <Link to="/hos" className="hero-badge" title={`${a.name} · ${a.level}. szint`}>
       <span className="hero-badge-img">
-        <HeroSvg look={{ ...DEFAULT_LOOK, ...a.look, hatter: 'bg_alap' }} mood={heroMood(a)} size={30} animate={false} />
+        {a.look2 ? <img className="h2-portrait" src={`./assets/korter/jatek/arc/${a.look2.arc}.webp`} alt="" width="30" height="30" />
+          : <HeroSvg look={{ ...DEFAULT_LOOK, ...a.look, hatter: 'bg_alap' }} mood={heroMood(a)} size={30} animate={false} />}
       </span>
       <span className="coins">🪙 {a.coins}</span>
     </Link>

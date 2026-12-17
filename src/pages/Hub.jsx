@@ -31,6 +31,7 @@ export const FEATURES = [
   ['jatek', '/hos', '🦸', 'KorHős', 'Minden jó válasszal aranyat és tapasztalatot kap a hősöd – szintlépéskor új képességet szerzel.'],
   ['jatek', '/toronyostrom', '🏰', 'Toronyroham', 'Jó válasz, új emelet. Felérsz a zászlóig?'],
   ['jatek', '/birodalom', '👑', 'Trónra fel!', 'Építs várat a megszerzett aranyból, és szerezz új tartományokat!'],
+  ['jatek', '/ki-dont', '⚖️', 'Ki dönt a birodalomban?', 'Ugyanaz a probléma, más államforma: ki hagyja jóvá, ki hajtja végre, mi korlátozza?', 'tortenelem'],
   ['jatek', '/arena', '⚔️', 'TérHarc', 'Foglald el a Kárpát-medencét! Jó válasszal tiéd a térkép mezője.'],
   ['jatek', '/porgeto', '🎡', 'Korpörgető', 'Pörgesd meg a kereket! Fogalom, évszám, személy vagy helyszín jön?'],
   ['jatek', '/idoutazo', '⏳', 'Időzavar', 'Összekeveredtek az események. Rakj rendet az idővonalon!', 'tortenelem'],

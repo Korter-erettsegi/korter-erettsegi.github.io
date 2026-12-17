@@ -1,0 +1,9 @@
+-- Új hősrendszer (Idővándor / Világjáró) – a Supabase-ben „hos2_idovandor_vilagjaro” néven futott migráció összefoglalója.
+-- avatars: look2 (megjelenés), owned2 (új felszerelés), xp_t / xp_f (a két ösvény tapasztalata), hos2_init
+-- hero2_items: a felszerelés katalógusa (ösvény, rés, ár, szükséges ösvényszint)
+-- _plvl(xp): ösvényszint; _decay: nincs inaktivitási büntetés (éhezés, életerő-vesztés, elesés megszűnt)
+-- _save_avatar / _avatar_json / _hero_grant / hero_leaderboard: kiegészítve az új mezőkkel
+-- hero2_set(p_token, p_look) – megjelenés és felszerelés mentése ellenőrzéssel; hero2_buy(p_token, p_item) – vásárlás ösvényszinttől
+-- A meglévő hősök: mode = 'sajat' (a híres személy a mentor), a régi rajzolt ruhák ára visszajárt,
+-- az inaktivitáshoz kötött mentor-képességek (allam, nandor, munkacs, nilus) aranyos/tapasztalati képességre cserélve.
+-- kidont_jutalom: hero_earn új 'kidont' tevékenység (4 egység), modell+probléma kulcsonként egyszer; mindig az Idővándort fejleszti
