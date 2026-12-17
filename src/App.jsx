@@ -72,6 +72,7 @@ const SubtopicPage = lazy(() => import('./pages/Topics.jsx').then((m) => ({ defa
 const MyProgress = lazy(() => import('./pages/MyProgress.jsx'));
 const LearnToLearn = lazy(() => import('./pages/LearnToLearn.jsx'));
 const KiDont = lazy(() => import('./pages/KiDont.jsx'));
+const Empire2 = lazy(() => import('./pages/Empire2.jsx'));
 const ScoreCalc = lazy(() => import('./pages/ScoreCalc.jsx'));
 const ArenaGame = lazy(() => import('./pages/Arena.jsx').then((m) => ({ default: m.ArenaGame })));
 
@@ -417,7 +418,8 @@ function AppRoutes() {
       <Route path="/esszemuhely" element={<Essays />} />
       <Route path="/esszemuhely/:id" element={<EssayDetail />} />
       <Route path="/hos" element={<Hero />} />
-      <Route path="/birodalom" element={<Empire />} />
+      <Route path="/birodalom" element={<Empire2 />} />
+      <Route path="/birodalom/regi" element={<Empire />} />
       <Route path="/ki-dont" element={<KiDont />} />
       <Route path="/forrasok" element={<SourceList />} />
       <Route path="/forrasok/:id" element={<SourceView />} />
