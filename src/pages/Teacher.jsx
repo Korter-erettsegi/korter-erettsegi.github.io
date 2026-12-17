@@ -9,6 +9,7 @@ import { useAsync } from '../useAsync.js';
 import { SUBJECTS, normalize, FOLDERS, folderOf, folderIcon, sortFolders, withFolderFallback } from '../data.js';
 import HeroAdmin from './HeroAdmin.jsx';
 import BulkUpload from './BulkUpload.jsx';
+import MentorIndexAdmin from './MentorIndexAdmin.jsx';
 
 function Login() {
   const [email, setEmail] = useState('');
@@ -221,6 +222,7 @@ function Dashboard() {
         <p className="muted small">Az osztályok felvétele, a belépési kódok és a diákok, valamint hogy melyik osztály mit lát (történelem, földrajz, szóbeli tételek): mind egy helyen.</p>
         <Link to="/tanar/osztalyok" className="btn btn-primary">Osztályok kezelése →</Link>
       </section>
+      <MentorIndexAdmin />
       <HeroAdmin />
       <SetPassword />
     </div>

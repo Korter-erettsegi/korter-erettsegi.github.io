@@ -1,5 +1,6 @@
 // KorTér MI-függvény (Supabase Edge Function, Deno)
-// - explain: a „Mentor" asszisztens fogalmat magyaráz (diák vagy tanár hívhatja)
+// - explain: a „Mentor" asszisztens fogalmat magyaráz (diák vagy tanár hívhatja), a tananyagból keresve, forrásmegjelöléssel
+// - mentor_index: a tananyag-keresés vektorainak elkészítése (csak tanár; 27_mentor_kereses.sql kell hozzá)
 // - quiz:    kvízkérdések készítése egy tananyagból vagy beillesztett szövegből (csak tanár)
 // - comic / image: képregény-forgatókönyv és rajzolt plakát / képregény (Gemini képmodell)
 //
@@ -133,19 +134,189 @@ Szabályok:
 - Csak a tanuláshoz kapcsolódó kérdésekre válaszolj; más témánál kedvesen tereld vissza a beszélgetést.
 - A válasz végén feltehetsz egy rövid ellenőrző kérdést, hogy a diák kipróbálhassa, érti-e.`;
 
+// ---------- Tananyag-keresés (pgvector) ----------
+// A feldolgozott tankönyvi fejezetek darabjaihoz „jelentés-vektort” készítünk (Gemini embedding),
+// a Mentor a kérdéshez leginkább illő darabokat kapja meg, és sorszámmal hivatkozik rájuk.
+const EMBED_MODEL = Deno.env.get('GEMINI_EMBED_MODEL') || 'gemini-embedding-001';
+const EMBED_DIM = 768;
+const RAG_MIN = 0.5; // ennél kevésbé hasonló darabot nem adunk a Mentornak
+
+async function embed(texts: string[], task: 'RETRIEVAL_DOCUMENT' | 'RETRIEVAL_QUERY', titles: string[] = []): Promise<number[][]> {
+  if (!GEMINI_KEY) throw new Error('A GEMINI_API_KEY nincs beállítva a Supabase titkos beállításai között.');
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${EMBED_MODEL}:batchEmbedContents`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_KEY },
+      body: JSON.stringify({
+        requests: texts.map((t, i) => ({
+          model: `models/${EMBED_MODEL}`,
+          content: { parts: [{ text: t }] },
+          taskType: task,
+          outputDimensionality: EMBED_DIM,
+          ...(task === 'RETRIEVAL_DOCUMENT' && titles[i] ? { title: titles[i] } : {}),
+        })),
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok) {
+      const out = (data?.embeddings || []).map((e: any) => e?.values || []);
+      if (out.length !== texts.length || out.some((v: number[]) => v.length !== EMBED_DIM)) throw new Error('Az MI hiányos vektort adott vissza.');
+      return out;
+    }
+    const msg = data?.error?.message || res.statusText;
+    console.error('Embedding hiba', EMBED_MODEL, res.status, attempt, msg);
+    if (res.status === 429 && !/high demand|overloaded/i.test(msg)) throw new Error('KERET: Elfogyott a keresővektorok percenkénti vagy napi kerete. Próbáld újra kicsit később.');
+    if (res.status >= 500 || res.status === 429) { await new Promise((r) => setTimeout(r, 1500 * (attempt + 1))); continue; }
+    throw new Error(`MI-hiba (vektor): ${msg}`);
+  }
+  throw new Error('Az MI most túlterhelt (vektor). Próbáld újra 1–2 perc múlva.');
+}
+
+const vecLit = (v: number[]) => `[${v.map((x) => (Number.isFinite(x) ? x : 0).toFixed(6)).join(',')}]`;
+const stripMd = (t: string) => String(t || '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+
+async function sha(text: string) {
+  const d = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(d)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+// A feldolgozott fejezetekből készülő keresődarabok: lépésenként egy, plusz egy a fogalmakkal, személyekkel, évszámokkal
+async function ragChunks() {
+  const { data: mats } = await admin.from('materials').select('id,title,subject,folder,status').eq('status', 'published');
+  const ok = new Map((mats || []).filter((m: any) => !String(m.folder || '').startsWith('Szóbeli')).map((m: any) => [m.id, m]));
+  const chunks: { id: string; material_id: string; chapter_idx: number; subject: string; szint: string; material_title: string; chapter_title: string; content: string }[] = [];
+  const ids = [...ok.keys()];
+  for (let i = 0; i < ids.length; i += 40) {
+    const { data: chs, error } = await admin.from('material_chapters').select('material_id,idx,data').in('material_id', ids.slice(i, i + 40));
+    if (error) throw new Error(error.message);
+    for (const c of chs || []) {
+      const m: any = ok.get(c.material_id);
+      const d: any = c.data || {};
+      if (!m || !Array.isArray(d.steps)) continue;
+      const base = {
+        material_id: c.material_id, chapter_idx: c.idx, subject: m.subject || '',
+        szint: m.folder === 'Általános iskola' ? 'alt' : 'erettsegi',
+        material_title: String(m.title || '').slice(0, 200), chapter_title: String(d.title || '').slice(0, 200),
+      };
+      d.steps.forEach((st: any, k: number) => {
+        const t = stripMd(st?.text);
+        if (t.length < 40) return;
+        chunks.push({ ...base, id: `${c.material_id}:${c.idx}:s${k}`, content: `${stripMd(st?.title) ? `${stripMd(st.title)}. ` : ''}${t}`.slice(0, 2400) });
+      });
+      const facts = [
+        d.concepts?.length ? `Fogalmak: ${d.concepts.map((x: any) => `${x.t} – ${x.x}`).join('; ')}` : '',
+        d.people?.length ? `Személyek: ${d.people.map((x: any) => `${x.n} – ${x.x}`).join('; ')}` : '',
+        d.dates?.length ? `Évszámok: ${d.dates.map((x: any) => `${x.when} – ${x.e}`).join('; ')}` : '',
+        d.places?.length ? `Helyszínek: ${d.places.map((x: any) => (typeof x === 'string' ? x : `${x.n || x.t || ''}${x.x ? ` – ${x.x}` : ''}`)).join('; ')}` : '',
+      ].filter(Boolean).join('\n');
+      if (facts.length > 40) chunks.push({ ...base, id: `${c.material_id}:${c.idx}:f`, content: stripMd(facts).slice(0, 3000) });
+    }
+  }
+  return chunks;
+}
+
+// Tanári művelet: a hiányzó vagy megváltozott darabok vektorainak elkészítése, kötegekben.
+// Egy hívás legfeljebb ~150 darabot dolgoz fel; a felület addig hívja, amíg „hatra” 0 nem lesz.
+async function mentorIndex() {
+  const chunks = await ragChunks();
+  const have = new Map<string, string>();
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await admin.from('tananyag_darabok').select('id,hash,embedding').range(from, from + 999);
+    if (error) throw new Error(error.message);
+    for (const r of data || []) if (r.embedding) have.set(r.id, r.hash);
+    if (!data || data.length < 1000) break;
+  }
+  // a már nem létező fejezetdarabok törlése
+  const live = new Set(chunks.map((c) => c.id));
+  const gone = [...have.keys()].filter((id) => !live.has(id));
+  for (let i = 0; i < gone.length; i += 200) await admin.from('tananyag_darabok').delete().in('id', gone.slice(i, i + 200));
+
+  const todo: any[] = [];
+  for (const c of chunks) {
+    const h = await sha(`${EMBED_MODEL}|${c.material_title}|${c.chapter_title}|${c.content}`);
+    if (have.get(c.id) !== h) todo.push({ ...c, hash: h });
+  }
+  const started = Date.now();
+  let done = 0;
+  let stop = '';
+  for (let i = 0; i < todo.length && done < 150 && Date.now() - started < 90000; i += 50) {
+    const batch = todo.slice(i, i + 50);
+    let vecs: number[][];
+    try {
+      vecs = await embed(batch.map((c) => c.content), 'RETRIEVAL_DOCUMENT', batch.map((c) => `${c.material_title} – ${c.chapter_title}`));
+    } catch (e) {
+      stop = e instanceof Error ? e.message.replace(/^KERET: /, '') : String(e);
+      break;
+    }
+    const rows = batch.map((c, k) => ({ ...c, embedding: vecLit(vecs[k]), updated_at: new Date().toISOString() }));
+    const { error } = await admin.from('tananyag_darabok').upsert(rows);
+    if (error) throw new Error(error.message);
+    done += batch.length;
+  }
+  return { kesz: chunks.length - (todo.length - done), osszes: chunks.length, most: done, hatra: todo.length - done, torolve: gone.length, uzenet: stop || null };
+}
+
+// A kérdéshez illő tananyag-darabok; ha a keresés nem működik, a Mentor nélküle válaszol
+async function ragFind(question: string, szint: string, subject: string | null) {
+  try {
+    const [v] = await embed([question.slice(0, 2000)], 'RETRIEVAL_QUERY');
+    const { data, error } = await admin.rpc('mentor_kereses', { q: vecLit(v), p_szint: szint, p_subject: subject, p_k: 8 });
+    if (error) { console.error('mentor_kereses', error.message); return []; }
+    const hits = (data || []).filter((r: any) => r.hasonlosag >= RAG_MIN);
+    // fejezetenként legfeljebb 2 darab, összesen 5
+    const per = new Map<string, number>();
+    const out: any[] = [];
+    for (const r of hits) {
+      const key = `${r.material_id}:${r.chapter_idx}`;
+      if ((per.get(key) || 0) >= 2) continue;
+      per.set(key, (per.get(key) || 0) + 1);
+      out.push(r);
+      if (out.length >= 5) break;
+    }
+    return out;
+  } catch (e) {
+    console.error('Tananyag-keresés kimaradt:', e instanceof Error ? e.message : e);
+    return [];
+  }
+}
+
 async function explain(body: any) {
   const msgs = Array.isArray(body.messages) ? body.messages.slice(-10) : [];
   if (!msgs.length) throw new Error('Üres kérdés.');
   const ctx = typeof body.context === 'string' ? body.context.slice(0, 14000) : '';
-  const contents = msgs.map((m: any, i: number) => ({
-    role: m.role === 'assistant' ? 'model' : 'user',
-    parts: [{ text: (i === msgs.length - 1 && ctx ? `${body.context_kind === 'chapter' ? 'A diák éppen ezt a (lektorált) tananyag-fejezetet tanulja – erre építs, és ha a kérdés erről szól, ne mondj neki ellent:' : 'Kapcsolódó szócikkek a KorTér Követelményekből:'}\n${ctx}\n\nKérdés: ` : '') + String(m.content || '').slice(0, 2000) }],
+
+  // tananyag-keresés: az utolsó kérdés (rövid visszakérdezésnél az előző kérdéssel együtt)
+  const users = msgs.filter((m: any) => m.role !== 'assistant').map((m: any) => String(m.content || ''));
+  const last = users[users.length - 1] || '';
+  const qText = last.length < 60 && users.length > 1 ? `${users[users.length - 2]}\n${last}` : last;
+  const szint = body.szint === 'alt' ? 'alt' : 'erettsegi';
+  const subject = body.subject === 'foldrajz' || body.subject === 'tortenelem' ? body.subject : null;
+  const hits = body.rag === false ? [] : await ragFind(qText, szint, subject);
+  const sources = hits.map((h: any, i: number) => ({
+    n: i + 1, material_id: h.material_id, chapter_idx: h.chapter_idx, material_title: h.material_title, chapter_title: h.chapter_title,
   }));
+  const ragCtx = hits.length
+    ? `RÉSZLETEK A KORTÉR TANANYAGÁBÓL (a tankönyv feldolgozott fejezetei; ha a kérdéshez tartoznak, ezekre építs, és a felhasznált részletre a sorszámával hivatkozz, pl. [1]):\n${hits.map((h: any, i: number) => `[${i + 1}] ${h.material_title} – ${h.chapter_title}:\n${h.content}`).join('\n\n')}`
+    : '';
+
+  const contents = msgs.map((m: any, i: number) => {
+    let pre = '';
+    if (i === msgs.length - 1) {
+      if (ragCtx) pre += `${ragCtx}\n\n`;
+      if (ctx) pre += `${body.context_kind === 'chapter' ? 'A diák éppen ezt a (lektorált) tananyag-fejezetet tanulja – erre építs, és ha a kérdés erről szól, ne mondj neki ellent:' : 'Kapcsolódó szócikkek a KorTér Követelményekből:'}\n${ctx}\n\n`;
+      if (pre) pre += 'Kérdés: ';
+    }
+    return { role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: pre + String(m.content || '').slice(0, 2000) }] };
+  });
   const name = typeof body.mentor_name === 'string' ? body.mentor_name.replace(/[^\p{L}\p{N} .'-]/gu, '').trim().slice(0, 24) : '';
-  const system = name && name !== 'Mentor'
+  let system = name && name !== 'Mentor'
     ? MENTOR.replace('Te vagy a „Mentor"', `Te vagy „${name}" (a diák így nevezett el)`)
     : MENTOR;
-  return { answer: await gemini(system, contents, { temperature: 0.5, maxTokens: 900 }) };
+  if (szint === 'alt') system += '\n- A diák általános iskolás (5–8. osztály, 10–14 éves): egyszerűbben, rövidebb mondatokkal magyarázz, az általános iskolai szintnél ne menj tovább.';
+  if (hits.length) system += '\n- Ha „RÉSZLETEK A KORTÉR TANANYAGÁBÓL” is van, azok a tankönyvből valók: elsősorban ezekre építs, ne mondj nekik ellent, és a mondat végén szögletes zárójeles sorszámmal jelöld, melyikből vetted (pl. [2]). Csak a ténylegesen felhasznált részletre hivatkozz; ha egyik sem tartozik a kérdéshez, ne hivatkozz semmire. Más formában ne írj forráslistát.';
+  const answer = await gemini(system, contents, { temperature: 0.5, maxTokens: 900 });
+  const used = new Set([...answer.matchAll(/\[(\d{1,2})\]/g)].map((m) => Number(m[1])));
+  return { answer, sources: sources.filter((x: any) => used.has(x.n)) };
 }
 
 // ---------- Tananyag szövegének és fájljainak összegyűjtése ----------
@@ -1149,6 +1320,7 @@ Deno.serve(async (req) => {
       const { data: hit } = await q;
       if (hit) return json(hit.data);
     }
+    if (body.action === 'mentor_index') { if (who.kind !== 'teacher') return fail('Csak tanár.', 403); return json(await mentorIndex()); }
     // felolvasás: a kész hangrészek ingyen jönnek vissza, a keretet maga az oralTts vonja le
     if (body.action === 'oral_tts') return json(await oralTts(body, who));
     if (body.action === 'oral_tts_save') return json(await oralTtsSave(body, who));

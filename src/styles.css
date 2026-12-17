@@ -484,6 +484,10 @@ button.figure-card { cursor: pointer; }
 .mentor-msg.me { align-self: flex-end; background: var(--primary); color: var(--primary-fg); border-bottom-right-radius: 4px; white-space: pre-wrap; }
 .mentor-msg.bot { align-self: flex-start; background: var(--soft); border-bottom-left-radius: 4px; }
 .mentor-msg.bot p { margin: 0 0 .5em; } .mentor-msg.bot p:last-child { margin-bottom: 0; }
+.mentor-cite { font-size: .7em; font-weight: 700; color: var(--primary); margin-left: 1px; }
+.mentor-sources { display: flex; flex-direction: column; gap: 3px; margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(0,0,0,.08); }
+.mentor-sources a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.mentor-sources sup { font-weight: 700; color: var(--primary); }
 .mentor-msg.bot ul, .mentor-msg.bot ol { margin: .2em 0 .5em; padding-left: 1.2em; }
 .mentor-msg.typing { display: flex; gap: 4px; padding: 12px 14px; }
 .mentor-msg.typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: mentorDot 1s infinite; }
