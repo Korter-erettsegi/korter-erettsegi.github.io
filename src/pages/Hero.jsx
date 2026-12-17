@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../App.jsx';
+import { Create2, HeroFigure, Portrait, Shop2, Wardrobe2, MentorLink, useItems2, useStageAnnounce, plvl, pathXp, stageOf, xpOfLevel, STAGES, PATHS, menuIcon } from '../hero2.jsx';
 import { useHero, heroMood, toast } from '../hero.jsx';
 import {
   HeroSvg, SKILLS, SLOTS, SKINS, HAIRS, RARITY, ITEMS, FOODS, FIGURES, DEFAULT_LOOK, FIGURE_BY_ID, ITEM_BY_ID, FREE_ITEMS,
@@ -41,7 +42,7 @@ function FigureCard({ f, picked, onPick, locked, children }) {
   const Tag = onPick ? 'button' : 'div';
   return (
     <Tag type={onPick ? 'button' : undefined} onClick={onPick} className={`figure-card${picked ? ' picked' : ''}${locked ? ' locked' : ''}`}>
-      <HeroSvg look={full({ ...f.look, hatter: 'bg_alap' })} size={96} animate={false} />
+      <span className="h2-medal" aria-hidden>{f.name.split(' ').map((w) => w[0]).slice(-2).join('')}</span>
       <div className="figure-info">
         <b>{f.name}</b>
         <span className="muted small">{f.subject === 'foldrajz' ? '🌍 ' : ''}{f.years} · {f.title}</span>
@@ -292,9 +293,8 @@ function Figures({ a }) {
   return (
     <div>
       <p className="muted">
-        {a.mode === 'hos'
-          ? 'Új hősöket aranyért oldhatsz fel. Az aktív hős képessége és hangja számít. Ha átváltozol, a hős ruhatárát is megkapod.'
-          : 'A mentor ad különleges képességet, és ő beszél hozzád. Újabb mentorokat aranyért oldhatsz fel, és bármikor válthatsz.'}
+        A mentorod egy híres történelmi személyiség vagy földrajzi kutató – ő nem a hősöd, hanem a tanítód. Különleges képességet ad,
+        és a „Tematikus gyakorlás” gombbal az ő korának, témájának feladatait nyitja meg. Újabb mentorokat aranyért oldhatsz fel, és bármikor válthatsz.
       </p>
       <div className="figure-grid">
         {FIGURES.filter((f) => f.id === a.figure || figs.some((x) => x.id === f.id)).map((f) => {
@@ -303,9 +303,10 @@ function Figures({ a }) {
           return (
             <FigureCard key={f.id} f={f} picked={active} locked={!unlocked}>
               <div className="mt-s">
-                {active ? <span className="badge">Aktív</span> : unlocked ? (
-                  <button className="btn btn-sm" onClick={() => act('hero_switch', { p_figure: f.id }, `${f.name} lett az aktív ${a.mode === 'hos' ? 'hősöd' : 'mentorod'}`)}>
-                    {a.mode === 'hos' ? 'Átváltozom' : 'Legyen a mentorom'}
+                {unlocked && <div className="mb-s"><MentorLink f={f} /></div>}
+                {active ? <span className="badge">A mentorod</span> : unlocked ? (
+                  <button className="btn btn-sm" onClick={() => act('hero_switch', { p_figure: f.id }, `${f.name} lett a mentorod`)}>
+                    Legyen a mentorom
                   </button>
                 ) : (
                   <button className="btn btn-sm" disabled={a.coins < f.unlock} onClick={() => act('hero_switch', { p_figure: f.id }, `${f.name} feloldva`)}>
@@ -333,7 +334,7 @@ function Board() {
       {rows.map((r, i) => (
         <li key={i} className={r.me ? 'me' : ''}>
           <span className="rank">{i + 1}.</span>
-          <span className="board-av"><HeroSvg look={full({ ...r.look, hatter: 'bg_alap' })} size={34} animate={false} /></span>
+          <span className="board-av">{r.look?.v === 2 ? <Portrait look={r.look} size={34} /> : <HeroSvg look={full({ ...r.look, hatter: 'bg_alap' })} size={34} animate={false} />}</span>
           <span className="grow"><b>{r.nickname}</b> <span className="muted small">· {r.name}</span></span>
           <span className="small">{r.level}. szint · {r.total} ✓ · 🔥 {r.streak}</span>
         </li>
@@ -428,56 +429,91 @@ function Missions({ a }) {
 }
 
 function Dashboard({ a }) {
-  const { act } = useHero();
   const fig = FIGURE_BY_ID[a.figure];
+  const items = useItems2();
   const [tab, setTab] = useState('kuldetes');
-  const [preview, setPreview] = useState(null);
-  const mood = heroMood(a);
-  const look = full(preview || a.look);
-
+  const [edit, setEdit] = useState(false);
+  const path = a.look2.aktiv;
+  const lvl = plvl(pathXp(a, path));
+  const st = stageOf(lvl);
+  const next = STAGES[st + 1];
+  const xpNow = pathXp(a, path) - xpOfLevel(lvl);
+  const xpNeed = xpOfLevel(lvl + 1) - xpOfLevel(lvl);
+  const other = path === 'idovandor' ? 'vilagjaro' : 'idovandor';
+  const [stageMsg, closeStage] = useStageAnnounce(a);
+  if (edit) return <Create2 a={a} onDone={() => setEdit(false)} />;
+  const TABS = [['kuldetes', 'kuldetesek', 'Küldetések'], ['bolt', 'bolt', 'Bolt'], ['ruhatar', 'ruhatar', 'Ruhatár'], ['kepesseg', 'kepessegek', 'Képességek'], ['hosok', 'hosok', 'Mentorok'], ['rang', 'ranglista', 'Ranglista']];
   return (
-    <div className="hero-grid">
-      <div className="panel sticky-col">
-        <div className="hero-stage"><HeroSvg look={look} mood={mood} fluid /></div>
-        <div className="speech">{speech(a, fig)}</div>
-        <h2 className="center mb-0">{a.name}</h2>
-        <p className="center muted small">{a.mode === 'sajat' ? `${fig.name} tanítványa` : fig.title} · <b>{a.level}. szint</b></p>
-        <Bar value={a.hp} max={a.maxHp} color="hsl(0 70% 52%)" label="Életerő" icon="❤️" />
-        <Bar value={a.food} max={100} color="hsl(32 90% 50%)" label="Étel" icon="🍖" />
-        <Bar value={a.xp} max={a.xpNext} color="var(--primary)" label="Tapasztalat" icon="⭐" />
-        {a.dead && <Bar value={a.reviveProgress} max={a.reviveNeed} color="#e8c45a" label="Felélesztés" icon="✨" />}
+    <div className="hero-grid h2-grid">
+      <div className="panel sticky-col h2-side">
+        {stageMsg && <div className="h2-levelup" role="status"><b>Új fokozat: {stageMsg}!</b> A hősöd megjelenése megváltozott.<button className="btn btn-sm" onClick={closeStage}>Szuper</button></div>}
+        <HeroFigure path={path} nem={a.look2.nem} lvl={lvl} gear={a.look2.felszereles?.[path] || []} items={items || []} name={a.name} />
+        <div className="h2-namebar">
+          <Portrait look={a.look2} size={44} />
+          <div className="grow"><h2 className="mb-0">{a.look2.nev || a.name}</h2><span className="muted small">{PATHS[path].name} · {PATHS[path].tag}</span></div>
+          <button className="btn btn-sm" onClick={() => setEdit(true)} aria-label="Megjelenés módosítása">✏️</button>
+        </div>
+        <Bar value={xpNow} max={xpNeed} color="var(--primary)" label={`${PATHS[path].name}: ${lvl}. szint`} icon="⭐" />
+        <p className="muted small mb-0">{next ? `Következő fokozat: ${next.name} (${next.from}. szint)` : 'Elérted a legmagasabb fokozatot.'}</p>
+        <p className="small">Másik hősöd: <b>{PATHS[other].name}</b> · {plvl(pathXp(a, other))}. szint <span className="muted">(a {PATHS[other].tag.toLowerCase()} tanulásakor fejlődik)</span></p>
         <div className="stat3">
           <div><b>🪙 {a.coins}</b><span>arany</span></div>
           <div><b>{a.playedToday ? '🔥' : '🕯️'} {a.streak}</b><span>napos sorozat</span></div>
           <div><b>✦ {a.skillPts}</b><span>képességpont</span></div>
         </div>
-        <button className={a.chestReady ? 'btn btn-primary full' : 'btn full'} disabled={!a.chestReady}
-          onClick={() => act('hero_chest', {}, (r) => `${r.coins} aranyat találtál a ládában! 🎁`)}>
-          🎁 {a.chestReady ? 'Napi láda kinyitása' : a.chestOpened ? 'A mai ládát kinyitottad' : 'Napi láda: egy helyes feladat után nyílik'}
-        </button>
-        <p className="muted small mt-s">
-          Minden tevékenység és helyes feladat aranyat, tapasztalatot és életerőt ad – nézd meg a Küldetések fület. A hős naponta kb. 20 egységnyit éhezik. Ha a gyomra
-          kiürül, az életereje fogy, nagyjából egy hét gyakorlás nélkül elesik. Ha elesik, az aranya 15 százaléka elvész.
-        </p>
-        <div className="row gap wrap">
-          <Link className="btn btn-sm" to="/porgeto">🎯 Korpörgető</Link>
-          <Link className="btn btn-sm" to="/esszemuhely">✍️ Esszé</Link>
-        </div>
+        <ChestButton a={a} />
+        {fig && <div className="h2-mentor small"><b>Mentorod: {fig.name}</b><span className="muted"> · {fig.title}</span><div className="mt-s"><MentorLink f={fig} /></div></div>}
+        <p className="muted small mt-s">A helyes feladatok aranyat és tapasztalatot adnak. A hősöd nem éhezik és nem veszít semmit, ha egy ideig nem tanulsz. Ugyanazért a feladatért nem jár korlátlan jutalom.</p>
       </div>
       <div>
-        <div className="tabs">
-          {[['kuldetes', '🎯 Küldetések'], ['bolt', 'Bolt'], ['ruhatar', 'Ruhatár'], ['kepesseg', 'Képességek'], ['hosok', a.mode === 'hos' ? 'Hősök' : 'Mentorok'], ['rang', 'Ranglista']].map(([k, v]) => (
-            <button key={k} className={tab === k ? 'on' : ''} onClick={() => { setTab(k); setPreview(null); }}>{v}</button>
+        <div className="tabs h2-tabs" role="tablist">
+          {TABS.map(([k, ic, v]) => (
+            <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>
+              <img src={menuIcon(ic)} alt="" aria-hidden />{v}
+            </button>
           ))}
         </div>
         {tab === 'kuldetes' && <Missions a={a} />}
-        {tab === 'bolt' && <Shop a={a} setPreview={setPreview} />}
-        {tab === 'ruhatar' && <Wardrobe a={a} />}
+        {tab === 'bolt' && <Shop2 a={a} items={items} />}
+        {tab === 'ruhatar' && <Wardrobe2 a={a} items={items} />}
         {tab === 'kepesseg' && <Skills a={a} fig={fig} />}
         {tab === 'hosok' && <Figures a={a} />}
         {tab === 'rang' && <Board />}
       </div>
     </div>
+  );
+}
+
+function ChestButton({ a }) {
+  const { act } = useHero();
+  return (
+    <button className={a.chestReady ? 'btn btn-primary full' : 'btn full'} disabled={!a.chestReady}
+      onClick={() => act('hero_chest', {}, (r) => `${r.coins} aranyat találtál a ládában! 🎁`)}>
+      🎁 {a.chestReady ? 'Napi láda kinyitása' : a.chestOpened ? 'A mai ládát kinyitottad' : 'Napi láda: egy helyes feladat után nyílik'}
+    </button>
+  );
+}
+
+// első belépés: név és mentor; a hős megjelenését utána választja ki (Create2)
+function NewHero({ settings }) {
+  const figs = useFigs();
+  const { act } = useHero();
+  const [name, setName] = useState('');
+  const [fig, setFig] = useState(null);
+  const free = figs.filter((f) => !f.unlock);
+  const go = () => act('hero_create', { p_mode: settings?.modes === 'hos' ? 'hos' : 'sajat', p_figure: fig || free[0]?.id, p_name: name.trim(), p_look: DEFAULT_LOOK }, 'Üdv a KorTérben! Most válaszd ki a hősöd megjelenését.');
+  return (
+    <section className="panel h2-create">
+      <h1 className="h2-title">Kezdjük! Ki lesz a mentorod?</h1>
+      <p className="lead">Két saját hősöd lesz: az Idővándor (történelem) és a Világjáró (földrajz). Melléjük egy híres személyiséget választasz mentornak – ő tanít és különleges képességet ad.</p>
+      <label className="field"><span>A hősöd neve</span><input className="input" maxLength={30} value={name} onChange={(e) => setName(e.target.value)} placeholder="pl. Réka vagy Bence" /></label>
+      <div className="figure-grid">
+        {free.map((f) => (
+          <FigureCard key={f.id} f={f} picked={(fig || free[0]?.id) === f.id} onPick={() => setFig(f.id)} />
+        ))}
+      </div>
+      <button className="btn btn-primary mt" disabled={name.trim().length < 2} onClick={go}>Tovább a hősömhöz →</button>
+    </section>
   );
 }
 
@@ -505,7 +541,8 @@ export default function Hero() {
     }
     if (h.loading) return <p className="muted">Betöltés…</p>;
     if (h.error) return <div className="notice error">{h.error}{/hero_get|function/.test(h.error) ? ' – a tanárnak le kell futtatnia a 03_hosok.sql fájlt.' : ''}</div>;
-    if (h.none) return <Create settings={h.settings} />;
+    if (h.none) return <NewHero settings={h.settings} />;
+    if (h.avatar && !h.avatar.look2) return <Create2 a={h.avatar} />;
     if (h.avatar) return <Dashboard a={h.avatar} />;
     return null;
   }, [student, h]);

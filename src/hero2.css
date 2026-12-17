@@ -1,0 +1,47 @@
+/* Új hősrendszer: Idővándor / Világjáró – grafit, arany, természetes színek */
+.h2-fig { position: relative; margin: 0; aspect-ratio: 3 / 4.2; border-radius: 18px; overflow: hidden; isolation: isolate; box-shadow: inset 0 0 0 1px rgb(214 175 96 / .35); }
+.h2-bg { position: absolute; inset: 0; z-index: -1; }
+.h2-idovandor .h2-bg { background: radial-gradient(ellipse at 50% 30%, #4a3a24 0%, #241c14 55%, #120e0a 100%); }
+.h2-vilagjaro .h2-bg { background: radial-gradient(ellipse at 50% 30%, #23464a 0%, #132a2d 55%, #0a1517 100%); }
+.h2-bg::after { content: ''; position: absolute; left: 18%; right: 18%; bottom: 5%; height: 7%; border-radius: 50%; background: radial-gradient(ellipse, rgb(214 175 96 / .45), transparent 70%); }
+.h2-body { position: absolute; left: 50%; bottom: 6%; height: 86%; transform: translateX(-50%); filter: drop-shadow(0 10px 14px rgb(0 0 0 / .45)); transition: opacity .4s; }
+.h2-fig.framed { outline: 3px solid #d6af60; outline-offset: -3px; box-shadow: inset 0 0 0 2px #d6af60, inset 0 0 0 6px rgb(214 175 96 / .25), 0 0 24px rgb(214 175 96 / .25); }
+.h2-stage { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); padding: 3px 12px; border-radius: 999px; background: rgb(10 8 5 / .72); color: #f3dfae; font-size: .8rem; font-weight: 700; white-space: nowrap; border: 1px solid rgb(214 175 96 / .5); }
+.h2-slot { position: absolute; width: 17%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 12px; background: rgb(10 8 5 / .55); border: 1px dashed rgb(214 175 96 / .45); }
+.h2-slot.on { border-style: solid; background: rgb(30 24 16 / .78); }
+.h2-slot img { width: 86%; height: 86%; object-fit: contain; }
+.h2-slot i { color: rgb(214 175 96 / .6); font-style: normal; font-weight: 800; font-size: .8rem; }
+.h2-slot.s-fej { left: 5%; top: 5%; } .h2-slot.s-jelveny { right: 5%; top: 5%; }
+.h2-slot.s-hat { left: 5%; top: 40%; } .h2-slot.s-kez { right: 5%; top: 40%; } .h2-slot.s-felso { left: 5%; top: 66%; }
+.h2-fig.compact { max-width: 320px; margin: 0 auto; }
+.h2-portrait { border-radius: 50%; object-fit: cover; object-position: 50% 20%; background: #2a2a2e; box-shadow: 0 0 0 2px #d6af60; }
+.h2-namebar { display: flex; gap: 10px; align-items: center; margin: 12px 0 6px; }
+.h2-tabs button { display: inline-flex; align-items: center; gap: 6px; }
+.h2-tabs img { width: 26px; height: 26px; object-fit: contain; border-radius: 6px; background: #17140f; padding: 2px; }
+.h2-create-grid { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 24px; align-items: start; }
+.h2-form fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+.h2-form legend { font-weight: 700; margin-bottom: 6px; }
+.h2-arcs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.h2-arcs button { padding: 0; border: 2px solid transparent; border-radius: 50%; background: none; cursor: pointer; aspect-ratio: 1; overflow: hidden; }
+.h2-arcs button.on { border-color: #d6af60; box-shadow: 0 0 0 3px rgb(214 175 96 / .35); }
+.h2-arcs img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.h2-arcs button:focus-visible, .h2-wopts button:focus-visible { outline: 3px solid var(--teal, #0f7a6c); outline-offset: 2px; }
+.h2-shop { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.h2-item { display: grid; justify-items: center; gap: 4px; padding: 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); text-align: center; }
+.h2-item img { width: 84px; height: 84px; object-fit: contain; }
+.h2-item.locked img { filter: grayscale(.85) opacity(.55); }
+.h2-wslot { margin-bottom: 12px; }
+.h2-wopts { display: flex; flex-wrap: wrap; gap: 8px; }
+.h2-wopts button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--fg); cursor: pointer; font: inherit; }
+.h2-wopts button.on { border-color: #d6af60; box-shadow: inset 0 0 0 1px #d6af60; }
+.h2-wopts img { width: 34px; height: 34px; object-fit: contain; }
+.h2-mentor { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--card-hi, rgb(0 0 0 / .05)); }
+.h2-medal { display: grid; place-items: center; width: 64px; height: 64px; flex: none; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f6dc95, #b8862c 60%, #6e4b14); color: #2a1c08; font-family: var(--serif, Georgia, serif); font-weight: 800; font-size: 1.3rem; box-shadow: inset 0 0 0 3px rgb(255 255 255 / .25), 0 2px 6px rgb(0 0 0 / .3); }
+.h2-levelup { display: grid; gap: 6px; padding: 10px 12px; margin-bottom: 10px; border-radius: 12px; background: linear-gradient(90deg, #3a2a10, #6e4b14); color: #fbecc8; }
+.h2-title { font-family: var(--serif, Georgia, serif); }
+@media (max-width: 760px) {
+  .h2-create-grid { grid-template-columns: 1fr; }
+  .h2-arcs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .h2-fig { max-width: 360px; margin: 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) { .h2-body { transition: none; } }
