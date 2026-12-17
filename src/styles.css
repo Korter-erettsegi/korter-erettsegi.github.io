@@ -1,49 +1,68 @@
 :root {
-  --bg: hsl(40 33% 96%);
-  --fg: hsl(220 35% 15%);
-  --card: hsl(40 40% 98.5%);
-  --border: hsl(38 20% 84%);
-  --muted: hsl(220 12% 38%);
-  --soft: hsl(38 25% 91%);
-  --primary: hsl(218 45% 24%);
-  --primary-fg: hsl(40 40% 97%);
-  --accent: hsl(36 70% 90%);
-  --accent-fg: hsl(28 60% 22%);
-  --ok: hsl(145 45% 32%);
+  /* KorTér arculat 2 – világos mód (elefántcsont, aranybarna, mély türkiz) */
+  --bg: #F7F5EF;
+  --nav: #FFFFFF;
+  --fg: #172536;
+  --card: #FFFFFF;
+  --card-hi: #F3EEE3;
+  --border: #DED9CE;
+  --muted: #526174;
+  --soft: #F3EEE3;
+  --gold: #805019;
+  --on-gold: #FFFFFF;
+  --teal: #00695E;
+  --on-teal: #FFFFFF;
+  --primary: var(--gold);
+  --primary-fg: var(--on-gold);
+  --accent: #F3EEE3;
+  --accent-fg: #6b4214;
+  --ok: hsl(145 45% 30%);
   --ok-bg: hsl(140 45% 92%);
   --bad: hsl(4 62% 42%);
   --bad-bg: hsl(4 70% 94%);
   --hl1: hsl(48 95% 82%);
   --hl2: hsl(130 50% 84%);
-  --hist: hsl(18 60% 40%);
-  --geo: hsl(170 45% 30%);
-  --radius: 10px;
-  --shadow: 0 1px 2px rgb(0 0 0 / .04), 0 4px 14px rgb(0 0 0 / .05);
-  --serif: 'Source Serif 4', Georgia, serif;
-  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --hist: var(--gold);
+  --geo: var(--teal);
+  --radius: 12px;
+  --radius-card: 16px;
+  --radius-hero: 22px;
+  --shadow: 0 1px 2px rgb(23 37 54 / .05), 0 6px 18px rgb(23 37 54 / .06);
+  --shadow-hi: 0 2px 4px rgb(23 37 54 / .06), 0 12px 28px rgb(23 37 54 / .10);
+  --nav-h: 70px;
+  --serif: 'Playfair Display', 'Source Serif 4', Georgia, serif;
+  --sans: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color-scheme: light;
 }
 [data-theme='dark'] {
-  --bg: hsl(220 25% 10%);
-  --fg: hsl(40 25% 92%);
-  --card: hsl(220 22% 14%);
-  --border: hsl(220 15% 24%);
-  --muted: hsl(220 10% 66%);
-  --soft: hsl(220 18% 18%);
-  --primary: hsl(40 70% 70%);
-  --primary-fg: hsl(220 30% 12%);
-  --accent: hsl(36 35% 22%);
-  --accent-fg: hsl(36 70% 85%);
+  /* sötét mód (mélykék, arany, türkiz) */
+  --bg: #101720;
+  --nav: #0C131B;
+  --fg: #F5F3ED;
+  --card: #1B2430;
+  --card-hi: #233140;
+  --border: #344151;
+  --muted: #A6AFBD;
+  --soft: #233140;
+  --gold: #F4C778;
+  --on-gold: #101720;
+  --teal: #51C9BE;
+  --on-teal: #101720;
+  --accent: #233140;
+  --accent-fg: #F4C778;
   --ok: hsl(145 45% 62%);
   --ok-bg: hsl(145 30% 18%);
   --bad: hsl(4 70% 68%);
   --bad-bg: hsl(4 35% 20%);
   --hl1: hsl(48 60% 28%);
   --hl2: hsl(130 35% 24%);
-  --hist: hsl(18 70% 70%);
-  --geo: hsl(170 45% 62%);
+  --shadow: 0 1px 2px rgb(0 0 0 / .25), 0 6px 18px rgb(0 0 0 / .25);
+  --shadow-hi: 0 2px 4px rgb(0 0 0 / .3), 0 12px 28px rgb(0 0 0 / .35);
   color-scheme: dark;
 }
+/* lágy színátmenet módváltáskor */
+.theme-anim, .theme-anim *, .theme-anim *::before, .theme-anim *::after { transition: background-color .22s ease, color .22s ease, border-color .22s ease !important; }
+@media (prefers-reduced-motion: reduce) { .theme-anim, .theme-anim * { transition: none !important; } }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }

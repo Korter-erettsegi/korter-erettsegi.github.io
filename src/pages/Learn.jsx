@@ -1,0 +1,79 @@
+// Tanulok: oldalcím · tantárgyválasztó és kereső · „Itt tartottál” · Tananyagok · Témakörök
+import { useMemo } from 'react';
+import { useAuth } from '../App.jsx';
+import { useSubject } from '../subject.jsx';
+import Kereso from '../Kereso.jsx';
+import { topicsOf, subtopicById, REFORMKOR } from '../graphics.js';
+import { subtopicsOfLesson, lessonsOfSub, progressOf } from '../altemak.js';
+import { useLessons, useDone, readLast } from '../lessonsData.js';
+import { MenuIcon, SubjectSwitcher, ContinueLearningCard, LearningCard, TopicCard } from '../ui/kit.jsx';
+
+// melyik leckefülre vigyen a kártya (a lecke választása után)
+const toLessons = (ful) => () => { try { sessionStorage.setItem('kortar-next-ful', ful); } catch { /* nincs */ } };
+
+export default function Learn() {
+  const { isTeacher } = useAuth();
+  const [subj] = useSubject();
+  const geo = subj === 'foldrajz';
+  const { data: lessons } = useLessons();
+  const done = useDone();
+  const topics = topicsOf(subj);
+
+  // „Itt tartottál”: az utoljára megnyitott lecke, a hozzá tartozó altéma és a valós haladás
+  const last = useMemo(() => {
+    const l = readLast();
+    if (!l?.to) return null;
+    const subId = l.level !== 'alt' ? subtopicsOfLesson(l.num, l.title)[0] : null;
+    const sub = subtopicById(subId);
+    const graphic = sub ? { type: 'tema', id: sub.id === 'T04_3' ? REFORMKOR : sub.key } : null;
+    return { to: l.to, title: sub ? sub.title : l.title, sub: sub ? l.title : l.mat, graphic, subId };
+  }, []);
+  const lastProgress = last?.subId && lessons ? progressOf(lessonsOfSub(lessons, last.subId), done) : null;
+
+  const topicProgress = (t) => {
+    if (!lessons || !done) return null;
+    const list = lessons.filter((l) => l.subs.some((id) => id.startsWith(`${t.key}_`)));
+    return progressOf([...new Map(list.map((l) => [l.key, l])).values()], done);
+  };
+
+  const cards = [
+    ['/tananyagok', 'tankonyvek', 'Tankönyvek', 'A feltöltött tankönyvek és tananyagok leckénként.'],
+    ['/kovetelmenyek', 'fogalomtar', 'Fogalomtár', 'Fogalmak, évszámok, személyek, helyek magyarázattal.'],
+    ['/vazlat', 'vazlatok', 'Vázlatok', 'Rövid, nyomtatható vázlatok témakörönként.'],
+    ['/diasorok', 'diasorok', 'Diasorok', 'A tanórák diái.'],
+    geo ? ['/abratar', 'haladas', 'Ábratár', 'Diagramok, ábrák értelmezése.'] : ['/forrasok', 'forrasgyujtemeny', 'Forrásgyűjtemény', 'Képi és szöveges források elemzéssel.'],
+    [geo ? '/foldtortenet' : '/foldgomb', 'foldgomb', 'Földgömb', geo ? 'Földtörténet és térképek a földgömbön.' : 'Történelmi térképek a földgömbön.'],
+    ['/tanulas', 'tanulok', 'Cornell-jegyzetek', 'Válassz leckét, és nyisd meg a Cornell-jegyzetét.', 'cornell'],
+    ['/tanulas', 'tanari', 'Gondolattérképek', 'Válassz leckét: a gondolattérkép a lecke fülén nyílik.', 'terkep'],
+    ['/tanulas', 'gyakorlok', 'Tanulókártyák', 'Fogalomkártyák leckénként, önellenőrzéshez.', 'fogalmak'],
+  ];
+  if (geo) cards.push(['/modellek', 'foldrajz', 'Labor', 'Modellek, terepasztal, animációk.']);
+
+  return (
+    <div className="kt-page">
+      <div className="kt-title"><MenuIcon name="tanulok" size={40} /><h1>Tanulok</h1></div>
+      <SubjectSwitcher><div className="kt-search"><Kereso compact /></div></SubjectSwitcher>
+
+      <div key={subj} className="kt-fade">
+        <ContinueLearningCard last={last} progress={lastProgress} startTo={`/temakor/${topics[0]?.key || 'T01'}`} />
+
+        <h2 className="kt-section-t">Tananyagok</h2>
+        <div className="kt-lgrid">
+          <LearningCard featured to="/tanulas" icon="leckek" title={geo ? 'Leckék témakörönként' : 'Leckék időrendben'}
+            desc={geo ? 'A 9–11. évfolyam tankönyveinek leckéi a tankönyv sorrendjében.' : 'A tananyag fejezetei idővonalon, egyetemes és magyar sávban.'} />
+          {cards.map(([to, ic, t, d, ful]) => (
+            <span key={t} className="kt-lcard-wrap" onClickCapture={ful ? toLessons(ful) : undefined}>
+              <LearningCard to={to} icon={ic} title={t} desc={d} />
+            </span>
+          ))}
+        </div>
+
+        <h2 className="kt-section-t" style={{ marginTop: 34 }}>Témakörök</h2>
+        <div className="kt-tgrid">
+          {topics.map((t) => <TopicCard key={t.key} topic={t} to={`/temakor/${t.key}`} progress={topicProgress(t)} />)}
+        </div>
+      </div>
+      {isTeacher && <p className="small muted mt">Tanárként minden funkciót látsz; a diákok az osztályuknak bekapcsolt részeket látják. A haladás a diákok saját adataiból számolódik.</p>}
+    </div>
+  );
+}

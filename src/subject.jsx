@@ -1,6 +1,7 @@
 // Közös tantárgyváltó: a történelem és a földrajz mindenhol külön jelenik meg.
 // A választás a böngészőben megmarad, és minden oldal ugyanazt használja.
 import { useEffect, useState } from 'react';
+import { MenuIcon } from './ui/kit.jsx';
 
 const KEY = 'kortar-tantargy';
 export const SUBJ_TABS = [['tortenelem', '📜 Történelem'], ['foldrajz', '🌍 Földrajz']];
@@ -53,7 +54,7 @@ export function SubjectTabs({ counts, className = '' }) {
     <div className={`subj-tabs ${className}`} role="tablist">
       {SUBJ_TABS.filter(([k]) => ok.includes(k)).map(([k, t]) => (
         <button key={k} type="button" role="tab" aria-selected={s === k} className={`subj-tab${s === k ? ' on' : ''} st-${k}`} onClick={() => setSubject(k)}>
-          {t}{counts && counts[k] != null ? <span className="small muted"> ({counts[k]})</span> : null}
+          <MenuIcon name={k} size={20} className="subj-ic" />{t.slice(3)}{counts && counts[k] != null ? <span className="small muted"> ({counts[k]})</span> : null}
         </button>
       ))}
     </div>
@@ -69,7 +70,7 @@ export function SubjectSwitch() {
     <div className="subj-switch" role="group" aria-label="Tantárgy">
       {SUBJ_TABS.map(([k, t]) => (
         <button key={k} type="button" className={s === k ? 'on' : ''} title={t.slice(3)} onClick={() => setSubject(k)}>
-          <span>{t.slice(0, 2)}</span><span className="ss-l">{t.slice(3)}</span>
+          <MenuIcon name={k} size={20} /><span className="ss-l">{t.slice(3)}</span>
         </button>
       ))}
     </div>

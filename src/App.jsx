@@ -3,7 +3,9 @@ import ClassPicker from './ClassPicker.jsx';
 import { ZoomHost } from './PageZoom.jsx';
 import { isPreview, previewInfo, startPreview, stopPreview } from './preview.js';
 import Hub, { FEATURES, DOORS, useVisibleFeatures } from './pages/Hub.jsx';
-import { createContext, lazy, Suspense, useContext, useEffect, useState } from 'react';
+import { createContext, lazy, Suspense, useContext, useEffect, useRef, useState } from 'react';
+import { MenuIcon, ThemeSwitcher, useSlidingIndicator } from './ui/kit.jsx';
+import { useChatUnread } from './ChatBell.jsx';
 import InstallButton from './Install.jsx';
 import { SubjectSwitch, setAllowed, useAllowed, useSubject } from './subject.jsx';
 import { NavLink, Navigate, Route, Routes, Link, useLocation } from 'react-router-dom';
@@ -64,6 +66,11 @@ const StudyHome = lazy(() => import('./pages/Study.jsx').then((m) => ({ default:
 const StudyChapter = lazy(() => import('./pages/Study.jsx').then((m) => ({ default: m.StudyChapter })));
 const Ladder = lazy(() => import('./pages/Ladder.jsx'));
 const Oral = lazy(() => import('./pages/Oral.jsx'));
+const Learn = lazy(() => import('./pages/Learn.jsx'));
+const TopicPage = lazy(() => import('./pages/Topics.jsx').then((m) => ({ default: m.TopicPage })));
+const SubtopicPage = lazy(() => import('./pages/Topics.jsx').then((m) => ({ default: m.SubtopicPage })));
+const MyProgress = lazy(() => import('./pages/MyProgress.jsx'));
+const ScoreCalc = lazy(() => import('./pages/ScoreCalc.jsx'));
 const ArenaGame = lazy(() => import('./pages/Arena.jsx').then((m) => ({ default: m.ArenaGame })));
 
 // ---------- Bejelentkezési állapot ----------
@@ -127,77 +134,96 @@ function AuthProvider({ children }) {
 
 // ---------- Elrendezés ----------
 
-function useTheme() {
-  const [dark, setDark] = useState(() => {
-    try { return localStorage.getItem('kortar-theme') === 'dark'; } catch { return false; }
-  });
+// Profil és további beállítások (lenyíló menü; mobilon alulról felnyíló lap)
+function ProfileMenu({ onClose, sheet }) {
+  const { isTeacher, student, logoutStudent, preview } = useAuth();
+  const ref = useRef(null);
   useEffect(() => {
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    try { localStorage.setItem('kortar-theme', dark ? 'dark' : 'light'); } catch { /* nincs tárhely */ }
-  }, [dark]);
-  return [dark, setDark];
+    const away = (e) => { if (ref.current && !ref.current.contains(e.target) && !e.target.closest?.('.ah-profile-btn')) onClose(); };
+    const esc = (e) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('pointerdown', away); document.addEventListener('keydown', esc);
+    ref.current?.querySelector('a,button')?.focus();
+    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc); };
+  }, []);
+  return (
+    <div ref={ref} className={`ah-menu${sheet ? ' sheet' : ''}`} role="menu" aria-label="Profil és beállítások">
+      <div className="ah-menu-head">
+        <MenuIcon name="profil" size={28} />
+        <div>
+          <b>{student ? student.nickname : isTeacher ? 'Tanár' : ''}</b>
+          {student?.className && <span>{student.className}</span>}
+          {preview && <span>Diáknézet · {preview.className}</span>}
+        </div>
+      </div>
+      {student && !isTeacher && <div className="ah-menu-row"><HeroBadge /></div>}
+      <div className="ah-menu-row"><span className="small muted">Tantárgy</span><SubjectSwitch /></div>
+      <Link role="menuitem" to="/haladasom" onClick={onClose}><MenuIcon name="haladas" />Haladásom</Link>
+      <Link role="menuitem" to="/pontszamito" onClick={onClose}><MenuIcon name="szamologep" />Érettségi pontszámító</Link>
+      <Link role="menuitem" to="/uzenofal" onClick={onClose}><MenuIcon name="uzenofal" />Üzenőfal</Link>
+      {isTeacher && <Link role="menuitem" to="/tanar/osztalyok" onClick={onClose}><MenuIcon name="iskola" />Osztályok</Link>}
+      {isTeacher && <Link role="menuitem" to="/tanar" onClick={onClose}><MenuIcon name="beallitasok" />Tanári beállítások</Link>}
+      <Link role="menuitem" to="/visszajelzes" onClick={onClose}><MenuIcon name="uzenofal" />{isTeacher ? 'Visszajelzések' : 'Értékelés, javaslat'}</Link>
+      <InstallButton className="ah-menu-install" />
+      {student && !isTeacher && <button role="menuitem" type="button" className="ah-menu-out" onClick={() => { onClose(); logoutStudent(); }}>Kilépés</button>}
+    </div>
+  );
 }
 
+// a felső navigáció főmenüpontjai
+const MAIN = [['/', 'kezdolap', 'Kezdőlap'], ['/tanulok', 'tanulok', 'Tanulok'], ['/gyakorlok', 'gyakorlok', 'Gyakorlok'], ['/jatek', 'jatek', 'Játék']];
+
 function Header() {
-  const [open, setOpen] = useState(false);
-  const [dark, setDark] = useTheme();
-  const { isTeacher, student, logoutStudent } = useAuth();
+  const { isTeacher, student, realTeacher, preview } = useAuth();
   const inside = isTeacher || student;
   const loc = useLocation();
   const has = useFeatures();
-  useEffect(() => { setOpen(false); }, [loc.pathname]);
   // az osztálynak engedélyezett tantárgyak (a tanár a „Tanári felület → Osztályok” részben állítja be)
   const allowKey = isTeacher || !student ? 'tortenelem,foldrajz' : ['tortenelem', 'foldrajz'].filter((k) => !has(`nincs_${k}`)).join(',');
   useEffect(() => { setAllowed(allowKey.split(',')); }, [allowKey]);
-  const feats = useVisibleFeatures();
   const [pv, setPv] = useState(false);
+  const [menu, setMenu] = useState(false);
+  useEffect(() => { setMenu(false); }, [loc.pathname]);
+  const unread = useChatUnread();
+  const items = [...MAIN, isTeacher && !preview ? ['/tanar/eredmenyek', 'haladas', 'Eredmények'] : ['/haladasom', 'haladas', 'Haladásom']];
+  const activeOf = (to) => (to === '/' ? loc.pathname === '/' : (loc.pathname === to || loc.pathname.startsWith(`${to}/`) || doorOf(loc.pathname) === to));
+  const [navRef, bar] = useSlidingIndicator([loc.pathname, inside]);
 
   return (
-    <header className="topbar">
-      <div className="topbar-inner">
-        <Link to="/" className="brand">
-          <img src="./logo-128.png" alt="" width="34" height="34" />
+    <header className="app-header">
+      <div className="ah-inner">
+        <Link to="/" className="ah-brand" aria-label="KorTér – kezdőlap">
+          <img src="./logo-128.png" alt="" width="36" height="36" />
           <span>KorTér</span>
         </Link>
         {inside && (
-          <nav className={open ? 'nav open' : 'nav'}>
-            <div className="nav-row nav-doors">
-              {DOORS.map(([to, ic, label]) => (
-                <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `door-${to.replace('/', '') || 'home'}${isActive || (to !== '/' && doorOf(loc.pathname) === to) ? ' active' : ''}`}>{ic} {label}</NavLink>
-              ))}
-              {isTeacher && <NavLink to="/tanar/eredmenyek" className="nav-teacher" title="Diákok eredményei">📊<span className="nt-l"> Eredmények</span></NavLink>}
-              {isTeacher && <NavLink to="/tanar/osztalyok" className="nav-teacher" title="Osztályok és láthatóság">🏫<span className="nt-l"> Osztályok</span></NavLink>}
-            </div>
-            {open && (
-              <div className="nav-all">
-                {[['tanulok', '📚 Tanulok'], ['gyakorlok', '✍️ Gyakorlok'], ['jatek', '🎮 Játék']].map(([d, h]) => (
-                  <div key={d}><b>{h}</b>{feats.filter((f) => f[0] === d).map(([, to, ic, label]) => <NavLink key={to} to={to}>{ic} {label}</NavLink>)}</div>
-                ))}
-              </div>
-            )}
-            <InstallButton className="nav-logout nav-install" />
-            {student && !isTeacher && (
-              <button className="nav-logout" onClick={logoutStudent}>Kilépés ({student.nickname})</button>
-            )}
+          <nav className="ah-nav" aria-label="Fő menü" ref={navRef}>
+            {items.map(([to, ic, label]) => (
+              <NavLink key={to} to={to} end={to === '/'} className={activeOf(to) ? 'active' : ''} aria-current={activeOf(to) ? 'page' : undefined}>
+                <MenuIcon name={ic} />{label}
+              </NavLink>
+            ))}
+            {bar && <i className="ah-bar" style={{ transform: `translateX(${bar.left}px)`, width: bar.width }} aria-hidden />}
           </nav>
         )}
-        <div className="topbar-actions">
-          {inside && <SubjectSwitch />}
-          <InstallButton className="btn btn-sm install-top" />
-          <button className="icon-btn" onClick={() => setDark(!dark)} title="Világos / sötét mód" aria-label="Világos / sötét mód">
-            {dark ? '☀' : '☾'}
-          </button>
-          {isTeacher && <Link to="/tanar" className="btn btn-primary btn-sm">Tanári felület</Link>}
-          {isTeacher && <button className="btn btn-sm pv-btn" onClick={() => setPv(true)} title="Nézd meg, hogyan látják a diákok">👁️<span className="nt-l"> Diáknézet</span></button>}
-          {pv && <PreviewPicker onClose={() => setPv(false)} />}
-          {student && !isTeacher && <HeroBadge />}
-          {student && !isTeacher && (
-            <span className="student-chip" title={student.className}>
-              👤 {student.nickname}
-              <button className="btn btn-sm btn-ghost" onClick={logoutStudent}>Kilépés</button>
-            </span>
+        <div className="ah-actions">
+          {inside && unread >= 0 && (
+            <Link to="/uzenofal" className="kt-iconbtn ah-hide-s" title="Üzenőfal" aria-label={`Üzenőfal${unread > 0 ? `, ${unread} olvasatlan` : ''}`}>
+              <MenuIcon name="uzenofal" />{unread > 0 && <i className="ah-badge">{unread > 99 ? '99+' : unread}</i>}
+            </Link>
           )}
-          {inside && <button className="icon-btn menu-btn" onClick={() => setOpen(!open)} aria-label="Menü">☰</button>}
+          {inside && <Link to="/pontszamito" className="kt-iconbtn ah-hide-s" title="Érettségi pontszámító" aria-label="Érettségi pontszámító"><MenuIcon name="szamologep" /></Link>}
+          <ThemeSwitcher />
+          {realTeacher && !preview && <Link to="/tanar" className="ah-pill ah-hide-s" title="Tanári felület"><MenuIcon name="tanari" size={22} /><span>Tanári felület</span></Link>}
+          {realTeacher && !preview && <button type="button" className="kt-iconbtn ah-hide-s" onClick={() => setPv(true)} title="Diáknézet – így látják a diákok" aria-label="Diáknézet"><MenuIcon name="diaknezet" /></button>}
+          {pv && <PreviewPicker onClose={() => setPv(false)} />}
+          {inside && (
+            <div className="ah-profile">
+              <button type="button" className="kt-iconbtn ah-profile-btn" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(!menu)} title="Profil és beállítások" aria-label="Profil és beállítások">
+                <MenuIcon name="profil" />
+              </button>
+              {menu && <ProfileMenu onClose={() => setMenu(false)} />}
+            </div>
+          )}
         </div>
       </div>
     </header>
@@ -241,23 +267,32 @@ function PreviewBar() {
 function doorOf(path) {
   const f = FEATURES.find(([, to]) => to !== '/' && (path === to || path.startsWith(`${to}/`)));
   if (f) return `/${f[0]}`;
-  if (/^\/(tananyagok|tanulas|foldtortenet|terepasztal|animaciok)/.test(path)) return '/tanulok';
+  if (/^\/(tananyagok|tanulas|temakor|foldtortenet|terepasztal|animaciok)/.test(path)) return '/tanulok';
   if (/^\/(szobeli|erettsegi)/.test(path)) return '/gyakorlok';
   return '';
 }
 
-// telefonon alul, nagy ikonokkal a négy főajtó
+// MobileNavigation: telefonon alul a főmenü (Kezdőlap · Tanulok · Gyakorlok · Játék · Profil)
 function BottomBar() {
   const { isTeacher, student } = useAuth();
   const loc = useLocation();
+  const [menu, setMenu] = useState(false);
+  useEffect(() => { setMenu(false); }, [loc.pathname]);
   if (!(isTeacher || student)) return null;
   return (
-    <nav className="bottombar" aria-label="Fő menü">
-      {DOORS.map(([to, ic, label]) => (
-        <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive || (to !== '/' && doorOf(loc.pathname) === to) ? 'active' : '')}>
-          <span>{ic}</span><b>{label}</b>
-        </NavLink>
-      ))}
+    <nav className="mobile-nav" aria-label="Fő menü">
+      {MAIN.map(([to, ic, label]) => {
+        const on = to === '/' ? loc.pathname === '/' : (loc.pathname.startsWith(to) || doorOf(loc.pathname) === to);
+        return (
+          <NavLink key={to} to={to} end={to === '/'} className={on ? 'active' : ''} aria-current={on ? 'page' : undefined}>
+            <MenuIcon name={ic} size={24} /><b>{label}</b>
+          </NavLink>
+        );
+      })}
+      <button type="button" className={`ah-profile-btn${menu ? ' active' : ''}`} aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
+        <MenuIcon name="profil" size={24} /><b>Profil</b>
+      </button>
+      {menu && <ProfileMenu sheet onClose={() => setMenu(false)} />}
     </nav>
   );
 }
@@ -330,7 +365,7 @@ function AppRoutes() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/tananyagok" element={<Materials />} />
-      <Route path="/tanulok" element={<Hub door="tanulok" />} />
+      <Route path="/tanulok" element={<Learn />} />
       <Route path="/gyakorlok" element={<Hub door="gyakorlok" />} />
       <Route path="/jatek" element={<Hub door="jatek" />} />
       <Route path="/tananyagok/:id" element={<MaterialDetail />} />
@@ -359,6 +394,10 @@ function AppRoutes() {
       <Route path="/forrasok/:id" element={<SourceView />} />
       <Route path="/tanar/forras/:id" element={<SourceEditor />} />
       <Route path="/tanulas" element={<StudyHome />} />
+      <Route path="/temakor/:key" element={<TopicPage />} />
+      <Route path="/temakor/:key/:sub" element={<SubtopicPage />} />
+      <Route path="/haladasom" element={<MyProgress />} />
+      <Route path="/pontszamito" element={<ScoreCalc />} />
       <Route path="/tanulas/:mid/:idx" element={<StudyChapter />} />
       <Route path="/toronyostrom" element={<Ladder />} />
       <Route path="/aranyletra" element={<Navigate to="/toronyostrom" replace />} />
