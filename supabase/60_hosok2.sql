@@ -6,3 +6,4 @@
 -- hero2_set(p_token, p_look) – megjelenés és felszerelés mentése ellenőrzéssel; hero2_buy(p_token, p_item) – vásárlás ösvényszinttől
 -- A meglévő hősök: mode = 'sajat' (a híres személy a mentor), a régi rajzolt ruhák ára visszajárt,
 -- az inaktivitáshoz kötött mentor-képességek (allam, nandor, munkacs, nilus) aranyos/tapasztalati képességre cserélve.
+-- kidont_jutalom: hero_earn új 'kidont' tevékenység (4 egység), modell+probléma kulcsonként egyszer; mindig az Idővándort fejleszti

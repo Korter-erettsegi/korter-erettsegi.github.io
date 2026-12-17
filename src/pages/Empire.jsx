@@ -167,6 +167,7 @@ function StudentEmpire() {
         <div className="emp-head-main">
           <p className="emp-kicker">{role.icon} {role.titles[emp.era - 1]} · {era.name}</p>
           <h1>{emp.name}</h1>
+          <Link to="/ki-dont" className="btn btn-sm emp-quest">⚖️ Birodalmi küldetés: Ki dönt a birodalomban?</Link>
           <div className="emp-stats">
             <span title="Arany">🪙 <b>{emp.coins}</b></span>
             <span title="Népesség">👥 <b>{emp.pop}</b></span>
