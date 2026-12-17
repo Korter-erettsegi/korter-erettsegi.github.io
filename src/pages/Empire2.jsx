@@ -1,6 +1,6 @@
 // Birodalom 2 – közös, izometrikus világ, amelyet a valódi ismeretek alkalmazása fejleszt.
 // Négy önálló világ: fiktív európai folyóparti város (5 korszak), maja városállam, inka hegyvidéki település, azték tavi város.
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Component, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { srpc } from '../ai.js';
 import { useAuth } from '../App.jsx';
@@ -83,7 +83,7 @@ function World() {
           <p>A település a tanult ismeretek alkalmazásával fejlődik: minden új épülettípushoz egy kérdésre kell helyesen válaszolnod, a <b>Tudáspróba</b> pedig építőanyagot és tudást hoz. Nincs pusztulás és nincs büntetés – a hibás döntést magyarázat és újratervezés követi.</p>
           <button className="btn btn-primary" onClick={() => { dirty.current = true; setSt(freshState(world)); }}>Megalapítom</button>
         </section>
-      ) : <Game st={st} update={update} hero={hero} saved={saved} />}
+      ) : <Boundary key={st.world}><Game st={st} update={update} hero={hero} saved={saved} /></Boundary>}
     </div>
   );
 }
@@ -172,7 +172,7 @@ function Game({ st, update, hero, saved }) {
       }
       const night = dayMode === 'est' ? 0.32 : dayMode === 'auto' && !still ? Math.max(0, Math.sin(t / 30000) * 0.32) : 0;
       const b = tool && tool !== 'ut' ? catalog[tool] : null;
-      const pv = b && cur ? { img: b.img, ok: canPlace(st, cur[0], cur[1], b).ok } : null;
+      const pv = b && cur && at(st.cells, st.N, cur[0], cur[1]) ? { img: b.img, ok: canPlace(st, cur[0], cur[1], b).ok } : null;
       draw(ctx, view, st, { t: still ? 0 : t, hover: cur, preview: pv, catalog, living: people.current, night, anim: anim.current });
       if (!still) raf = requestAnimationFrame(tick);
     };
@@ -203,6 +203,7 @@ function Game({ st, update, hero, saved }) {
       return;
     }
     const b = catalog[tool];
+    if (!b) { setTool(null); return; }
     const chk = canPlace(st, x, y, b);
     if (!chk.ok) { toast(chk.why, 'bad'); return; }
     const need = b.cost;
@@ -421,6 +422,24 @@ function Game({ st, update, hero, saved }) {
       {quiz && <Quiz quiz={quiz} onClose={() => setQuiz(null)} />}
     </div>
   );
+}
+
+// hiba esetén ne legyen üres a képernyő: üzenet és újratöltés, a mentett állapot megmarad
+class Boundary extends Component {
+  constructor(p) { super(p); this.state = { err: null }; }
+  static getDerivedStateFromError(err) { return { err }; }
+  componentDidCatch(err) { try { window.Sentry?.captureException?.(err); } catch { /* nincs */ } console.error(err); }
+  render() {
+    if (!this.state.err) return this.props.children;
+    return (
+      <div className="panel e2-start" role="alert">
+        <h2 className="h3">Hiba történt a térkép rajzolásakor</h2>
+        <p>A birodalmad el van mentve, nem veszett el semmi. Kattints az újratöltésre.</p>
+        <p className="muted small">{String(this.state.err?.message || this.state.err)}</p>
+        <button className="btn btn-primary" onClick={() => this.setState({ err: null })}>Újratöltés</button>
+      </div>
+    );
+  }
 }
 
 function Quiz({ quiz, onClose }) {
