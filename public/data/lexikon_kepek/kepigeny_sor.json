@@ -1,6 +1,6 @@
 {
   "schema": "korter-visual-production-queue-v2",
-  "pending": 3290,
+  "pending": 3225,
   "batchCount": 511,
   "records": [
     {
@@ -17368,18 +17368,6 @@
       "note": null
     },
     {
-      "sourceId": "f97",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "emelt",
-      "topicOrSectionId": "geo_kozmosz",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: sarki fény. Témakör: 2. Tájékozódás a kozmikus térben és az időben. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f126",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -18112,18 +18100,6 @@
       "note": null
     },
     {
-      "sourceId": "f191",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_geoszfera",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: alábukás. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f192",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -18280,18 +18256,6 @@
       "note": null
     },
     {
-      "sourceId": "f185",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_geoszfera",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: óceánközépi hátság. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f212",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -18436,18 +18400,6 @@
       "note": null
     },
     {
-      "sourceId": "f213",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "emelt",
-      "topicOrSectionId": "geo_geoszfera",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: pajzsvulkán. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f211",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -18580,18 +18532,6 @@
       "note": null
     },
     {
-      "sourceId": "f234",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_geoszfera",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: gyűrődés. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f232",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -18708,18 +18648,6 @@
       "mode": "tanulas",
       "preferredMethod": "célzott_illatraszter_vagy_diagram",
       "prompt": "Szemléltesd a lexikai tételt: törésvonal. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f239",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_geoszfera",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: vetődés. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
       "status": "készítendő",
       "note": null
     },
@@ -20260,18 +20188,6 @@
       "note": null
     },
     {
-      "sourceId": "f371",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "emelt",
-      "topicOrSectionId": "geo_geoszfera",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: tornádó. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f370",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -20316,30 +20232,6 @@
       "mode": "tanulas",
       "preferredMethod": "célzott_illatraszter_vagy_diagram",
       "prompt": "Szemléltesd a lexikai tételt: dér. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f387",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_geoszfera",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: eső. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f385",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_geoszfera",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: felhő. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
       "status": "készítendő",
       "note": null
     },
@@ -20404,18 +20296,6 @@
       "note": null
     },
     {
-      "sourceId": "f389",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_geoszfera",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: jégeső. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f383",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -20436,18 +20316,6 @@
       "mode": "tanulas",
       "preferredMethod": "célzott_illatraszter_vagy_diagram",
       "prompt": "Szemléltesd a lexikai tételt: kicsapódási (kondenzációs) mag. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f386",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_geoszfera",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: köd. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
       "status": "készítendő",
       "note": null
     },
@@ -21292,18 +21160,6 @@
       "note": null
     },
     {
-      "sourceId": "f468",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_geoszfera",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: jégvájta tó. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f466",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -21324,18 +21180,6 @@
       "mode": "tanulas",
       "preferredMethod": "célzott_illatraszter_vagy_diagram",
       "prompt": "Szemléltesd a lexikai tételt: kiszáradás. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f473",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_geoszfera",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: krátertó. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
       "status": "készítendő",
       "note": null
     },
@@ -21400,18 +21244,6 @@
       "note": null
     },
     {
-      "sourceId": "f475",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_geoszfera",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: mesterséges tó. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f464",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -21420,18 +21252,6 @@
       "mode": "tanulas",
       "preferredMethod": "célzott_illatraszter_vagy_diagram",
       "prompt": "Szemléltesd a lexikai tételt: mocsár. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f469",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_geoszfera",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: morotvató. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
       "status": "készítendő",
       "note": null
     },
@@ -21456,18 +21276,6 @@
       "mode": "tanulas",
       "preferredMethod": "célzott_illatraszter_vagy_diagram",
       "prompt": "Szemléltesd a lexikai tételt: szélvájta tó. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f472",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_geoszfera",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: tektonikus eredetű tó. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
       "status": "készítendő",
       "note": null
     },
@@ -21592,18 +21400,6 @@
       "note": null
     },
     {
-      "sourceId": "f492",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "emelt",
-      "topicOrSectionId": "geo_geoszfera",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: kalderató. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f491",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -21612,18 +21408,6 @@
       "mode": "tanulas",
       "preferredMethod": "célzott_illatraszter_vagy_diagram",
       "prompt": "Szemléltesd a lexikai tételt: poljetó. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f490",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "emelt",
-      "topicOrSectionId": "geo_geoszfera",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: tengerszem. Témakör: 3. A geoszférák földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
       "status": "készítendő",
       "note": null
     },
@@ -23236,18 +23020,6 @@
       "note": null
     },
     {
-      "sourceId": "f552",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: magashegység. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f555",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -23536,18 +23308,6 @@
       "note": null
     },
     {
-      "sourceId": "f606",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: fjord. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f595",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -23680,30 +23440,6 @@
       "note": null
     },
     {
-      "sourceId": "f610",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: karrmező. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f614",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: karsztforrás. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f575",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -23736,18 +23472,6 @@
       "mode": "tanulas",
       "preferredMethod": "célzott_illatraszter_vagy_diagram",
       "prompt": "Szemléltesd a lexikai tételt: morénasánc. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f585",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: oldalazó szakaszjelleg. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
       "status": "készítendő",
       "note": null
     },
@@ -23848,30 +23572,6 @@
       "note": null
     },
     {
-      "sourceId": "f600",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: U alakú völgy (teknővölgy). Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f592",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: V alakú völgy. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f602",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -23944,18 +23644,6 @@
       "note": null
     },
     {
-      "sourceId": "f630",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "emelt",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: abráziós kapu. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f628",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -23964,30 +23652,6 @@
       "mode": "tanulas",
       "preferredMethod": "célzott_illatraszter_vagy_diagram",
       "prompt": "Szemléltesd a lexikai tételt: abráziós terasz. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f629",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "emelt",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: abráziós torony. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f617",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "emelt",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: barkán. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
       "status": "készítendő",
       "note": null
     },
@@ -24016,18 +23680,6 @@
       "note": null
     },
     {
-      "sourceId": "f631",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "emelt",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: folyóterasz. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f643",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -24040,18 +23692,6 @@
       "note": null
     },
     {
-      "sourceId": "f620",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "emelt",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: gombaszikla (kőgomba). Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f626",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -24060,30 +23700,6 @@
       "mode": "tanulas",
       "preferredMethod": "célzott_illatraszter_vagy_diagram",
       "prompt": "Szemléltesd a lexikai tételt: hullámmarás. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f633",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "emelt",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: kanyon. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f634",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "emelt",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: kárfülke. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
       "status": "készítendő",
       "note": null
     },
@@ -24808,18 +24424,6 @@
       "note": null
     },
     {
-      "sourceId": "f731",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: füves puszta (füves mezőség). Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f733",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -24876,30 +24480,6 @@
       "mode": "tanulas",
       "preferredMethod": "célzott_illatraszter_vagy_diagram",
       "prompt": "Szemléltesd a lexikai tételt: keménylombú erdő. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f729",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: lombhullató erdő. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f719",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: mediterrán gazdálkodás. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
       "status": "készítendő",
       "note": null
     },
@@ -25000,54 +24580,6 @@
       "note": null
     },
     {
-      "sourceId": "f691",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: nedves szavanna. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f706",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: nomád pásztorkodás (vándorló állattenyésztés). Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f700",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: oázis. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f704",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: oázisgazdálkodás. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f738",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -25092,18 +24624,6 @@
       "mode": "tanulas",
       "preferredMethod": "célzott_illatraszter_vagy_diagram",
       "prompt": "Szemléltesd a lexikai tételt: száraz kontinentális éghajlat. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f692",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: száraz szavanna. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
       "status": "készítendő",
       "note": null
     },
@@ -25156,18 +24676,6 @@
       "note": null
     },
     {
-      "sourceId": "f697",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: trópusi esőerdő. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f739",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -25192,18 +24700,6 @@
       "note": null
     },
     {
-      "sourceId": "f709",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: túllegeltetés. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f720",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -25212,18 +24708,6 @@
       "mode": "tanulas",
       "preferredMethod": "célzott_illatraszter_vagy_diagram",
       "prompt": "Szemléltesd a lexikai tételt: valódi mérsékelt öv. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f732",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: vegyes gazdálkodás. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
       "status": "készítendő",
       "note": null
     },
@@ -25300,18 +24784,6 @@
       "note": null
     },
     {
-      "sourceId": "f702",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: ültetvényes gazdálkodás. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f745",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -25360,30 +24832,6 @@
       "note": null
     },
     {
-      "sourceId": "f747",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "emelt",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: macchia. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f748",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "emelt",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: pampa. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f749",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -25392,30 +24840,6 @@
       "mode": "tanulas",
       "preferredMethod": "célzott_illatraszter_vagy_diagram",
       "prompt": "Szemléltesd a lexikai tételt: préri. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f750",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "emelt",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: sztyepp. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f751",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "emelt",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: tőzegmohaláp. Témakör: 4. A geoszférák kölcsönhatásai, a földrajzi övezetesség. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
       "status": "készítendő",
       "note": null
     },
@@ -26872,30 +26296,6 @@
       "note": null
     },
     {
-      "sourceId": "f884",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_nepesseg",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: belső munkahelyöv (city). Témakör: 5. Átalakuló települések, eltérő demográfiai problémák a 21. században. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f866",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_nepesseg",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: bokortanya. Témakör: 5. Átalakuló települések, eltérő demográfiai problémák a 21. században. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f864",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -26904,30 +26304,6 @@
       "mode": "tanulas",
       "preferredMethod": "célzott_illatraszter_vagy_diagram",
       "prompt": "Szemléltesd a lexikai tételt: csoportos település. Témakör: 5. Átalakuló települések, eltérő demográfiai problémák a 21. században. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f870",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_nepesseg",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: falu. Témakör: 5. Átalakuló települések, eltérő demográfiai problémák a 21. században. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f869",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_nepesseg",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: farm. Témakör: 5. Átalakuló települések, eltérő demográfiai problémák a 21. században. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
       "status": "készítendő",
       "note": null
     },
@@ -26944,18 +26320,6 @@
       "note": null
     },
     {
-      "sourceId": "f862",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_nepesseg",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: infrastruktúra. Témakör: 5. Átalakuló települések, eltérő demográfiai problémák a 21. században. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f883",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -26964,30 +26328,6 @@
       "mode": "tanulas",
       "preferredMethod": "célzott_illatraszter_vagy_diagram",
       "prompt": "Szemléltesd a lexikai tételt: központi szerepkör (központi funkció). Témakör: 5. Átalakuló települések, eltérő demográfiai problémák a 21. században. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f887",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_nepesseg",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: külső lakóhelyöv. Témakör: 5. Átalakuló települések, eltérő demográfiai problémák a 21. században. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f886",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_nepesseg",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: külső munkahelyöv. Témakör: 5. Átalakuló települések, eltérő demográfiai problémák a 21. században. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
       "status": "készítendő",
       "note": null
     },
@@ -27004,18 +26344,6 @@
       "note": null
     },
     {
-      "sourceId": "f867",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_nepesseg",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: sortanya. Témakör: 5. Átalakuló települések, eltérő demográfiai problémák a 21. században. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f873",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -27024,18 +26352,6 @@
       "mode": "tanulas",
       "preferredMethod": "célzott_illatraszter_vagy_diagram",
       "prompt": "Szemléltesd a lexikai tételt: szabályos alaprajzú falu. Témakör: 5. Átalakuló települések, eltérő demográfiai problémák a 21. században. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f871",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_nepesseg",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: szabálytalan alaprajzú falu (halmazfalu). Témakör: 5. Átalakuló települések, eltérő demográfiai problémák a 21. században. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
       "status": "készítendő",
       "note": null
     },
@@ -27060,18 +26376,6 @@
       "mode": "tanulas",
       "preferredMethod": "célzott_illatraszter_vagy_diagram",
       "prompt": "Szemléltesd a lexikai tételt: szórványtelepülés. Témakör: 5. Átalakuló települések, eltérő demográfiai problémák a 21. században. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f865",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_nepesseg",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: tanya. Témakör: 5. Átalakuló települések, eltérő demográfiai problémák a 21. században. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
       "status": "készítendő",
       "note": null
     },
@@ -27136,18 +26440,6 @@
       "note": null
     },
     {
-      "sourceId": "f882",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_nepesseg",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: városrehabilitáció. Témakör: 5. Átalakuló települések, eltérő demográfiai problémák a 21. században. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "f861",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -27156,30 +26448,6 @@
       "mode": "tanulas",
       "preferredMethod": "célzott_illatraszter_vagy_diagram",
       "prompt": "Szemléltesd a lexikai tételt: állandó település. Témakör: 5. Átalakuló települések, eltérő demográfiai problémák a 21. században. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f875",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_nepesseg",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: óriásváros (megapolisz). Témakör: 5. Átalakuló települések, eltérő demográfiai problémák a 21. században. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "f872",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "kozep",
-      "topicOrSectionId": "geo_nepesseg",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: útifalu. Témakör: 5. Átalakuló települések, eltérő demográfiai problémák a 21. században. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
       "status": "készítendő",
       "note": null
     },
@@ -36172,18 +35440,6 @@
       "note": null
     },
     {
-      "sourceId": "a571",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "alapozas",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: napenergia. Témakör: A földrajzi övezetesség alapjai. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
       "sourceId": "a564",
       "subject": "foldrajz",
       "category": "fogalom",
@@ -36192,18 +35448,6 @@
       "mode": "tanulas",
       "preferredMethod": "célzott_illatraszter_vagy_diagram",
       "prompt": "Szemléltesd a lexikai tételt: szélrendszer. Témakör: A földrajzi övezetesség alapjai. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "a570",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "alapozas",
-      "topicOrSectionId": "geo_ovezet",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: vízenergia. Témakör: A földrajzi övezetesség alapjai. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
       "status": "készítendő",
       "note": null
     },
@@ -37020,18 +36264,6 @@
       "mode": "tanulas",
       "preferredMethod": "célzott_illatraszter_vagy_diagram",
       "prompt": "Szemléltesd a lexikai tételt: gazdasági ágazat. Témakör: Gazdasági alapismeretek. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "a574",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "alapozas",
-      "topicOrSectionId": "geo_gazdasag",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: kereskedelem. Témakör: Gazdasági alapismeretek. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
       "status": "készítendő",
       "note": null
     },
@@ -39444,18 +38676,6 @@
       "mode": "tanulas",
       "preferredMethod": "forrasolt_GIS_es_helyszinkep",
       "prompt": "Szemléltesd a lexikai tételt: Várna. Témakör: Észak- és Mediterrán-Európa földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
-      "status": "készítendő",
-      "note": null
-    },
-    {
-      "sourceId": "a674",
-      "subject": "foldrajz",
-      "category": "fogalom",
-      "level": "alapozas",
-      "topicOrSectionId": "geo_europa",
-      "mode": "tanulas",
-      "preferredMethod": "célzott_illatraszter_vagy_diagram",
-      "prompt": "Szemléltesd a lexikai tételt: vízerőmű. Témakör: Észak- és Mediterrán-Európa földrajza. Csak az eredeti lexikon értelmezésével egyező, tanári ellenőrzésre alkalmas ábrát vagy illusztrációt készíts. A helyszínhez valódi GIS-adat, a személyhez hiteles portré vagy egyértelműen generált illusztráció szükséges.",
       "status": "készítendő",
       "note": null
     },
@@ -44409,7 +43629,6 @@
         "f95",
         "f98",
         "f92",
-        "f97",
         "f135",
         "f136"
       ]
@@ -44472,7 +43691,6 @@
         "f172",
         "f169",
         "f166",
-        "f191",
         "f192"
       ]
     },
@@ -44506,11 +43724,9 @@
       "topicOrSectionId": "geo_geoszfera",
       "mode": "tanulas",
       "sourceIds": [
-        "f185",
         "f231",
         "f238",
         "f237",
-        "f234",
         "f232",
         "f229",
         "f230",
@@ -44531,7 +43747,6 @@
         "f233",
         "f246",
         "f241",
-        "f239",
         "f240",
         "f236",
         "f244",
@@ -44711,8 +43926,6 @@
         "f365",
         "f396",
         "f394",
-        "f387",
-        "f385",
         "f384",
         "f393",
         "f379"
@@ -44728,10 +43941,8 @@
       "sourceIds": [
         "f391",
         "f388",
-        "f389",
         "f383",
         "f382",
-        "f386",
         "f380",
         "f377",
         "f381",
@@ -44836,18 +44047,14 @@
       "topicOrSectionId": "geo_geoszfera",
       "mode": "tanulas",
       "sourceIds": [
-        "f468",
         "f466",
         "f478",
-        "f473",
         "f477",
         "f483",
         "f465",
         "f474",
         "f482",
-        "f475",
-        "f464",
-        "f469"
+        "f464"
       ]
     },
     {
@@ -44860,7 +44067,6 @@
       "sourceIds": [
         "f471",
         "f470",
-        "f472",
         "f462",
         "f479",
         "f487",
@@ -44962,7 +44168,6 @@
       "topicOrSectionId": "geo_geoszfera",
       "mode": "tanulas",
       "sourceIds": [
-        "f213",
         "f211",
         "f227",
         "f221",
@@ -45032,7 +44237,6 @@
         "f373",
         "f369",
         "f372",
-        "f371",
         "f370",
         "f374",
         "f398",
@@ -45073,9 +44277,7 @@
       "mode": "tanulas",
       "sourceIds": [
         "f493",
-        "f492",
         "f491",
-        "f490",
         "f535",
         "f533",
         "f539",
@@ -45289,7 +44491,6 @@
       "topicOrSectionId": "geo_ovezet",
       "mode": "tanulas",
       "sourceIds": [
-        "f552",
         "f555",
         "f541",
         "f547",
@@ -45314,7 +44515,6 @@
         "f609",
         "f586",
         "f601",
-        "f606",
         "f595",
         "f604",
         "f588",
@@ -45336,12 +44536,9 @@
         "f572",
         "f593",
         "f597",
-        "f610",
-        "f614",
         "f575",
         "f599",
         "f603",
-        "f585",
         "f576",
         "f577",
         "f583"
@@ -45360,8 +44557,6 @@
         "f578",
         "f574",
         "f605",
-        "f600",
-        "f592",
         "f602",
         "f590",
         "f573",
@@ -45429,7 +44624,6 @@
         "f708",
         "f686",
         "f696",
-        "f731",
         "f733",
         "f734",
         "f737"
@@ -45445,8 +44639,6 @@
       "sourceIds": [
         "f701",
         "f717",
-        "f729",
-        "f719",
         "f715",
         "f712",
         "f713",
@@ -45465,15 +44657,10 @@
       "topicOrSectionId": "geo_ovezet",
       "mode": "tanulas",
       "sourceIds": [
-        "f691",
-        "f706",
-        "f700",
-        "f704",
         "f738",
         "f741",
         "f690",
         "f726",
-        "f692",
         "f725",
         "f727",
         "f735"
@@ -45488,12 +44675,9 @@
       "mode": "tanulas",
       "sourceIds": [
         "f685",
-        "f697",
         "f739",
         "f693",
-        "f709",
         "f720",
-        "f732",
         "f684",
         "f689",
         "f703",
@@ -45510,7 +44694,6 @@
       "mode": "tanulas",
       "sourceIds": [
         "f682",
-        "f702",
         "f752",
         "f753",
         "f754",
@@ -45575,18 +44758,11 @@
       "topicOrSectionId": "geo_ovezet",
       "mode": "tanulas",
       "sourceIds": [
-        "f630",
         "f628",
-        "f629",
-        "f617",
         "f619",
         "f623",
-        "f631",
         "f643",
-        "f620",
-        "f626",
-        "f633",
-        "f634"
+        "f626"
       ]
     },
     {
@@ -45648,11 +44824,7 @@
         "f744",
         "f746",
         "f743",
-        "f747",
-        "f748",
-        "f749",
-        "f750",
-        "f751"
+        "f749"
       ]
     },
     {
@@ -45808,8 +44980,6 @@
         "f818",
         "f807",
         "f885",
-        "f884",
-        "f866",
         "f864"
       ]
     },
@@ -45821,17 +44991,10 @@
       "topicOrSectionId": "geo_nepesseg",
       "mode": "tanulas",
       "sourceIds": [
-        "f870",
-        "f869",
         "f860",
-        "f862",
         "f883",
-        "f887",
-        "f886",
         "f889",
-        "f867",
         "f873",
-        "f871",
         "f868"
       ]
     },
@@ -45844,16 +45007,12 @@
       "mode": "tanulas",
       "sourceIds": [
         "f863",
-        "f865",
         "f877",
         "f888",
         "f874",
         "f880",
         "f879",
-        "f882",
-        "f861",
-        "f875",
-        "f872"
+        "f861"
       ]
     },
     {
@@ -47360,9 +46519,7 @@
       "mode": "tanulas",
       "sourceIds": [
         "a568",
-        "a571",
         "a564",
-        "a570",
         "a566",
         "a565",
         "a563",
@@ -47488,7 +46645,6 @@
         "a577",
         "a573",
         "a572",
-        "a574",
         "a578",
         "a579",
         "a580",
@@ -47881,7 +47037,6 @@
         "a670",
         "a673",
         "a675",
-        "a674",
         "a672"
       ]
     }

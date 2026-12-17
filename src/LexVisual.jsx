@@ -8,9 +8,11 @@ const LEX_CAT = { 'fogalom': 'fogalom', 'személy': 'szemely', 'évszám': 'evsz
 export const catOf = (item) => LEX_CAT[item?.c] || item?.lexCat || item?.category || 'fogalom';
 
 function captionOf(e, cat) {
+  if (e.t === 'gis' && e.mk === 'city') return `Statikus referenciatérkép (Natural Earth 1:10m Admin 0/1 v4.1.0, 2019, generalizált): a település pontjelölés; a „Területi körvonal” a vármegye határa, nem a településé. Mai határok, a térhatás grafikai kiemelés, nem magassági modell.`;
   if (e.t === 'gis') return `Statikus referenciatérkép (Natural Earth 1:10m Admin 0/1 v4.1.0, 2019, generalizált)${e.ms ? ` – ${e.ms}` : ''}. Mai határok, nem történeti és nem jogi határállás; az arany a kiemelt hely vagy terület.`;
   if (e.t === 'tl') return `Idővonal a lexikon évszámából és eseményéből${e.us ? ' – nem méretarányos időmegjelölés' : ' – évekhez kötött skála'}. Szemléltető grafika, nem eseményjelenet.`;
   if (e.t === 'd') return 'Sematikus oktatási ábra – nem méretarányos, szakmai ellenőrzés alatt.';
+  if (e.gn && e.t === 'g') return `Generált, szemléltető illusztráció – nem helyszíni fotó. ${e.gn}`;
   if (e.m === 'emlekezet') return 'Szemléltető illusztráció – nem valódi áldozatfotó, nem korabeli dokumentum.';
   if (e.m === 'dokumentacio') return 'Generált szemléltetés – nem korabeli forrás vagy dokumentum.';
   if (cat === 'szemely') return 'Generált illusztráció, nem hiteles arckép.';
@@ -100,6 +102,7 @@ export function LexVisual({ item, hide = false, showMissing = true }) {
             : 'Egyedi illusztráció még készül – a tanuláshoz a lenti magyarázat a mérvadó.'}
         </p>
       )}
+      {src && <Extras e={e} item={item} />}
       {cat === 'topografia' && (p ? (
         <p className="lv-map small">
           📍 Mai referenciapont: <b>{p.presentName}</b> ({p.lat.toFixed(3)}, {p.lon.toFixed(3)}) – {p.scope}.{' '}
@@ -109,6 +112,29 @@ export function LexVisual({ item, hide = false, showMissing = true }) {
         </p>
       ) : e?.q ? <p className="lv-map small muted">🗺️ {e.t === 'gis' ? 'A fenti statikus térképkártya nem interaktív geometria; történeti kiterjedéshez hitelesített történelmi térkép kell.' : 'Térképi geometria (pont/vonal/terület) ehhez a tételhez még nincs – külön, forrásolt térképi adat készítendő.'}</p> : null)}
       {zoom && src && <Zoom src={src} alt={altOf(item, cat, e)} caption={captionOf(e, cat)} onClose={() => setZoom(false)} />}
+    </div>
+  );
+}
+
+// megőrzött magyarázó ábra, közös kiegészítő látvány és külön megnevezett példák (03-as csomag)
+function Extras({ e, item }) {
+  const [z, setZ] = useState(null);
+  const list = [
+    ...(e.cp ? [{ i: e.cp, title: 'Magyarázó ábra', cap: 'Feliratozott, sematikus ábra – a fény-árnyék vagy a rétegek pontos elkülönítéséhez.' }] : []),
+    ...(e.vc ? [{ i: e.vc, title: 'Kiegészítő látvány', cap: e.vcn || 'Közös látványillusztráció.' }] : []),
+    ...(e.vx || []).map((x) => ({ i: x.i, title: `Példa: ${x.title}`, cap: 'Generált, szemléltető példa.' })),
+  ];
+  if (!list.length) return null;
+  return (
+    <div className="lv-extras">
+      {list.map((x) => (
+        <figure key={x.i + x.title} className="lv-extra">
+          <button type="button" className="lv-imgbtn" onClick={() => setZ(x)} aria-label={`${x.title} nagyítása: ${item.t}`}>
+            <img src={`${LEX_IMG}${x.i}.webp`} alt={`${x.title}: ${item.t}`} loading="lazy" decoding="async" />
+          </button>
+          <figcaption><b>{x.title}</b></figcaption>
+        </figure>))}
+      {z && <Zoom src={`${LEX_IMG}${z.i}.webp`} alt={`${z.title}: ${item.t}`} caption={z.cap} onClose={() => setZ(null)} />}
     </div>
   );
 }

@@ -2,7 +2,7 @@
 .lv { margin: 6px 0 10px; }
 .lv-fig { margin: 0; display: grid; gap: 6px; max-width: 460px; }
 .lv-imgbtn { padding: 0; border: 1px solid #b08a4a; border-radius: 12px; overflow: hidden; background: #0f1a2e; cursor: zoom-in; display: block; width: 100%; }
-.lv-imgbtn img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.lv-imgbtn img { display: block; width: 100%; height: auto; max-height: 460px; object-fit: contain; background: #0f1a2e; }  /* nem vág, nem torzít: térkép és felirat teljes */
 .lv-imgbtn:focus-visible, .lv-thumb:focus-visible { outline: 3px solid #c9a05a; outline-offset: 2px; }
 .lv-fig figcaption { font-size: .78rem; color: var(--muted); line-height: 1.35; }
 .lv-badge { display: inline-block; padding: 0 7px; border-radius: 999px; border: 1px solid #b08a4a; color: #9a7633; font-size: .72rem; }
@@ -36,3 +36,8 @@ article.hl-card.open { grid-column: 1 / -1; }
 @media (max-width: 700px) { article.hl-card.open { grid-column: auto; } }
 .hl-card .lv-card { grid-template-columns: minmax(200px, 360px) 1fr; }
 @media (max-width: 760px) { .hl-card .lv-card { grid-template-columns: 1fr; } }
+
+.lv-extras { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; max-width: 460px; }
+.lv-extra { margin: 0; width: calc(33% - 6px); min-width: 120px; }
+.lv-extra img { max-height: 140px; }
+.lv-extra figcaption { font-size: .75rem; color: var(--muted); margin-top: 2px; }

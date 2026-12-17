@@ -1,31 +1,57 @@
 # A képes lexikon csomag kepjegyzek.json-jából karcsú, ID-alapú manifest a futó apphoz.
-# Használat: python3 tools/lexikon_kepek/build_manifest.py <kicsomagolt csomag mappája>
-# A kép csak akkor "kész", ha a fájl valóban létezik a public/assets/lexikon/ alatt.
-import json, os, sys
+# Használat: python3 tools/lexikon_kepek/build_manifest.py <a legfrissebb csomag mappája>
+# A fájlok helye: public/assets/lexikon/ (01–02), public/assets/lexikon/03/ (03 – elsőbbséget élvez, a régit nem írja felül).
+# A kép csak akkor "kész", ha a fájl valóban létezik.
+import json, os, sys, hashlib
 src = sys.argv[1]
+ROOT = 'public/assets/lexikon'
+LAYERS = ['03', '']            # elsőbbségi sorrend
 recs = json.load(open(os.path.join(src, 'kepjegyzek.json')))['records']
-pts = json.load(open(os.path.join(src, 'topografia_pontok.json')))['points']
-P = {p['sourceId']: p for p in pts}
 ST = {'individualis_illusztracio': 'k', 'azonos_tetel_kepujrahasznalat': 'r', 'egyedi_kep_hianyzik': 'm'}
-out, files, missing = {}, set(), []
+T = {'generated_illustration': 'g', 'gis_reference_map': 'gis', 'timeline_graphic': 'tl', 'educational_diagram': 'd'}
+md5 = lambda p: hashlib.md5(open(p, 'rb').read()).hexdigest()
+
+def resolve(path):
+    """csomagbeli relatív útvonal → kiszolgált név (kiterjesztés nélkül), vagy None"""
+    if not path: return None
+    f = os.path.basename(path)
+    if path.startswith('latvany/'): f = os.path.basename(path)
+    if path.startswith('abra_eredeti/'):
+        # megőrzött ábra: ha bájtra azonos a 01–02 fájllal, azt használjuk (nem tároljuk kétszer)
+        p = os.path.join(src, path)
+        if os.path.exists(os.path.join(ROOT, f)) and md5(p) == md5(os.path.join(ROOT, f)): return f[:-5]
+        return None
+    for L in LAYERS:
+        if os.path.exists(os.path.join(ROOT, L, f)): return (L + '/' if L else '') + f[:-5]
+    return None
+
+out, missing = {}, []
 for r in recs:
     e = {'s': ST[r['status']], 'v': r['visualType']}
     if r.get('image'):
-        f = os.path.basename(r['image'])
-        if os.path.exists(os.path.join('public/assets/lexikon', f)): e['i'] = f[:-5]; files.add(f)
+        i = resolve(r['image'])
+        if i: e['i'] = i
         else: e['s'] = 'm'; missing.append(r['sourceId'])
     if r.get('reusedSourceId'): e['ru'] = r['reusedSourceId']
-    T = {'generated_illustration': 'g', 'gis_reference_map': 'gis', 'timeline_graphic': 'tl', 'educational_diagram': 'd'}
     if r.get('imageType') and 'i' in e: e['t'] = T.get(r['imageType'], 'g')
     if r.get('scale') == 'unscaled': e['us'] = 1
     if r.get('mapScope'): e['ms'] = r['mapScope']
     if r.get('mapKind'): e['mk'] = r['mapKind']
+    if r.get('graphicNote') and 'i' in e: e['gn'] = r['graphicNote']
     if r['mode'] != 'tanulas': e['m'] = r['mode']
     if r.get('mapRequired'): e['q'] = 1
     mr = r.get('mapReference')
     if mr: e['p'] = {k: mr[k] for k in ('label', 'presentName', 'lat', 'lon', 'source', 'scope')}
     if r.get('verifiedPortraitRequired'): e['pr'] = 1
+    c = resolve(r.get('companionImage'))
+    if c: e['cp'] = c
+    vc = resolve(r.get('visualCompanion'))
+    if vc: e['vc'] = vc; e['vcn'] = r.get('visualCompanionNote')
+    if r.get('visualExamples'):
+        e['vx'] = [{'i': resolve(x['image']), 'title': x['title']} for x in r['visualExamples'] if resolve(x['image'])]
     out[r['sourceId']] = e
 json.dump({'schema': 'korter-lexikon-kepek-v1', 'records': out}, open('public/data/lexikon_kepek/kepek.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-print('rekord', len(out), 'képfájl', len(files), 'képes rekord', sum(1 for e in out.values() if 'i' in e), 'hiányzó fájl', missing,
-      'térkép-referencia', sum(1 for e in out.values() if 'p' in e), 'térkép kell', sum(1 for e in out.values() if 'q' in e))
+used = {e['i'] for e in out.values() if 'i' in e}
+print('rekord', len(out), 'használt képfájl', len(used), 'képes rekord', sum(1 for e in out.values() if 'i' in e),
+      'földrajz képes', sum(1 for r in recs if r['subject'] == 'foldrajz' and 'i' in out[r['sourceId']]), 'hiányzó fájl', missing,
+      'kísérő ábra', sum(1 for e in out.values() if 'cp' in e), 'kiegészítő', sum(1 for e in out.values() if 'vc' in e), 'példák', sum(len(e.get('vx', [])) for e in out.values()))
