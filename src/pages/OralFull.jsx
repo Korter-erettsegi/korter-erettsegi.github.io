@@ -125,7 +125,10 @@ export function FullBatch({ topics, subject, mats, onChange }) {
   // a „Szóbeli érettségi – …” mappa tételfájljai, amelyekből még nincs tétel
   const folder = subject === 'foldrajz' ? 'Szóbeli érettségi – Földrajz' : 'Szóbeli érettségi – Történelem';
   const linked = new Set(topics.map((t) => t.material_id).filter(Boolean));
-  const missing = (mats || []).filter((m) => m.folder === folder && m.subject === subject && !linked.has(m.id) && /t[ée]tel/i.test(m.title));
+  const haveN = new Set(mine.map((t) => t.idx));
+  // egy sorszámból csak egy tétel lesz (a duplán feltöltött fájl kimarad)
+  const missing = (mats || []).filter((m) => m.folder === folder && m.subject === subject && !linked.has(m.id) && /t[ée]tel/i.test(m.title))
+    .filter((m) => { const n = numOf(m.title); if (!n || haveN.has(n)) return false; haveN.add(n); return true; });
   const say = (s) => setLog((l) => [...l.slice(-40), s]);
 
   const importMissing = async () => {

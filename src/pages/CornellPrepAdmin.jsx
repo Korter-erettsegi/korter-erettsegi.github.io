@@ -11,6 +11,7 @@ import { reqsForText } from '../reqHighlight.js';
 // földrajz: a tankönyvi lecke + az OH emelt szintű földrajz érettségi gyűjtemény illő része.
 // Amit egyszer elkészített (v3), azt nem csinálja újra; megszakítás után folytatható.
 const V = 3;
+const numOf = (t) => Number(String(t).match(/(\d+)\s*\.?\s*tétel/i)?.[1] || String(t).match(/\d+/)?.[0] || 0);
 const sleep = (ms, stop) => new Promise((ok) => { const t0 = Date.now(); const iv = setInterval(() => { if (stop?.current || Date.now() - t0 >= ms) { clearInterval(iv); ok(); } }, 500); });
 // a szerver nyers hibaüzenetei érthetően
 const friendly = (m) => (/non-2xx|546|Failed to fetch|timeout|túlterhelt/i.test(m || '') ? 'Az MI most túlterhelt vagy lassú.' : /kerete|quota/i.test(m || '') ? 'Elfogyott az MI napi kerete – holnap folytasd.' : m);
@@ -37,8 +38,9 @@ export default function CornellPrepAdmin() {
       supabase.from('materials').select('id,title,subject,level,folder,status').eq('status', 'published'),
       supabase.from('material_digests').select('material_id,data'),
       supabase.from('material_chapters').select('material_id,idx,v:data->cornellV'),
-      supabase.from('oral_topics').select('id,idx,title,subject,v:data->full->cornellV,has:data->full->outline'),
+      supabase.from('oral_topics').select('id,idx,title,subject,material_id,v:data->full->cornellV,has:data->full->outline'),
     ]);
+    const { data: oralMats } = await supabase.from('materials').select('id,title,subject,folder').in('folder', ['Szóbeli érettségi – Történelem', 'Szóbeli érettségi – Földrajz']);
     const dmap = Object.fromEntries((digs || []).map((d) => [d.material_id, d.data]));
     const list = (mats || []).filter((m) => dmap[m.id] && !/^szóbeli/i.test(m.folder || '') && m.folder !== 'Illusztrált tanulólapok' && m.folder !== 'Archív').map((m) => ({ ...m, digest: dmap[m.id] }));
     // általános iskola (5–8.): fejezetenként egy lecke, a saját tankönyvéből
@@ -49,7 +51,18 @@ export default function CornellPrepAdmin() {
     const done = new Set((chs || []).filter((c) => Number(c.v) >= V).map((c) => `${c.material_id}:${c.idx}`));
     const gy = (mats || []).filter((m) => /^OH Foldrajz gyujtemeny \d\d/i.test(m.title)).map((m) => ({ id: m.id, n: m.title.match(/(\d\d)/)[1] }));
     const oral = (orals || []).filter((o) => o.has);
-    setSt({ lessons, done, dmap, gy, oral, oralDone: oral.filter((o) => Number(o.v) >= V).length });
+    // szóbeli tételfájlok, amelyekből még nincs tétel (ugyanabból a sorszámból csak egy; a duplikált feltöltés kimarad)
+    const subjOf = (m) => (m.folder.endsWith('Földrajz') || m.subject === 'foldrajz' ? 'foldrajz' : 'tortenelem');
+    const linked = new Set((orals || []).map((o) => o.material_id).filter(Boolean));
+    const have = new Set((orals || []).map((o) => `${o.subject || 'tortenelem'}:${o.idx}`));
+    const newOral = [];
+    for (const m of (oralMats || []).filter((x) => /t[ée]tel/i.test(x.title)).sort((a, b) => numOf(a.title) - numOf(b.title))) {
+      const k = `${subjOf(m)}:${numOf(m.title)}`;
+      if (linked.has(m.id) || have.has(k) || !numOf(m.title)) continue;
+      have.add(k); newOral.push({ ...m, subj: subjOf(m), n: numOf(m.title) });
+    }
+    const noFull = (orals || []).filter((o) => !o.has);
+    setSt({ lessons, done, dmap, gy, oral, oralDone: oral.filter((o) => Number(o.v) >= V).length, newOral, noFull });
   };
   useEffect(() => { load().catch((e) => setSt({ err: e.message })); }, []);
 
@@ -94,6 +107,33 @@ export default function CornellPrepAdmin() {
 
   const start = async (only) => {
     stop.current = false; setLog([]);
+    // 1) szóbeli tételek: a még be nem olvasott tételfájlok beolvasása és teljes kidolgozása (felelet, vázlat, gondolattérkép)
+    if (!only) {
+      const fresh = [];
+      for (const m of st.newOral) {
+        if (stop.current) break;
+        for (let k = 0; k < 3; k += 1) {
+          try { const r = await askAI({ action: 'oral_topic', material_id: m.id, title: m.title, idx: m.n, subject: m.subj }); fresh.push(r?.id || r?.topic?.id); say(`📥 Szóbeli ${m.subj === 'foldrajz' ? 'földrajz' : 'történelem'} ${m.n}. tétel beolvasva`); break; }
+          catch (e) { const f = friendly(e.message); say(`… ${m.title} – ${f}`); if (/napi kerete/.test(f)) { stop.current = true; break; } await sleep(30000 * (k + 1), stop); }
+        }
+      }
+      const { data: need } = await supabase.from('oral_topics').select('id,idx,title,subject').is('data->full', null);
+      for (const t of need || []) {
+        if (stop.current) break;
+        for (let k = 0; k < 3; k += 1) {
+          try {
+            say(`✍️ Szóbeli ${t.idx}. tétel kidolgozása (${t.title})…`);
+            await askAI({ action: 'oral_research', topic_id: t.id });
+            const r = await askAI({ action: 'oral_full', topic_id: t.id });
+            say(`✔ Szóbeli ${t.idx}. tétel kidolgozva (${r.words ?? '?'} szó)`); break;
+          } catch (e) { const f = friendly(e.message); say(`… ${t.idx}. tétel – ${f}`); if (/napi kerete/.test(f)) { stop.current = true; break; } await sleep(30000 * (k + 1), stop); }
+        }
+      }
+      if (st.newOral.length || (need || []).length) {
+        const { data: o2 } = await supabase.from('oral_topics').select('id,idx,title,subject,v:data->full->cornellV,has:data->full->outline');
+        st.oral = (o2 || []).filter((o) => o.has);
+      }
+    }
     const todo = st.lessons.filter((l) => !st.done.has(l.key) && (!only || l.subject === only));
     let ok = 0; let bad = 0; let streak = 0;
     setRun({ n: 0, of: todo.length + (only ? 0 : st.oral.length - st.oralDone) });
@@ -167,6 +207,7 @@ export default function CornellPrepAdmin() {
       <p className="small">
         Történelem: <b>{th}</b> / {tt} lecke · Földrajz: <b>{fh}</b> / {ft} lecke · Szóbeli tételek: <b>{st.oralDone}</b> / {st.oral.length}
         <br />Általános iskola (5–8.): történelem <b>{ah}</b> / {at} · földrajz <b>{gh}</b> / {gt} fejezet
+        {(st.newOral.length > 0 || st.noFull.length > 0) && <><br />Szóbeli: <b>{st.newOral.length}</b> új tételfájl beolvasásra vár{st.noFull.length ? `, ${st.noFull.length} tétel kidolgozásra vár` : ''} – a gomb ezeket is elkészíti.</>}
         {!st.gy.length && <span className="muted"> · (az OH földrajz gyűjtemény nem található a tananyagok között)</span>}
       </p>
       {run && <div className="notice small">⏳ {run.n} / {run.of} kész… Ne zárd be az oldalt.</div>}
