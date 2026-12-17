@@ -7,3 +7,4 @@
 -- A meglévő hősök: mode = 'sajat' (a híres személy a mentor), a régi rajzolt ruhák ára visszajárt,
 -- az inaktivitáshoz kötött mentor-képességek (allam, nandor, munkacs, nilus) aranyos/tapasztalati képességre cserélve.
 -- kidont_jutalom: hero_earn új 'kidont' tevékenység (4 egység), modell+probléma kulcsonként egyszer; mindig az Idővándort fejleszti
+-- birodalom2: empire2(member_id, world, state jsonb) + empire2_get / empire2_save; hero_earn 'birodalom' (kérdésenként egyszer)
