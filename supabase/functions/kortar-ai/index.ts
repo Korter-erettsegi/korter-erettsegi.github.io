@@ -70,18 +70,25 @@ async function whoIs(req: Request, body: any): Promise<{ kind: 'teacher' | 'stud
 }
 
 // ---------- Gemini ----------
-async function gemini(system: string, contents: any[], opts: { json?: any; temperature?: number; maxTokens?: number; prefer?: string[]; search?: boolean; meta?: any } = {}) {
+async function gemini(system: string, contents: any[], opts: { json?: any; temperature?: number; maxTokens?: number; prefer?: string[]; search?: boolean; meta?: any; budgetMs?: number } = {}) {
   if (!GEMINI_KEY) throw new Error('A GEMINI_API_KEY nincs beállítva a Supabase titkos beállításai között.');
   let data: any = {};
   let lastErr = '';
   let busy = false;
   let quota = false;
   const models = [...(opts.prefer || []), ...MODELS].filter((m, i, a) => m && a.indexOf(m) === i);
+  // időkeret: a függvény futásideje korlátos (különben a Supabase 546-tal megszakítja) – inkább érthető hibát adunk
+  const t0 = Date.now();
+  const left = () => (opts.budgetMs ? opts.budgetMs - (Date.now() - t0) : Infinity);
   outer: for (const model of models) {
     // túlterhelésnél (503, „high demand”) ugyanazt a modellt még kétszer, növekvő várakozással próbálja, utána a következő modellt
     for (let attempt = 0; attempt < 3; attempt += 1) {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      if (left() < 15000) { busy = true; data = null; break outer; }
+      let res: Response;
+      try {
+      res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST',
+        ...(opts.budgetMs ? { signal: AbortSignal.timeout(Math.max(5000, left() - 3000)) } : {}),
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_KEY },
         body: JSON.stringify({
           system_instruction: { parts: [{ text: system }] },
@@ -94,6 +101,11 @@ async function gemini(system: string, contents: any[], opts: { json?: any; tempe
           },
         }),
       });
+      } catch (e) {
+        // időtúllépés: az MI nem végzett időben
+        console.error('Gemini időtúllépés', model, String(e));
+        busy = true; data = null; break outer;
+      }
       data = await res.json().catch(() => ({}));
       if (res.ok) break outer;
       const msg = data?.error?.message || res.statusText;
@@ -1358,7 +1370,7 @@ async function cornellBuild(body: any) {
   if (!geo && !alt && idx >= 1000) {
     const dg = await digest({ material_id: id });
     const sub = dg.chapters?.[Math.floor((idx - 1000) / 50)]?.subs?.[(idx - 1000) % 50];
-    if (sub?.tk?.length) images = await tkImages(sub.tk);
+    if (sub?.tk?.length) images = await tkImages(sub.tk, 8);
   }
   const ch = row.data;
   const prev = ch.cornell?.rows?.length ? ch.cornell.rows.map((r: any) => `▌${r.cue}\n${(r.notes || []).map((n: string) => `- ${n}`).join('\n')}`).join('\n').slice(0, 8000) : '';
@@ -1376,7 +1388,7 @@ ${JSON.stringify({ outline: ch.outline || [], dates: ch.dates || [], people: ch.
 ${prev ? `\n4) A KORÁBBI JEGYZET (ezt bővítsd és pontosítsd, ne hagyj ki belőle tartalmat):\n${prev}\n` : ''}
 ${alt ? '' : `ÉRETTSÉGI KÖVETELMÉNYEK, amelyek ehhez a leckéhez tartoznak (mind szerepeljen a jegyzetben, pontosan ebben az alakban):\n${reqText(body.reqs)}\n`}
 Készítsd el a lecke Cornell-jegyzetét ${alt ? 'a tankönyv alapján' : 'a két forrás összegyúrásával'}.`;
-  const out = parseLoose(await gemini(cornellRules(subj), [{ role: 'user', parts: [...images, { text: task }] }], { json: CORNELL_ROWS_SCHEMA, temperature: 0.25, maxTokens: 20000, prefer: ['gemini-3.5-flash', 'gemini-flash-latest'] }));
+  const out = parseLoose(await gemini(cornellRules(subj), [{ role: 'user', parts: [...images, { text: task }] }], { json: CORNELL_ROWS_SCHEMA, temperature: 0.25, maxTokens: 10000, prefer: ['gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest'], budgetMs: 105000 }));
   if (!out?.rows?.length) throw new Error('Az MI nem adott használható jegyzetet.');
   const clean = (t: any) => String(t || '').replace(/\*\*|__/g, '').trim();
   const cornell = { rows: out.rows.map((r: any) => ({ cue: clean(r.cue), q: (r.q || []).map(clean).filter(Boolean), notes: (r.notes || []).map(clean).filter(Boolean) })).filter((r: any) => r.notes.length), summary: clean(out.summary) };
@@ -1420,7 +1432,7 @@ A TÉTEL FORRÁSDOKUMENTUMA:\n${docText || '(nincs)'}\n\n${books}
 ${reqText(body.reqs)}
 
 Készítsd el a tétel Cornell-jegyzetét a szempontok sorrendjében, a források összegyúrásával.`;
-  const out = parseLoose(await gemini(cornellRules(geo ? 'földrajz' : 'történelem'), [{ role: 'user', parts: [{ text: task }] }], { json: CORNELL_ROWS_SCHEMA, temperature: 0.25, maxTokens: 20000, prefer: ['gemini-3.5-flash', 'gemini-flash-latest'] }));
+  const out = parseLoose(await gemini(cornellRules(geo ? 'földrajz' : 'történelem'), [{ role: 'user', parts: [{ text: task }] }], { json: CORNELL_ROWS_SCHEMA, temperature: 0.25, maxTokens: 10000, prefer: ['gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest'], budgetMs: 105000 }));
   if (!out?.rows?.length) throw new Error('Az MI nem adott használható jegyzetet.');
   const clean = (x: any) => String(x || '').replace(/\*\*|__/g, '').trim();
   const cornell = { rows: out.rows.map((r: any) => ({ cue: clean(r.cue), q: (r.q || []).map(clean).filter(Boolean), notes: (r.notes || []).map(clean).filter(Boolean) })).filter((r: any) => r.notes.length), summary: clean(out.summary) };
