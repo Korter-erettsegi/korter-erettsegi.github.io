@@ -15,6 +15,11 @@ for r in recs:
         if os.path.exists(os.path.join('public/assets/lexikon', f)): e['i'] = f[:-5]; files.add(f)
         else: e['s'] = 'm'; missing.append(r['sourceId'])
     if r.get('reusedSourceId'): e['ru'] = r['reusedSourceId']
+    T = {'generated_illustration': 'g', 'gis_reference_map': 'gis', 'timeline_graphic': 'tl', 'educational_diagram': 'd'}
+    if r.get('imageType') and 'i' in e: e['t'] = T.get(r['imageType'], 'g')
+    if r.get('scale') == 'unscaled': e['us'] = 1
+    if r.get('mapScope'): e['ms'] = r['mapScope']
+    if r.get('mapKind'): e['mk'] = r['mapKind']
     if r['mode'] != 'tanulas': e['m'] = r['mode']
     if r.get('mapRequired'): e['q'] = 1
     mr = r.get('mapReference')

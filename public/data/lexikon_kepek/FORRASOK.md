@@ -1,0 +1,10 @@
+# Források és képtípusok
+
+- Az eredeti lexikai azonosító, cím, szint, téma és időmegjelölés a felhasználó által átadott KorTer_erettsegi_kovetelmenyek.xlsx munkafüzetből származik.
+- A tematikus jelenetek és portrék eredeti AI-illusztrációk, nem hiteles archív arcképek, tárgyfotók vagy helyszíni fotók.
+- Térképek: a QGIS world_map.gpkg-adatállománya (2019), Natural Earth 1:10m Admin 0/1 v4.1.0; generalizált megjelenítés. https://www.naturalearthdata.com/downloads/10m-cultural-vectors/ A politikailag vitatott határok, valamint a történelmi országterületek külön hitelesített forrásréteget igényelnek. A jelenkori referenciatérkép nem történeti térkép. A helyi adatcsomag dokumentációja: QGIS README_world_map.md.
+- Holdfázisok: https://science.nasa.gov/moon/moon-phases/
+- Fogyatkozások: https://science.nasa.gov/eclipses/
+- Naprendszer és bolygók: https://science.nasa.gov/solar-system/planets/
+- Földszerkezeti és vulkáni ismeretek: https://pubs.usgs.gov/gip/70043848/lesson-1.pdf
+- Az idővonalak és oktatási ábrák saját, szemléltető grafikai alkotások; nem átvett illusztrációk. A konkrét tételek forrásjelölése a képkatalógusban található.
