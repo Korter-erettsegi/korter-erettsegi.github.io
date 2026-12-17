@@ -8,11 +8,14 @@ const LEX_CAT = { 'fogalom': 'fogalom', 'személy': 'szemely', 'évszám': 'evsz
 export const catOf = (item) => LEX_CAT[item?.c] || item?.lexCat || item?.category || 'fogalom';
 
 function captionOf(e, cat) {
+  if (e.t === 'gis') return `Statikus referenciatérkép (Natural Earth 1:10m Admin 0/1 v4.1.0, 2019, generalizált)${e.ms ? ` – ${e.ms}` : ''}. Mai határok, nem történeti és nem jogi határállás; az arany a kiemelt hely vagy terület.`;
+  if (e.t === 'tl') return `Idővonal a lexikon évszámából és eseményéből${e.us ? ' – nem méretarányos időmegjelölés' : ' – évekhez kötött skála'}. Szemléltető grafika, nem eseményjelenet.`;
+  if (e.t === 'd') return 'Sematikus oktatási ábra – nem méretarányos, szakmai ellenőrzés alatt.';
   if (e.m === 'emlekezet') return 'Szemléltető illusztráció – nem valódi áldozatfotó, nem korabeli dokumentum.';
   if (e.m === 'dokumentacio') return 'Generált szemléltetés – nem korabeli forrás vagy dokumentum.';
   if (cat === 'szemely') return 'Generált illusztráció, nem hiteles arckép.';
-  if (cat === 'topografia') return 'Generált helyszínkép / rekonstrukció – nem fotó és nem térkép.';
-  return 'Generált illusztráció a fogalom megértéséhez – nem korabeli forrás.';
+  if (cat === 'topografia') return 'Generált, szemléltető helyszínkép / rekonstrukció – nem fotó és nem térkép.';
+  return 'Generált, szemléltető illusztráció – nem korabeli forrás.';
 }
 
 // a kép az emlékezeti szárnyban nem mutathat valós személyt generált arcképpel
@@ -40,12 +43,12 @@ export function LexThumb({ item }) {
       <button type="button" className="lv-thumb" onClick={() => setZoom(true)} aria-label={`Kép nagyítása: ${item.t}`}>
         <img src={src} alt="" width="120" height="89" loading="lazy" decoding="async" onError={() => setBad(true)} />
       </button>
-      {zoom && <Zoom src={src} alt={altOf(item, cat)} caption={captionOf(e, cat)} onClose={() => setZoom(false)} />}
+      {zoom && <Zoom src={src} alt={altOf(item, cat, e)} caption={captionOf(e, cat)} onClose={() => setZoom(false)} />}
     </>
   );
 }
 
-const altOf = (item, cat) => `${cat === 'szemely' ? 'Illusztráció a személyhez' : cat === 'evszam' ? 'Eseményillusztráció' : cat === 'topografia' ? 'Helyszínillusztráció' : 'Illusztráció a fogalomhoz'}: ${cat === 'evszam' && item.e ? item.e : item.t}`;
+const altOf = (item, cat, e) => `${e?.t === 'gis' ? 'Térkép, kiemelve' : e?.t === 'tl' ? 'Idővonal' : e?.t === 'd' ? 'Ábra' : cat === 'szemely' ? 'Illusztráció a személyhez' : cat === 'evszam' ? 'Eseményillusztráció' : cat === 'topografia' ? 'Helyszínillusztráció' : 'Illusztráció a fogalomhoz'}: ${cat === 'evszam' && item.e ? item.e : item.t}`;
 
 function Zoom({ src, alt, caption, onClose }) {
   const ref = useRef(null);
@@ -81,14 +84,14 @@ export function LexVisual({ item, hide = false, showMissing = true }) {
       {src ? (
         <figure className="lv-fig">
           <button type="button" className="lv-imgbtn" onClick={() => setZoom(true)} aria-label={`Kép nagyítása: ${cat === 'evszam' && item.e ? item.e : item.t}`}>
-            <img src={src} alt={altOf(item, cat)} width="410" height="305" loading="lazy" decoding="async" onError={() => setBad(true)} />
+            <img src={src} alt={altOf(item, cat, e)} width="410" height="305" loading="lazy" decoding="async" onError={() => setBad(true)} />
           </button>
           <figcaption>
             {captionOf(e, cat)}
             {e.s === 'r' && ' Azonos tétel képe (újrahasznosítva).'}
             {rev?.status !== 'jovahagyva' && <> <span className="lv-badge">tanári ellenőrzésre vár</span></>}
             {rev?.status === 'javitando' && <> <span className="lv-badge bad">javítandó{rev.note ? `: ${rev.note}` : ''}</span></>}
-            {cat === 'szemely' && <><br />Arcfelismerési feladathoz nem használható – ahhoz forrásolt, hiteles ábrázolás kell.</>}
+            {cat === 'szemely' && (!e.t || e.t === 'g') && <><br />Arcfelismerési feladathoz nem használható – ahhoz forrásolt, hiteles ábrázolás kell.</>}
           </figcaption>
         </figure>
       ) : showMissing && (
@@ -104,8 +107,8 @@ export function LexVisual({ item, hide = false, showMissing = true }) {
           {' · '}<a href={p.source} target="_blank" rel="noreferrer">forrás ↗</a>
           <br /><span className="muted">Nem az egykori kiterjedés vagy határ: azt csak hitelesített történelmi térkép mutathatja.</span>
         </p>
-      ) : e?.q ? <p className="lv-map small muted">🗺️ Térképi geometria (pont/vonal/terület) ehhez a tételhez még nincs – külön, forrásolt térképi adat készítendő.</p> : null)}
-      {zoom && src && <Zoom src={src} alt={altOf(item, cat)} caption={captionOf(e, cat)} onClose={() => setZoom(false)} />}
+      ) : e?.q ? <p className="lv-map small muted">🗺️ {e.t === 'gis' ? 'A fenti statikus térképkártya nem interaktív geometria; történeti kiterjedéshez hitelesített történelmi térkép kell.' : 'Térképi geometria (pont/vonal/terület) ehhez a tételhez még nincs – külön, forrásolt térképi adat készítendő.'}</p> : null)}
+      {zoom && src && <Zoom src={src} alt={altOf(item, cat, e)} caption={captionOf(e, cat)} onClose={() => setZoom(false)} />}
     </div>
   );
 }

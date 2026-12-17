@@ -2,22 +2,36 @@
   "sourceRecords": 4037,
   "history": 1705,
   "geography": 2332,
-  "uniqueImages": 168,
-  "linkedDuplicateRecords": 28,
-  "withSpecificImage": 196,
-  "pending": 3841,
+  "batch02NewImages": 522,
+  "batch02ByType": {
+    "generated_illustration": 95,
+    "gis_reference_map": 215,
+    "timeline_graphic": 168,
+    "educational_diagram": 44
+  },
+  "uniqueImages": 690,
+  "uniqueByFormat": {
+    "generated_illustration": 263,
+    "timeline_graphic": 168,
+    "gis_reference_map": 215,
+    "educational_diagram": 44
+  },
+  "linkedDuplicateRecords": 57,
+  "withSpecificImage": 747,
+  "pending": 3290,
+  "verifiedMapPointReferences": 15,
+  "staticGISMapRecords": 215,
   "bySubject": {
     "tortenelem": {
-      "egyedi_kep_hianyzik": 1563,
-      "individualis_illusztracio": 120,
-      "azonos_tetel_kepujrahasznalat": 22
+      "egyedi_kep_hianyzik": 1247,
+      "individualis_illusztracio": 411,
+      "azonos_tetel_kepujrahasznalat": 47
     },
     "foldrajz": {
-      "egyedi_kep_hianyzik": 2278,
-      "individualis_illusztracio": 48,
-      "azonos_tetel_kepujrahasznalat": 6
+      "egyedi_kep_hianyzik": 2043,
+      "individualis_illusztracio": 279,
+      "azonos_tetel_kepujrahasznalat": 10
     }
   },
-  "verifiedMapReferences": 13,
-  "note": "A kész képek generált illusztrációk, nem hiteles történelmi források. A maradék rekordhoz képigény és pontos azonosító kész, egyedi kép még nincs."
+  "note": "Kész egyedi illusztráció, GIS térkép, idővonal és sematikus ábra külön típus. Hiányzó tételhez nincs kész egyedi grafika. A generált arcképek nem hiteles portrék; a GIS a 2019-es generalizált jelenkori térképi adatból készült."
 }
