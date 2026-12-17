@@ -2901,3 +2901,24 @@ body.fabs-hide :is(.back-btn, .room-dock:not(:has(.room-dock-panel))) { transfor
   .rd-thumb { width: 30px; height: 30px; }
   .back-btn { left: 10px; bottom: 56px; padding: 6px 12px; }
 }
+
+/* Telepítési útmutató: nagy lépések, ikonok, a képernyő szélére mutató villogó nyíl */
+.install-big { display: block; width: 100%; text-align: center; font-size: 1.08rem; padding: 12px 14px; margin: 12px 0 6px; font-weight: 700; }
+.inst-steps { list-style: none; padding: 0 !important; margin: 12px 0 8px; display: grid; gap: 8px; }
+.inst-steps li { display: grid; grid-template-columns: 28px 44px 1fr; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: rgb(201 160 74 / .12); border: 1px solid rgb(201 160 74 / .35); line-height: 1.4; }
+.inst-num { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: #fff; font-weight: 800; font-size: .9rem; }
+.inst-ic { display: grid; place-items: center; width: 44px; height: 40px; border-radius: 10px; background: var(--card); border: 1px solid rgb(0 0 0 / .12); color: #0a84ff; }
+.inst-glyph { font-size: 1.5rem; font-weight: 800; line-height: 1; }
+.inst-ok { color: #2e9d57; }
+.inst-qr { display: flex; gap: 12px; align-items: center; margin-top: 12px; padding: 10px; border-radius: 12px; border: 1px dashed rgb(0 0 0 / .2); }
+.inst-qr .qr-img { flex: none; border-radius: 6px; }
+.linklike { background: none; border: 0; padding: 0; color: var(--primary); text-decoration: underline; cursor: pointer; font: inherit; }
+.install-layer.inst-arrow-bottom, .install-layer.inst-arrow-bottom-right { place-items: start center; padding-top: max(16px, env(safe-area-inset-top)); }
+.install-layer.inst-arrow-top-right { place-items: end center; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+.inst-pointer { position: fixed; z-index: 2; font-size: 3rem; line-height: 1; color: #ffd76a; text-shadow: 0 2px 10px rgb(0 0 0 / .6); pointer-events: none; animation: inst-bob 1s ease-in-out infinite; }
+.inst-arrow-bottom .inst-pointer { bottom: max(6px, env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; }
+.inst-arrow-bottom-right .inst-pointer { bottom: max(6px, env(safe-area-inset-bottom)); right: 14px; }
+.inst-arrow-top-right .inst-pointer { top: max(4px, env(safe-area-inset-top)); right: 14px; animation-name: inst-bob-up; }
+@keyframes inst-bob { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(10px); opacity: .55; } }
+@keyframes inst-bob-up { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(-10px); opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .inst-pointer { animation: none; } }
