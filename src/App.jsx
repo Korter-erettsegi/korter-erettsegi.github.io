@@ -73,6 +73,13 @@ const MyProgress = lazy(() => import('./pages/MyProgress.jsx'));
 const LearnToLearn = lazy(() => import('./pages/LearnToLearn.jsx'));
 const KiDont = lazy(() => import('./pages/KiDont.jsx'));
 const Empire2 = lazy(() => import('./pages/Empire2.jsx'));
+const HallsHome = lazy(() => import('./pages/Halls.jsx').then((m) => ({ default: m.HallsHome })));
+const HallsBranch = lazy(() => import('./pages/Halls.jsx').then((m) => ({ default: m.HallsBranch })));
+const HallsRoom = lazy(() => import('./pages/Halls.jsx').then((m) => ({ default: m.HallsRoom })));
+const Memorial = lazy(() => import('./pages/Halls.jsx').then((m) => ({ default: m.Memorial })));
+const GeoHalls = lazy(() => import('./pages/Halls.jsx').then((m) => ({ default: m.GeoHalls })));
+const HallsReview = lazy(() => import('./pages/Halls.jsx').then((m) => ({ default: m.HallsReview })));
+const HallsCheck = lazy(() => import('./pages/Halls.jsx').then((m) => ({ default: m.HallsCheck })));
 const ScoreCalc = lazy(() => import('./pages/ScoreCalc.jsx'));
 const ArenaGame = lazy(() => import('./pages/Arena.jsx').then((m) => ({ default: m.ArenaGame })));
 
@@ -296,7 +303,7 @@ function PreviewBar() {
 function doorOf(path) {
   const f = FEATURES.find(([, to]) => to !== '/' && (path === to || path.startsWith(`${to}/`)));
   if (f) return `/${f[0]}`;
-  if (/^\/(tananyagok|tanulas|tanulj-tanulni|temakor|foldtortenet|terepasztal|animaciok)/.test(path)) return '/tanulok';
+  if (/^\/(tananyagok|tanulas|tanulj-tanulni|csarnokok|temakor|foldtortenet|terepasztal|animaciok)/.test(path)) return '/tanulok';
   if (/^\/(szobeli|erettsegi)/.test(path)) return '/gyakorlok';
   return '';
 }
@@ -421,6 +428,16 @@ function AppRoutes() {
       <Route path="/birodalom" element={<Empire2 />} />
       <Route path="/birodalom/regi" element={<Empire />} />
       <Route path="/ki-dont" element={<KiDont />} />
+      <Route path="/csarnokok" element={<HallsHome />} />
+      <Route path="/csarnokok/ag/:branch" element={<HallsBranch />} />
+      <Route path="/csarnokok/terem/:roomId" element={<HallsRoom />} />
+      <Route path="/csarnokok/terem/:roomId/:topicId" element={<HallsRoom />} />
+      <Route path="/csarnokok/emlekezet" element={<Memorial />} />
+      <Route path="/csarnokok/emlekezet/:roomId" element={<Memorial />} />
+      <Route path="/csarnokok/foldrajz" element={<GeoHalls />} />
+      <Route path="/csarnokok/foldrajz/:sectionId" element={<GeoHalls />} />
+      <Route path="/csarnokok/ismetles" element={<HallsReview />} />
+      <Route path="/csarnokok/ellenorzes" element={<HallsCheck />} />
       <Route path="/forrasok" element={<SourceList />} />
       <Route path="/forrasok/:id" element={<SourceView />} />
       <Route path="/tanar/forras/:id" element={<SourceEditor />} />
