@@ -618,7 +618,8 @@ begin
   if p ? 'id' and (p->>'id') is not null then
     update public.hp_comp set title = coalesce(p->>'title', title), course = coalesce(p->>'course', course), target = coalesce((p->>'target')::int, target),
       subject = coalesce(p->>'subject', subject),
-      stages = coalesce(array(select jsonb_array_elements_text(p->'stages')), stages), qtypes = coalesce(array(select jsonb_array_elements_text(p->'qtypes')), qtypes),
+      stages = case when p ? 'stages' then array(select jsonb_array_elements_text(p->'stages')) else stages end,
+      qtypes = case when p ? 'qtypes' then array(select jsonb_array_elements_text(p->'qtypes')) else qtypes end,
       minutes = case when p ? 'minutes' then (p->>'minutes')::int else minutes end,
       starts_at = case when p ? 'starts_at' then (p->>'starts_at')::timestamptz else starts_at end,
       ends_at = case when p ? 'ends_at' then (p->>'ends_at')::timestamptz else ends_at end,

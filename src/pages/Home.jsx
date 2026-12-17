@@ -57,6 +57,13 @@ export default function Home() {
           <span><b>Korszakok csarnokai</b><span>Járd be a történelem termeit: tárgyak, személyek, évszámok, helyszínek – emlékezetből felidézve.</span><br /><em>Belépek →</em></span>
         </span>
       </Link>
+      <Link to="/hosproba" className="tt-home hl-home">
+        <img className="bg" src="./assets/korter/hosproba/utvonal.webp" alt="" aria-hidden decoding="async" />
+        <span className="tt-home-in">
+          <img src="./assets/korter/hosproba/proba.webp" alt="" aria-hidden width="76" height="76" style={{ objectFit: 'cover' }} />
+          <span><b>A nagy hőspróba – Az időkapuk őre</b><span>Érettségi tudásverseny hét időkapun át: életek, 80/90/100% cél, folytatható út.</span><br /><em>Indulás →</em></span>
+        </span>
+      </Link>
       <Link to="/tanulj-tanulni" className="tt-home">
         <img className="bg" src="./assets/korter/tanulj/dolgozoszoba-800.webp" srcSet="./assets/korter/tanulj/dolgozoszoba-800.webp 800w, ./assets/korter/tanulj/dolgozoszoba.webp 1600w" sizes="(max-width: 900px) 100vw, 1180px" alt="" aria-hidden decoding="async" />
         <span className="tt-home-in">

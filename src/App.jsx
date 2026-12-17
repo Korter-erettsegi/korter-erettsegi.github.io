@@ -80,6 +80,13 @@ const Memorial = lazy(() => import('./pages/Halls.jsx').then((m) => ({ default: 
 const GeoHalls = lazy(() => import('./pages/Halls.jsx').then((m) => ({ default: m.GeoHalls })));
 const HallsReview = lazy(() => import('./pages/Halls.jsx').then((m) => ({ default: m.HallsReview })));
 const HallsCheck = lazy(() => import('./pages/Halls.jsx').then((m) => ({ default: m.HallsCheck })));
+const HpHome = lazy(() => import('./pages/Hosproba.jsx').then((m) => ({ default: m.HosprobaHome })));
+const HpCampaign = lazy(() => import('./pages/Hosproba.jsx').then((m) => ({ default: m.HosprobaCampaign })));
+const HpPlay = lazy(() => import('./pages/Hosproba.jsx').then((m) => ({ default: m.HosprobaPlay })));
+const HpFix = lazy(() => import('./pages/Hosproba.jsx').then((m) => ({ default: m.HosprobaFix })));
+const HpMemorial = lazy(() => import('./pages/Hosproba.jsx').then((m) => ({ default: m.HosprobaMemorial })));
+const HpCert = lazy(() => import('./pages/Hosproba.jsx').then((m) => ({ default: m.HosprobaCertificate })));
+const HpTeacher = lazy(() => import('./pages/Hosproba.jsx').then((m) => ({ default: m.HosprobaTeacher })));
 const ScoreCalc = lazy(() => import('./pages/ScoreCalc.jsx'));
 const ArenaGame = lazy(() => import('./pages/Arena.jsx').then((m) => ({ default: m.ArenaGame })));
 
@@ -438,6 +445,14 @@ function AppRoutes() {
       <Route path="/csarnokok/foldrajz/:sectionId" element={<GeoHalls />} />
       <Route path="/csarnokok/ismetles" element={<HallsReview />} />
       <Route path="/csarnokok/ellenorzes" element={<HallsCheck />} />
+      <Route path="/hosproba" element={<HpHome />} />
+      <Route path="/hosproba/k/:cid" element={<HpCampaign />} />
+      <Route path="/hosproba/k/:cid/javitas" element={<HpFix />} />
+      <Route path="/hosproba/k/:cid/emlek" element={<HpMemorial />} />
+      <Route path="/hosproba/k/:cid/emlek/:stage" element={<HpMemorial />} />
+      <Route path="/hosproba/b/:bid" element={<HpPlay />} />
+      <Route path="/hosproba/oklevel/:subject/:level" element={<HpCert />} />
+      <Route path="/hosproba/tanar" element={<HpTeacher />} />
       <Route path="/forrasok" element={<SourceList />} />
       <Route path="/forrasok/:id" element={<SourceView />} />
       <Route path="/tanar/forras/:id" element={<SourceEditor />} />
