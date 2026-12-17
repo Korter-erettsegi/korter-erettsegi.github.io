@@ -1,0 +1,23 @@
+{
+  "sourceRecords": 4037,
+  "history": 1705,
+  "geography": 2332,
+  "uniqueImages": 168,
+  "linkedDuplicateRecords": 28,
+  "withSpecificImage": 196,
+  "pending": 3841,
+  "bySubject": {
+    "tortenelem": {
+      "egyedi_kep_hianyzik": 1563,
+      "individualis_illusztracio": 120,
+      "azonos_tetel_kepujrahasznalat": 22
+    },
+    "foldrajz": {
+      "egyedi_kep_hianyzik": 2278,
+      "individualis_illusztracio": 48,
+      "azonos_tetel_kepujrahasznalat": 6
+    }
+  },
+  "verifiedMapReferences": 13,
+  "note": "A kész képek generált illusztrációk, nem hiteles történelmi források. A maradék rekordhoz képigény és pontos azonosító kész, egyedi kép még nincs."
+}
