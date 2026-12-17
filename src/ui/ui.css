@@ -12,7 +12,7 @@ a { color: inherit; }
 /* ---------- AppHeader ---------- */
 .topbar, .bottombar { display: none !important; }
 .app-header { position: sticky; top: 0; z-index: 60; height: var(--nav-h); background: var(--nav); border-bottom: 1px solid var(--border); }
-.ah-inner { max-width: 1280px; height: 100%; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 18px; }
+.ah-inner { max-width: 1640px; height: 100%; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 18px; }
 .ah-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); font-family: var(--serif); font-weight: 700; font-size: 1.35rem; flex: none; }
 .ah-brand img { border-radius: 8px; }
 .ah-nav { position: relative; display: flex; align-items: stretch; height: 100%; gap: 2px; flex: 1; min-width: 0; }
@@ -21,7 +21,8 @@ a { color: inherit; }
 .ah-nav a.active { color: var(--fg); font-weight: 600; }
 .ah-nav a .kt-ic { width: 24px; height: 24px; }
 .ah-bar { position: absolute; left: 0; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--gold); transition: transform .22s ease, width .22s ease; }
-.ah-actions { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.ah-actions { display: flex; align-items: center; gap: 4px; margin-left: auto; flex: none; }
+.ah-lbl { display: contents; }
 .kt-iconbtn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: var(--fg); cursor: pointer; text-decoration: none; }
 .kt-iconbtn:hover { background: var(--card-hi); }
 .kt-iconbtn .kt-ic { width: 24px; height: 24px; }
@@ -40,8 +41,11 @@ a { color: inherit; }
 .ah-menu .subj-switch { margin: 0; }
 @keyframes kt-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
-@media (max-width: 1180px) { .ah-pill span { display: none; } .ah-pill { width: 44px; padding: 0; justify-content: center; border: 0; } }
-@media (max-width: 1060px) { .ah-nav a { padding: 0 9px; font-size: .9rem; } }
+/* a fejléc soha ne csússzon egymásra: szűkebb ablakban előbb a gomb felirata, aztán a menü feliratai tűnnek el (az ikon és a súgó marad) */
+@media (max-width: 1560px) { .ah-pill span { display: none; } .ah-pill { width: 44px; padding: 0; justify-content: center; border: 0; } }
+@media (max-width: 1420px) { .ah-nav a { padding: 0 8px; font-size: .9rem; } .ah-inner { gap: 12px; } }
+@media (max-width: 1260px) { .ah-nav a .ah-lbl { display: none; } .ah-nav a { padding: 0 12px; } .ah-nav a.active .ah-lbl { display: contents; } }
+@media (max-width: 1060px) { .ah-nav a.active .ah-lbl { display: none; } }
 @media (max-width: 900px) {
   :root { --nav-h: 60px; }
   .ah-nav { display: none; }

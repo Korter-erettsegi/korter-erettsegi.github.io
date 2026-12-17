@@ -211,8 +211,8 @@ function Header() {
         {inside && (
           <nav className="ah-nav" aria-label="Fő menü" ref={navRef}>
             {items.map(([to, ic, label, onClick]) => (
-              <NavLink key={to} to={to} end={to === '/'} onClick={onClick} className={activeOf(to) ? 'active' : ''} aria-current={activeOf(to) ? 'page' : undefined}>
-                <MenuIcon name={ic} />{label}
+              <NavLink key={to} to={to} end={to === '/'} onClick={onClick} className={activeOf(to) ? 'active' : ''} aria-current={activeOf(to) ? 'page' : undefined} title={typeof label === 'string' ? label : `Szóbeli témakörök (${oral?.which})`}>
+                <MenuIcon name={ic} /><span className="ah-lbl">{label}</span>
               </NavLink>
             ))}
             {bar && <i className="ah-bar" style={{ transform: `translateX(${bar.left}px)`, width: bar.width }} aria-hidden />}
