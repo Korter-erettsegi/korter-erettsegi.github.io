@@ -7,6 +7,7 @@ import { srpc } from '../ai.js';
 import { supabase } from '../supabase.js';
 import { useHero, toast } from '../hero.jsx';
 import { loadHalls, imgOf, CAT_NAME, CAT_ONE, LEVEL_NAME, hotspotFilter } from '../halls/data.js';
+import { LexVisual } from '../LexVisual.jsx';
 import './halls.css';
 import './kidont.css';
 
@@ -84,6 +85,7 @@ export function HallsHome() {
         <h2>Földrajz – külön tantárgyi gyűjtemény</h2>
         <p className="muted">A földrajzi követelmények saját, a történelmi szárnytól független rendben.</p>
         <Link className="btn" to="/csarnokok/foldrajz">🌍 Földrajzi gyűjtemény megnyitása</Link>
+        <Link className="btn" to="/csarnokok/kepek" style={{ marginLeft: 8 }}>🖼️ Képes lexikon</Link>
         {isTeacher && <Link className="btn" to="/csarnokok/ellenorzes" style={{ marginLeft: 8 }}>🧾 Hozzárendelés ellenőrzése (tanári)</Link>}
       </section>
       {d && <p className="muted small">{d.histItems.length} történelmi és {d.geoItems.length} földrajzi rekord a KorTér lexikonjából. A hozzárendelések tanári ellenőrzése folyamatban ({d.report.unreviewed} még ellenőrizetlen).</p>}
@@ -248,7 +250,15 @@ function Card({ i, st, open, onOpen, mark, isStudent, d, pool, memorial, wing })
       {open && (
         <div className="hl-card-b">
           {/* felidézés közben a válasz rejtve marad */}
-          {(!check || check.pick !== null) && <>{i.e && <p className="hl-e">{i.e}</p>}<p>{i.x}</p></>}
+          {/* képes kártya: a kép a felidézés alatt rejtve marad, hogy ne árulja el a választ */}
+          {(!check || check.pick !== null) && (
+            <div className={`lv-card ${i.category || i.lexCat}`}>
+              <LexVisual item={i} />
+              <div>
+                {(i.category || i.lexCat) === 'evszam' ? <><p className="lv-year">{i.t}</p>{i.e && <p className="hl-e">{i.e}</p>}</> : i.e && <p className="hl-e">{i.e}</p>}
+                <p>{i.x}</p>
+              </div>
+            </div>)}
           {places.length > 1 && <p className="small muted">Itt is szerepel: {places.map((p) => p.label).join(' · ')}</p>}
           <p className="small muted">Forrás: KorTér lexikon (azonosító: {i.id}). Szövegét MI segítségével készítettük, tanári ellenőrzése folyamatos.</p>
           {isStudent && !wing && !check && <button className="btn btn-sm btn-primary" onClick={startCheck}>🧠 Felidézés – ellenőrzöm magam</button>}

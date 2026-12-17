@@ -1,0 +1,38 @@
+/* Képes lexikon – meleg bronz-arany, sötétkék múzeumi keret; a kép nem nyomja el a szöveget */
+.lv { margin: 6px 0 10px; }
+.lv-fig { margin: 0; display: grid; gap: 6px; max-width: 460px; }
+.lv-imgbtn { padding: 0; border: 1px solid #b08a4a; border-radius: 12px; overflow: hidden; background: #0f1a2e; cursor: zoom-in; display: block; width: 100%; }
+.lv-imgbtn img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.lv-imgbtn:focus-visible, .lv-thumb:focus-visible { outline: 3px solid #c9a05a; outline-offset: 2px; }
+.lv-fig figcaption { font-size: .78rem; color: var(--muted); line-height: 1.35; }
+.lv-badge { display: inline-block; padding: 0 7px; border-radius: 999px; border: 1px solid #b08a4a; color: #9a7633; font-size: .72rem; }
+[data-theme='dark'] .lv-badge { color: #e2c48c; }
+.lv-badge.bad { border-color: #c0504d; color: #c0504d; }
+.lv-missing { margin: 4px 0; color: var(--muted); font-style: italic; }
+.lv-map { margin: 6px 0; padding: 6px 10px; border-left: 3px solid #c9a05a; background: rgb(201 160 90 / .08); border-radius: 6px; }
+.lv-thumb { float: right; margin: 0 0 6px 10px; padding: 0; border: 1px solid #b08a4a; border-radius: 8px; overflow: hidden; background: #0f1a2e; cursor: zoom-in; }
+.lv-thumb img { display: block; width: 120px; height: 89px; object-fit: cover; }
+.lv-zoom { border: 1px solid #b08a4a; border-radius: 14px; padding: 12px; background: #0f1a2e; color: #f1e3c0; max-width: min(92vw, 980px); }
+.lv-zoom::backdrop { background: rgb(5 10 20 / .8); }
+.lv-zoom figure { margin: 0 0 8px; }
+.lv-zoom img { display: block; width: 100%; max-height: 78vh; object-fit: contain; border-radius: 8px; }
+.lv-zoom figcaption { font-size: .85rem; color: #d9caa6; margin-top: 6px; }
+/* kétoszlopos kártya asztalon, egymás alatt mobilon */
+.lv-card { display: grid; grid-template-columns: minmax(220px, 420px) 1fr; gap: 16px; align-items: start; }
+.lv-card.evszam .lv-year { font-family: var(--serif, Georgia, serif); font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; color: #b08a4a; line-height: 1.1; }
+@media (max-width: 760px) { .lv-card { grid-template-columns: 1fr; } .lv-thumb img { width: 92px; height: 68px; } }
+.lk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.lk-item { border: 1px solid var(--border); border-radius: 12px; background: var(--card); overflow: hidden; }
+.lk-item.open { grid-column: 1 / -1; border-color: #c9a05a; }
+.lk-head { display: grid; gap: 3px; width: 100%; padding: 0 0 8px; border: 0; background: none; color: var(--fg); text-align: left; cursor: pointer; font: inherit; }
+.lk-head img, .lk-noimg { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: grid; place-items: center; background: #1a2333; color: #8a96a8; font-size: .8rem; }
+.lk-item.open .lk-head img, .lk-item.open .lk-noimg { display: none; }
+.lk-head b, .lk-head small { padding: 0 10px; }
+.lk-head small { color: var(--muted); font-size: .76rem; }
+.lk-head:focus-visible { outline: 3px solid #c9a05a; outline-offset: -3px; }
+.lk-body { padding: 0 12px 12px; }
+.lex-item::after, .hp-res::after { content: ''; display: block; clear: both; }
+article.hl-card.open { grid-column: 1 / -1; }
+@media (max-width: 700px) { article.hl-card.open { grid-column: auto; } }
+.hl-card .lv-card { grid-template-columns: minmax(200px, 360px) 1fr; }
+@media (max-width: 760px) { .hl-card .lv-card { grid-template-columns: 1fr; } }

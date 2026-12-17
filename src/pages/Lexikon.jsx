@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import { LexThumb } from '../LexVisual.jsx';
+import { useLexImages } from '../lexImages.js';
 import { loadLexikaAll, levelMatch, SUBJECTS, LEVELS, CATEGORIES, normalize, uniqueInOrder } from '../data.js';
 import { useAsync } from '../useAsync.js';
 import { useHero } from '../hero.jsx';
@@ -19,6 +21,8 @@ export default function Lexikon() {
   const [topic, setTopic] = useState('');
   const [q, setQ] = useState(sp.get('q') || '');
   const [limit, setLimit] = useState(PAGE);
+  const [onlyImg, setOnlyImg] = useState(false);
+  const imgs = useLexImages();
 
   const base = useMemo(
     () => (lex.data || []).filter((i) => i.s === subject && levelMatch(i, level)),
@@ -40,9 +44,10 @@ export default function Lexikon() {
       (i) =>
         (nq ? true : i.c === cat) &&
         (!topic || i.tk === topic) &&
-        (!nq || normalize(`${i.t} ${i.e || ''} ${i.x}`).includes(nq))
+        (!nq || normalize(`${i.id} ${i.t} ${i.e || ''} ${i.x} ${i.tk || ''} ${i.tm || ''}`).includes(nq)) &&
+        (!onlyImg || !!imgs.map?.get(i.id)?.i)
     );
-  }, [base, cat, topic, q]);
+  }, [base, cat, topic, q, onlyImg, imgs.map]);
 
   const shown = items.slice(0, limit);
   let lastTk = null;
@@ -92,7 +97,8 @@ export default function Lexikon() {
           <option value="">{level === 'alt' ? 'Minden évfolyam' : 'Minden témakör'}</option>
           {topics.map((t) => <option key={t} value={t}>{t}</option>)}
         </select>
-        <input className="input grow" placeholder="Keresés (minden kategóriában)" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="input grow" placeholder="Keresés névre, fogalomra, korszakra, témára vagy azonosítóra (pl. t32)" value={q} onChange={(e) => setQ(e.target.value)} />
+        <label className="small"><input type="checkbox" checked={onlyImg} onChange={(e) => setOnlyImg(e.target.checked)} /> csak képes tétel</label>
       </div>
 
       {lex.loading && <p className="muted">Betöltés…</p>}
@@ -110,6 +116,7 @@ export default function Lexikon() {
               {headTk && <h2 className="group-title">{i.tk}</h2>}
               {headTm && <div className="eyebrow">{i.tm}</div>}
               <div className="lex-item">
+                <LexThumb item={i} />
                 <div className="lex-term">
                   {i.t}
                   {i.e && <span className="lex-event"> – {i.e}</span>}

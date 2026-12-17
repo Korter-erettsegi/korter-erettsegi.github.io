@@ -10,6 +10,7 @@ import { useHero, toast } from '../hero.jsx';
 import { useSubject, SubjectTabs } from '../subject.jsx';
 import { loadLexika } from '../data.js';
 import { loadHp, GATES, GEO, IMG, TARGETS, CAT, QTYPE, stageName, stageOrder, backdropOf, need } from '../hosproba/data.js';
+import { LexThumb, LexVisual } from '../LexVisual.jsx';
 import './hosproba.css';
 
 const reduced = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
@@ -519,6 +520,7 @@ export function HosprobaPlay() {
 
 function BlockResult({ r, back }) {
   const b = r.block;
+  const [hp] = useHpData();
   const ok = b.status === 'teljesitett';
   return (
     <Shell wide crumbs={[[back, 'Útvonal'], [null, `${stageName(b.stage)} · ${b.block_no + 1}. szakasz – eredmény`]]}>
@@ -538,6 +540,8 @@ function BlockResult({ r, back }) {
         <h2>Megoldások és magyarázatok</h2>
         {r.rows.map((x, i) => (
           <div key={i} className={`hp-res ${x.correct ? 'good' : 'bad'}`}>
+            {/* a kép csak a lezárt szakasz megoldásainál látszik, kérdés közben nem */}
+            <LexThumb item={{ id: x.source, t: x.t, e: x.e, lexCat: hp?.src?.[x.source]?.category }} />
             <p><b>{x.correct ? '✓' : x.status === 'lejart' ? '⏱' : '✗'} {x.prompt}</b></p>
             {x.qtype === 'order'
               ? <p>Helyes sorrend: {(x.key?.order || []).map((k) => x.order?.[k]).join(' → ')}</p>
@@ -616,6 +620,7 @@ export function HosprobaMemorial() {
                   <h3>{x.c === 'évszám' ? x.e : x.t}</h3>
                   {!open[id] ? <button className="btn btn-sm" onClick={() => setOpen((o) => ({ ...o, [id]: true }))}>Felidéztem magamban – mutasd a kártyát</button> : (
                     <>
+                      <LexVisual item={x} />
                       <p>{x.c === 'évszám' ? <><b>{x.t}</b> – </> : null}{x.x}</p>
                       <p className="small muted">Forráskritikai kérdés: honnan tudjuk ezt? Milyen forrás (visszaemlékezés, hivatalos irat, korabeli sajtó) mondhat róla mást, és miért?</p>
                       <label className="small" htmlFor={`rf-${id}`}>Saját reflexió (csak ezen a gépen marad, senki nem értékeli):</label>
