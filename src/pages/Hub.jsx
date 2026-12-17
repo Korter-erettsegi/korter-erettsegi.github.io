@@ -6,6 +6,10 @@ import { useAuth } from '../App.jsx';
 import { useFeatures } from '../features.js';
 import { useAllowed, useSubject, SubjectTabs } from '../subject.jsx';
 import Kereso from '../Kereso.jsx';
+import { MenuIcon, SubjectSwitcher, LearningCard as LearningCardLite } from '../ui/kit.jsx';
+
+// saját ikon a funkciókártyákhoz (ahol van megfelelő)
+const ICON = { '/tanulas': 'leckek', '/tananyagok': 'tankonyvek', '/kovetelmenyek': 'fogalomtar', '/vazlat': 'vazlatok', '/diasorok': 'diasorok', '/forrasok': 'forrasgyujtemeny', '/abratar': 'haladas', '/modellek': 'foldrajz', '/foldgomb': 'foldgomb', '/szobeli': 'iskola', '/erettsegi-feladatok': 'gyakorlok', '/erettsegi-feladatok/topografia': 'tortenelem', '/topografia': 'foldrajz', '/feladatok': 'vazlatok', '/esszemuhely': 'forrasgyujtemeny' };
 
 // minden funkció egy helyen: [ajtó, útvonal, ikon, cím, leírás, tantárgy (ha csak az egyiknél), funkciókapcsoló, kiemelt]
 export const FEATURES = [
@@ -96,30 +100,26 @@ function GameGrid({ list }) {
 }
 
 const TITLES = {
-  tanulok: ['📚 Tanulok', 'Itt találod a tananyagot. Ha nem tudod, hol kezdd: „Leckék időrendben”.'],
-  gyakorlok: ['✍️ Gyakorlok', 'Érettségire készülsz? Itt gyakorolhatsz feladatokkal, tételekkel, térképpel.'],
-  jatek: ['🎮 Játék', 'Tanulás játékosan – egyedül vagy az osztálytársaiddal.'],
+  tanulok: ['Tanulok', 'tanulok'],
+  gyakorlok: ['Gyakorlok', 'gyakorlok'],
+  jatek: ['Játék', 'jatek'],
 };
 
 export default function Hub({ door }) {
   const { isTeacher } = useAuth();
   const list = useVisibleFeatures().filter((f) => f[0] === door);
   const [subj] = useSubject();
-  const [t, lead] = TITLES[door];
+  const [t, ic] = TITLES[door];
   return (
-    <div className="container page hub">
-      <h1>{t}</h1>
-      <p className="lead">{lead}</p>
-      {door !== 'jatek' && <SubjectTabs />}
-      {door !== 'jatek' && <Kereso compact />}
+    <div className="kt-page hub">
+      <div className="kt-title"><MenuIcon name={ic} size={40} /><h1>{t}</h1></div>
+      {door !== 'jatek' && <SubjectSwitcher><div className="kt-search"><Kereso compact /></div></SubjectSwitcher>}
       {door === 'jatek' ? <GameGrid list={list} /> : (
-      <div className="hub-grid">
-        {list.map(([, to0, ic, title, desc, , , big]) => { const to = to0 === '/foldgomb' && subj === 'foldrajz' ? '/foldtortenet' : to0; return (
-          <Link key={to} to={to} className={`hub-card${big ? ' big' : ''}`}>
-            <span className="hub-ic">{ic}</span>
-            <span className="hub-t">{title}</span>
-            <span className="hub-d">{desc}</span>
-          </Link>
+      <div className="kt-lgrid kt-fade" key={subj}>
+        {list.map(([, to0, ic2, title, desc]) => { const to = to0 === '/foldgomb' && subj === 'foldrajz' ? '/foldtortenet' : to0; return (
+          ICON[to0]
+            ? <LearningCardLite key={to} to={to} icon={ICON[to0]} title={title} desc={desc} />
+            : <Link key={to} to={to} className="kt-lcard"><span className="kt-lcard-ic hub-ic">{ic2}</span><span className="kt-lcard-sep" aria-hidden /><span className="kt-lcard-body"><span className="kt-lcard-t">{title}</span><span className="kt-lcard-d">{desc}</span></span></Link>
         ); })}
       </div>)}
       {isTeacher && <p className="small muted mt">Tanárként minden funkciót látsz; a diákok az osztályuknak bekapcsolt részeket látják.</p>}

@@ -23,6 +23,9 @@ import Skyline from '../Skyline.jsx';
 import { MaterialFigures } from '../FigureGallery.jsx';
 import { pageRange } from '../figures.js';
 import { UNIVERSAL, HUNGARIAN, tpos, TICKS, yearLabel } from '../studyEras.js';
+import { subtopicsOfLesson } from '../altemak.js';
+import { subtopicById, topicByKey } from '../graphics.js';
+import { TopicBanner } from '../ui/kit.jsx';
 
 const MAT_COLORS = ['#b5651d', '#2e86ab', '#7b4b94', '#2a9d8f', '#c8553d', '#5f7a2b', '#8d5a97', '#d17a22', '#3d5a80', '#9c6644', '#457b9d', '#6a4c93', '#588157'];
 
@@ -441,6 +444,9 @@ const STEPS = [
   ['tobb', '➕ Továbbiak', 'Források, Mentor, videók', ['forrasok', 'kerdezz', 'video']],
 ];
 const stepOf = (k) => STEPS.find((g) => g[3].includes(k))?.[0] || 'megertem';
+// egységes füles navigáció a leckén belül; a többi rész a „Továbbiak” alatt
+const LESSON_TABS = [['teljes', 'Tananyag'], ['vazlat', 'Vázlat'], ['cornell', 'Cornell-jegyzet'], ['terkep', 'Gondolattérkép'], ['fogalmak', 'Tanulókártyák'], ['lepesek', 'Gyakorlás']];
+const EXTRA_TABS = [['tankonyv', 'Tankönyv oldalai'], ['evszamok', 'Évszámok'], ['szemelyek', 'Személyek és helyek'], ['ok', 'Ok és okozat'], ['forrasok', 'Források'], ['kerdezz', 'Kérdezz a Mentortól'], ['video', 'Videók']];
 
 export function StudyChapter() {
   const { mid, idx } = useParams();
@@ -460,6 +466,9 @@ export function StudyChapter() {
   const al = alRaw != null && alRaw !== '' && Number.isFinite(Number(alRaw)) ? Number(alRaw) : null;
   const key = al != null ? 1000 + i * 50 + al : i;
   const setTab = (k) => setSp2((p) => { const n = new URLSearchParams(p); n.set('ful', k); return n; }, { replace: true });
+  // a Tanulok oldal „Cornell-jegyzetek / Gondolattérképek / Tanulókártyák” kártyájáról érkezve az a fül nyílik meg
+  useEffect(() => { try { const f = sessionStorage.getItem('kortar-next-ful'); if (f && !sp2.get('ful') && TABS.some(([k]) => k === f)) setTab(f); sessionStorage.removeItem('kortar-next-ful'); } catch { /* nincs */ } }, []);
+  const [more, setMore] = useState(false);
   const [full, setFull] = useState({ loading: true });
 
   useEffect(() => {
@@ -555,11 +564,14 @@ export function StudyChapter() {
 
   const sub0 = al != null ? dig?.chapters?.[i]?.subs?.[al] : null;
   const meta = sub0 ? { ...dig.chapters[i], title: sub0.label, from: sub0.from, to: sub0.to, scope: sub0.scope } : dig?.chapters?.[i];
+  // a követelményrendszer altémája (fejléc, morzsamenü) – csak az érettségi szintű tankönyvi leckéknél
+  const subT = mat && mat.level !== 'alt' && sub0 ? subtopicById(subtopicsOfLesson(sub0.num, sub0.label)[0]) : null;
+  const topT = subT ? topicByKey(subT.key) : null;
   const era = meta || mat ? eraFor({ from: meta?.from, to: meta?.to, scope: meta?.scope, subject: mat?.subject, text: `${meta?.title || ''} ${mat?.title || ''} ${mat?.topic || ''}` }) : null;
   // „Folytasd” a kezdőlapon: az utoljára megnyitott lecke
   useEffect(() => {
     if (!meta?.title) return;
-    try { localStorage.setItem('kortar-folytasd', JSON.stringify({ to: `/tanulas/${mid}/${i}${sp2.get('al') ? `?al=${sp2.get('al')}` : ''}`, title: meta.title, mat: mat?.title || '', at: Date.now() })); } catch { /* nincs tárhely */ }
+    try { localStorage.setItem('kortar-folytasd', JSON.stringify({ to: `/tanulas/${mid}/${i}${sp2.get('al') ? `?al=${sp2.get('al')}` : ''}`, title: meta.title, mat: mat?.title || '', num: sub0?.num || '', subject: mat?.subject || '', level: mat?.level || '', at: Date.now() })); } catch { /* nincs tárhely */ }
   }, [meta?.title, mid, i, sp2.get('al')]);
 
   const ctxText = useMemo(() => (ch ? [
@@ -586,8 +598,17 @@ export function StudyChapter() {
       <p className="row space wrap"><Link to="/tanulas">← Idővonal</Link>{full.pdfLinks?.length
         ? <span className="small">{full.pdfLinks.map((l) => <a key={l.url} href={l.url} target="_blank" rel="noreferrer" style={{ marginLeft: 12 }}>📄 PDF: {l.label}</a>)}</span>
         : mat && !full.loading && full.secs?.length > 0 && <Link to={`/tananyagok/${mid}`} className="small">{sub0?.imgs ? '📚 A tankönyv összes leckéje' : '📄 Az eredeti PDF megnyitása'}</Link>}</p>
-      <p className="emp-kicker">{mat?.title}</p>
-      <h1>{meta ? (sub0 ? meta.title : `${i + 1}. ${meta.title}`) : 'Fejezet'}</h1>
+      {subT ? (
+        <>
+          <nav className="kt-crumbs" aria-label="Hol vagy"><Link to="/tanulok">Tanulok</Link><span aria-hidden>›</span><Link to={`/temakor/${topT.key}`}>{topT.num}. {topT.title}</Link><span aria-hidden>›</span><Link to={`/temakor/${topT.key}/${subT.id}`}>{subT.num}. {subT.title}</Link></nav>
+          <TopicBanner type="fejlec" id={subT.id} kicker={`${subT.num}. ${subT.title} · ${mat?.subject === 'foldrajz' ? 'Földrajz' : 'Történelem'}`} title={meta?.title || 'Lecke'} sub={mat?.title} />
+        </>
+      ) : (
+        <>
+          <p className="emp-kicker">{mat?.title}</p>
+          <h1>{meta ? (sub0 ? meta.title : `${i + 1}. ${meta.title}`) : 'Fejezet'}</h1>
+        </>
+      )}
       {meta && (meta.from != null || meta.summary) && <p className="muted">{meta.from != null ? `${yearLabel(meta.from)} – ${yearLabel(meta.to)}` : ''}{meta.from != null && meta.summary ? ' · ' : ''}{meta.summary || ''}</p>}
 
       {dig && (
@@ -605,23 +626,22 @@ export function StudyChapter() {
       {(ch || full.secs?.length) && (
         <>
           {ch && <KnowBox ch={ch} />}
-          <div className="study-steps" role="tablist" aria-label="Tanulási lépések">
-            {STEPS.map(([g, l, d, ks]) => (
-              <button key={g} role="tab" aria-selected={stepOf(tab) === g} className={`step-btn${stepOf(tab) === g ? ' active' : ''}${g === 'tobb' ? ' more' : ''}`} onClick={() => stepOf(tab) !== g && setTab(ks[0])}>
-                <b>{l}</b><small>{d}</small>
-              </button>
-            ))}
+          <div className="study-tabs kt-lessontabs" role="tablist" aria-label="A lecke részei">
+            {LESSON_TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
+            <button type="button" role="tab" aria-selected={EXTRA_TABS.some(([k]) => k === tab)} aria-expanded={more || EXTRA_TABS.some(([k]) => k === tab)} className={EXTRA_TABS.some(([k]) => k === tab) ? 'active' : ''} onClick={() => setMore(!more)}>Továbbiak ▾</button>
           </div>
-          <div className="study-tabs" role="tablist">
-            {STEPS.find((g) => g[0] === stepOf(tab))[3].filter((k) => k !== 'tankonyv' || sub0?.tk?.length).map((k) => TABS.find((t) => t[0] === k)).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
-            {stepOf(tab) === 'ellenorzom' && ch && <Link role="tab" className="study-tab-link" to={`/porgeto?lecke=${mid}:${i}${al != null ? `:${al}` : ''}`}>🎡 Korpörgető ebből</Link>}
-            {stepOf(tab) === 'ellenorzom' && ch && <Link role="tab" className="study-tab-link" to={`/toronyostrom?anyag=${mid}&fejezet=${key}`}>🏰 Toronyroham ebből</Link>}
-            {stepOf(tab) === 'ellenorzom' && ch && <Link role="tab" className="study-tab-link" to={`/idoutazo?lecke=${mid}:${i}${al != null ? `:${al}` : ''}`}>⏳ Időzavar</Link>}
-            {stepOf(tab) === 'ellenorzom' && ch && <Link role="tab" className="study-tab-link" to={`/kivagyoken?lecke=${mid}:${i}${al != null ? `:${al}` : ''}`}>🎭 Álarc mögött</Link>}
-            {stepOf(tab) === 'ellenorzom' && <button role="tab" onClick={() => document.querySelector('.fgy-practice')?.scrollIntoView({ behavior: 'smooth' })}>✍️ Érettségi feladatok</button>}
-          </div>
+          {(more || EXTRA_TABS.some(([k]) => k === tab) || tab === 'lepesek') && (
+            <div className="study-tabs study-tabs-more" role="tablist" aria-label="További részek">
+              {EXTRA_TABS.filter(([k]) => k !== 'tankonyv' || sub0?.tk?.length).map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
+              {ch && <Link className="study-tab-link" to={`/porgeto?lecke=${mid}:${i}${al != null ? `:${al}` : ''}`}>Korpörgető ebből</Link>}
+              {ch && <Link className="study-tab-link" to={`/toronyostrom?anyag=${mid}&fejezet=${key}`}>Toronyroham ebből</Link>}
+              {ch && <Link className="study-tab-link" to={`/idoutazo?lecke=${mid}:${i}${al != null ? `:${al}` : ''}`}>Időzavar</Link>}
+              {ch && <Link className="study-tab-link" to={`/kivagyoken?lecke=${mid}:${i}${al != null ? `:${al}` : ''}`}>Álarc mögött</Link>}
+              {mat?.subject === 'tortenelem' && mat?.level !== 'alt' && <button type="button" onClick={() => document.querySelector('.fgy-practice')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>Érettségi feladatok</button>}
+            </div>
+          )}
           <FullscreenBox className="panel study-panel">
-            {!ch && tab !== 'teljes' && tab !== 'tankonyv' && <div className="study-loading"><span className="spinner" /> A Mentor még dolgozik ezen a részen – addig olvasd a „📖 Teljes tananyag” fület!</div>}
+            {!ch && tab !== 'teljes' && tab !== 'tankonyv' && <div className="study-loading"><span className="spinner" /> A Mentor még dolgozik ezen a részen – addig olvasd a „Tananyag” fület!</div>}
             {tab === 'tankonyv' && <TkPages tk={sub0?.tk} />}
             {tab === 'teljes' && <FullText key={`${mid}-${i}-${al}`} tk={sub0?.tk} pageImgs={sub0?.imgs} pdfUrl={full.pdfLinks?.find((l) => !l.url.includes('#page='))?.url} secs={full.secs} from={full.from} images={full.images} body={full.body} loading={full.loading} error={full.error} />}
             {ch && tab === 'vazlat' && <Timeline periods={periodsOf(ch, meta)} />}

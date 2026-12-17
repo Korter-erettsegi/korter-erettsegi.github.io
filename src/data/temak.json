@@ -1,0 +1,559 @@
+[
+  {
+    "key": "T01",
+    "title": "1. Az ókor",
+    "icons": [
+      {
+        "id": "T01_1",
+        "num": "1.1",
+        "title": "Politika"
+      },
+      {
+        "id": "T01_2",
+        "num": "1.2",
+        "title": "Ókori civilizációk öröksége"
+      },
+      {
+        "id": "T01_3",
+        "num": "1.3",
+        "title": "Vallások"
+      }
+    ]
+  },
+  {
+    "key": "T02",
+    "title": "2. A középkor",
+    "icons": [
+      {
+        "id": "T02_1",
+        "num": "2.1",
+        "title": "Az iszlám világ"
+      },
+      {
+        "id": "T02_2",
+        "num": "2.2",
+        "title": "Gazdaság, társadalom, állam"
+      },
+      {
+        "id": "T02_3",
+        "num": "2.3",
+        "title": "Egyház és kultúra"
+      },
+      {
+        "id": "T02_4",
+        "num": "2.4",
+        "title": "Magyar őstörténet és honfoglalás"
+      },
+      {
+        "id": "T02_5",
+        "num": "2.5",
+        "title": "Államalapítás és Árpád-kor"
+      },
+      {
+        "id": "T02_6",
+        "num": "2.6",
+        "title": "A vegyesházi királyok kora"
+      }
+    ]
+  },
+  {
+    "key": "T03",
+    "title": "3. A kora újkor",
+    "icons": [
+      {
+        "id": "T03_1",
+        "num": "3.1",
+        "title": "A földrajzi felfedezések"
+      },
+      {
+        "id": "T03_2",
+        "num": "3.2",
+        "title": "Reformáció és katolikus megújulás"
+      },
+      {
+        "id": "T03_3",
+        "num": "3.3",
+        "title": "Törökellenes és rendi küzdelmek"
+      },
+      {
+        "id": "T03_4",
+        "num": "3.4",
+        "title": "Erdély"
+      },
+      {
+        "id": "T03_5",
+        "num": "3.5",
+        "title": "Magyarország a Habsburg Birodalomban"
+      },
+      {
+        "id": "T03_6",
+        "num": "3.6",
+        "title": "A felvilágosodás"
+      }
+    ]
+  },
+  {
+    "key": "T04",
+    "title": "4. Az újkor",
+    "icons": [
+      {
+        "id": "T04_1",
+        "num": "4.1",
+        "title": "Politikai eszmék"
+      },
+      {
+        "id": "T04_2",
+        "num": "4.2",
+        "title": "Az ipari forradalom első hulláma"
+      },
+      {
+        "id": "T04_3",
+        "num": "4.3",
+        "title": "A reformkor"
+      },
+      {
+        "id": "T04_4",
+        "num": "4.4",
+        "title": "Forradalom és szabadságharc"
+      },
+      {
+        "id": "T04_5",
+        "num": "4.5",
+        "title": "Az ipari forradalom második hulláma"
+      },
+      {
+        "id": "T04_6",
+        "num": "4.6",
+        "title": "A szocializmus"
+      },
+      {
+        "id": "T04_7",
+        "num": "4.7",
+        "title": "Polgári állam és nagyhatalmi törekvések"
+      },
+      {
+        "id": "T04_8",
+        "num": "4.8",
+        "title": "A dualizmus kora"
+      },
+      {
+        "id": "T04_9",
+        "num": "4.9",
+        "title": "A nemzetiségi kérdés Magyarországon"
+      }
+    ]
+  },
+  {
+    "key": "T05",
+    "title": "5. A világháborúk kora",
+    "icons": [
+      {
+        "id": "T05_1",
+        "num": "5.1",
+        "title": "Az első világháború"
+      },
+      {
+        "id": "T05_2",
+        "num": "5.2",
+        "title": "Politikai változások a háború után"
+      },
+      {
+        "id": "T05_3",
+        "num": "5.3",
+        "title": "Párizs környéki békék"
+      },
+      {
+        "id": "T05_4",
+        "num": "5.4",
+        "title": "Állam, ideológia és gazdaság a két világháború között"
+      },
+      {
+        "id": "T05_5",
+        "num": "5.5",
+        "title": "Politika és gazdaság Magyarországon"
+      },
+      {
+        "id": "T05_6",
+        "num": "5.6",
+        "title": "Társadalom és életmód Magyarországon"
+      },
+      {
+        "id": "T05_7",
+        "num": "5.7",
+        "title": "A második világháború"
+      },
+      {
+        "id": "T05_8",
+        "num": "5.8",
+        "title": "Magyarország a második világháborúban"
+      },
+      {
+        "id": "T05_9",
+        "num": "5.9",
+        "title": "A holokauszt Európában és Magyarországon"
+      },
+      {
+        "id": "T05_10",
+        "num": "5.10",
+        "title": "Magyarország pusztulása"
+      }
+    ]
+  },
+  {
+    "key": "T06",
+    "title": "6. A hidegháború kora",
+    "icons": [
+      {
+        "id": "T06_1",
+        "num": "6.1",
+        "title": "A hidegháború kora"
+      },
+      {
+        "id": "T06_2",
+        "num": "6.2",
+        "title": "A kétpólusú világ felbomlása"
+      },
+      {
+        "id": "T06_3",
+        "num": "6.3",
+        "title": "A kommunista diktatúra"
+      },
+      {
+        "id": "T06_4",
+        "num": "6.4",
+        "title": "Az 1956-os forradalom és szabadságharc"
+      },
+      {
+        "id": "T06_5",
+        "num": "6.5",
+        "title": "A kádári diktatúra"
+      },
+      {
+        "id": "T06_6",
+        "num": "6.6",
+        "title": "A rendszerváltoztatás Magyarországon"
+      }
+    ]
+  },
+  {
+    "key": "T07",
+    "title": "7. A jelenkor",
+    "icons": [
+      {
+        "id": "T07_1",
+        "num": "7.1",
+        "title": "Nemzetközi együttműködés és globális világ"
+      },
+      {
+        "id": "T07_2",
+        "num": "7.2",
+        "title": "Politikai intézmények"
+      },
+      {
+        "id": "T07_3",
+        "num": "7.3",
+        "title": "Nemzet"
+      }
+    ]
+  },
+  {
+    "key": "F01",
+    "title": "1. Tájékozódás a földrajzi térben",
+    "icons": [
+      {
+        "id": "F01_1",
+        "num": "1.1",
+        "title": "A térkép"
+      },
+      {
+        "id": "F01_2",
+        "num": "1.2",
+        "title": "Tájékozódás a térképpel"
+      },
+      {
+        "id": "F01_3",
+        "num": "1.3",
+        "title": "Távérzékelés és térinformatika"
+      }
+    ]
+  },
+  {
+    "key": "F02",
+    "title": "2. Tájékozódás a kozmikus térben és az időben",
+    "icons": [
+      {
+        "id": "F02_1",
+        "num": "2.1",
+        "title": "A Világegyetem"
+      },
+      {
+        "id": "F02_2",
+        "num": "2.2",
+        "title": "A Nap és kísérői"
+      },
+      {
+        "id": "F02_3",
+        "num": "2.3",
+        "title": "A Föld és mozgásai"
+      },
+      {
+        "id": "F02_4",
+        "num": "2.4",
+        "title": "Űrkutatás"
+      }
+    ]
+  },
+  {
+    "key": "F03",
+    "title": "3. A geoszférák földrajza",
+    "icons": [
+      {
+        "id": "F03_1",
+        "num": "3.1",
+        "title": "Kőzetburok"
+      },
+      {
+        "id": "F03_2",
+        "num": "3.2",
+        "title": "Levegőburok"
+      },
+      {
+        "id": "F03_3",
+        "num": "3.3",
+        "title": "Vízburok"
+      }
+    ]
+  },
+  {
+    "key": "F04",
+    "title": "4. A geoszférák kölcsönhatásai, a földrajzi övezetesség",
+    "icons": [
+      {
+        "id": "F04_1",
+        "num": "4.1",
+        "title": "A földfelszín formálódása"
+      },
+      {
+        "id": "F04_2",
+        "num": "4.2",
+        "title": "A külső erők felszínformálása"
+      },
+      {
+        "id": "F04_3",
+        "num": "4.3",
+        "title": "A talaj"
+      },
+      {
+        "id": "F04_4",
+        "num": "4.4",
+        "title": "A geoszférák kapcsolatai"
+      },
+      {
+        "id": "F04_5",
+        "num": "4.5",
+        "title": "Éghajlati övezetek"
+      },
+      {
+        "id": "F04_6",
+        "num": "4.6",
+        "title": "Vízszintes övezetesség"
+      },
+      {
+        "id": "F04_7",
+        "num": "4.7",
+        "title": "Függőleges övezetesség"
+      },
+      {
+        "id": "F04_8",
+        "num": "4.8",
+        "title": "Földtörténet"
+      }
+    ]
+  },
+  {
+    "key": "F05",
+    "title": "5. Átalakuló települések, eltérő demográfiai problémák a 21. században",
+    "icons": [
+      {
+        "id": "F05_1",
+        "num": "5.1",
+        "title": "A népesség földrajza"
+      },
+      {
+        "id": "F05_2",
+        "num": "5.2",
+        "title": "Településtípusok és urbanizáció"
+      }
+    ]
+  },
+  {
+    "key": "F06",
+    "title": "6. A nemzetgazdaságtól a globális világgazdaságig",
+    "icons": [
+      {
+        "id": "F06_1",
+        "num": "6.1",
+        "title": "Nemzetgazdaságok és világgazdaság"
+      },
+      {
+        "id": "F06_2",
+        "num": "6.2",
+        "title": "Integráció"
+      },
+      {
+        "id": "F06_3",
+        "num": "6.3",
+        "title": "Globalizáció"
+      },
+      {
+        "id": "F06_4",
+        "num": "6.4",
+        "title": "A monetáris világ"
+      }
+    ]
+  },
+  {
+    "key": "F07",
+    "title": "7. Magyarország – helyünk a Kárpát-medencében és Európában",
+    "icons": [
+      {
+        "id": "F07_1",
+        "num": "7.1",
+        "title": "A Kárpát-medence"
+      },
+      {
+        "id": "F07_2",
+        "num": "7.2",
+        "title": "Hazánk természeti adottságai"
+      },
+      {
+        "id": "F07_3",
+        "num": "7.3",
+        "title": "Hazánk társadalma"
+      },
+      {
+        "id": "F07_4",
+        "num": "7.4",
+        "title": "Gazdasági fejlődés"
+      },
+      {
+        "id": "F07_5",
+        "num": "7.5",
+        "title": "Hazánk tájai"
+      },
+      {
+        "id": "F07_6",
+        "num": "7.6",
+        "title": "Magyarországi régiók"
+      },
+      {
+        "id": "F07_7",
+        "num": "7.7",
+        "title": "Örökségvédelem"
+      },
+      {
+        "id": "F07_8",
+        "num": "7.8",
+        "title": "Környezeti állapot"
+      },
+      {
+        "id": "F07_9",
+        "num": "7.9",
+        "title": "Határokon átívelő kapcsolatok"
+      }
+    ]
+  },
+  {
+    "key": "F08",
+    "title": "8. Európa földrajza",
+    "icons": [
+      {
+        "id": "F08_1",
+        "num": "8.1",
+        "title": "Európa természetföldrajza"
+      },
+      {
+        "id": "F08_2",
+        "num": "8.2",
+        "title": "Európa társadalomföldrajza"
+      },
+      {
+        "id": "F08_3",
+        "num": "8.3",
+        "title": "Az Európai Unió"
+      },
+      {
+        "id": "F08_4",
+        "num": "8.4",
+        "title": "Európa regionális földrajza"
+      }
+    ]
+  },
+  {
+    "key": "F09",
+    "title": "9. Az Európán kívüli kontinensek földrajza",
+    "icons": [
+      {
+        "id": "F09_1",
+        "num": "9.1",
+        "title": "A kontinensek jellemzői"
+      },
+      {
+        "id": "F09_2",
+        "num": "9.2",
+        "title": "Ázsia"
+      },
+      {
+        "id": "F09_3",
+        "num": "9.3",
+        "title": "Ausztrália és Óceánia"
+      },
+      {
+        "id": "F09_4",
+        "num": "9.4",
+        "title": "Sarkvidékek"
+      },
+      {
+        "id": "F09_5",
+        "num": "9.5",
+        "title": "Afrika"
+      },
+      {
+        "id": "F09_6",
+        "num": "9.6",
+        "title": "Amerika"
+      }
+    ]
+  },
+  {
+    "key": "F10",
+    "title": "10. Helyi problémák, globális kihívások, a fenntartható jövő dilemmái",
+    "icons": [
+      {
+        "id": "F10_1",
+        "num": "10.1",
+        "title": "Globális környezetszennyezés"
+      },
+      {
+        "id": "F10_2",
+        "num": "10.2",
+        "title": "Demográfiai és urbanizációs problémák"
+      },
+      {
+        "id": "F10_3",
+        "num": "10.3",
+        "title": "Élelmezés és egészség"
+      },
+      {
+        "id": "F10_4",
+        "num": "10.4",
+        "title": "A fogyasztás és növekedés következményei"
+      },
+      {
+        "id": "F10_5",
+        "num": "10.5",
+        "title": "Környezetvédelem és globális béke"
+      }
+    ]
+  }
+]

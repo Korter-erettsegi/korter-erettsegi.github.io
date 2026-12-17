@@ -5,6 +5,7 @@ import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import Room from '../Room.jsx';
 import Kereso from '../Kereso.jsx';
+import { MenuIcon } from '../ui/kit.jsx';
 
 // a belépés utáni első képernyő teteje: kérdés + kereső egy sorban, alatta „Itt tartottál” sáv a folytatáshoz
 function StartPanel({ name }) {
@@ -13,12 +14,12 @@ function StartPanel({ name }) {
   return (
     <section className="start-panel">
       <div className="start-row">
-        <div>{name && <p className="start-hi">Szia, {name}! 👋</p>}<h1 className="start-q">Mit szeretnél ma csinálni?</h1></div>
+        <div>{name && <p className="start-hi">Szia, {name}!</p>}<h1 className="start-q">Mit szeretnél ma csinálni?</h1></div>
         <Kereso compact />
       </div>
       {last?.to && (
         <div className="start-continue">
-          <svg viewBox="0 0 48 32" width="44" height="30" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M24 7c-5-4-13-4-20-2v22c7-2 15-2 20 2 5-4 13-4 20-2V5c-7-2-15-2-20 2zM24 7v22" /></svg>
+          <MenuIcon name="tanulok" size={36} />
           <span className="start-sep" />
           <span className="start-where">Itt tartottál · <b>{last.title}</b></span>
           <Link to={last.to} className="start-go">Folytatás →</Link>
