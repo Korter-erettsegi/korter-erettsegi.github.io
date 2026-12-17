@@ -94,7 +94,7 @@ function Game({ st, update, hero, saved }) {
   const era = W.eras[Math.min(st.era, W.eras.length) - 1];
   const wrap = useRef(null); const cvs = useRef(null);
   const [view, setView] = useState(null);
-  const [zoom, setZoom] = useState(1.25);
+  const [zoom, setZoom] = useState(2.4);
   const [cur, setCur] = useState([Math.floor(st.N / 2), Math.floor(st.N / 2)]);
   const [tool, setTool] = useState(null); // épület-azonosító | 'ut' | null
   const [cat, setCat] = useState('lakas');
@@ -125,7 +125,7 @@ function Game({ st, update, hero, saved }) {
   useEffect(() => {
     const el = wrap.current; if (!el) return undefined;
     const ro = new ResizeObserver(() => {
-      const w = el.clientWidth; const h = Math.max(360, Math.min(720, w * 0.68));
+      const w = el.clientWidth; const h = Math.max(420, Math.min(760, w * 0.7));
       setView((v) => ({ ...makeView(st.N, w, h, zoom), panX: v?.panX || 0, panY: v?.panY || 0 }));
     });
     ro.observe(el); return () => ro.disconnect();
@@ -134,13 +134,14 @@ function Game({ st, update, hero, saved }) {
   // ---------- lakók (csak az európai világban van lakóatlasz) ----------
   useEffect(() => {
     if (!W.living) { people.current = []; return; }
-    const land = st.cells.filter((c) => (c.b || c.road) && !TERRAIN[c.t].water);
+    // a lakók az épületek melletti szabad földön és az utakon járnak
+    const land = st.cells.filter((c) => !c.b && TERRAIN[c.t].build && (c.road || neigh(st.cells, st.N, c.x, c.y).some((n) => n.b)));
     const n = Math.min(10, Math.ceil(stats.n / 2));
     const sprites = Object.entries(W.living).filter(([e]) => Number(e) <= st.era).flatMap(([e, l]) => l.map((s) => [Number(e), s]));
     const recent = sprites.filter(([e]) => e >= st.era - 1);
     people.current = Array.from({ length: land.length ? n : 0 }, (_, i) => {
       const c = land[(i * 7) % land.length]; const pool = recent.length ? recent : sprites;
-      return { x: c.x + 0.5, y: c.y + 0.5, tx: c.x + 0.5, ty: c.y + 0.5, sprite: pool[i % pool.length][1] };
+      return { x: c.x, y: c.y, tx: c.x, ty: c.y, wait: 1500 + i * 700, dir: 1, sprite: pool[i % pool.length][1] };
     });
   }, [stats.n, st.era, W]);
 
@@ -155,13 +156,19 @@ function Game({ st, update, hero, saved }) {
     let raf = 0; let last = performance.now();
     const tick = (t) => {
       const dt = Math.min(100, t - last); last = t;
+      // a lakók sétálnak: lassan, megállásokkal, csak járható mezőn (út, épület melletti föld)
       if (!still) for (const p of people.current) {
         const dx = p.tx - p.x; const dy = p.ty - p.y; const d = Math.hypot(dx, dy);
-        if (d < 0.02) {
-          const cell = at(st.cells, st.N, Math.floor(p.x), Math.floor(p.y));
-          const opts = cell ? neigh(st.cells, st.N, cell.x, cell.y).filter((n) => !TERRAIN[n.t].water && !TERRAIN[n.t].rock && !TERRAIN[n.t].forest) : [];
-          if (opts.length) { const n = opts[Math.floor(Math.random() * opts.length)]; p.tx = n.x + 0.3 + Math.random() * 0.4; p.ty = n.y + 0.3 + Math.random() * 0.4; }
-        } else { const sp = 0.0006 * dt; p.x += (dx / d) * Math.min(sp, d); p.y += (dy / d) * Math.min(sp, d); }
+        if (d < 0.01) {
+          p.wait -= dt; if (p.wait > 0) continue;
+          const cell = at(st.cells, st.N, Math.round(p.x), Math.round(p.y));
+          const opts = cell ? neigh(st.cells, st.N, cell.x, cell.y).filter((n) => !TERRAIN[n.t].water && !TERRAIN[n.t].rock && !TERRAIN[n.t].forest && (!n.b || n.road)) : [];
+          if (opts.length) { const n = opts[Math.floor(Math.random() * opts.length)]; p.tx = n.x + (Math.random() - 0.5) * 0.5; p.ty = n.y + (Math.random() - 0.5) * 0.5; }
+          p.wait = 2000 + Math.random() * 5000;
+        } else {
+          const sp = 0.00022 * dt; p.x += (dx / d) * Math.min(sp, d); p.y += (dy / d) * Math.min(sp, d);
+          p.dir = (dx - dy) < 0 ? -1 : 1;
+        }
       }
       const night = dayMode === 'est' ? 0.32 : dayMode === 'auto' && !still ? Math.max(0, Math.sin(t / 30000) * 0.32) : 0;
       const b = tool && tool !== 'ut' ? catalog[tool] : null;
@@ -306,8 +313,8 @@ function Game({ st, update, hero, saved }) {
     if (mv) { e.preventDefault(); setCur(([x, y]) => [Math.max(0, Math.min(st.N - 1, x + mv[0])), Math.max(0, Math.min(st.N - 1, y + mv[1]))]); return; }
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (tool && cur) place(cur[0], cur[1]); }
     if (e.key === 'Escape') setTool(null);
-    if (e.key === '+') setZoom((z) => Math.min(2.2, z + 0.15));
-    if (e.key === '-') setZoom((z) => Math.max(0.7, z - 0.15));
+    if (e.key === '+') setZoom((z) => Math.min(5, z + 0.3));
+    if (e.key === '-') setZoom((z) => Math.max(0.8, z - 0.3));
   };
 
   const avail = W.buildings.filter((b) => b.era <= st.era);
@@ -361,10 +368,10 @@ function Game({ st, update, hero, saved }) {
             <canvas ref={cvs} className="e2-canvas" tabIndex={0} role="application"
               aria-label={`${W.name} térképe. Nyilakkal mozoghatsz, Enterrel építhetsz, + és − gombbal nagyíthatsz.`}
               onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerLeave={() => { drag.current = null; }} onKeyDown={onKey}
-              onWheel={(e) => { if (e.ctrlKey || e.metaKey) return; setZoom((z) => Math.max(0.7, Math.min(2.2, z - Math.sign(e.deltaY) * 0.1))); }} />
+              onWheel={(e) => { if (e.ctrlKey || e.metaKey) return; setZoom((z) => Math.max(0.8, Math.min(5, z - Math.sign(e.deltaY) * 0.2))); }} />
             <div className="e2-zoom">
-              <button onClick={() => setZoom((z) => Math.min(2.2, z + 0.15))} aria-label="Nagyítás">＋</button>
-              <button onClick={() => setZoom((z) => Math.max(0.7, z - 0.15))} aria-label="Kicsinyítés">－</button>
+              <button onClick={() => setZoom((z) => Math.min(5, z + 0.3))} aria-label="Nagyítás">＋</button>
+              <button onClick={() => setZoom((z) => Math.max(0.8, z - 0.3))} aria-label="Kicsinyítés">－</button>
               <button onClick={() => setView((v) => ({ ...v, panX: 0, panY: 0 }))} aria-label="Középre">⌖</button>
               <button onClick={() => setDayMode((m) => (m === 'nap' ? 'est' : m === 'est' ? (reduced() ? 'nap' : 'auto') : 'nap'))} aria-label="Napszak">{dayMode === 'nap' ? '☀️' : dayMode === 'est' ? '🌙' : '🌗'}</button>
             </div>

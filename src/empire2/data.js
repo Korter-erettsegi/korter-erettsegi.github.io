@@ -8,7 +8,7 @@ export const spr = (p) => `${G}${p}.webp`;
 // terep: sprite + tulajdonságok
 export const TERRAIN = {
   fu: { name: 'Síkság (füves)', img: 'terep/fu', build: true },
-  arter: { name: 'Ártér', img: 'terep/fu', tint: 'rgba(80,150,210,.22)', build: true, flood: true, info: 'Termékeny, de áradáskor víz alá kerülhet.' },
+  arter: { name: 'Ártér', img: 'terep/fu', tint: 'rgba(90,160,190,.10)', build: true, flood: true, info: 'Termékeny, de áradáskor víz alá kerülhet.' },
   homok: { name: 'Homokos part', img: 'terep/homok', build: true },
   domb: { name: 'Domb', img: 'terep/domb', build: true, high: true },
   magaspart: { name: 'Magaspart', img: 'terep/domb', build: true, high: true, info: 'Árvízmentes, magasabb partszakasz.' },

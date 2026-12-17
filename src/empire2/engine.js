@@ -94,39 +94,54 @@ const diamond = (ctx, v, cx, cy, lift = 0) => {
   ctx.beginPath(); ctx.moveTo(cx, cy - v.hh - lift); ctx.lineTo(cx + v.hw, cy - lift); ctx.lineTo(cx, cy + v.hh - lift); ctx.lineTo(cx - v.hw, cy - lift); ctx.closePath();
 };
 
-function drawWater(ctx, v, cx, cy, c, t, lake) {
-  const th = 28 * v.s; const drop = 8 * v.s;
-  // oldallapok (a mélység a part alatt)
-  ctx.fillStyle = '#5b4a35';
+let WATER = null;
+function waterPattern(ctx) {
+  if (!WATER) { WATER = new Image(); WATER.src = `${G}terep/viz_textura.webp`; }
+  return WATER.complete && WATER.naturalWidth ? ctx.createPattern(WATER, 'repeat') : null;
+}
+function drawWater(ctx, v, cx, cy, c, t, lake, cells, N) {
+  const th = 28 * v.s; const drop = 9 * v.s;
+  // oldallapok: a meder földje
+  ctx.fillStyle = '#6b5236';
   ctx.beginPath(); ctx.moveTo(cx - v.hw, cy); ctx.lineTo(cx, cy + v.hh); ctx.lineTo(cx, cy + v.hh + th); ctx.lineTo(cx - v.hw, cy + th); ctx.fill();
-  ctx.fillStyle = '#4a3b2a';
+  ctx.fillStyle = '#563f28';
   ctx.beginPath(); ctx.moveTo(cx + v.hw, cy); ctx.lineTo(cx, cy + v.hh); ctx.lineTo(cx, cy + v.hh + th); ctx.lineTo(cx + v.hw, cy + th); ctx.fill();
-  diamond(ctx, v, cx, cy + drop);
-  const g = ctx.createLinearGradient(cx - v.hw, cy - v.hh, cx + v.hw, cy + v.hh);
-  g.addColorStop(0, lake ? '#3f8fb0' : '#4a9cc4'); g.addColorStop(1, lake ? '#2a6f93' : '#2b78a6');
-  ctx.fillStyle = g; ctx.fill();
-  // áramlás: a folyásirány mentén mozgó fénycsíkok (csökkentett mozgásnál álló minta)
-  ctx.save(); diamond(ctx, v, cx, cy + drop); ctx.clip();
-  ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = Math.max(1, v.s * 6);
-  const [fx, fy] = c.flow || [0.6, 0.4];
-  const ux = (fx - fy) * v.hw; const uy = (fx + fy) * v.hh; const len = Math.hypot(ux, uy) || 1;
-  const k = lake ? 0.15 : 1;
-  for (let i = -2; i <= 2; i += 1) {
-    const off = ((t * 0.00035 * k + i * 0.23 + (c.x * 0.37 + c.y * 0.61)) % 1) - 0.5;
-    const px = cx + (ux / len) * off * v.hw * 2 + (-uy / len) * i * v.hh * 0.35; const py = cy + drop + (uy / len) * off * v.hw * 2 + (ux / len) * i * v.hh * 0.35;
-    ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + (ux / len) * v.hw * 0.35, py + (uy / len) * v.hw * 0.35); ctx.stroke();
+  ctx.save();
+  diamond(ctx, v, cx, cy + drop); ctx.clip();
+  const pat = waterPattern(ctx);
+  if (pat) {
+    // a minta a folyásirányban úszik (csökkentett mozgásnál áll); izometrikusan lapítva
+    const [fx, fy] = c.flow || [0.4, 0.25];
+    const sp = lake ? 0.004 : 0.018;
+    const ox = ((fx - fy) * t * sp) % 512; const oy = ((fx + fy) * t * sp * 0.5) % 256;
+    pat.setTransform(new DOMMatrix().translateSelf(ox, oy).scaleSelf(v.s * 1.6, v.s * 0.8));
+    ctx.fillStyle = pat;
+  } else ctx.fillStyle = '#3f97b4';
+  ctx.fillRect(cx - v.hw, cy - v.hh, v.hw * 2, v.hh * 2 + drop * 2);
+  // part menti sekély sáv és árnyék a szárazföld felőli éleken
+  const land = (dx, dy) => { const n = at(cells, N, c.x + dx, c.y + dy); return n && !TERRAIN[n.t]?.water; };
+  const edges = [[0, -1, [cx, cy - v.hh + drop], [cx + v.hw, cy + drop]], [-1, 0, [cx - v.hw, cy + drop], [cx, cy - v.hh + drop]],
+    [1, 0, [cx + v.hw, cy + drop], [cx, cy + v.hh + drop]], [0, 1, [cx, cy + v.hh + drop], [cx - v.hw, cy + drop]]];
+  ctx.lineCap = 'round';
+  for (const [dx, dy, p1, p2] of edges) {
+    if (!land(dx, dy)) continue;
+    ctx.strokeStyle = 'rgba(120,200,190,.55)'; ctx.lineWidth = v.hh * 0.34;
+    ctx.beginPath(); ctx.moveTo(...p1); ctx.lineTo(...p2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(40,30,20,.35)'; ctx.lineWidth = v.hh * 0.1;
+    ctx.beginPath(); ctx.moveTo(...p1); ctx.lineTo(...p2); ctx.stroke();
   }
   ctx.restore();
 }
 
-function drawSprite(ctx, v, path, cx, cy, alpha = 1, grow = 1) {
+function drawSprite(ctx, v, path, cx, cy, alpha = 1, grow = 1, flip = false) {
   const im = img(path); if (!im.complete || !im.naturalWidth) return false;
   const [ax, ay] = anchorOf(path, im);
   const k = v.s * grow * (320 / im.naturalWidth > 1.01 ? 320 / im.naturalWidth : 1);
   // talppont: a csempe tetőlapjának közepétől (cx, cy) a talajréteg aljáig
   const footY = cy + (SP.foot - SP.top - SP.half) * v.s;
   ctx.globalAlpha = alpha;
-  ctx.drawImage(im, cx - ax * k, footY - ay * k, im.naturalWidth * k, im.naturalHeight * k);
+  if (flip) { ctx.save(); ctx.translate(cx, 0); ctx.scale(-1, 1); ctx.drawImage(im, -(im.naturalWidth - ax) * k, footY - ay * k, im.naturalWidth * k, im.naturalHeight * k); ctx.restore(); }
+  else ctx.drawImage(im, cx - ax * k, footY - ay * k, im.naturalWidth * k, im.naturalHeight * k);
   ctx.globalAlpha = 1;
   return true;
 }
@@ -135,42 +150,51 @@ function drawSprite(ctx, v, path, cx, cy, alpha = 1, grow = 1) {
 export function draw(ctx, v, st, opts) {
   const { cells, N } = st; const { t = 0, hover, preview, catalog, living, night = 0, anim = {}, flooded = new Set() } = opts;
   ctx.clearRect(0, 0, v.w, v.h);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
   const order = [];
   for (let d = 0; d < 2 * N - 1; d += 1) for (let x = Math.max(0, d - N + 1); x <= Math.min(d, N - 1); x += 1) order.push(cells[(d - x) * N + x]);
-  const people = (living || []).reduce((m, p) => { const k = Math.floor(p.x) + Math.floor(p.y); (m[k] = m[k] || []).push(p); return m; }, {});
-  let lastD = -1;
+  const vis = (cx, cy) => !(cx < -v.hw * 2 || cx > v.w + v.hw * 2 || cy < -v.hh * 6 || cy > v.h + v.hh * 4);
+  // 1. réteg: a talaj (lapos csempék, víz, utak) – így a később rajzolt alakok lába sosem kerül csempe alá
+  const TALL = { erdo: 1, hegy: 1, dzsungel: 1 };
   for (const c of order) {
-    const [cx, cy] = toScreen(v, c.x, c.y);
-    if (cx < -v.hw * 2 || cx > v.w + v.hw * 2 || cy < -v.hh * 6 || cy > v.h + v.hh * 4) continue;
+    const [cx, cy] = toScreen(v, c.x, c.y); if (!vis(cx, cy)) continue;
     const T = TERRAIN[c.t] || TERRAIN.fu;
-    if (T.water) drawWater(ctx, v, cx, cy, c, t, T.lake);
-    else {
-      const baseImg = c.road ? 'terep/fu' : T.img;
-      // a hegy- és erdősprite-ok saját talapzattal bírnak
-      drawSprite(ctx, v, baseImg, cx, cy);
-      if (T.tint) { diamond(ctx, v, cx, cy); ctx.fillStyle = T.tint; ctx.fill(); }
-      if (c.road) {
-        ctx.save(); diamond(ctx, v, cx, cy); ctx.clip(); ctx.strokeStyle = 'rgba(150,118,74,.85)'; ctx.lineWidth = v.hh * 0.42; ctx.lineCap = 'round';
-        const ns = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => { const n = at(cells, N, c.x + dx, c.y + dy); return n && (n.road || n.b); });
-        if (!ns.length) { ctx.beginPath(); ctx.arc(cx, cy, v.hh * 0.2, 0, 7); ctx.stroke(); }
-        for (const [dx, dy] of ns) { ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + (dx - dy) * v.hw / 2, cy + (dx + dy) * v.hh / 2); ctx.stroke(); }
-        ctx.restore();
+    if (T.water) { drawWater(ctx, v, cx, cy, c, t, T.lake, cells, N); continue; }
+    const base = TALL[c.t] ? (c.t === 'hegy' ? 'terep/szikla' : 'terep/fu') : T.img;
+    drawSprite(ctx, v, base, cx, cy, 1, 1, ((c.x * 7 + c.y * 13) % 3) === 0);
+    if (T.tint) { diamond(ctx, v, cx, cy); ctx.fillStyle = T.tint; ctx.fill(); }
+    if (c.road) {
+      ctx.save(); diamond(ctx, v, cx, cy); ctx.clip(); ctx.strokeStyle = 'rgba(150,118,74,.85)'; ctx.lineWidth = v.hh * 0.42; ctx.lineCap = 'round';
+      const ns = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => { const n = at(cells, N, c.x + dx, c.y + dy); return n && (n.road || n.b); });
+      if (!ns.length) { ctx.beginPath(); ctx.arc(cx, cy, v.hh * 0.2, 0, 7); ctx.stroke(); }
+      for (const [dx, dy] of ns) { ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + (dx - dy) * v.hw / 2, cy + (dx + dy) * v.hh / 2); ctx.stroke(); }
+      ctx.restore();
+    }
+  }
+  // 2. réteg: magas tárgyak (erdő, hegy, épületek) és lakók, a talppontjuk mélysége szerint rendezve
+  const objs = [];
+  for (const c of order) {
+    if (TALL[c.t] && !c.b) objs.push({ d: c.x + c.y, k: 0, c, img: TERRAIN[c.t].img });
+    if (c.b && catalog[c.b]) objs.push({ d: c.x + c.y, k: 1, c, img: catalog[c.b].img, b: true });
+  }
+  for (const p of living || []) objs.push({ d: p.x + p.y, k: 2, p });
+  objs.sort((a, b) => a.d - b.d || a.k - b.k);
+  for (const o of objs) {
+    if (o.p) {
+      const [px, py] = toScreen(v, o.p.x, o.p.y); if (!vis(px, py)) continue;
+      const im = img(`lakok/${o.p.sprite}`);
+      if (im.complete && im.naturalWidth) {
+        const k = (v.hh * 1.7) / im.naturalHeight; const w = im.naturalWidth * k;
+        ctx.save(); if (o.p.dir < 0) { ctx.translate(px, 0); ctx.scale(-1, 1); ctx.translate(-px, 0); }
+        ctx.drawImage(im, px - w / 2, py - im.naturalHeight * k * 0.96, w, im.naturalHeight * k); ctx.restore();
       }
+      continue;
     }
-    if (c.b && catalog[c.b]) {
-      const a = anim[`${c.x},${c.y}`]; let alpha = 1; let grow = 1;
-      if (a) { const p = Math.min(1, (t - a) / 700); alpha = p; grow = 0.6 + 0.4 * p; }
-      if (c.t === 'to' || c.t === 'viz') drawWater(ctx, v, cx, cy, c, t, c.t === 'to');
-      drawSprite(ctx, v, catalog[c.b].img, cx, cy, alpha, grow);
-      if (flooded.has(`${c.x},${c.y}`)) { diamond(ctx, v, cx, cy); ctx.fillStyle = 'rgba(60,130,200,.35)'; ctx.fill(); }
-    }
-    const d = c.x + c.y;
-    if (d !== lastD) { lastD = d; }
-    for (const p of people[d] || []) {
-      if (Math.floor(p.x) !== c.x || Math.floor(p.y) !== c.y) continue;
-      const [px, py] = toScreen(v, p.x, p.y); const im = img(`lakok/${p.sprite}`);
-      if (im.complete && im.naturalWidth) { const k = v.hh * 1.5 / im.naturalHeight; ctx.drawImage(im, px - (im.naturalWidth * k) / 2, py - im.naturalHeight * k + v.hh * 0.15, im.naturalWidth * k, im.naturalHeight * k); }
-    }
+    const { c } = o; const [cx, cy] = toScreen(v, c.x, c.y); if (!vis(cx, cy)) continue;
+    let alpha = 1; let grow = 1;
+    if (o.b) { const a = anim[`${c.x},${c.y}`]; if (a) { const q = Math.min(1, (t - a) / 700); alpha = q; grow = 0.6 + 0.4 * q; } }
+    drawSprite(ctx, v, o.img, cx, cy, alpha, grow);
+    if (o.b && flooded.has(`${c.x},${c.y}`)) { diamond(ctx, v, cx, cy); ctx.fillStyle = 'rgba(60,130,200,.35)'; ctx.fill(); }
   }
   // kijelölés és lerakási előnézet
   if (hover) {
