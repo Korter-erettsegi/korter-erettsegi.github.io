@@ -3,7 +3,7 @@ import ClassPicker from './ClassPicker.jsx';
 import { ZoomHost } from './PageZoom.jsx';
 import { isPreview, previewInfo, startPreview, stopPreview } from './preview.js';
 import Hub, { FEATURES, DOORS, useVisibleFeatures } from './pages/Hub.jsx';
-import { createContext, lazy, Suspense, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, lazy, Suspense, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { MenuIcon, ThemeSwitcher, useSlidingIndicator } from './ui/kit.jsx';
 import { useChatUnread } from './ChatBell.jsx';
 import InstallButton from './Install.jsx';
@@ -193,26 +193,39 @@ function Header() {
   useEffect(() => { setAllowed(allowKey.split(',')); }, [allowKey]);
   const [pv, setPv] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [fit, setFit] = useState(0);
   useEffect(() => { setMenu(false); }, [loc.pathname]);
   const unread = useChatUnread();
   const oral = useOralMenu();
   const items = [...MAIN, ...(oral ? [['/szobeli', 'diasorok', <span key="o" className="ah-oral">Szóbeli témakörök<small>{oral.which}</small></span>, oral.go]] : []), isTeacher && !preview ? ['/tanar/eredmenyek', 'haladas', 'Eredmények'] : ['/haladasom', 'haladas', 'Haladásom']];
   const onOral = /^\/szobeli(\/|$)/.test(loc.pathname);
   const activeOf = (to) => (to === '/' ? loc.pathname === '/' : (loc.pathname === to || loc.pathname.startsWith(`${to}/`) || (doorOf(loc.pathname) === to && !(oral && onOral))));
-  const [navRef, bar] = useSlidingIndicator([loc.pathname, inside]);
+  const [navRef, bar] = useSlidingIndicator([loc.pathname, inside, fit]);
+  // ha a menü nem fér el (képernyőméret, nagyítás, tanári gombok), lépésenként tömörödik: 1) kisebb közök, alcím nélkül,
+  // 2) csak az aktív pont felirata, 3) csak ikonok – így sosem csúszik rá a jobb oldali ikonokra
+  const navEl = useRef(null);
+  useLayoutEffect(() => {
+    const el = navEl.current; if (!el) return;
+    if (el.scrollWidth > el.clientWidth + 1 && fit < 3) setFit(fit + 1);
+  });
+  useEffect(() => {
+    const reset = () => setFit(0);
+    window.addEventListener('resize', reset);
+    return () => window.removeEventListener('resize', reset);
+  }, []);
 
   return (
-    <header className="app-header">
+    <header className={`app-header ah-fit${fit}`}>
       <div className="ah-inner">
         <Link to="/" className="ah-brand" aria-label="KorTér – kezdőlap">
           <img src="./logo-128.png" alt="" width="36" height="36" />
           <span>KorTér</span>
         </Link>
         {inside && (
-          <nav className="ah-nav" aria-label="Fő menü" ref={navRef}>
+          <nav className="ah-nav" aria-label="Fő menü" ref={(el) => { navEl.current = el; if (typeof navRef === 'function') navRef(el); else if (navRef) navRef.current = el; }}>
             {items.map(([to, ic, label, onClick]) => (
-              <NavLink key={to} to={to} end={to === '/'} onClick={onClick} className={activeOf(to) ? 'active' : ''} aria-current={activeOf(to) ? 'page' : undefined}>
-                <MenuIcon name={ic} />{label}
+              <NavLink key={to} to={to} end={to === '/'} onClick={onClick} className={activeOf(to) ? 'active' : ''} aria-current={activeOf(to) ? 'page' : undefined} title={typeof label === 'string' ? label : `Szóbeli témakörök (${oral?.which})`}>
+                <MenuIcon name={ic} /><span className="ah-lbl">{label}</span>
               </NavLink>
             ))}
             {bar && <i className="ah-bar" style={{ transform: `translateX(${bar.left}px)`, width: bar.width }} aria-hidden />}
