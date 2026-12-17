@@ -213,3 +213,10 @@ a { color: inherit; }
 .ah-oral small { font-size: .68rem; font-weight: 600; opacity: .75; letter-spacing: .01em; }
 .ah-menu-oral span { display: flex; flex-direction: column; line-height: 1.15; }
 .ah-menu-oral small { font-size: .75rem; opacity: .75; }
+/* automatikus tömörítés, ha a menü nem fér el */
+.ah-fit1 .ah-nav a, .ah-fit2 .ah-nav a, .ah-fit3 .ah-nav a { padding: 0 8px; font-size: .9rem; }
+.ah-fit1 .ah-oral small, .ah-fit2 .ah-oral small, .ah-fit3 .ah-oral small { display: none; }
+.ah-fit2 .ah-nav a:not(.active) .ah-lbl, .ah-fit3 .ah-nav a .ah-lbl { display: none; }
+.ah-fit2 .ah-nav a, .ah-fit3 .ah-nav a { padding: 0 11px; }
+.ah-fit3 .ah-pill span { display: none; }
+.ah-fit3 .ah-pill { width: 44px; padding: 0; justify-content: center; border: 0; }
