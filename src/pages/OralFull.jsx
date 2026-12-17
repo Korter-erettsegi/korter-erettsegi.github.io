@@ -17,6 +17,7 @@ export function topicAsChapter(topic) {
     periods: f.periods || [],
     mindmap: f.mindmap || null,
     cornell: f.cornell || null,
+    cornellV: f.cornellV || null,
     dates: (d.dates || []).map((x) => ({ when: x.n, e: x.x, year: Number(String(x.n).match(/-?\d{1,4}/)?.[0]) })),
     concepts: (d.concepts || []).map((x) => ({ t: x.n, x: x.x })),
     people: d.people || [], places: d.places || [], causes: [], steps: [],
@@ -84,7 +85,7 @@ export function TopicOutline({ topic, isTeacher, onChange }) {
 
 export function TopicCornell({ topic, isTeacher, onChange }) {
   if (!topic.data?.full?.cornell) return <NotReady topic={topic} onChange={onChange} />;
-  return <Cornell ch={topicAsChapter(topic)} meta={null} title={topic.title} storeKey={`oral:${topic.id}`} />;
+  return <Cornell ch={topicAsChapter(topic)} meta={null} title={topic.title} storeKey={`oral:${topic.id}`} subject={topic.subject || 'tortenelem'} />;
 }
 
 export function TopicCheck({ topic, isTeacher, onChange }) {

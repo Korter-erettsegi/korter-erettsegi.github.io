@@ -204,3 +204,8 @@ a { color: inherit; }
 /* a korszakhoz illő „papír” mindig világos: az arany és a türkiz is a világos változatot kapja */
 .eradesk-sheet { --gold: #805019; --on-gold: #FFFFFF; --teal: #00695E; --on-teal: #FFFFFF; --card-hi: rgb(120 90 50 / .10); }
 .eradesk-sheet .kt-banner { background: rgb(255 252 244 / .82); }
+/* főmenü: Szóbeli témakörök (alatta, melyik tantárgyból) */
+.ah-oral { display: inline-flex; flex-direction: column; line-height: 1.1; }
+.ah-oral small { font-size: .68rem; font-weight: 600; opacity: .75; letter-spacing: .01em; }
+.ah-menu-oral span { display: flex; flex-direction: column; line-height: 1.15; }
+.ah-menu-oral small { font-size: .75rem; opacity: .75; }

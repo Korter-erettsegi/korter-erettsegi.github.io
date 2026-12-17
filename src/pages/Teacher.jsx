@@ -10,6 +10,7 @@ import { SUBJECTS, normalize, FOLDERS, folderOf, folderIcon, sortFolders, withFo
 import HeroAdmin from './HeroAdmin.jsx';
 import BulkUpload from './BulkUpload.jsx';
 import MentorIndexAdmin from './MentorIndexAdmin.jsx';
+import CornellPrepAdmin from './CornellPrepAdmin.jsx';
 
 function Login() {
   const [email, setEmail] = useState('');
@@ -222,6 +223,7 @@ function Dashboard() {
         <p className="muted small">Az osztályok felvétele, a belépési kódok és a diákok, valamint hogy melyik osztály mit lát (történelem, földrajz, szóbeli tételek): mind egy helyen.</p>
         <Link to="/tanar/osztalyok" className="btn btn-primary">Osztályok kezelése →</Link>
       </section>
+      <CornellPrepAdmin />
       <MentorIndexAdmin />
       <HeroAdmin />
       <SetPassword />

@@ -7,14 +7,14 @@ import { createContext, lazy, Suspense, useContext, useEffect, useRef, useState 
 import { MenuIcon, ThemeSwitcher, useSlidingIndicator } from './ui/kit.jsx';
 import { useChatUnread } from './ChatBell.jsx';
 import InstallButton from './Install.jsx';
-import { SubjectSwitch, setAllowed, useAllowed, useSubject } from './subject.jsx';
+import { SubjectSwitch, setAllowed, useAllowed, useSubject, setSubject } from './subject.jsx';
 import { NavLink, Navigate, Route, Routes, Link, useLocation } from 'react-router-dom';
 import { getStudent, clearStudent, checkStudent } from './student.js';
 import { HeroProvider, HeroBadge, Toasts } from './hero.jsx';
 import Dock from './Dock.jsx';
 import RoomBackdrop from './RoomBackdrop.jsx';
 import BackButton from './BackButton.jsx';
-import { useFeatures } from './features.js';
+import { useFeatures, useExamAccess } from './features.js';
 import Landing from './pages/Landing.jsx';
 import { supabase, hasBackend } from './supabase.js';
 import Home from './pages/Home.jsx';
@@ -137,6 +137,7 @@ function AuthProvider({ children }) {
 // Profil és további beállítások (lenyíló menü; mobilon alulról felnyíló lap)
 function ProfileMenu({ onClose, sheet }) {
   const { isTeacher, student, logoutStudent, preview } = useAuth();
+  const oral = useOralMenu();
   const ref = useRef(null);
   useEffect(() => {
     const away = (e) => { if (ref.current && !ref.current.contains(e.target) && !e.target.closest?.('.ah-profile-btn')) onClose(); };
@@ -157,6 +158,7 @@ function ProfileMenu({ onClose, sheet }) {
       </div>
       {student && !isTeacher && <div className="ah-menu-row"><HeroBadge /></div>}
       <div className="ah-menu-row"><span className="small muted">Tantárgy</span><SubjectSwitch /></div>
+      {oral && <Link role="menuitem" to="/szobeli" className="ah-menu-oral" onClick={() => { oral.go(); onClose(); }}><MenuIcon name="diasorok" /><span>Szóbeli témakörök<small>{oral.which}</small></span></Link>}
       <Link role="menuitem" to="/haladasom" onClick={onClose}><MenuIcon name="haladas" />Haladásom</Link>
       <Link role="menuitem" to="/pontszamito" onClick={onClose}><MenuIcon name="szamologep" />Érettségi pontszámító</Link>
       <Link role="menuitem" to="/uzenofal" onClick={onClose}><MenuIcon name="uzenofal" />Üzenőfal</Link>
@@ -167,6 +169,15 @@ function ProfileMenu({ onClose, sheet }) {
       {student && !isTeacher && <button role="menuitem" type="button" className="ah-menu-out" onClick={() => { onClose(); logoutStudent(); }}>Kilépés</button>}
     </div>
   );
+}
+
+// szóbeli témakörök: annak jelenik meg a menüben, akinek legalább egy tantárgyból engedélyezett (a tanár mindkettőt látja)
+function useOralMenu() {
+  const exam = useExamAccess();
+  const subs = ['tortenelem', 'foldrajz'].filter((k) => exam(k));
+  if (!subs.length) return null;
+  const which = subs.length === 2 ? 'Történelem · Földrajz' : subs[0] === 'foldrajz' ? 'Földrajz' : 'Történelem';
+  return { subs, which, go: () => { if (subs.length === 1) setSubject(subs[0]); } };
 }
 
 // a felső navigáció főmenüpontjai
@@ -184,8 +195,10 @@ function Header() {
   const [menu, setMenu] = useState(false);
   useEffect(() => { setMenu(false); }, [loc.pathname]);
   const unread = useChatUnread();
-  const items = [...MAIN, isTeacher && !preview ? ['/tanar/eredmenyek', 'haladas', 'Eredmények'] : ['/haladasom', 'haladas', 'Haladásom']];
-  const activeOf = (to) => (to === '/' ? loc.pathname === '/' : (loc.pathname === to || loc.pathname.startsWith(`${to}/`) || doorOf(loc.pathname) === to));
+  const oral = useOralMenu();
+  const items = [...MAIN, ...(oral ? [['/szobeli', 'diasorok', <span key="o" className="ah-oral">Szóbeli témakörök<small>{oral.which}</small></span>, oral.go]] : []), isTeacher && !preview ? ['/tanar/eredmenyek', 'haladas', 'Eredmények'] : ['/haladasom', 'haladas', 'Haladásom']];
+  const onOral = /^\/szobeli(\/|$)/.test(loc.pathname);
+  const activeOf = (to) => (to === '/' ? loc.pathname === '/' : (loc.pathname === to || loc.pathname.startsWith(`${to}/`) || (doorOf(loc.pathname) === to && !(oral && onOral))));
   const [navRef, bar] = useSlidingIndicator([loc.pathname, inside]);
 
   return (
@@ -197,8 +210,8 @@ function Header() {
         </Link>
         {inside && (
           <nav className="ah-nav" aria-label="Fő menü" ref={navRef}>
-            {items.map(([to, ic, label]) => (
-              <NavLink key={to} to={to} end={to === '/'} className={activeOf(to) ? 'active' : ''} aria-current={activeOf(to) ? 'page' : undefined}>
+            {items.map(([to, ic, label, onClick]) => (
+              <NavLink key={to} to={to} end={to === '/'} onClick={onClick} className={activeOf(to) ? 'active' : ''} aria-current={activeOf(to) ? 'page' : undefined}>
                 <MenuIcon name={ic} />{label}
               </NavLink>
             ))}
