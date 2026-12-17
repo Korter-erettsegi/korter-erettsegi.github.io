@@ -8,6 +8,7 @@ import { sentences } from '../pdfText.js';
 import { Timeline, periodsOf, mindmapOf } from './NoteVisuals.jsx';
 import { artFor } from '../cornellArt.js';
 import MindMap from './MindMap.jsx';
+import { useReqMatcher, highlightHtml } from '../reqHighlight.js';
 
 const strip = (s) => String(s || '').replace(/\*\*|__|`/g, '').replace(/\s+/g, ' ').trim();
 const firstSentence = (s) => { const t = strip(s); const m = t.match(/^(.{20,220}?[.!?])(\s|$)/); return m ? m[1] : t.slice(0, 220); };
@@ -65,7 +66,7 @@ export function buildCornell(ch, meta, secs) {
   return { rows, summary: sum || (ch.steps || []).slice(0, 2).map((s) => firstSentence(s.text)).join(' ') };
 }
 
-const md = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const md = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '$1');
 const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const textOf = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d.textContent || ''; };
 
@@ -122,11 +123,13 @@ const overlap = (ans, note) => { const K = keyWords(note); if (!K.length) return
 export default function Cornell({ ch, meta, secs, title, storeKey, subject }) {
   const art = useMemo(() => artFor({ title, ch, meta, subject }), [title, ch, meta, subject]);
   const base = useMemo(() => buildCornell(ch, meta, secs), [ch, meta, secs]);
-  const key = `kortar-cornell2:${storeKey}`;
+  // az előre elkészített (v3) jegyzethez új tároló tartozik: a régi, gépen tárolt változat nem takarja el
+  const key = `kortar-cornell${ch?.cornellV >= 3 ? 3 : 2}:${storeKey}`;
   const srKey = `kortar-cornell-sr:${storeKey}`;
   const [mine, setMine] = useState(() => { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; } });
   const [sr, setSr] = useState(() => { try { return JSON.parse(localStorage.getItem(srKey) || '{}'); } catch { return {}; } });
-  const [ui, setUi] = useState('jegyzet'); // jegyzet (Jegyzetelek) | tanul (Tanulok) | ellenoriz (Ellenőrzöm magam)
+  const [ui, setUi] = useState('jegyzet'); // jegyzet (csak olvasható) | szerk (Szerkesztés) | tanul (Tanulok) | ellenoriz (Ellenőrzöm magam)
+  const reqRe = useReqMatcher(subject, meta?.from, meta?.to);
   const [show, setShow] = useState({}); // Tanulok módban felfedett sorok
   const [ans, setAns] = useState({}); // Ellenőrzöm magam: a diák válaszai
   const [cmp, setCmp] = useState({}); // összehasonlított sorok
@@ -143,7 +146,9 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject }) {
   const pic = useRef(null);
   const lastCell = useRef(null);
   const [zoom, setZoomOpen] = useState(false);
-  const edit = ui === 'jegyzet';
+  const edit = ui === 'szerk';
+  // olvasáskor az érettségi követelmények (név, fogalom, évszám, topográfia) fekete félkövér dőlttel
+  const shown = (html) => (edit ? html : highlightHtml(html, reqRe));
   useEffect(() => { setShow({}); setCmp({}); }, [ui]);
 
   const save = (d) => { setMine(d); try { localStorage.setItem(key, JSON.stringify(d)); setSavedAt(new Date()); } catch { toast('A jegyzet túl nagy (sok kép?) – nem fér el a gépen.', 'bad'); } };
@@ -230,7 +235,7 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject }) {
     <div className="cornell-wrap cn2">
       <div className="cn2-top no-print">
         <div className="cn2-modes" role="tablist" aria-label="Üzemmód">
-          {[['jegyzet', '✏️ Jegyzetelek'], ['tanul', '📖 Tanulok'], ['ellenoriz', '🙈 Ellenőrzöm magam']].map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={ui === k} className={ui === k ? 'on' : ''} onClick={() => setUi(k)}>{l}</button>)}
+          {[['jegyzet', '📓 Jegyzet'], ['tanul', '📖 Tanulok'], ['ellenoriz', '🙈 Ellenőrzöm magam'], ['szerk', '✏️ Szerkesztés']].map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={ui === k} className={ui === k ? 'on' : ''} onClick={() => setUi(k)}>{l}</button>)}
         </div>
         <span className="cn2-saved" title="Automatikus mentés erre a gépre">☁️ {savedAt ? `Mentve ${savedAt.toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit' })}` : mine ? 'Mentve' : 'Automatikus mentés'}</span>
       </div>
@@ -239,7 +244,7 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject }) {
           <button className={mode === 'teljes' ? 'on' : ''} onClick={() => setMode('teljes')}>Teljes</button>
           <button className={mode === 'rovid' ? 'on' : ''} onClick={() => setMode('rovid')}>✍️ Füzetbe (rövid)</button>
         </div>
-        <button className="btn btn-sm" onClick={suggest} title="Évszámok, fogalmak, személyek, helyek, események és okok automatikus megjelölése">✨ Jelölés-javaslat</button>
+        {edit && <button className="btn btn-sm" onClick={suggest} title="Évszámok, fogalmak, személyek, helyek, események és okok automatikus megjelölése">✨ Jelölés-javaslat</button>}
         <button className="btn btn-sm" onClick={makeQuestions}>🦉 Kérdések a jegyzetből</button>
         <button className="btn btn-sm" onClick={() => setCards(true)}>🃏 Tanulókártyák</button>
         <button className={`btn btn-sm${only === 'ismetles' ? ' btn-primary' : ''}`} onClick={() => { setOnly(only === 'ismetles' ? null : 'ismetles'); setUi('tanul'); }} title="Időzített ismétlés: a nehezebben felidézhető kérdések">🔁 Ismétlés ({due.length})</button>
@@ -270,15 +275,16 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject }) {
         <div className="cn2-bar">
           <span className="cn2-bar-l"><span className="cn2-ic">?</span> Kérdések és kulcsszavak</span>
           <span className="cn2-bar-r"><span className="cn2-ic">✎</span> Jegyzetek
-            <span className="cn2-tools no-print" onMouseDown={(e) => e.preventDefault()}>
-              {edit && <><button type="button" title="Félkövér" onClick={() => cmd('bold')}><b>B</b></button><button type="button" title="Dőlt" onClick={() => cmd('italic')}><i>I</i></button></>}
+            {edit && <span className="cn2-tools no-print" onMouseDown={(e) => e.preventDefault()}>
+              <button type="button" title="Félkövér" onClick={() => cmd('bold')}><b>B</b></button><button type="button" title="Dőlt" onClick={() => cmd('italic')}><i>I</i></button>
               {MARKS.map(([k, l, c]) => <button key={k} type="button" className="cn2-hl" title={`Jelölés: ${l}`} style={{ '--hl': c }} onClick={() => mark(k)}>🖍</button>)}
               <button type="button" title="Jelölés levétele (radír)" onClick={() => mark(null)}>✖</button>
-              {edit && <><button type="button" title="Felsorolás" onClick={() => cmd('insertUnorderedList')}>•≡</button><button type="button" title="Számozott lista" onClick={() => cmd('insertOrderedList')}>1≡</button><button type="button" title="Kép vagy térkép beillesztése" onClick={() => pic.current?.click()}>🖼️</button></>}
-            </span>
+              <button type="button" title="Felsorolás" onClick={() => cmd('insertUnorderedList')}>•≡</button><button type="button" title="Számozott lista" onClick={() => cmd('insertOrderedList')}>1≡</button><button type="button" title="Kép vagy térkép beillesztése" onClick={() => pic.current?.click()}>🖼️</button>
+            </span>}
           </span>
         </div>
-        <div className="cn2-legend no-print">{MARKS.map(([k, l, c]) => <span key={k}><i style={{ background: c }} />{l}</span>)}</div>
+        {edit ? <div className="cn2-legend no-print">{MARKS.map(([k, l, c]) => <span key={k}><i style={{ background: c }} />{l}</span>)}</div>
+          : <div className="cn2-legend cn2-reqlegend no-print"><span><strong className="req">Félkövér dőlt</strong> = érettségi követelmény (név, fogalom, évszám, helyszín)</span><button type="button" className="btn btn-sm" onClick={() => setUi('szerk')}>✏️ Módosítanám</button></div>}
         <input ref={pic} type="file" accept="image/*" hidden onChange={(e) => { addImage(e.target.files?.[0]); e.target.value = ''; }} />
         {only && <p className="cn2-filter no-print">{only === 'ismetles' ? `🔁 Ismétlés: ${due.length} esedékes kérdés` : `🚩 Hiányos ismeretek: ${weak.length} sor`} <button className="btn btn-sm" onClick={() => setOnly(null)}>Mindet mutasd</button></p>}
         {visible.map(([r, i]) => {
@@ -306,7 +312,7 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject }) {
                     {ui === 'ellenoriz' && <div className="cn2-cmp no-print"><b>A válaszod:</b> {ans[i] || '–'} <span className="cn2-pct">kulcsszavak egyezése: {overlap(ans[i] || '', plainNotes(r))}%</span><span className="small"> – értékeld magad a bal oldali színekkel!</span></div>}
                     <div ref={(el) => { cells.current[i] = el; }} className="cn2-cell" contentEditable={edit} suppressContentEditableWarning spellCheck={edit}
                       onFocus={() => { lastCell.current = i; }} onBlur={() => edit && cellSave(i)}
-                      dangerouslySetInnerHTML={{ __html: htmlOf(r) }} />
+                      key={edit ? 'e' : 'r'} dangerouslySetInnerHTML={{ __html: shown(htmlOf(r)) }} />
                   </>
                 )}
               </div>
@@ -317,18 +323,21 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject }) {
         <div className={`cornell-sum cn2-sum${art ? ' has-art' : ''}`}>
           <div className="cn2-sumbody">
             <b>📜 Összefoglalás</b>
-            <p key={`${storeKey}:${edit}`} className={`cn2-sumtxt${edit ? ' editable' : ''}`} contentEditable={edit} suppressContentEditableWarning spellCheck={edit} title={edit ? 'Ide kattintva átírhatod' : undefined} onBlur={(e) => { const t = e.currentTarget.innerText.trim(); if (edit && t !== (data.summary || '').trim()) save({ ...data, summary: t }); }}>{data.summary}</p>
-            <details className="cn2-model" open={!!data.mySum}>
-              <summary>✍️ Saját szavaimmal is összefoglalom</summary>
-              <textarea className="cn2-in cn2-own" rows={3} placeholder="Mi volt a három legfontosabb gondolat?" value={data.mySum || ''} onChange={(e) => save({ ...data, mySum: e.target.value })} />
-            </details>
+            {edit ? <p key={`${storeKey}:e`} className="cn2-sumtxt editable" contentEditable suppressContentEditableWarning spellCheck title="Ide kattintva átírhatod" onBlur={(e) => { const t = e.currentTarget.innerText.trim(); if (t !== (data.summary || '').trim()) save({ ...data, summary: t }); }}>{data.summary}</p>
+              : <p key={`${storeKey}:r`} className="cn2-sumtxt" dangerouslySetInnerHTML={{ __html: shown(esc(data.summary || '')) }} />}
+            {edit ? (
+              <details className="cn2-model" open={!!data.mySum}>
+                <summary>✍️ Saját szavaimmal is összefoglalom</summary>
+                <textarea className="cn2-in cn2-own" rows={3} placeholder="Mi volt a három legfontosabb gondolat?" value={data.mySum || ''} onChange={(e) => save({ ...data, mySum: e.target.value })} />
+              </details>
+            ) : data.mySum ? <p className="cn2-mysum"><b>✍️ Saját összefoglalóm:</b> {data.mySum}</p> : null}
           </div>
           {art && <img className="cn2-art" src={art.src} alt="" title={art.alt} aria-hidden="true" loading="lazy" draggable="false" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
         </div>
       </div>
       <MindMap map={mindmapOf(ch, meta)} storeKey={storeKey} />
       </div>
-      {cards && <Cards rows={data.rows} htmlOf={htmlOf} sr={sr} rate={rate} onClose={() => setCards(false)} />}
+      {cards && <Cards rows={data.rows} htmlOf={(r) => shown(htmlOf(r))} sr={sr} rate={rate} onClose={() => setCards(false)} />}
     </div>
   );
 }

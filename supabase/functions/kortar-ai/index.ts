@@ -1299,6 +1299,137 @@ Szabályok:
   return out;
 }
 
+// ---------- Előre elkészített Cornell-jegyzetek (tanári tömeges feldolgozás) ----------
+// Lecke: a feltöltött PDF pontos szövege (a tanár böngészője nyeri ki) + történelemnél a középiskolai OH-tankönyv
+// leckéjének oldalai (képként), földrajznál az OH emelt szintű földrajz feladatgyűjtemény illő része.
+// Az érettségi követelmények (fogalom, személy, évszám, topográfia) listáját a kliens adja: ezeknek benne kell lenniük.
+// A kész jegyzet a fejezet adataiba kerül (cornell, cornellV: 3), így a diáknak már nem kell várnia rá.
+const CORNELL_V = 3;
+const CORNELL_ROWS_SCHEMA = { type: 'OBJECT', properties: {
+  rows: CORNELL_SCHEMA.properties.rows,
+  summary: { type: 'STRING' },
+}, required: ['rows', 'summary'] };
+
+const cornellRules = (subj: string) => `Tapasztalt ${subj}tanár vagy; magyar technikumi diákoknak készítesz RÉSZLETES Cornell-jegyzetet az érettségire.
+A jegyzet sorai: cue = a bal oszlop kulcsszava (cím${subj === 'történelem' ? ' + időszak, pl. „Bethlen-kormány (1921–1931)”' : ''}), q = 2–3 felidéző kérdés („Miért…?”, „Mi volt…?”, „Sorold fel…!”${subj === 'történelem' ? ', „Mikor…?”' : ', „Hol…?”, „Hogyan alakul ki…?”'}),
+notes = a jobb oszlop tömör, pontos jegyzetpontjai (soronként 5–12 pont, egy pont egy gondolat, 8–30 szó), summary = 3–5 mondatos összefoglalás.
+Szabályok:
+- A források MINDEN lényeges tartalmát dolgozd össze egy jegyzetbe: a fő forrás szerkezetét kövesd, a kiegészítő forrás adataival egészítsd ki és pontosítsd (ami csak ott szerepel, az is kerüljön bele a megfelelő sorba).
+- Az ÉRETTSÉGI KÖVETELMÉNYEK listájának minden eleme, amely a témához tartozik, szerepeljen a jegyzetben PONTOSAN a listában szereplő alakban (név, fogalom, évszám, helyszín), egy rövid magyarázattal vagy összefüggéssel.
+- Ne találj ki adatot, nevet, évszámot; ellentmondásnál a pontosabb (tankönyvi) adatot használd.
+- Ne használj markdown-jelölést (csillagot, félkövért): a kiemelést a program végzi.
+- 6–12 sor; a sorok a téma logikus (${subj === 'történelem' ? 'időrendi' : 'tankönyvi'}) sorrendjében.`;
+
+const reqText = (reqs: any) => (Array.isArray(reqs) && reqs.length
+  ? reqs.slice(0, 160).map((r: any) => `- ${String(r.t || '').slice(0, 80)} (${String(r.c || '')}${r.l === 'emelt' ? ', emelt' : ''})`).join('\n')
+  : '(nincs megadva)');
+
+// a történelmi OH-tankönyv oldalai képként (tortk/<kötet>/<oldal>.webp a KorTér oldalán)
+async function tkImages(tk: any[], max = 12) {
+  const parts: any[] = [];
+  for (const l of (tk || []).slice(0, 3)) {
+    for (let p = Number(l.p0); p <= Number(l.p1) && parts.length < max * 2; p += 1) {
+      try {
+        const r = await fetch(`${SITE}tortk/${l.b}/${p}.webp`);
+        if (!r.ok) continue;
+        const buf = new Uint8Array(await r.arrayBuffer());
+        parts.push({ text: `[Történelem ${l.b}. tankönyv · ${l.n}. lecke: ${l.t} · ${p}. oldal]` });
+        parts.push({ inline_data: { mime_type: 'image/webp', data: encodeBase64(buf) } });
+      } catch { /* az oldal most nem érhető el */ }
+    }
+  }
+  return parts;
+}
+
+async function cornellBuild(body: any) {
+  const id = String(body.material_id || '');
+  const idx = Number(body.idx);
+  if (!id || !Number.isFinite(idx)) throw new Error('Hiányzó lecke.');
+  const { data: row } = await admin.from('material_chapters').select('data').eq('material_id', id).eq('idx', idx).maybeSingle();
+  if (!row?.data) throw new Error('A lecke még nincs feldolgozva.');
+  const { data: m } = await admin.from('materials').select('title,subject').eq('id', id).maybeSingle();
+  const geo = m?.subject === 'foldrajz';
+  const alt = !!body.alt;
+  const subj = geo ? 'földrajz' : 'történelem';
+  const full = String(body.fulltext || '').slice(0, 40000);
+  const extra = String(body.extra || '').slice(0, 22000);
+  // történelem: a lecke tankönyvi oldalai (digest → alfejezet → tk)
+  let images: any[] = [];
+  if (!geo && !alt && idx >= 1000) {
+    const dg = await digest({ material_id: id });
+    const sub = dg.chapters?.[Math.floor((idx - 1000) / 50)]?.subs?.[(idx - 1000) % 50];
+    if (sub?.tk?.length) images = await tkImages(sub.tk);
+  }
+  const ch = row.data;
+  const prev = ch.cornell?.rows?.length ? ch.cornell.rows.map((r: any) => `▌${r.cue}\n${(r.notes || []).map((n: string) => `- ${n}`).join('\n')}`).join('\n').slice(0, 8000) : '';
+  const task = `LECKE: ${ch.title}${ch.from != null ? ` (${ch.from}–${ch.to})` : ''}
+
+${alt ? 'EZ ÁLTALÁNOS ISKOLAI (5–8. osztályos) LECKE: csak a tankönyv szövegéből dolgozz, a korosztálynak megfelelő, egyszerű nyelven; érettségi szintű többlettartalmat ne tegyél bele.\n\n' : ''}1) FŐ FORRÁS – a feltöltött ${alt ? 'általános iskolai tankönyv fejezete' : geo ? 'tankönyvi lecke' : 'tananyag (PDF)'} pontos szövege:
+${full || '(nincs pontos szöveg – a lecke feldolgozott vázlatából dolgozz)'}
+
+${alt ? '' : `2) KIEGÉSZÍTŐ FORRÁS – ${geo ? 'az OH emelt szintű földrajz érettségi feladatgyűjtemény illő része (feladatok, megoldások, adatok)' : 'a középiskolai OH történelem-tankönyv leckéjének oldalai (a képeken)'}:
+${geo ? (extra || '(nem található)') : (images.length ? '(lásd a mellékelt oldalképeket)' : '(nem található)')}
+`}
+
+3) A LECKE FELDOLGOZOTT VÁZLATA (ellenőrzéshez):
+${JSON.stringify({ outline: ch.outline || [], dates: ch.dates || [], people: ch.people || [], places: ch.places || [], concepts: ch.concepts || [] }).slice(0, 9000)}
+${prev ? `\n4) A KORÁBBI JEGYZET (ezt bővítsd és pontosítsd, ne hagyj ki belőle tartalmat):\n${prev}\n` : ''}
+${alt ? '' : `ÉRETTSÉGI KÖVETELMÉNYEK, amelyek ehhez a leckéhez tartoznak (mind szerepeljen a jegyzetben, pontosan ebben az alakban):\n${reqText(body.reqs)}\n`}
+Készítsd el a lecke Cornell-jegyzetét ${alt ? 'a tankönyv alapján' : 'a két forrás összegyúrásával'}.`;
+  const out = parseLoose(await gemini(cornellRules(subj), [{ role: 'user', parts: [...images, { text: task }] }], { json: CORNELL_ROWS_SCHEMA, temperature: 0.25, maxTokens: 20000, prefer: ['gemini-3.5-flash', 'gemini-flash-latest'] }));
+  if (!out?.rows?.length) throw new Error('Az MI nem adott használható jegyzetet.');
+  const clean = (t: any) => String(t || '').replace(/\*\*|__/g, '').trim();
+  const cornell = { rows: out.rows.map((r: any) => ({ cue: clean(r.cue), q: (r.q || []).map(clean).filter(Boolean), notes: (r.notes || []).map(clean).filter(Boolean) })).filter((r: any) => r.notes.length), summary: clean(out.summary) };
+  const data = { ...ch, cornell, cornellV: CORNELL_V, cornellSrc: { pdf: !!full, tk: images.length / 2, gy: !!extra }, cornellAt: new Date().toISOString() };
+  const { error } = await admin.from('material_chapters').update({ data }).eq('material_id', id).eq('idx', idx);
+  if (error) throw new Error(error.message);
+  return { ok: true, rows: cornell.rows.length, tk: images.length / 2 };
+}
+
+// szóbeli tétel: a mintafelelet + a tétel anyaga + történelemnél a tankönyvi leckék, földrajznál a tankönyvek és a gyűjtemény
+async function oralCornell(body: any) {
+  const { data: t } = await admin.from('oral_topics').select('*').eq('id', String(body.topic_id || '')).maybeSingle();
+  if (!t) throw new Error('Nincs ilyen tétel.');
+  const d = t.data || {};
+  if (!d.full) throw new Error('A tétel még nincs kidolgozva.');
+  const geo = t.subject === 'foldrajz';
+  let docText = '';
+  if (t.material_id) { try { docText = (await materialParts(t.material_id)).text.slice(0, 15000); } catch { /* nincs */ } }
+  let books = '';
+  if (geo) {
+    const gc = await geoContext(t);
+    books = `KÖZÉPISKOLAI FÖLDRAJZ TANKÖNYVEK (OH) – A TÉTELHEZ TARTOZÓ LECKÉK:${gc.lessons || ' (nem található)'}\n\nOH FÖLDRAJZ FELADATGYŰJTEMÉNY (emelt szint, megoldásokkal):\n${gc.gy || '(nem található)'}`;
+  } else {
+    // a Perger-tankönyv feldolgozott leckéi, amelyek a tételhez illenek (kulcsszavak alapján)
+    const want = gstems(`${t.title} ${d.task || ''} ${(d.points || []).join(' ')}`);
+    const { data: hm } = await admin.from('materials').select('id').eq('subject', 'tortenelem').eq('folder', 'Tananyagok');
+    const { data: chs } = await admin.from('material_chapters').select('data').in('material_id', (hm || []).map((x: any) => x.id)).gte('idx', 1000);
+    const scored = (chs || []).map((c: any) => ({ c: c.data, sc: [...gstems(`${c.data?.title || ''} ${(c.data?.concepts || []).map((x: any) => x.t).join(' ')}`)].filter((w) => want.has(w)).length }))
+      .filter((x: any) => x.sc >= 2).sort((a: any, b: any) => b.sc - a.sc).slice(0, 4);
+    books = `A TANKÖNYV (Perger) ILLŐ LECKÉI:\n${scored.map((x: any) => `### ${x.c.title}\n${(x.c.cornell?.rows || []).map((r: any) => `${r.cue}: ${(r.notes || []).join(' ')}`).join('\n') || (x.c.outline || []).map((o: any) => `${o.h}: ${(o.points || []).join('; ')}`).join('\n')}`).join('\n\n').slice(0, 20000) || '(nem található)'}`;
+  }
+  const task = `SZÓBELI TÉTEL: ${t.title}\nFeladat: ${d.task || ''}\nSZEMPONTOK:\n${(d.points || []).map((p: string, i: number) => `${i + 1}. ${p}`).join('\n')}
+
+1) FŐ FORRÁS – a tétel kidolgozott mintafelelete:
+${(d.full.sections || d.sections || []).map((x: any) => `### ${x.title}\n${x.text}`).join('\n\n').slice(0, 18000)}
+
+2) KIEGÉSZÍTŐ FORRÁSOK:
+A TÉTEL FORRÁSDOKUMENTUMA:\n${docText || '(nincs)'}\n\n${books}
+
+ÉRETTSÉGI KÖVETELMÉNYEK, amelyek a tételhez tartoznak (mind szerepeljen, pontosan ebben az alakban):
+${reqText(body.reqs)}
+
+Készítsd el a tétel Cornell-jegyzetét a szempontok sorrendjében, a források összegyúrásával.`;
+  const out = parseLoose(await gemini(cornellRules(geo ? 'földrajz' : 'történelem'), [{ role: 'user', parts: [{ text: task }] }], { json: CORNELL_ROWS_SCHEMA, temperature: 0.25, maxTokens: 20000, prefer: ['gemini-3.5-flash', 'gemini-flash-latest'] }));
+  if (!out?.rows?.length) throw new Error('Az MI nem adott használható jegyzetet.');
+  const clean = (x: any) => String(x || '').replace(/\*\*|__/g, '').trim();
+  const cornell = { rows: out.rows.map((r: any) => ({ cue: clean(r.cue), q: (r.q || []).map(clean).filter(Boolean), notes: (r.notes || []).map(clean).filter(Boolean) })).filter((r: any) => r.notes.length), summary: clean(out.summary) };
+  const full = { ...d.full, cornell, cornellV: CORNELL_V, cornellAt: new Date().toISOString() };
+  const { error } = await admin.from('oral_topics').update({ data: { ...d, full }, updated_at: new Date().toISOString() }).eq('id', t.id);
+  if (error) throw new Error(error.message);
+  return { ok: true, rows: cornell.rows.length };
+}
+
 // ---------- Belépési pont ----------
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
@@ -1321,6 +1452,10 @@ Deno.serve(async (req) => {
       if (hit) return json(hit.data);
     }
     if (body.action === 'mentor_index') { if (who.kind !== 'teacher') return fail('Csak tanár.', 403); return json(await mentorIndex()); }
+    // a Cornell-jegyzetek tanári előkészítése nem a napi keretből fogy (egyszeri, tömeges feldolgozás)
+    if (body.action === 'cornell_build') { if (who.kind !== 'teacher') return fail('Csak tanár.', 403); return json(await cornellBuild(body)); }
+    if (body.action === 'oral_cornell') { if (who.kind !== 'teacher') return fail('Csak tanár.', 403); return json(await oralCornell(body)); }
+    if (body.action === 'chapter' && body.batch && who.kind === 'teacher') return json(await chapter(body));
     // felolvasás: a kész hangrészek ingyen jönnek vissza, a keretet maga az oralTts vonja le
     if (body.action === 'oral_tts') return json(await oralTts(body, who));
     if (body.action === 'oral_tts_save') return json(await oralTtsSave(body, who));
