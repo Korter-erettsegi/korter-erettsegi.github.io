@@ -11,7 +11,8 @@ A „KorTér interaktív játékfejlesztő csomag 1.0” az éles forráskód is
 | Idővándor | 36 mező, elágazások, gépi ellenfél, osztálymód | megmarad; 48 mező nincs |
 | Nyomozás, régészeti feltárás | nem volt ilyen önálló játék | beépítve, bővített tartalommal (3. szakasz) |
 | Döntési szimulátor | nem volt ilyen önálló játék | beépítve, bővített tartalommal (4. szakasz) |
-| Párbeszéd, küldetésszerkesztő | nincs ilyen önálló játék | későbbi szakasz |
+| Küldetésszerkesztő | nem volt (csak kvíz) | beépítve, kiadással és haladással (5. szakasz) |
+| Párbeszéd | nincs ilyen önálló játék | későbbi szakasz |
 
 ## 1. szakasz – Szabadulószoba
 - Automatikus mentés és folytatás; távollét alatt az óra áll. Ha a tanár közben átírta a szobát, a régi mentés nem töltődik be.
@@ -38,11 +39,18 @@ A „KorTér interaktív játékfejlesztő csomag 1.0” az éles forráskód is
 - A mutatók oktatási modell értékei, nem történeti statisztikák. Tartalom: `src/dontes/data.js`.
 - Teszt: 3 új szabályteszt, mind a 486 döntési út kiszámolva; mindkét helyzet végigjátszva böngészőben, újratöltéssel.
 
+## 5. szakasz – Küldetésszerkesztő
+- `/tanar/kuldetesek`: feladatsor nyolc feladattípusból, típusonkénti űrlappal; kész feladatok a fogalomtárból és a játékokból; kipróbálás, másolás, JSON-import és -export séma- és méretellenőrzéssel.
+- Kiadás osztálynak, határidővel; haladás diákonként és feladatonként. A diák a Feladatok oldalon találja, `/kuldetes/:id` alatt oldja meg.
+- **Adatbázis: `supabase/64_kuldetesek.sql`** (három új tábla, három új függvény, meglévőhöz nem nyúl). Amíg nem fut le, a szerkesztő ezt jelzi, a diákok nem látnak változást.
+- Az ellenőrzés a diák böngészőjében történik, ezért gyakorlásra való, osztályozásra nem. Minden tanár minden küldetést lát, ahogy a kvízeknél is.
+- Teszt: 6 új szabályteszt; az SQL kétszer lefuttatva és jogosultságra tesztelve helyi PostgreSQL 16-on; teljes tanár–diák folyamat böngészőben, ugyanazzal a helyi adatbázissal, hálózati hibával is.
+
 ## Mentések
 Új, külön névtér a böngészőben: `korter.interactive.v1:…` (szoba, szoba-jutalom, csarnok, nyomozas), diákazonosítónként. A meglévő mentések és az adatbázis nem változtak, migráció nem kellett.
 
 ## Tesztek
-- `npm test`: 14 szabályteszt, mind sikeres.
+- `npm test`: 20 szabályteszt, mind sikeres.
 - Böngészőteszt (Chrome, 1366 és 390 px, utánzott szerverrel): a szoba végigjátszva újratöltéssel és újrajátszással; mind a 86 teremképpont kattintva; 20 meglévő oldal megnyílik JavaScript-hiba nélkül.
 
 ## Hiányosságok

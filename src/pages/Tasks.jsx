@@ -5,6 +5,7 @@ import { useAsync } from '../useAsync.js';
 import { srpc } from '../ai.js';
 import { SUBJECTS } from '../data.js';
 import { useSubject, SubjectTabs, subjOf } from '../subject.jsx';
+import { MyMissions } from './Kuldetesek.jsx';
 
 function dueText(a) {
   if (!a.due_at) return null;
@@ -91,6 +92,8 @@ export default function Tasks() {
           </Link>
         ))}
       </div>
+
+      <MyMissions subject={subject} />
 
       {done.length > 0 && (
         <>

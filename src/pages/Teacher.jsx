@@ -139,6 +139,7 @@ function Dashboard() {
       <div className="row gap wrap mb">
         <Link to="/tanar/uj" className="btn btn-primary">＋ Új tananyag</Link>
         <Link to="/tanar/kvizek" className="btn">🧩 Kvízek és élő játék</Link>
+        <Link to="/tanar/kuldetesek" className="btn">🧭 Küldetések</Link>
         <Link to="/tanar/oraterv" className="btn">📝 Óratervező, vázlat</Link>
         <Link to="/tanar/cornell" className="btn">🗒️ Cornell-jegyzet készítő</Link>
         <button type="button" className="btn" onClick={() => document.getElementById('cornell-elo')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>📓 Cornell-jegyzetek előkészítése</button>

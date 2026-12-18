@@ -1,0 +1,13 @@
+/* Küldetések */
+.ms { max-width: 1000px; } .ms-intro { font-size: 1.05rem; }
+.ms-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; margin-top: 14px; } .ms-cards h2 { margin: 0; font-size: 1.1rem; }
+.ms-file { position: absolute; width: 1px; height: 1px; opacity: 0; } label.btn:focus-within { outline: 3px solid #2f5d9b; outline-offset: 2px; }
+.ms-form .input, .ms-opts .input { width: 100%; min-width: 0; } .ms-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 10px; margin-top: 8px; } .ms-opts label { display: grid; gap: 4px; font-size: .88rem; font-weight: 600; min-width: 0; }
+.ms-row { display: flex; gap: 8px; align-items: center; margin: 6px 0; } .ms-row > .input { flex: 2 1 0; min-width: 0; } .ms-row > select.input { flex: 1 1 0; } .ms-row > input[type=radio], .ms-row > input[type=checkbox] { width: 20px; height: 20px; flex: none; } .ms-row .btn { flex: none; min-width: 38px; }
+.ms-steps { list-style: none; padding: 0; display: grid; gap: 8px; } .ms-steps .panel { margin: 0; } .ms-steps .bad { border-color: #c0392b; }
+.ms-step-h { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; } .ms-step-t { flex: 1 1 240px; display: grid; gap: 2px; text-align: left; background: none; border: 0; color: var(--fg); font: inherit; cursor: pointer; padding: 4px 0; overflow-wrap: anywhere; } .ms-step-t small { color: var(--muted); } .ms-acts { display: flex; gap: 4px; flex-wrap: wrap; } .ms-acts .btn { min-width: 38px; min-height: 36px; }
+.ms-step-t:focus-visible { outline: 3px solid #2f5d9b; outline-offset: 2px; }
+.ms-lib { list-style: none; padding: 0; max-height: 420px; overflow: auto; } .ms-lib li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--border); } .ms-lib small { display: block; color: var(--muted); } .ms-lib .btn { flex: none; }
+.ms-nav { display: flex; flex-wrap: wrap; gap: 6px; } .ms-nav button { min-width: 42px; min-height: 38px; }
+.ms-res td, .ms-res th { white-space: nowrap; } .ms-sum td { font-weight: 700; }
+@media (max-width: 600px) { .ms-row.two { flex-wrap: wrap; padding-bottom: 8px; border-bottom: 1px solid var(--border); } .ms-row.two > .input { flex: 1 1 100%; } }
