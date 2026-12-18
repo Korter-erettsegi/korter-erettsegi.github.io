@@ -12,7 +12,7 @@ import { judge, cleanCase, cleanSite, layerTask, sortTask, load, store } from '.
 import './nyomozas.css';
 
 // állapot diákonként, automatikus mentéssel + egyszeri jutalom a befejezésért
-function useSaved(id, clean, def) {
+export function useSaved(id, clean, def) {
   const { student } = useAuth(); const hero = useHero();
   const who = student?.memberId || 'vendeg';
   const [s, setS] = useState(() => clean(load(who, id), def));
@@ -21,14 +21,14 @@ function useSaved(id, clean, def) {
   const reset = () => { const n = clean(null, def); setS(n); store(who, id, n); };
   return [s, put, finish, reset];
 }
-function List({ title, lead, items, base, prefix, clean }) {
+export function List({ title, lead, items, base, prefix, clean, foot }) {
   const { student } = useAuth(); const who = student?.memberId || 'vendeg';
   return (
     <div className="container page ny">
       <h1>{title}</h1><p className="lead">{lead}</p>
       <div className="ny-list">{items.map((x) => { const s = clean(load(who, prefix + x.id), x); const begun = s.done || s.read?.length || s.open?.length;
         return <Link key={x.id} to={`${base}/${x.id}`} className="ny-item"><small>{x.era}</small><b>{x.title}</b><span>{x.claim || x.intro}</span><em>{s.done ? '✓ Megoldva, újranyitható' : begun ? 'Folytatás' : 'Kezdés'} →</em></Link>; })}</div>
-      <p className="small muted">Oktatási célra összeállított anyag: a nyomok összefoglalók, a lelőhelyek kitaláltak.</p>
+      <p className="small muted">{foot || 'Oktatási célra összeállított anyag: a nyomok összefoglalók, a lelőhelyek kitaláltak.'}</p>
     </div>
   );
 }
@@ -120,7 +120,7 @@ function Site({ x }) {
     </div>
   );
 }
-function Step({ title, note, task: t0, onDone }) {
+export function Step({ title, note, task: t0, onDone }) {
   const [task] = useState(t0); const [ans, setAns] = useState(null); const [bad, setBad] = useState(0);
   const check = () => { const r = checkTask(task, ans); if (r.ok) onDone(); else setBad(r.bad); };
   return (

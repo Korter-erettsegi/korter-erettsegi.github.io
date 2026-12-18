@@ -72,6 +72,7 @@ const SubtopicPage = lazy(() => import('./pages/Topics.jsx').then((m) => ({ defa
 const MyProgress = lazy(() => import('./pages/MyProgress.jsx'));
 const LearnToLearn = lazy(() => import('./pages/LearnToLearn.jsx'));
 const KiDont = lazy(() => import('./pages/KiDont.jsx'));
+const Dontes = lazy(() => import('./pages/Dontes.jsx'));
 const Nyomozo = lazy(() => import('./pages/Nyomozas.jsx').then((m) => ({ default: m.Nyomozo })));
 const Feltaras = lazy(() => import('./pages/Nyomozas.jsx').then((m) => ({ default: m.Feltaras })));
 const Empire2 = lazy(() => import('./pages/Empire2.jsx'));
@@ -362,7 +363,7 @@ function Footer() {
 
 // Diák tevékenységnapló: oldalváltáskor (kis késleltetéssel) elküldi, melyik oldalon jár, az oldal címével.
 // A tanár az Osztályok oldalon látja. Diáknézetben (tanár) nem naplóz.
-const KINDS = { tanulas: 'Tanulás', tanulok: 'Tanulok', gyakorlok: 'Gyakorlok', jatek: 'Játék', szobeli: 'Szóbeli', feladatgyujtemeny: 'Érettségi feladatok', lexikon: 'Fogalomtár', topografia: 'Topográfia', porgeto: 'Korpörgető', toronyostrom: 'Toronyroham', arena: 'TérHarc', birodalom: 'Trónra fel!', hos: 'KorHős', idoutazo: 'Időzavar', kivagyoken: 'Álarc mögött', vetelkedo: 'Kvízcsata', tarsas: 'Idővándor', szabaduloszoba: 'Szabadulószoba', nyomozo: 'Történelmi nyomozó', feltaras: 'Régészeti feltárás', forrasok: 'Forráselemzés', kviz: 'Kvíz' };
+const KINDS = { tanulas: 'Tanulás', tanulok: 'Tanulok', gyakorlok: 'Gyakorlok', jatek: 'Játék', szobeli: 'Szóbeli', feladatgyujtemeny: 'Érettségi feladatok', lexikon: 'Fogalomtár', topografia: 'Topográfia', porgeto: 'Korpörgető', toronyostrom: 'Toronyroham', arena: 'TérHarc', birodalom: 'Trónra fel!', hos: 'KorHős', idoutazo: 'Időzavar', kivagyoken: 'Álarc mögött', vetelkedo: 'Kvízcsata', tarsas: 'Idővándor', szabaduloszoba: 'Szabadulószoba', nyomozo: 'Történelmi nyomozó', feltaras: 'Régészeti feltárás', dontes: 'Döntési szimulátor', forrasok: 'Forráselemzés', kviz: 'Kvíz' };
 function ActivityLog() {
   const loc = useLocation();
   useEffect(() => {
@@ -438,6 +439,8 @@ function AppRoutes() {
       <Route path="/birodalom" element={<Empire2 />} />
       <Route path="/birodalom/regi" element={<Empire />} />
       <Route path="/ki-dont" element={<KiDont />} />
+      <Route path="/dontes" element={<Dontes />} />
+      <Route path="/dontes/:id" element={<Dontes />} />
       <Route path="/nyomozo" element={<Nyomozo />} />
       <Route path="/nyomozo/:id" element={<Nyomozo />} />
       <Route path="/feltaras" element={<Feltaras />} />
