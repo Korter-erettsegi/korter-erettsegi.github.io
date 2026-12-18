@@ -2953,3 +2953,16 @@ strong.req { font-weight: 800; font-style: italic; color: #111 !important; }
 [data-theme='dark'] .cn2-reqlegend strong.req { color: #fff !important; }
 .cn2-mysum { margin: 8px 0 0; padding: 8px 10px; border-left: 3px solid #d79a2b; background: #fbf6e8; color: #2b2116; border-radius: 6px; }
 @media print { strong.req { color: #000 !important; } }
+
+/* Válogatott történelmi források (lecke „Források” füle, Esszéműhely) */
+.vf-wrap { margin-top: 18px; }
+.vf-card { border: 1px solid var(--border); border-radius: 10px; background: var(--card); margin: 8px 0; padding: 0 14px; }
+.vf-card > summary { cursor: pointer; padding: 11px 0; display: flex; gap: 8px; align-items: baseline; }
+.vf-card > summary::after { content: '▾'; margin-left: auto; }
+.vf-card[open] > summary::after { content: '▴'; }
+.vf-card[open] { padding-bottom: 14px; }
+.vf-n { font-weight: 700; }
+.vf-text { font-family: var(--serif); white-space: pre-line; overflow-wrap: anywhere; line-height: 1.6; max-height: 420px; overflow-y: auto; border-left: 3px solid #c9a04a; padding-left: 12px; margin: 4px 0 12px; }
+.vf-img { display: block; max-width: 100%; max-height: 340px; border-radius: 8px; margin: 4px 0 10px; }
+.vf-form { display: grid; gap: 5px; justify-items: start; } .vf-form label { font-size: .88rem; font-weight: 600; } .vf-form textarea { width: 100%; }
+.vf-ess { border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin-top: 14px; } .vf-ess ul { margin: 6px 0 0; }
