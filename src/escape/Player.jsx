@@ -2,45 +2,83 @@
 // feloldási feltételek, időkorlát, láda és kijárat, értékelés és egyéni kilépőkártya.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { shuffle, normalize } from '../data.js';
+import { shuffle } from '../data.js';
+import { useAuth } from '../App.jsx';
 import { useHero } from '../hero.jsx';
 import { useFullscreen } from '../FullscreenBox.jsx';
 import { ROLES } from './rooms.js';
+import { checkTask, ready } from './check.js';
+import { writeSave, readSave, clearSave, resumeState, claimAward } from './save.js';
 
 const fmt = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 
-// ---- ellenőrzés: { ok, bad } (bad = hány elem rossz) ----
-export function checkTask(task, ans) {
-  if (!task) return { ok: true, bad: 0 };
-  switch (task.type) {
-    case 'order': { const bad = task.items.filter((it, k) => ans?.[k] !== it).length; return { ok: !bad, bad }; }
-    case 'choice': return { ok: ans === task.answer, bad: ans === task.answer ? 0 : 1 };
-    case 'multi': {
-      const want = new Set(task.answers); const got = new Set(ans || []);
-      const bad = task.options.filter((_, k) => want.has(k) !== got.has(k)).length; return { ok: !bad, bad };
-    }
-    case 'match': { const bad = task.pairs.filter(([l, r]) => (ans || {})[l] !== r).length; return { ok: !bad, bad }; }
-    case 'truefalse': { const bad = task.items.filter((it, k) => (ans || {})[k] !== it.t).length; return { ok: !bad, bad }; }
-    case 'code': {
-      const n = (s) => normalize(String(s || '')).replace(/[^a-z0-9]/g, '');
-      const ok = (task.answers || []).some((a) => n(a) && n(a) === n(ans)); return { ok, bad: ok ? 0 : 1 };
-    }
-    default: return { ok: true, bad: 0 };
-  }
+// párbeszédablak billentyűzettel: Esc bezár, a Tab az ablakban marad, bezáráskor a fókusz visszatér a tárgyra
+function useDialog(openKey, onClose) {
+  const ref = useRef(null);
+  const close = useRef(onClose); close.current = onClose;
+  useEffect(() => {
+    if (!openKey) return undefined;
+    const back = document.activeElement;
+    const box = ref.current;
+    const list = () => [...(box?.querySelectorAll('button:not(:disabled), select:not(:disabled), input:not(:disabled), a[href], summary') || [])].filter((x) => x.offsetParent !== null);
+    if (box && !box.contains(document.activeElement)) box.focus();
+    const key = (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); close.current?.(); return; }
+      if (e.key !== 'Tab') return;
+      const f = list(); if (!f.length) return;
+      const at = document.activeElement;
+      if (!box.contains(at) || (e.shiftKey && (at === f[0] || at === box))) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+      else if (!e.shiftKey && at === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    };
+    document.addEventListener('keydown', key);
+    return () => { document.removeEventListener('keydown', key); if (back?.isConnected) back.focus?.(); };
+  }, [openKey]);
+  return ref;
 }
-const ready = (task, ans) => {
-  if (!task) return true;
-  if (task.type === 'order') return true;
-  if (task.type === 'choice') return ans != null;
-  if (task.type === 'multi') return (ans || []).length > 0;
-  if (task.type === 'match') return task.pairs.every(([l]) => (ans || {})[l]);
-  if (task.type === 'truefalse') return task.items.every((_, k) => (ans || {})[k] != null);
-  if (task.type === 'code') return String(ans || '').trim().length > 0;
-  return true;
-};
 
 // ---- feladat-megjelenítők ----
-function TaskView({ task, ans, setAns, solved, clues }) {
+// csoportosítás: húzással, vagy kártya + csoport kiválasztásával (érintés, billentyűzet)
+function SortBins({ task, ans, setAns, solved }) {
+  const a = ans || {};
+  const order = useMemo(() => shuffle(task.items.map((_, k) => k)), [task]);
+  const [sel, setSel] = useState(null);
+  const put = (k, g) => { if (solved || !task.items[k]) return; setAns({ ...a, [k]: g }); setSel(null); };
+  const back = (k) => { if (solved) return; const b = { ...a }; delete b[k]; setAns(b); };
+  const rest = order.filter((k) => a[k] == null);
+  return (
+    <div className="sz-sort">
+      {!solved && <p className="small muted">Húzd a kártyát a csoportjába, vagy válaszd ki a kártyát, majd a csoport gombját. Az elhelyezett kártyára kattintva visszaveheted.</p>}
+      {rest.length > 0 && <div className="sz-cards-pool" role="group" aria-label="Elhelyezendő kártyák">
+        {rest.map((k) => <button key={k} type="button" draggable className={`sz-frag${sel === k ? ' on' : ''}`} aria-pressed={sel === k} onClick={() => setSel(sel === k ? null : k)} onDragStart={(e) => e.dataTransfer.setData('text/plain', String(k))}>{task.items[k].s}</button>)}
+      </div>}
+      <div className="sz-bins">
+        {task.groups.map((g, gi) => (
+          <div key={g} className={`sz-bin${sel != null ? ' ready' : ''}`} role="group" aria-label={g} onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => { e.preventDefault(); const t = e.dataTransfer.getData('text/plain'); if (/^\d+$/.test(t)) put(Number(t), gi); }}>
+            <button type="button" className="sz-bin-h" disabled={solved || sel == null} onClick={() => put(sel, gi)}>{g}{!solved && sel != null ? ' – ide teszem' : ''}</button>
+            {order.filter((k) => a[k] === gi).map((k) => <button key={k} type="button" className="sz-frag in" disabled={solved} aria-label={`${task.items[k].s} – visszaveszem`} onClick={() => back(k)}>{task.items[k].s}{!solved && <span aria-hidden="true"> ×</span>}</button>)}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+// széttépett irat: a darabokat kattintással kell egymás után illeszteni
+function Reconstruct({ task, ans, setAns, solved }) {
+  const a = ans || [];
+  const parts = useMemo(() => { let x = shuffle(task.items); for (let i = 0; i < 6 && x.every((v, k) => v === task.items[k]); i++) x = shuffle(task.items); return x; }, [task]);
+  return (
+    <div className="sz-rec">
+      <div className="sz-paper" role="group" aria-label="A helyreállított szöveg">
+        {!a.length && <span className="muted">Kattints az iratdarabokra a helyes sorrendben!</span>}
+        {a.map((t) => <button key={t} type="button" className="sz-frag in" disabled={solved} aria-label={`${t} – visszaveszem`} onClick={() => setAns(a.filter((y) => y !== t))}>{t}</button>)}
+      </div>
+      {!solved && <div className="sz-cards-pool" role="group" aria-label="Iratdarabok">{parts.filter((t) => !a.includes(t)).map((t) => <button key={t} type="button" className="sz-frag" onClick={() => setAns([...a, t])}>{t}</button>)}</div>}
+    </div>
+  );
+}
+
+export function TaskView({ task, ans, setAns, solved, clues }) {
   const rights = useMemo(() => (task.type === 'match' ? shuffle(task.pairs.map((p) => p[1])) : []), [task]);
   // az időrendi feladat már az első pillanatban összekeverve látszik
   const pre = useMemo(() => { if (task.type !== 'order') return null; let a = shuffle(task.items); for (let i = 0; i < 6 && a.every((x, k) => x === task.items[k]); i++) a = shuffle(task.items); return a; }, [task]);
@@ -48,16 +86,19 @@ function TaskView({ task, ans, setAns, solved, clues }) {
   if (task.type === 'order') {
     const a = ans || pre;
     const mv = (k, d) => { const b = [...a]; [b[k], b[k + d]] = [b[k + d], b[k]]; setAns(b); };
+    const drop = (e, to) => { e.preventDefault(); const t = e.dataTransfer.getData('text/plain'); if (solved || !/^\d+$/.test(t) || Number(t) >= a.length) return; const b = [...a]; const [x] = b.splice(Number(t), 1); b.splice(to, 0, x); setAns(b); };
     return (
       <ol className="sz-order">
         {a.map((it, k) => (
-          <li key={`${k}-${it}`}><span>{it}</span>
-            {!solved && <span className="sz-mv"><button type="button" disabled={!k} onClick={() => mv(k, -1)} aria-label="Feljebb">▲</button><button type="button" disabled={k === a.length - 1} onClick={() => mv(k, 1)} aria-label="Lejjebb">▼</button></span>}
+          <li key={`${k}-${it}`} draggable={!solved} onDragStart={(e) => e.dataTransfer.setData('text/plain', String(k))} onDragOver={(e) => e.preventDefault()} onDrop={(e) => drop(e, k)}><span>{it}</span>
+            {!solved && <span className="sz-mv"><button type="button" disabled={!k} onClick={() => mv(k, -1)} aria-label={`Feljebb: ${it}`}>▲</button><button type="button" disabled={k === a.length - 1} onClick={() => mv(k, 1)} aria-label={`Lejjebb: ${it}`}>▼</button></span>}
           </li>
         ))}
       </ol>
     );
   }
+  if (task.type === 'sort') return <SortBins task={task} ans={ans} setAns={setAns} solved={solved} />;
+  if (task.type === 'reconstruct') return <Reconstruct task={task} ans={ans} setAns={setAns} solved={solved} />;
   if (task.type === 'choice' || task.type === 'multi') {
     const multi = task.type === 'multi'; const sel = multi ? new Set(ans || []) : null;
     return (
@@ -101,7 +142,7 @@ function TaskView({ task, ans, setAns, solved, clues }) {
     return (
       <div className="sz-code">
         {clues.length > 0 && <p className="sz-clues-line">Bizonyítékaid: {clues.map((c) => <b key={c.id} title={c.name}>{c.clue}</b>)}</p>}
-        <input className="input" value={ans || ''} disabled={solved} onChange={(e) => setAns(e.target.value)} placeholder="Megfejtés…" autoFocus />
+        <input className="input" value={ans || ''} disabled={solved} onChange={(e) => setAns(e.target.value)} placeholder="Megfejtés…" aria-label="Megfejtés" maxLength={80} autoFocus />
       </div>
     );
   }
@@ -110,6 +151,8 @@ function TaskView({ task, ans, setAns, solved, clues }) {
 
 export default function Player({ room, onExit, onEdit }) {
   const hero = useHero();
+  const { student } = useAuth();
+  const who = student?.memberId || 'vendeg';
   const fs = useFullscreen();
   const [setup, setSetup] = useState({ mode: 'egyeni', team: '', size: 3, minutes: room.minutes ?? 25, teams: 6 });
   const [st, setSt] = useState(null); // játékállapot
@@ -117,6 +160,9 @@ export default function Player({ room, onExit, onEdit }) {
   const [ans, setAns] = useState({});
   const [msg, setMsg] = useState(null);
   const [now, setNow] = useState(Date.now());
+  const [saved, setSaved] = useState(() => readSave(room, who)); // félbehagyott játék
+  const [held, setHeld] = useState(null); // a tárgytáskából kézbe vett tárgy
+  const [keyMsg, setKeyMsg] = useState('');
   const pausedAt = useRef(null);
   const objs = room.objects || [];
   const byId = useMemo(() => Object.fromEntries(objs.map((o) => [o.id, o])), [objs]);
@@ -124,12 +170,34 @@ export default function Player({ room, onExit, onEdit }) {
   const start = () => {
     const per = Object.fromEntries(objs.map((o) => [o.id, { solved: false, wrong: 0, hints: 0 }]));
     setSt({ per, started: Date.now(), limit: setup.minutes ? setup.minutes * 60000 : 0, paused: 0, phase: 'play', exit: {}, exitDone: false });
-    setAns({}); setOpen(null); setMsg(null);
+    pausedAt.current = null; setNow(Date.now());
+    setAns({}); setOpen(null); setMsg(null); setHeld(null); setSaved(null);
+  };
+  const resumeSaved = () => {
+    if (!saved) return;
+    pausedAt.current = null;
+    setSetup((s) => ({ ...s, ...saved.setup })); setAns(saved.ans); setNow(Date.now()); setSt(resumeState(saved));
+    setOpen(null); setMsg(null); setHeld(null); setSaved(null);
   };
   useEffect(() => { if (!st || st.phase !== 'play') return undefined; const id = setInterval(() => setNow(Date.now()), 500); return () => clearInterval(id); }, [st?.phase]);
   const elapsed = st ? (st.ended || (pausedAt.current || now)) - st.started - st.paused : 0;
   const left = st?.limit ? st.limit - elapsed : null;
   useEffect(() => { if (st?.phase === 'play' && st.limit && left <= 0) { setSt((s) => ({ ...s, phase: 'timeout', ended: Date.now() })); setOpen(null); } }, [left, st?.phase]);
+  // automatikus mentés: minden változásnál, 5 másodpercenként, és amikor a lap háttérbe kerül vagy bezárul
+  const snap = useRef(null);
+  snap.current = st && st.phase !== 'won' ? { st, ans, setup } : null;
+  const save = useCallback(() => {
+    const x = snap.current; if (!x) return;
+    writeSave(room, who, { ...x, elapsed: (x.st.ended || pausedAt.current || Date.now()) - x.st.started - x.st.paused });
+  }, [room, who]);
+  useEffect(() => { if (st?.phase === 'won') clearSave(room, who); else save(); }, [st, ans, save]);
+  useEffect(() => {
+    const id = setInterval(save, 5000);
+    const hide = () => save();
+    window.addEventListener('pagehide', hide); document.addEventListener('visibilitychange', hide);
+    return () => { save(); clearInterval(id); window.removeEventListener('pagehide', hide); document.removeEventListener('visibilitychange', hide); };
+  }, [save]);
+  const leave = () => { save(); setSt(null); setOpen(null); setSaved(readSave(room, who)); };
   // a nyitott feladat alatt nem áll az óra – de a szünet gomb igen
   const pause = (on) => {
     if (on) { pausedAt.current = Date.now(); setSt((s) => ({ ...s, phase: 'pause' })); }
@@ -139,18 +207,25 @@ export default function Player({ room, onExit, onEdit }) {
   const unlocked = (o) => (o.requires || []).every((r) => st?.per[r]?.solved);
   const clues = objs.filter((o) => o.role === 'alap' && st?.per[o.id]?.solved && o.clue);
   const cur = open ? byId[open] : null;
+  // tárgytáska: a megoldott bizonyítékok és a ládából előkerült kulcs; az ajtó csak a kulccsal nyílik
+  const keyFrom = (o) => (o?.role === 'ajto' ? (o.requires || []).map((r) => byId[r]).find((x) => x?.role === 'lada') : null);
+  const bag = st ? objs.filter((o) => o.role !== 'ajto' && st.per[o.id]?.solved).map((o) => (o.role === 'lada' ? { id: o.id, key: true, icon: '🗝️', name: 'Kulcs', text: `${o.name} rejtette. Válaszd ki, majd kattints a kijáratra!` } : { id: o.id, icon: o.icon, name: o.name, clue: o.clue, text: o.explain })) : [];
+  const needKey = !!cur && !!keyFrom(cur) && unlocked(cur) && !st.per[cur.id].solved && held !== keyFrom(cur).id;
+  const tryItem = (b) => { if (b.id === keyFrom(cur).id) { setHeld(b.id); setKeyMsg(''); } else setKeyMsg(`${b.name}: ez nem illik a zárba.`); };
+  const openObj = (id) => { setOpen(id); setMsg(null); setKeyMsg(''); };
+  const dlg = useDialog(st?.phase === 'play' ? open : st?.phase === 'pause' ? 'szunet' : null, () => { if (open) setOpen(null); else pause(false); });
 
   const check = () => {
     if (!cur) return;
     const r = checkTask(cur.task, ans[cur.id]);
     if (r.ok) {
-      hero?.answer?.(true, 'szabaduloszoba', 'ismeret');
+      if (claimAward(room, who, cur.id)) hero?.answer?.(true, 'szabaduloszoba', 'ismeret');
       setSt((s) => {
         const per = { ...s.per, [cur.id]: { ...s.per[cur.id], solved: true } };
         const escaped = cur.role === 'ajto';
         return { ...s, per, phase: escaped ? 'won' : s.phase, ended: escaped ? Date.now() : s.ended };
       });
-      setMsg({ ok: true, text: cur.role === 'ajto' ? '🔓 Az ajtó kinyílt!' : cur.role === 'lada' ? '🗝️ A láda kinyílt – benne a kulcs!' : `✔ Megoldva! ${cur.clue ? `Bizonyíték: „${cur.clue}”` : ''}` });
+      setMsg({ ok: true, text: cur.role === 'ajto' ? '🔓 Az ajtó kinyílt!' : cur.role === 'lada' ? '🗝️ A láda kinyílt – a kulcs a tárgytáskádba került!' : `✔ Megoldva! ${cur.clue ? `Bizonyíték: „${cur.clue}”` : ''}` });
     } else {
       setSt((s) => ({ ...s, per: { ...s.per, [cur.id]: { ...s.per[cur.id], wrong: s.per[cur.id].wrong + 1 } } }));
       setMsg({ ok: false, text: cur.task.type === 'code' || cur.task.type === 'choice' ? 'Ez nem nyitja a zárat. Próbáld újra!' : `Még ${r.bad} elem nem stimmel. Próbáld újra!` });
@@ -219,8 +294,15 @@ export default function Player({ room, onExit, onEdit }) {
               )}
               <label className="field-label">Játékidő</label>
               <div className="seg">{[[25, '25 perc'], [35, '35 perc'], [0, 'Időkorlát nélkül']].map(([m, l]) => <button key={m} type="button" className={setup.minutes === m ? 'on' : ''} onClick={() => setSetup({ ...setup, minutes: m })}>{l}</button>)}</div>
-              <div className="row gap mt">
-                <button type="button" className="btn btn-primary btn-lg" onClick={start}>🔓 Belépés a szobába</button>
+              {saved && (
+                <div className="sz-saved">
+                  <b>Félbehagyott játékod van.</b>
+                  <span>{objs.filter((o) => saved.st.per[o.id].solved).length}/{objs.length} tárgy megoldva · {saved.st.phase === 'timeout' ? 'lejárt az idő' : saved.st.limit ? `${fmt(saved.st.limit - saved.elapsed)} van hátra` : 'időkorlát nélkül'}</span>
+                  <button type="button" className="btn btn-primary" onClick={resumeSaved}>▶ Folytatom</button>
+                </div>
+              )}
+              <div className="row gap wrap mt">
+                <button type="button" className={`btn btn-lg${saved ? '' : ' btn-primary'}`} onClick={() => { if (!saved || confirm('Új játékot kezdesz? A félbehagyott játékod elvész.')) start(); }}>{saved ? '↻ Új játék' : '🔓 Belépés a szobába'}</button>
                 {onEdit && <button type="button" className="btn" onClick={onEdit}>✏️ Szerkesztés</button>}
                 <button type="button" className="btn btn-ghost" onClick={onExit}>← Vissza</button>
               </div>
@@ -236,7 +318,7 @@ export default function Player({ room, onExit, onEdit }) {
                 return (
                   <button key={o.id} type="button" className={`sz-spot${p.solved ? ' done' : ''}${lock ? ' locked' : ''} sz-${o.role}`}
                     style={{ left: `${o.x}%`, top: `${o.y}%`, width: `${o.w}%`, height: `${o.h}%` }}
-                    onClick={() => { setOpen(o.id); setMsg(null); }} aria-label={`${o.name}${lock ? ' (zárva)' : p.solved ? ' (megoldva)' : ''}`}>
+                    onClick={() => openObj(o.id)} aria-label={`${o.name}${lock ? ' (zárva)' : p.solved ? ' (megoldva)' : ''}`}>
                     <span className="sz-pin">{p.solved ? '✔' : lock ? '🔒' : o.icon}</span>
                     <span className="sz-label">{o.name}</span>
                   </button>
@@ -250,7 +332,7 @@ export default function Player({ room, onExit, onEdit }) {
                   const p = st.per[o.id]; const lock = !unlocked(o);
                   return (
                     <li key={o.id}>
-                      <button type="button" className={`sz-item${p.solved ? ' done' : ''}${lock ? ' locked' : ''}`} onClick={() => { setOpen(o.id); setMsg(null); }}>
+                      <button type="button" className={`sz-item${p.solved ? ' done' : ''}${lock ? ' locked' : ''}`} onClick={() => openObj(o.id)}>
                         <span>{p.solved ? '✔' : lock ? '🔒' : o.icon}</span><span>{o.name}<small>{o.skill}</small></span>
                       </button>
                     </li>
@@ -259,22 +341,33 @@ export default function Player({ room, onExit, onEdit }) {
               </ul>
               <h3>Bizonyítékok</h3>
               <div className="sz-clues">{objs.filter((o) => o.role === 'alap').map((o) => <span key={o.id} className={st.per[o.id].solved ? 'got' : ''} title={o.name}>{st.per[o.id].solved ? o.clue || '✔' : '?'}</span>)}</div>
-              <button type="button" className="btn btn-ghost btn-sm mt" onClick={() => { if (confirm('Kilépsz a szobából? Az eredményed elvész.')) { setSt(null); } }}>Kilépés a szobából</button>
+              <h3>🎒 Tárgytáska</h3>
+              {!bag.length && <p className="small muted">Még üres. A megoldott tárgyak ide kerülnek.</p>}
+              <div className="sz-bag">{bag.map((b) => <button key={b.id} type="button" className={`sz-bagitem${held === b.id ? ' on' : ''}${b.key ? ' key' : ''}`} aria-pressed={held === b.id} onClick={() => setHeld(held === b.id ? null : b.id)}><span aria-hidden="true">{b.icon}</span><small>{b.name}</small></button>)}</div>
+              {bag.filter((b) => b.id === held).map((b) => <p key={b.id} className="sz-held small" role="status"><b>{b.name}:</b> {b.text}</p>)}
+              {bag.some((b) => !b.key && b.text) && <details className="sz-log"><summary>📓 Nyomnapló ({bag.filter((b) => !b.key && b.text).length})</summary>{bag.filter((b) => !b.key && b.text).map((b) => <p key={b.id} className="small"><b>{b.name}{b.clue ? ` [${b.clue}]` : ''}:</b> {b.text}</p>)}</details>}
+              <button type="button" className="btn btn-ghost btn-sm mt" onClick={leave}>💾 Mentés és kilépés</button>
             </aside>
           </div>
         )}
 
         {st?.phase === 'pause' && (
-          <div className="sz-modal-back"><div className="sz-modal"><h2>⏸ Szünet</h2><p>Az óra áll.</p><button type="button" className="btn btn-primary" onClick={() => pause(false)}>Folytatás</button></div></div>
+          <div className="sz-modal-back"><div ref={dlg} tabIndex={-1} className="sz-modal" role="dialog" aria-modal="true" aria-label="Szünet"><h2>⏸ Szünet</h2><p>Az óra áll.</p><button type="button" className="btn btn-primary" onClick={() => pause(false)}>Folytatás</button></div></div>
         )}
 
         {cur && st?.phase === 'play' && (
           <div className="sz-modal-back" onClick={(e) => e.target === e.currentTarget && setOpen(null)}>
-            <div className="sz-modal" role="dialog" aria-label={cur.name}>
-              <div className="row space center-v"><h2>{cur.icon} {cur.name}</h2><button type="button" className="btn btn-sm" onClick={() => setOpen(null)}>✕</button></div>
+            <div ref={dlg} tabIndex={-1} className="sz-modal" role="dialog" aria-modal="true" aria-label={cur.name}>
+              <div className="row space center-v"><h2>{cur.icon} {cur.name}</h2><button type="button" className="btn btn-sm" aria-label="Bezárás" onClick={() => setOpen(null)}>✕</button></div>
               <p className="small muted">{cur.skill}</p>
               {!unlocked(cur) ? (
                 <p className="sz-locked">🔒 Ez még zárva van. Előbb oldjátok meg: {(cur.requires || []).filter((r) => !st.per[r]?.solved).map((r) => byId[r]?.name).join(', ')}.</p>
+              ) : needKey ? (
+                <div className="sz-keyhole">
+                  <p className="sz-prompt">A zárhoz kulcs kell. Mit veszel elő a tárgytáskából?</p>
+                  <div className="sz-bag">{bag.map((b) => <button key={b.id} type="button" className="sz-bagitem" onClick={() => tryItem(b)}><span aria-hidden="true">{b.icon}</span><small>{b.name}</small></button>)}</div>
+                  <p role="status" className="small">{keyMsg}</p>
+                </div>
               ) : (
                 <>
                   <p className="sz-prompt">{cur.task.prompt}</p>
@@ -282,10 +375,10 @@ export default function Player({ room, onExit, onEdit }) {
                   {st.per[cur.id].hints > 0 && (
                     <ol className="sz-hints">{(cur.hints || []).slice(0, st.per[cur.id].hints).map((h, k) => <li key={k}>💡 {h}</li>)}</ol>
                   )}
-                  {msg && <div className={msg.ok ? 'feedback ok' : 'feedback bad'}><b>{msg.text}</b>{msg.ok && cur.explain && <div className="mt-s">{cur.explain}</div>}</div>}
+                  {<div role="status">{msg && <div className={msg.ok ? 'feedback ok' : 'feedback bad'}><b>{msg.text}</b>{msg.ok && cur.explain && <div className="mt-s">{cur.explain}</div>}</div>}</div>}
                   <div className="row gap wrap mt">
                     {!st.per[cur.id].solved && <button type="button" className="btn btn-primary" disabled={!ready(cur.task, ans[cur.id])} onClick={check}>Ellenőrzés</button>}
-                    {!st.per[cur.id].solved && st.per[cur.id].hints < Math.min(3, (cur.hints || []).filter(Boolean).length) && <button type="button" className="btn" onClick={hint}>💡 Segítség ({st.per[cur.id].hints + 1}/3)</button>}
+                    {!room.hintsOff && !st.per[cur.id].solved && st.per[cur.id].hints < Math.min(3, (cur.hints || []).filter(Boolean).length) && <button type="button" className="btn" onClick={hint}>💡 Segítség ({st.per[cur.id].hints + 1}/3)</button>}
                     {st.per[cur.id].solved && <button type="button" className="btn btn-primary" onClick={() => setOpen(null)}>Vissza a szobába</button>}
                   </div>
                 </>

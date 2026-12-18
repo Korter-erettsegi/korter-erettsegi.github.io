@@ -8,6 +8,7 @@ import { useGameScope } from '../games/ui.jsx';
 import Player from '../escape/Player.jsx';
 import { ROOM_1848 } from '../escape/rooms.js';
 import { generateRoom } from '../escape/generate.js';
+import { readSave } from '../escape/save.js';
 
 const Editor = lazy(() => import('../escape/Editor.jsx'));
 const GEN_KEY = 'kortar-szoba-gen';
@@ -16,7 +17,8 @@ const fromRow = (d) => ({ ...d.data, id: d.id, dbId: d.id, title: d.title, publi
 export default function Szabaduloszoba() {
   const { id, mode } = useParams();
   const nav = useNavigate();
-  const { isTeacher } = useAuth();
+  const { isTeacher, student } = useAuth();
+  const who = student?.memberId || 'vendeg';
   const [rooms, setRooms] = useState([]);
   const [room, setRoom] = useState(null);
   const scope = useGameScope();
@@ -80,7 +82,7 @@ export default function Szabaduloszoba() {
               <h3>{r.title}{isTeacher && r.dbId && !r.published ? ' · 📝 piszkozat' : ''}</h3>
               <p>{String(r.intro || '').slice(0, 150)}…</p>
               <div className="row gap wrap">
-                <button type="button" className="btn btn-primary btn-sm" onClick={() => nav(`/szabaduloszoba/${r.id}`)}>🔓 Belépés</button>
+                <button type="button" className="btn btn-primary btn-sm" onClick={() => nav(`/szabaduloszoba/${r.id}`)}>{readSave(r, who) ? '▶ Folytatás' : '🔓 Belépés'}</button>
                 {isTeacher && r.dbId && <button type="button" className="btn btn-sm" onClick={() => nav(`/szabaduloszoba/${r.id}/szerkeszt`)}>✏️ Szerkesztés</button>}
                 {isTeacher && !r.dbId && <button type="button" className="btn btn-sm" onClick={() => { sessionStorage.setItem(GEN_KEY, JSON.stringify(r)); nav('/szabaduloszoba/uj-masolat/szerkeszt'); }}>📄 Másolat szerkesztése</button>}
               </div>

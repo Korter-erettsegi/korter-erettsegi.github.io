@@ -1,7 +1,7 @@
 // Szabadulószoba – beépített mintaszoba (1848. március 15.) és korszakonkénti háttérképek.
 // Egy szoba adatai: történet, háttérkép, tárgyak (kattintható helyek), feladatok, megoldások, segítségek, feloldási feltételek.
 // A tárgyak szerepe: 'alap' (bizonyíték), 'lada' (összetett zárófeladat), 'ajto' (kijárat).
-// Feladattípusok: order (időrend), choice (egy jó válasz), multi (több jó válasz), match (párosítás), truefalse (igaz/hamis), code (beírt megfejtés).
+// Feladattípusok: order (időrend), choice (egy jó válasz), multi (több jó válasz), match (párosítás), sort (csoportosítás), reconstruct (széttépett irat), truefalse (igaz/hamis), code (beírt megfejtés).
 
 export const ROOM_IMAGES = [
   ['szobak/nyomda.jpg', 'Pesti nyomda, 1848'], ['szobak/oskor.jpg', 'Őskori kunyhó'], ['szobak/egyiptom.jpg', 'Ókori Kelet / Egyiptom'], ['szobak/kozepkor.jpg', 'Középkori kolostor'],
@@ -55,17 +55,17 @@ export const ROOM_1848 = {
     },
     {
       id: 'irat', icon: '📜', name: 'A száradó levonatok', role: 'alap', skill: 'Forráselemzés', x: 48, y: 12, w: 17, h: 15, clue: 'J', requires: ['naplo'],
-      task: { type: 'multi', prompt: '„Mit kíván a magyar nemzet. Legyen béke, szabadság és egyetértés.” A kötélen száradó levonatokon elmosódott a festék. Jelöld meg mind a négyet, amelyik valóban szerepel a 12 pontban!', options: [
-        'Kívánjuk a sajtó szabadságát, censura eltörlését.',
-        'Felelős minisztériumot Buda-Pesten.',
-        'Nemzeti őrsereg.',
-        'Közös teherviselés.',
-        'Magyarország teljes elszakadását a Habsburg-háztól.',
-        'A köztársaság azonnali kikiáltását.',
-        'A nemzetiségek területi önkormányzatát.',
-        'Általános választójogot a nők számára is.',
-      ], answers: [0, 1, 2, 3] },
-      hints: ['A 12 pont reformokat követelt, nem a dinasztia megdöntését.', 'A függetlenség kimondására csak 1849 tavaszán került sor.', 'Jó válasz: sajtószabadság, felelős minisztérium, nemzetőrség, közteherviselés.'],
+      task: { type: 'sort', prompt: '„Mit kíván a magyar nemzet. Legyen béke, szabadság és egyetértés.” A kötélen száradó levonatok közé oda nem illő lapok keveredtek. Válogasd szét: mi szerepel valóban a 12 pontban, és mi nem?', groups: ['A 12 pont követelése', 'Nem szerepel a 12 pontban'], items: [
+        { s: 'Kívánjuk a sajtó szabadságát, censura eltörlését.', g: 0 },
+        { s: 'Felelős minisztériumot Buda-Pesten.', g: 0 },
+        { s: 'Nemzeti őrsereg.', g: 0 },
+        { s: 'Közös teherviselés.', g: 0 },
+        { s: 'Magyarország teljes elszakadását a Habsburg-háztól.', g: 1 },
+        { s: 'A köztársaság azonnali kikiáltását.', g: 1 },
+        { s: 'A nemzetiségek területi önkormányzatát.', g: 1 },
+        { s: 'Általános választójogot a nők számára is.', g: 1 },
+      ] },
+      hints: ['A 12 pont reformokat követelt, nem a dinasztia megdöntését.', 'A függetlenség kimondására csak 1849 tavaszán került sor.', 'A 12 pontban szerepel: sajtószabadság, felelős minisztérium, nemzetőrség, közteherviselés. A másik négy nem.'],
       explain: 'A 12 pont polgári átalakulást és alkotmányos önállóságot követelt a Habsburg-birodalmon belül (sajtószabadság, felelős kormány, közteherviselés, nemzetőrség, unió Erdéllyel stb.).',
     },
     {

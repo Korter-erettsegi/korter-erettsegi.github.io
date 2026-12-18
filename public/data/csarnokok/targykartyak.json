@@ -1,0 +1,1140 @@
+{
+ "version": 1,
+ "note": "Tárgykártyák a 13 terem kattintható tárgyaihoz (hotspot-azonosító szerint). Tanári ellenőrzésre vár. nofind: a kártya kapcsolata a tárggyal laza, ezért a tárgykereső nem kérdezi.",
+ "reviewed": false,
+ "rooms": {
+  "okor": {
+   "periklesz": [
+    {
+     "id": "a-per",
+     "t": "Periklész és Athén",
+     "type": "Személy",
+     "level": "kozep",
+     "x": "Periklész az athéni demokrácia virágkorának meghatározó politikusa, az i. e. 5. században. A népgyűlésben az athéni polgárjoggal rendelkező férfiak közvetlenül vehettek részt.",
+     "m": "A demokrácia nem jelentett általános egyenlő politikai részvételt: a nők, a rabszolgák és a betelepültek ki voltak zárva."
+    },
+    {
+     "id": "a-dem",
+     "t": "Közvetlen demokrácia",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "Olyan politikai döntéshozatal, amelyben a részvételre jogosultak maguk döntenek a közösség ügyeiről, nem pusztán képviselőket választanak.",
+     "m": "Athénban a népgyűlés döntött fontos ügyekben; a polgárjog korlátozott volt."
+    }
+   ],
+   "amfora": [
+    {
+     "id": "a-amf",
+     "t": "Amfora – képi forrás",
+     "type": "Forráselemzés",
+     "level": "kozep",
+     "x": "Az amfora kétfülű tárolóedény; például bort vagy olajat szállíthattak benne. A festett edények képei az életmód és a mítoszok vizsgálatához adhatnak támpontot.",
+     "m": "A kép nem fénykép: az alkotó válogatott, stilizált. A játékban látható tárgy illusztráció, nem eredeti műtárgy."
+    }
+   ],
+   "parthenon": [
+    {
+     "id": "a-par",
+     "t": "Parthenón és görög építészet",
+     "type": "Kultúra",
+     "level": "kozep",
+     "x": "A Parthenón Athén Akropoliszán álló, Athénének szentelt templom. Az i. e. 5. századi klasszikus görög építészet kiemelkedő alkotása.",
+     "m": "Az oszloprendek, az arányok és a templom funkciója a görög építészeti örökség megértését segítik."
+    }
+   ],
+   "map": [
+    {
+     "id": "a-top",
+     "t": "Athén, Róma, Jeruzsálem",
+     "type": "Topográfia",
+     "level": "kozep",
+     "x": "Athén a görög szárazföld délkeleti részén, Róma Itáliában a Tiberis mentén, Jeruzsálem a Földközi-tenger keleti medencéjének térségében fekszik.",
+     "m": "A tengeri kapcsolatok elősegítették a kereskedelmet és a kulturális érintkezést. A terem fali térképe hangulati illusztráció, nem pontos történelmi atlasz."
+    }
+   ],
+   "time": [
+    {
+     "id": "a-chrono",
+     "t": "Ókori időrend",
+     "type": "Évszám",
+     "level": "kozep",
+     "x": "Az i. e. 5. század Athén virágkorának ideje. I. e. 27-ben Augustus hatalmi rendszerének meghatározó fordulata következett be. 313-ban a keresztény vallásgyakorlás szabadságának biztosításához kapcsolódó császári megállapodás született.",
+     "m": "Az i. e. évszámok visszafelé csökkennek az idő előrehaladtával; nincs nulladik év a történeti évszámozásban."
+    }
+   ],
+   "augustus": [
+    {
+     "id": "a-aug",
+     "t": "Augustus és a principátus",
+     "type": "Személy / fogalom",
+     "level": "emelt",
+     "x": "Octavianus, későbbi nevén Augustus, i. e. 27-től a római állam első embereként olyan egyeduralmi rendszert alakított ki, amely a köztársasági intézmények külső formáit részben fenntartotta.",
+     "m": "A principátus megmutatja, hogy az intézmények elnevezése és a tényleges hatalom megoszlása eltérhet."
+    },
+    {
+     "id": "a-caesar",
+     "t": "Caesar és a köztársaság válsága",
+     "type": "Személy",
+     "level": "emelt",
+     "x": "Julius Caesar a római köztársaság válságának meghatározó hadvezére és politikusa. Diktátorként kezében összpontosult a hatalom; i. e. 44-ben meggyilkolták.",
+     "m": "A köztársaság válsága és a polgárháborúk Augustus egyeduralmának kialakulásához vezettek.",
+     "nofind": true
+    }
+   ],
+   "colosseum": [
+    {
+     "id": "a-epit",
+     "t": "Görög és római építészet",
+     "type": "Kultúra",
+     "level": "kozep",
+     "x": "A római építészet a görög örökség mellett a boltívek, boltozatok és gyakorlati mérnöki megoldások változatos alkalmazásával tűnt ki. Az amfiteátrumok tömegrendezvényeknek adtak helyet.",
+     "m": "A funkció és a szerkezeti megoldás összekapcsolható: a boltív például nagy terhek áthidalását segíti."
+    },
+    {
+     "id": "a-col",
+     "t": "Colosseum",
+     "type": "Fogalom",
+     "level": "emelt",
+     "x": "Római amfiteátrum, melyet a Flavius-dinasztia idején emeltek, és 80-ban avattak fel. Nyilvános látványosságok helyszíne volt.",
+     "m": "Az épület a császári reprezentáció és a városi közösség életének emléke."
+    }
+   ],
+   "tekercs": [
+    {
+     "id": "a-zsido",
+     "t": "Zsidó monoteizmus",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A zsidó vallás egyistenhívő vallás. A Tóra és a vallási hagyomány a szövetség, a törvények követése és a közösségi identitás fontos alapja.",
+     "m": "A monoteizmus egyetlen Isten hitét jelenti, és megkülönböztethető a politeizmustól."
+    },
+    {
+     "id": "a-ker",
+     "t": "A kereszténység kialakulása",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A kereszténység az i. sz. 1. században Júdeában alakult ki Jézus tanításaihoz kapcsolódóan. A szeretet, a megváltás és a feltámadás hite központi; a vallás a Római Birodalomban is terjedt.",
+     "m": "A vallás története rámutat arra, hogy eszmék és közösségek államhatárokon és társadalmi csoportokon át terjedhetnek."
+    },
+    {
+     "id": "a-313",
+     "t": "313 – Vallásgyakorlás szabadsága",
+     "type": "Évszám",
+     "level": "kozep",
+     "x": "313-ban Constantinus és Licinius megállapodása a keresztények számára is biztosította a vallásgyakorlás szabadságát.",
+     "m": "Ez nem azonos a kereszténység későbbi államvallássá tételével."
+    }
+   ],
+   "tablet": [
+    {
+     "id": "a-iras",
+     "t": "Ékírás és az írás szerepe",
+     "type": "Fogalom",
+     "level": "emelt",
+     "x": "Az ékírás Mezopotámiában alakult ki. A kezdeti nyilvántartási funkció mellett törvényeket, irodalmi műveket és egyéb szövegeket is rögzítettek vele.",
+     "m": "Az írás segítette az államszervezést, az adózást és az információk hosszú távú megőrzését."
+    }
+   ],
+   "lamp": [
+    {
+     "id": "a-pol",
+     "t": "Politeizmus",
+     "type": "Fogalom",
+     "level": "emelt",
+     "x": "A politeizmus több isten tiszteletét jelenti. Az ókori Közel-Kelet számos társadalma ilyen vallási rendszereket követett.",
+     "m": "A kultuszok, templomok és tárgyak a vallási élet és a társadalmi szervezet vizsgálatához használhatók. A mécses önmagában nem bizonyít politeizmust.",
+     "nofind": true
+    }
+   ],
+   "coins": [
+    {
+     "id": "a-money",
+     "t": "A pénz szerepe az ókorban",
+     "type": "Gazdaság",
+     "level": "emelt",
+     "x": "A pénz közvetítő szerepet tölt be a cserében, értékmérő és értékőrző eszköz is lehet. Az érmék mellett az árupénz is fontos történeti pénzforma volt.",
+     "m": "Az érmék képei és feliratai a gazdaságon túl a hatalom reprezentációjáról is árulkodhatnak."
+    }
+   ]
+  },
+  "kozep_egy": {
+   "ke_szerz": [
+    {
+     "id": "ke1",
+     "t": "Szerzetesség",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "Szabályozott vallási életet élő közösségek, amelyek imádkoztak, dolgoztak és kulturális feladatokat is elláttak.",
+     "m": "A kolostorok a középkori műveltség és írásbeliség fontos helyszínei."
+    }
+   ],
+   "ke_varos": [
+    {
+     "id": "ke2",
+     "t": "Céh",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "Az azonos mesterséget űző városi iparosok szervezete, amely szabályozta a képzést, a termelést és a mesterség gyakorlását.",
+     "m": "A céh védte tagjait, de korlátozta a versenyt."
+    },
+    {
+     "id": "ke3",
+     "t": "Uradalom és jobbágy",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "Az uradalom földbirtokközpontú gazdasági egység; a jobbágy a föld használatáért különféle szolgáltatásokkal tartozott a földbirtokosnak.",
+     "m": "A társadalmi és gazdasági viszonyok alapját a föld jelentette.",
+     "nofind": true
+    }
+   ],
+   "ke_terkep": [
+    {
+     "id": "ke4",
+     "t": "Mohamed és az iszlám",
+     "type": "Személy / fogalom",
+     "level": "kozep",
+     "x": "Mohamed az iszlám prófétája. Az iszlám egyistenhívő vallás; szent könyve a Korán.",
+     "m": "Az arab hódítások és a vallás terjedése új kapcsolatokat hozott létre a Mediterráneumban."
+    }
+   ],
+   "ke_ido": [
+    {
+     "id": "ke5",
+     "t": "622 – a hidzsra",
+     "type": "Évszám",
+     "level": "kozep",
+     "x": "Mohamed Mekkából Medinába költözése 622-ben, az iszlám időszámítás kezdőpontja.",
+     "m": "Az esemény az iszlám közösség szerveződésének fordulópontja."
+    }
+   ],
+   "ke_ur": [
+    {
+     "id": "ke6",
+     "t": "Rendi monarchia",
+     "type": "Fogalom",
+     "level": "emelt",
+     "x": "Olyan monarchia, ahol az uralkodó hatalmát a rendek politikai jogai és intézményei korlátozzák.",
+     "m": "A rendi monarchia nem modern általános demokrácia; a jogok kiváltságos csoportokhoz kötődnek."
+    },
+    {
+     "id": "ke7",
+     "t": "Hűbériség",
+     "type": "Fogalom",
+     "level": "emelt",
+     "x": "Személyes függésen és kölcsönös szolgálatokon alapuló kapcsolat hűbérúr és vazallus között.",
+     "m": "A hűbéri viszony megkülönböztetendő a jobbágy földesúrtól való függésétől."
+    }
+   ],
+   "ke_katedralis": [
+    {
+     "id": "ke8",
+     "t": "Román és gótikus építészet",
+     "type": "Kultúra",
+     "level": "kozep",
+     "x": "A román építészetre gyakran vastag falak és félkörívek, a gótikára csúcsívek, bordás boltozatok és nagy ablakok jellemzők.",
+     "m": "Az építészeti szerkezetek felismerése érettségi képi feladatoknál is hasznos."
+    }
+   ]
+  },
+  "arpad": {
+   "istvan": [
+    {
+     "id": "m-ist",
+     "t": "I. (Szent) István",
+     "type": "Személy",
+     "level": "kozep",
+     "x": "Géza fejedelem fia, a keresztény magyar királyság megszervezője. Uralkodása alatt kiépült a vármegyeszervezet és a latin keresztény egyház intézményrendszere.",
+     "m": "Az államalapítás a korábbi törzsi hatalmi szervezet átalakítását és az európai keresztény államrendhez kapcsolódást jelentette."
+    },
+    {
+     "id": "m-geza",
+     "t": "Géza fejedelem",
+     "type": "Személy",
+     "level": "kozep",
+     "x": "Géza a nyugati kereszténységhez kötődő kapcsolatokat erősítette és közvetlenül előkészítette István államszervezését.",
+     "m": "A keresztény államalapítás nem egyetlen pillanat, hanem hosszabb politikai és vallási átalakulás volt."
+    },
+    {
+     "id": "m-geza-ev",
+     "t": "972–997 – Géza kora",
+     "type": "Évszám",
+     "level": "emelt",
+     "x": "Géza fejedelemsége 972–997; halála után fia István szerezte meg a fejedelmi hatalmat.",
+     "m": "A pontos uralkodási időszak segít az államalapítás előzményeinek elhelyezésében."
+    }
+   ],
+   "korona": [
+    {
+     "id": "m-allam",
+     "t": "Keresztény államalapítás",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "Az új királyság a keresztény monarchia intézményeire, törvényekre, vármegyékre és egyházszervezetre épült. István koronázása 1000 végére vagy 1001 elejére tehető.",
+     "m": "A kiállított korona illusztráció: a ma ismert Szent Korona nem István bizonyítható koronázási koronája."
+    }
+   ],
+   "oklevel": [
+    {
+     "id": "m-arany",
+     "t": "1222 – Az Aranybulla",
+     "type": "Évszám / forrás",
+     "level": "kozep",
+     "x": "II. András 1222-ben kiadott oklevele többek között a királyi szerviensek jogait rögzítette, például a hadviseléshez és adózáshoz kapcsolódó kiváltságokat.",
+     "m": "Az oklevél a királyi hatalom és az előkelők, illetve szerviensek közötti viszony szabályozását mutatja. A játékbeli kép rekonstrukció, nem eredeti dokumentum."
+    },
+    {
+     "id": "m-szerv",
+     "t": "Szerviens és ellenállási záradék",
+     "type": "Fogalom",
+     "level": "emelt",
+     "x": "A királyi szerviensek közvetlenül a királynak szolgáló birtokosok voltak. Az Aranybulla ellenállási záradéka a benne megjelölt előkelők számára biztosított ellenállási lehetőséget az oklevél megsértése esetén.",
+     "m": "A kiváltságok és a királyi hatalom korlátozása nem jelentett modern, minden állampolgárra kiterjedő jogegyenlőséget."
+    }
+   ],
+   "map-hu": [
+    {
+     "id": "m-top",
+     "t": "Esztergom, Székesfehérvár, Muhi",
+     "type": "Topográfia",
+     "level": "kozep",
+     "x": "Esztergom a magyar egyházszervezet egyik központja, Székesfehérvár a királyi koronázások fontos helye, Muhi térsége a tatárjárás egyik meghatározó eseményéhez kapcsolódik.",
+     "m": "A térképen a földrajzi helyzet segít az események összekapcsolásában. A fali kép nem méretarányos atlasz."
+    },
+    {
+     "id": "m-honf",
+     "t": "Honfoglalás",
+     "type": "Esemény",
+     "level": "kozep",
+     "x": "A magyar törzsszövetség a 9. század végén telepedett meg a Kárpát-medencében. A honfoglalás hagyományos kezdő évszáma 895.",
+     "m": "A honfoglalás hosszabb folyamat volt; a történelmi tér és a népmozgások összefüggnek."
+    }
+   ],
+   "time-hu": [
+    {
+     "id": "m-ido",
+     "t": "895 → 1000/1001 → 1222 → 1241–42",
+     "type": "Évszám",
+     "level": "kozep",
+     "x": "895: a honfoglalás hagyományos kezdőpontja. 1000/1001: István koronázása. 1222: Aranybulla. 1241–1242: tatárjárás.",
+     "m": "A kronológia eseményeket és hosszabb történelmi folyamatokat köt össze."
+    }
+   ],
+   "bela": [
+    {
+     "id": "m-bela",
+     "t": "IV. Béla",
+     "type": "Személy",
+     "level": "kozep",
+     "x": "IV. Béla a tatárjárás után támogatta a megerősített kővárak építését, a benépesítést és a királyság helyreállítását. Emiatt második honalapítóként is emlegetik.",
+     "m": "Az újjáépítés során az uralkodó alkalmazkodott a korábbi védelmi rendszer tapasztalataihoz."
+    },
+    {
+     "id": "m-bela-ev",
+     "t": "1235–1270 – IV. Béla uralkodása",
+     "type": "Évszám",
+     "level": "emelt",
+     "x": "IV. Béla 1235 és 1270 között uralkodott. Ebbe az időszakba esik a tatárjárás és az újjáépítés.",
+     "m": "Az uralkodási időszak ismerete segíti az események korszakolását."
+    }
+   ],
+   "castle": [
+    {
+     "id": "m-tatar",
+     "t": "Tatárjárás és újjáépítés",
+     "type": "Esemény",
+     "level": "kozep",
+     "x": "A Mongol Birodalom támadása 1241–1242-ben súlyos pusztítást okozott Magyarországon. IV. Béla utána a védelmi rendszer megerősítését és az újratelepülést is támogatta.",
+     "m": "A kővárak építésének ösztönzése példa arra, hogyan változtatja meg egy válság az állam politikáját."
+    },
+    {
+     "id": "m-hunyadi",
+     "t": "Hunyadi János és Nándorfehérvár",
+     "type": "Személy",
+     "level": "kozep",
+     "x": "Hunyadi János a törökellenes küzdelmek meghatározó alakja; 1456-ban Nándorfehérvár védelméhez kötődik.",
+     "m": "A déli végvári rendszer az Oszmán Birodalom elleni védekezést szolgálta."
+    }
+   ],
+   "codex": [
+    {
+     "id": "m-egyhaz",
+     "t": "Egyházszervezet és szerzetesség",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "Az egyházmegyék élén püspökök álltak; a szerzetesközösségek vallási, oktatási és kulturális feladatokat is elláttak. A középkori kolostorokban kéziratokat másoltak és őriztek.",
+     "m": "A könyvek és oklevelek megőrzése a középkor írásbeliségének, kultúrájának és igazgatásának fontos része."
+    },
+    {
+     "id": "m-kapt",
+     "t": "Káptalan",
+     "type": "Fogalom",
+     "level": "emelt",
+     "x": "A káptalan kanonokok testülete, a középkori egyház intézménye. Magyarországon egyes káptalanok hiteleshelyi feladatokat is elláttak.",
+     "m": "A káptalanok egyházi funkciójuk mellett a jogügyletek írásos rögzítésében is szerepet játszhattak.",
+     "nofind": true
+    },
+    {
+     "id": "m-matyas",
+     "t": "Hunyadi Mátyás és a reneszánsz udvar",
+     "type": "Személy",
+     "level": "kozep",
+     "x": "Mátyás központosító királyi politikát folytatott; jövedelmei, hadserege és reneszánsz udvara uralkodásának jelentős elemei.",
+     "m": "A művelődés és az állami bevételek együtt vizsgálhatók a királyi udvar történetében.",
+     "nofind": true
+    }
+   ],
+   "coins-hu": [
+    {
+     "id": "m-varmegye",
+     "t": "Királyi vármegye és ispán",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A királyi vármegye a korai magyar királyság területi igazgatási egysége volt, élén a király által kinevezett ispánnal. Az ispán katonai, igazgatási és jövedelemkezelési feladatokat is ellátott.",
+     "m": "Az állam működéséhez területi igazgatás és rendszeres jövedelmek szükségesek. Az érmekép itt csak gazdasági illusztráció.",
+     "nofind": true
+    },
+    {
+     "id": "m-anjou",
+     "t": "I. Károly és a királyi jövedelmek",
+     "type": "Személy",
+     "level": "kozep",
+     "x": "I. (Anjou) Károly megerősítette a királyi hatalmat és a pénzügyeket; aranyforintja és bányajövedelmei gazdaságpolitikájához kapcsolódnak.",
+     "m": "A királyi hatalom megszilárdításához bevételek és intézmények kellettek."
+    },
+    {
+     "id": "m-visegrad",
+     "t": "1335 – visegrádi királytalálkozó",
+     "type": "Évszám",
+     "level": "kozep",
+     "x": "A magyar, cseh és lengyel uralkodó találkozója politikai és kereskedelmi együttműködésük fontos állomása volt.",
+     "m": "A kereskedelmi útvonalak és uralkodói kapcsolatok összefüggnek.",
+     "nofind": true
+    }
+   ]
+  },
+  "korauj_egy": {
+   "ka_fel": [
+    {
+     "id": "ka1",
+     "t": "Kolumbusz Kristóf",
+     "type": "Személy",
+     "level": "kozep",
+     "x": "1492-ben Kolumbusz spanyol támogatással eljutott az amerikai kontinens térségébe. Célja Ázsia nyugati irányú elérése volt.",
+     "m": "Az új tengeri kapcsolatok világkereskedelmi átalakulást és gyarmatosítást indítottak; Amerika már lakott volt."
+    }
+   ],
+   "ka_hajo": [
+    {
+     "id": "ka2",
+     "t": "Korai kapitalizmus és árforradalom",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A tengeri kereskedelem, pénzgazdaság, bankok és manufaktúrák fejlődése átalakította az európai gazdaságot. Az árforradalom tartós áremelkedési folyamat volt.",
+     "m": "Az amerikai nemesfém-beáramlás mellett más tényezők, például a növekvő kereslet is hatottak."
+    }
+   ],
+   "ka_terkep": [
+    {
+     "id": "ka3",
+     "t": "Tengeri útvonalak és gyarmatosítás",
+     "type": "Topográfia",
+     "level": "kozep",
+     "x": "A portugál expedíciók Afrika megkerülésével, a spanyol expedíciók az Atlanti-óceánon át alakítottak ki új útvonalakat.",
+     "m": "A gyarmatosítás az őslakos népesség számára erőszakot, kényszert és súlyos veszteségeket is jelentett."
+    }
+   ],
+   "ka_ido": [
+    {
+     "id": "ka4",
+     "t": "1492, 1517, 1776, 1789",
+     "type": "Évszám",
+     "level": "kozep",
+     "x": "1492: Kolumbusz atlanti útja; 1517: Luther fellépése; 1776: amerikai függetlenségi nyilatkozat; 1789: francia forradalom kezdete.",
+     "m": "Ezek az események egymástól eltérő gazdasági, vallási és politikai változásokhoz kapcsolódnak."
+    }
+   ],
+   "ka_luther": [
+    {
+     "id": "ka5",
+     "t": "Reformáció",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A 16. századi vallási megújulás, amely új protestáns egyházak kialakulásához vezetett. Luther a hit, a kegyelem és a Szentírás szerepét hangsúlyozta.",
+     "m": "A könyvnyomtatás segítette az eszmék terjedését; a vallási megosztottság politikai következményekkel is járt."
+    },
+    {
+     "id": "ka6",
+     "t": "Katolikus megújulás",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A katolikus egyház belső reformjai és a protestantizmussal szembeni fellépése; a tridenti zsinat és a jezsuita rend jelentős szerepet játszott.",
+     "m": "Fontos megérteni a reformáció és a katolikus válasz kölcsönhatását."
+    }
+   ],
+   "ka_konyv": [
+    {
+     "id": "ka7",
+     "t": "Alkotmányos monarchia",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "Olyan monarchia, amelyben az uralkodó hatalmát alkotmányos szabályok és politikai intézmények korlátozzák. A brit fejlődésben a parlament meghatározó szerepet kapott.",
+     "m": "A monarchia és a diktatúra nem azonos: a monarchia államforma, amely alkotmányos keretek között is működhet."
+    },
+    {
+     "id": "ka8",
+     "t": "Montesquieu és hatalommegosztás",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A felvilágosodás gondolkodója a törvényhozó, végrehajtó és bírói hatalom elkülönítését hangsúlyozta a visszaélések korlátozásáért.",
+     "m": "A közhatalom ellenőrzésének elve a modern államszervezet egyik fontos alapja."
+    },
+    {
+     "id": "ka9",
+     "t": "Jakobinus diktatúra",
+     "type": "Fogalom",
+     "level": "emelt",
+     "x": "A francia forradalom radikális szakaszában rendkívüli politikai intézkedések, központosítás és terror jellemezte a jakobinus hatalomgyakorlást.",
+     "m": "A forradalmi célok és a szabadságjogok korlátozása közötti ellentmondás vizsgálható."
+    }
+   ]
+  },
+  "korauj_magyar": {
+   "km_portre": [
+    {
+     "id": "km1",
+     "t": "Mohács és a kettős királyválasztás",
+     "type": "Esemény",
+     "level": "kozep",
+     "x": "Az 1526-os mohácsi vereség után II. Lajos halálával trónviszály alakult ki: Szapolyai Jánost és Habsburg Ferdinándot is királlyá választották.",
+     "m": "A belpolitikai megosztottság és az oszmán terjeszkedés együtt alakították a következő korszakot."
+    }
+   ],
+   "km_var": [
+    {
+     "id": "km2",
+     "t": "Végvári rendszer",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A határvidék védelmét szolgáló várhálózat a hódoltság és a királyi Magyarország közötti térségben kiemelt szerepet játszott.",
+     "m": "A várak védelmi, gazdasági és településszervező feladatokat is elláttak."
+    }
+   ],
+   "km_terkep": [
+    {
+     "id": "km3",
+     "t": "1541 – három részre szakadás",
+     "type": "Topográfia",
+     "level": "kozep",
+     "x": "Buda oszmán elfoglalása után a királyi Magyarország, az oszmán hódoltság és a keleti országrészből kialakuló Erdély elkülönült.",
+     "m": "Ezek eltérő politikai, gazdasági és vallási viszonyokat alakítottak ki."
+    },
+    {
+     "id": "km4",
+     "t": "Erdély vallási viszonyai",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "Erdély sokféle etnikai és felekezeti közösségnek adott otthont. Az 1568-as tordai országgyűlés fontos állomása a vallási türelem történetének.",
+     "m": "A korabeli vallási együttélés nem azonos a mai, teljes körű vallásszabadsággal."
+    }
+   ],
+   "km_ido": [
+    {
+     "id": "km5",
+     "t": "1526, 1541, 1703–1711",
+     "type": "Évszám",
+     "level": "kozep",
+     "x": "1526 Mohács; 1541 Buda oszmán elfoglalása; 1703–1711 a Rákóczi-szabadságharc.",
+     "m": "A korszakon át a magyar államiság és Habsburg kapcsolatok változásai követhetők."
+    }
+   ],
+   "km_maria": [
+    {
+     "id": "km6",
+     "t": "Mária Terézia és reformjai",
+     "type": "Személy",
+     "level": "kozep",
+     "x": "Mária Terézia szabályozta a jobbágyi terheket, és oktatási reformokat vezetett be. Az 1767-es úrbéri rendelet és az 1777-es Ratio Educationis fontos intézkedései.",
+     "m": "Az állami reformok egyszerre szolgálhatták az igazgatást, a gazdaságot és az oktatást."
+    },
+    {
+     "id": "km7",
+     "t": "II. József reformpolitikája",
+     "type": "Személy",
+     "level": "kozep",
+     "x": "II. József rendeletekkel kormányzott; vallási türelmi, jobbágyi és közigazgatási reformokat vitt véghez.",
+     "m": "A felvilágosult abszolutizmus az uralkodói hatalom megtartása mellett törekedett reformokra."
+    }
+   ],
+   "km_oklevel": [
+    {
+     "id": "km8",
+     "t": "Szatmári béke",
+     "type": "Esemény",
+     "level": "kozep",
+     "x": "Az 1711-es szatmári béke lezárta a Rákóczi-szabadságharcot. A megállapodás a Habsburg-hatalom és a rendi jogok viszonyát rendezte.",
+     "m": "A politikai kompromisszum nem azonos a teljes függetlenséggel."
+    },
+    {
+     "id": "km9",
+     "t": "Pragmatica Sanctio",
+     "type": "Fogalom",
+     "level": "emelt",
+     "x": "A magyar országgyűlés 1723-ban elfogadta a Habsburg-ház nőági örökösödését és az országok együttbirtoklásának elvét rögzítő szabályozást.",
+     "m": "A Habsburg-dinasztia és a magyar rendek viszonyát meghatározta."
+    },
+    {
+     "id": "km10",
+     "t": "Újranépesülés és betelepítés",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A török háborúk utáni népességhiányt belső vándorlás, szervezett betelepítések és spontán bevándorlás enyhítette.",
+     "m": "Magyarország etnikai összetétele és településhálózata is átalakult."
+    }
+   ]
+  },
+  "ujkor_egy": {
+   "ue_eszm": [
+    {
+     "id": "ue1",
+     "t": "Liberalizmus, nacionalizmus, konzervativizmus",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A liberalizmus a szabadságjogokat, a nacionalizmus a nemzeti közösséget, a konzervativizmus a hagyományok és a fokozatos változás fontosságát hangsúlyozta.",
+     "m": "Az eszmék történeti környezetükben értelmezendők, nem mai pártcímkék."
+    }
+   ],
+   "ue_gep": [
+    {
+     "id": "ue2",
+     "t": "Az ipari forradalom első hulláma",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A 18. század második felétől Nagy-Britanniában a gépesített termelés, a textilipar és a gőzenergia felhasználása gyors átalakulást indított.",
+     "m": "A gyáripar és a közlekedés fejlődése megváltoztatta a munkát és a településeket."
+    }
+   ],
+   "ue_terkep": [
+    {
+     "id": "ue3",
+     "t": "Urbanizáció",
+     "type": "Fogalom",
+     "level": "emelt",
+     "x": "A városi népesség arányának növekedése és a városi életforma terjedése, amelyet az iparosodás felgyorsított.",
+     "m": "Az iparosodás és a városi munkahelyek területi koncentrációja összefügg."
+    }
+   ],
+   "ue_ido": [
+    {
+     "id": "ue4",
+     "t": "1789–19. század vége: forradalmak és átalakulás",
+     "type": "Kronológia",
+     "level": "kozep",
+     "x": "A francia forradalom politikai öröksége után a 19. században az ipari átalakulás és a nemzetállami törekvések hatottak egymásra.",
+     "m": "A korszak több párhuzamos gazdasági és politikai folyamatból áll."
+    }
+   ],
+   "ue_munkas": [
+    {
+     "id": "ue5",
+     "t": "Szocializmus és marxizmus",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A szocialista eszmék a kapitalista társadalom egyenlőtlenségeire kerestek választ. Marx társadalomelmélete a tulajdon, az osztályok és az osztályharc szerepét hangsúlyozta.",
+     "m": "A gazdasági változás új társadalmi konfliktusokat és politikai mozgalmakat hozott."
+    }
+   ],
+   "ue_vasut": [
+    {
+     "id": "ue6",
+     "t": "Második ipari forradalom",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A 19. század második felében a villamos energia, acélipar, vegyipar és belső égésű motorok új technikai lehetőségeket adtak.",
+     "m": "Az innováció az ipart és közlekedést továbbalakította."
+    },
+    {
+     "id": "ue7",
+     "t": "Polgári nemzetállam",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A modern polgári állam fontos jellemzői közé tartoznak a jogegyenlőség, az alkotmányos intézmények és a nemzeti politikai közösség kialakítása.",
+     "m": "A jogegyenlőség történeti megvalósulása fokozatos és sokszor hiányos volt."
+    }
+   ]
+  },
+  "ujkor_magyar": {
+   "um_szechenyi": [
+    {
+     "id": "um1",
+     "t": "Széchenyi programja",
+     "type": "Személy",
+     "level": "kozep",
+     "x": "Széchenyi István a gazdasági modernizációt, a hitelképesség javítását és a reformok fokozatos megvalósítását hangsúlyozta.",
+     "m": "A reformkori gazdasági változások politikai és társadalmi átalakuláshoz kapcsolódtak."
+    }
+   ],
+   "um_hid": [
+    {
+     "id": "um2",
+     "t": "Lánchíd és Pest-Buda fejlődése",
+     "type": "Gazdaság",
+     "level": "kozep",
+     "x": "Az 1849-ben megnyitott Lánchíd a közlekedési és gazdasági összeköttetés javításának jelképe. Buda, Pest és Óbuda 1873-ban egyesült.",
+     "m": "Az infrastruktúra felgyorsíthatja a települések és gazdasági térségek fejlődését."
+    }
+   ],
+   "um_terkep": [
+    {
+     "id": "um3",
+     "t": "Nemzetiségi viszonyok a dualizmusban",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A történelmi Magyarország többnemzetiségű ország volt. A nyelvi jogok, nemzetiségi törekvések és a jogegyenlőség kérdései a korszak politikájának fontos részei.",
+     "m": "A népesség térbeli eloszlása és a politikai intézmények egymásra hatottak."
+    }
+   ],
+   "um_ido": [
+    {
+     "id": "um4",
+     "t": "1848–1849, 1867, 1873",
+     "type": "Évszám",
+     "level": "kozep",
+     "x": "1848–1849 forradalom és szabadságharc; 1867 kiegyezés; 1873 Budapest egyesítése.",
+     "m": "A politikai és társadalmi átalakulás időben követhető."
+    }
+   ],
+   "um_kossuth": [
+    {
+     "id": "um5",
+     "t": "Kossuth reformprogramja",
+     "type": "Személy",
+     "level": "kozep",
+     "x": "Kossuth a polgári átalakulást, érdekegyesítést, közteherviselést és az önálló magyar gazdaság erősítését szorgalmazta.",
+     "m": "A reformkor vitái a változás módjáról és a társadalmi csoportok érdekeinek összekapcsolásáról is szóltak."
+    },
+    {
+     "id": "um6",
+     "t": "Védegylet",
+     "type": "Fogalom",
+     "level": "emelt",
+     "x": "A Védegylet 1844-ben alakult a hazai ipar támogatására; tagjai magyar termékek vásárlására vállaltak kötelezettséget.",
+     "m": "A gazdasági önállóság növelését társadalmi mozgalommal próbálták segíteni."
+    }
+   ],
+   "um_nyomda": [
+    {
+     "id": "um7",
+     "t": "Áprilisi törvények",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "Az 1848. áprilisi törvények a polgári átalakulás alapvető intézkedéseit rögzítették, többek között a jobbágyfelszabadítást és a felelős magyar kormányt.",
+     "m": "Az átalakulás a rendi kiváltságok helyett a polgári jogrend irányába mutatott."
+    },
+    {
+     "id": "um8",
+     "t": "Kiegyezés – 1867",
+     "type": "Esemény",
+     "level": "kozep",
+     "x": "A Habsburg uralkodó és a magyar politikai elit megállapodása után létrejött az Osztrák–Magyar Monarchia. Közös ügy volt többek között a külügy és a hadügy, valamint ezek finanszírozása.",
+     "m": "A közös és önálló intézmények elkülönítése segíti a dualista államszervezet megértését."
+    }
+   ]
+  },
+  "vilag_egy": {
+   "ve_civ": [
+    {
+     "id": "ve1",
+     "t": "Az első világháború jellege",
+     "type": "Esemény",
+     "level": "kozep",
+     "x": "Az 1914–1918 közötti világháború a hátországot és a gazdaságot is mozgósította, hosszú ideig tartó tömeges megterhelést okozva.",
+     "m": "A háború társadalmi következményei túlmutattak a hadszíntéren."
+    }
+   ],
+   "ve_jegy": [
+    {
+     "id": "ve2",
+     "t": "Világgazdasági válság",
+     "type": "Fogalom",
+     "level": "emelt",
+     "x": "Az 1929-ben kezdődő válság a termelés visszaesésével, munkanélküliséggel, pénzügyi és társadalmi nehézségekkel járt.",
+     "m": "A gazdasági válság politikai változásokat is elősegíthet, de nem egyetlen ok határozza meg a diktatúrák kialakulását."
+    }
+   ],
+   "ve_terkep": [
+    {
+     "id": "ve3",
+     "t": "Párizs környéki békék",
+     "type": "Fogalom",
+     "level": "emelt",
+     "x": "Az első világháború utáni békeszerződések Európa politikai határait és állami berendezkedését átalakították.",
+     "m": "A békerendszerben nemzetiségi és biztonsági szempontok is ütköztek."
+    }
+   ],
+   "ve_ido": [
+    {
+     "id": "ve4",
+     "t": "1914–1918 és 1939–1945",
+     "type": "Évszám",
+     "level": "kozep",
+     "x": "Az első világháború 1914–1918, a második 1939–1945 között zajlott. A két háború közötti évtizedeket politikai és gazdasági válságok is jellemezték.",
+     "m": "A történelmi korszakolás segít összekapcsolni a háborúközi és háborús folyamatokat."
+    }
+   ],
+   "ve_jog": [
+    {
+     "id": "ve5",
+     "t": "A holokauszt",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A náci Németország és együttműködő rendszerek zsidóellenes üldözése és népirtása; a jogfosztás, kirekesztés és deportálás történetének vizsgálata az áldozatok emberi méltóságát helyezi középpontba.",
+     "m": "A történeti tanulás célja a jogfosztás, antiszemitizmus, kirekesztés és emberi felelősség megértése."
+    }
+   ],
+   "ve_dok": [
+    {
+     "id": "ve6",
+     "t": "Totális diktatúra",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "Olyan hatalomgyakorlás, amely politikai pluralizmus helyett az állam és a társadalom széles körű ellenőrzésére törekszik, jogokat korlátoz és kényszert alkalmaz.",
+     "m": "A náci és a sztálini rendszer sajátos ideológiáját és működését külön-külön is vizsgálni kell."
+    }
+   ]
+  },
+  "vilag_magyar": {
+   "vm_civil": [
+    {
+     "id": "vm1",
+     "t": "Magyarország az első világháborúban",
+     "type": "Esemény",
+     "level": "kozep",
+     "x": "Magyarország az Osztrák–Magyar Monarchia részeként vett részt az első világháborúban; a háború a gazdaságot és a társadalmat is megterhelte.",
+     "m": "A monarchia felbomlása az államszervezet és a társadalom alapvető változását jelentette."
+    }
+   ],
+   "vm_szerz": [
+    {
+     "id": "vm2",
+     "t": "Trianoni békediktátum – 1920",
+     "type": "Esemény",
+     "level": "kozep",
+     "x": "Az 1920. június 4-én aláírt békeszerződés meghatározta Magyarország új határait és további kötelezettségeit. Jelentős magyar népesség került az új határokon kívülre.",
+     "m": "A következmények gazdasági, társadalmi, demográfiai és politikai szempontból is vizsgálhatók."
+    }
+   ],
+   "vm_terkep": [
+    {
+     "id": "vm3",
+     "t": "Területi revízió",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A két világháború közötti magyar külpolitika fontos célja a trianoni határok módosítása volt; a revíziós lépések külpolitikai függésekkel is jártak.",
+     "m": "A határok és a nemzetiségi viszonyok összevetése segíti a történeti folyamatok megértését."
+    }
+   ],
+   "vm_ido": [
+    {
+     "id": "vm4",
+     "t": "1918–1920 és 1944–1945",
+     "type": "Kronológia",
+     "level": "kozep",
+     "x": "Az 1918–1920 közötti időszakot államformaváltások és belpolitikai konfliktusok jellemezték; 1944–1945-ben az ország megszállás, diktatúra és háborús pusztítás súlyos következményeivel szembesült.",
+     "m": "A korszakok összehasonlítása összetett ok-okozati gondolkodást igényel."
+    }
+   ],
+   "vm_iskola": [
+    {
+     "id": "vm5",
+     "t": "Bethlen-konszolidáció és kultúrpolitika",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "Bethlen István miniszterelnöksége idején politikai és gazdasági stabilizációra törekedtek; Klebelsberg Kunó oktatási és kultúrpolitikai reformokat támogatott.",
+     "m": "Az oktatási intézmények fejlesztése és a politikai berendezkedés elkülönítve is értelmezhető."
+    },
+    {
+     "id": "vm-v",
+     "t": "A világgazdasági válság magyar hatása",
+     "type": "Gazdaság",
+     "level": "emelt",
+     "x": "A világválság az agrártermékek értékesítési nehézségeivel, árcsökkenéssel, munkanélküliséggel és pénzügyi válsággal sújtotta Magyarországot.",
+     "m": "A mezőgazdaság nagy súlya felerősítette a nemzetközi gazdasági változások hazai következményeit."
+    }
+   ],
+   "vm_jog": [
+    {
+     "id": "vm6",
+     "t": "A magyarországi holokauszt",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A zsidóság jogfosztása, üldözése és deportálása Magyarországon is a holokauszt része. A német megszállás és a magyar állami szervek közreműködése történeti felelősségi kérdés.",
+     "m": "Az áldozatok személyes története, méltósága, az antiszemitizmus és az állami felelősség megértése a tanulás célja."
+    },
+    {
+     "id": "vm7",
+     "t": "A polgári lakosság háborús kiszolgáltatottsága",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A második világháború végén Magyarországon a civil lakosság megszállással, háborús pusztítással, erőszakkal és deportálásokkal szembesült.",
+     "m": "A múlt vizsgálatakor az emberi jogok, civil tapasztalatok és forráskritika kiemelt szempontok."
+    }
+   ]
+  },
+  "hideg_egy": {
+   "he_civil": [
+    {
+     "id": "he1",
+     "t": "Kétpólusú világ",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A második világháború után az USA és a Szovjetunió vezette politikai, gazdasági és katonai tömbök szembenállása alakította a nemzetközi viszonyokat.",
+     "m": "A hidegháború ideológiai és geopolitikai konfliktus volt, nem minden ország tartozott egyformán a két tömbhöz."
+    }
+   ],
+   "he_berlin": [
+    {
+     "id": "he2",
+     "t": "Két Németország és Berlin",
+     "type": "Topográfia",
+     "level": "kozep",
+     "x": "1949-ben két német állam jött létre: az NSZK és az NDK. Berlin a megosztottság különösen látható helyszíne lett; a berlini fal 1989-ben nyílt meg.",
+     "m": "A térbeli elkülönülés a politikai megosztottságot is megjelenítette."
+    }
+   ],
+   "he_terkep": [
+    {
+     "id": "he3",
+     "t": "Harmadik világ és dekolonizáció",
+     "type": "Fogalom",
+     "level": "emelt",
+     "x": "A gyarmati uralom alól függetlenedő országok és más, az első két tömbhöz nem egyértelműen sorolt államok változatos politikai-gazdasági helyzetben voltak.",
+     "m": "A hidegháborút nem lehet pusztán európai konfliktusként értelmezni."
+    }
+   ],
+   "he_ido": [
+    {
+     "id": "he4",
+     "t": "1949, 1989, 1991",
+     "type": "Évszám",
+     "level": "kozep",
+     "x": "1949: két német állam; 1989: kelet-közép-európai változások és a berlini fal megnyílása; 1991: a Szovjetunió felbomlása.",
+     "m": "A politikai rendszerváltozás és a tömbök megszűnése összefüggő, de eltérő események sora."
+    }
+   ],
+   "he_tudomany": [
+    {
+     "id": "he5",
+     "t": "Űrverseny",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "Az űrkutatás a hidegháborús nagyhatalmi presztízs és technológiai verseny egyik területévé vált.",
+     "m": "A tudományos eredmények politikai jelentőséget is kaptak."
+    }
+   ],
+   "he_radio": [
+    {
+     "id": "he6",
+     "t": "Propaganda és enyhülés",
+     "type": "Fogalom",
+     "level": "emelt",
+     "x": "A nagyhatalmak a közvélemény befolyásolására médiát is használtak. Az enyhülés a feszültség csökkentésére és a tárgyalásokra irányuló folyamat.",
+     "m": "A propaganda esetében fontos a forrás céljának, készítőjének és közönségének vizsgálata."
+    }
+   ]
+  },
+  "hideg_magyar": {
+   "hm_pol": [
+    {
+     "id": "hm1",
+     "t": "Rákosi-diktatúra",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "Egypárti kommunista diktatúra, tervgazdaság, államosítás, erőltetett iparosítás, politikai elnyomás és koncepciós perek jellemezték.",
+     "m": "A politikai hatalom koncentrációja és a gazdasági átalakítás együtt befolyásolta a mindennapi életet."
+    }
+   ],
+   "hm_radio": [
+    {
+     "id": "hm2",
+     "t": "Kádár-korszak és kádári alku",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A Kádár-rendszerben a pártállami intézmények fennmaradtak, miközben az elnyomás változó mértéke és a fogyasztási lehetőségek a mindennapokra is hatottak.",
+     "m": "A társadalmi alkalmazkodás nem jelentette a politikai szabadság teljes megvalósulását."
+    }
+   ],
+   "hm_terkep": [
+    {
+     "id": "hm3",
+     "t": "1956 forradalma és szabadságharca",
+     "type": "Esemény",
+     "level": "kozep",
+     "x": "Az 1956-os forradalom a politikai szabadság, nemzeti függetlenség és a diktatúra megszüntetésének igényeit is kifejezte. Leverését megtorlás követte.",
+     "m": "A történet az állami elnyomás, társadalmi cselekvés és nemzetközi összefüggések megértését kívánja."
+    }
+   ],
+   "hm_ido": [
+    {
+     "id": "hm4",
+     "t": "1956 és 1989–1990",
+     "type": "Évszám",
+     "level": "kozep",
+     "x": "1956: forradalom és szabadságharc; 1989–1990: a magyar politikai rendszerváltoztatás döntő időszaka.",
+     "m": "A pártállami rendszer felszámolása és a demokratikus intézményrendszer kialakulása különböző történelmi folyamat."
+    }
+   ],
+   "hm_rendsz": [
+    {
+     "id": "hm5",
+     "t": "Ellenzéki Kerekasztal",
+     "type": "Fogalom",
+     "level": "emelt",
+     "x": "Az ellenzéki szervezetek 1989-es egyeztetési fóruma, amely a politikai átmenet tárgyalásainak egyik fontos szereplője volt.",
+     "m": "A rendszerváltoztatás tárgyalásos intézményi változásokkal is járt."
+    }
+   ],
+   "hm_valaszt": [
+    {
+     "id": "hm6",
+     "t": "Privatizáció és piacgazdaság",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A rendszerváltoztatás után a tervgazdaságról piacgazdaságra való áttérés fontos része volt az állami tulajdon átalakulása, privatizálása.",
+     "m": "A tulajdonviszonyok és gazdasági szerkezet megváltozása a munkaerőpiacra is hatott."
+    }
+   ]
+  },
+  "jelen_egy": {
+   "je_eu": [
+    {
+     "id": "je1",
+     "t": "Európai Unió",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "Az EU európai tagállamok együttműködésén alapuló politikai és gazdasági integráció. Intézményei különböző döntési, végrehajtási és ellenőrzési feladatokat látnak el.",
+     "m": "A tagállami és uniós döntési szintek megkülönböztetése fontos."
+    }
+   ],
+   "je_parl": [
+    {
+     "id": "je2",
+     "t": "Európai Parlament",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "Az EU közvetlenül választott képviselőkből álló intézménye; a Tanáccsal együtt számos uniós jogszabály elfogadásában vesz részt.",
+     "m": "A Parlament és az Európai Tanács eltérő szerepet töltenek be."
+    }
+   ],
+   "je_terkep": [
+    {
+     "id": "je3",
+     "t": "Migráció",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "Az emberek lakóhelyváltoztatása országon belül vagy országhatáron át, átmeneti vagy tartós jelleggel.",
+     "m": "A népmozgások gazdasági, társadalmi, környezeti és politikai okai külön-külön értelmezhetők."
+    }
+   ],
+   "je_ido": [
+    {
+     "id": "je4",
+     "t": "1957, 1993, 2004",
+     "type": "Évszám",
+     "level": "emelt",
+     "x": "1957: római szerződések; 1993: a maastrichti szerződés hatálybalépésével létrejött az Európai Unió; 2004: nagyszabású bővítés, Magyarország csatlakozása.",
+     "m": "A gazdasági együttműködést fokozatos politikai és intézményi integráció követte."
+    }
+   ],
+   "je_nep": [
+    {
+     "id": "je5",
+     "t": "Demográfiai változás",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A népesség száma és szerkezete a születések, halálozások és vándorlás következményeként változik. A korösszetétel az ellátórendszerekre is hat.",
+     "m": "A természetes népmozgalom és a vándorlási egyenleg nem azonos."
+    }
+   ],
+   "je_gazd": [
+    {
+     "id": "je6",
+     "t": "Globalizáció",
+     "type": "Fogalom",
+     "level": "emelt",
+     "x": "A világ különböző térségeinek erősödő gazdasági, kulturális, technológiai és társadalmi összekapcsolódása.",
+     "m": "Az ellátási láncok földrajza megmutatja, hogyan kapcsolódhat össze több ország termelése és fogyasztása."
+    }
+   ]
+  },
+  "jelen_magyar": {
+   "jm_orszag": [
+    {
+     "id": "jm1",
+     "t": "Törvényhozó hatalom",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A törvényhozás a közhatalom egyik ága; Magyarországon az Országgyűlés alkot törvényeket, és más alkotmányos feladatokat is ellát.",
+     "m": "Az intézmények hatáskörének különválasztása segít megérteni a hatalommegosztást."
+    }
+   ],
+   "jm_val": [
+    {
+     "id": "jm2",
+     "t": "Választások és képviselet",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A demokratikus választás a politikai képviselet kialakításának eszköze. A választási rendszerek szabályai meghatározzák, hogyan lesz a szavazatokból mandátum.",
+     "m": "Az állampolgári részvételhez fontos a szabad és tisztességes választás, valamint a tájékozottság."
+    }
+   ],
+   "jm_terkep": [
+    {
+     "id": "jm3",
+     "t": "Határon túli magyarok és nemzetiségek",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A határon túli magyar közösségek és a magyarországi nemzetiségek társadalmi, kulturális és oktatási helyzete különböző lehet.",
+     "m": "A nyelvhasználat, kulturális identitás és közösségi intézmények történeti és földrajzi összefüggésben értelmezhetők."
+    }
+   ],
+   "jm_ido": [
+    {
+     "id": "jm4",
+     "t": "1999 és 2004",
+     "type": "Évszám",
+     "level": "emelt",
+     "x": "Magyarország 1999-ben csatlakozott a NATO-hoz, 2004-ben az Európai Unióhoz.",
+     "m": "A két szervezet eltérő célú együttműködési keret."
+    }
+   ],
+   "jm_tars": [
+    {
+     "id": "jm5",
+     "t": "Asszimiláció",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "Olyan társadalmi-kulturális folyamat, amelyben egy csoport vagy annak tagjai részben vagy teljesen átveszik egy másik közösség nyelvét, kultúráját vagy identitáselemeit.",
+     "m": "Az asszimiláció nem azonos mindenfajta integrációval, és sajátos történelmi körülmények között zajlik."
+    }
+   ],
+   "jm_onk": [
+    {
+     "id": "jm6",
+     "t": "Önkormányzat",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A helyi önkormányzat a helyi közügyek intézésére szolgáló szervezet; a központi és helyi hatáskörök különböznek.",
+     "m": "A helyi intézményrendszer az állampolgárok mindennapi ügyeihez kapcsolódik."
+    },
+    {
+     "id": "jm7",
+     "t": "Hatalmi ágak",
+     "type": "Fogalom",
+     "level": "kozep",
+     "x": "A törvényhozás, végrehajtás és bíráskodás elkülönítésének elve a közhatalom szervezésének fontos alapja.",
+     "m": "A hatalommegosztás értelmezésekor az intézmények feladatait és ellenőrzési viszonyait kell megkülönböztetni."
+    }
+   ]
+  }
+ }
+}

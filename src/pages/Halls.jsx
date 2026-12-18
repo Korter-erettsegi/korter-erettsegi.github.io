@@ -8,6 +8,7 @@ import { supabase } from '../supabase.js';
 import { useHero, toast } from '../hero.jsx';
 import { loadHalls, imgOf, CAT_NAME, CAT_ONE, LEVEL_NAME, hotspotFilter } from '../halls/data.js';
 import { LexVisual } from '../LexVisual.jsx';
+import ObjectPanel, { useObjects } from '../halls/Objects.jsx';
 import './halls.css';
 import './kidont.css';
 
@@ -146,6 +147,8 @@ export function HallsRoom() {
   const [view, setView] = useState('kep');
   const [cat, setCat] = useState('');
   const listRef = useRef(null);
+  const objRef = useRef(null);
+  const ob = useObjects(d?.cat.rooms.find((r) => r.id === roomId));
   const nav = useNavigate();
   useEffect(() => { setHot(null); setCat(''); }, [roomId, topicId]);
   if (err) return <Shell><div className="notice error">{err}</div></Shell>;
@@ -160,6 +163,14 @@ export function HallsRoom() {
   const pick = (h) => {
     setHot(h.id);
     if (h.topicIds?.length === 1) { nav(`/csarnokok/terem/${room.id}/${h.topicIds[0]}`); return; }
+    // tárgykártyás terem: a kép alatt a tárgy vizsgálata nyílik meg, a gyűjtemény onnan egy kattintás
+    if (!topic && ob.cards) {
+      const searching = ob.clue && !ob.clue.done;
+      if (!ob.onSpot(h)) return;
+      setCat(hotspotFilter(h) || '');
+      if (!searching) setTimeout(() => objRef.current?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }), 50);
+      return;
+    }
     setCat(hotspotFilter(h) || '');
     setTimeout(() => listRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
   };
@@ -171,6 +182,7 @@ export function HallsRoom() {
       </div>
       {room.sensitive && <p className="notice small">Ez a terem diktatúrákról, háborúkról, üldöztetésről is szól. A kapcsolódó emlékezeti témák a <Link to="/csarnokok/emlekezet">Dokumentáció és emlékezet</Link> szárnyban, csendes, játékelemek nélküli formában is megtalálhatók.</p>}
       {scene && view === 'kep' && <Scene image={scene.image} hotspots={scene.hotspots} onPick={pick} active={hot} label={topic ? topic.title : room.title} />}
+      {!topic && <div ref={objRef}><ObjectPanel room={room} ob={ob} hot={hot} onPick={pick} toList={() => listRef.current?.scrollIntoView({ block: 'start' })} /></div>}
       {!topic && (
         <section className="hl-sec">
           <h2>Témák a teremben</h2>

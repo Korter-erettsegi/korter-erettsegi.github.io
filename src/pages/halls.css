@@ -55,3 +55,10 @@
 .hl-table td.ok { color: #0f7a6c; font-weight: 700; } .hl-table td.bad { color: #b5523f; font-weight: 700; }
 @media (max-width: 700px) { .hl-hero { grid-template-columns: 1fr; } .hl-hero img { width: 100%; } .hl-card.open { grid-column: auto; } }
 .hl-ev { font-weight: 500; color: var(--muted); font-size: .9rem; }
+/* tárgyvizsgálat, tárgykereső, kurátori feladat */
+.hl-spots { display: flex; flex-wrap: wrap; gap: 6px; } .hl-spots button { min-height: 36px; }
+.hl-insp { margin-top: 12px; } .hl-insp-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 12px 24px; } .hl-insp h3 { margin: 2px 0 4px; } .hl-insp p { margin: 4px 0; }
+.hl-quests { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; margin-top: 12px; align-items: start; } .hl-quests .panel, .hl-insp { min-width: 0; } .hl-quests h3 { margin: 0 0 6px; }
+.hl-quests blockquote { margin: 6px 0; padding: 8px 12px; border-left: 3px solid #c9a05a; background: var(--card-hi, rgb(0 0 0 / .04)); border-radius: 8px; }
+.hl-cur .sz-match label { grid-template-columns: minmax(0, 1fr); padding-bottom: 8px; border-bottom: 1px solid var(--border); } .hl-cur .sz-match b { font-weight: 400; }
+.hl-katalogus { margin-top: 12px; } .hl-katalogus summary { cursor: pointer; font-weight: 700; }
