@@ -72,6 +72,8 @@ const SubtopicPage = lazy(() => import('./pages/Topics.jsx').then((m) => ({ defa
 const MyProgress = lazy(() => import('./pages/MyProgress.jsx'));
 const LearnToLearn = lazy(() => import('./pages/LearnToLearn.jsx'));
 const KiDont = lazy(() => import('./pages/KiDont.jsx'));
+const Nyomozo = lazy(() => import('./pages/Nyomozas.jsx').then((m) => ({ default: m.Nyomozo })));
+const Feltaras = lazy(() => import('./pages/Nyomozas.jsx').then((m) => ({ default: m.Feltaras })));
 const Empire2 = lazy(() => import('./pages/Empire2.jsx'));
 const HallsHome = lazy(() => import('./pages/Halls.jsx').then((m) => ({ default: m.HallsHome })));
 const HallsBranch = lazy(() => import('./pages/Halls.jsx').then((m) => ({ default: m.HallsBranch })));
@@ -360,7 +362,7 @@ function Footer() {
 
 // Diák tevékenységnapló: oldalváltáskor (kis késleltetéssel) elküldi, melyik oldalon jár, az oldal címével.
 // A tanár az Osztályok oldalon látja. Diáknézetben (tanár) nem naplóz.
-const KINDS = { tanulas: 'Tanulás', tanulok: 'Tanulok', gyakorlok: 'Gyakorlok', jatek: 'Játék', szobeli: 'Szóbeli', feladatgyujtemeny: 'Érettségi feladatok', lexikon: 'Fogalomtár', topografia: 'Topográfia', porgeto: 'Korpörgető', toronyostrom: 'Toronyroham', arena: 'TérHarc', birodalom: 'Trónra fel!', hos: 'KorHős', idoutazo: 'Időzavar', kivagyoken: 'Álarc mögött', vetelkedo: 'Kvízcsata', tarsas: 'Idővándor', szabaduloszoba: 'Szabadulószoba', forrasok: 'Forráselemzés', kviz: 'Kvíz' };
+const KINDS = { tanulas: 'Tanulás', tanulok: 'Tanulok', gyakorlok: 'Gyakorlok', jatek: 'Játék', szobeli: 'Szóbeli', feladatgyujtemeny: 'Érettségi feladatok', lexikon: 'Fogalomtár', topografia: 'Topográfia', porgeto: 'Korpörgető', toronyostrom: 'Toronyroham', arena: 'TérHarc', birodalom: 'Trónra fel!', hos: 'KorHős', idoutazo: 'Időzavar', kivagyoken: 'Álarc mögött', vetelkedo: 'Kvízcsata', tarsas: 'Idővándor', szabaduloszoba: 'Szabadulószoba', nyomozo: 'Történelmi nyomozó', feltaras: 'Régészeti feltárás', forrasok: 'Forráselemzés', kviz: 'Kvíz' };
 function ActivityLog() {
   const loc = useLocation();
   useEffect(() => {
@@ -436,6 +438,10 @@ function AppRoutes() {
       <Route path="/birodalom" element={<Empire2 />} />
       <Route path="/birodalom/regi" element={<Empire />} />
       <Route path="/ki-dont" element={<KiDont />} />
+      <Route path="/nyomozo" element={<Nyomozo />} />
+      <Route path="/nyomozo/:id" element={<Nyomozo />} />
+      <Route path="/feltaras" element={<Feltaras />} />
+      <Route path="/feltaras/:id" element={<Feltaras />} />
       <Route path="/csarnokok" element={<HallsHome />} />
       <Route path="/csarnokok/ag/:branch" element={<HallsBranch />} />
       <Route path="/csarnokok/terem/:roomId" element={<HallsRoom />} />
