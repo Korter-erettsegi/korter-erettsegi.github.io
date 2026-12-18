@@ -40,6 +40,8 @@ export const FEATURES = [
   ['jatek', '/vetelkedo', '📺', 'Kvízcsata', 'Válasszatok kategóriát és tétet a kvízfalon!'],
   ['jatek', '/tarsas', '🎲', 'Idővándor', 'Dobj, válassz útvonalat, és gyűjtsd össze a hat ereklyét!'],
   ['jatek', '/szabaduloszoba', '🔐', 'Szabadulószoba', 'Fedezd fel a szobát, gyűjtsd össze az öt bizonyítékot, és juss ki időben!'],
+  ['jatek', '/nyomozo', '🔎', 'Történelmi nyomozó', 'Hat nyom, egy állítás: melyik három bizonyítja valóban?', 'tortenelem'],
+  ['jatek', '/feltaras', '⛏️', 'Régészeti feltárás', 'Tárd fel a leleteket, és döntsd el, mit bizonyítanak, és mit csak sejthetünk!', 'tortenelem'],
 ];
 
 // a Játéktér kártyái: [sorszám, régi név, típus, szín] útvonal szerint (ikon: /jatek-ikon/{sorszám}.webp)
@@ -54,6 +56,8 @@ export const GAMES = {
   '/vetelkedo': [8, 'Tudásfal – vetélkedő', 'Csapatjáték', '#ff6754'],
   '/tarsas': [9, 'Időút társasjáték', 'Társasjáték', '#13ddca'],
   '/szabaduloszoba': [10, '', 'Nyomozás', '#e3a43a'],
+  '/nyomozo': [0, '', 'Forráskritika', '#ffc338'],
+  '/feltaras': [0, '', 'Forráskritika', '#ff8154'],
 };
 
 export const DOORS = [
@@ -87,7 +91,7 @@ function GameGrid({ list }) {
             <Link key={to} to={to} className="jt-card" style={{ '--c': color }}>
               {num ? <img className="jt-ic" src={`jatek-ikon/${num}.webp`} alt="" loading="lazy" /> : null}
               <span className="jt-body">
-                <small>{String(num).padStart(2, '0')} / {type}</small>
+                <small>{num ? `${String(num).padStart(2, '0')} / ` : ''}{type}</small>
                 <span className="jt-t">{title}</span>
                 <span className="jt-d">{desc}</span>
                 {old && oldName && <span className="jt-old">Korábban · {oldName}</span>}
