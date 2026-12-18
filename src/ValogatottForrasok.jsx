@@ -14,14 +14,20 @@ const loadMap = () => {
   return map;
 };
 
+let keys = null;
+const loadKeys = () => {
+  if (!keys) keys = fetch(new URL('data/forraskulcs.json', document.baseURI)).then((r) => { if (!r.ok) throw new Error('forraskulcs'); return r.json(); }).catch(() => { keys = null; return {}; });
+  return keys;
+};
+
 async function loadPicked(kind, key) {
-  const m = await loadMap();
+  const [m, k] = await Promise.all([loadMap(), loadKeys()]);
   const ids = m[kind]?.[key] || [];
   if (!ids.length) return { list: [], essays: [] };
   const { data, error } = await supabase.from('sources').select('id,title,intro,body,images,year_from,year_to,scope').in('id', ids);
   if (error) throw error;
   const by = new Map((data || []).map((s) => [s.id, s]));
-  return { list: ids.map((i) => by.get(i)).filter(Boolean).map((s) => ({ ...s, title: m.cim?.[s.id] || s.title })), essays: m.leckeEssze?.[key] || [] };
+  return { list: ids.map((i) => by.get(i)).filter(Boolean).map((s) => ({ ...s, title: m.cim?.[s.id] || s.title, key: k[s.id] || null })), essays: m.leckeEssze?.[key] || [] };
 }
 
 function usePicked(kind, key) {
@@ -35,11 +41,18 @@ function usePicked(kind, key) {
   return d;
 }
 
-// egy forrás lenyitható kártyája; az n a sorszáma, a children a szöveg alá kerül
+// az eredeti források a feladat F jelű forrásainak számozását folytatják (F1–F3 után F4, F5 …)
+export const lastF = (e) => Math.max(0, ...[...(e.sources || []), ...(e.F || [])].map((x) => Number(/^F(\d+)/.exec(x.label || '')?.[1]) || 0));
+
+function KeyText({ k }) {
+  return <><div><b>Tényrögzítés:</b> {k[0]}</div><div><b>Megállapítás:</b> {k[1]}</div></>;
+}
+
+// egy forrás lenyitható kártyája; az n a sorszáma vagy F jele, a children a szöveg alá kerül
 function PickedSource({ s, n, open, children }) {
   return (
     <details className="vf-card" open={open}>
-      <summary><span className="vf-n">{n}.</span> <span>{KIND[kindOf(s)][0]} <b>{s.title}</b></span></summary>
+      <summary><span className="vf-n">{n}</span> <span>{KIND[kindOf(s)][0]} <b>{s.title}</b></span></summary>
       {(s.images || []).map((im) => <img key={im.path} className="vf-img" src={publicUrl(im.path)} alt={im.caption || s.title} loading="lazy" />)}
       {s.body && <div className="vf-text" tabIndex={0}>{s.body}</div>}
       {children}
@@ -65,7 +78,7 @@ export function LessonSources({ lessonKey, from, to, scope, title }) {
       <h3 className="m0">📜 Válogatott források ehhez a leckéhez</h3>
       <p className="small">Olvasd el a forrást, <b>rögzíts belőle egy tényt</b>, majd fogalmazz meg egy <b>megállapítást</b>: mit bizonyít, mivel függ össze? Ugyanezt kéri az érettségi is.</p>
       {d.list.map((s, i) => (
-        <PickedSource key={s.id} s={s} n={i + 1} open={i === 0}>
+        <PickedSource key={s.id} s={s} n={`${i + 1}.`} open={i === 0}>
           <Link className="btn btn-sm" to={`/forrasok/${s.id}`}>✅ Feladat ehhez a forráshoz</Link>
         </PickedSource>
       ))}
@@ -98,16 +111,39 @@ function FactForm({ id, onInsert }) {
   );
 }
 
-export function EssaySources({ essayId, onInsert }) {
-  const d = usePicked('esszek', essayId);
+export function EssaySources({ essay, onInsert }) {
+  const d = usePicked('esszek', essay.id);
   if (!d) return <p className="muted">Eredeti források betöltése…</p>;
-  if (d.error) return <p className="muted">Az eredeti forrásokat most nem sikerült betölteni. A feladat forrásaival így is dolgozhatsz.</p>;
+  if (d.error) return <p className="muted">Az eredeti forrásokat most nem sikerült betölteni. A feladat többi forrásával így is dolgozhatsz.</p>;
   if (!d.list.length) return null;
+  const f0 = lastF(essay);
   return (
     <section className="vf-wrap">
-      <h3>📜 Eredeti történelmi források a témához ({d.list.length})</h3>
-      <p className="small muted">Korabeli szövegek, törvények, visszaemlékezések és történészi írások. A javítókulcs a feladat fenti, F jelű forrásaira épül; ezekkel gazdagíthatod az esszédet, és gyakorolhatod a forráshasználatot.</p>
-      {d.list.map((s, i) => <PickedSource key={s.id} s={s} n={i + 1}>{onInsert && <FactForm id={s.id} onInsert={onInsert} />}</PickedSource>)}
+      <h3>📜 Eredeti történelmi források ({d.list.length})</h3>
+      <p className="small muted">Korabeli szövegek, törvények, visszaemlékezések és történészi írások. Ugyanúgy használhatod őket az esszédben, mint a feladat többi forrását: a javítókulcs ezekhez is megadja az elfogadható tényt és megállapítást.</p>
+      {d.list.map((s, i) => (
+        <PickedSource key={s.id} s={s} n={`F${f0 + i + 1}`}>
+          {onInsert && <FactForm id={s.id} onInsert={onInsert} />}
+          {s.key && <details className="vf-key"><summary>Ellenőrzöm a javítókulccsal</summary><KeyText k={s.key} /></details>}
+        </PickedSource>
+      ))}
     </section>
+  );
+}
+
+// a Javítókulcs fül forráshasználati listájának folytatása
+export function EssaySourceKeys({ essay }) {
+  const d = usePicked('esszek', essay.id);
+  if (!d) return <p className="muted">Az eredeti források javítókulcsának betöltése…</p>;
+  if (d.error) return <p className="muted">Az eredeti források javítókulcsát most nem sikerült betölteni.</p>;
+  const f0 = lastF(essay);
+  const rows = d.list.map((s, i) => ({ s, label: `F${f0 + i + 1}` })).filter((x) => x.s.key);
+  if (!rows.length) return null;
+  return (
+    <>
+      <h3>Forráshasználat – eredeti történelmi források</h3>
+      <p className="small muted">Forrásonként egy tény és egy hozzá kapcsolódó megállapítás várható. Más, a forrásból kiolvasható tény és helytálló következtetés is elfogadható. Nem kell minden forrást felhasználni.</p>
+      <ul className="key-list">{rows.map(({ s, label }) => <li key={s.id}><span className="badge">{label}</span> <span className="muted small">{s.title}</span><KeyText k={s.key} /></li>)}</ul>
+    </>
   );
 }

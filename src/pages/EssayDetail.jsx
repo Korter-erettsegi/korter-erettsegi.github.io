@@ -4,7 +4,7 @@ import { loadEsszek, ESSAY_KINDS, LEVELS, normalize, wordCount } from '../data.j
 import { useAsync } from '../useAsync.js';
 import EraDesk, { eraFor } from '../EraDesk.jsx';
 import { useHero } from '../hero.jsx';
-import { EssaySources } from '../ValogatottForrasok.jsx';
+import { EssaySources, EssaySourceKeys } from '../ValogatottForrasok.jsx';
 
 const GLOSS = [
   ['ido', 'Idő (évszámok)'],
@@ -114,6 +114,7 @@ function Key({ e }) {
       <ul className="key-list">{e.T.map((r) => <Row key={r.label} r={r} />)}</ul>
       <h3>Forráshasználat</h3>
       <ul className="key-list">{e.F.map((r) => <Row key={r.label} r={r} />)}</ul>
+      <EssaySourceKeys essay={e} />
       <h3>Eseménytörténeti ismeretek</h3>
       <ul className="key-list">{e.E.map((r) => <Row key={r.label} r={r} />)}</ul>
     </div>
@@ -279,12 +280,12 @@ function EssayPage({ id }) {
           </details>
           <details className="mb">
             <summary>Eredeti történelmi források a témához</summary>
-            <EssaySources essayId={e.id} onInsert={insert} />
+            <EssaySources essay={e} onInsert={insert} />
           </details>
           <Writer e={e} text={text} setText={setText} showGloss={showGloss} setShowGloss={setShowGloss} />
         </>
       )}
-      {tab === 'forrasok' && <><Sources e={e} /><EssaySources essayId={e.id} onInsert={insert} /></>}
+      {tab === 'forrasok' && <><Sources e={e} /><EssaySources essay={e} onInsert={insert} /></>}
       {tab === 'szoszedet' && <Glossary e={e} text={text} />}
       {tab === 'kulcs' && <Key e={e} />}
       {tab === 'minta' && <Sample e={e} />}

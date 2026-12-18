@@ -2966,3 +2966,4 @@ strong.req { font-weight: 800; font-style: italic; color: #111 !important; }
 .vf-img { display: block; max-width: 100%; max-height: 340px; border-radius: 8px; margin: 4px 0 10px; }
 .vf-form { display: grid; gap: 5px; justify-items: start; } .vf-form label { font-size: .88rem; font-weight: 600; } .vf-form textarea { width: 100%; }
 .vf-ess { border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin-top: 14px; } .vf-ess ul { margin: 6px 0 0; }
+.vf-key { margin-top: 10px; } .vf-key > summary { cursor: pointer; font-weight: 600; font-size: .9rem; } .vf-key > div { margin-top: 5px; }
