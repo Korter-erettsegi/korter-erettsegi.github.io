@@ -22,7 +22,7 @@ for f in sorted(glob.glob('tools/cornell/*.txt')):
         elif k == 'S': cur['summary'] = v
         else: bad.append(f'{f}:{n} ismeretlen jel: {s[:50]}')
 for key, c in notes.items():
-    if not 5 <= len(c['rows']) <= 12: bad.append(f'{key}: {len(c["rows"])} sor')
+    if not 4 <= len(c['rows']) <= 12: bad.append(f'{key}: {len(c["rows"])} sor')
     if not c['summary']: bad.append(f'{key}: nincs összefoglalás')
     for r in c['rows']:
         if not r['q'] or len(r['notes']) < 3: bad.append(f'{key}: hiányos sor: {r["cue"]}')

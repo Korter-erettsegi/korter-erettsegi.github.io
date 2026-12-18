@@ -1,0 +1,497 @@
+@ 3c299fd1-e6dc-4825-b9e9-2c94f1befdcc
+# 1000
+= A középkor és a korai középkor gazdasága
+? Mettől meddig tart a középkor?
+? Miért tértek át az önellátó gazdálkodásra?
+- A középkor időhatárai: 476–1492, a Nyugatrómai Birodalom bukásától Amerika felfedezéséig.
+- Szakaszai: korai (476 – kb. 1000), virágzó (XI–XIII. század) és késői középkor (XIV–XV. század).
+- Nyugaton a népvándorlás után a városok elnéptelenedtek, a pénzhasználat és a helyi kereskedelem visszaszorult.
+- A nagybirtokok önellátóak lettek: maguk termelték és készítették el, amire szükségük volt.
+- A kelet (Bizánc, Perzsia) ekkor fejlettebb maradt, ott fennmaradtak a nagyvárosok és a pénzgazdálkodás.
+= Feudalizmus és hűbériség
+? Mit jelent a feudalizmus szűkebb és tágabb értelemben?
+? Mire kötelezte egymást a hűbérúr és a vazallus?
+- A feudalizmus olyan társadalom, amelyben a földbirtok a legfontosabb tulajdon, az emberek jogilag nem egyenlők, és egyes rétegeknek kiváltsága van.
+- A hűbériség a nyugat-európai birtokosok közötti kapcsolat: földet adtak szolgálatért, mert kevés volt a pénz.
+- Emelt szint: a hűbérúr földet (feudumot) és védelmet adott, a vazallus (hűbéres) hűséget esküdött, és katonai vagy hivatali szolgálattal tartozott.
+- A király hűbéresei maguk is adományoztak földet, így alakult ki a hűbéri lánc.
+- Magyarországon nyugati típusú hűbéri lánc nem jött létre.
+= A középkori társadalom
+? Melyek voltak a kiváltságos rétegek?
+? Mi a rend, és mi a rendi monarchia?
+- A kiváltság (privilégium) egy csoport vagy személy előjoga. Kiváltságos volt a papság, a nemesség, később a városi polgárság.
+- A nemes földbirtokos, akinek fő feladata a hadviselés volt, és nem fizetett adót.
+- A lakosság kb. 90%-a jobbágy volt, politikai jogok nélkül.
+- A rend azonos jogállású, érdekeit közösen érvényesítő társadalmi csoport.
+- Rendi monarchia: a király a rendekkel megosztva gyakorolja a hatalmat. A rendi gyűlés dönt az adókról. Anglia 1295-től, Franciaország 1302-től kormányzott így.
+- Emelt szint: az angol nemesség 1215-ben kényszerítette ki a Magna Charta Libertatumot (Nagy szabadságlevél): a király csak a tanács beleegyezésével szedhetett új adót.
+= A jobbágyság
+? Milyen csoportokból alakult ki a jobbágyság?
+? Mivel tartozott a jobbágy a földesurának?
+- A jobbágyság a volt rabszolgákból, a colonusokból és az elszegényedő szabad germán parasztokból olvadt össze.
+- A jobbágy a földet használta és örökíthette, de nem volt a tulajdonosa.
+- Szolgáltatásai: terményadó, később pénzadó, robot (ingyenmunka a földesúr birtokán) és ajándékok.
+- Személyi függés: a földesúr bíráskodott felette. Emelt szint: ennek fóruma az úriszék.
+- A korai középkorban sok helyen röghöz kötötték, később engedéllyel, tartozásai rendezése után elköltözhetett.
+= Az uradalom részei
+? Melyik birtokrész jövedelme kié volt?
+? Miből állt a jobbágytelek?
+- Az uradalom a földesúr nagybirtokának gazdasági egysége.
+- Földesúr lehetett a király, az egyház vagy egy nemes.
+- Majorság (allódium): a földesúr saját kezelésű földje. A jobbágyok robotban művelték, teljes jövedelme a földesúré.
+- Jobbágytelek: házhely és kert (belső telek), valamint a faluhatárban fekvő szántó és rét (külső telek).
+- Közös használatú terület: legelő, erdő, halastó.
+- Aki nem rendelkezett telekkel vagy csak töredékével, zsellér volt.
+= Válság és parasztfelkelések
+? Milyen okai voltak a XIV. századi válságnak?
+? Hol törtek ki nagy parasztfelkelések?
+- 1347-ben genovai hajók hozták be a pestist a Fekete-tenger vidékéről. Európa népessége kb. 75–80 millióról 55–60 millióra csökkent.
+- A járványt túlnépesedés, éhínség és az éghajlat hidegebbre fordulása súlyosbította.
+- A növekvő terhek felkeléseket váltottak ki: a jacquerie Franciaországban (1358), Wat Tyler felkelése Angliában (1381).
+- Magyarországon 1514-ben a török elleni keresztes hadból lett parasztháború, vezetője Dózsa György volt. Leverése után eltörölték a jobbágyok szabad költözését.
+S A középkor 476-tól 1492-ig tartott. Korai szakaszában önellátó nagybirtokokon, uradalmakban folyt a termelés. Az uradalom a földesúri majorságból, a jobbágytelkekből és a közös használatú területekből állt. A jobbágy a föld használatáért terménnyel, pénzzel és robottal tartozott, és személyében is függött földesurától. A birtokosokat Nyugaton a hűbériség kötötte össze. A XIII–XIV. századtól a királyok a rendekkel együtt kormányoztak: ez a rendi monarchia.
+
+# 1001
+= A régi módszerek korlátai
+? Miért volt alacsony a termés a korai középkorban?
+? Mi a legelőváltó gazdálkodás lényege?
+- A korai középkorban legelőváltó gazdálkodást folytattak: a földet kimerülésig művelték, majd új területet törtek fel.
+- Ehhez sok szabad föld és kevés ember kellett; a termés alacsony volt, gyakori az éhínség.
+- A IX–XI. században a népesség növekedni kezdett, ezért többet kellett termelni ugyanakkora földön.
+= Nyomásos gazdálkodás
+? Hogyan osztották be a szántót két- és háromnyomásos művelésnél?
+? Mi az ugar szerepe?
+- Kétnyomásos: a szántó felét bevetették, a másik felét pihentették; évente cseréltek.
+- Háromnyomásos: egyharmad őszi gabona, egyharmad tavaszi gabona, egyharmad ugar.
+- Az ugar a pihenő föld, amelyen az állatok legeltek, és trágyájukkal pótolták a tápanyagot.
+- A háromnyomásos rendszerben a föld kétharmada termett, és az aratás kockázata is megoszlott. Jó talajt igényelt.
+- Nyomáskényszer: a falu minden gazdájának azonos beosztás szerint kellett művelnie a földjét.
+= Új eszközök
+? Miben volt jobb a nehézeke a korábbi ekéknél?
+? Miért volt fontos a szügyhám?
+- A nehézeke vassal erősített, kormánylemezes eke: mélyen szántott, és meg is forgatta a földet. Kötött talajon is használható volt.
+- A borona a felszántott földet lazította.
+- A szügyhám az állat mellkasára helyezte a terhet, így nagyobb vonóerőt adott, mint a nyakhám.
+- A patkó a lovak teherbírását növelte.
+- A vízimalom gabonát őrölt, majd az iparban fújtatót, kalapácsot és kallómalmot is hajtott.
+= A művelt terület növelése
+? Miben tér el a belterjes és a külterjes fejlesztés?
+? Kik voltak a hospesek?
+- Belterjes (intenzív) fejlesztés: ugyanazon a területen jobb módszerrel nagyobb termés.
+- Külterjes (extenzív) fejlesztés: erdőirtással, mocsárlecsapolással több szántó.
+- A túlnépesedett nyugatról telepesek (hospesek) vándoroltak Közép- és Kelet-Európába, és magukkal vitték az új módszereket.
+- A módszereket a szerzetesrendek is terjesztették mintagazdaságaikkal.
+= Az újítások következményei
+? Hogyan vezetett a mezőgazdaság fejlődése a városok kialakulásához?
+? Hogyan változott Európa népessége?
+- Nőtt a termésátlag, ritkultak az éhínségek. Európa népessége a XI. századi 38 millióról a XIII. század végére kb. 75 millióra emelkedett.
+- Terményfelesleg keletkezett, amelyet a piacon el lehetett adni: újraéledt a pénzhasználat.
+- Egyre többen élhettek meg kézművességből és kereskedelemből, így megindult a városok fejlődése.
+- A jobbágyok terményadóját fokozatosan pénzadó váltotta fel.
+S A X–XI. században a mezőgazdaság megújult: a legelőváltó gazdálkodást a két-, majd a háromnyomásos rendszer váltotta fel, és elterjedt a nehézeke, a borona, a szügyhám és a patkó. A termőterületet erdőirtással is növelték. Az éghajlat melegedése is kedvezett a termelésnek. Az eredmény népességnövekedés, terményfelesleg és pénzforgalom lett, ami megalapozta az ipar, a kereskedelem és a városok fejlődését.
+
+# 1050
+= A két egyház szétválása
+? Miért volt önállóbb a pápa, mint a konstantinápolyi pátriárka?
+? Mi történt 1054-ben?
+- A Nyugatrómai Birodalom bukása után a pápa (Róma püspöke) fölött nem állt erős világi uralkodó.
+- Emelt szint: keleten a pátriárka, Konstantinápoly főpapja a bizánci császár befolyása alatt maradt.
+- 1054 az egyházszakadás éve: a pápa és a pátriárka kölcsönösen kiközösítették egymást.
+- Katolikus egyház: feje a pápa, nyelve a latin, Nyugat- és Közép-Európában terjedt el.
+- Ortodox (görögkeleti) egyház: központja Konstantinápoly, nyelve a görög, Kelet-Európában terjedt el.
+- A papság szervezete nyugaton: pápa, érsek, püspök, plébános.
+= A pápaság és a frankok
+? Hogyan jött létre az Egyházi Állam?
+? Mi volt Nagy Károly császárrá koronázásának jelentősége?
+- Kis Pippin frank uralkodó a királyi cím elismeréséért megvédte a pápát, és neki adta Róma környékét. Így jött létre 756-ban az Egyházi Állam.
+- Nagy Károly (768–814) a Frank Birodalom legnagyobb uralkodója; legyőzte a szászokat és az avarokat. 800-ban a pápa császárrá koronázta.
+- Birodalmát grófságokra osztotta, udvarában kancelláriát és iskolát szervezett.
+- Utódai 843-ban, Verdunben három részre osztották az országot. Ebből alakult ki Franciaország és a német királyság.
+- I. Ottó 962-ben megalapította a Német-római Császárságot, és befolyása alá vonta a pápaságot.
+= Az egyházi reform
+? Milyen visszásságok ellen lépett fel a clunyi mozgalom?
+? Mi a cölibátus és a szimónia?
+- A X. századra az egyház elvilágiasodott: tisztségeket vettek és adtak el, a főpapok a császár hűbéresei lettek.
+- A franciaországi Cluny kolostorából kiinduló reform a szerzetesi fegyelmet és a világi hatalomtól való függetlenséget követelte.
+- A cölibátus a papok kötelező nőtlensége, a szimónia az egyházi tisztségek vásárlása, amelyet megtiltottak.
+= Az invesztitúraharc
+? Miért volt fontos a császárnak a püspökök kinevezése?
+? Hogyan zárult a küzdelem?
+- Az invesztitúra a főpapok kinevezésének és beiktatásának joga. A császár a hűséges püspökökre támaszkodott a fejedelmekkel szemben.
+- VII. Gergely pápa 1075-ben kinyilvánította, hogy a püspökök kinevezése csak a pápát illeti meg, és a pápa a császár fölött áll.
+- IV. Henrik császárt kiközösítette, ezért alattvalói fellázadtak. Henrik 1077-ben Canossában vezekelt a pápa előtt.
+- Az 1122-es wormsi konkordátum megegyezést hozott: az egyházi jelvényeket a pápa, a hűbérbirtokot a császár adta át.
+- Jelentősége: nyugaton az egyház önálló hatalom maradt a világi uralkodó mellett.
+= A pápaság fénykora és hanyatlása
+? Mikor volt a pápaság hatalma csúcspontján?
+? Mi volt az avignoni fogság?
+- Emelt szint: III. Ince (1198–1216) idején volt a legnagyobb a pápai hatalom: több király is hűbérurának ismerte el.
+- A császárság a XIII. században önálló fejedelemségek laza szövetségévé gyengült.
+- 1309–1377 között a pápák francia befolyás alatt, Avignonban éltek.
+- A pápaság kettészakadását a Luxemburgi Zsigmond kezdeményezésére összeült konstanzi zsinat (1414–1418) szüntette meg. Itt ítélték halálra Husz Jánost is.
+= Eretnekek és az inkvizíció
+? Miért fordult szembe az egyházzal az eretnekek egy része?
+? Mi volt az inkvizíció feladata?
+- Az eretnek az egyház hivatalos tanításától eltérő nézetet valló hívő.
+- A XII. századi mozgalmak (valdensek, albigensek, bogumilok) az egyház gazdagságát és hatalmát bírálták, az őskeresztény szegénységet hirdették.
+- Az inkvizíció egyházi bíróság volt az eretnekek felkutatására és elítélésére. Kínvallatást is alkalmazott, az ítéletet a világi hatalom hajtotta végre.
+S Nyugaton a pápa önálló hatalommá vált, keleten az egyház a császár alatt maradt; a két egyház 1054-ben végleg elszakadt egymástól. A pápaság a frankoktól saját államot kapott, majd a clunyi reform nyomán szembefordult a Német-római Császársággal. Az invesztitúraharc VII. Gergellyel kezdődött, és az 1122-es wormsi konkordátum zárta le. A pápai hatalom III. Ince idején érte el csúcsát. Az egyház bírálóit eretneknek nyilvánították, és az inkvizíció elé állították.
+
+# 1100
+= Az arab világ és Bizánc az iszlám előtt
+? Hogyan éltek az arabok a VII. század elején?
+? Miért volt gyenge a térség két nagyhatalma?
+- Az Arab-félszigeten nomád beduin törzsek éltek, a kereskedelmi utak mentén városokkal. A legfontosabb Mekka volt, ahol a Kába szentélyét tisztelték.
+- A Bizánci Birodalom a Keletrómai Birodalom folytatása, központja Konstantinápoly.
+- Justinianus császár (527–565) átmenetileg visszafoglalta a nyugati területek egy részét.
+- Bizánc és a Perzsa Birodalom háborúi kimerítették egymást, a lakosságot súlyos adók sújtották. Ez megkönnyítette az arabok hódítását.
+= Az iszlám kialakulása
+? Ki volt Mohamed, és honnan merítette tanait?
+? Miért fontos a 622-es év?
+- Mohamed (kb. 570–632) mekkai kereskedő, aki látomásai alapján új egyistenhitet hirdetett.
+- Tanai zsidó, keresztény és arab hagyományokra épültek. A bibliai prófétákat, köztük Jézust is elismerte, önmagát az utolsó prófétának tartotta.
+- 622-ben a mekkai kereskedők elől Medinába menekült. Ez a hidzsra, az iszlám időszámítás kezdete.
+- Később kiegyezett Mekkával, amely a vallás szent városa lett.
+= Az iszlám tanításai
+? Sorold fel az iszlám öt alapkövetelményét!
+? Miben hasonlít és miben tér el az iszlám a kereszténységtől?
+- Az iszlám szó jelentése: Isten akaratában való megnyugvás. Szigorúan egyistenhívő vallás, Istene Allah.
+- Szent könyve a Korán, amely a mindennapi élet és a jogszolgáltatás szabályait is tartalmazza.
+- Öt alapkövetelmény: hitvallás, napi ötszöri ima, böjt ramadán havában, alamizsna, életükben egyszer zarándoklat Mekkába.
+- Tiltja a sertéshúst és az alkoholt.
+- Emelt szint: a dzsihád jelentése küzdelem a hitért; ennek egyik formája a fegyveres „szent háború”.
+- Nincs a keresztényhez hasonló papi hierarchia: az imám az imát vezeti.
+= Az Arab Birodalom
+? Miért hódítottak az arabok ilyen gyorsan?
+? Hol állították meg őket Európában?
+- Mohamed utóda a kalifa, aki egyszerre volt vallási és világi vezető.
+- Egy évszázad alatt elfoglalták a Közel-Keletet, Észak-Afrikát és 711-től Hispánia nagy részét. Emelt szint: így jött létre az Arab Birodalom.
+- A siker okai: a közös vallás ereje, ellenfeleik gyengesége, az adók miatt elégedetlen lakosság.
+- 732-ben Poitiers mellett Martell Károly frank serege megállította az arabokat.
+- Hispánia keresztény visszafoglalása, a reconquista 1492-ben fejeződött be.
+= Az arab kultúra
+? Mit köszönhet Európa az arab tudománynak?
+- Arabra fordították és megőrizték az ókori görög és római műveket, amelyek rajtuk keresztül jutottak vissza Európába.
+- Fejlett volt a matematika (algebra), a csillagászat, a kémia és az orvostudomány. Avicenna orvosi művét Európában is tanították.
+- A városok (Bagdad, Damaszkusz, Córdoba) a kereskedelem és a kézművesség központjai voltak.
+S Az iszlámot Mohamed alapította a VII. század elején; időszámítása a 622-es hidzsrával kezdődik. Egyistenhívő vallás, szent könyve a Korán, szent városa Mekka, alapja az öt kötelesség. A kalifák vezetésével az arabok egy évszázad alatt Hispániától az Indusig terjedő birodalmat hoztak létre, amelyet 732-ben Poitiers-nél állítottak meg. Az arab kultúra megőrizte és továbbfejlesztette az ókori tudást.
+
+# 1101
+= A világvallás fogalma
+? Mitől lesz egy vallás világvallás?
+? Melyek a legnagyobb világvallások?
+- Világvallás: sok országban, a népesség nagy hányada által követett vallás.
+- A legnagyobbak: kereszténység, iszlám, hinduizmus és buddhizmus.
+- A zsidó vallás híveinek száma kisebb, de hatása óriási: belőle nőtt ki a kereszténység, és az iszlámra is hatott.
+= Egyistenhívő vallások
+? Miben közös a zsidó vallás, a kereszténység és az iszlám?
+? Hol élnek ma a legtöbben a híveik közül?
+- A három vallás közös vonása az egyetlen Istenbe vetett hit és Ábrahám tisztelete.
+- Szent könyveik: Héber Biblia (Ószövetség), Biblia (Ó- és Újszövetség), Korán.
+- A kereszténység Európában és Amerikában, továbbá Afrika nagy részén elterjedt. Fő ágai a katolikus, az ortodox és a protestáns.
+- Az iszlám a Közel-Keleten, Észak-Afrikában, Közép- és Délkelet-Ázsiában meghatározó.
+= Keleti vallások
+? Miben tér el a hinduizmus és a buddhizmus?
+- A hinduizmus Indiában meghatározó; alapja a lélekvándorlás és a kasztrendszer.
+- A buddhizmus Indiából terjedt el Kelet- és Délkelet-Ázsiában; célja a szenvedéstől való megszabadulás, a nirvána.
+- Kínában a taoizmus és a konfuciánus tanítás hatott a társadalomra.
+= Civilizációformáló szerep
+? Hogyan alakította a vallás a jogot, az időszámítást és a művészetet?
+? Mondj példát arra, hogyan hatott egy vallás a gazdaságra!
+- Értékrend: a vallások erkölcsi szabályai (például a Tízparancsolat) a jog alapjaivá váltak.
+- Állam: a középkori Európában a király hatalmát Istentől eredeztették; az iszlám államokban a Korán a jog forrása.
+- Időszámítás és ünnepek: a keresztény időszámítás Jézus születésétől, az iszlám a hidzsrától indul.
+- Művészet: templomok, katedrálisok, mecsetek és buddhista szentélyek.
+- Műveltség: a kolostorok Európában, az iskolák és könyvtárak az iszlám világban őrizték meg a tudást.
+- Gazdaság: a zarándoklatok utakat, vásárokat, városokat hoztak létre.
+S A világvallások közé a kereszténységet, az iszlámot, a hinduizmust és a buddhizmust soroljuk. A zsidó vallás, a kereszténység és az iszlám egyistenhívő, közös gyökerekkel. A vallások meghatározták a társadalmak erkölcsét, jogát, államát, időszámítását, művészetét és oktatását, ezért civilizációkat formáltak. Hatásuk ma is érzékelhető.
+
+# 1150
+= A városok kialakulása
+? Miért éledtek újjá a városok a XI. századtól?
+? Milyen helyeken alakultak ki?
+- A mezőgazdasági felesleg lehetővé tette, hogy egyre többen iparból és kereskedelemből éljenek.
+- Városok vásárhelyeken, utak kereszteződésében, folyami átkelőknél, püspöki és fejedelmi központok mellett jöttek létre.
+- A lakók szövetsége, a kommuna pénzzel vagy harccal szerzett önállóságot a földesúrtól.
+- Az ókori várossal szemben a középkori város lényege a jogi önállóság, az önkormányzat.
+= Városi kiváltságok
+? Sorold fel a legfontosabb városi jogokat!
+? Mi az árumegállító jog?
+- Önkormányzat: szabad bíró- (polgármester-), tanács- és plébánosválasztás, saját bíráskodás.
+- Az adót egy összegben fizették.
+- Gazdasági jogok: vásártartás, vámmentesség, árumegállító jog. Az utóbbi arra kötelezte az átutazó kereskedőt, hogy a városban kínálja eladásra áruját.
+- A város fallal vehette körül magát.
+- A legönállóbb városok csak az uralkodótól függtek. Az itáliai Velence és Firenze önálló állam volt.
+= A városi társadalom
+? Kik irányították a várost?
+? Kik nem részesültek a városi jogokból?
+- A polgár a város szabad, teljes jogú lakosa, aki nem nemes és nem jobbágy.
+- A patríciusok gazdag kereskedők; ők vezették a várost.
+- Az önálló műhellyel rendelkező iparosmesterek a XIII. századra kivívták, hogy beleszóljanak az irányításba.
+- A plebejusok (szolgák, napszámosok, legények) vagyon és polgárjog nélkül éltek.
+= A céhek
+? Mi volt a céhek célja?
+? Hogyan lett valakiből mester?
+- A céh az azonos szakmát űző mesterek érdekvédelmi szervezete.
+- Szabályozta a minőséget, az árat, a mennyiséget, a munkaidőt és a legények számát, így korlátozta a versenyt.
+- A céhen kívüli iparosokat (kontárokat) kizárta a piacról.
+- A mesterré válás útja: inas, legény (vándorlással), majd mesterremek elkészítése.
+- Gondoskodott a beteg tagokról, özvegyekről, árvákról, és részt vett a város védelmében.
+- Hátránya: hosszabb távon gátolta az új eljárások terjedését.
+= Városkép és életkörülmények
+? Miért pusztítottak gyakran járványok a városokban?
+? Mi állt a város központjában?
+- A városfalon belül kevés volt a hely, ezért szűk utcákat és emeletes házakat építettek.
+- A főtéren, a piac körül állt a templom és a városháza. Az egyes mesterségek gyakran külön utcában dolgoztak.
+- Csatornázás nem volt, a zsúfoltság és a szennyezett víz miatt gyakoriak voltak a járványok és a tűzvészek.
+- A legtöbb városban 4–5 ezren laktak, a nagyvárosokban 10–15 ezren vagy többen.
+S A középkori városok a XI. századtól a mezőgazdaság fejlődése és a kereskedelem élénkülése nyomán jöttek létre. Lényegük az önkormányzat: maguk választották vezetőiket, bíráskodtak, egy összegben adóztak, és gazdasági kiváltságaik voltak. Társadalmuk patríciusokra, iparosmesterekre és plebejusokra tagolódott. Az ipart a céhek szervezték, biztosítva a minőséget, de korlátozva a versenyt. A falakkal körülvett, zsúfolt városokban gyakran pusztított járvány.
+
+# 1151
+= Helyi és távolsági kereskedelem
+? Miben tért el a helyi és a távolsági kereskedelem áruköre?
+? Miért szállítottak inkább vízen?
+- Helyi kereskedelem: a város és környéke cserélt élelmiszert és iparcikket a heti piacokon.
+- Távolsági kereskedelem: kis tömegű, nagy értékű luxusáruk, később egyre több közszükségleti cikk.
+- A szárazföldi út lassú és veszélyes volt, ezért ahol lehetett, vízen szállítottak.
+- A kereskedők védelmére közösségek (gilde) alakultak; a zarándokutak is segítették a forgalmat.
+= A levantei kereskedelem
+? Mely városok irányították, és mit szállítottak?
+? Mivel fizetett Európa a keleti árukért?
+- A levantei kereskedelmi hálózat a Földközi-tenger keleti partvidékét kötötte össze Itáliával.
+- Vezető városai Velence és Genova.
+- Keletről fűszer, selyem és más luxuscikk érkezett.
+- Európa nemesfémmel (arany, ezüst), később posztóval és fegyverrel fizetett.
+= A Hanza
+? Mit jelent a Hanza, és mely városok tartoztak hozzá?
+? Mi volt a kelet–nyugati árucsere lényege?
+- A Hanza kereskedelmi hálózat az Északi- és a Balti-tenger városainak szövetsége. Központja Lübeck, fontos tagja Hamburg.
+- Keletről és északról nyersanyag és élelmiszer jött: prém, viasz, fa, gabona, hering.
+- Nyugatról iparcikk ment: posztó, fegyver, szerszám.
+- Az angol gyapjú Flandria (Brugge, Gent) textiliparát látta el.
+= Vásárok és összekötő utak
+? Miért volt fontos Champagne?
+- A déli és az északi kereskedelmet szárazföldi út kötötte össze; a fő találkozóhely a champagne-i vásár volt.
+- Az alpesi hágók megnyitásával a délnémet városok is fellendültek.
+- Később Itália és Flandria között közvetlen tengeri út nyílt az Atlanti-óceánon.
+= Pénzügyek és bankok
+? Miért alakultak ki a bankok?
+- A sokféle pénz miatt pénzváltókra volt szükség, belőlük lettek a bankárok.
+- A váltó lehetővé tette, hogy a kereskedő ne vigyen magával nagy összegű készpénzt.
+- Firenze a posztóipar és a bankok városa volt. Emelt szint: leghíresebb bankárcsaládja, a Mediciek a várost is irányították.
+S A középkorban a helyi kereskedelmet a városi piacok, a távolsági kereskedelmet két nagy tengeri hálózat szervezte. A levantei kereskedelem Velence és Genova vezetésével keleti luxuscikkeket hozott Európába, a Hanza az Északi- és a Balti-tenger térségében nyersanyagot cserélt iparcikkre. A kettőt a champagne-i vásárok kötötték össze. A kereskedelem fejlődése hozta létre a bankokat és a váltót, és gazdaggá tette az itáliai városokat.
+
+# 1200
+= Az egyház a mindennapokban
+? Hogyan kísérte végig az egyház az emberek életét?
+? Mit jelentett a kiközösítés?
+- A középkori Európában szinte mindenki keresztény volt; a születést, házasságot, halált és ünnepeket egyházi szertartás kísérte.
+- A kiközösített ember a közösségből is kizárva élt.
+- A szent példás életű, az egyház által szentté avatott személy; ereklyéit csodatevőnek tartották.
+- Az egyház a hívektől tizedet szedett, és gondoskodott a szegényekről, betegekről.
+- „Isten békéje”: az egyház a hét bizonyos napjain megtiltotta a harcot.
+= Szerzetesrendek
+? Mit vállal a szerzetes?
+? Miben újítottak a kolduló rendek?
+- A szerzetes szegénységet, tisztaságot és engedelmességet fogad, és közösségben, szabályzat (regula) szerint él.
+- A kolostor a szerzetesek lakóhelye, a gazdálkodás és a műveltség központja.
+- Szent Benedek 529-ben, Monte Cassinóban alapította a bencés rendet. Jelmondata: „Imádkozzál és dolgozzál!”
+- A bencések földet műveltek, kódexeket másoltak, és térítettek.
+- Assisi Szent Ferenc a XIII. század elején alapította a ferences rendet, amely szegénységben, a városi nép között prédikált. Emelt szint: ez kolduló rend, akárcsak a domonkos.
+= Írásbeliség és kódexek
+? Miért voltak olyan értékesek a kódexek?
+? Mit változtatott meg a könyvnyomtatás?
+- A kódex kézzel írt, gyakran díszes könyv. Másolásuk a szerzeteseknek köszönhetően mentette át az ókori műveltséget.
+- Az írástudás sokáig a papság kiváltsága volt; a műveltség nyelve a latin.
+- Gutenberg a XV. század közepén mozgatható fémbetűkkel nyomtatott. A könyv olcsóbb lett, és gyorsabban terjedt a tudás.
+= Iskolák és egyetemek
+? Mely karokból állt a középkori egyetem?
+? Mi volt a hét szabad művészet?
+- Az első iskolák kolostorok és székesegyházak mellett működtek, később városi iskolák is nyíltak.
+- A XII. századtól egyetemek jöttek létre. Emelt szint: a legkorábbiak közé tartozik Bologna, Párizs és Oxford.
+- Az egyetem önkormányzattal bírt, tanítási nyelve a latin volt.
+- Négy kar: a szabad művészetek alapozó kara, utána teológia, jog vagy orvoslás.
+- A hét szabad művészet: nyelvtan, retorika, dialektika, számtan, geometria, csillagászat, zene.
+= A skolasztika
+? Mit akart bizonyítani a skolasztika?
+? Mi volt Aquinói Szent Tamás megoldása?
+- Emelt szint: a skolasztika középkori keresztény filozófia, amely a hittételeket ésszel, logikával kívánta alátámasztani.
+- Arisztotelész műveire épült, amelyeket arab közvetítéssel ismertek meg újra.
+- Aquinói Szent Tamás szerint a hit és az ész nem mond ellent egymásnak: a tudomány a természetet, a teológia a természetfölöttit vizsgálja.
+S A középkorban az egyház az élet minden területét áthatotta: meghatározta az ünnepeket, a családi eseményeket és a műveltséget. A szerzetesrendek, elsőként a Szent Benedek alapította bencések, kódexmásolással és gazdálkodással terjesztették a kultúrát, a XIII. századtól a ferencesek a városi szegények között működtek. A XII. századtól egyetemek nyíltak. A hit és az ész összhangját a skolasztika, legfőképpen Aquinói Szent Tamás fogalmazta meg.
+
+# 1201
+= A román stílus
+? Mikor terjedt el a román stílus?
+? Miről ismered fel a román templomot?
+- A román stílus a XI–XIII. században virágzott Nyugat- és Közép-Európában. Neve a római építészet hatására utal.
+- Vastag, erődszerű falak; kisméretű, félköríves, gyakran páros (iker-) ablakok.
+- Félköríves dongaboltozat és keresztboltozat, zömök oszlopok.
+- Bélletes kapuzat: befelé szűkülő, faragott bejárat.
+- Alaprajza a bazilikát követi: magas főhajó, kétoldalt alacsonyabb mellékhajók, gyakran két toronnyal.
+- Belseje félhomályos. Magyar példa: a jáki templom.
+= A gótikus stílus
+? Hogyan tudtak a gótikában nagy ablakokat nyitni?
+? Mi a célja az égbe törő formáknak?
+- A gótikus stílus a XII. század közepétől Franciaországból terjedt el, és a XV. századig uralkodott.
+- Csúcsíves boltozat és ablakok, magas, karcsú tornyok: az ég, Isten felé irányítják a tekintetet.
+- A terhet pillérek, kívülről támpillérek és támívek hordják, ezért a falat hatalmas ablakok törhetik át.
+- Színes ólomüveg ablakok és a homlokzaton kerek rózsaablak.
+- Példák: a párizsi Notre-Dame, a kölni dóm.
+= Összehasonlítás
+? Állítsd párba a két stílus jellemzőit!
+- Ív: románban félkör, gótikában csúcsív.
+- Fal: románban vastag és zárt, gótikában áttört, pillérekkel.
+- Hatás: a román tömör és biztonságot sugárzó, a gótikus könnyed és magasba törő.
+- Fény: a román félhomályos, a gótikus színes fénnyel telt.
+= Magyarországi emlékek
+? Hol látható nálunk román és gótikus épület?
+- Román: Ják, Lébény, Bélapátfalva, a pécsi székesegyház altemploma.
+- Gótikus: a budavári Nagyboldogasszony- (Mátyás-) templom, a kassai dóm, a nyírbátori református templom.
+- A stílusokat szerzetesrendek és külföldi mesterek hozták az országba.
+= Társadalmi háttér
+? Miért épültek nagy katedrálisok a városokban?
+- A román templomok többségét kolostorok és nemesi családok építtették, veszély esetén menedéket is adtak.
+- A gótikus katedrális a gazdag város büszkesége volt; sokszor több nemzedék építette.
+- A szobrok és az ablakképek az írástudatlan híveknek a Biblia történeteit mutatták meg.
+S A román stílust a vastag falak, a félköríves boltozat és a kis ablakok jellemzik, a gótikust a csúcsív, a támpillérek, a színes ólomüveg ablakok és a magasba törő formák. A román a XI–XIII. században, a gótika a XII. század közepétől a XV. századig virágzott. Magyarországi példa a jáki templom, illetve a kassai dóm és a nyírbátori templom.
+
+# 1202
+= A lovag
+? Ki volt a lovag, és mikor élte fénykorát a lovagság?
+? Miért szorult háttérbe a XIV–XV. században?
+- A lovag páncélos, lovas harcos, általában nemes, aki hűbérurának tartozott szolgálattal.
+- A lovagi harcmodor a VIII. században alakult ki, fénykora a XI–XIII. század.
+- A felszerelés (ló, páncél, fegyver) nagyon drága volt, ezért birtok kellett hozzá.
+- A tűzfegyverek és a zsoldosseregek a XIV–XV. században kiszorították.
+= A lovaggá válás
+? Milyen szakaszai voltak a lovagi nevelésnek?
+- Apród: a nemesi gyermek egy nagyúr udvarában tanult illemet, lovaglást, fegyverforgatást.
+- Fegyverhordozó: urát a csatába is elkísérte.
+- Lovaggá ütés: ünnepélyes szertartás, ahol a jelölt megkapta fegyvereit és esküt tett.
+- Békében vadászatok és lovagi tornák szolgáltak gyakorlásul.
+= Lovagi eszmények
+? Sorold fel a lovagi erényeket!
+? Mennyire érvényesültek a valóságban?
+- Erények: hűség, bátorság, erő, ügyesség, vallásosság.
+- Az egyház hatására eszmény lett a gyengék, özvegyek, árvák védelme és a nők tisztelete.
+- A valóságban gyakori volt a fosztogatás és a hatalmaskodás.
+= Lovagi kultúra
+? Milyen műfajai voltak a lovagi irodalomnak?
+- A lovagi udvarok költői a trubadúrok (francia) és a Minnesängerek (német).
+- Témáik: hősi tettek és az eszményített hölgy iránti szerelem.
+- Nemzeti nyelvű művek: Roland-ének, Nibelung-ének, Trisztán és Izolda.
+- A magyar hagyományban I. (Szent) László a lovagkirály mintaképe.
+= A keresztes hadjáratok
+? Milyen okai voltak a keresztes hadjáratoknak?
+? Milyen eredménnyel és hatással jártak?
+- II. Orbán pápa 1095-ben hirdette meg az elsőt a Szentföld visszafoglalására.
+- A keresztes hadjáratok okai: vallásos buzgalom, a birtok nélküli lovagok földszerzési vágya, a kereskedővárosok érdeke, a pápai tekintély növelése.
+- 1099-ben elfoglalták Jeruzsálemet, és keresztes államokat alapítottak. Az utolsó vár, Akkon 1291-ben elesett.
+- Lovagrendek jöttek létre: templomosok, johanniták, német lovagrend.
+- Hatásuk: élénkült a levantei kereskedelem, Európa megismerte a keleti kultúrát, de romlott a keresztény–muszlim és a nyugati–bizánci viszony.
+S A lovag nehézfegyverzetű, birtokos harcos volt, akit gyermekkorától neveltek feladatára. Eszményei a hűség, a bátorság, a vallásosság és a gyengék védelme voltak, ezeket jelenítette meg a lovagi költészet. A lovagság legnagyobb vállalkozásai a Szentföldért vívott keresztes hadjáratok voltak 1095 és 1291 között. Ezek tartós hódítást nem hoztak, de élénkítették a kereskedelmet és a kulturális kapcsolatokat. A tűzfegyverek megjelenésével a lovagság katonai szerepe megszűnt.
+
+# 1250
+= A reneszánsz kialakulása
+? Miért éppen Itáliában született meg a reneszánsz?
+? Mit jelent a szó?
+- A reneszánsz jelentése újjászületés: az ókori kultúra újrafelfedezése.
+- Itáliában, a XIV. században indult, leginkább Firenzében és Rómában.
+- Okai: gazdag kereskedővárosok, sok ókori emlék, a Bizáncból érkező görög tudósok és kéziratok.
+- A művészeket gazdag pártfogók, mecénások támogatták. Emelt szint: ilyenek voltak a firenzei Mediciek.
+= A humanizmus
+? Miben tért el a humanizmus a középkori gondolkodástól?
+? Mi a polihisztor?
+- A humanizmus a reneszánsz emberközpontú világszemlélete.
+- A középkor a túlvilágra figyelt; a humanizmus az evilági életet, a szépséget és az egyéni teljesítményt értékelte.
+- Vallásosak maradtak, de bíráló szellemmel olvasták az ókori és keresztény szövegeket.
+- Eszményképük a sokoldalúan művelt ember, a polihisztor.
+- A tudományban nőtt a megfigyelés és a kísérlet szerepe.
+= Építészet
+? Miről ismered fel a reneszánsz épületet?
+- Ókori elemek: oszlopok, timpanon, félkörív, kupola.
+- Jellemző az arányosság, a vízszintes tagolás és az árkádos udvar, a loggia.
+- Példa: a firenzei dóm kupolája, a római Szent Péter-bazilika.
+= Szobrászat és festészet
+? Melyek a nagy mesterek főművei?
+? Milyen újításokkal tették élethűvé a képeket?
+- A festők a perspektívával (távlattal), pontos anatómiával és tájháttérrel keltették a valóság érzetét.
+- Leonardo da Vinci: Mona Lisa, Az utolsó vacsora; mérnök, feltaláló és anatómus is volt.
+- Emelt szint: Michelangelo: Dávid-szobor, a Sixtus-kápolna freskói.
+- Raffaello: Az athéni iskola; Botticelli: Vénusz születése.
+- A vallásos témák mellett ókori mítoszok, portrék is megjelentek.
+= Terjedés és hatás
+? Mi segítette a humanizmus terjedését?
+? Hogyan jelent meg a reneszánsz Magyarországon?
+- Gutenberg könyvnyomtatása révén az új eszmék gyorsan elterjedtek Európában.
+- Magyarországon Mátyás király udvarában, az Alpokon túl az elsők között jelent meg: budai és visegrádi palota, Corvina könyvtár.
+- A humanista szövegkritika előkészítette a reformációt, a megfigyelés igénye a modern tudományt.
+S A reneszánsz a XIV. századi Itália gazdag városaiban született, az ókori kultúra újrafelfedezéséből. Eszmei alapja, a humanizmus az embert és az evilági életet állította középpontba. Legnagyobb művészei Leonardo da Vinci, Michelangelo, Raffaello és Botticelli, akik perspektívával és anatómiai pontossággal ábrázoltak. A művészeket mecénások, például a Mediciek támogatták. Az új szemlélet a könyvnyomtatással egész Európában elterjedt, Magyarországon Mátyás udvarában virágzott.
+
+# 1300
+= A birodalom felépítése
+? Miért volt korlátlan a szultán hatalma?
+? Hogyan irányították a tartományokat?
+- A birodalom élén a szultán állt. Emelt szint: hatalma despotizmus, vagyis korlátlan egyeduralom.
+- A föld elvben a szultáné volt, ezért nem alakult ki független nemesség.
+- A tartomány (vilajet) élén a beglerbég, más néven pasa állt.
+- A szultán gyakran rabszolga származású embereket emelt fel, akik teljesen tőle függtek.
+- Az igazságszolgáltatás a Koránra épült, bírája a kádi.
+= A szpáhik
+? Miből élt a szpáhi, és mivel tartozott?
+? Miben tér el a szpáhibirtok a nyugati hűbérbirtoktól?
+- A szpáhi lovas katona, aki szolgálati birtok (tímár) jövedelméből szerelte fel magát és kíséretét.
+- A birtok nem volt örökölhető magántulajdon; a szultán bármikor visszavehette.
+- Minél eredményesebben harcolt, annál nagyobb birtokot kaphatott, ezért érdekelt volt a hódításban.
+= A janicsárok
+? Kikből képezték a janicsárokat?
+? Miért voltak a hadsereg legerősebb alakulatai?
+- A janicsár a szultán zsoldos, állandó gyalogosa, a hadsereg elitje.
+- Nagyrészt a keresztény alattvalóktól elvett, muszlimnak nevelt fiúkból képezték őket (gyermekadó, devsirme).
+- Kaszárnyában éltek, kemény kiképzést kaptak, korán lőfegyvert is használtak.
+- Számuk a XV. század végén kb. 10 ezer fő volt.
+= Egyéb csapatok
+? Mi volt a portyázó könnyűlovasság szerepe?
+- Az akindzsik portyázó könnyűlovasok voltak: zsákmányoltak, rabokat ejtettek, félelmet keltettek.
+- A tüzérség a várostromok döntő fegyverneme volt, például Konstantinápolynál.
+- A hadiflotta a Földközi-tenger keleti medencéjét ellenőrizte.
+= Erősségek és gyengeségek
+? Miért függött a birodalom a folyamatos hódítástól?
+- Erőssége: állandó, fegyelmezett, nagy létszámú sereg, fejlett adóösszeírás, központi irányítás.
+- A zsákmány és az új földek tartották el a hadsereget, ezért a rendszer csak hódítások közepette működött jól.
+- A sereg tavasszal indult és őszre visszatért, ami határt szabott a hadjáratok távolságának.
+S Az Oszmán Birodalom élén korlátlan hatalmú szultán állt, az állam a hadsereg fenntartására szerveződött. A lovas szpáhik szolgálati birtokból éltek, a janicsárok zsoldos gyalogosok voltak, sokukat keresztény gyermekekből nevelték. A könnyűlovas akindzsik portyáztak, a tüzérség várakat rombolt. A rendszer erejét a központosítás és a fegyelem adta, gyengéje, hogy folyamatos hódításra volt szüksége.
+
+# 1301
+= Az Oszmán Birodalom kialakulása
+? Hol alapítottak államot az oszmán törökök?
+? Miért tudtak gyorsan terjeszkedni?
+- Az iszlám vallású török törzsek a XIII. század végén, Oszmán vezetésével Kis-Ázsiában alapítottak államot.
+- A terjeszkedést Bizánc gyengesége és a balkáni államok megosztottsága segítette.
+- 1354-ben Gallipolinál átkeltek Európába; új fővárosuk Drinápoly lett.
+= A Balkán meghódítása
+? Mi volt Rigómező és Nikápoly következménye?
+- Emelt szint: 1389-ben I. Murád szultán Rigómezőnél legyőzte a szerbeket. Az oszmánok elérték Magyarország határát.
+- 1396-ban Luxemburgi Zsigmond keresztes serege Nikápolynál súlyos vereséget szenvedett.
+- 1402-ben Timur Lenk Ankaránál legyőzte a törököket, ez évtizedekre megállította a hódítást.
+- Zsigmond kiépítette a déli végvárrendszert, amelynek kulcsa Nándorfehérvár volt.
+= Konstantinápoly eleste és Nándorfehérvár
+? Miért volt jelentős 1453?
+? Ki védte meg Nándorfehérvárt?
+- 1453-ban II. Mehmed (Mohamed) szultán elfoglalta Konstantinápolyt. Megszűnt a Bizánci Birodalom, a város új neve Isztambul, az Oszmán Birodalom fővárosa lett.
+- Hunyadi János az 1443–1444-es hosszú hadjáratban győzelmeket aratott, de 1444-ben Várnánál vereséget szenvedett.
+- 1456-ban Hunyadi János, Szilágyi Mihály és Kapisztrán János megvédte Nándorfehérvárt. A győzelem évtizedekre megállította a török előrenyomulást.
+= A keleti hódítások
+? Hogyan lett a szultán az iszlám világ vezetője?
+- I. Szelim (1512–1520) meghódította Szíriát, Egyiptomot és a szent városokat, Mekkát és Medinát.
+- A szultán felvette a kalifa címet, így az iszlám világ vallási vezetője is lett.
+- Az új tartományok adója megteremtette az európai támadás anyagi alapját.
+= I. Szulejmán hadjáratai
+? Melyek voltak a magyarországi hódítás állomásai?
+- I. Szulejmán (1520–1566) alatt volt a birodalom a legerősebb.
+- 1521: Nándorfehérvár elesik. 1526: a mohácsi csatában meghal II. Lajos magyar király.
+- 1529: Bécs sikertelen ostroma. 1541: Buda elfoglalása, Magyarország három részre szakad.
+- 1566: Szigetvár ostroma, ahol Szulejmán meghalt. 1568: a drinápolyi béke lezárja a háborút.
+- A XVI. század végétől a terjeszkedés megtorpant, és lassú hanyatlás kezdődött.
+S Az Oszmán Birodalom a XIII. század végén, Kis-Ázsiában jött létre, és 1354-től a Balkánon terjeszkedett. Főbb állomásai: Rigómező (1389), Nikápoly (1396), Konstantinápoly elfoglalása (1453), Mohács (1526) és Buda elfoglalása (1541). Hunyadi János 1456-os nándorfehérvári győzelme évtizedekre megállította az előrenyomulást. A birodalom I. Szulejmán idején volt a legerősebb, a hódítást 1568-ban a drinápolyi béke zárta le.
