@@ -1,11 +1,11 @@
 # A képes lexikon csomag kepjegyzek.json-jából karcsú, ID-alapú manifest a futó apphoz.
 # Használat: python3 tools/lexikon_kepek/build_manifest.py <a legfrissebb csomag mappája>
-# A fájlok helye: public/assets/lexikon/ (01–02), public/assets/lexikon/03/ (03 – elsőbbséget élvez, a régit nem írja felül).
+# A fájlok helye: public/assets/lexikon/ (01–02), public/assets/lexikon/03/ és 04/ (az újabb elsőbbséget élvez, a régit nem írja felül).
 # A kép csak akkor "kész", ha a fájl valóban létezik.
 import json, os, sys, hashlib
 src = sys.argv[1]
 ROOT = 'public/assets/lexikon'
-LAYERS = ['03', '']            # elsőbbségi sorrend
+LAYERS = ['04', '03', '']      # elsőbbségi sorrend
 recs = json.load(open(os.path.join(src, 'kepjegyzek.json')))['records']
 ST = {'individualis_illusztracio': 'k', 'azonos_tetel_kepujrahasznalat': 'r', 'egyedi_kep_hianyzik': 'm'}
 T = {'generated_illustration': 'g', 'gis_reference_map': 'gis', 'timeline_graphic': 'tl', 'educational_diagram': 'd'}
@@ -19,12 +19,16 @@ def resolve(path):
     if path.startswith('abra_eredeti/'):
         # megőrzött ábra: ha bájtra azonos a 01–02 fájllal, azt használjuk (nem tároljuk kétszer)
         p = os.path.join(src, path)
+        # a 04-es csomag már csak hivatkozik a megőrzött ábrára (nincs benne a fájl): a 01–02 réteg példánya az
+        if not os.path.exists(p): return f[:-5] if os.path.exists(os.path.join(ROOT, f)) else None
         if os.path.exists(os.path.join(ROOT, f)) and md5(p) == md5(os.path.join(ROOT, f)): return f[:-5]
         return None
     for L in LAYERS:
         if os.path.exists(os.path.join(ROOT, L, f)): return (L + '/' if L else '') + f[:-5]
     return None
 
+# szakmai pontosítás a képaláíráshoz (a keringési ábrákon a nap-éj egyenlőség gömbjei félrevezető megvilágításúak)
+PONTOSITAS = {f'f{n}': 'Figyelem: a márciusi és a szeptemberi gömb árnyékolása pontatlan. Nap-éj egyenlőségkor az északi és a déli félgömb egyformán kap fényt, a megvilágítás határa a két sarkon megy át.' for n in (106, *range(120, 129))}
 out, missing = {}, []
 for r in recs:
     e = {'s': ST[r['status']], 'v': r['visualType']}
@@ -38,6 +42,8 @@ for r in recs:
     if r.get('mapScope'): e['ms'] = r['mapScope']
     if r.get('mapKind'): e['mk'] = r['mapKind']
     if r.get('graphicNote') and 'i' in e: e['gn'] = r['graphicNote']
+    px = PONTOSITAS.get(r['sourceId']) or PONTOSITAS.get(r.get('reusedSourceId'))
+    if px and 'i' in e: e['px'] = px
     if r['mode'] != 'tanulas': e['m'] = r['mode']
     if r.get('mapRequired'): e['q'] = 1
     mr = r.get('mapReference')

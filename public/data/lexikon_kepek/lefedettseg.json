@@ -2,23 +2,21 @@
   "sourceRecords": 4037,
   "history": 1705,
   "geography": 2332,
-  "batch03MapRedesigns": 175,
-  "batch03NewOrRedesignedIllustrations": 79,
-  "batch03NewRecords": 64,
-  "batch03ReplacedRecords": 190,
-  "batch03TotalPrimaryFiles": 254,
-  "batch03SupplementaryExamples": 1,
-  "batch03PreservedEducationalDiagrams": 3,
-  "uniqueImages": 754,
+  "batch04NewVisuals": 84,
+  "batch04NewMaps": 197,
+  "batch04NewDiagrams": 42,
+  "batch04NewPrimaryFiles": 323,
+  "batch04AdditionalLinkedRecords": 66,
+  "uniqueImages": 1077,
   "uniqueByFormat": {
-    "generated_illustration": 330,
+    "generated_illustration": 414,
     "timeline_graphic": 168,
-    "gis_reference_map": 215,
-    "educational_diagram": 41
+    "gis_reference_map": 412,
+    "educational_diagram": 83
   },
-  "linkedDuplicateRecords": 58,
-  "withSpecificImage": 812,
-  "pending": 3225,
+  "linkedDuplicateRecords": 124,
+  "withSpecificImage": 1201,
+  "pending": 2836,
   "bySubject": {
     "tortenelem": {
       "egyedi_kep_hianyzik": 1247,
@@ -26,10 +24,10 @@
       "azonos_tetel_kepujrahasznalat": 47
     },
     "foldrajz": {
-      "egyedi_kep_hianyzik": 1978,
-      "individualis_illusztracio": 343,
-      "azonos_tetel_kepujrahasznalat": 11
+      "egyedi_kep_hianyzik": 1589,
+      "individualis_illusztracio": 666,
+      "azonos_tetel_kepujrahasznalat": 77
     }
   },
-  "note": "A 03 bővítés elsődlegesen vizuális minőségjavítás. A térképek forrásolt határadatok 3D grafikai kiemeléssel, nem DEM alapú domborzat. A látványillusztrációk generáltak; a megőrzött oktatási sémák külön képek."
+  "note": "A 04. csomag kizárólag új képeket és azonos tartalmú alapfokú lexikai tételek képkapcsolatait adja hozzá. Generált képek, saját oktatási sémák, forrásolt településpont-térképek. Tanári ellenőrzés szükséges."
 }

@@ -8,3 +8,9 @@
 - Naprendszer és bolygók: https://science.nasa.gov/solar-system/planets/
 - Földszerkezeti és vulkáni ismeretek: https://pubs.usgs.gov/gip/70043848/lesson-1.pdf
 - Az idővonalak és oktatási ábrák saját, szemléltető grafikai alkotások; nem átvett illusztrációk. A konkrét tételek forrásjelölése a képkatalógusban található.
+
+## 04-es csomag (földrajz, 2026. december)
+
+- 84 generált látványillusztráció (nem helyszíni fotó), 42 saját sematikus ábra, 197 településtérkép; további 66 alapfokú tétel azonos tartalmú kép újrahasználatával.
+- Településtérképek: közelítő települési pontok, nem településhatárok; háttér: Natural Earth 1:10m Admin 0/1 v4.1.0 (2019). A koordináták tételes forrása: terkep04.json.
+- Keringés és évszakok: https://science.nasa.gov/resource/seeing-equinoxes-and-solstices-from-space/
