@@ -1,0 +1,427 @@
+@ ecf3e58d-ab96-4112-a15b-ef89eda21471
+# 1005
+= Napi időszámítás és helyi idő
+? Melyik csillagászati mozgáson alapul a napi időszámítás?
+? Hány fokot fordul el a Föld egy óra alatt, és mennyi időeltérés jut egy hosszúsági fokra?
+? Miért több az idő tőlünk keletre?
+- A napi időszámítás alapja a Föld tengely körüli forgása.
+- A nap a Nap két egymást követő delelése között eltelt idő. A Nap akkor delel, amikor a legmagasabban látszik az égen: ekkor van helyi idő szerint déli 12 óra.
+- A helyi idő a Nap delelése alapján meghatározott idő; az ugyanazon a hosszúsági körön fekvő helyeken azonos.
+- A Föld 24 óra alatt 360°-ot fordul, tehát 1 óra alatt 15°-ot. Egy hosszúsági fok 4 perc időeltérést jelent.
+- A Föld nyugatról kelet felé forog, ezért a keletebbi helyeken előbb delel a Nap. 15°-kal keletre egy órával több, 15°-kal nyugatra egy órával kevesebb a helyi idő.
+= Zónaidő és időzónák
+? Miért volt szükség a zónaidő bevezetésére?
+? Hány időzóna van, és milyen széles egy zóna?
+? Hol egyezik meg a zónaidő a helyi idővel?
+- A Földön a nap 24 órájának megfelelően 24 időzónát jelöltek ki. Egy időzóna elvileg 15° széles.
+- Az időzónán belül egységes zónaidőt használnak, óráink ezt mutatják.
+- Az első zóna a greenwichi kezdő hosszúsági körtől keletre és nyugatra 7,5°-ig terjed. Ideje a világidő (GMT).
+- A zónahatárt kelet felé átlépve egy órával előre, nyugat felé egy órával vissza kell állítani az órát.
+- A zónaidő csak a zóna középvonalán egyezik meg a helyi idővel; a zóna szélein az eltérés fél óra.
+- Az időzónák határai sok helyen az országhatárokhoz igazodnak, és a kormányok rendelettel is megváltoztathatják a zónaidőt.
+- Magyarország a közép-európai zónában fekszik, ahol a zónaidő a keleti hosszúság 15°-ának helyi ideje, vagyis a világidőnél egy órával több.
+= Időszámítási feladatok lépései
+? Hogyan számítod ki a helyi idők különbségét?
+? Mikor kell hozzáadni, és mikor kell kivonni az időt?
+- 1. lépés: állapítsd meg a két hely hosszúsági különbségét. Azonos félgömbön kivonod, eltérő (keleti és nyugati) félgömbön összeadod a fokokat.
+- 2. lépés: szorozd meg a fokok számát 4 perccel. Példa: 30° különbség 120 perc, azaz 2 óra.
+- 3. lépés: ha a keresett hely keletebbre van, add hozzá az időt, ha nyugatabbra, vond ki.
+- Zónaidőnél az időzónatérképről olvasd le a zónák közötti órakülönbséget. Példa: ha Londonban 14 óra van, Pekingben 22 óra (8 zónával keletebbre, téli időszámításkor).
+- Mindig ellenőrizd, hogy az eredmény nem esik-e át az előző vagy a következő napra.
+= Dátumválasztó vonal és nyári időszámítás
+? Merre fut a dátumválasztó vonal, és mi történik az átlépésekor?
+? Mi a nyári időszámítás lényege és célja?
+- A dátumválasztó vonal nagyjából a 180°-os hosszúsági kör mentén húzódik, de kikerüli az összetartozó területeket, hogy egy országon belül ne legyen két dátum.
+- Keletről nyugatra átlépve egy nappal előre, nyugatról keletre átlépve egy nappal vissza kell állítani a naptárt.
+- A nyári időszámításkor az órákat egy órával előreállítják az időzóna idejéhez képest, energiamegtakarítás céljából.
+- Magyarországon a nyári időszámítás alkalmazása 1980 óta folyamatos.
+- A téli időszámítás (a zónaidő) áll közelebb a Nap járásához.
+= Évi időszámítás és szökőév
+? Mennyi idő alatt kerüli meg a Föld a Napot?
+? Miért van szükség szökőévre?
+? Miben pontosabb a Gergely-naptár a Julius Caesar-féle naptárnál?
+- Az évi időszámítás alapja a Föld Nap körüli keringése, amely 365 nap 5 óra 48 perc 46 másodpercig tart.
+- A naptári év csak egész napokból állhat: 365 napos. A kimaradó idő négy év alatt 23 óra 15 perc 4 másodpercre nő, vagyis majdnem egy napra.
+- Ezért minden néggyel osztható év 366 napos szökőév lett. Ezt a szabályt Julius Caesar vezette be.
+- Mivel a négyévente beiktatott nap kissé több a kelleténél, a naptár lassan eltolódott a csillagászati évhez képest.
+- A ma is használt Gergely-naptárt XIII. Gergely pápa vezette be: 1582. október 4. után október 15. következett.
+- A Gergely-naptárban a százzal osztható évek közül csak a négyszázzal is oszthatók szökőévek. Példa: 2000 szökőév volt, 1900 nem.
+= Földtörténeti idő
+? Hány éves a Föld, és mi alapján tagolják a történetét?
+? Sorold fel időrendben a földtörténeti időket!
+- A Föld 4,6 milliárd éves.
+- A geológusok a kőzetek és az ősmaradványok vizsgálata alapján tagolják a földtörténetet különböző hosszúságú szakaszokra.
+- A legnagyobb időegységek sorrendje: ősidő, előidő, óidő, középidő, újidő. Ezek kisebb egységekre (időszakokra, korokra) bonthatók.
+- Az ősidő és az előidő együtt a Föld történetének messze leghosszabb részét, közel kilenctizedét teszi ki.
+- A szakaszhatárokat jelentős változások jelölik ki, például nagy kihalások vagy új élőlénycsoportok elterjedése.
+S Az időszámítás két csillagászati mozgáson alapul: a napi a Föld tengely körüli forgásán, az évi a Nap körüli keringésén. A Föld óránként 15°-ot fordul, ezért a helyi idő hosszúsági fokonként 4 perccel tér el; a mindennapokban a 24 időzóna egységes zónaidejét használjuk. A dátumválasztó vonal átlépésekor a naptárt is igazítani kell. A keringési idő és a naptári év eltérését a szökőévek egyenlítik ki, a Gergely-naptár pontosabb szabálya szerint. A 4,6 milliárd éves földtörténetet öt időre osztjuk az ősidőtől az újidőig.
+
+# 1051
+= A lemeztektonika elmélete
+? Mit magyaráz meg a lemeztektonika?
+? Miből áll a litoszféra, és min mozognak a kőzetlemezek?
+- A lemeztektonika egységes magyarázatot ad a kőzetlemezek mozgására, a vulkánosságra, a földrengésekre és a hegységképződésre.
+- A Föld szilárd külső burka a kőzetburok (litoszféra), amely a földkéregből és a földköpeny legfelső, szilárd részéből áll.
+- A kőzetburok több, egymáshoz képest elmozduló darabból, kőzetlemezből épül fel.
+- A kőzetlemezek a képlékenyebb asztenoszféra fölött mozognak, évente néhány centimétert.
+- Vannak csak óceáni kőzetburokból álló lemezek (például a Pacifikus-lemez), a legtöbb lemez azonban óceáni és kontinentális részt is tartalmaz.
+- Nagy lemezek: Eurázsiai-, Afrikai-, Észak-amerikai-, Dél-amerikai-, Pacifikus-, Ausztrál–indiai- és Antarktiszi-lemez. Kisebb például a Nazca- és a Fülöp-lemez.
+= A lemezmozgás oka
+? Mi tartja mozgásban a kőzetlemezeket?
+? Mely szakaszokra bontható a köpeny áramlása?
+- A lemezmozgások végső oka a Föld belső hője: a mélyebb és a felszínközeli részek hőmérséklete eltér.
+- A földköpeny anyaga szilárd, de nagyon lassan áramlik, és így egyenlíti ki a hőkülönbséget.
+- A köpeny hőkiegyenlítő áramlásának szakaszai: felszálló ág, vízszintes ág, leszálló ág.
+- A felszálló ág fölött óceánközépi hátság alakul ki, itt távolodnak a lemezek. A leszálló ágnál mélytengeri árok van, itt az egyik lemez alábukik.
+= Távolodó lemezszegélyek
+? Mi történik az óceánközépi hátságok tengelyében?
+? Miért a hátságnál a legfiatalabb az óceáni kőzetburok?
+? Hol születik ma új óceán?
+- Távolodó lemezmozgáskor két kőzetlemez eltávolodik egymástól; ezek a gyarapodó lemezszegélyek.
+- Az óceánközépi hátság tengelyében elvékonyodik a kéreg, csökken a nyomás, ezért a felemelkedő köpenyanyag egy része megolvad: magma keletkezik.
+- A hasadékokon felnyomuló kőzetolvadék lehűl, és hozzáforr a hátság pereméhez. Így születik az új óceáni kéreg.
+- Az óceáni kőzetburok a hátságnál a legfiatalabb, attól távolodva egyre idősebb.
+- Példa: az Atlanti-óceán közepén húzódó hátság, ahol az óceán medencéje ma is szélesedik.
+- A Vörös-tenger alatt új óceán születik. Folytatása az Afrikai-árokrendszer, amely mentén Afrika néhány tízmillió év múlva kettéhasadhat.
+= Közeledő lemezszegélyek
+? Melyik lemez bukik alá, és miért?
+? Mi az alábukási zóna, és milyen forma jelzi a felszínen?
+? Mi lesz az alábukó lemez sorsa?
+- Közeledő lemezmozgáskor két kőzetlemez egymás felé halad; alábukás esetén ezek a fölemésztődő lemezszegélyek.
+- A nagyobb sűrűségű, vékonyabb óceáni lemez a kontinentális vagy egy másik óceáni lemez alá bukik.
+- Az alábukás helyét mélytengeri árok jelzi: keskeny, mély, meredek falú képződmény, amelyben tengeri és szárazföldi üledék is felhalmozódik.
+- Az alábukó lemez anyaga a növekvő hőmérsékletű mélységben kisebb részben megolvad, nagyobb része szilárdan süllyed tovább a köpenyben.
+- Az alábukás mentén gyakoriak a földrengések, és vulkánok sorakoznak. Óceáni lemezek találkozásánál vulkáni szigetív alakulhat ki.
+- Két kontinentális lemezrész ütközésekor gyűrthegység emelkedik ki. Példa: a Himalája.
+= Elcsúszó lemezszegélyek
+? Hogyan mozognak egymáshoz képest az elcsúszó lemezek?
+? Melyik a legismertebb példája?
+- Elcsúszó lemezmozgáskor a kőzetlemezek vízszintesen, egymás mellett mozdulnak el.
+- A lemezhatárt ilyenkor törésvonal jelöli, kőzetburok nem keletkezik és nem semmisül meg.
+- A legismertebb példa a kaliforniai Szent András-törésvonal a Pacifikus- és az Észak-amerikai-lemez határán.
+- Az egymásnak feszülő lemezek hirtelen elmozdulása erős földrengést okoz, vulkánosság viszont nem jellemző.
+= Összehasonlítás
+? Melyik mozgástípushoz melyik felszínforma tartozik?
+? Hogyan marad nagyjából állandó a Föld felszíne, ha folyton új kéreg születik?
+- Távolodás: óceánközépi hátság, hasadékvölgy, új kéreg képződése, bazaltos vulkánosság.
+- Közeledés: mélytengeri árok, vulkáni szigetív vagy gyűrthegység, földrengések.
+- Elcsúszás: törésvonal, földrengések, vulkánosság nélkül.
+- A hátságoknál születő új kőzetburok mennyiségét az alábukási zónákban eltűnő kőzetburok egyenlíti ki.
+S A lemeztektonika szerint a kőzetburok egymáshoz képest mozgó kőzetlemezekből áll, amelyeket a Föld belső hője és a köpeny áramlása tart mozgásban. A lemezek távolodhatnak, közeledhetnek és elcsúszhatnak egymás mellett. Az óceánközépi hátságoknál új óceáni kéreg születik, a mélytengeri árkoknál az óceáni lemez alábukik és a köpenybe süllyed. A lemezszegélyekhez kötődik a legtöbb földrengés, vulkán és a hegységképződés. Példák: Vörös-tenger (távolodás), Himalája (ütközés), Szent András-törésvonal (elcsúszás).
+
+# 1102
+= A légnyomás
+? Mi a légnyomás, és mi a mértékegysége?
+? Hogyan és miért változik a légnyomás a magassággal?
+? Milyen kapcsolat van a hőmérséklet és a légnyomás között?
+- A légnyomás a levegő súlyából származó, egységnyi felületre ható nyomóerő.
+- Mértékegysége a hektopaszkál (hPa). A tengerszinten mért átlagos légnyomás 1013 hPa.
+- Felfelé haladva csökken a légnyomás, mert egyre vékonyabb és ritkább légréteg van fölöttünk.
+- A hőmérséklet és a légnyomás fordítottan arányos: a felmelegedő levegő kitágul, felemelkedik, ezért a felszínen csökken a légnyomás.
+- A lehűlő levegő összehúzódik, sűrűbb lesz, leszáll, ezért a felszínen nő a légnyomás.
+- Az azonos légnyomású pontokat a térképen az izobár köti össze.
+= A szél kialakulása
+? Sorold fel a szél kialakulásának lépéseit!
+? Mi alapján nevezzük el a szeleket?
+- Kiváltó oka a felszín eltérő felmelegedése.
+- Logikai lánc: eltérő felmelegedés, hőmérséklet-különbség, légnyomáskülönbség, légáramlás.
+- A levegő a magas nyomású hely felől az alacsony nyomású hely felé áramlik, hogy kiegyenlítse a különbséget.
+- A szél a légáramlásnak a felszínnel párhuzamos ága.
+- Minél nagyobb a légnyomáskülönbség (minél sűrűbbek az izobárok), annál erősebb a szél.
+- A szelet arról az égtájról nevezzük el, ahonnan fúj. Az északi szél északról érkezik.
+= Coriolis-erő és gyakorlati széltörvény
+? Miért nem egyenesen a magas nyomás felől az alacsony felé fúj a szél?
+? Mit mond ki a gyakorlati széltörvény?
+- A Föld forgásából származó eltérítő erő (Coriolis-erő) megváltoztatja a szél irányát.
+- Az eltérítő erő az északi félgömbön jobbra, a déli félgömbön balra téríti el a mozgó levegőt.
+- Emiatt a szél az izobárokkal közel párhuzamosan fúj; a felszín közelében a súrlódás miatt kissé az alacsony nyomás felé tart.
+- Gyakorlati széltörvény: ha az északi félgömbön háttal állunk a szélnek, az alacsony légnyomású terület tőlünk balra esik.
+= Tengerparti szélrendszer
+? Merre fúj a szél nappal és éjszaka a tengerparton, és miért?
+? Mi okozza a szárazföld és a víz eltérő viselkedését?
+- A szárazföld gyorsabban melegszik fel és gyorsabban hűl le, mint a víz, mert a víz fajlagos hőkapacitása nagyobb.
+- Nappal a szárazföld melegebb: fölötte a levegő felemelkedik, alacsony légnyomás alakul ki, ezért a szél a tenger felől fúj.
+- Éjszaka a tenger melegebb: fölötte van az alacsony légnyomás, ezért a szél a szárazföld felől fúj a tenger felé.
+- A nappali tengeri szél hűvösebb, párásabb levegőt hoz a partra, így mérsékli a hőséget.
+- A parti szél kisebb méretben nagy tavaknál is kialakul, például a Balatonnál.
+= Hegy-völgyi szélrendszer
+? Mikor fúj völgyi, és mikor hegyi szél?
+? Hol és mikor jellemző ez a szélrendszer?
+- A hegy-völgyi szél oka, hogy a lejtők és a völgyek levegője eltérően melegszik fel és hűl le.
+- Nappal a napsütötte lejtők levegője melegszik fel jobban és felszáll: a völgyből felfelé fúj a völgyi szél.
+- Éjszaka a lejtőkön lehűlő, nehezebb levegő lefelé áramlik a völgybe: ez a hegyi szél.
+- A forró övezetben szabályszerű jelenség, a mérsékelt övezetben főleg nyáron, derült időben alakul ki.
+- Nevezetes helyi szelek: főn (meleg, száraz bukószél), bóra és misztrál (hideg, erős), nemere (hideg, Erdély), sirokkó (meleg, Észak-Afrika felől).
+= Veszélyes szelek
+? Mi a különbség az átlagos szélsebesség és a széllökés között?
+? Milyen károkat okozhat a viharos szél?
+- A légáramlás a felszíni súrlódás és a helyi hőmérsékleti különbségek miatt lökésszerű.
+- A széllökés általában 20–40%-kal erősebb, mint az átlagos szélsebesség.
+- Viharos szél zivatarban és hidegfront átvonulásakor is keletkezhet.
+- A viharos szél ágakat tör le, fákat dönthet ki, megrongálhatja a háztetőket és az épületeket.
+- Viharban húzódj zárt épületbe; ne állj fa, oszlop vagy instabil építmény közelébe.
+S A légnyomás a levegő súlyából ered, felfelé haladva csökken, és a felmelegedő levegő alatt is kisebb lesz. A felszín eltérő felmelegedése légnyomáskülönbséget okoz, ezt egyenlíti ki a magas nyomás felől az alacsony felé áramló levegő, a szél. Irányát a Föld forgásából eredő Coriolis-erő módosítja, ezért közel párhuzamos az izobárokkal. A tengerparti és a hegy-völgyi szélrendszerben a szél iránya naponta kétszer megfordul. A lökésekkel járó viharos szél komoly károkat okozhat.
+
+# 1106
+= Az időjárási front fogalma
+? Mi az időjárási front?
+? Hol alakulnak ki a frontok a mérsékelt övezetben?
+- Az időjárási front az eltérő hőmérsékletű légtömegek határfelülete.
+- A mérsékelt övezeti ciklonban hidegfront és melegfront választja el a hideg és a meleg légtömegeket.
+- A melegfront és a mögötte érkező hidegfront közötti terület a melegszektor.
+- A közös vonás: a könnyebb meleg levegő mindkét frontnál felemelkedik, lehűl, a vízgőz kicsapódik, és felhő- és csapadékképződés indul meg.
+- A két front abban különbözik, hogy melyik légtömeg a támadó, és milyen gyors a feláramlás.
+= Hidegfront
+? Melyik légtömeg mozog gyorsabban, és mit tesz a meleg levegővel?
+? Miért rövid, de heves a hidegfront csapadéka?
+? Hogyan változik az idő az átvonulása után?
+- A hidegfront akkor alakul ki, amikor a gyors mozgású, nehezebb hideg levegő a meleg levegő alá nyomul, és felemeli.
+- A feláramlás gyors, ezért gomolyos szerkezetű felhők és zivatarfelhő képződik.
+- Csapadéka intenzív zápor, zivatar. Csapadékzónája keskeny, 30–50 km, ezért a csapadék rövid ideig tart.
+- A hőmérséklet gyorsan csökken, a légnyomás a front előtt rövid ideig csökken, majd meredeken nő.
+- A szél viharossá válhat, iránya nyugatira, északnyugatira fordul.
+- A front mögött a látási viszonyok nagyon jók, elszórtan még lehet zápor.
+= Melegfront
+? Miért lassú a feláramlás a melegfrontnál?
+? Milyen felhő és csapadék jellemzi?
+- A melegfront akkor alakul ki, amikor a meleg légtömeg utoléri a hideget, és lassan felsiklik rá.
+- A lassú felsiklás réteges felhőket hoz létre.
+- Felhősorrend a front közeledtével: pehelyfelhő, fátyolfelhő, majd réteges esőfelhő.
+- Csapadéka csendes, tartós, kiadós eső. Csapadékzónája széles, kb. 300 km.
+- A hőmérséklet folyamatosan nő, a légnyomás a front előtt folyamatosan csökken.
+- A front előtt keleti, délkeleti szél fúj, mögötte délnyugatira fordul; a látási viszonyok romlanak.
+= A két front összehasonlítása
+? Miben tér el a két front feláramlása, felhőzete és csapadéka?
+? Hogyan következtethetsz a felhőkből a várható időre?
+- Támadó légtömeg: hidegfrontnál a hideg, melegfrontnál a meleg levegő.
+- Feláramlás: hidegfrontnál gyors, melegfrontnál lassú felsiklás.
+- Csapadékzóna: hidegfrontnál 30–50 km, melegfrontnál kb. 300 km.
+- Csapadék: hidegfrontnál rövid, heves zápor; melegfrontnál tartós, csendes eső.
+- Előrejelzés: a fátyolfelhő sűrűsödése és a lassan csökkenő légnyomás melegfrontot, a tornyosuló gomolyfelhő és a hirtelen feltámadó szél hidegfrontot jelez.
+= Az időjárási térkép jelei
+? Mit jelöl az A és az M betű?
+? Hogyan különbözteted meg a frontokat a térképen?
+? Mi az okklúziós front?
+- A piros A betű az alacsony légnyomású központot, a ciklont, a kék M betű a magas légnyomású központot, az anticiklont jelöli.
+- A hidegfront jele vastag kék vonal háromszögekkel, a melegfronté vastag piros vonal félkörökkel. A jelek a haladás irányába mutatnak.
+- Okklúziós front akkor alakul ki, amikor a hidegfront utoléri a melegfrontot. Jele lila vonal, háromszögekkel és félkörökkel.
+- A meteorológiai állomások jelei: a kör a felhőborítottságot, a vonal iránya a szélirányt, a vonalon lévő kis vonalak száma a szélsebességet, a szám a hőmérsékletet mutatja.
+= A frontok élettani hatásai
+? Hogyan hat a szervezetre a melegfront és a hidegfront?
+? Kik a legérzékenyebbek?
+- Melegfront idején gyakoribb a fáradékonyság, az álmosság, az enyhe migrén és az alvászavar, romlik a koncentráció.
+- A hidegfront fejfájással, vérnyomás-emelkedéssel, nyugtalansággal és alvászavarral járhat.
+- A légnyomás gyors változására különösen érzékenyek a szív- és keringési betegségben szenvedők.
+S A front eltérő hőmérsékletű légtömegek határa, a mérsékelt övezeti ciklonok része. Hidegfrontnál a hideg levegő gyorsan megemeli a meleget: gomolyos felhők, rövid, heves zápor, viharos szél és lehűlés követi. Melegfrontnál a meleg levegő lassan felsiklik a hidegre: réteges felhők, széles sávban tartós, csendes eső és felmelegedés jellemzi. Ha a hidegfront utoléri a melegfrontot, okklúziós front jön létre. Az időjárási térképen a kék háromszöges vonal a hidegfront, a piros félkörös a melegfront jele.
+
+# 1107
+= A napsugarak hajlásszöge
+? Hogyan mérhető meg a napsugarak hajlásszöge egyszerű eszközzel?
+? Miért fontos adat a hajlásszög?
+- Eszköz: kartonból kivágott körnegyed 0–90°-os beosztással, a kör középpontjához rögzített, elforgatható falécen két szöggel.
+- Mérés: vízszintes felületen addig forgatjuk a lécet, amíg a két szög árnyéka fedi egymást; ekkor leolvasható a hajlásszög.
+- Minél nagyobb a hajlásszög, annál kisebb felületen oszlik el a sugárzás, ezért annál erősebb a felmelegedés.
+- A hajlásszög napközben déli delelésig nő, majd csökken; hazánkban a nyári napfordulókor a legnagyobb, a téli napfordulókor a legkisebb.
+= Hőmérséklet és üvegházhatás mérése
+? Hová kell elhelyezni a hőmérőt, és miért?
+? Mit bizonyít az üveglappal lefedett doboz kísérlete?
+- A hőmérőt nem érheti közvetlen napsugárzás, mert a levegő hőmérsékletét akarjuk mérni.
+- Helye a talajtól 1,2–2 m magasságban van, mert a talaj közelében a felszín hője torzítaná a mérést.
+- Üvegházhatás-kísérlet: két dobozba azonos mennyiségű homok kerül, az egyiket üveglap fedi, mindkettő napon áll.
+- A hőmérsékletet 10, 20 és 30 perc múlva mérjük. A lefedett dobozban magasabb lesz, mert az üveg benn tartja a meleget.
+- A légkörben az üvegházgázok a felszín kisugárzásának egy részét nyelik el, így hasonló eredménnyel, de nem teljesen azonos módon tartják melegen a Földet.
+= Felhőborítottság
+? Hogyan állapítjuk meg a felhőborítottságot?
+? Mit jelent a 4/8 és a 8/8 érték?
+- Az égboltot képzeletben nyolc egyenlő részre osztjuk, és megbecsüljük, hány nyolcadát takarja felhő.
+- Felhőtlen: nincs felhő. Derült: 1/8.
+- Kissé felhős: 2/8–3/8. Közepesen felhős: 4/8.
+- Felhős: 5/8. Erősen felhős: 6/8–7/8. Borult: 8/8.
+- A megfigyelést naponta többször, azonos helyről kell végezni, és táblázatban rögzíteni.
+= A csapadék mérése
+? Mit jelent 1 mm csapadék?
+? Hol kell elhelyezni a csapadékmérőt?
+- A csapadék mértékegysége a milliméter. 1 mm csapadék 1 négyzetméterre hulló 1 liter víznek felel meg.
+- Példa: 20 mm eső egy 100 négyzetméteres kertre 2000 liter vizet jelent.
+- A csapadékmérőt 1 m magasan, nyílt területen, tereptárgyaktól távol kell elhelyezni, hogy semmi ne árnyékolja az esőt.
+= Időjárás-előrejelzés
+? Milyen adatokat tartalmaz egy időjárás-jelentés?
+? Hogyan változik az előrejelzés pontossága az idővel?
+- Az időjárás-előrejelzés a várható felhőzetet, csapadékot, szelet, valamint a legalacsonyabb és a legmagasabb hőmérsékletet adja meg.
+- Hazánkban a HungaroMet Magyar Meteorológiai Szolgáltató készít előrejelzést (met.hu).
+- Minél távolabbi napra szól az előrejelzés, annál bizonytalanabb.
+- Ellenőrzése: egy kiválasztott nap előrejelzését naponta feljegyezzük, majd összevetjük a tényleges időjárással.
+= Szélsebesség és a Beaufort-skála
+? Mi alapján becsülhető meg a szél erőssége műszer nélkül?
+? Miről ismerhető fel a viharos szél a szárazföldön és a vízen?
+- A Beaufort-skála a szél látható hatásai alapján adja meg a szél erősségét.
+- Szélcsend (0–1 km/h): a füst egyenesen száll fel, a víz tükörsima.
+- Mérsékelt szél (20–29 km/h): a szél a kisebb ágakat mozgatja. Élénk szél (30–39 km/h): a nagyobb faágak is mozognak, a tavon sok a fehér tarajos hullám.
+- Erős szél (40–49 km/h): a vastag ágak is mozognak, a vezetékek zúgnak.
+- Viharos szél (50–60 km/h): a kisebb fák törzse hajladozik, nehéz széllel szemben járni, a vízen tornyosuló hullámok alakulnak ki.
+- Heves vihar (73–85 km/h): gyengébb fákat dönt ki, tetőcserepeket sodor le. Orkán (115 km/h fölött): súlyos pusztítás.
+= Viharjelzés a Balatonon
+? Mi a különbség az elsőfokú és a másodfokú viharjelzés között?
+? Mit kell tennie a fürdőzőnek másodfokú jelzéskor?
+- Elsőfokú viharjelzés: 40–60 km/h-s szél várható; a sárga fény percenként 45-ször villan fel.
+- Elsőfoknál csónakkal és vitorlás vízi sporteszközzel csak a part közelében szabad közlekedni.
+- Másodfokú viharjelzés: 60 km/h-nál erősebb szél várható; a sárga fény percenként 90-szer villan fel.
+- Másodfoknál tilos fürödni: azonnal ki kell jönni a vízből.
+S A légkör állapotát egyszerű eszközökkel is mérhetjük, ha betartjuk a mérés szabályait. A hőmérőt árnyékban, 1,2–2 m magasan, a csapadékmérőt nyílt terepen kell elhelyezni; 1 mm csapadék négyzetméterenként 1 liter víz. A felhőborítottságot nyolcadokban, a szél erősségét a Beaufort-skála szerint, a látható hatásokból becsüljük. Az előrejelzés annál bizonytalanabb, minél távolabbi napra szól. A Balatonon a 45 felvillanás elsőfokú, a 90 felvillanás másodfokú viharjelzést jelent; az utóbbinál tilos fürödni.
+
+# 1108
+= Északi-sark és Déli-sark
+? Miért hidegebb a Déli-sark, mint az Északi-sark?
+? Miért hideg mindkét sark nyáron is?
+- Mindkét sarkon télen egyáltalán nincs napfény, nyáron a Nap alacsonyan, folyamatosan a látóhatár fölött jár.
+- A kis hajlásszögű sugárzás legnagyobb részét a fehér hó visszaveri: nagy a sugárzás-visszaverő képesség (albedó).
+- A Déli-sark hidegebb, mert szárazföld belsejében, nagy tengerszint feletti magasságban fekszik.
+- Az Északi-sark tengerszinten, óceán közepén van, és a víz hőtárolóként mérsékli a hideget.
+- A Déli-sarkon nyáron átlagosan –25 °C körül, télen –65 °C alatt van a hőmérséklet; az Amundsen–Scott kutatóállomáson mértek már –83 °C-ot is.
+= A villám keletkezése
+? Hogyan töltődik fel elektromosan a zivatarfelhő?
+? Mi a villám?
+- A zivatarfelhőben erős fel- és leáramlás van, ezért a jégkristályok és a vízcseppek ütköznek, súrlódnak, és elektromos töltés halmozódik fel.
+- A felhő felső részében pozitív, középső és alsó részében negatív töltés gyűlik össze.
+- A felhő részei között, illetve a felhő és a Föld között több millió voltos feszültség alakul ki.
+- A villám hatalmas elektromos kisülés, amely kiegyenlíti a töltéseket. A másodperc tört részéig tart.
+- A villám csatornája csak néhány centiméter széles, hossza viszont több kilométer lehet; belsejében a levegő több ezer, akár több tízezer °C-ra hevül, ezért gyújthat tüzet.
+= A mennydörgés
+? Miért dörög az ég?
+? Hogyan számítod ki, milyen messze van a zivatar?
+- A villám csatornájában a levegő hirtelen felhevül és kitágul; a keletkező lökéshullám hanghullámmá alakul, ez a mennydörgés.
+- A közeli villám hangja rövid, éles csattanás. A távolié elnyúló morajlás, mert a hang visszaverődik a hegyekről és a felhőkről.
+- A fényt gyakorlatilag azonnal látjuk (300 000 km/s), a hang viszont kb. 3 másodperc alatt tesz meg 1 km-t.
+- Távolság kilométerben = a villanás és a dörgés között eltelt másodpercek száma osztva 3-mal. Példa: 9 másodperc = 3 km.
+- Ha a két jel között egyre kevesebb idő telik el, közeledik a zivatar: húzódj épületbe vagy zárt autóba.
+= Zivatarfajták
+? Miben különbözik az egycellás, a sokcellás zivatar és a szupercella?
+? Miért veszélyes a szupercella?
+- Egycellás zivatar (hőzivatar): helyi jelenség, 30 percnél rövidebb ideig tart, ritkán okoz nagy kárt.
+- Sokcellás zivatar: a cellából kiáramló hideg levegő (kifutószél) hidegfrontként emeli fel az előtte lévő meleg, nedves levegőt, így újabb cellák születnek. Gyakran 2–4 óráig tart.
+- Szupercella: olyan zivatarfelhő, amelyben forogva áramlik fel a levegő. 3–7 óráig is fennmaradhat.
+- A szupercellához orkán erejű szél, jégeső és felhőszakadás társul. A pusztító tornádók többsége szupercellában alakul ki.
+= Futóáramlás és repülés
+? Mi a futóáramlás, és hogyan befolyásolja a repülést?
+- A futóáramlás (jet stream) a magasban fújó, nagyon erős, nyugatias szél.
+- A nyugatról keletre tartó járatok hátszéllel rövidebb idő alatt, kevesebb üzemanyaggal érnek célba, mint a keletről nyugatra tartók.
+- A futóáramlás közelében hirtelen változik a szél, a turbulencia „dobálja” a gépet, ezért a pilóták folyamatosan friss időjárási térképet kapnak.
+= Valószínűségi előrejelzés
+? Miért nem lehet 100%-ig pontos az időjárás-előrejelzés?
+? Mi az együttes (ensemble) előrejelzés lényege?
+- A kiinduló mérések hibája az idő előrehaladtával egyre nő, ezért van határa az előrejelezhetőségnek.
+- Együttes (ensemble) előrejelzéskor sok számítást indítanak, kissé eltérő kiindulási értékekkel.
+- Ha az eredmények összetartanak, kicsi a bizonytalanság; ha széttartanak, nagy.
+- Ezekből az eredményekből számítják ki, hogy egy esemény hány százalékos valószínűséggel következik be.
+S A Déli-sark azért hidegebb az Északi-sarknál, mert magasan, egy kontinens belsejében fekszik, míg az északit az óceán hője mérsékli. A villám a zivatarfelhőben felhalmozódó töltések kisülése, a mennydörgés a hirtelen felhevülő levegő hangja; a hallásig eltelt másodperceket 3-mal osztva megkapjuk a távolságot. A zivatarok közül a forgó feláramlású szupercella a legveszélyesebb. A nyugatias futóáramlás a keletre tartó repülőjáratokat gyorsítja. Az előrejelzések bizonytalanságát az együttes előrejelzés százalékban is kifejezi.
+
+# 1152
+= Éghajlat-szabályozó hatás
+? Hogyan hat a világtenger a Föld éghajlatára?
+? Mi a szerepe az Észak-atlanti-áramlásnak?
+- Az óceánok és a légkör összefüggő körforgási rendszere alakítja a Föld éghajlatát.
+- A víz nagy fajlagos hőkapacitása miatt lassan melegszik fel és hűl le, ezért a tenger mérsékli az éghajlat szélsőségeit.
+- Az Észak-atlanti-áramlás meleg tengeráramlás: enyhe telet hoz Északnyugat-Európának, ezért a norvég kikötők nagy része télen is jégmentes.
+- A hideg tengeráramlások hűtik és szárazabbá teszik a partvidéket. Példa: a Humboldt (Perui)-áramlás és az Atacama-sivatag.
+- Az óceán és élővilága szén-dioxidot nyel el, így részt vesz a szén körforgásában, és lassítja a globális felmelegedést.
+= Halászat és haltenyésztés
+? Miért gazdagok halban a hideg és meleg áramlások találkozási területei?
+? Mi a túlhalászás, és hogyan pótolja a haltenyésztés a hiányt?
+? Hogyan hat az El Niño a halászatra?
+- A tenger fontos élelem- és takarmányforrás.
+- A legjobb halászterületek ott vannak, ahol hideg és meleg tengeráramlás találkozik, vagy ahol tápanyagban gazdag hideg víz áramlik fel.
+- A legnagyobb halászó ország Kína. Jelentős még többek között Indonézia, Peru, Oroszország, az USA, India, Vietnám, Japán, Norvégia és Chile.
+- A nyílt vízi halászat fogása évtizedek óta már nem nő érdemben. Ennek fő oka a túlhalászás: több halat fognak ki, mint amennyi újratermelődik.
+- A növekvő igényt egyre nagyobb részben a haltenyésztés elégíti ki.
+- El Niño idején Dél-Amerika nyugati partjainál felmelegszik a víz, gyengül a tápanyagot hozó feláramlás, ezért visszaesik a perui halfogás.
+= Ásványkincsek és energia
+? Milyen nyersanyagokat és energiát ad a tenger?
+? Miért nem megoldás mindenhol a tengervíz sótalanítása?
+- A tengeraljzat alól kőolajat és földgázt termelnek ki (szénhidrogén-bányászat), elsősorban a szárazföldi talapzat (self) területén. Példa: Északi-tenger, Perzsa-öböl.
+- A kitermelésre a partokon kőolaj-finomítás és petrolkémiai ipar épül.
+- A tengervíz elpárologtatásával sót nyernek.
+- Megújuló energiát ad az árapály-energia és a part menti szélenergia.
+- A tengervízből sótalanítással ivó- és öntözővíz állítható elő, de ez energiaigényes és drága.
+= Hajózás és kikötők
+? Miért a tengerhajózás a legfontosabb a világkereskedelemben?
+? Mekkora a jelentősége az EU kikötőinek?
+- A tengerhajózás nagy tömegű árut szállít nagy távolságra, kis fajlagos költséggel.
+- Az Európai Unió mintegy 70 000 km hosszú tengerpartján több mint 1200 kereskedelmi kikötő működik.
+- Az EU-n kívüli áruforgalom 74%-a, az EU-n belüli 37%-a kikötőkön halad át, az utasforgalom évi 410 millió fő.
+- 2017-ben 3,6 milliárd tonna rakomány haladt át Európa kikötőin. Ennek 70%-a ömlesztett áru, 18%-a konténeres, 7%-a ro-ro szállítás volt.
+- Ro-ro: a járművek saját kerekükön gördülnek fel a hajóra és le róla.
+- Európa legnagyobb forgalmú kikötője Rotterdam, a Rajna torkolatvidékén.
+= A tengerpart mint élettér
+? Mi a polder, és hogyan tartják szárazon?
+? Miért sűrűn lakott és iparosodott sok tengerpart?
+- A polder a tengertől gátakkal elhódított, kiszárított, mélyen fekvő terület. Legismertebb példái Hollandiában vannak.
+- A polder vizét csatornák gyűjtik össze, és régen szélkerekekkel, ma gépi szivattyúkkal emelik át a tengerbe.
+- A termékeny poldereken mezőgazdasági termelés folyik.
+- A kikötők köré feldolgozóipar települ, mert a nyersanyag hajón olcsón érkezik.
+- A tengerparti turizmus sok ország fontos bevételi forrása, főleg a Földközi-tenger mellékén.
+= A tengerek terhelése
+? Milyen környezeti károkkal jár a tengerek hasznosítása?
+- Olajszennyezés: tankhajó-balesetekből és fúrótornyokból kerül kőolaj a vízbe.
+- Műanyaghulladék és a folyókkal érkező szennyvíz, műtrágya terheli az élővilágot.
+- A túlhalászás felborítja a tengeri táplálékláncot.
+- A felszíni vizek melegedése és a tengervíz savasodása károsítja a korallzátonyokat.
+- A tömegturizmus beépíti és szennyezi a partokat.
+S A világtenger mérsékli az éghajlat szélsőségeit, hőt szállít, és szén-dioxidot köt meg. Élelmet, kőolajat, földgázt, sót és megújuló energiát ad, a tengerhajózás pedig a világkereskedelem alapja. Az EU kikötőin halad át a külső áruforgalom közel háromnegyede. Hollandiában a tengertől elhódított poldereken gazdálkodnak. A túlhalászás, az olaj- és műanyagszennyezés, valamint a felmelegedés veszélyezteti ezeket az erőforrásokat, ezért fenntartható hasznosításra van szükség.
+
+# 1206
+= Az öv helye és tagolódása
+? Hol helyezkedik el a meleg mérsékelt öv?
+? Melyik két eltérő területre oszlik, és miben különböznek?
+- A meleg mérsékelt öv a mérsékelt övezet része, átmenet a forró övezet felé.
+- Két fő területe a mediterrán terület és a monszunterület.
+- Mindkettő meleg, de a csapadék évi eloszlása ellentétes: a mediterrán területen télen, a monszunterületen nyáron hullik a legtöbb eső.
+- Általában a kontinensek nyugati oldalán mediterrán, keleti oldalán monszunterület alakult ki.
+- Kedvező éghajlata miatt sűrűn lakott.
+= Mediterrán éghajlat
+? Miért száraz a nyár, és miért csapadékos a tél?
+? Hol fordul elő a Földközi-tenger mellékén kívül?
+- A mediterrán éghajlatot forró, száraz nyár és enyhe, csapadékos tél jellemzi.
+- Nyáron a passzátszélrendszer leszálló ága tolódik a terület fölé: a leszálló levegő felmelegszik, ezért nincs csapadék.
+- Ősszel a leszálló ág visszahúzódik, és a nyugatias szelek ciklonokat, csapadékot hoznak.
+- Nevét a Földközi-tenger mellékéről (Mediterráneum) kapta. Előfordul még Kaliforniában, Közép-Chilében, Dél-Afrika délnyugati részén és Ausztrália délnyugati, déli peremén.
+= Mérsékelt övezeti monszunéghajlat
+? Mi okozza a mérsékelt övezeti monszunt?
+? Miben tér el a kialakulása a forró övezeti monszuntól?
+- A mérsékelt övezeti (szubtrópusi) monszunéghajlat nyara meleg és csapadékos, tele hűvösebb és szárazabb.
+- Oka a szárazföld és a tenger eltérő felmelegedése, ezért évszakonként megfordul a szél iránya.
+- Nyáron a felmelegedő szárazföld fölött alacsony légnyomás van: a tenger felől nedves szél érkezik.
+- Télen a lehűlő szárazföld fölött magas a légnyomás: száraz, hideg szél fúj a tenger felé.
+- A forró övezeti monszun oka ezzel szemben főként a hőmérsékleti egyenlítő évszakos eltolódása.
+- Fő területe Kelet-Ázsia: Délkelet-Kína és Dél-Japán. Hasonló éghajlatú az USA délkeleti része.
+= Természetes növénytakaró és talaj
+? Hogyan védekeznek a keménylombú növények a szárazság ellen?
+? Mi a macchia, és hogyan jött létre?
+? Melyik talaj melyik területre jellemző?
+- Mediterrán növényzet: keménylombú erdő (például magyal- és paratölgy). Fényes, viaszos vagy szőrös leveleik csökkentik a párologtatást.
+- A kiirtott erdők helyén macchia nő: szúrós, nehezen járható, örökzöld cserjés.
+- Monszunterületi növényzet: babérlombú erdő (babérerdő), fényes levelű, örökzöld fákkal.
+- Mediterrán talajok: fahéjszínű talaj, mészkövön a vas-oxidtól vörös terra rossa; csapadékosabb helyeken barna, humuszosabb talaj.
+- Monszunterületi talajok: vörösföld és sárgaföld.
+= Felszínformálás és vizek
+? Melyik évszakban mállik, és melyikben aprózódik a kőzet a két területen?
+? Miért szélsőséges a mediterrán folyók vízjárása?
+- Mediterrán terület: télen mállás, folyóvízi erózió és lejtőleöblítés, nyáron aprózódás hat.
+- Monszunterület: nyáron mállás, télen aprózódás jellemző.
+- A nagyobb mediterrán folyók vízjárása szélsőségesen ingadozó, a kisebb vízfolyások nyáron kiszáradnak.
+- A monszunterületen a vízjárás kevésbé szélsőséges, de nyáron árvizek pusztítanak.
+- Az erdőirtás miatt a mediterrán hegyoldalakat erős talajerózió sújtja.
+= Gazdálkodás
+? Melyek a mediterrán gazdálkodás jellegzetes növényei és állatai?
+? Hogyan igazodik a rizstermesztés a monszunhoz?
+- Mediterrán gazdálkodás: öntözéses gyümölcs- és zöldségtermesztés; citrom, narancs, mandarin, grépfrút, füge, szőlő, olajfa, parafa.
+- Mediterrán állattartás: juh, kecske, szamár, mert ezek a gyér, száraz legelőn is megélnek.
+- A mediterrán terület a világ vezető bor- és olívaolaj-előállító vidéke.
+- Monszunterület: árasztásos rizstermesztés teraszos műveléssel, emellett tea, gyapot, szója, földimogyoró, cukornád, dohány és citrusfélék.
+- Monszunterületi állattartás: sertés, baromfi, bivaly.
+= Életmód és turizmus
+? Miért alakult ki a szieszta?
+? Miért vonzó a mediterrán tengerpart a turistáknak?
+- A nyári forróság miatt 2–3 órás déli pihenőt (sziesztát) tartanak; ilyenkor a boltok, hivatalok is bezárnak, majd estefelé újra kinyitnak.
+- Az építkezés, a táplálkozás és a munkarend is a forró nyárhoz igazodott.
+- A napsütés, a tenger, a táj és a kulturális emlékek a mediterrán tengerpartot a világ egyik legkedveltebb idegenforgalmi térségévé tették.
+S A meleg mérsékelt öv két ellentétes csapadékjárású területből áll. A mediterrán területen a passzátszélrendszer leszálló ága miatt száraz és forró a nyár, a nyugatias szelek miatt csapadékos a tél. A monszunterületen a szárazföld és a tenger eltérő felmelegedése miatt nyáron érkezik a nedves szél. Az előbbi növényzete keménylombú erdő és macchia, az utóbbié babérlombú erdő. A mediterrán gazdálkodás alapja a citrus, a szőlő és az olajfa, a monszunterületé az árasztásos rizstermesztés. Mindkét terület sűrűn lakott.
