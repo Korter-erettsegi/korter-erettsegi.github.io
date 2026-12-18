@@ -14,19 +14,54 @@ export function loadLex() {
 }
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-// egy követelményelem keresési alakjai: a teljes cím, a zárójeles rész nélkül, és a zárójelben lévő változat
+// ugyanannak a személynek a tankönyvekben használt más neve
+const ALIAS = { 'I. (Anjou) Károly': ['Károly Róbert'] };
+// zárójeles magyarázatok, amelyek nem a követelmény másik nevei
+const NOT_NAME = new Set(['folyó', 'Kínában', 'Budapest', 'a szigetvári hős', 'a költő és hadvezér']);
+
+// egy követelményelem keresési alakjai: a teljes cím, a zárójeles rész nélkül, és a zárójelben lévő változat.
+// A cím közepén lévő zárójel önmagában nem keresőszó („I. (Nagy) Lajos” → „I. Lajos”, „Nagy Lajos”, de nem „Nagy”).
 function forms(t) {
   const s = String(t || '').trim();
-  const out = [s, s.replace(/\s*\([^)]*\)/g, '').trim(), ...(s.match(/\(([^)]+)\)/g) || []).map((x) => x.slice(1, -1).trim())];
-  return [...new Set(out.filter((x) => x.length >= 3 && x.length <= 80))];
+  const out = [s, ...(s.startsWith('(') ? [] : [s.replace(/\s*\([^)]*\)/g, '').trim()]), ...(ALIAS[s] || [])];
+  const end = s.match(/^(.+?)\s*\(([^)]+)\)$/);
+  if (end) { if (!NOT_NAME.has(end[2])) out.push(end[2].trim()); } else {
+    const mid = s.match(/\(([^)]+)\)(.+)$/);
+    if (mid && !mid[1].includes(',')) out.push((mid[1] + mid[2]).trim());
+  }
+  return [...new Set(out.map((x) => x.replace(/^az? (?=\p{Lu})/u, '')).filter((x) => x.length >= 3 && x.length <= 80))];
 }
+
+// Magyar ragok: többes szám vagy birtokos jel, utána esetrag. Képző (-i, -ság, -ász) és összetétel nem fér bele,
+// ezért a „király” nem egyezik a „királyi”, az „euró” az „Európa”, a „bán” a „bánya” szóval.
+const PLUR = '(?:[oeöa]?k|j?[aeáé]i?k?|j?[uü]k)';
+const DUP = `(?:${[...'bcdfghjklmnprstvz'].map((c) => `(?<=${c})${c}`).join('|')})`; // hasonult -val/-vel, -vá/-vé (rend → renddel)
+const CASE = `(?:[oeö]tt|[oeöa]?t|b[ae]n?|b[óő]l|[oeöa]?n|r[ae]|r[óő]l|h[oeö]z|t[óő]l|n[áé]l|n[ae]k|v[ae]l|v[áé]|ért|ig|ként|kor|[uü]l|${DUP}(?:[ae]l|[áé]))`;
+const SUFFIX = `(?:${PLUR}?${CASE}?)`;
+// köznyelvi jelentésük miatt csak a megadott alakjukban számítanak követelménynek
+const ONLY = { rend: 'rendek' };
+// nagybetűvel név része („Szent Korona”), ezért csak kisbetűvel követelmény; a „szorosan” nem a „szoros” ragozott alakja
+const LOWER = new Set(['szent']);
+const SKIP = '(?!szorosan)';
+
+// kis kezdőbetűs fogalom mondat elején naggyal is állhat, a tulajdonnév viszont csak nagybetűvel jó
+const pat = (w) => (/^\p{Ll}/u.test(w) && !LOWER.has(w) ? `[${w[0]}${w[0].toUpperCase()}]${esc(w.slice(1))}` : esc(w));
 
 // a követelményelemekből egyetlen kereső kifejezés (a hosszabb alak előbb, hogy a „II. Rákóczi Ferenc” ne „Rákóczi”-ként egyezzen)
 export function buildMatcher(items) {
-  const all = [...new Set((items || []).flatMap((r) => forms(r.t)))].sort((a, b) => b.length - a.length);
+  const all = [...new Set((items || []).flatMap((r) => forms(r.t)).map((w) => ONLY[w] || w))].sort((a, b) => b.length - a.length);
   if (!all.length) return null;
-  // a magyar ragok miatt a szó végén néhány betű még hozzátartozhat (pl. „Széchenyit”, „Mohácsnál”)
-  return new RegExp(`(?<![\\p{L}\\d])(${all.map(esc).join('|')})(?:\\p{L}{0,6})(?![\\p{L}\\d])`, 'giu');
+  const cut = (re, n, end = '') => all.filter((w) => re.test(w)).map((w) => pat(w.slice(0, -n)) + end);
+  const DI = /(ly|gy|ny|ty|sz|cs|zs)$/;
+  // szótövek és a hozzájuk illő toldalékok; a toldalék csoportonként egyszer szerepel, hogy a kifejezés ne legyen túl nagy
+  const groups = [
+    [all.map(pat), SUFFIX],
+    [[...cut(/a$/, 1, 'á'), ...cut(/e$/, 1, 'é')], `(?:i|${PLUR})?${CASE}?`], // tőke → tőkét, katona → katonái
+    [cut(/\p{L}úr$/u, 2, 'ur'), `(?:ak|ai?)${CASE}?`], // földesúr → földesurak
+    [cut(/elem$/, 2, 'm'), `(?:ek|ei?|et)${CASE}?`], // fejedelem → fejedelmek
+    [all.filter((w) => DI.test(w)).map((w) => `${pat(w.slice(0, -2))}${w.at(-2)}${w.slice(-2)}`), '(?:[ae]l|[áé])'], // Károly → Károllyal
+  ].filter(([w]) => w.length).map(([w, end]) => `(?:${w.join('|')})${end}`);
+  return new RegExp(`(?<![\\p{L}\\d])${SKIP}(?:${groups.join('|')})(?![\\p{L}\\d])`, 'gu');
 }
 
 // HTML-szövegben a találatok köré <strong class="req"> kerül (a meglévő jelölések, képek érintetlenek)
