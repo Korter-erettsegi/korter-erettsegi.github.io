@@ -13,7 +13,7 @@ import { writeSave, readSave, clearSave, resumeState, claimAward } from './save.
 const fmt = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 
 // párbeszédablak billentyűzettel: Esc bezár, a Tab az ablakban marad, bezáráskor a fókusz visszatér a tárgyra
-function useDialog(openKey, onClose) {
+export function useDialog(openKey, onClose) {
   const ref = useRef(null);
   const close = useRef(onClose); close.current = onClose;
   useEffect(() => {

@@ -72,7 +72,8 @@ function World() {
             <b>{w.name}</b><span>{w.tag}</span>
           </button>
         ))}
-        <Link to="/ki-dont" className="e2-quest">⚖️ Birodalmi küldetés: Ki dönt?</Link>
+        <Link to="/birodalom" className="e2-quest">📜 Történelmi kampányok</Link>
+        <Link to="/ki-dont" className="e2-old">⚖️ Birodalmi küldetés: Ki dönt?</Link>
         <Link to="/birodalom/regi" className="e2-old">Régi birodalmam</Link>
       </div>
       {err && <div className="notice error">{err}</div>}
