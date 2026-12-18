@@ -9,9 +9,10 @@ export const catOf = (item) => LEX_CAT[item?.c] || item?.lexCat || item?.categor
 
 function captionOf(e, cat) {
   if (e.t === 'gis' && e.mk === 'city') return `Statikus referenciatérkép (Natural Earth 1:10m Admin 0/1 v4.1.0, 2019, generalizált): a település pontjelölés; a „Területi körvonal” a vármegye határa, nem a településé. Mai határok, a térhatás grafikai kiemelés, nem magassági modell.`;
+  if (e.t === 'gis' && e.mk === 'locality_point') return `Településtérkép (Natural Earth, 2019, generalizált mai határok). ${e.gn || ''}`;
   if (e.t === 'gis') return `Statikus referenciatérkép (Natural Earth 1:10m Admin 0/1 v4.1.0, 2019, generalizált)${e.ms ? ` – ${e.ms}` : ''}. Mai határok, nem történeti és nem jogi határállás; az arany a kiemelt hely vagy terület.`;
   if (e.t === 'tl') return `Idővonal a lexikon évszámából és eseményéből${e.us ? ' – nem méretarányos időmegjelölés' : ' – évekhez kötött skála'}. Szemléltető grafika, nem eseményjelenet.`;
-  if (e.t === 'd') return 'Sematikus oktatási ábra – nem méretarányos, szakmai ellenőrzés alatt.';
+  if (e.t === 'd') return `Sematikus oktatási ábra – nem méretarányos, szakmai ellenőrzés alatt.${e.px || e.gn ? ` ${e.px || e.gn}` : ''}`;
   if (e.gn && e.t === 'g') return `Generált, szemléltető illusztráció – nem helyszíni fotó. ${e.gn}`;
   if (e.m === 'emlekezet') return 'Szemléltető illusztráció – nem valódi áldozatfotó, nem korabeli dokumentum.';
   if (e.m === 'dokumentacio') return 'Generált szemléltetés – nem korabeli forrás vagy dokumentum.';
