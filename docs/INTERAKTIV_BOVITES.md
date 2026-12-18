@@ -10,7 +10,8 @@ A „KorTér interaktív játékfejlesztő csomag 1.0” az éles forráskód is
 | A nagy hőspróba | szerveroldali, hét kapu, 80/90/100%, kilenc feladatforma, tanári verseny | megmarad; párosítás, csoportosítás és térkép később, szerveroldali módosítással |
 | Idővándor | 36 mező, elágazások, gépi ellenfél, osztálymód | megmarad; 48 mező nincs |
 | Nyomozás, régészeti feltárás | nem volt ilyen önálló játék | beépítve, bővített tartalommal (3. szakasz) |
-| Döntési szimulátor, párbeszéd, küldetésszerkesztő | nincs ilyen önálló játék | későbbi szakasz |
+| Döntési szimulátor | nem volt ilyen önálló játék | beépítve, bővített tartalommal (4. szakasz) |
+| Párbeszéd, küldetésszerkesztő | nincs ilyen önálló játék | későbbi szakasz |
 
 ## 1. szakasz – Szabadulószoba
 - Automatikus mentés és folytatás; távollét alatt az óra áll. Ha a tanár közben átírta a szobát, a régi mentés nem töltődik be.
@@ -31,11 +32,17 @@ A „KorTér interaktív játékfejlesztő csomag 1.0” az éles forráskód is
 - Automatikus mentés, befejezésért diákonként és pályánként egyszeri jutalom. Tartalom: `src/nyomozas/data.js`.
 - Teszt: 3 új szabályteszt; mindhárom ügy és mindkét lelőhely végigjátszva böngészőben, rossz válasszal és újratöltéssel; 390 px szélességen nincs túllógás.
 
+## 4. szakasz – Döntési szimulátor
+- `/dontes`: Reformkori követ (1830–1848) és Mezőváros bírája (15. század). Öt-öt döntés, három mutató, késleltetett hatások; minden lépés után az is látszik, mi történt valójában.
+- Nincs győztes út: nincs olyan válasz, amely minden mutatóban legalább olyan jó, mint egy másik. Jutalom a záró párosításért és igaz–hamis feladatért jár, pályánként egyszer.
+- A mutatók oktatási modell értékei, nem történeti statisztikák. Tartalom: `src/dontes/data.js`.
+- Teszt: 3 új szabályteszt, mind a 486 döntési út kiszámolva; mindkét helyzet végigjátszva böngészőben, újratöltéssel.
+
 ## Mentések
 Új, külön névtér a böngészőben: `korter.interactive.v1:…` (szoba, szoba-jutalom, csarnok, nyomozas), diákazonosítónként. A meglévő mentések és az adatbázis nem változtak, migráció nem kellett.
 
 ## Tesztek
-- `npm test`: 11 szabályteszt, mind sikeres.
+- `npm test`: 14 szabályteszt, mind sikeres.
 - Böngészőteszt (Chrome, 1366 és 390 px, utánzott szerverrel): a szoba végigjátszva újratöltéssel és újrajátszással; mind a 86 teremképpont kattintva; 20 meglévő oldal megnyílik JavaScript-hiba nélkül.
 
 ## Hiányosságok

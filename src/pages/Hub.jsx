@@ -42,6 +42,7 @@ export const FEATURES = [
   ['jatek', '/szabaduloszoba', '🔐', 'Szabadulószoba', 'Fedezd fel a szobát, gyűjtsd össze az öt bizonyítékot, és juss ki időben!'],
   ['jatek', '/nyomozo', '🔎', 'Történelmi nyomozó', 'Hat nyom, egy állítás: melyik három bizonyítja valóban?', 'tortenelem'],
   ['jatek', '/feltaras', '⛏️', 'Régészeti feltárás', 'Tárd fel a leleteket, és döntsd el, mit bizonyítanak, és mit csak sejthetünk!', 'tortenelem'],
+  ['jatek', '/dontes', '🏛️', 'Döntési szimulátor', 'Reformkori követ vagy mezővárosi bíró vagy: öt döntés, és mindennek ára van.', 'tortenelem'],
 ];
 
 // a Játéktér kártyái: [sorszám, régi név, típus, szín] útvonal szerint (ikon: /jatek-ikon/{sorszám}.webp)
@@ -58,6 +59,7 @@ export const GAMES = {
   '/szabaduloszoba': [10, '', 'Nyomozás', '#e3a43a'],
   '/nyomozo': [0, '', 'Forráskritika', '#ffc338'],
   '/feltaras': [0, '', 'Forráskritika', '#ff8154'],
+  '/dontes': [0, '', 'Stratégia', '#13ddca'],
 };
 
 export const DOORS = [
