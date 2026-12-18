@@ -1,0 +1,685 @@
+@ 92db1fb3-5a0c-4515-9509-e115fd3d59f6
+# 1000
+= A gazdaság fogalma és alapjai
+? Mi a gazdaság célja?
+? Milyen erőforrásokra van szükség a termeléshez?
+? Hogyan kapcsolódik össze a termelés és a fogyasztás?
+- A gazdaság azoknak a tudatos tevékenységeknek a rendszere, amelyekkel az emberek a szükségleteiket és az igényeiket kielégítik.
+- Koronként és térségenként más számít gazdasági tevékenységnek, mert a szükségletek is változnak.
+- A termelés során javakat és szolgáltatásokat állítanak elő; a fogyasztás ezek felhasználása, a gazdasági folyamat utolsó szakasza.
+- Természeti erőforrás például az ásványkincs, a termőtalaj, a víz és az éghajlat.
+- A társadalmi (humán) erőforrás a munkaerő: számít a létszáma, a képzettsége, a szaktudása és az egészségi állapota is.
+- A termelékenység azt fejezi ki, mennyi termék vagy érték jut egy dolgozóra, illetve egy egységnyi ráfordításra. Minél nagyobb, annál hatékonyabb a gazdaság.
+= A gazdaság szintjei
+? Melyik a gazdaság legkisebb egysége?
+? Mi a különbség a nemzetgazdaság és a világgazdaság között?
+- A gazdaság legkisebb szerveződési egysége a háztartás: tagjai megosztják egymás között a munkát, és közösen gazdálkodnak a javaikkal.
+- A vállalat szintén fontos vizsgálati egység. Egy óriáscég, például a Volkswagen éves árbevétele meghaladja a teljes magyar GDP-t.
+- Vizsgálható egy település vagy egy térség gazdasága is, például Nyíregyházáé és Miskolcé vagy az Alföldé és a Kisalföldé.
+- A nemzetgazdaság egy ország területén működő ágazatok, vállalatok, intézmények és háztartások összefüggő rendszere.
+- A világgazdaság az emberiség gazdasági tevékenységeinek összessége; az országokat áruk, tőke, munkaerő és információ áramlása köti össze.
+- A szintek hatnak egymásra: egy magyar család jövedelme a város, az ország és a világgazdaság helyzetétől is függ.
+- A belkereskedelem az országhatáron belüli adásvétel, a külkereskedelem pedig más országok gazdaságával teremt kapcsolatot.
+= Primer és szekunder szektor
+? Mely tevékenységek tartoznak a primer szektorba?
+? Mivel foglalkozik a szekunder szektor?
+- A gazdasági szektor a hasonló jellegű tevékenységek nagy csoportja; négy szektort különítünk el.
+- A primer szektor a természetből közvetlenül nyeri a javakat: ide tartozik a mezőgazdaság, az erdő- és vadgazdálkodás, a halászat és a bányászat.
+- A mezőgazdaság két fő része a növénytermesztés és az állattenyésztés; élelmiszert és ipari nyersanyagot ad.
+- A szekunder szektor a nyersanyagokat dolgozza fel. Legnagyobb része az ipar, de ide sorolják az építőipart és az energiaellátást is.
+- Az ipar gépi eszközökkel állít elő termékeket; példái az élelmiszeripar, a textilipar és az autóipar.
+= Tercier és kvaterner szektor
+? Kiknek nyújtanak szolgáltatásokat a tercier szektor szereplői?
+? Miért nevezik a kvaterner szektort tudásgazdaságnak?
+- A tercier szektor elemei a szolgáltatások: egy részük a vállalkozásokat segíti (szállítmányozás, könyvelés), más részük a lakosságot (kiskereskedelem, oktatás).
+- A közszolgáltatásokhoz, például az egészségügyi ellátáshoz vagy a vízellátáshoz, az állam mindenkinek hozzáférést biztosít.
+- A kvaterner szektor az információra és a tudásra épül: kutatás, szoftverfejlesztés, üzleti tanácsadás.
+- A kutatás-fejlesztés (K+F tevékenység) új ismereteket, termékeket és eljárásokat hoz létre.
+- Az innováció az új eredmények bevezetése és elterjesztése a gazdaságban.
+- Az információs gazdaság legfőbb értéke és versenyelőnye a tudás, valamint az információ előállítása és továbbítása.
+= Ágak, ágazatok és gazdasági szerkezet
+? Mi a különbség a gazdasági ág és az ágazat között?
+? Hogyan kapcsolódnak össze a szektorok egy konzerv útján?
+? Miben különbözik a húzóágazat a válságágazattól?
+- A gazdasági ág és ágazat a szektornál kisebb egység: ág például a feldolgozóipar, azon belül ágazat a gyógyszergyártás.
+- A szektorok egymásra épülnek. A konzerv zöldségét a primer szektor termeszti, a szekunder dolgozza fel, a tercier szállítja és reklámozza, a kvaterner új eljárást fejleszt hozzá.
+- A gazdasági szerkezet megmutatja, mekkora az egyes ágazatok és szektorok aránya a termelésben és a foglalkoztatásban.
+- A húzóágazat gyorsan fejlődik, és más ágazatokat is magával visz; ilyen lehet az elektronika.
+- A válságágazat termelése tartósan visszaesik; a 20. század végén sok országban ilyen volt a szénbányászat és a vaskohászat.
+= Szerkezetváltás és társadalomtípusok
+? Hogyan változott a szektorok súlya a fejlődés során?
+? Miről ismerhető fel az ipar utáni társadalom?
+- Gazdasági szerkezetváltás zajlik, amikor egyes ágazatok súlya csökken, másoké nő, például az ipar helyett a szolgáltatásoké.
+- Az agrárország gazdaságában és foglalkoztatásában a mezőgazdaság szerepe a legfontosabb.
+- Az ipari (indusztriális) társadalom alapja a gépesített gyári termelés, és erős városodás kíséri.
+- Az ipar utáni (posztindusztriális) társadalom dolgozóinak többsége már a szolgáltatásokban talál munkát.
+- Az információs társadalom jövedelmének fő forrása a tudás, az adat és az infokommunikációs technológia.
+S A gazdaság az emberi szükségletek kielégítését szolgáló tevékenységek rendszere, amely a háztartástól a világgazdaságig több szinten vizsgálható. A tevékenységeket négy szektorba soroljuk: a primer kitermel, a szekunder feldolgoz, a tercier szolgáltat, a kvaterner tudást és információt állít elő. A szektorok szorosan egymásra épülnek. Arányuk a gazdasági szerkezetet mutatja, amely a fejlődés során az agrárgazdaságtól az ipari, majd a szolgáltató és tudásalapú gazdaság felé tolódik el.
+
+# 1001
+= A bruttó hazai termék (GDP)
+? Mit mér a GDP?
+? Miért csak a végső termékeket számítják bele?
+? Mire való a vásárlóerő-paritás?
+- A bruttó hazai termék (GDP) egy ország területén egy év alatt előállított végső termékek és szolgáltatások összértéke.
+- A végső felhasználás azért fontos, mert így a beépített alkatrészek és alapanyagok értékét nem számolják kétszer.
+- Nem számít, kié a vállalat: az Audi győri gyárában létrejött érték a magyar GDP része.
+- A mutatót pénzben adják meg, például forintban, euróban vagy USA-dollárban.
+- Ugyanannyi pénzért országonként más mennyiségű árut lehet venni. Az árak eltérését a vásárlóerő-paritáson (PPP) számolt GDP veszi figyelembe.
+- A két legnagyobb nemzetgazdaság a folyó áron számolt GDP alapján az USA és Kína.
+= A bruttó nemzeti jövedelem (GNI)
+? Miben tér el a GNI a GDP-től?
+? Mire utal, ha egy ország GDP-je jóval nagyobb a GNI-jénél?
+- A bruttó nemzeti jövedelem (GNI) az ország lakosainak és vállalatainak egy évi összes jövedelme, bárhol szerezték is azt.
+- Kiszámítása: a GDP-hez hozzáadják a külföldről származó jövedelmeket, és levonják a külföldieknek járó jövedelmeket.
+- A Mol szlovákiai cégének Magyarországra kerülő nyeresége a magyar GNI-t növeli, a magyar GDP-t nem.
+- Ha a GDP nagyobb a GNI-nél, az országban sok a külföldi tulajdonú vállalat, és jövedelmük egy része külföldre kerül.
+- Ha a GNI a nagyobb, az ország lakosai és cégei sok jövedelmet szereznek külföldön.
+= Gazdasági növekedés és visszaesés
+? Hogyan számítják ki a növekedés ütemét?
+? Mi a különbség az extenzív és az intenzív növekedés között?
+- A gazdasági növekedés a teljesítmény, vagyis a GDP emelkedése. Ütemét az előző évhez viszonyítva, százalékban adják meg.
+- Stagnáláskor a gazdaság mérete alig változik.
+- Gazdasági visszaesés idején a GDP csökken, ezért a növekedési ütem negatív szám; ilyenkor a foglalkoztatás is romolhat.
+- Emelt szint: az extenzív gazdasági növekedés több földterület, munkaerő, tőke és nyersanyag bevonásából ered, a hatékonyság lényegében nem javul.
+- Emelt szint: az intenzív gazdasági növekedés forrása a jobb hatékonyság: korszerűbb technológia, képzettebb munkaerő, jobb szervezés.
+= A fejlettség mérése
+? Miért egy főre számolják ki a mutatókat?
+? Milyen országcsoportokat különít el a Világbank?
+? Mi jellemzi a fejlett és a fejlődő országokat?
+- A gazdasági fejlettség összehasonlítására az egy főre jutó GDP-t vagy GNI-t használják: az összértéket elosztják a lakosság számával.
+- A Világbank az egy főre jutó GNI alapján alacsony jövedelmű ország, közepes jövedelmű ország (alsó és felső csoporttal) és magas jövedelmű ország kategóriát használ.
+- A fejlett ország gazdasági szerkezete korszerű, nagy benne a szolgáltatások aránya, és magas a jövedelem.
+- A fejlődő ország jövedelme alacsonyabb, gazdaságában gyakran még nagy a mezőgazdaság súlya.
+- Az életszínvonal a lakosság anyagi ellátottságát jelzi, például a jövedelem, a fogyasztás és a lakáskörülmények alapján.
+- Az átlag elfedi a különbségeket: magas egy főre jutó érték mellett is élhetnek sokan szegénységben.
+= Életminőség és HDI
+? Mely három területet egyesíti a HDI?
+? Miért ad teljesebb képet, mint a GDP?
+- Emelt szint: az életminőség az anyagi jólétnél tágabb fogalom, hozzátartozik az egészség, az oktatás, a lakhatás és a környezet állapota is.
+- Emelt szint: az emberi fejlettség indexe (HDI) az ENSZ összetett mutatója, értéke 0 és 1 között lehet.
+- Összetevői: a születéskor várható élettartam, az iskolázottság és az egy főre jutó, vásárlóerő-paritáson számolt jövedelem (ma a GNI).
+- 0,8-tól nagyon magas, 0,55 alatt alacsony az emberi fejlettség.
+= A növekedés korlátai
+? Miért vitatják a végtelen gazdasági növekedés lehetőségét?
+? Mit jelent a fenntartható növekedés, és mit javasol a nemnövekedési elmélet?
+- A Föld erőforrásai végesek, ezért sokan kétségesnek tartják, hogy a gazdaság korlátlanul növekedhet.
+- A túlzott erőforrás-használat egyik következménye a biológiai sokféleség (biodiverzitás) csökkenése: sok természetes életközösség helyét szántó, bánya vagy település foglalja el.
+- A fenntartható növekedés nem lépi túl a környezet eltartó- és tűrőképességét.
+- A környezetvédelem célja a gazdaság által okozott károk megelőzése és mérséklése a levegőben, a vízben és a talajban.
+- A nemnövekedési elmélet hívei szerint a társadalmi jólét stagnáló vagy zsugorodó gazdaságban, kevesebb erőforrással is javítható.
+S Egy gazdaság méretét a GDP és a GNI mutatja: az előbbi az ország területéhez, az utóbbi a lakosaihoz és vállalataihoz kötődik. A növekedés üteme az előző évhez mért százalékos változás. A fejlettséget egy főre jutó értékekkel hasonlítják össze, ezek alapján sorolja csoportokba az országokat a Világbank is. A HDI a jövedelem mellett az élettartamot és az iskolázottságot is figyelembe veszi. A véges erőforrások miatt egyre fontosabb kérdés a növekedés fenntarthatósága.
+
+# 1002
+= Gazdasági rendszerek és tulajdonformák
+? Mi a különbség a piacgazdaság és a tervutasításos gazdaság között?
+? Milyen tulajdonformákat ismersz?
+? Mit jelent a privatizáció?
+- A piacgazdaság (kapitalista gazdaság) a magántulajdonra, a versenyre és a haszonszerzésre épül. Ma a világ legnagyobb részén ez a rendszer működik.
+- A tervutasításos gazdaság idején a központi hatalom írta elő, hogy a vállalatok mit és mennyit termeljenek; ilyen volt a Szovjetunió gazdasága.
+- Kelet-Közép-Európában 1989–90 után ment végbe a gazdasági rendszerváltoztatás, vagyis az átmenet a piacgazdaságba.
+- A magántulajdon egyéneké vagy vállalkozásoké, az állami tulajdon a közösségé, a szövetkezeti tulajdon pedig a társult tagok közös vagyona.
+- A privatizáció az állami vagyon magánkézbe adása; Magyarországon a rendszerváltozás után zajlott nagy arányban.
+= A piac működése
+? Hogyan alakul ki az ár?
+? Mi ösztönzi a vállalkozót a termelésre?
+? Milyen hatása van a versenynek?
+- A piac az eladók és a vevők kapcsolata, itt cserélnek gazdát az áruk és a szolgáltatások.
+- A kínálat az eladásra szánt mennyiség, a kereslet pedig az, amennyit a vevők adott áron meg akarnak és meg is tudnak venni.
+- Az ár a kereslet és a kínálat hatására változik: ha egy áruból hiány van, rendszerint drágul, ha felesleg, olcsóbbá válik.
+- A haszon (profit) a bevétel és a költségek különbsége, a termelés fő ösztönzője.
+- A piaci verseny alacsonyabb árakra, jobb minőségre és újításra készteti a termelőket. A versenyképesség azt jelenti, hogy valaki tartósan, nyereséggel helytáll a riválisokkal szemben.
+- Tisztán piaci gazdaság a valóságban nincs, mert az állam szabályokkal korlátozza a piacot.
+- A szükségletek kielégítésének más módjai is vannak: a kölcsönös segítség, az állami újraelosztás és az önellátás.
+= A globalizáció kialakulása
+? Mit nevezünk globalizációnak?
+? Hogyan terjedt el a piacgazdaság a világon?
+? Mi gyorsította fel a térségek közötti áramlást?
+- A globalizáció a gazdaság, a társadalom és a kultúra világméretű összekapcsolódása, hosszú történelmi folyamat eredménye.
+- A kapitalizmus térben folyamatosan bővült, terjedését sok helyen gyarmatosítás és a helyi közösségek kifosztása kísérte.
+- A közlekedés gyorsulása miatt a világ látszólag összezsugorodott: a vitorlás hajók korának 15 km/órás átlagsebességét a sugárhajtású gépek 800–1100 km/órája váltotta fel.
+- A tudományos-technikai forradalom a 20. század közepétől az elektronikával, az informatikával, majd az internettel gyorsította fel az információ és a pénz mozgását.
+- A globális világgazdaság szereplői szorosan függenek egymástól; legerősebb alakítói a transznacionális vállalatok.
+= Korszakváltás az 1970-es években
+? Mi okozta az 1970-es évek gazdasági válságát?
+? Hogyan alakult át a világgazdaság?
+- 1973-ban, majd 1979-ben kőolajár-robbanás rázta meg a világgazdaságot; az olajat behozó ipari országok költségei ugrásszerűen megnőttek.
+- A szabványos tömegáru-termelés közben telítette a piacokat, ezért több hagyományos iparágban, például az acéliparban túltermelési válság alakult ki.
+- A világgazdasági korszakváltás nyomán a nehézipar helyett a csúcstechnológia, a szolgáltatások és a rugalmasabb termelés került előtérbe.
+- A vállalatok a költségek csökkentésére tömegesen helyeztek át gyárakat az olcsóbb munkaerejű országokba.
+= Világpiac és világtermékek
+? Mitől lesz világtermék egy áru?
+? Mit jelent az uniformizálódás?
+- A világpiac az országhatárokon átívelő áru-, szolgáltatás- és tőkecsere rendszere.
+- A világtermék szinte mindenütt kapható, és nagyjából azonos formában ismerik; példa a Coca-Cola, a Nescafé vagy a McDonald's kínálata.
+- A szokások és a kulturális termékek is terjednek, keverednek és egységesülnek. Az amerikai minták átvételét amerikanizálódásnak nevezik.
+= Régiók és helyek szerepe
+? Hogyan erősödik a helyi szint a globalizáció idején?
+? Miért előnyös helyi terméket vásárolni?
+- Az egységesülésre válaszul felértékelődtek a helyi és térségi sajátosságok, amelyek az identitást is erősítik.
+- A származási hely értéknövelő lehet: ilyen a tokaji aszú. Egy térség zenéje is világszerte eladhatóvá válhat, mint a jamaicai reggae vagy a portugál fado.
+- A környékbeli termékek és szolgáltatások vásárlása a helyi gazdaságot erősíti.
+= A globalizáció előnyei és hátrányai
+? Sorolj fel három előnyt és három hátrányt!
+? Miért nőhetnek a különbségek a globalizáció során?
+? Mi a földrablás?
+- Előnyei közé sorolják a gyorsabb növekedést, az olcsóbb importot, az új munkahelyeket és az új technológiák terjedését.
+- Hátrányai között említik a hazai termékek kiszorulását, a munkahelyek megszűnését, a külföldi függőséget és a környezet terhelését.
+- A nagyvállalatok kihasználják az országok bérkülönbségeit, ezért a társadalmi-gazdasági egyenlőtlenség sok helyen fennmarad vagy erősödik.
+- Az államok mozgástere szűkült, szabályozó szerepük azonban megmaradt.
+- A globalizációkritikus mozgalmak az egyenlőtlenségek ellen lépnek fel, például a Világgazdasági Fórum idején tartott tüntetéseken.
+- Földrabláskor befektetők úgy szereznek meg nagy területeket, hogy közben sérülnek az ott élők jogai; a tankönyv kenyai példát mutat be.
+S A piacgazdaság alapja a magántulajdon, a profit és a verseny, az árakat főként a kereslet és a kínálat alakítja. A globalizáció világméretű összekapcsolódás, amelyet a közlekedés és az informatika fejlődése, valamint az 1970-es évek korszakváltása gyorsított fel. Hatására világtermékek terjednek el, ugyanakkor a helyi sajátosságok is felértékelődnek. Következményei vegyesek: növekedést és új technológiát hozhat, de fokozhatja a függőséget és az egyenlőtlenségeket.
+
+# 1003
+= Nemzetközi munkamegosztás
+? Mi a nemzetközi munkamegosztás lényege?
+? Miért nem azonos hasznú minden termelési szakasz?
+- Emelt szint: a nemzetközi munkamegosztás során az országok más-más tevékenységet végeznek, aszerint, hogy mihez kedvezők az adottságaik.
+- Emelt szint: a szakosodás (specializáció) hatékonyabbá teszi a termelést, de növeli a külső piacoktól való függést.
+- Egy ország fejlettsége attól is függ, milyen szerepet tölt be a világgazdaságban, és milyen a kapcsolata más térségekkel.
+- Az okostelefont jellemzően a centrumban, magas bérért fejlesztik, az összeszerelést alacsonyabb bérű térségekben végzik, ahol kisebb a profit.
+= Centrum, félperiféria, periféria
+? Mi különbözteti meg a centrumot a perifériától?
+? Milyen helyzetű a félperiféria?
+? Miért nem egységes egyik térségtípus sem?
+- A világgazdasági pólus (centrum térség) fejlett, tőkeerős és újító; itt végzik a legjövedelmezőbb tevékenységeket.
+- A periféria térség nyersanyagot, mezőgazdasági terméket és olcsó munkaerőt ad, a termelésből kisebb profit jut neki.
+- A félperiféria térség átmeneti helyzetű, közepesen fejlett, haszna a kettő közé esik.
+- A periféria elmaradottságát nagyrészt a centrum által szervezett munkamegosztás okozza, nem csupán a belső adottságok.
+- Minden térségtípuson belül vannak központok és peremterületek. Brazíliában São Paulo környéke ipari központ, az Amazónia viszont ritkán lakott perem.
+- Emelkedő pályára állhat egy ország, ha nagyobb értékű termelésre vált.
+- A duális gazdasági szerkezet azt jelenti, hogy egy országban modern, gyakran külföldi tőkéjű, exportáló szektor és elmaradott, hagyományos szektor él egymás mellett.
+= A triád és a gazdasági erőterek
+? Mely térségek alkotják a triádot?
+? Mit nevezünk világgazdasági erőtérnek?
+- A globális világgazdaság a 16. században nyugat-európai központtal jött létre.
+- A 20. században Észak-Amerika és Japán is centrummá vált. A Triád tagjai: Észak-Amerika, Nyugat-Európa és Japán.
+- A világkereskedelem jelentős részét e három térség bonyolítja le.
+- A világgazdasági erőtér országait szoros gazdasági kapcsolatok fűzik össze; centrum, félperiféria és periféria is lehet benne.
+- Az amerikai erőtér központja az USA és Kanada, hozzá kapcsolódik Latin-Amerika.
+= Hogyan marad fenn a centrumszerep?
+? Milyen eszközökkel őrzi meg előnyét a centrum?
+? Miért helyezik át a termelést a perifériára?
+- A centrum előnyét történetileg a gyarmatosítás, később a nemzetközi kereskedelem és a termelés áthelyezése tartotta fenn.
+- A kevésbé jövedelmező szakaszok, például a ruhavarrás, a perifériára kerülnek, mert ott kisebb a bér, az adó vagy más költség.
+- A megtakarítás a centrum vállalatainak nyereségét növeli.
+= Többpólusú világ
+? Mely országok alkották a BRICS-et, és miért fontosak?
+? Hogyan emelkedett fel Dél-Korea?
+? Miért válhat Kína centrummá?
+- Az újonnan iparosodott országok exportra termelő iparral zárkóztak fel: az első ázsiai csoport Dél-Korea, Tajvan, Szingapúr és Hongkong.
+- Dél-Korea a 20. század második felében autókkal, háztartási gépekkel és elektronikával jelent meg a világpiacon, és közben a lakosság jóléte is nőtt.
+- A BRICS országok eredeti köre: Brazília, Oroszország, India, Kína és a Dél-afrikai Köztársaság. A csoport neve a kezdőbetűkből áll.
+- Ebben az öt országban él a Föld lakóinak mintegy 40%-a, és a világ GDP-jének több mint ötödét adják.
+- A csoport 2024-től új tagokkal bővült, például Egyiptommal, Etiópiával és Iránnal.
+- Kína erőssége a nagy munkaerő, a sok természeti erőforrás, a rendelkezésre álló tőke és az egyre több csúcstechnológiai termék.
+= Nemzetközi kereskedelem
+? Mit mutat a külkereskedelmi mérleg?
+? Miről árulkodik az áruszerkezet?
+? Miért hátrányos a cserearányromlás?
+- A külkereskedelem két iránya a kivitel (export) és a behozatal (import).
+- Pozitív külkereskedelmi mérleg esetén a kivitel értéke a nagyobb, negatív külkereskedelmi mérleg esetén a behozatalé.
+- A külkereskedelmi áruszerkezet a fejlettségre utal: a periféria exportjában sok a nyersanyag, a centruméban a gép és a korszerű ipari termék.
+- Emelt szint: az árukereskedelem kézzelfogható termékek cseréje, a szolgáltatáskereskedelem például az idegenforgalmat, a szállítást és a pénzügyi szolgáltatásokat foglalja magában.
+- Emelt szint: cserearányromlás idején az exporttermékek ára elmarad az importcikkekétől, így ugyanannyi kivitelért kevesebb behozatal jár. Főleg a nyersanyagot eladó országokat sújtja.
+S A világgazdaságban a centrum, a félperiféria és a periféria más-más szerepet tölt be, és eltérő mértékben részesedik a profitból. A hagyományos centrumok a triád tagjai: Észak-Amerika, Nyugat-Európa és Japán. Előnyüket a termelés áthelyezése és a nemzetközi kereskedelem is fenntartja. A világ közben többpólusúvá vált: felemelkedtek az újonnan iparosodott országok, és megnőtt a BRICS országok, különösen Kína súlya. Az országok helyzetéről külkereskedelmük szerkezete és mérlege is sokat elárul.
+
+# 1004
+= Mi számít munkának?
+? Hogyan határozza meg a munkát a közgazdaságtan?
+? Miben tágabb a munka fogalma a hétköznapi értelmezésnél?
+- A közgazdaságtan szerint munka minden értéket előállító tevékenység.
+- A hétköznapokban többnyire a munkahelyen, fizetésért végzett tevékenységet értjük rajta, és a hivatalos statisztikák is főleg ezt mérik.
+- Tágabb értelemben munka minden olyan tevékenység, amely saját magunk vagy a háztartásunk szükségleteinek kielégítéséhez kell.
+= A munkaképes korú népesség csoportjai
+? Kik tartoznak a gazdaságilag aktív népességhez?
+? Mi a különbség az inaktív kereső és az eltartott között?
+? Ki számít munkanélkülinek?
+- Munkaképes korúnak a statisztika általában a 15–64 vagy a 15–74 éves népességet tekinti.
+- A gazdaságilag aktív népességet a foglalkoztatottak és a munkanélküliek alkotják.
+- Az aktív kereső foglalkoztatott: rendszeres munkával jut jövedelemhez.
+- Munkanélküli az, akinek nincs munkája, de keres, és munkába is tudna állni.
+- Az inaktív kereső nem dolgozik, de van jövedelme, például nyugdíja vagy gyermekgondozási ellátása.
+- Az eltartott saját jövedelem nélkül, mások jövedelméből él; ilyen a legtöbb tanuló és a háztartásbeli.
+= Mutatók a munkaerőpiacról
+? Mihez viszonyítják a munkanélküliségi rátát?
+? Mit mutat a foglalkoztatási ráta?
+- A foglalkoztatási ráta a foglalkoztatottak százalékos aránya a megfelelő korú népességben.
+- A munkanélküliségi ráta a munkanélküliek aránya a gazdaságilag aktívak között, tehát nem az egész népességhez mérik.
+- Példa: ha 100 aktív emberből 95 dolgozik és 5 munkát keres, a munkanélküliségi ráta 5%.
+- A két mutató együtt jelzi a gazdaság állapotát: válság idején a foglalkoztatás rendszerint csökken, a munkanélküliség nő.
+= Foglalkoztatási szerkezet
+? Mit fejez ki a foglalkoztatási szerkezet?
+? Hogyan változik a fejlődéssel?
+- A foglalkoztatási szerkezet a dolgozók megoszlása a primer, a szekunder, a tercier és a kvaterner szektor között.
+- Elárulja, milyen szerepe van egy településnek vagy országnak a munkamegosztásban.
+- A foglalkozási átrétegződés a dolgozók áramlása a szektorok között: először a mezőgazdaságból az iparba, később a szolgáltatásokba.
+- Emelt szint: a robotizáció ipari robotokkal vált ki emberi munkát. Pontosabbá és hatékonyabbá teszi a termelést, de egyszerűbb munkahelyeket szüntethet meg.
+= Fizetetlen munka
+? Miért nevezik láthatatlannak a háztartási munkát?
+? Milyen más fizetetlen munkaformák léteznek?
+- Háztartási munka például a főzés, a takarítás és a gyereknevelés; nagyobb részét nők végzik, a ház körüli munkák többségét férfiak.
+- Láthatatlan munkának is mondják, mert otthon zajlik, és a GDP-ben sem jelenik meg.
+- Becslés szerint a magyar GDP legalább negyedével nagyobb volna, ha a háztartási munkát is beleszámítanák.
+- A fizetetlen munka kiváltható fizetettel, például bébiszitterrel vagy éttermi étkezéssel.
+- Az önkéntes munka valamely közösséget szolgál, például a Vöröskereszt vagy egy helyi sportegyesület keretében.
+- Kölcsönösségi alapú munka, amikor két ember szívességet cserél, például nyelvórát gyerekfelügyeletért.
+= A bérmunka változó formái
+? Mi jellemzi a „tipikus” munkaviszonyt?
+? Milyen rugalmas formák terjednek?
+- A tipikusnak tartott bérmunka teljes munkaidős, határozatlan idejű, társadalombiztosítással és érdekképviselettel jár.
+- Ez a forma valójában csak 1945 után, néhány évtizedig és főleg a centrumtérségekben volt meghatározó.
+- A rugalmas formák, például a távmunka vagy az önálló vállalkozás, egyes csoportoknak vonzó lehetőséget jelentenek.
+= Olcsó munkaerő és modern rabszolgaság
+? Miért települ a termelés a perifériára?
+? Hol fordul elő ma is kényszermunka?
+- Az olcsó munkaerő fő forrása a periféria, ahol nő a munkaképes korúak száma, és a nemzetközi vállalatok egyre több termelést helyeznek ide.
+- Az alacsony bérek teszik lehetővé sok világtermék olcsó árát.
+- A gyermekmunka és a rabszolgaság a tiltás ellenére ma is létezik. A rabszolgaságot az Emberi jogok egyetemes nyilatkozata is tiltja.
+- Nemzetközi becslések szerint több mint 40 millió ember él a rabszolgasághoz hasonló helyzetben; a 2021-es adat már mintegy 50 millió.
+- Formái: kizsákmányolt vendégmunkások, akiktől elveszik az útlevelüket, állami munkatáborok és kényszerházasság.
+S A munka tágabb fogalom a fizetett állásnál, mert a háztartási, az önkéntes és a kölcsönös segítségen alapuló munka is értéket teremt. A munkaképes korúak gazdaságilag aktívak (foglalkoztatottak, munkanélküliek) vagy inaktívak (inaktív keresők, eltartottak) lehetnek. A foglalkoztatási szerkezet jelzi egy ország fejlettségét és helyét a munkamegosztásban. A globális gazdaságban egyszerre terjednek a rugalmas munkaformák és marad fenn az olcsó, olykor kényszerített munka.
+
+# 1005
+= A transznacionális vállalat fogalma
+? Miről ismerhető fel a transznacionális vállalat?
+? Mi az anyavállalat és a leányvállalat szerepe?
+- A transznacionális vállalat (TNC) országhatárokon átívelően működik, termelését világméretben szervezi.
+- Célja, hogy az országok eltérő adottságait kihasználva a legkisebb ráfordítással a legnagyobb profitot érje el.
+- Az anyavállalat a központ: itt születnek a stratégiai döntések, és rendszerint itt folyik a kutatás-fejlesztés. Legtöbbször centrumtérségben található.
+- A leányvállalat külföldön működő, az anyacég irányítása alatt álló egység, amely termel, szolgáltat vagy értékesít. Sok ilyen van a félperiférián és a periférián.
+- Emelt szint: a multinacionális vállalat központja egy országban van, de több országban tart fenn leányvállalatot. A hétköznapi nyelv gyakran a TNC szinonimájaként használja.
+= Kialakulás és súly a világgazdaságban
+? Mikor nőtt meg a TNC-k szerepe?
+? Mekkora részük van a világkereskedelemben?
+- A több országban működő nagyvállalatok a kapitalizmussal és a globalizációval együtt jelentek meg.
+- Súlyuk az 1970-es évek gazdasági átalakulása után nőtt meg igazán.
+- A világkereskedelem mintegy 80%-a kapcsolódik valamilyen módon a tevékenységükhöz.
+- A 2020-as rangsorban a legnagyobb árbevételű cég az amerikai Walmart volt, 2,2 millió dolgozóval; az élmezőnyben sok volt a kínai és az olajipari vállalat.
+= Telepítő tényezők I.: erőforrások és piac
+? Mit nevezünk telepítő tényezőnek?
+? Melyik tényező a legfontosabb egy vaskohónál és melyik egy fodrászatnál?
+- Telepítő tényező minden olyan adottság, amely miatt egy cég az adott helyet választja telephelyének. Fontosságuk iparáganként és koronként változik.
+- Nyersanyag és energia: a vaskohó szívesen települ vasérc- vagy kokszlelőhely közelébe.
+- Munkaerő: számít a létszáma, a képzettsége és a bérszínvonala.
+- Szállítás: a jó közlekedési kapcsolat olcsóbbá teszi az alapanyag és a késztermék mozgatását.
+- Fogyasztópiac: közel kell lennie a romlandó áruk gyártásának és a személyes szolgáltatásoknak, például a fodrászatnak.
+= Telepítő tényezők II.: tudás és környezet
+? Hogyan befolyásolja az állam a telephelyválasztást?
+? Miért előnyös a hasonló cégek közelsége?
+- Tudás és innováció: a fejlesztő cégek az egyetemek és kutatóintézetek közelségét keresik.
+- Beszállítók és hasonló vállalatok jelenléte: könnyebb az együttműködés, és van helyben szakértelem.
+- Telekár: a nagy helyigényű üzemek az olcsóbb városszéli területekre költöznek.
+- Szabályozás és politika: hatnak az adókulcsok, a beruházási támogatások, valamint a környezetvédelmi és munkajogi előírások.
+- Emelt szint: az ipari park közművekkel ellátott, kijelölt terület, ahová gyakran kedvezményekkel vonzzák a vállalkozásokat.
+= A termelés szervezésének típusai
+? Melyik három módon oszthatják meg a munkát a telephelyek?
+? Mely feladatok maradnak a centrumban?
+- Termelési lánc: a telephelyek a gyártás egymást követő szakaszait végzik.
+- Összeszerelő típus: az egyes üzemek más-más részegységet készítenek, ezeket egy helyen szerelik össze; jó példa az Airbus repülőgépe.
+- Termékek szerinti szakosodás: minden leányvállalat más készterméket gyárt, majd kicserélik egymás között.
+- A nagy hasznú feladatok (kutatás, formatervezés, marketing) többnyire a centrumban maradnak.
+- A kisebb hasznú munkákat (összeszerelés, könyvelés, telefonos ügyfélszolgálat) gyakran a perifériára szervezik ki.
+= Beszállítók és kiszervezés
+? Mi a beszállítói rendszer lényege?
+? Mit szerveznek ki a vállalatok?
+- Ma kevés terméket készít el teljesen egyetlen cég: az autógyár például más vállalattól veszi a szélvédőt.
+- Beszállító lehet egy másik TNC vagy egy helyi kis- és középvállalat is; versenyeznek a megrendelésekért.
+- Egy beszállító több márkának is dolgozhat, így ugyanaz a processzor különböző gyártók telefonjában is megtalálható.
+- Szolgáltatásokat is kiszerveznek, például a könyvelést és a takarítást.
+= Vállalati példák
+? Hogyan fejlődött az Audi győri üzeme?
+? Miért lett világcég a Nestlé?
+- A győri Audi Hungaria 1993-ban jött létre motorgyártásra. 1998-ban kezdődött az Audi TT összeszerelése, a karosszériák Ingolstadtból érkeztek.
+- Győrben 2013 óta teljes járműgyár működik, vagyis a gyártás minden fő szakasza helyben zajlik, és fejlesztést is végeznek.
+- A svájci Nestlé tejalapú bébitáppal indult az 1860-as években. 1938-ban jelent meg a Nescafé, a második világháború után pedig sok más céget felvásárolt.
+- A sportcipőt is világméretben gyártják: a tervezés Németországban, a részek gyártása és az összeállítás nagyrészt Ázsiában történik, az eladás világszerte.
+S A transznacionális vállalatok termelésüket világszinten szervezik meg, és kihasználják az országok eltérő adottságait. Az anyavállalat többnyire a centrumban irányít és fejleszt, a leányvállalatok sokszor a félperiférián és a periférián termelnek. Telephelyüket a telepítő tényezők alapján választják ki, például a munkaerő, a piac, a szállítás és az állami szabályozás szerint. A gyártás szakaszait megosztják a telephelyek és a beszállítók között. A világkereskedelem nagy része hozzájuk kötődik.
+
+# 1006
+= Az állam gazdasági szerepei
+? Miért nem működhet a piacgazdaság állam nélkül?
+? Milyen szerepekben jelenik meg az állam a gazdaságban?
+- Az állam alkotja meg a gazdaság működési szabályait, törvényekkel védi a magántulajdont és biztosítja a piaci csere kereteit.
+- Tulajdonos is: vállalatai, földjei és ingatlanjai az állami vagyon részei. A francia állam például a Renault autógyár 15%-át birtokolja.
+- Közszolgáltatásokat nyújt, például oktatást, egészségügyi ellátást, közlekedést és ivóvizet; ezek értéke a GDP-be is beleszámít.
+- Megrendelő és fogyasztó, például amikor magáncéggel építtet autópályát.
+- Nagy munkaadó a közszolgáltatásokban és a közigazgatásban.
+= Gazdaságpolitika és adók
+? Milyen eszközökkel befolyásolja az állam a gazdaság szereplőit?
+? Mire fordítja az állam az adókat?
+- A gazdaságpolitika a vállalatok és a háztartások eltérő érdekei között próbál egyensúlyt teremteni.
+- Támogató eszközei a közvetlen támogatás, a kedvezmény és a kedvező jogszabály.
+- Korlátozó eszközei az adó, a vám és a törvényi tilalom.
+- Az adó kötelező befizetés közvetlen ellenszolgáltatás nélkül, a közkiadások fő fedezete; például az áfa és a személyi jövedelemadó.
+= Eltérő államfelfogások
+? Miben tér el a kontinentális európai és az angolszász felfogás?
+? Mit biztosít a jóléti állam?
+- Európa kontinentális országaiban hagyományosan erősebb az állami szabályozás, és fontos cél az egyenlő hozzáférés a közszolgáltatásokhoz.
+- Az angolszász országokban (Nagy-Britannia, USA) a szabadpiaci szemlélet az erősebb: kisebb az állami beavatkozás, és a közszolgáltatók között is gyakoribb a verseny.
+- Emelt szint: a jóléti állam az adóbevételek nagy részét újraelosztja, és széles körű szociális, egészségügyi és oktatási ellátást nyújt.
+- Emelt szint: a szociális háló a segélyek, a munkanélküli-ellátás és a nyugdíj rendszere, amely megvédi a bajba jutottakat az elszegényedéstől.
+= Az állam a centrumban és a periférián
+? Miért stabilabbak a centrum államai?
+? Mi a felzárkózás két útja?
+? Miért gyengébb sok periférián fekvő állam?
+- A centrumországok vezető vállalatainak haszna és a más térségekből származó erőforrások viszonylagos jólétet és stabil államot tesznek lehetővé.
+- A félperiféria fő célja a felzárkózás. Ennek egyik útja a hazai tőke megerősítése: Dél-Koreában az állam családi vállalatokat támogatott.
+- A másik út a világpiaci nyitás és a külföldi tőke bevonása; a rendszerváltoztatás után Kelet-Közép-Európa ezt választotta.
+- Latin-Amerikában a két út váltakozott, és ezt diktatórikus és demokratikus időszakok váltakozása kísérte.
+- A periféria államai kevés forrásból gazdálkodnak, ezért hatalmuk gyakran a hadseregre támaszkodik.
+= Az állam területi szintjei
+? Milyen szinteken működik az állam?
+? Mely feladatokat láthatnak el az önkormányzatok?
+- Magyarországon a legtöbb állami feladatot a központi állam végzi.
+- Máshol erős a regionális szint: Németországban a tartományok, Svájcban a kantonok, Szerbiában a Vajdaság rendelkezik saját hatáskörökkel.
+- A települési önkormányzat kaphat szociális, oktatási vagy egészségügyi feladatokat, és kivethet bizonyos helyi adókat.
+- Állami feladatot piaci vagy civil szervezet is elláthat, például az egészségügyben.
+= Kereskedelempolitika
+? Mi a különbség a szabadkereskedelem és a protekcionizmus között?
+? Hogyan korlátozható a behozatal?
+? Mikor alkalmaznak embargót?
+- A szabadkereskedelem idején vámok és mennyiségi korlátok nélkül áramlanak az áruk az országok között.
+- A protekcionizmus a hazai termelőket védi a külföldi versenytől.
+- Fő eszközei a vám, vagyis a határt átlépő áru pénzbeli terhe, és a kvóta, amely a behozható vagy kivihető mennyiséget korlátozza.
+- Emelt szint: az exporttámogatás (szubvenció) állami pénzzel teszi olcsóbbá a kivitelt.
+- Emelt szint: árudömping esetén a terméket a költségek vagy a belföldi ár alatt adják el külföldön, hogy kiszorítsák a versenytársakat.
+- Emelt szint: az embargó politikai célú kereskedelmi tilalom, például fegyver vagy kőolaj szállítására.
+= Állam és transznacionális vállalatok
+? Miért támogatja egy állam a TNC-ket?
+? Miért és hogyan korlátozza őket?
+- A centrumállamok a szabadkereskedelemmel segítik saját TNC-ik terjeszkedését, de ez hazai munkahelyek elvesztésével járhat.
+- A félperiféria és a periféria adókedvezménnyel, beruházási támogatással és különleges gazdasági övezettel vonzza a cégeket; ilyen övezet Botswanában is működik.
+- A várt előny a munkahelyteremtés, a GDP növekedése és a hazai beszállítók bekapcsolódása.
+- A korlátozás eszközei a különadó, a vám, a profit kivitelének szabályozása és a hazai cégek előnyben részesítése.
+S Az állam a piacgazdaság működésének feltétele: szabályoz, gazdaságpolitikát folytat, tulajdont birtokol és közszolgáltatásokat nyújt. Szerepe eltér a centrumban, a félperiférián és a periférián, és a történeti hagyományok is formálják. Feladatait a központi állam, a régiók és az önkormányzatok között osztja meg. Kereskedelempolitikája a szabadkereskedelem és a protekcionizmus között mozog. A transznacionális vállalatokat támogathatja vagy korlátozhatja is, attól függően, milyen előnyt és kockázatot lát bennük.
+
+# 1007
+= Miért működnek együtt az országok?
+? Milyen előnyei és hátrányai vannak az integrációnak?
+? Mi a különbség a gazdasági integráció és az ágazati szervezet között?
+- Az integráció önálló országok kapcsolatainak elmélyülése közös szabályok és intézmények révén; a létrejött szervezetet is így nevezik.
+- Előnyei: könnyebb a partnerek piacára jutni, és a közös szabályok védelmet adnak a külső versenytársakkal szemben. Hátránya, hogy a tagok bizonyos kérdésekben már nem dönthetnek egyedül.
+- Az integrációk bővülhetnek, mélyülhetnek, de ki is lehet lépni belőlük: az Egyesült Királyság 2020-ban hagyta el az EU-t.
+- Az ágazati szervezetek nem integrációk, egy-egy területre összpontosítanak. A Kőolaj-exportáló Országok Szervezete (OPEC) például 1960 óta hangolja össze a tagok olajkitermelését.
+= Az integráció szintjei
+? Sorold fel az integráció fokozatait a leglazábbtól a legszorosabbig!
+? Miben több a vámunió a szabadkereskedelmi övezetnél?
+? Mi a közös piac négy szabadsága?
+- Kedvezményes (preferenciális) kereskedelmi övezet: a tagok egyes árukra kölcsönös kedvezményt, például alacsonyabb vámot adnak.
+- Szabadkereskedelmi övezet: egymás között eltörlik a vámokat és a kvótákat, de kifelé mindegyik tag saját szabályokat alkalmaz.
+- Vámunió: a belső szabad kereskedelem mellett kifelé egységes vámokat vezetnek be.
+- Közös piac: szabadon áramlanak az áruk, a szolgáltatások, a tőke és a munkaerő.
+- Gazdasági unió: a tagok a gazdaságpolitikájukat is összehangolják. Pénzügyi (monetáris) unió: közös pénz és közös központi bank működik, mint az euróövezetben.
+- Politikai unió: a legmagasabb fok, amelyben a tagok például a külügyekben és a védelemben is közösen döntenek.
+= Az Európai Unió
+? Hogyan jött létre az Európai Unió?
+? Milyen szintre jutott az EU integrációja?
+- Elődjét, az Európai Gazdasági Közösséget hat ország hozta létre az 1957-es római szerződéssel: az NSZK, Franciaország, Olaszország, Belgium, Hollandia és Luxemburg.
+- Az Európai Unió az 1993-ban hatályba lépett maastrichti szerződéssel jött létre, ma 27 tagállama van. Magyarország 2004 óta tag.
+- Az EU gazdasági unió; monetáris uniót csak az eurót használó tagállamok alkotnak, Magyarország nem tartozik közéjük.
+- A regionális politika az EU támogatási rendszere, amely az elmaradott térségek felzárkózását segíti.
+= Az EU intézményei
+? Miben különbözik az Európai Tanács és az Európai Unió Tanácsa?
+? Melyik intézmény javasol, és melyik dönt a jogszabályokról?
+- Az Európai Parlament képviselőit a polgárok ötévente közvetlenül választják. Fő ülésezési helye Strasbourg.
+- Az Európai Unió Tanácsa a tagállamok szakminisztereiből áll, és a Parlamenttel közösen alkot jogszabályokat.
+- Az Európai Bizottság jogszabályokat javasol és végrehajt; tagállamonként egy biztosa van, székhelye Brüsszel.
+- Az Európai Tanács az állam- és kormányfők testülete, az általános politikai irányt jelöli ki.
+- Az Európai Unió Bírósága Luxembourgban őrködik az uniós jog egységes értelmezésén, az Európai Központi Bank Frankfurtból irányítja az euró pénzügypolitikáját.
+- Emelt szint: az Európa Tanács nem EU-intézmény. Az 1949-ben alapított strasbourgi szervezet az emberi jogokat és a demokráciát védi.
+= Gazdasági szervezetek más térségekben
+? Mely országok tartoznak az USMCA-hoz és a Mercosurhoz?
+? Milyen szintet ért el a GCC?
+- Emelt szint: az Amerikai Egyesült Államok−Mexikó−Kanada Egyezmény (USMCA) szabadkereskedelmi megállapodás, 2020-ban váltotta fel az 1994 óta működő NAFTA-t.
+- Emelt szint: a Dél-amerikai Közös Piac (MERCOSUR) 1991-ben alakult Brazília, Argentína, Uruguay és Paraguay részvételével, székhelye Montevideo.
+- Emelt szint: az Ázsiai és Csendes-óceáni Gazdasági Együttműködés (APEC) 1989-ben Canberrában indult, 21 tagja van, célja a kereskedelem szabadabbá tétele. A Délkelet-ázsiai Nemzetek Szövetsége (ASEAN) 1967 óta működik; tagja például Indonézia, Thaiföld, Szingapúr és Vietnám.
+- Az Öböl Menti Együttműködési Tanács (GCC) hat arab államot fog össze 1981 óta; közös piacát 2007-ben hirdették meg.
+= Az ENSZ és szakosított szervezetei
+? Mi az ENSZ legfőbb célja?
+? Melyik szervezet foglalkozik az élelmezéssel, a munkával és az egészségüggyel?
+- Az Egyesült Nemzetek Szervezete (ENSZ) 1945-ben alakult, székhelye New York. Fő célja a nemzetközi béke és biztonság megőrzése.
+- Az ENSZ Nevelésügyi, Tudományos és Kulturális Szervezete (UNESCO) párizsi, az Egészségügyi Világszervezet (WHO) genfi székhelyű.
+- A FAO az élelmezéssel és a mezőgazdasággal, az ILO a munkavállalók jogaival, a bécsi IAEA az atomenergia békés felhasználásával foglalkozik.
+- Emelt szint: a mennyiségi éhezés azt jelenti, hogy az ember nem jut elég kalóriához; leküzdése a FAO egyik fő célja.
+= További világszervezetek
+? Mi a WTO feladata?
+? Mi a NATO, és mióta tagja Magyarország?
+- Emelt szint: a Világkereskedelmi Szervezet (WTO) 1995-ben lépett a GATT helyébe, Genfből felügyeli a világkereskedelem szabályait.
+- Emelt szint: a Gazdasági Együttműködési és Fejlesztési Szervezet (OECD) 1961 óta főleg a fejlett piacgazdaságokat tömöríti, székhelye Párizs.
+- Emelt szint: a G8 a vezető ipari hatalmak fóruma volt. Oroszország részvételét 2014-ben felfüggesztették, azóta G7 néven működik.
+- Az Észak-atlanti Szerződés Szervezete (NATO) 1949-ben alapított katonai szövetség, Magyarország 1999 óta tagja.
+= Regionális együttműködések
+? Mi a különbség a régió és az eurorégió között?
+? Milyen gondokat oldanak meg közösen a szomszédos országok?
+- A régió közös természeti, gazdasági vagy kulturális vonások alapján elkülönülő terület. Az eurorégió határon átnyúló társulás, ilyen az 1993-ban alapított Kárpátok Eurorégió.
+- A regionális együttműködés szomszédos országok kapcsolata; a Visegrádi Együttműködés (V4) tagjai 1991 óta Magyarország, Lengyelország, Csehország és Szlovákia (kezdetben Csehszlovákia).
+- Az együttműködés a gond méretéhez igazodik: a helyi probléma (például egy illegális szemétlerakó) az önkormányzat dolga, a regionális probléma (például egy folyó szennyezése) államközi összefogást kíván.
+S Az országok azért működnek együtt, mert így nagyobb piachoz és közös védelemhez jutnak, cserébe döntési szabadságuk egy részéről lemondanak. Az integráció fokozatai a kedvezményes övezettől a szabadkereskedelmi övezeten, a vámunión és a közös piacon át a gazdasági, a pénzügyi és a politikai unióig vezetnek. A legmélyebb gazdasági integráció a 27 tagú Európai Unió, amelynek egy része közös pénzt is használ. Más térségekben az USMCA, a Mercosur vagy az APEC működik. A világméretű együttműködés legfontosabb szervezete az ENSZ.
+
+# 1050
+= A pénz kialakulása és formái
+? Miben más az árupénz és a mai pénz értéke?
+? Mi a különbség a készpénz és a számlapénz között?
+- Emelt szint: a pénz előtt árucsere (barter) folyt, vagyis terméket közvetlenül termékre cseréltek.
+- Emelt szint: az árupénz önmagában is értékes vagy keresett tárgy volt, például só, korall, gyöngy vagy nemesfém.
+- A mai pénz értékét közmegegyezés és a kibocsátóba vetett bizalom adja, nem az anyaga.
+- A készpénz két formája a papírpénz (bankjegy) és a fémpénz (érme).
+- A bankszámlapénz csak a bank nyilvántartásában létezik, ezért gyorsan és olcsón mozgatható.
+- A folyószámla a napi pénzforgalmat szolgálja, és a hozzá tartozó bankkártyával közvetlenül lehet fizetni.
+= A pénz funkciói
+? Melyik funkciót tölti be a pénz vásárláskor és melyik megtakarításkor?
+? Mikor nevezzük nemzetközi pénznek?
+- A pénz értékmérő: kifejezi az áruk és a szolgáltatások értékét.
+- Általános csereeszköz, mert bármilyen árura elcserélhető.
+- Fizetőeszköz, például adó, számla vagy tartozás rendezésekor.
+- A vagyonfelhalmozás eszköze, mert félretehető és gyűjthető.
+- Az országhatárokon túl is elfogadott pénz nemzetközi pénzként működik; ilyen az USA-dollár és az euró.
+= Külföldi pénzek
+? Mi a különbség a valuta és a deviza között?
+? Mit mutat a valutaárfolyam?
+- A valuta külföldi készpénz, például a nyaraláshoz váltott euró.
+- A deviza külföldi pénznemben fennálló számlapénz vagy követelés.
+- A konvertibilitás azt jelenti, hogy egy pénz szabadon átváltható más országok pénzére.
+- A valutaárfolyam megadja, mennyit ér az egyik ország pénze a másikéban. Ha egy euróért több forintot kell adni, a forint gyengült.
+= A háztartás költségvetése
+? Milyen bevételei lehetnek egy háztartásnak?
+? Mi történik, ha a kiadás több, mint a bevétel?
+- Emelt szint: a költségvetés adott időszak tervezett bevételeinek és kiadásainak pénzügyi terve; a családoknak is hasznos elkészíteni.
+- Bevétel származhat munkából (bér, jutalom), tulajdonból (bérleti díj, osztalék, kamat), társadalmi juttatásból (nyugdíj, családi pótlék) és egyéb forrásból (örökség, nyeremény).
+- A természetbeni jövedelem nem pénz, hanem például céges autó vagy munkáért kapott termény.
+- A kiadásokat a szükségletek szabják meg, ezek országonként, koronként és emberenként eltérnek.
+- Ha marad pénz, megtakarítás keletkezik, amely befektethető; ha hiány van, kölcsönből pótolható.
+= Megtakarítás és kamat
+? Mi a kamat, és mi a kamatláb?
+? Mire jó az EBKM?
+- A kamat a kölcsönvett pénz használati díja: az adós fizeti, a betétes kapja.
+- A kamatláb a kamat százalékban kifejezett mértéke.
+- A hozam a befektetésen elért jövedelem a befektetett összeghez viszonyítva. A nagyobb várható hozam többnyire nagyobb kockázattal jár.
+- Emelt szint: az EBKM egységesen számított betéti kamatmutató, segítségével a bankok ajánlatai összehasonlíthatók.
+= Hitelek fajtái
+? Mi a különbség a hitel és a kölcsön között?
+? Melyik kockázatosabb: a fix vagy a változó kamatozású hitel?
+? Miért veszélyes a devizahitel?
+- A hitel szerződésben rögzített lehetőség a pénzhez jutásra; ha élünk vele, kölcsönt veszünk fel.
+- A rövid lejáratú hitel általában egy éven belül visszafizetendő; a hosszú lejáratú hitel több évre szól, például lakásvásárlásra.
+- Rögzített (fix) kamatozású hitel esetén a törlesztés előre kiszámítható; változó kamatozású hitel törlesztője a futamidő alatt nőhet vagy csökkenhet.
+- A devizahitel más ország pénznemében nyilvántartott kölcsön. Ha a hazai pénz gyengül, nő a tartozás és a törlesztőrészlet.
+- Emelt szint: a támogatott hitel kamatát az állam közpénzből mérsékli, például lakásvásárláskor.
+= Felelős hitelfelvétel
+? Mit vizsgál a bank a hitel előtt?
+? Miért a THM-et érdemes összehasonlítani?
+? Hogyan alakul ki az adósságcsapda?
+- A hitelképesség azt mutatja, mennyire várható, hogy az ügyfél fizetni tud; a bank a jövedelmet, a vagyont és a korábbi fizetéseket nézi.
+- Emelt szint: az önerő a vásárló saját pénze, lakáshitelnél a bank megköveteli.
+- Emelt szint: a THM (teljes hiteldíjmutató) a kamaton kívül a kötelező díjakat is tartalmazza, ezért jól összehasonlíthatók vele a hitelek.
+- Emelt szint: az adósságcsapda lényege, hogy a régi tartozást már csak újabb kölcsönből lehet törleszteni, így az adósság egyre nő.
+S A pénz értékmérő, csere-, fizető- és felhalmozási eszköz; ma készpénzként és számlapénzként használjuk. A háztartás költségvetése a bevételek és a kiadások terve: a többlet megtakarítható, a hiányt kölcsön pótolhatja. A kölcsönért kamatot kell fizetni, teljes költségét a THM mutatja. A változó kamat és a devizahitel kockázatos, a túlzott eladósodás pedig adósságcsapdához vezethet.
+
+# 1051
+= A vállalkozás célja és formái
+? Mi a vállalkozások célja?
+? Miben tér el az egyéni és a társas vállalkozás?
+- Az üzleti vállalkozás terméket állít elő vagy szolgáltatást nyújt, célja a profit.
+- A nonprofit szervezet bevételét nem osztja szét nyereségként, hanem a közhasznú vagy más kitűzött céljára fordítja.
+- Emelt szint: az egyéni vállalkozás egyetlen ember tevékenysége, aki a tartozásokért a saját vagyonával is felel.
+- Emelt szint: a társas vállalkozás önálló szervezet, formái például a betéti társaság (bt.), a korlátolt felelősségű társaság (kft.) és a részvénytársaság (rt.).
+- A szövetkezet a tagok közös gazdálkodására épülő vállalkozási forma.
+= Honnan van pénze a vállalatnak?
+? Melyek a finanszírozás belső és külső forrásai?
+? Miért bocsát ki egy cég részvényt?
+- Működőtőke a termelésbe vagy a szolgáltatásba fektetett tőke, amely a cég alapítását, működését vagy bővítését szolgálja.
+- Belső forrás a tulajdonosok saját pénze és a visszaforgatott profit.
+- Külső forrás a bankhitel és az értékpapír-kibocsátás.
+- A részvénytársaság részvényeket ad el a befektetőknek, így visszafizetési kötelezettség nélkül jut pénzhez, de új tulajdonosokat kap.
+- Kötvény kibocsátásakor a cég kölcsönt vesz fel a befektetőktől, ezt kamattal fizeti vissza.
+- Emelt szint: az állami támogatás általában vissza nem térítendő, az EU-támogatás pedig a közös uniós költségvetésből származik. Mindkettőhöz gyakran önerő is kell.
+= Likviditás, üzleti terv, beszámoló
+? Miért fontos a likviditás?
+? Mit tartalmaz az üzleti terv?
+- Emelt szint: a likviditás azt mutatja, mennyi gyorsan elkölthető pénze van a cégnek az esedékes kifizetésekhez.
+- Likvid eszköz a készpénz és a folyószámlán lévő pénz; egy gyárépület nem az, mert lassan tehető pénzzé.
+- Nyereséges cég is bajba kerülhet, ha nem tudja időben kifizetni a számláit.
+- Az üzleti terv számokkal és szövegesen mutatja be a vállalkozás helyzetét és céljait. A vezetőknek és a finanszírozóknak egyaránt fontos.
+- Az éves beszámoló az elmúlt év működését és eredményeit foglalja össze.
+= Külföldi működőtőke
+? Mi számít külföldi működőtőke-befektetésnek?
+? Kik a legnagyobb tőkekivitelők?
+- A működőtőke-befektetés külföldön új üzem vagy leányvállalat alapítása, illetve jelentős tulajdonrész vásárlása; angol rövidítése FDI.
+- A befektető tartósan jelen van, és beleszól a vállalat irányításába.
+- A legnagyobb tőkekivitelők az USA, Japán, Nyugat-Európa országai és Kína.
+- A legtöbb működőtőke a centrumtérségekbe és Kelet-Ázsiába érkezik.
+= Beruházástípusok és hatásaik
+? Mi a különbség a zöldmezős és a barnamezős beruházás között?
+? Milyen előnye és kockázata van a külföldi tőkének?
+- Emelt szint: a zöldmezős beruházás korábban beépítetlen területen, teljesen új létesítményt hoz létre.
+- Emelt szint: a barnamezős (rekonstrukciós) beruházás régi, felhagyott ipari területet hasznosít újra, és a meglévő közművekre építhet.
+- Előny: a tőkében szegény országokban növekedést, munkahelyeket és új technológiát hozhat.
+- Kockázat: a tőke ki is vonható, ez sérülékennyé teszi a befogadó gazdaságot; a profit egy része is külföldre kerül.
+= Sikeres informatikai vállalkozások
+? Hogyan jutott tőkéhez a Google és a Prezi?
+- A Google alapítói, Larry Page és Sergey Brin a Stanford Egyetemen ismerkedtek meg. Keresőjük eredeti neve BackRub volt.
+- A céget 1998-ban alapították, főleg kockázati tőkések finanszírozták, 2004-ben pedig tőzsdére lépett.
+- A Prezi magyar alapítású cég, bemutatókészítő programja 2009-ben vált nyilvánosan elérhetővé. Újítása a nagyítható, térben mozgó előadás.
+- A Prezi európai és amerikai befektetők pénzéből növekedett, Budapesten és San Franciscóban nyitott irodát.
+S A vállalkozások profitszerzésre jönnek létre, és működésükhöz tőkére van szükségük. Ez származhat a tulajdonosoktól, a visszaforgatott nyereségből, bankhitelből vagy értékpapírok eladásából. A cégnek likvidnek kell maradnia, céljait pedig üzleti tervben rögzíti. A külföldi működőtőke munkahelyet és növekedést hozhat, de kivonása sérülékennyé teszi a befogadó országot. Az induló informatikai cégek példája mutatja, hogy a jó ötlethez befektető is kell.
+
+# 1052
+= Az államháztartás
+? Mi az államháztartás, és milyen részei vannak?
+? Honnan származnak a bevételei, és mire költ?
+- Emelt szint: az államháztartás az állam gazdálkodási rendszere, amelyből a közfeladatokat fedezik.
+- Két nagy alrendszere a központi költségvetés és az önkormányzatok költségvetése.
+- Bevételei: adók, járulékok, illetékek, vámok és bírságok a háztartásoktól, a vállalatoktól és külföldről.
+- Kiadásai: segélyek és más juttatások, közszolgáltatások, vásárlások, beruházások és támogatások.
+= A költségvetés egyensúlya
+? Mikor van egyensúlyban a költségvetés?
+? Mi a különbség a deficit és a szufficit között?
+- Az állam éves bevételeit és kiadásait a költségvetés tervezi meg, ezt az országgyűlés fogadja el.
+- Emelt szint: költségvetési egyensúly esetén a bevételek és a kiadások megegyeznek.
+- Emelt szint: mérleghiány (deficit) akkor keletkezik, ha a kiadás a több; ezt többnyire hitelből fedezik.
+- Emelt szint: mérlegtöbblet (szufficit) esetén a bevétel a több, ebből adósságot lehet törleszteni vagy tartalékot képezni.
+= Támogatások
+? Miben más az állami támogatás, mint a hitel?
+? Mi a célja az uniós támogatásoknak?
+- Emelt szint: az állami támogatás olyan juttatás, amelyet a kedvezményezettnek általában nem kell visszafizetnie; ilyen a munkahelyteremtő beruházás segítése.
+- Emelt szint: az EU-támogatás a térségek fejlettségi különbségeit mérsékli. Egy része vissza nem térítendő, más része visszafizetendő.
+- A támogatást adókból vagy közös befizetésekből fedezik, ezért felhasználását szabályokhoz kötik és ellenőrzik.
+= Államadósság
+? Kitől vesz fel hitelt az állam?
+? Mi a különbség a belső és a külső adósság között?
+? Miért a GDP-hez viszonyítják az adósságot?
+- Az állam akkor vesz fel kölcsönt, ha a bevételei nem fedezik a kiadásait.
+- Hitelezője lehet a lakosság, vállalat, bank vagy nemzetközi szervezet, például az IMF és a Világbank.
+- Gyakori módja az állampapír kibocsátása, amelyet az állam a futamidő végén kamattal fizet vissza.
+- Emelt szint: a belső adósságállomány hazai hitelezőkkel, a külső adósságállomány külföldiekkel szemben áll fenn. Az utóbbi jellemzően devizában törlesztendő, ezért az árfolyam is hat rá.
+- Az adósság nagyságát a GDP százalékában adják meg, mert így a különböző méretű országok is összevethetők.
+= Eladósodás és adósságválság
+? Hogyan jut egy ország adósságválságba?
+? Mi vezetett az 1980-as évek válságához?
+? Mit jelent az átütemezés?
+- Emelt szint: eladósodás során az adósság gyorsabban nő, mint a törlesztés képessége. Adósságcsapda esetén az új hitel már a régi törlesztését és kamatát fedezi.
+- Emelt szint: adósságválság alakul ki, ha az ország nem tudja fizetni az esedékes törlesztést és kamatot.
+- Emelt szint: az átütemezés a hitelezővel megegyezve módosítja a fizetési határidőket, rendszerint hosszabb futamidőre.
+- Az 1973-as olajár-robbanás után az olajexportálók hatalmas bevételhez jutottak, a pénzpiacra kerülő olajdollárokat pedig olcsón lehetett kölcsönvenni.
+- Sok félperifériás és perifériás ország fejlesztésre és az életszínvonal javítására vett fel nagy hiteleket.
+- Az 1979-es újabb áremelkedés és a világméretű infláció után a kamatok ugrásszerűen megnőttek, ezért az 1980-as években sok ország nem tudott törleszteni.
+= A jegybank
+? Mi a jegybank feladata?
+? Melyik intézmény Magyarország, az euróövezet és az USA központi bankja?
+- A jegybank (központi bank) a pénzügyi rendszer irányítója, amely általában a kormánytól független.
+- Feladata a készpénz kibocsátása, az árak és a pénzügyi rendszer stabilitásának védelme, valamint a devizatartalék kezelése.
+- A jegybanki alapkamat hat a bankok hiteleinek és betéteinek kamataira.
+- Magyarország jegybankja a Magyar Nemzeti Bank (MNB), elsődleges célja az árstabilitás.
+- Az euróövezetben az Európai Központi Bank, az USA-ban a Federal Reserve System (Fed) tölti be ezt a szerepet.
+= Infláció és defláció
+? Hogyan hat az infláció a pénz értékére?
+? Mit mér a fogyasztóiár-index?
+- Az infláció az árszínvonal tartós emelkedése: ugyanannyi pénzért kevesebb árut kapunk.
+- A defláció az árszínvonal tartós csökkenése.
+- Az inflációs ráta százalékban adja meg az árak emelkedését.
+- Magyarországon a Központi Statisztikai Hivatal (KSH) teszi közzé. A fogyasztóiár-index a lakosság által vásárolt termékek és szolgáltatások átlagos árváltozását méri.
+- Példa: 5%-os infláció esetén az, ami tavaly 1000 forintba került, idén átlagosan 1050 forint.
+S Az állam bevételeit és kiadásait a költségvetés tartalmazza, amely lehet egyensúlyban, hiányos vagy többletes. A hiányt hitelből, gyakran állampapírok eladásából fedezik, ezért nő az államadósság. Ha az ország már nem képes törleszteni, adósságválságba kerül, ahogyan az 1980-as években több félperifériás és perifériás állam. A jegybank a pénz értékének stabilitásán őrködik, hazánkban ez a Magyar Nemzeti Bank feladata. Az infláció a pénz vásárlóerejét csökkenti.
+
+# 1053
+= A pénzpiacok bővülése
+? Miért gyorsult fel a pénz nemzetközi áramlása?
+? Mit jelent, hogy „a pénz pénzt szül”?
+- Emelt szint: a monetáris világgazdaság a bankok, a tőzsdék, a devizapiacok és a tőkeáramlások világméretű rendszere.
+- Növekedésének egyik oka az informatika: szinte bármekkora összeg gyorsan és olcsón átutalható.
+- További ok, hogy a pénzintézetek nemzetközivé váltak, az államok pedig lebontották a pénzmozgás sok akadályát.
+- A pénz nemcsak a termelést és a cserét segíti, hanem önmagában is a profitszerzés eszközévé vált.
+- A pénzpiacok forgalma ma jóval meghaladja az árukereskedelem értékét.
+= Értékpapírok
+? Miben különbözik a kötvény és a részvény?
+? Mi az osztalék?
+? Ki bocsátja ki az állampapírt?
+- Az értékpapírok tulajdonosi jogot vagy hitelviszonyt igazolnak, vásárlóik hozamot várnak tőlük.
+- A kötvény kölcsönt testesít meg: lejáratkor visszajár az összeg és a kamat, de tulajdonosi jogot nem ad.
+- Az állampapír kibocsátója az állam; az államkötvény egy évnél hosszabb lejáratú.
+- A részvény tulajdonrészt jelent egy vállalatban, és nincs lejárata. Tulajdonosa a nyereségből osztalékot kaphat.
+= Megtakarítók, bankok, intézményi befektetők
+? Kik között közvetítenek a bankok?
+? Mit csinálnak az intézményi befektetők?
+- A pénzügyi közvetítők a megtakarítóktól a forrást igénylőkhöz juttatják a pénzt; mindkét oldalon lehet háztartás, vállalat és állam.
+- Hagyományosan a bankok végzik ezt a feladatot, betéteket gyűjtenek és hiteleket adnak.
+- Egyre fontosabbak az intézményi befektetők: a nyugdíjpénztárak, a biztosítók és a befektetési alapok.
+- Ezek sok ember megtakarítását együtt fektetik részvénybe, kötvénybe vagy ingatlanba.
+- A legnagyobb vagyonkezelő az amerikai BlackRock; a 2020-as tízes lista többségét is amerikai cégek adták.
+= A tőzsde
+? Mivel kereskednek az értéktőzsdén és az árutőzsdén?
+? Mit jelez a tőzsdeindex?
+- A tőzsde szigorúan felügyelt piac, ahol az ügyleteket hivatásos közvetítők, brókerek bonyolítják.
+- Az értéktőzsde részvények és kötvények piaca, a legnagyobb forgalmú a New York-i. A valutakereskedelem fő központja London.
+- Az árutőzsde nyersanyagokra és terményekre szakosodott; kiemelkedő központja Chicago.
+- Emelt szint: a tőzsdeindex a legfontosabb részvények árfolyamának alakulását összegzi.
+- Emelt szint: a New York-i Dow Jones-index 1896 óta létezik, és ma 30 nagyvállalat részvényeit követi. A BUX-index a Budapesti Értéktőzsde mutatója.
+= Tőkeáramlás centrum és periféria között
+? Milyen formákban jut tőke a perifériára?
+? Mi áramlik vissza a centrumba?
+? Miért fontosak a hazautalások?
+- A nemzetközi tőkeáramlás fő formái a működőtőke, az értékpapír-vásárlás és a hitel.
+- A működőtőke-befektetés tartós jelenlétet és irányítást jelent egy külföldi cégben.
+- Az értékpapír-befektetés (portfólióbefektetés) nem ad irányító szerepet. Ez a pénztőke gyorsan kivonható az országból.
+- A centrumba profit, kamat, osztalék és hiteltörlesztés áramlik vissza.
+- A perifériára nemzetközi segélyek is érkeznek.
+- A hazautalás a külföldön dolgozók családjuknak küldött pénze. Értéke 2019-ben 551 milliárd USD volt az alacsony és közepes jövedelmű országokban, az élen Indiával.
+- Egyes kisebb gazdaságok, például Tonga, Haiti, Nepál és Tádzsikisztán erősen függenek a hazautalásoktól.
+= Nemzetközi pénzügyi szervezetek
+? Miben különbözik az IMF és a Világbank feladata?
+? Milyen bírálatok érték őket?
+- Emelt szint: a Nemzetközi Valutaalap (IMF) a pénzügyi stabilitást őrzi, és fizetési nehézségek idején hitelt ad az országoknak.
+- Emelt szint: a Világbank főleg hosszú távú beruházásokat, fejlesztéseket hitelez. Mindkét szervezet terve az 1944-es Bretton Woods-i konferencián született, székhelyük Washington.
+- Hiteleik sok országnak segítettek a válságok kezelésében és a szegénység enyhítésében.
+- Bírálóik szerint a hitelekhez kötött gazdaságpolitikai feltételek szűkítik az országok mozgásterét; a Világbankot fosszilis energiát támogató hitelei miatt is érte kritika.
+- Regionális fejlesztési bankok is hiteleznek, például az Európai Beruházási Bank és az Iszlám Fejlesztési Bank.
+= Adóparadicsomok és olajdollár
+? Miért vonzók az adóparadicsomok?
+? Mi az olajdollár?
+- Emelt szint: az adóparadicsom alacsony vagy nulla adót kér, könnyű benne céget alapítani, és kevés adatot tesz közzé a tulajdonosokról. Példa a Kajmán-szigetek és Bermuda.
+- Emelt szint: az offshore cég a tulajdonos országán kívül, kedvező adózású helyen bejegyzett vállalkozás.
+- Becslés szerint 2015-ben a világ vagyonának mintegy tizede volt adóparadicsomokban. A vállalatok évi 500 milliárd USD adót takaríthatnak meg rajtuk keresztül.
+- Az olajdollár (petrodollár) a kőolaj eladásából származó dollárbevétel, amelyet az exportálók részben a világ pénzpiacain fektetnek be.
+S A pénz nemzetközi áramlása az informatika, a nemzetközi bankok és a lazább szabályok miatt megsokszorozódott, a pénzpiacok forgalma ma meghaladja az árukereskedelemét. A megtakarítók pénzét a bankok mellett intézményi befektetők és tőzsdék közvetítik. A centrumból működőtőke, hitel és segély jut a perifériára, onnan profit, kamat és törlesztés áramlik vissza. A rendszer stabilitását az IMF, a fejlesztéseket a Világbank segíti. Az adóparadicsomok viszont jelentős adóbevételtől fosztják meg az államokat.

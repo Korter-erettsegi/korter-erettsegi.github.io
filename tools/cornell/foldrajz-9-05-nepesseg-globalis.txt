@@ -1,0 +1,580 @@
+@ ecf3e58d-ab96-4112-a15b-ef89eda21471
+# 1250
+= A népesség vizsgálata
+? Mivel foglalkozik a demográfia?
+? Mire jó a népszámlálás, és miben más a mikrocenzus?
+- A demográfia a népesség számát, összetételét és változásait kutató tudomány.
+- A népszámlálás (cenzus) 5–10 évente végzett országos adatgyűjtés a családi állapotról, nemzetiségről, vallásról, iskolázottságról, munkáról és lakásviszonyokról. Eredményeit az állam a tervezésben használja.
+- A mikrocenzus (kis népszámlálás) csak a lakosság egy részét kérdezi meg, ebből számítják ki az egész népesség adatait. Magyarországon 2016-ban mikrocenzus, 2022-ben teljes népszámlálás volt.
+= Mitől változik a népesség száma?
+? Melyik két tényező alakítja egy ország népességszámát?
+? Mikor beszélünk természetes szaporodásról, és mikor fogyásról?
+- Egy ország lakóinak számát két dolog alakítja: a születések és halálozások különbsége, valamint a vándorlás.
+- A születési és a halálozási arányszám ezer lakosra vetített adat, ezrelékben (‰) adjuk meg.
+- Természetes szaporodás: több az élve születés, mint a halálozás. Természetes fogyás: a halálozások száma a nagyobb.
+- Emelt szint: a vándorlási egyenleg (vándorlási különbözet) a bevándorlók és a kivándorlók számának különbsége. Pozitív, ha többen érkeznek, mint ahányan elmennek.
+- A népességfogyás oka lehet természetes fogyás, kivándorlás vagy mindkettő. Magyarországon az 1980-as évek eleje óta csökken a népesség.
+= A Föld népességének növekedése
+? Miért gyorsult fel a növekedés a földművelés megjelenésekor?
+? Miben különbözik az első és a második népességrobbanás?
+- A gyűjtögető, vadászó ember vándorolt, élelme bizonytalan volt, ezért a népesség alig nőtt.
+- Kr. e. 10 000 körül a földművelés, az állattartás és a letelepedés biztosabb élelmet adott, így lassú növekedés indult.
+- A népességrobbanás a lakosságszám ugrásszerű növekedése: a halálozás gyorsan csökken, a születésszám viszont még magas marad.
+- Első demográfiai forradalom: az ipari forradalom idején, főleg Nyugat-Európában. Okai a jobb életkörülmények, a fejlődő közegészségügy és a csökkenő gyermekhalandóság.
+- Második demográfiai forradalom: a 20. század második felében a fejlődő országokban, hasonló okokból, de sokkal gyorsabb növekedéssel.
+- A Föld lakossága 2011-ben érte el a 7 milliárdot, 2025-ben 8,2 milliárd volt. Az újszülöttek kb. 49%-a Ázsiában, 36%-a Afrikában, csak 4,5%-a Európában jön világra.
+= Demográfiai átmenet
+? Mit ír le a demográfiai átmenet modellje?
+? Hogyan változik a születések és a halálozások aránya az egyes szakaszokban?
+- A népesedési átmenet (demográfiai átmenet) modellje azt mutatja meg, hogyan jut el egy ország a magas születési és halálozási arányszámtól az alacsonyig, ahogy a gazdasága fejlődik.
+- 1. szakasz: mindkét arányszám magas, a népesség alig nő. 2. szakasz: a halálozás gyorsan csökken, a születésszám magas, ez a népességrobbanás ideje.
+- 3. szakasz: már a születések száma is csökken, a növekedés lassul. 4. szakasz: mindkét érték alacsony, a népességszám alig változik.
+- Több fejlett országban ötödik szakasz is van: a halálozás meghaladja a születések számát, természetes fogyás kezdődik. Ide tartozik ma Magyarország.
+- A modell nyugat-európai adatokon alapul. Háború, járvány, családpolitika vagy kulturális ok miatt egy ország eltérhet tőle.
+= Népsűrűség és népességtömörülések
+? Mit fejez ki a népsűrűség?
+? Hol vannak a Föld nagy népességtömörülései?
+? Mely területek ritkán lakottak, és miért?
+- A népsűrűség az 1 km²-re jutó lakosok száma. A lakható szárazföldek átlaga kb. 63 fő/km², de óriásiak a különbségek.
+- Három nagy népességtömörülés rajzolódik ki: Dél- és Kelet-Ázsia; Nyugat-Európa; az USA atlanti partvidéke a Nagy-tavak déli előterével.
+- Kialakulásukat a kedvező természeti adottságok (mérsékelt vagy monszun éghajlat, termékeny síkság, víz, tengerpart) és a gazdasági fejlődés együtt magyarázza.
+- Ritkán lakottak a sivatagok, a sarkvidékek, a magashegységek és az összefüggő trópusi esőerdők.
+= A népességmozgás okai és fajtái
+? Milyen okok késztetik vándorlásra az embereket?
+? Miben különbözik az ingázás az elköltözéstől?
+- A népességmozgás (migráció) egyidős az emberiséggel. Ma a világ népességének közel 4%-a él a hazáján kívül.
+- Okai: természeti (aszály, árvíz, elsivatagosodás), gazdasági (munkahely, magasabb bér), politikai és vallási (háború, üldöztetés), társadalmi (családalapítás, nyugdíj).
+- Belföldi vándorlás: országon belüli költözés, például faluból városba. Nemzetközi vándorlás: országhatárt átlépő mozgás; a küldő országból nézve kivándorlás, a fogadóból nézve bevándorlás.
+- Emelt szint: az állandó népességmozgás a lakóhely tartós megváltoztatása; az időszakos népességmozgás végén az ember hazatér (idénymunka, turizmus, ingázás).
+- Az ingázás rendszeres, napi vagy heti utazás a lakóhely és a munkahely vagy az iskola között. Országhatárt is átléphet.
+- Emelt szint: az interkontinentális vándorlás földrészek közötti áramlás, például a 19. századi tömeges európai kivándorlás Észak-Amerikába.
+= Vándorlók és következmények
+? Mi a különbség a migráns, a menekült és a menedékkérő között?
+? Milyen hatása van az agyelszívásnak?
+- Európa korábban kibocsátó földrész volt, csak az elmúlt mintegy 60 évben érkeznek többen, mint ahányan elmennek.
+- Migráns az, aki másik országba költözik. A menedékkérő védelmet kér egy másik államtól, de ügyében még nem született döntés.
+- Emelt szint: menekült az, aki üldöztetés vagy háború miatt kényszerül elhagyni hazáját. Helyzetét nemzetközi szerződés, a genfi egyezmény szabályozza.
+- Emelt szint: vendégmunkás az, aki huzamos ideig, de nem végleges szándékkal dolgozik külföldön, például a törökök Németországban.
+- Emelt szint: az agyelszívás (brain drain) a képzett szakemberek elvándorlása a gazdagabb országokba. A kibocsátó ország elveszíti a tudásukat és a képzésükre fordított pénzt.
+- Emelt szint: a kitelepítés hatósági kényszerrel történik (a magyarországi németeké 1946–48-ban), a betelepítés új lakosok szervezett letelepítése (a Bánátban a 18. században).
+S Egy ország népességszámát a születések, a halálozások és a vándorlás együtt alakítja. A Föld lakossága sokáig lassan nőtt, majd az ipari forradalom idején Európában, a 20. század második felében pedig a fejlődő országokban népességrobbanás ment végbe; 2025-ben 8,2 milliárdan éltünk a Földön. A változás útját a demográfiai átmenet modellje írja le a magas arányszámoktól az alacsonyakig. A népesség eloszlása egyenlőtlen, a három nagy tömörülés Dél- és Kelet-Ázsiában, Nyugat-Európában és az USA atlanti partvidékén van. Az eloszlást a migráció is formálja, amelynek természeti, gazdasági, politikai és társadalmi okai lehetnek.
+
+# 1251
+= Egyetlen emberi faj
+? Miért megalapozatlan a fajelmélet?
+? Mi volt az apartheid?
+- Minden ma élő ember egyetlen fajhoz, a Homo sapienshez tartozik.
+- Emelt szint: a hagyományos, testi jegyeken alapuló felosztás csoportjai: europid nagyrassz, negrid nagyrassz, mongolid nagyrassz, veddo-ausztralid nagyrassz. Közöttük nincs éles biológiai határ.
+- Emelt szint: a keveréknépek eltérő testi jegyű csoportok keveredésével jöttek létre, Latin-Amerikában például a mesztic, a mulatt és a számbó.
+- Az alsóbb- és felsőbbrendű csoportokról szóló nézeteknek nincs tudományos alapjuk. A gyarmatosítók ezekkel igazolták az elnyomást, és ilyen faji elkülönítésre épült a 20. századi dél-afrikai apartheid is.
+= Korfa és korszerkezet
+? Mit ábrázol a korfa, és hogyan olvassuk le?
+? Melyik korfatípus milyen társadalomra jellemző?
+- A korfa a népesség kor és nem szerinti összetételét mutatja. Függőleges tengelyén az életkor, bal oldalán a férfiak, jobb oldalán a nők száma vagy aránya áll.
+- Alakját a születések, a halálozások és a vándorlás formálja. A háborúk és a születésszám hullámai is meglátszanak rajta.
+- Piramis alakú: fiatalodó társadalom, sok gyermek, kevés idős, gyorsan növekvő népesség. Fejlődő országokra jellemző, például Nigerre.
+- Harang vagy méhkas alakú: a fiatalok és az idősek aránya kiegyenlített, a népesség lassan nő vagy stagnál, például az USA-ban.
+- Urna vagy koporsó alakú: öregedő társadalom, kevés gyermek, egyre több 65 év feletti. Például Németország és Japán; Magyarország is elöregedő ország.
+= Nemek aránya és élettartam
+? Miért vannak többségben a nők az idősek között?
+? Mi bonthatja meg a nemek egyensúlyát?
+- Kicsivel több fiú születik, mint lány. A különbség felnőttkorra eltűnik, az idősek között már a nők vannak többen.
+- A születéskor várható átlagos élettartam azt mutatja meg, hány évre számíthat egy most született gyermek a jelenlegi halandóság mellett. Az életszínvonal fontos mérőszáma.
+- A nők várható élettartama a legtöbb országban hosszabb, a különbség akár 5–8 év is lehet.
+- A háború és a férfiak elvándorlása nőtöbbletet okoz. Kínában viszont az egygyermekes családmodell idején a fiúk aránya nőtt meg.
+= Világvallások
+? Sorold fel a nagy világvallásokat és elterjedésüket!
+? Hogyan hat a vallás a mindennapi életre?
+- Kereszténység: Jézus Krisztus tanításán alapul, a legtöbb hívő vallása. Fő ágai a katolikus, az ortodox és a protestáns; Európában, Amerikában, Ausztráliában és Afrika déli felén terjedt el.
+- Iszlám: Mohamed próféta tanításán alapul, szent könyve a Korán. Észak-Afrika, Délnyugat- és Közép-Ázsia, valamint Indonézia fő vallása.
+- Hinduizmus: főként Indiában él, a lélekvándorlás hite és a kasztrendszer kapcsolódik hozzá. Buddhizmus: Indiában keletkezett, ma Kelet- és Délkelet-Ázsiában terjedt el.
+- Zsidó vallás: az egyik legrégebbi egyistenhit, szent könyve a Tóra. Hívei Izraelben és világszerte szétszórtan élnek.
+- Emelt szint: a természeti vallás alapító és egyházi szervezet nélküli hit, a természet jelenségeit és az ősök szellemeit tiszteli, például Afrika egyes részein.
+- A vallás hat az étkezésre, a családi életre, a nők és a férfiak szerepére, a művészetre, a gazdaságra és a politikára.
+- Emelt szint: a kulturális régió közös múltú, vallású és szokású nagy térség, például az iszlám világ vagy Latin-Amerika.
+= Nyelvek
+? Melyek a legtöbbek által beszélt nyelvek?
+? Mi a különbség a világnyelv és a hivatalos nyelv között?
+- A Földön 6–7 ezer nyelv él, de a népesség kb. kétharmada a 16 legfontosabb valamelyikét használja.
+- Anyanyelvként a legtöbben a kínai (mandarin) nyelvet beszélik, kb. 1 milliárdan. Nagy anyanyelv még a spanyol, az angol, a hindi és az arab.
+- Világnyelv: sok országban beszélt, a nemzetközi kapcsolatokban is használt nyelv. A legelterjedtebb az angol, kb. 400 millió ember anyanyelve.
+- Hivatalos nyelv: az állam vagy egy szervezet hivatalos ügyeiben használt nyelv. Finnországban a finn és a svéd is az, az ENSZ-nek hat, az EU-nak 24 hivatalos nyelve van.
+- Emelt szint: a nyelvcsalád közös eredetű, rokon nyelvek csoportja. A legelterjedtebb az indoeurópai; a magyar az uráli nyelvcsalád finnugor ágába tartozik.
+= Nemzet, nemzetiség, kisebbség
+? Mi köti össze egy nemzet tagjait?
+? Miben különbözik a nemzeti és az etnikai kisebbség?
+? Hogyan jönnek létre a nemzeti kisebbségek?
+- A nemzet történelmileg kialakult nagy közösség, amelyet a közös kultúra, nyelv, múlt és az összetartozás tudata, a nemzeti azonosságtudat (identitás) kapcsol össze.
+- Az etnikum közös származástudatú, nyelvű és hagyományú népcsoport. A nemzetiség egy országban kisebbségben élő népcsoport; élhet tömbben vagy szórványban.
+- Nemzeti kisebbség: van anyaországa, például a magyarországi németek vagy a szlovákiai magyarok. Etnikai kisebbség: nincs anyaországa, például a cigányság vagy a kurdok.
+- Kialakulásuk oka lehet határváltozás, új állam születése, bevándorlás vagy gyarmatosítás. 1920 után több millió magyar került az új határokon kívülre.
+- Magyarországon 13 hivatalosan elismert nemzetiség él: bolgár, cigány, görög, horvát, lengyel, német, örmény, román, ruszin, szerb, szlovák, szlovén, ukrán.
+= Államok és államformák
+? Mi az állam három ismérve?
+? Miben különbözik a nemzetállam és a többnemzetiségű állam?
+? Hogyan csoportosíthatók az államok államforma szerint?
+- Az állam ismérvei: határokkal körülvett terület, állandó népesség és önálló főhatalom.
+- Nemzetállam: lakói döntően egy nemzethez tartoznak, például Portugália. Többnemzetiségű állam: több nemzet él együtt, például Belgium (flamandok és vallonok) vagy Bosznia-Hercegovina (bosnyákok, szerbek, horvátok).
+- A soknemzetiségű Jugoszlávia az 1990-es években háborúk közepette utódállamokra bomlott.
+- Emelt szint: az államforma azt jelöli, hogyan kerül tisztségébe az államfő. A köztársaság élén választott elnök, a monarchia élén általában örökletes uralkodó áll.
+- Emelt szint: abszolút monarchia Szaúd-Arábia és Brunei; alkotmányos monarchia az Egyesült Királyság, Spanyolország és Japán. Központi irányítású köztársaság Franciaország, szövetségi köztársaság Németország és az USA.
+S Minden ember egy fajhoz tartozik, a népesség mégis sokszínű korban, vallásban, nyelvben és nemzetiségben. A korszerkezetet a korfa mutatja: a piramis alak fiatalodó, az urna alak öregedő társadalmat jelez. A nagy világvallások a kereszténység, az iszlám, a hinduizmus, a buddhizmus és a zsidó vallás, a legelterjedtebb világnyelv az angol. A nemzeti kisebbségnek van anyaországa, az etnikai kisebbségnek nincs. A legtöbb országban több nemzet vagy nemzetiség él együtt.
+
+# 1252
+= Települések csoportosítása
+? Mi a település?
+? Hogyan csoportosítjuk a településeket?
+- A település az emberek lakó- és munkahelyének együttese. Képe őrzi a múlt és a társadalom változásainak nyomait.
+- Az ideiglenes település csak egy ideig vagy évszakosan lakott, az állandó település egész évben.
+- Az állandó települések között szórványtelepülés például a tanya és a farm, csoportos település a falu és a város.
+- A kereskedelem és a közlekedés fejlődésével munkamegosztás alakult ki: a falu főleg élelmiszert termelt, a város ipari terméket és szolgáltatást nyújtott.
+= Ideiglenes települések
+? Kik élnek ma is ideiglenes településeken?
+? Hogyan alakultak át a hegyi pásztorszállások?
+- A nomád állattartók a friss legelőket követve vándorolnak, ezért könnyen szétszedhető sátorban laknak. Példák: Belső-Ázsia sztyeppéi, a Szahara pereme.
+- Vándorlásuk oka a száraz éghajlat: a gyér növényzetet az állatok hamar lelegelik.
+- A magashegységek nyári pásztorszállásainak egy részét ma is használják, más részükből menedékház vagy turistaszállás lett.
+- Ideiglenes település a kutatóállomás és az idénymunkások tábora is.
+= A tanya
+? Milyen tanyatípusokat ismerünk?
+? Mi lett a tanyák sorsa napjainkra?
+- A tanya a megművelt föld közelében, külterületen álló lakóház és gazdasági épületek együttese. Főleg az Alföldön jellemző szórványtelepülés.
+- Szórt tanya: magányosan, a többitől távol áll.
+- Sortanya: út, vasút vagy csatorna mentén, sorban épült.
+- Bokortanya (tanyabokor): néhány, gyakran 8–10 ház közös udvar körül, sokszor rokon családok otthona. Nyíregyháza környékén jellegzetes.
+- A városhoz közeli, jó adottságú tanyák egy részéből családi gazdaság vagy városiak felújított otthona lett.
+- A rosszabb adottságú, távoli tanyák sokszor elnéptelenedtek.
+= A farm
+? Hol jellemző a farm, és miben más, mint a hagyományos tanya?
+- A farm magányosan álló mezőgazdasági üzem és lakóhely. Amerika, Ausztrália és Nyugat-Európa vidékein gyakori.
+- Eredetileg önellátó parasztgazdaság volt, ma többsége gépesített, közművekkel ellátott, piacra termelő gazdaság.
+- Általában egyetlen család lakik és dolgozik rajta.
+= A falu és alaprajza
+? Miért alakult ki a falu?
+? Milyen alaprajzú falvakat különböztetünk meg?
+- A falu a legősibb állandó, csoportos település, a földművelés elterjedése hozta létre. Szolgáltatásai (iskola, orvos, bolt) főleg a helyben lakókat látják el.
+- Szabálytalan alaprajzú falu (halmazfalu): tervezés nélkül nőtt, utcái szűkek és kanyargósak.
+- Útifalu: házai egyetlen út két oldalán sorakoznak, hosszan elnyúlik.
+- Szabályos alaprajzú falu (sakktáblafalu): előre megtervezett, utcái derékszögben metszik egymást. Gyakran újkori betelepítéskor jött létre.
+= Átalakuló falvak
+? Mi változik egy falu életében a városiasodáskor?
+? Miért eltérő a városközeli és a távoli falvak sorsa?
+- Fejlődik az infrastruktúra, vagyis az élethez és a gazdasághoz szükséges hálózatok és intézmények rendszere: út, víz, csatorna, áram, távközlés, iskola, egészségügy.
+- Bővülnek a szolgáltatások is, például a hulladékszállítás, a művelődési és a sportolási lehetőségek.
+- A nagyvárosok közelében a falvak gyorsan városiasodnak. Részben jómódúak költöznek ki, részben olyanok, akiknek túl drága a városi lakás.
+- A városoktól távoli falvak lakossága sok helyen elöregszik és fogy, például a baranyai aprófalvakban.
+- Emelt szint: a hagyományos falu zömében mezőgazdaságból él. Az átalakult falu lakóinak egy része már máshol, például a közeli városban dolgozik.
+- Emelt szint: a városias (modern) falu szolgáltatásai és lakóinak foglalkozása már a városokéhoz hasonlít.
+S A településeket lakottságuk szerint ideiglenes és állandó, elrendezésük szerint szórvány- és csoportos településekre osztjuk. A nomádok ma is sátras, mozgó szállásokon élnek. Jellegzetes magyar szórványtelepülés a tanya (szórt, sor- és bokortanya), a tengerentúli és nyugat-európai mezőgazdasági vidékeké a farm. A falu a legősibb csoportos település, alaprajza lehet halmaz-, úti- vagy sakktáblafalu. A városközeli falvak városiasodnak, a távoliak gyakran elöregednek és fogynak.
+
+# 1253
+= A városok kialakulása
+? Mi tette lehetővé az első városok létrejöttét?
+? Mit jelent a központi szerepkör?
+- A város nagyobb, sűrűn beépített település, ahol a legtöbben nem a mezőgazdaságból élnek, és amely a környékét is ellátja.
+- Az első városok 6–7 ezer évvel ezelőtt a Közel-Keleten alakultak ki.
+- Feltételük a társadalmi munkamegosztás volt: a városban az ipar, a kereskedelem, a közigazgatás, az oktatás és a katonaság, vidéken a mezőgazdaság összpontosult.
+- Helyüket a természeti adottságok, a jó védhetőség és a kereskedelmi utak közelsége jelölte ki.
+- Központi szerepkör (központi funkció): a város munkahelyet és szolgáltatást nyújt a vonzáskörzetének. A vidék élelmiszerrel és nyersanyaggal látja el a várost.
+= A városfejlődés fogalmai
+? Mi a különbség a városodás és a városiasodás között?
+? Hogyan változott a városlakók aránya 1800 óta?
+- Városodás: mennyiségi változás, nő a városok és a városlakók száma, illetve aránya.
+- Városiasodás: minőségi változás, terjednek a városi életkörülmények és életmód, a falvakban is.
+- A városfejlődés (urbanizáció) a városodás és a városiasodás együttese.
+- A Föld népességének 1800-ban kb. 3%-a, 2018-ban már 55%-a élt városban. Ekkor kb. 550 város lakossága haladta meg az 1 milliót.
+- A városfejlődés a világgazdaság vezető térségeiben volt a leggyorsabb: a középkori Európában, a gyarmatosítás kikötővárosaiban, a 19. századtól az iparvidékeken.
+= A városfejlődés szakaszai
+? Mi teszi lehetővé a szuburbanizációt?
+? Milyen sorrendben követik egymást a fejlett országok városfejlődési szakaszai?
+- Az első szakaszban tömegek költöznek vidékről a városba, a városok gyorsan nőnek.
+- Emelt szint: elővárosodás (szuburbanizáció) idején a városiak a környező településekre költöznek. Az USA-ban és Nyugat-Európában a 20. század második felében erősödött fel.
+- A szuburbanizáció feltétele a jó út- és vasúthálózat: a kiköltözők naponta ingáznak, mert a városban dolgoznak, és ott veszik igénybe a fontosabb szolgáltatásokat.
+- Emelt szint: ellenvárosodás (dezurbanizáció) idején a nagyvárosi térség népessége csökken, az emberek távolabbi vidékre költöznek.
+- Emelt szint: reurbanizáció idején a lakók és a gazdaság visszatérnek a megújuló belső városrészekbe.
+= Agglomeráció és mamutváros
+? Hogyan jön létre az agglomeráció?
+? Sorolj fel három nagy összefüggő várostérséget!
+- Településhalmaz (agglomeráció): a nagyváros és a hozzá szorosan kapcsolódó, gyakran vele összenőtt környező települések együttese.
+- Emelt szint: egyközpontú agglomeráció a budapesti, sokközpontú agglomeráció a németországi Ruhr-vidék.
+- Emelt szint: mamutváros (megalopolisz) akkor születik, amikor több agglomeráció összefüggő városi övezetté olvad össze.
+- Emelt szint: BosWash az USA atlanti partvidékén, Bostontól Washingtonig kb. 700 km hosszan húzódik. Nagyvárosai New York, Philadelphia és Baltimore is.
+- Emelt szint: Tokaido a japán Honsú szigetén, Tokió, Nagoja és Oszaka térségében húzódó megalopolisz.
+- Emelt szint: Randstad Hollandia gyűrű alakú városegyüttese, tagjai Amszterdam, Rotterdam, Hága és Utrecht.
+= Világvárosok és technopoliszok
+? Miért irányítanak a világvárosok?
+? Mi található egy technopoliszban?
+- A világváros (globális város) döntései az egész világgazdaságra hatnak. Példák: New York, London, Tokió, Párizs.
+- Itt van a nagy nemzetközi vállalatok, bankok, tőzsdék és szervezetek központja. A világvárosok a kutatás, a kultúra és az információ csomópontjai is.
+- Hálózatot alkotnak: sűrű légi járatok, ugyanazok a cégek és szállodaláncok kötik össze őket.
+- A technopolisz kutatásra és csúcstechnológiára épülő település vagy térség: egyetemek, kutatóintézetek és high-tech cégek működnek egymás mellett.
+- A 20. század második felében jelent meg, sok országban állami támogatással. Példák: Tsukuba (Japán), Szilícium-völgy (USA).
+= A nagyváros övezetei
+? Sorold fel a városöveket belülről kifelé!
+? Mi jellemzi a cityt?
+- A városrészeket szerepkörük szerint különítjük el. Sok nagyvárosban nagyjából gyűrűszerűen követik egymást.
+- Belső munkahelyöv (city): irodák, bankok, hivatalok, üzletek; magas telekár, kevés állandó lakó.
+- Belső lakóhelyöv: sűrűn beépített, régi bérházas negyedek.
+- Külső munkahelyöv: ipari üzemek, raktárak, bevásárlóközpontok jó közlekedésű helyen.
+- Külső lakóhelyöv: ritkábban beépített, zöldebb, főleg családi házas negyedek a peremen.
+= Változó városrészek
+? Hogyan kaphat új szerepet egy régi városrész?
+? Mi a városrehabilitáció célja?
+- A városrészek szerepköre idővel változhat: régi ipari területből lakó- vagy irodanegyed lehet.
+- A városrehabilitáció a leromlott negyedek felújítása. Gyakran a lakosság összetétele is megváltozik, mert nőnek az árak.
+- Példa: Hamburg raktárnegyede, a Speicherstadt a konténeres szállítás terjedésével kiürült, majd irodák, lakások és galériák költöztek a felújított épületekbe.
+S Az első városok a munkamegosztás nyomán a Közel-Keleten jöttek létre, és központi szerepkörükkel a környéküket is ellátják. A városodás a városlakók számának növekedése, a városiasodás a városi életmód terjedése; a kettő együtt az urbanizáció. A növekvő városok agglomerációkká, majd mamutvárosokká olvadhatnak össze, ilyen a BosWash. A világvárosok a világgazdaságot irányítják, a technopoliszok a csúcstechnológia központjai. A nagyváros belül munkahely- és lakóhelyövekre tagolódik, ezek szerepe idővel változhat.
+
+# 1300
+= Anyagforgalom a természetben
+? Hogyan jár körbe a szén a természetben?
+? Miként zavarja meg az ember az anyagforgalmat?
+- Az élőlények és környezetük között folyamatos az anyagcsere: ugyanaz a szén, nitrogén és víz újra és újra felhasználódik.
+- A növények szén-dioxidból és vízből napfény segítségével szerves anyagot készítenek, amely a táplálkozással az állatokba és az emberbe jut.
+- Légzéskor szén-dioxid, párologtatáskor víz kerül a levegőbe. Az elpusztult élőlények anyagát a lebontó szervezetek juttatják vissza a természetbe.
+- Az ember kétféleképpen avatkozik be: elvesz a természetből (például erdőirtással), és anyagot juttat bele (például üvegházhatású gázokat).
+= Helyi gondból globális probléma
+? Hogyan válik egy helyi szennyezés globálissá?
+? Mi jellemzi a globális problémákat?
+- A szennyezés először a közvetlen lakókörnyezetet érinti: hulladék, szennyvíz, füst keletkezik nap mint nap.
+- A levegőbe jutó szennyező anyag a széllel messzire kerül, útközben átalakul, majd csapadékkal vagy ülepedéssel visszajut a felszínre.
+- Globális probléma: az egész Földet érinti, és csak nemzetközi összefogással kezelhető. Ilyen a klímaváltozás, az édesvízhiány és az élelmezési gond.
+- Példa: a csendes-óceáni szigetek alig szennyeznek, mégis különösen fenyegeti őket a tengerszint emelkedése.
+- Emelt szint: környezeti válság akkor alakul ki, ha a szennyezés, a kimerülő erőforrások és a pusztuló élővilág miatt a természet már nem tud megújulni.
+= A fogyasztói társadalom
+? Mit nevezünk fogyasztói társadalomnak?
+? Hogyan fogyaszthatunk felelősebben?
+- A fogyasztói társadalom az áruk és szolgáltatások folyton növekvő vásárlására épül. Ezt a tömegtermelés és a reklám hajtja.
+- Az élelmiszer előállítása adja az ember által kibocsátott üvegházhatású gázok kb. 26%-át, ezért számít, mit és mennyit eszünk.
+- A tudatos fogyasztói közösség tagjai vásárláskor a környezetre is figyelnek: helyi, idényjellegű, kevés csomagolású, tartós terméket választanak.
+- Emelt szint: a fogyasztóvédelem jogszabályokkal és hatóságokkal védi a vásárlók egészségét, biztonságát és pénzét.
+= Ökológiai lábnyom
+? Mit mér az ökológiai lábnyom?
+? Mit jelent a Túlfogyasztás Napja?
+- Az ökológiai lábnyom az a földterület, amely egy ember vagy ország fogyasztásának fedezéséhez és hulladékának befogadásához kell. A módszert az 1990-es években dolgozták ki.
+- Részei: szántó, legelő, erdő, halászterület, beépített terület és a szén-dioxid elnyeléséhez szükséges terület.
+- A Túlfogyasztás Napja az a nap, amikorra az emberiség elhasználja azt, amit a Föld egy év alatt újra tud termelni. Utána a tartalékokat éljük fel.
+- 2000-ben még őszre, 2019-ben július 29-re, 2024-ben augusztus 1-re esett.
+- A mai fogyasztáshoz nagyjából 1,75 Földre volna szükség. A fejlett országok lakóinak lábnyoma jóval nagyobb a szegényekénél.
+= Energiaforrások
+? Miért jobb a megújuló energia?
+? Hogyan takarékoskodhatunk az energiával?
+- A nem megújuló energiaforrások készlete véges: kőszén, kőolaj, földgáz, urán. A szén, az olaj és a gáz égetése szennyezi a légkört.
+- A megújuló energiaforrások folyamatosan újratermelődnek: napenergia, szélenergia, vízenergia, geotermikus energia, biomassza.
+- Emelt szint: nyersanyag- és energiaválság akkor lép fel, ha az alapanyag és az energia szűkössé vagy hirtelen drágává válik, mint az 1973-as olajválságkor.
+- Emelt szint: az energiahatékonyság ugyanannak a haszonnak az elérése kevesebb energiával, például hőszigeteléssel vagy LED-világítással.
+= Hulladék
+? Mi a hulladékgazdálkodás lépéseinek helyes sorrendje?
+? Miért érdemes külön gyűjteni a hulladékot?
+- A hulladékgazdálkodás a hulladék megelőzését, gyűjtését, hasznosítását és ártalmatlanítását szervezi meg.
+- Sorrendje: megelőzés, újrahasználat, újrahasznosítás, energetikai hasznosítás (égetés), végül a lerakás.
+- A szelektív hulladékgyűjtés anyagfajtánként (papír, műanyag, fém, üveg) különíti el a szemetet, hogy új termék készülhessen belőle.
+= Fenntarthatóság
+? Mi a fenntarthatóság lényege?
+? Kik tesznek nemzetközi szinten a környezetért?
+- A fenntarthatóság elve: úgy fejlődjünk, hogy az utánunk jövő nemzedékek is kielégíthessék szükségleteiket.
+- Alapja a hatékonyság, a tudás, az alkalmazkodás és az ésszerű takarékosság. A környezet, a társadalom és a gazdaság érdekeit együtt veszi figyelembe.
+- Emelt szint: a környezetgazdálkodás az erőforrások ésszerű használatának és a szennyezés megelőzésének tervezése, irányítása.
+- Emelt szint: a riói egyezmény az 1992-es ENSZ-konferencia dokumentumait jelenti, köztük az éghajlatváltozási keretegyezményt és a biológiai sokféleségről szóló egyezményt.
+- A WWF nemzetközi természetvédelmi civil szervezet, jelképe az óriáspanda. A fajok és élőhelyek megőrzéséért dolgozik.
+S A természet anyagai körforgásban vannak, az ember azonban erdőirtással és szennyezéssel felborítja az egyensúlyt. A helyi szennyezések összeadódnak és messzire eljutnak, így globális problémává válnak. A fogyasztás terhelését az ökológiai lábnyom méri, a Túlfogyasztás Napja pedig azt jelzi, mikor léptük túl a Föld éves megújuló képességét. A megoldás a fenntarthatóság: takarékosság, megújuló energia, kevesebb hulladék, tudatos fogyasztás. Ehhez nemzetközi összefogás is kell, amelynek fontos állomása volt az 1992-es riói konferencia.
+
+# 1301
+= A légszennyezés forrásai és útja
+? Melyek a legfontosabb légszennyező anyagok és forrásaik?
+? Milyen utat jár be a szennyező anyag?
+- A légszennyező anyagok fő forrásai a közlekedés, az ipar, a hőerőművek és a háztartási fűtés.
+- A legfontosabbak: kén-dioxid, nitrogén-oxidok, szén-monoxid, korom és szálló por.
+- Emelt szint: az emisszió a szennyező anyag kibocsátása a forrásból, például kéményből vagy kipufogóból.
+- Emelt szint: a transzmisszió a szennyezés terjedése és átalakulása a légkörben, ezért jut át az országhatárokon.
+- Emelt szint: az immisszió a levegő szennyezettsége ott, ahol már az élőlényekre, épületekre, talajra hat.
+= Üvegházhatás és felmelegedés
+? Miért hasznos az üvegházhatás, és mikor válik veszélyessé?
+? Mely emberi tevékenységek növelik a szén-dioxid mennyiségét?
+- A természetes üvegházhatás teszi lakhatóvá a Földet, nélküle fagyos bolygó volna: az átlaghőmérséklet kb. –18 °C lenne.
+- Baj az üvegházhatás fokozódása: az ember egyre több szén-dioxidot, metánt és dinitrogén-oxidot juttat a légkörbe.
+- A szén-dioxid mennyisége az ipari forradalom előtti kb. 280 ppm-ről 420 ppm fölé nőtt. Fő oka a kőszén, a kőolaj és a földgáz égetése, valamint az erdőirtás.
+- A globális felmelegedés a Föld átlaghőmérsékletének tartós emelkedése. Mértéke a 19. század második fele óta már meghaladja az 1 °C-ot.
+= Az éghajlatváltozás következményei
+? Sorold fel a felmelegedés következményeit!
+? Miért erősíti önmagát a felmelegedés?
+- Az éghajlatváltozás (klímaváltozás) nemcsak melegedést jelent: átrendeződik a légkörzés és a csapadék, eltolódnak az éghajlati övek.
+- Olvadnak a gleccserek és a sarkvidéki jégtakarók.
+- Emelkedik a tengerszint, részben a szárazföldi jég olvadása, részben a melegedő víz tágulása miatt. Az alacsony partvidékeket elöntés fenyegeti.
+- Önerősítő folyamat: a felengedő örökfagyból (például Észak-Szibériában) metán szabadul fel, ez tovább fokozza a melegedést.
+- Magyarországon is emelkedik a hőmérséklet, gyakoribb a hőhullám és az aszály.
+- Emelt szint: a klímaválság a gyors felmelegedés és súlyos következményei együtt: szélsőséges időjárás, aszály, jégolvadás, elvándorlás.
+= Klímavédelmi egyezmények
+? Mit vállaltak az országok Kiotóban és Párizsban?
+- Emelt szint: a Kiotói Jegyzőkönyv 1997-ben született, 2005-ben lépett hatályba. A fejlett országoknak írt elő kötelező kibocsátáscsökkentést.
+- Emelt szint: a párizsi egyezmény (2015) célja, hogy a melegedés jóval 2 °C alatt, lehetőleg 1,5 °C-nál maradjon. Minden részt vevő ország tesz vállalást.
+- A mindennapokban is tehetünk: közösségi közlekedés, kerékpár, energiatakarékosság, kevesebb pazarlás.
+= Ózonréteg-elvékonyodás
+? Miért fontos az ózonréteg?
+? Mi okozta a károsodását, és mi segített?
+- A sztratoszféra ózonrétege elnyeli a Nap káros ultraibolya (UV) sugárzásának nagy részét.
+- Az ózonréteg-elvékonyodás (ózonritkulás) fő okozói a freonok, amelyeket hűtőgépekben és hajtógázként használtak.
+- A ritkulás az Antarktisz fölött a legerősebb, ez az ózonlyuk.
+- Következménye a több UV-sugárzás: nő a bőrrák és a szembetegségek veszélye, károsodik a növényzet.
+- Az 1987-es Montreali Jegyzőkönyv után a freonokat fokozatosan betiltották, azóta az ózonréteg lassan helyreáll.
+= Savas csapadék
+? Hogyan keletkezik a savas csapadék?
+? Milyen károkat okoz?
+- A levegőbe jutó kén-dioxidból és nitrogén-oxidokból a vízgőzzel kénessav, kénsav és salétromsav lesz.
+- Savas csapadék az 5,6-nál kisebb pH-jú eső, hó vagy köd. A savas ülepedés ennél tágabb: a száraz por és gáz lerakódását is jelenti.
+- Károsítja a növényzetet, főleg az erdőket, marja az épületeket és a szobrokat.
+- Következménye a talajok és a tavak elsavanyodása: a tápanyagok kimosódnak, a halak elpusztulnak.
+= Szmog
+? Miben különbözik a londoni és a Los Angeles-i típusú szmog?
+- A füstköd (szmog) nagyvárosokban, szélcsendes időben alakul ki, gyakran hőmérsékleti fordulat (inverzió) idején.
+- Téli (londoni) szmog: párás, hideg időben a fűtésből származó kén-dioxid, szén-monoxid és korom okozza.
+- Nyári (Los Angeles-i) szmog: a kipufogógázok nitrogén-oxidjaiból és szénhidrogénjeiből erős napfényben felszínközeli ózon képződik, amely egészségkárosító.
+- Ellenszere a közösségi közlekedés, a forgalom korlátozása és a tisztább fűtés.
+= Radioaktív szennyeződés
+? Melyik két atomerőmű-baleset volt a legsúlyosabb, és mi okozta?
+- Radioaktív szennyeződés sugárzó anyagok környezetbe jutásakor keletkezik, sugárbetegséget és daganatot okozhat.
+- Csernobil, 1986. április: a felrobbant atomreaktor sugárzó anyagait a légáramlás Európa távoli részeire is elvitte.
+- Fukusima, 2011. március: erős tengeri földrengés, majd az azt követő cunami okozta a japán atomerőmű balesetét.
+S A légkört a közlekedés, az ipar, az erőművek és a fűtés szennyezi. A fosszilis tüzelőanyagok égetése fokozza az üvegházhatást, ezért melegszik az éghajlat, olvad a jég és emelkedik a tengerszint. A freonok az ózonréteget, a kén-dioxid és a nitrogén-oxidok savas csapadékként a növényzetet, a talajt és az épületeket károsítják. Nagyvárosokban téli és nyári szmog alakulhat ki. A megoldás nemzetközi: a Montreali Jegyzőkönyv az ózonréteget, a kiotói és a párizsi megállapodás az éghajlatot védi.
+
+# 1302
+= A világtenger szennyezése
+? Mi szennyezi a világtengert?
+? Mit mutat a Henderson-sziget példája?
+- A világtengerbe a folyókkal, a partokról és a hajókról jut szennyezés: szennyvíz, műtrágya, vegyszer, kőolaj, műanyag.
+- A kőolaj úszó filmréteget képez, elzárja a vizet a levegőtől, összeragasztja a madarak tollát, és mérgező az élőlényekre.
+- Környezeti katasztrófa volt például a Deepwater Horizon fúrótorony 2010-es balesete a Mexikói-öbölben.
+- A műanyaghulladékot az áramlások óriási szemétfoltokba gyűjtik, a legnagyobb a Csendes-óceán északi részén úszik.
+- A lakatlan csendes-óceáni Henderson-szigeten 38 millió darab, kb. 18 tonna szemetet találtak, szinte mind műanyag. A szennyezés tehát a legtávolabbi helyekre is eljut.
+= Túlhalászás
+? Mi vezet túlhalászáshoz?
+? Mi az akaratlan halászat?
+- Túlhalászás: több halat fognak ki, mint amennyi szaporodással pótlódik, ezért a halállomány összeomolhat.
+- Okai a növekvő kereslet és a túl hatékony technika: óriáshálók, halradar, úszó feldolgozóhajók.
+- Akaratlan halászat (járulékos fogás): a háló más állatot is kifog. 1 tonna garnélára kb. 3 tonna egyéb állat jut, többségük elpusztul.
+= Kié a tenger?
+? Miért vitatkoznak az államok a partközeli vizekről?
+? Mi a különbség a 12 és a 200 tengeri mérföldes sáv között?
+- A halállomány, valamint a tengeri kőolaj- és földgázkincs kb. 90%-a a partok 200 tengeri mérföldes sávjában található.
+- Felségterületnek csak a part menti 12 tengeri mérföldes sáv számít. Egy tengeri mérföld 1852 méter.
+- Sok állam a 200 mérföldes sávot is magának követelte. Az ENSZ 1982-es tengerjogi egyezménye ezt kizárólagos gazdasági övezetként ismeri el.
+- Ahol az övezetek átfedik egymást, ma is vannak viták, például a Dél-kínai-tengeren.
+= Tengerszint-emelkedés
+? Miért emelkedik a tengerszint, és kiket veszélyeztet?
+- Az emelkedés oka az éghajlatváltozás: a melegedő víz kitágul, a szárazföldi jég pedig olvad.
+- Veszélyben vannak az alacsony korallszigetek, például Kiribati.
+- A tengervíz a part menti felszín alatti vizekbe is beszivárog, ezért az ivóvíz sóssá válik.
+= Édesvíz: ki mennyit használ?
+? Miért nő a vízfogyasztás?
+? Melyik ágazat használja a legtöbb vizet?
+- A vízfogyasztás 1900 óta többszörösére nőtt. Okai a népességnövekedés, az urbanizáció és az emelkedő életszínvonal.
+- Világszerte a mezőgazdaság a legnagyobb vízfelhasználó (kb. 70%), főleg az öntözés miatt. Utána az ipar, majd a háztartások következnek.
+- Az öntözővízre ott van a legnagyobb szükség, ahol a legkevesebb a víz. A közös folyók vize államok közötti viták oka lehet.
+- Az ipari víz kb. 80%-a hűtésre szolgál, a többi áztatásra, mosásra, öblítésre.
+- Emelt szint: a vízlábnyom egy termék, ember vagy ország teljes édesvíz-felhasználása. 1 kg marhahúsé kb. 15 400 liter, 1 kg kenyéré 1600–1800 liter.
+= Az ivóvíz védelme
+? Miért sérülékeny a karsztvíz?
+? Mi történt 2006-ban Miskolcon?
+- Az egészséges ivóvíz hiánya világprobléma. A felszíni vizeket az ipari és a háztartási szennyvíz, valamint a mezőgazdasági vegyszer szennyezi.
+- A folyók a szennyezést az országhatáron is átviszik, ezért a vízvédelemhez nemzetközi együttműködés kell.
+- A karsztvíz a mészkő repedéseiben tárolódik. Jó minőségű, olcsón kitermelhető, de a szennyeződés szűrés nélkül, gyorsan bejut.
+- Miskolcot főleg a Bükk karsztvize látja el. 2006-ban a nagy esőzés szennyeződést mosott az egyik miskolctapolcai kútba, kb. 3700 ember betegedett meg.
+- Védekezés: védőterület a források körül, csatornázás, szennyvíztisztítás, a víz folyamatos ellenőrzése.
+= Árvizek
+? Miért veszélyes a villámárvíz?
+? Hogyan csökkenthető az árhullám magassága?
+- Az utóbbi években gyakoribbá váltak az árvizek. A védekezés az éghajlattól, a domborzattól és a társadalmi viszonyoktól is függ.
+- Villámárvíz: hegyvidéken kis területre hirtelen lezúduló eső rövid, de pusztító árhulláma.
+- Árapasztó tározó: a töltés mögé, az egykori ártér egy részére szabályozottan kiengedik a vizet.
+- Hegyvidéken völgyzáró gátakkal, időszakos tározással tartják vissza a vizet, így az árhullám lassabb és alacsonyabb lesz.
+S A vízburkot a szennyezés, a túlhasználat és az éghajlatváltozás egyszerre veszélyezteti. A világtengerben a kőolaj, a műanyaghulladék és a túlhalászás a legnagyobb gond, a tengerszint emelkedése pedig az alacsony szigeteket fenyegeti. Az édesvíz iránti igény gyorsan nő, a legtöbb vizet a mezőgazdaság használja. A karsztvíz jó ivóvíz, de könnyen szennyeződik, amint a 2006-os miskolci eset is mutatja. Az árvizek ellen tározókkal és vízvisszatartással is védekezhetünk.
+
+# 1303
+= Beavatkozás a tájba
+? Miért maradandóbb ma az emberi beavatkozás, mint régen?
+? Mi a tájseb?
+- A régi, kisebb beavatkozások nyomát a természet még el tudta tüntetni. Az utóbbi két évszázad változásai viszont tartósak.
+- Okai: a népesség növekedése, a mezőgazdaság és az ipar fejlődése, a városok terjeszkedése, a sűrűsödő úthálózat.
+- Környezetkárosítás minden olyan emberi hatás, amely rontja a levegő, a víz, a talaj vagy az élővilág állapotát.
+- A tájseb a beavatkozás maradandó nyoma a felszínen, például bányagödör, kőfejtő, meddőhányó, illegális hulladéklerakó.
+= Talajpusztulás
+? Miért gyorsítja az erdőirtás a talajeróziót?
+? Hogyan védhető meg a talaj?
+- A talaj vékony termékeny réteg, az élelmiszer-termelés alapja. Nagyon lassan képződik, de gyorsan elpusztulhat.
+- Talajerózió: a csapadékvíz a lejtőkről lemossa a termőréteget. A szél a száraz, növényzet nélküli, nagy kiterjedésű felszíneket pusztítja.
+- Az erdőirtás felgyorsítja, mert nincs lombkorona és gyökérzet, amely felfogja a vizet és megköti a talajt. Madagaszkár folyóit barnára festi a lemosott talaj.
+- Védekezés: szintvonalak menti szántás, teraszok építése, erdősítés, erdősávok, állandó növénytakaró.
+= Elsivatagosodás és szikesedés
+? Mi okozza az elsivatagosodást a Száhel-övben?
+? Hogyan vezethet az öntözés szikesedéshez?
+- A túllegeltetés miatt az állatok a növényzetet gyökerestül kipusztítják és a talajt letapossák, főleg Afrikában és Ázsiában.
+- A Száhel-övben a tűzifa gyűjtése is csupasszá teszi a földet. A védtelen talajt elhordja a szél, a sivatag terjed.
+- Szikesedés: a helytelen öntözés megemeli a talajvizet, amely a mélyből sót hoz a felszín közelébe. A víz elpárolog, a só a talajban marad.
+- Megelőzhető a takarékos öntözéssel és a fölösleges víz elvezetésével.
+= Talajszennyezés
+? Melyek a talajszennyezés közvetlen és közvetett módjai?
+- Közvetlen: rossz hulladéktárolás, elásott veszélyes anyag, túl sok vagy rosszul használt műtrágya és növényvédő szer.
+- Közvetett: a szennyezett vízből beszivárgó, illetve a levegőből leülepedő anyag, például savas eső és nehézfém.
+- A szennyezés a növényeken át a táplálékba, a beszivárgó vízzel az ivóvízbe is eljuthat.
+= Bányák, utak, gátak
+? Hogyan alakítja át a tájat a bányászat és az útépítés?
+? Milyen előnyei és hátrányai vannak a Három-szurdok-gátnak?
+- A külszíni fejtés óriási gödröket, a bányászat mellékterméke meddőhányókat hagy maga után. Az elhagyott bányát feltöltik, talajjal fedik és növényekkel betelepítik.
+- A beton és az aszfalt miatt kevesebb víz szivárog be, több folyik le, ezért nő az árvízveszély.
+- Az autópálya kettévágja az élőhelyeket. Vadátjárók segítik, hogy az állatok biztonságosan átkeljenek.
+- A kínai Három-szurdok-gát a Jangcén épült, a világ legnagyobb teljesítményű vízerőműve. Áramot ad, javítja a hajózást, mérsékli az árvizeket.
+- Ára: 1,3 millió embernek kellett elköltöznie, települések és élőhelyek kerültek víz alá.
+= Veszélyben az élőhelyek
+? Miben más a mesterséges életközösség, mint a természetes?
+? Mondj példát veszélyeztetett élőhelyre!
+- Veszélyeztetett élőhely a trópusi esőerdő, a korallzátony és a vizes élőhely. Pusztulásuk oka az irtás, a szennyezés, a lecsapolás és a felmelegedés.
+- A mesterséges életközösség (például szántó, gyümölcsös, ültetett erdő) emberi gondozás nélkül nem marad fenn.
+- Kevés faj él benne, ezért érzékenyebb a kártevőkre, mint egy fajgazdag természetes társulás.
+= Természetvédelem
+? Milyen formái vannak a területi védelemnek?
+? Mit véd a világörökség?
+- A természetvédelem az élővilág, az élőhelyek és a földtani értékek megőrzése, például területek és fajok védetté nyilvánításával.
+- Nemzeti park: nagy kiterjedésű védett terület, ahol a természet megőrzése az első, de kutatás és bemutatás is folyik. Magyarországon az első a Hortobágyi volt (1973).
+- Emelt szint: a természetvédelmi terület kisebb, egy-egy ritka értéket véd. A tájvédelmi körzet nagyobb, a tájképet és a hagyományos gazdálkodást is őrzi.
+- Emelt szint: a bioszféra rezervátum UNESCO-kategória, szigorúan védett magterületből, pufferzónából és átmeneti övezetből áll.
+- Emelt szint: a natúrpark a táj megőrzését a pihenéssel, a környezeti neveléssel és az ökoturizmussal köti össze.
+- Emelt szint: a Natura 2000 az EU védett területeinek hálózata, a madarakat és a ritka élőhelyeket óvja.
+- A világörökség az UNESCO listáján szereplő, az egész emberiség számára értékes természeti és kulturális helyszínek összessége. Magyar példa az aggteleki barlangok és a Hortobágy.
+S Az ember az utóbbi két évszázadban tartósan átalakította a felszínt, beavatkozásai tájsebeket hagynak. A talajt erózió, szikesedés, elsivatagosodás és szennyezés pusztítja, a folyamatokat az erdőirtás, a túllegeltetés és a helytelen öntözés gyorsítja. A bányák, utak és gátak hasznosak, de élőhelyeket szüntetnek meg és a vízháztartást is megváltoztatják. A károk megelőzhetők teraszos műveléssel, erdősítéssel és a bányák helyreállításával. Az értékeket nemzeti parkok, világörökségi helyszínek és más védett területek őrzik.
+
+# 1304
+= Élelmezési válság
+? Miért nem jut mindenkinek elég élelem?
+? Mi a különbség az élelmezésbiztonság és az élelmiszer-biztonság között?
+- Emelt szint: élelmezési válság idején a lakosság egy része nem jut elegendő vagy megfizethető élelemhez. Oka lehet terméskiesés, háború, áremelkedés.
+- A 20. század második felében derült ki, hogy a gyors népességnövekedés sok térségben megelőzi az élelmiszer-termelést.
+- Élelmezésbiztonság: mindenki hozzájut elegendő és megfelelő élelemhez.
+- Élelmiszer-biztonság: a megtermelt és eladott étel nem veszélyezteti az egészséget. Ezt szigorú szabályokkal és ellenőrzéssel érik el.
+= Bőség a fejlett országokban
+? Mi okozza az élelmiszer-túltermelést?
+? Hogyan csökkenthető a pazarlás?
+- Élelmiszer-túltermelés: a korszerű, gépesített mezőgazdaság többet termel, mint amennyit el lehet adni. Gondot okoz a felesleg értékesítése, az árak esnek.
+- Túlfogyasztás: az emberek a szükségesnél jóval többet vásárolnak és esznek. Következménye az elhízás, a pazarlás és a sok hulladék.
+- A világon előállított élelmiszernek nagyjából az egyharmada veszendőbe megy.
+- A magyar háztartásokban is fejenként több tíz kilogramm étel kerül évente a szemétbe, ennek jelentős része elkerülhető volna.
+- A pazarlás csökkenthető tervezett vásárlással, jó tárolással és a maradék felhasználásával.
+= Éhezés a fejlődő országokban
+? Hol húzódik az éhségövezet?
+? Miért nehéz kitörni az éhezésből?
+- Éhségövezet: főként a Szahara alatti Afrika és Dél-Ázsia, ahol sokan tartósan nem jutnak elég élelemhez.
+- A mezőgazdasági termelés nem tart lépést a népességrobbanással. A kevés jövedelem nagy része élelmiszerre megy el.
+- A gyarmati múlt is nehezíti a helyzetet: a függetlenné vált országok elmaradott gazdaságot örököltek.
+- Éhínség: az élelem súlyos hiánya miatt tömegek halnak meg. Kiváltó oka gyakran aszály, háború vagy a rossz elosztás, például a Száhel-övezetben és Kelet-Afrikában.
+= Az éhezés formái
+? Miben különbözik a mennyiségi és a minőségi éhezés?
+- Alultápláltság: a szervezet tartósan kevesebb energiát és fehérjét kap a szükségesnél. Legyengít, a gyermekek fejlődését visszaveti.
+- Egyoldalú táplálkozás: az étrend egy-két alapélelmiszerből áll, például rizsből, kukoricából vagy maniókából.
+- Emelt szint: minőségi éhezés esetén az étel energiája elég, de hiányzik belőle a fehérje, a vitamin vagy az ásványi anyag. Vérszegénységet és más hiánybetegséget okozhat.
+= A mezőgazdaság környezeti hatásai
+? Hogyan terheli a környezetet az önellátó és hogyan az árutermelő gazdálkodás?
+- A hagyományos, önellátó gazdálkodásnál a talaj kimerülése, az erdőirtás és a talajerózió a fő gond.
+- A piacra termelő, intenzív gazdálkodás vegyszerekkel és öntözéssel nagy termést ad, de szikesedést és szennyezést okozhat.
+- A túlzott műtrágyázás felborítja a talaj tápanyagegyensúlyát, a nitrát a vizekbe jut, ahol elszaporodnak az algák.
+- A növényvédő szer más élőlényeket is elpusztít, a kártevők pedig idővel ellenállóvá válnak. A nagy hozamú fajták gyakran érzékenyebbek a kártevőkre.
+= Megoldások
+? Miben segít a biogazdálkodás, és mi vitatott a GMO-ban?
+? Mi a FAO feladata?
+- A FAO az ENSZ Élelmezésügyi és Mezőgazdasági Szervezete, székhelye Róma. Az éhezés ellen küzd, és a mezőgazdaság fenntartható fejlesztését szorgalmazza.
+- Emelt szint: a biogazdálkodás műtrágya és szintetikus növényvédő szer nélkül termel, szerves trágyával és vetésforgóval. Kíméli a környezetet, de kisebb a hozama.
+- Emelt szint: a GMO génsebészeti úton módosított élőlény, például kártevőálló kukorica. Nagyobb termést adhat, de környezeti és gazdasági hatásai vitatottak.
+- Növényi ételhez kevesebb föld, víz és energia kell, mint húshoz, mert az állat a takarmány energiájának nagy részét saját életműködésére használja el.
+- A helyben termett idényzöldség és -gyümölcs olcsóbb, és kevesebb szállítással jár, mint a távolról hozott áru.
+S A Földön egyszerre van jelen a bőség és az éhezés. A fejlett országokban túltermelés, túlfogyasztás és pazarlás jellemző, a fejlődő országok egy részében alultápláltság és éhínség. Ennek oka a gyors népességnövekedés, a szegénység, az aszály, a háború és a rossz elosztás. A helytelen mezőgazdasági termelés kimeríti a talajt és szennyezi a vizeket. A megoldást a fenntartható gazdálkodás, a kevesebb pazarlás és a nemzetközi segítség, például a FAO munkája jelentheti.
+
+# 1305
+= Túlnépesedés
+? Mikor túlnépesedett egy terület?
+? Mitől függ az eltartóképesség?
+- Eltartóképesség: az a legnagyobb népesség, amelyet egy terület tartósan el tud látni. Függ a természeti adottságoktól és a technikai fejlettségtől.
+- Túlnépesedés: egy területen többen élnek, mint amennyit az el tud tartani.
+- Nem csak a népsűrűség dönti el: a ritkán lakott, száraz Száhel-övezet is lehet túlnépesedett, a sűrűn lakott Hollandia viszont nem az.
+- Következménye a szegénység, az élelem- és vízhiány, a munkanélküliség és az elvándorlás.
+= Eltérő növekedés a földrészeken
+? Hol nő a leggyorsabban a népesség, és hol fogy?
+? Mit mutat meg a termékenységi arányszám?
+- A leggyorsabban Afrika népessége nő, Európáé stagnál vagy csökken.
+- A születési arányszám az ezer lakosra jutó évi születések száma.
+- A termékenységi arányszám azt fejezi ki, hány gyermeket szül átlagosan egy nő élete során. Vándorlás nélkül kb. 2,1 kell a népesség szinten tartásához.
+- Ma India a Föld legnépesebb országa, 2023-ban megelőzte Kínát.
+= Elöregedő ország: Japán
+? Milyen gondokat okoz Japánban az elöregedés?
+- Japánban egy nőre átlagosan csak kb. 1,2 gyermek jut, a várható élettartam viszont a világon az egyik legmagasabb.
+- Kevesebb a munkaképes korú, ezért visszaeshet a fogyasztás és a megtakarítás, lassulhat a gazdaság.
+- Az idősek növekvő aránya miatt többet kell költeni nyugdíjra és egészségügyre.
+- A japán állam családpolitikai intézkedésekkel próbálja növelni a születések számát.
+= Gyorsan növekvő ország: Nigéria
+? Miért magas a születésszám Nigériában?
+? Milyen terhekkel jár a gyors növekedés?
+- Nigériában egy nő átlagosan több mint négy gyermeket szül. A nagy család a jólét és a megbecsülés jele.
+- A népesség a mostani kb. 235 millióról 25 év alatt 350 millió fölé nőhet, az USA területének mindössze tizedén.
+- A lakosság gyorsabban nő, mint a gazdaság, ezért sokak életszínvonala romlik, a városokban nagy a munkanélküliség.
+- A sok fiatalnak iskola, egészségügyi ellátás és munkahely kellene.
+= Népesedéspolitika
+? Milyen eszközökkel befolyásolhatja az állam a gyermekvállalást?
+- Születésszabályozás: a gyermekvállalás tudatos befolyásolása, például családtervezési tanácsadással, fogamzásgátlással vagy törvényi korlátozással.
+- Kínában 1980 körül vezették be az egygyermekes politikát, 2015-ben döntöttek az eltörléséről. Mellékhatása a gyors elöregedés és a fiútöbblet.
+- A lányok iskoláztatása és a nők munkavállalása általában csökkenti a születésszámot.
+- Az elöregedő országok ellenkezőleg, a gyermekvállalást ösztönzik: családi támogatással, bölcsődével, adókedvezménnyel.
+= Járványok és az AIDS
+? Hogyan terjed a HIV, és hogyan előzhető meg a fertőzés?
+? Miért tértek vissza legyőzöttnek hitt betegségek?
+- Járvány: egy fertőző betegség sok embert érintő, gyors terjedése. Világjárvány volt a spanyolnátha (1918–1920) és a Covid–19.
+- Az AIDS a HIV-vírus okozta betegség, amely az immunrendszert gyengíti le. Terjedhet nemi úton, fertőzött vérrel, nem steril tűvel és anyáról gyermekre.
+- 2023-ban 39,9 millióan éltek HIV-fertőzéssel, 1,3 millió volt az új fertőzött és 630 ezer a halálos áldozat. A legsúlyosabban érintett térség Afrika déli és keleti része.
+- Gyógyszerrel a betegség ma kordában tartható, de a szegény országokban nehezebb kezeléshez jutni. A megelőzés eszköze a felvilágosítás, az óvszer és a szűrés.
+- Újra terjed a tuberkulózis, a malária és a szamárköhögés. Okai a szegénység, a gyógyszernek ellenálló kórokozók és a hiányos védőoltás.
+= Segélyszervezetek
+? Kik segítenek járvány, háború vagy természeti katasztrófa idején?
+- Emelt szint: a Nemzetközi Vöröskereszt Henri Dunant kezdeményezésére, 1863-ban jött létre. Semlegesen segíti a háborúk és katasztrófák áldozatait.
+- Emelt szint: a Máltai Szeretetszolgálat magyarországi katolikus segélyszervezet. Szociális, egészségügyi és katasztrófahelyzetben nyújtott segítséget ad.
+- Munkájuk része az élelem, ivóvíz, gyógyszer és szállás biztosítása a rászorulóknak.
+S Földünk népesedése kettős arcú: a fejlődő országok egy részében túl gyors a növekedés, sok fejlett országban viszont elöregszik és fogy a népesség. Túlnépesedésről akkor beszélünk, ha egy terület nem tudja eltartani lakóit. Nigéria a gyors növekedés, Japán az elöregedés példája, mindkettő gazdasági és társadalmi terhekkel jár. Az államok népesedéspolitikával próbálják befolyásolni a születésszámot. A járványok, köztük az AIDS, a szegényebb térségeket sújtják a legjobban, ezért a nemzetközi segítség fontos.
+
+# 1306
+= A városi népesség növekedése
+? Mi a különbség a fejlett és a fejlődő országok urbanizációja között?
+? Mely földrészeken nő a leggyorsabban a városlakók száma?
+- A Földön a 21. század eleje óta többen élnek városban, mint vidéken.
+- A városlakók aránya Észak- és Latin-Amerikában, Európában és Óceániában magas, Afrikában és Ázsiában alacsonyabb.
+- A fejlett országokban a városba áramlás már lelassult, mert a lakosság nagy része régóta városlakó.
+- A leggyorsabb növekedés Afrikában és Ázsiában várható.
+- A fejlődő országokban a városok gyorsabban nőnek, mint a munkahelyek, a lakások és a közművek száma.
+= Óriásvárosok
+? Mekkora város számít óriásvárosnak?
+? Hol található a legtöbb óriásváros?
+- Óriásváros (megapolisz): 10 milliónál több lakosú városi térség, például Tokió, Mexikóváros, Mumbai.
+- Legtöbbjük Ázsiában van, gyakran tengerparton vagy nagy folyó mellett.
+- Nem minden óriásváros globális város: Lagos vagy Dakka lakossága hatalmas, világgazdasági irányító szerepe mégis kicsi.
+- Sanghaj jól mutatja a gyors átalakulást: néhány évtized alatt felhőkarcolók, utak és hidak épültek a régi kisházak, szántók helyén.
+= Urbanizációs ártalmak
+? Sorold fel a nagyvárosi élet árnyoldalait!
+? Miért vonzó mégis a nagyváros?
+- Urbanizációs ártalmak: légszennyezés, zaj, zsúfoltság, közlekedési dugók, sok hulladék és szennyvíz, kevés zöldfelület.
+- Társadalmi gond a drága lakhatás, az elmagányosodás, a bűnözés és a nagy vagyoni különbség.
+- A vonzerő mégis nagy: több munkahely, magasabb bér, jobb iskolák, kórházak, gazdag kulturális kínálat.
+= Nyomornegyedek
+? Hogyan alakulnak ki a nyomornegyedek?
+? Milyenek ott az életkörülmények?
+- Nyomornegyed: zsúfolt, rossz minőségű épületekből álló városrész, ahol szegények élnek, sokszor vezetékes víz, csatorna és áram nélkül.
+- Oka, hogy a vidéki szegénység elől a városba költözők nem találnak biztos munkát és megfizethető lakást.
+- Világszerte több mint 1 milliárd ember él így, többségük Ázsiában és a Szahara alatti Afrikában.
+- Emelt szint: slum a fejlődő országok nagyvárosainak engedély nélkül épült, szegényes negyede, például Dharavi Mumbaiban. Brazíliában favela a neve.
+- Emelt szint: a gettó olyan elkülönült városrész, ahol egy etnikai, vallási vagy szegény társadalmi csoport él összezárva, gyakran kényszerből.
+= Városklíma
+? Miért melegebb a nagyváros, mint a környéke?
+- Emelt szint: a városklíma a beépítés által megváltoztatott helyi éghajlat. A város melegebb a környékénél, ezt hőszigetnek nevezzük.
+- Okai: a beton és az aszfalt elnyeli, majd éjjel leadja a hőt, a fűtés és a forgalom is melegít, kevés a párologtató növényzet.
+- A város levegője szennyezettebb és szárazabb, a házak gyengítik a szelet. Enyhíthető parkokkal, fasorokkal, zöldtetőkkel.
+= A város anyagforgalma és a megoldások
+? Miért függ a város a környezetétől?
+? Hogyan tehető élhetőbbé egy nagyváros?
+- A város energiát, vizet, élelmiszert és nyersanyagot kap kívülről, és hulladékot, szennyvizet, szennyezett levegőt bocsát ki. Jó példa erre Párizs.
+- A terhelés csökkenthető újrahasznosítással, víztakarékossággal, helyi élelmiszerrel és megújuló energiával.
+- Segít a jó közösségi közlekedés, a kerékpárút, a zöldterület és a leromlott negyedek felújítása.
+- A nyomornegyedekben a legfontosabb a tiszta víz, a csatorna, az áram, az iskola és a munkahely megteremtése.
+S A Föld népességének több mint fele városban él, és arányuk tovább nő, leggyorsabban Afrikában és Ázsiában. A fejlődő országokban a gyors növekedéssel a lakások, a közművek és a munkahelyek nem tartanak lépést, ezért nyomornegyedek alakulnak ki. A nagyvárosokat légszennyezés, zaj, zsúfoltság, hulladék és hősziget terheli. A városok működése kívülről érkező energiától, víztől és anyagoktól függ. Az élhető város kulcsa a takarékos anyagforgalom, a közösségi közlekedés, a zöldfelület és a megfizethető lakhatás.

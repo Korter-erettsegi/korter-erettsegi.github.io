@@ -1,0 +1,540 @@
+@ ecf3e58d-ab96-4112-a15b-ef89eda21471
+# 1200
+= Belső és külső erők
+? Miben különbözik a belső és a külső erők energiaforrása és hatása?
+? Milyen három lépésben dolgoznak a külső erők?
+- A belső erők a Föld belső hőjéből táplálkoznak: a lemezmozgás, a gyűrődés és a vulkánosság egyenetlenné teszi a felszínt.
+- A külső erők (időjárási elemek, víz, jég, szél, élőlények) mozgatója a Nap sugárzása és a nehézségi erő. Hosszú távon kiegyenlítik a szintkülönbségeket.
+- Munkájuk három lépése: lepusztulás, szállítás, felhalmozás. A hordalék (kavics, homok, iszap) koptató hatása erősíti a víz, a jég és a szél munkáját.
+- Emelt szint: az ember is felszínformáló. A bányák és hulladéklerakók okozta sebeket a rekultiváció, vagyis a terület helyreállítása és újrahasznosítása gyógyítja.
+= A felszín nagyformái
+? Hogyan csoportosítjuk a síkságokat és a hegységeket magasság szerint?
+? Miben tér el a lánchegység és a háthegység?
+- Síkságok: a mélyföld szűkebb értelemben a tengerszintnél mélyebben fekszik, az alföld 0–200 m magas, a fennsík magasan fekvő, nagy kiterjedésű sík felszín (például Tibet).
+- A hátság a síkságból alig kiemelkedő, hullámos térszín. A dombság 200–500 m magas és lankás, a középhegység 500–1500 m magas és lekerekített, a magashegység 1500 m fölötti, meredek, csúcsos.
+- A lánchegység hosszú, párhuzamos, gyűrt vonulatokból áll (Alpok, Andok); a háthegység széles, lekerekített hátú, idős hegység.
+- A völgy hosszan elnyúló mélyedés, a medence magasabb térszínekkel körülvett mélyebb terület. A tanúhegy a lepusztult felszín magányos maradványa, például a Badacsony.
+- Emelt szint: a hegységek átjárói a hágó (a gerinc mélyebb pontja, például a Brenner) és a szoros (keskeny folyóvölgy, például a Vaskapu).
+= Aprózódás és mállás
+? Miért fizikai változás az aprózódás, és miért kémiai a mállás?
+? Melyik éghajlaton melyik folyamat a jellemző?
+- Az aprózódás során csak a kőzetdarabok mérete változik, az anyaguk nem. Oka lehet hőingás (sivatagok) vagy a repedésekben megfagyó, kitáguló víz (magashegységek, tundra).
+- A mállás a kőzet ásványait alakítja át savas víz segítségével. Meleg, nedves éghajlaton a leghatékonyabb.
+- Emelt szint: a kémiai mállás a víz és a benne oldott gázok, savak műve, a biológiai mállás az élőlényeké (gyökerek, zuzmók, mohák savai).
+= Lejtős tömegmozgások
+? Mi mozgatja a törmeléket a lejtőn?
+? Miben különbözik a csuszamlás, a suvadás, az omlás és a folyás?
+- Emelt szint: a tömegmozgások közvetítő közeg nélkül, a nehézségi erő hatására mennek végbe a lejtőkön; az átázás és az erdőirtás növeli a veszélyüket.
+- Emelt szint: csuszamláskor a kőzettömeg sík felületen, suvadáskor homorú felületen, elfordulva mozdul el, például a Duna magaspartjain.
+- Emelt szint: az omlás meredek falról hirtelen lezuhanó kőzet, a folyás vízzel telített anyag áramlása, például iszapár.
+= A folyóvíz munkája
+? Mitől függ, hogy a folyó pusztít vagy épít?
+? Milyen formák tartoznak az egyes szakaszjellegekhez?
+? Hol alakul ki deltatorkolat, és hol tölcsértorkolat?
+- A folyók munkavégző képessége a vízhozamtól és az eséstől (a víz sebességétől) függ, a munkát a szállított hordalék anyaga és mennyisége is befolyásolja.
+- Bevágódó szakaszjelleg: nagy esésnél a folyó mélyíti a medrét, V alakú völgy jön létre.
+- Oldalazó szakaszjelleg: a sodorvonal a kanyar külső ívéhez tolódik, ott pusztul, a belső íven épül a part. A lefűződő kanyarulatból holtág lesz.
+- Feltöltő szakaszjelleg: a lassuló víz lerakja terhét, zátony, majd sziget keletkezik. A hegyek lábánál, az esés csökkenésekor hordalékkúp épül.
+- Deltatorkolat sekély, gyenge árapályú tengernél épül (Nílus, Duna), tölcsértorkolat erős árapálynál (Temze, Elba).
+- Emelt szint: a felszíni leöblítés vékony lepelben mossa le a talajt, a vonalas erózió árkokat, völgyeket vág.
+- Emelt szint: a folyóterasz egykori völgyfenék maradványa. A szurdok szűk, meredek falú völgy, a kanyon nagyon mély, lépcsős oldalú (Colorado).
+= A tenger munkája
+? Mikor pusztul és mikor épül a tengerpart?
+? Hogyan jön létre a lagúna?
+- A nyílt vízen hosszan futó hullámzás a hullámmorajlás; a sekély part közelében a hullám megbillen és átbukik, ez a hullámtörés.
+- Pusztuló part: mély vizű, meredek partnál a hullámverés közvetlenül a kőzetet rombolja, a part hátrál.
+- Épülő part: sekély víznél a hullámok hordalékgátat, turzást építenek, mögötte lagúna záródhat el. A partra kifújt homokból parti dűne lesz.
+- A tagolt part öblökkel, szigetekkel szabdalt (Norvégia), a tagolatlan part egyenes vonalú (Afrika nagy része).
+- Emelt szint: az abrázió a hullámzás partromboló munkája. A hullámmarás abráziós fülke, majd leomló partfal (kliff) kialakulásához vezet, előtte abráziós terasz marad.
+- Emelt szint: a sziklanyúlványt átlyukasztó víz abráziós kaput formál, ennek beomlása után abráziós torony áll a tengerben.
+= Karsztosodás
+? Hogyan oldja a víz a mészkövet?
+? Melyek a felszíni és a felszín alatti karsztformák?
+- A csapadékvíz a levegőből és főleg a talajból szén-dioxidot vesz fel, így gyenge szénsav lesz belőle. Ez a mészkövet vízben jól oldódó kalcium-hidrogén-karbonáttá alakítja.
+- Felszíni formák: karrmező (barázdált, csupasz kőzet), dolina (tál alakú mélyedés) és víznyelő, ahol a víz a mélybe jut.
+- Felszín alatti formák: a karsztbarlang, amelyet a barlangi patak is tágít, és a vízből kiváló mészből épülő cseppkő. A víz karsztforrásban bukkan elő.
+- Emelt szint: a polje nagy, lapos aljú karsztos medence (Dinári-karszt), a zsomboly függőleges akna, a forrásmészkő (édesvízi mészkő) a vízből kicsapódó likacsos kőzet.
+= A szél és a jég munkája
+? Hol a legerősebb a szél felszínformálása?
+? Hogyan alakítja át a gleccser a folyóvölgyet?
+- A szél a száraz, növényzet nélküli, laza felszíneken a leghatékonyabb: kifúj, szállít, koptat, majd gyengülve homokbuckákat épít.
+- A magashegységek völgyeiben lassan lefelé mozgó jégtömeg a gleccser, a síkságot és fennsíkot beborító jég a jégtakaró.
+- A gleccser a V alakú völgyet U alakú völggyé (teknővölggyé) szélesíti és mélyíti, törmeléke a moréna. Ha az U alakú völgybe benyomul a tenger, fjord keletkezik (Norvégia).
+S A felszínt a belső erők teszik egyenetlenné, a Nap energiája és a nehézségi erő mozgatta külső erők pedig lepusztítással, szállítással és felhalmozással egyengetik. A munkát az aprózódás (fizikai) és a mállás (kémiai) készíti elő. A folyó esésétől és vízhozamától függően bevágódik, oldalaz vagy feltölt, a tenger a mély partokat pusztítja, a sekélyeket építi. A mészkövet a szén-dioxidos víz oldja, így jönnek létre a karsztformák. A szél a száraz, a jég a hideg és magashegységi tájak fő felszínformálója.
+# 1201
+= Mi a talaj, és miből áll?
+? Miben több a talaj a kőzetmálladéknál?
+? Mi a szerepe a talajlevegőnek és a talajnedvességnek?
+- A talaj a földkéreg legfelső, laza, termékeny rétege, amely vizet és tápanyagot ad a növényeknek.
+- Alkotói: szilárd talajszemcsék, szerves anyag, víz, levegő és élőlények.
+- A szemcsékre vízhártya (talajnedvesség) tapad, a köztük lévő pórusokat talajoldat vagy talajlevegő tölti ki.
+- A talajlevegő oxigént ad a gyökereknek. Szén-dioxidból több van benne, mint a légkörben, mert a talajlakók lélegeznek, a szerves anyag pedig bomlik.
+- Emelt szint: a talaj indikátor szerepe az, hogy tulajdonságai jelzik a hely éghajlatát, növényzetét, kőzetét és a környezet állapotát.
+= A talajképződés
+? Melyek a talajképződés fő szakaszai?
+? Mely tényezők befolyásolják a talaj kialakulását?
+- A folyamat a felszíni kőzet aprózódásával és mállásával indul; ekkor agyagásványok is keletkeznek.
+- A málladékon először baktériumok, gombák telepednek meg, majd egyre fejlettebb növények és állatok. Elhalt anyagukból humusz lesz.
+- A földigiliszta és más talajlakók keverik és lazítják a talajt.
+- A talajképződést az éghajlat, az anyakőzet (alapkőzet), a domborzat, az élővilág, az idő és az emberi tevékenység szabályozza.
+- A talaj nagyon lassan, több száz vagy több ezer év alatt alakul ki, ezért pusztulása emberi léptékkel alig pótolható.
+= Humusz és termőképesség
+? Miért fontos a humusz?
+? Miről ismered fel a jó minőségű talajt?
+- A humusz az elhalt élőlények, főleg növények bomlásából keletkező sötét, szerves anyag.
+- Megköti és raktározza a tápanyagokat, növeli a víztartó képességet, javítja a szerkezetet.
+- A humuszban gazdag talaj általában sötét színű.
+- A termőképesség azt mutatja, mennyi vizet, levegőt és tápanyagot képes a talaj a növényeknek biztosítani.
+= Talajszintek
+? Mi történik a kilúgozási és mi a felhalmozódási szintben?
+? Melyik szintben található a legtöbb humusz?
+- Emelt szint: a talajszintek a talajképződés során elkülönülő, eltérő színű és összetételű rétegek.
+- Emelt szint: az A-szint a kilúgozási szint. Humuszban és élőlényekben a leggazdagabb, a víz innen mossa lefelé az oldható anyagokat.
+- Emelt szint: a B-szint a felhalmozódási szint. Itt gyűlik össze a fentről lemosott agyag, mész és vasvegyület, humusza kevés.
+- Emelt szint: a C-szint a talajképző kőzet törmelékéből és málladékából áll.
+= Zonális talajok
+? Mihez igazodik a zonális talajok elrendeződése?
+? Melyik övben milyen zonális talaj jellemző?
+- A zonális talaj kialakulását az éghajlat és a növénytakaró szabja meg, ezért övezetesen helyezkedik el.
+- Forró övezet: laterittalaj és trópusi vörösföldek (kilúgozottak, vas- és alumínium-oxidosak), a térítőknél humuszszegény sivatagi talaj.
+- Meleg mérsékelt öv monszunterülete: vörösföldek és sárgaföldek.
+- Valódi mérsékelt öv: lomberdők alatt barna erdőtalaj, füves pusztákon mezőségi talaj (csernozjom), amely a Föld egyik legtermékenyebb talaja.
+- Hideg mérsékelt öv: a tajga savanyú szürke erdőtalaja (podzol). Sarkköri öv: sekély, fagyott altalajú tundratalaj.
+- Magyarországon a zonális talajok közül a mezőségi talaj és a barna erdőtalaj a legelterjedtebb.
+= Azonális talajok
+? Milyen helyi tényezők alakítják ki az azonális talajokat?
+? Hogyan keletkeznek a szikes talajok?
+- Az azonális talaj képződésében helyi hatás dönt: a víz, a kőzet vagy a domborzat.
+- Szikesedés: száraz éghajlaton a felszínközeli talajvíz elpárolog, a benne oldott nátriumsók a felszín közelében kicsapódnak. A szikes talajok gyenge termőképességűek, nálunk főleg az Alföldön fordulnak elő.
+- Emelt szint: vízhatású talajok az állandóan vizes helyek tőzeges láptalaja, az árterek világosabb, fiatal öntéstalaja és a sötétebb, kötött réti talaj.
+- Emelt szint: a kőzet hatását tükrözi a mészkövön kialakuló sekély, sötét rendzina és a mediterrán vidékek vörös színű terra rossa talaja.
+- Emelt szint: a váztalajok fejletlenek, humuszuk alig van, például a futóhomok vagy a köves-sziklás felszínek talaja.
+= A talaj veszélyeztetettsége
+? Mi gyorsítja a talajpusztulást?
+? Mivel szennyezi az ember a talajt?
+- A talajpusztulás (talajerózió) a termőréteg elhordása víz vagy szél által, főleg lejtős, növényzet nélküli területeken.
+- Gyorsítja az erdőirtás, a túllegeltetés és a lejtő irányú szántás; mérsékli az erdősítés, a rétegvonal menti szántás és a teraszos művelés.
+- Talajszennyezés: nehézfémek, olaj, hulladék, túlzott műtrágya- és növényvédőszer-használat. A káros anyagok a táplálékláncba és a talajvízbe is bejuthatnak.
+- A helytelen öntözés megemeli a talajvízszintet, ezért másodlagos szikesedést okozhat.
+S A talaj a földkéreg termékeny felső rétege, amely a kőzet aprózódásával, mállásával és a humusz felhalmozódásával jön létre. Minőségét főleg humusztartalma, szerkezete, víz- és levegőgazdálkodása határozza meg. A talajszelvényben kilúgozási, felhalmozódási és kőzettörmelékes szint különül el. A zonális talajok az éghajlathoz és a növényzethez, az azonálisak a helyi tényezőkhöz igazodnak. A lassan képződő talajt erózió, szikesedés és szennyezés fenyegeti.
+# 1202
+= A szoláris övezetesség oka
+? Miért nem egyforma a felmelegedés a különböző szélességeken?
+? Miért változik egy helyen a napsugarak hajlásszöge az év során?
+- Az éghajlati övezetesség alapja, hogy a Föld gömb alakja miatt a napsugarak hajlásszöge az Egyenlítőtől a sarkok felé csökken. Laposabb sugarak kevésbé melegítenek.
+- A Föld a Nap körül kering, tengelye 66,5°-os szöget zár be a pálya síkjával, és mindig egy irányba mutat. Ezért váltakoznak az évszakok.
+- A szoláris éghajlati övezetek csak a besugárzás mennyiségén alapulnak, határaik a térítők és a sarkkörök.
+= A három szoláris övezet
+? Mely szélességi körök határolják a szoláris övezeteket?
+? Hol delelhet a Nap merőlegesen?
+- Szoláris forró övezet: a Ráktérítő és a Baktérítő (23,5°) között. A térítőkön évente egyszer, köztük kétszer delel a Nap 90°-on.
+- Szoláris mérsékelt övezet: a térítők és a sarkkörök között. A Nap minden nap felkel és lenyugszik, de sohasem delel merőlegesen.
+- Szoláris hideg övezet: a sarkkörökön (66,5°) belül. Évente legalább egy napon nem kel fel, illetve nem nyugszik le a Nap.
+- A két félgömb évszakai ellentétesek: Ausztráliában a karácsony nyárra esik.
+= A valódi éghajlati övezetek
+? Mi módosítja a szoláris övezetek szabályos határait?
+? Mi rajzolja ki legjobban a valódi övezeteket?
+- A valódi éghajlati övezetek határai nem követik pontosan a szélességi köröket.
+- Módosító tényezők: a szárazföldek és tengerek eloszlása, a domborzat, a szélrendszerek és a tengeráramlások.
+- A határokat a természetes növénytakaró mutatja meg a legszebben.
+= Földrajzi övezetesség
+? Miben több a földrajzi övezetesség az éghajlati övezetességnél?
+? Mi a különbség az övezet, az öv, a vidék és a terület között?
+- A földrajzi övezetesség az éghajlat, a növény- és állatvilág, a talaj, a vízjárás, a felszínformálás és részben az emberi tevékenység együttes övezetes rendje.
+- Vízszintes földrajzi övezetesség: változás az Egyenlítőtől a sarkok felé.
+- Függőleges földrajzi övezetesség: változás a hegységekben a tengerszint feletti magassággal.
+- Az övezet a legnagyobb egység, övekre tagolódik. A vidék az övvel egyenrangú, de csak bizonyos térségben alakul ki (monszunvidék); a terület az öv kisebb része.
+= A forró övezet áttekintése
+? Mi különíti el egymástól a forró övezet öveit?
+? Milyen öveket találunk a forró övezetben?
+- A valódi forró övezet nagyjából a 30. szélességi körök között húzódik. Évi középhőmérséklete 20 °C fölötti, a napi hőingás nagyobb az évinél.
+- Öveit a csapadék mennyisége és eloszlása különíti el, ezt a passzátszélrendszer évszakos eltolódása szabályozza.
+- Részei: egyenlítői öv, átmeneti öv a monszunvidékkel, valamint a térítői öv.
+= A mérsékelt és a hideg övezet áttekintése
+? Mi a mérsékelt övezet két fő jellemzője?
+? Miért hideg a sarkvidék akkor is, amikor sokáig süt a Nap?
+- A mérsékelt övezetben négy, eltérő hosszúságú évszak van, és a nyugatias szelek uralkodnak.
+- Részei: meleg mérsékelt (szubtrópusi), valódi mérsékelt és hideg mérsékelt (szubarktikus) öv. A tengertől való távolság is erősen alakítja az éghajlatát.
+- A hideg övezet a sarkköröktől a sarkokig tart, részei a sarkköri és a sarkvidéki öv. Csapadéka kevés, főleg hó.
+- A sarkokon kb. fél évig sötét van. A világos időszakban a napsugarak laposan érkeznek, és a hó, a jég nagy részüket visszaveri.
+= Az éghajlati diagram elemzése
+? Mit mutat a görbe, és mit az oszlop?
+? Hogyan állapítod meg a diagramról a félgömböt és az övet?
+- A vörös görbe a havi középhőmérsékletet, a kék oszlopok a havi csapadékot jelölik. Az évi középhőmérsékletet és az évi csapadékot számmal is megadják.
+- Évi közepes hőingás: a legmelegebb és a leghidegebb hónap középhőmérsékletének különbsége.
+- Ha július–augusztus a legmelegebb, a hely az északi, ha december–január, a déli félgömbön fekszik.
+- Ha a hónapok hőmérséklete szinte azonos, a hely az Egyenlítő közelében van.
+- Nézd meg a csapadék eloszlását is: egyenletes, nyári vagy téli maximumú? Ez a folyók vízjárására is utal.
+S A napsugarak hajlásszöge az Egyenlítőtől a sarkok felé csökken, ez hozza létre a térítőkkel és sarkkörökkel határolt szoláris övezeteket. A valódi éghajlati övezetek határait a szárazföldek, tengerek, szelek, áramlások és a domborzat módosítják. Az éghajlathoz igazodik a növényzet, a talaj, a vízjárás és a gazdálkodás: ez a földrajzi övezetesség. Vízszintesen a forró, a mérsékelt és a hideg övezet követi egymást, a hegységekben pedig függőleges övezetesség alakul ki. Az éghajlati diagramról a hőingás, a félgömb és a csapadék eloszlása is leolvasható.
+# 1203
+= Fekvés és éghajlat
+? Hol húzódik az egyenlítői öv?
+? Hány évszak van, és milyen az időjárása?
+- Az egyenlítői öv az Egyenlítő két oldalán, nagyjából az 5–10. szélességi fokig terjed (Amazonas-medence, Kongó-medence, Indonézia).
+- Az egyenlítői éghajlat egyetlen évszaka forró, fülledt és csapadékos.
+- Az évi középhőmérséklet 25–27 °C, az évi hőingás csupán néhány fok.
+- Az évi csapadék általában 2000 mm fölötti, sok helyen a 3000 mm-t is meghaladja.
+= A napi csapadékképződés
+? Miért esik szinte minden délután?
+? Hová kerül a lehullott csapadék nagy része?
+- Az erős besugárzás miatt a levegő gyorsan felszáll és lehűl, délelőtt már gomolyfelhők képződnek.
+- Kora délután heves zivatar, felhőszakadás tör ki.
+- A csapadék nagy része, akár háromnegyede elpárolog és visszajut a légkörbe, ezért állandóan magas a páratartalom.
+= A trópusi esőerdő
+? Miért örökzöld és szintezett az esőerdő?
+? Hogyan jut tápanyaghoz a növényzet a szegény talajon?
+- A trópusi esőerdő a Föld fajokban leggazdagabb növénytársulása. Egész évben meleg és nedves az idő, ezért örökzöld.
+- A növények a fényért versengenek, ezért több lombkoronaszint alakult ki; a talajszintre kevés fény jut.
+- A gyökérzet sűrű, de sekély (15–30 cm). Gyökérgombák segítségével gyorsan felszívja a lebomló növények tápanyagát.
+- Az erdő sok szenet raktároz, párologtatásával a víz körforgásában is fontos szerepe van.
+= Talaj, folyók, felszínformálás
+? Miért terméketlen a talaj a buja erdő alatt?
+? Milyen a folyók vízjárása?
+- Talaja a trópusi vörösföld (laterittalaj): vas- és alumínium-oxidok színezik, a bő csapadék kilúgozza.
+- Az elhalt növényi részek gyorsan lebomlanak, ezért kevés humusz képződik.
+- A folyók (Amazonas, Kongó) bővizűek, vízjárásuk viszonylag egyenletes, sok hordalékot visznek.
+- A kőzetet vastag málladék borítja, mert a mállás nagyon erős. Emellett folyóvízi erózió és az átázott lejtőkön csuszamlás hat.
+= Gazdálkodás
+? Miért költöznek tovább az égetéses gazdálkodást folytató közösségek?
+? Miben más az ültetvényes gazdálkodás, mint az önellátó?
+- Az öv sokáig ritkán lakott volt, mert a hagyományos gazdálkodás kevés embert tart el. Ma is élnek itt gyűjtögető, halászó, vadászó csoportok.
+- Égetéses-talajváltó gazdálkodás: a felégetett erdő helyén néhány évig maniókát, kukoricát, édesburgonyát, kölest termelnek, majd a kimerült földet elhagyják.
+- Ültetvényes gazdálkodás: korszerű gazdaságok egy-egy növényt termelnek kivitelre, például kakaót, banánt, olajpálmát, kaucsukot, ananászt.
+- Az állattartást járványok nehezítik, Afrikában például a cecelégy terjesztette betegség.
+= Az erdőirtás okai és következményei
+? Miért irtják az esőerdőket?
+? Milyen helyi és világméretű következményei vannak?
+- Az erdőirtás okai: legelő, szója- és olajpálma-ültetvény, fakitermelés, tűzifa, bányászat, utak, víztározók és települések építése.
+- A felégetés rövid ideig hamuval trágyázza a földet, de szén-dioxidot juttat a légkörbe, és védtelenné teszi a talajt.
+- Helyi következmények: talajpusztulás, gyakoribb árvizek, a víz körforgásának zavara, a helyiek megélhetésének romlása.
+- Világméretű következmények: erősödő üvegházhatás és csökkenő biológiai változatosság.
+- Az erdő nagyjából helyreállásához is 80–100 év kell.
+= Méltányos kereskedelem
+? Mi a fair trade lényege?
+? Milyen gondok jellemzik a banánültetvényeket?
+- A méltányos kereskedelem (fair trade) a termelők munkáját és költségeit fedező, a világpiaci ingadozástól védett árat biztosít.
+- A minimumár fölötti prémiumot a közösség fejlesztésére, például iskolára, ivóvízre, orvosi ellátásra költik.
+- A monokultúrás banántermesztés sok növényvédő szert igényel, ami a munkások egészségét és ivóvizét is veszélyezteti.
+S Az egyenlítői övben egyetlen forró, csapadékos évszak van, délutánonként heves zivatarokkal. Természetes növényzete a fajgazdag, többszintes trópusi esőerdő, talaja azonban kilúgozott, humuszban szegény. Az önellátó égetéses-talajváltó gazdálkodás mellett exportra termelő ültetvények működnek. Az erdőirtás talajpusztulást, fajpusztulást okoz, és erősíti az éghajlatváltozást. A méltányos kereskedelem a termelők megélhetését és a környezetet is védi.
+# 1204
+= Az átmeneti öv éghajlata
+? Mi okozza a csapadékos és a száraz évszak váltakozását?
+? Miért lehet hűvösebb az esős évszak?
+- Az átmeneti öv az egyenlítői és a térítői öv között húzódik, legszabályosabban Afrikában.
+- A szavannaéghajlat két évszaka a csapadékos és a száraz évszak.
+- Az ok a passzátszélrendszer eltolódása: az adott félgömb nyarán a felszálló ág hoz esőt, télen a leszálló ág szárazságot.
+- Az esős évszak a felhőzet miatt többnyire hűvösebb, mint az azt megelőző száraz időszak.
+= Szavannatípusok
+? Hogyan változik a növényzet a térítők felé haladva?
+? Hol él galériaerdő?
+- A szavanna fákkal, cserjékkel tarkított füves táj. A csapadék és az esős évszak hossza a térítők felé csökken.
+- A nedves szavanna az Egyenlítőhöz közelebb fekszik, magas füvű, az év nagyobb részében csapadékos. A száraz szavanna füve alacsony, tövises cserjék, ernyőakáciák élnek rajta.
+- Emelt szint: növényzet szerint a csapadék csökkenésével az erdős szavanna, a cserjés szavanna és a füves szavanna követi egymást.
+- Emelt szint: a folyókat keskeny sávban kísérő galériaerdő a talajvíznek köszönhetően a száraz tájon is megél.
+- Állatai nagy testű növényevők (elefánt, zsiráf, antilop) és ragadozók (oroszlán, gepárd), ma főleg védett területeken. Vándorlásuk az esőt követi.
+= Talaj, vizek, felszínformálás
+? Hogyan változik a talaj színe a csapadék csökkenésével?
+? Milyen a folyók vízjárása?
+- A szavannai vörösföldet a szárazabb részeken sötétebb, humuszosabb szavannatalaj váltja fel.
+- A folyók (Niger, Zambézi) vízjárása erősen ingadozó: áradás az esős, alacsony vízállás a száraz évszakban. A kisebbek ki is száradhatnak.
+- A csapadék gyorsan leöblíti a málladékot, ezért a felszín erősen pusztul. Lekerekített, magányos szigethegyek maradnak vissza.
+= Gazdálkodás a szavannán
+? Miért kell pihentetni a talajt?
+? Miben különbözik az afrikai és a dél-amerikai állattartás?
+- Önellátó talajváltó és ugaroló gazdálkodás: köles, kukorica. A földet pihentetik, különben kimerül, és csökken a termés.
+- Ültetvényeken kivitelre kávé, gyapot, cukornád, földimogyoró terem.
+- Afrikában és Ázsiában elterjedt a nomád pásztorkodás: az állatokkal az esőt, a friss legelőt követik.
+- Dél-Amerika és Ausztrália szavannáin fejlett állattartó farmok működnek.
+= A Száhel-öv és az elsivatagosodás
+? Hol fekszik a Száhel-öv, és miért sújtják éhínségek?
+? Hogyan vezet a túllegeltetés elsivatagosodáshoz?
+- A Száhel-öv a Szahara déli peremén húzódó félszáraz sáv.
+- A 20. század második felében gyorsan nőtt a népesség és az állatállomány, az 1960-as évek végétől pedig súlyos aszályok jöttek.
+- Túllegeltetés: több állat él a legelőn, mint amennyit károsodás nélkül eltart. A növényzet eltűnik, a csupasz talajt víz és szél hordja el.
+- Elsivatagosodás: a száraz vidékek talaja és növényzete az aszály és az ember hatására tartósan leromlik. Siettetik a tűzifagyűjtés, a felégetés és a túlzott földhasználat is.
+- Következményei: az állatállomány pusztulása, éhínség, elvándorlás, menekülttáborok.
+= A monszunvidék éghajlata
+? Mi a monszun, és miért fordul meg a szél iránya?
+? Milyen évszakai vannak a trópusi monszunvidéknek?
+- A monszun olyan szélrendszer, amelynek iránya évszakosan legalább 120°-kal megváltozik.
+- A trópusi monszunt a hőmérsékleti egyenlítő eltolódása okozza. Ez a Föld legmelegebb pontjait összekötő vonal, a passzátszelek e felé fújnak.
+- A forró övezeti (trópusi) monszunéghajlat nyara a tenger felől fújó szél miatt rendkívül esős, tele száraz. A monszun előtti „tavasz” nagyon forró és száraz.
+- A trópusi monszunvidék fő területei: Elő-India (Hindusztáni-félsziget), Hátsó-India, Észak-Ausztrália.
+= Élet a monszunvidéken
+? Milyen a monszunerdő?
+? Hogyan igazodik a gazdálkodás a nyári esőhöz?
+- A monszunerdő (dzsungel) sok fája a száraz évszakban lehullatja a lombját; jellegzetes a tikfa, a szantálfa és a bambusz. Nagy részét már kiirtották.
+- Talaja tápanyagban szegény vörösföld, folyói nyáron gyakran pusztító árvizekkel áradnak.
+- Monszungazdálkodás: sok kézi munkával végzett, árasztásos rizstermesztés, a hegyoldalakon teraszokon. Öntözéssel évente kétszer-háromszor is aratnak.
+- További termények: tea, juta, cukornád, gyapot, banán, fűszerek. Jellemző állatok a bivaly és a szarvasmarha.
+- A monszunvidék a Föld legsűrűbben lakott térségei közé tartozik. A száraz évszakra víztározókban gyűjtik a csapadékot.
+S Az átmeneti övben a passzátszélrendszer eltolódása miatt csapadékos és száraz évszak váltakozik. Növényzete a szavanna, amely a térítők felé egyre alacsonyabb füvű és fátlanabb. A Száhel-övben a népességnövekedés, a túllegeltetés és az aszály elsivatagosodáshoz, éhínséghez vezetett. A trópusi monszunvidéken a szélirány évszakos változása esős nyarat és száraz telet okoz. A monszunvidék sűrűn lakott, megélhetésének alapja az árasztásos, teraszos rizstermesztés.
+# 1205
+= Fekvés és éghajlat
+? Miért a térítők mentén alakultak ki a nagy sivatagok?
+? Miért nagy a napi hőingás?
+- A térítői öv a Ráktérítő és a Baktérítő környékén, nagyjából a 20–30. szélességi fokok között húzódik.
+- Egész évben a passzátszélrendszer leszálló ága uralja: a süllyedő levegő felmelegszik és szárad, ezért nincs felhőképződés.
+- A forró övezeti (trópusi) sivatagi éghajlat évi csapadéka 200 mm alatti, szeszélyes és kiszámíthatatlan.
+- Nappal 50 °C fölé is melegedhet a levegő, derült éjjel gyorsan lehűl: a napi hőingás 25–30 °C.
+= Sivatagok a Földön
+? Miben különbözik a Szahara és a Namíb-sivatag kialakulása?
+? Milyen felszínűek a sivatagok?
+- Nagy, összefüggő szárazföldeken terül el a Szahara és az Arab-sivatag.
+- A partok előtt haladó hideg tengeráramlás hűvösebb, ködös parti sivatagot hoz létre: ilyen a Namíb- és az Atacama-sivatag.
+- A sivatagok felszínét homok, kavics vagy kopár szikla borítja; a homoksivatag a területnek csak a kisebb részét adja.
+= Felszínformálás: a szél pusztító munkája
+? Hogyan jön létre a kőgomba?
+? Mi a különbség a szélkifúvás és a szélmarás között?
+- A két fő felszínformáló a hőingás okozta aprózódás és a szél.
+- Emelt szint: a szélkifúvás (defláció) elhordja a laza szemcséket, és medencéket mélyít. A keményebb kőzetből deflációs tanúhegy, hosszan elnyúló maradékgerinc marad vissza.
+- Emelt szint: a szélmarás a fújt homok koptató munkája. A szélbarázda az uralkodó szél irányában kicsiszolt árok.
+- Emelt szint: a gombaszikla (kőgomba) alja elvékonyodik, mert a szél a talaj közelében szállítja a legtöbb homokot.
+= Felszínformálás: homokformák
+? Hogyan épül és vándorol a homokbucka?
+? Hogyan különbözteted meg a barkánt a parabolabuckától?
+- Ha a szél gyengül, lerakja a homokot. A homokbucka (dűne) szél felőli oldala lankás, a szélárnyékos meredek, ezért lassan vándorol.
+- A homokfodor a homok felszínének apró, hullámos redőzete.
+- Emelt szint: a barkán félhold alakú, szarvai a szél irányába mutatnak; növényzet nélküli sivatagokban alakul ki.
+- Emelt szint: a parabolabucka szárait a növényzet megköti, ezért azok a széllel szembe mutatnak. Félig kötött homokon, például a Nyírségben gyakori.
+= Vizek, növényzet, talaj
+? Mi a jövevényfolyó?
+? Hogyan védekeznek a sivatagi növények a vízhiány ellen?
+- Időszakos vízfolyások csak a ritka esők után telnek meg vízzel.
+- A jövevényfolyó csapadékos vidékről érkezik, és átszeli a sivatagot, például a Nílus.
+- A gyér növényzet mély gyökérrel, vízraktározással, levél helyett tövisekkel alkalmazkodik.
+- A sivatagi talaj vékony, humuszban szegény váztalaj.
+= Oázisok
+? Honnan származik az oázisok vize?
+? Miért többszintes a növénytermesztés?
+- Az oázis a sivatag vízhez jutó, termékeny foltja. Vize forrásból, kútból, artézi kútból, folyóból vagy felszín alatti csatornából (foggara) származik.
+- Oázisgazdálkodás: öntözött, háromszintes termesztés. Alul zöldség és gabona, középen gyümölcsfák, felül az árnyékot adó datolyapálma.
+- A datolya eltartható, tápláló élelem és árucikk; a pálma törzsét, levelét, rostját is felhasználják.
+- A nagymértékű öntözés és az erős párolgás szikesedést okoz, így a föld terméketlenné válhat.
+- A turizmus új jövedelmet jelent, de fogyasztja a szűkös vízkészletet, és hulladékkal jár.
+= Az ember alkalmazkodása
+? Hogyan védekeznek a hőség ellen a ruházattal és az építkezéssel?
+? Mi jellemzi a nomád pásztorkodást?
+- Nomád pásztorkodás: a tevét, juhot, kecskét tartó csoportok (például a beduinok) legelőről legelőre vándorolnak, sátorban laknak.
+- A bő, szellős, testet takaró ruha véd a sugárzástól, és csökkenti a vízvesztést.
+- A lapos tetejű, vastag falú, kis ablakú házak és a szűk sikátorok árnyékot, hűvöset adnak.
+- A félsivatagi peremeket az aszály és a túllegeltetés miatt elsivatagosodás fenyegeti.
+S A térítői övben a passzátszélrendszer leszálló ága miatt alig van csapadék, itt terülnek el a legnagyobb forró sivatagok. A derült ég következménye a rendkívül nagy napi hőingás. A felszínt az aprózódás és a szél formálja: medencék, kőgombák és vándorló homokbuckák jönnek létre. Az állandó élet és a földművelés az oázisokhoz kötődik, a peremeken nomád pásztorok élnek. Az öntözés szikesedést, a túllegeltetés elsivatagosodást okozhat.
+# 1207
+= Az öv tagolódása
+? Hogyan változik az éghajlat az óceántól a szárazföld belseje felé?
+? Milyen négy területre oszlik az öv?
+- A valódi mérsékelt öv a mérsékelt övezet középső sávja, négy évszakkal és uralkodó nyugatias szelekkel.
+- A nyugati partoktól befelé gyengül az óceán hatása: kevesebb ciklon érkezik, csökken a csapadék, nő az évi hőingás.
+- Négy területe: óceáni, mérsékelten szárazföldi, szárazföldi és szélsőségesen szárazföldi terület.
+- Az átmenet ott szabályos, ahol nem állják útját magas hegyek: Európában messzire bejut az óceáni levegő, Észak-Amerikában az észak–déli hegyláncok felfogják.
+= Óceáni terület
+? Miért kicsi az évi hőingás?
+? Miért zöldek egész évben a legelők?
+- Az óceáni éghajlat enyhe telű, hűvös nyarú. Az évi hőingás helyenként csak 7–8 °C, mert a tenger lassan melegszik és hűl.
+- Az évi csapadék 800–2000 mm, egyenletes eloszlású. Az idő a ciklonok miatt változékony, sok a köd, kevés a napsütés.
+- Növényzete lombhullató erdő, a kiirtott erdők helyén legelő és fenyér. Talaja barna erdőtalaj, folyói kiegyenlített vízjárásúak.
+- Emelt szint: a hűvös, csapadékos, rosszul lefolyó területeken tőzegmohaláp alakul ki.
+- Gazdasága: rét- és legelőgazdálkodás, szarvasmarha, juh, sertés; rozs, sörárpa, komló, zab, burgonya, len.
+= Mérsékelten szárazföldi terület
+? Miben tér el a nedves kontinentális éghajlat az óceánitól?
+? Milyen gazdálkodás jellemzi?
+- Nedves kontinentális éghajlat: meleg nyár, hideg tél, nyár eleji csapadékmaximum. A téli csapadék egy része hó.
+- Kelet felé az évi hőingás 10 °C-ról 20 °C fölé nő, az évi csapadék 800 mm-ről 500 mm-re csökken.
+- Lombhullató erdő borítja: Európában tölgy és bükk, Észak-Amerikában tölgy, nyír, juhar. Befelé haladva erdős puszta váltja fel.
+- Talaja barna erdőtalaj. A felszínt aprózódás, mállás, folyók, lejtőleöblítés és szél formálja.
+- Vegyes gazdálkodás: növénytermesztés és állattartás együtt. Búza, kukorica, cukorrépa, burgonya, gyümölcs; szarvasmarha, sertés, baromfi.
+- Magyarország is ide tartozik, éghajlatát óceáni, szárazföldi és mediterrán hatások alakítják.
+= Szárazföldi terület
+? Miért nem nő zárt erdő a száraz kontinentális éghajlaton?
+? Miért nevezik e tájakat a Föld éléskamráinak?
+- Száraz kontinentális éghajlat: az évi hőingás 25–45 °C, a csapadék 300–500 mm, eloszlása egyenetlen. Ez zárt erdőhöz kevés.
+- Természetes növénytakarója a füves puszta (füves mezőség).
+- Emelt szint: a füves puszta neve Eurázsiában sztyepp, Észak-Amerikában préri, Dél-Amerikában pampa.
+- Talaja a vastag, humuszban gazdag mezőségi talaj (csernozjom), a szárazabb részeken gesztenyebarna talaj.
+= A füves területek feltörése
+? Milyen haszna és milyen kára volt a puszták felszántásának?
+- A füves területek feltörése nyomán az egykori legelőkön nagyüzemi szántóföldek jöttek létre: búza, kukorica, cukorrépa.
+- E tájak a világ legfontosabb gabonatermő vidékei közé tartoznak, emellett szarvasmarhát és sertést tartanak.
+- A fűtakaró nélküli talajt a nyári záporok és a szél pusztítja, a meredekebb lejtőkön akár teljesen el is tűnhet.
+- A terméseredményeket az aszályos évek erősen visszavetik.
+= Szélsőségesen szárazföldi terület
+? Miért alakulnak ki sivatagok a mérsékelt övezetben?
+? Miben hasonlítanak és miben különböznek a forró övezeti sivatagoktól?
+- Mérsékelt övezeti sivatagi éghajlat: évi 100–200 mm csapadék, kemény tél, akár 40–50 °C évi hőingás.
+- Oka a tengertől való távolság vagy a hegyekkel körülzárt medencefekvés: a nedves levegő a hegyek külső oldalán adja le csapadékát, a leszálló levegő már száraz.
+- Példák: Közép- és Belső-Ázsia (Kara-kum, Góbi), az Iráni-medence, az USA délnyugati része. A Death Valleyben 57 °C közeli csúcsot is mértek.
+- A forró sivatagoktól a hideg tél és a nagy évi hőingás különbözteti meg; ott a szárazság oka a leszálló légáramlás.
+- Gyér növényzet, váztalaj, gyakran lefolyástalan medencében végződő folyók jellemzik. Gazdálkodása legeltetés (teve, jak, kecske, ló) és öntözéses oázisgazdálkodás (rizs, gyapot).
+= Az Aral-tó pusztulása
+? Miért zsugorodott össze az Aral-tó?
+? Milyen környezeti és társadalmi következményekkel járt?
+- Az Amu-darja és a Szír-darja vizét évtizedek óta a Turáni-alföld gyapotföldjeinek öntözésére használják, ezért a tóba alig jut víz.
+- A zsugorodó tó sótartalma nőtt, a halak többsége kipusztult, a halászat összeomlott, a kikötők szárazra kerültek.
+- A szél évente több tízmillió tonna sós, mérgező port fúj ki a száraz mederből, ami a talajt és az emberek egészségét károsítja.
+- A folyamat önmagát erősíti: a kisebb vízfelület kevesebbet párologtat, szárazabb lesz a helyi éghajlat.
+S A valódi mérsékelt övben az óceántól távolodva nő a hőingás és csökken a csapadék. Az óceáni terület kiegyenlített, csapadékos; a mérsékelten szárazföldi területen meleg nyár, hideg tél és lombhullató erdő jellemző. A szárazföldi területek füves pusztáinak csernozjomján a világ fő gabonatermő vidékei alakultak ki. A legbelső, elzárt tájakon hideg telű sivatagok vannak. Az Aral-tó pusztulása a túlzott öntözés következményeit mutatja.
+# 1208
+= A hideg mérsékelt öv éghajlata
+? Melyik félgömbön alakult ki jellegzetesen ez az öv?
+? Milyen a tajgaéghajlat?
+- A hideg mérsékelt öv szinte csak az északi félgömbön fejlődött ki, főleg Kanadában, Skandináviában és Szibériában.
+- Nyáron a nyugatias, télen a sarki szelek hatása érvényesül, ezért átmenet a mérsékelt és a hideg övezet között.
+- A tajgaéghajlat tele hosszú és zord, nyara rövid, viszonylag meleg és csapadékos; tavasz és ősz alig van.
+- Az évi középhőmérséklet a legtöbb helyen 0 °C alatti, de a legmelegebb hónap középhőmérséklete 10 °C fölötti.
+= A tajga és talaja
+? Miért terméketlen a tajga talaja?
+? Milyen folyamatok formálják a felszínt?
+- A tajga a Föld legnagyobb összefüggő erdőtakarója, fenyőfélékből (lucfenyő, erdeifenyő, vörösfenyő) áll.
+- Talaja a szürke podzol: savanyú, kilúgozott, tápanyagban szegény, mert a tűlevelekből kevés humusz képződik.
+- Folyói nagy vízhozamúak, ingadozó vízjárásúak, tavasszal az olvadás miatt áradnak.
+- A felszínt fagyaprózódás, a felengedő folyók, csuszamlás és talajfolyás alakítja.
+= Gazdálkodás a tajgán
+? Miből élnek az öv lakói?
+? Milyen környezeti károk fenyegetik a tajgát?
+- Az öv ritkán lakott, fő ágazata az erdőgazdálkodás.
+- Fontos a vadászat, a prémes állatok tenyésztése, a partokon a halászat.
+- A fakitermelés, a bányászat és az építkezés miatt fogynak az erdők, gyakori az olajszennyezés.
+= A hideg övezet és a sarkköri öv
+? Milyen hőmérsékleti határ választja el a tundrát a tajgától?
+? Miért vizenyős a tundra, ha kevés a csapadék?
+- A hideg övezet a sarki szelek uralma alatt áll, csapadéka főleg hó. Részei a sarkköri és a sarkvidéki öv.
+- A sarkköri öv az északi félgömbön széles sáv, a délin csak néhány szigetre és az Antarktisz peremére szorul.
+- Tundraéghajlat: 9–10 hónapos hideg tél és rövid, hűvös nyár. A legmelegebb hónap középhőmérséklete sem éri el a 10 °C-ot.
+- A csapadék kevés, mégsincs vízhiány: kicsi a párolgás, és a fagyott altalaj nem engedi beszivárogni a vizet.
+= A tundra természete és lakói
+? Mit jelent az örök fagy?
+? Milyen növények élnek a tundrán?
+- A tundra fátlan növénytakaró: mohák, zuzmók, füvek, törpecserjék. A tajga határán ritkás erdős tundra húzódik.
+- Az „örök fagy” (permafroszt) legalább két éven át folyamatosan fagyott talaj vagy kőzet; nyáron csak a felső néhány deciméter olvad fel.
+- A felolvadt réteg lejtőn lecsúszik, sík területen lápos lesz. Fő felszínformáló a fagyaprózódás, a tundratalaj sekély, köves.
+- A ritkás népesség rénszarvastartásból, halászatból, vadászatból él. Az ásványkincsek (kőolaj, gyémánt) kitermelése veszélyezteti az érzékeny környezetet.
+= A sarkvidéki öv
+? Miért nem melegszik fel a sarkvidék a hosszú nyári nappalokon?
+? Hogyan változott meg az inuitok élete?
+- A sarkvidéki öv állandóan fagyos éghajlatán a legmelegebb hónap középhőmérséklete is 0 °C alatti.
+- Az évi középhőmérséklet –11 és –56 °C közötti. A Földön mért leghidegebb érték –89,2 °C, az Antarktiszon jegyezték fel.
+- A nappal és az éjszaka hónapokig, a sarkokon közel fél évig tart. A lapos napsugarakat a hó és a jég visszaveri, ezért nyáron is hideg van.
+- Csapadéka évi 200–400 mm, a jégtakaró belsejében 50 mm-nél is kevesebb. A jég borította felszínen nincs talaj és összefüggő növényzet.
+- Állandó települések csak északon vannak. Az inuitok ma is halásznak, vadásznak, de motoros szánt, hajókat és faházakat használnak.
+= A jégtakaró munkája
+? Milyen formákat hagyott hátra a visszahúzódó jég?
+? Hol találkozunk ma az egykori jégtakaró nyomaival?
+- A jégtakaró alján szállított törmelék a fenékmoréna, a jég peremén a végmoréna halmozódik fel, belőle ívelt morénasánc épül.
+- Az olvadó jég halmos, tavakkal teli felszínt, tóhátságot hagyott maga után, például Észak-Európában.
+- Emelt szint: a morénasíkság jéglerakta törmelékkel fedett síkság, a vándorkő a jég által messziről szállított sziklatömb, a vásott szikla a jégtől simára csiszolt felszín.
+- Emelt szint: az ősfolyamvölgy a jégperem előtt az olvadékvíz által kimélyített széles völgy, például a Lengyel- és a Germán-alföldön.
+= A jég olvadása
+? Miért nem emeli a tengerszintet az úszó jég, és miért emeli a szárazföldi?
+- Az északi-sarkvidéki tengeri jég úszik a vízen, olvadása gyakorlatilag nem változtatja meg a világtenger szintjét.
+- Az Antarktisz és Grönland szárazföldi jege viszont többletvizet juttat a tengerbe, ezért olvadása emeli a vízszintet.
+- A tengerszint emelkedésének másik oka a melegedő tengervíz hőtágulása.
+- A jéghegyek a tengerbe csúszó szárazföldi jég leszakadó darabjai, a hajózást veszélyeztetik.
+S A hideg mérsékelt övben hosszú, zord tél és rövid nyár váltakozik; növényzete a tajga, talaja a szegény podzol. A sarkköri öv tundráján a permafroszt fölött csak mohák, zuzmók, törpecserjék élnek meg. A sarkvidéki öv egész évben fagyos, jégtakaró borítja. Az egykori jégtakaró morénákat, tavas halomvidéket hagyott maga után. A szárazföldi jég olvadása és a tengervíz hőtágulása emeli a világtenger szintjét.
+# 1209
+= Miért alakul ki a függőleges övezetesség?
+? Hogyan változnak az éghajlati elemek a magassággal?
+? Mi rendeződik még övekbe az éghajlaton kívül?
+- Felfelé haladva a hőmérséklet csökken, átlagosan 100 méterenként mintegy 0,6 °C-kal. A csapadék általában nő, több a havas nap, erősebb a szél.
+- A hegységekben ezért a földrajzi övek emeletesen helyezkednek el egymás fölött: ez a függőleges földrajzi övezetesség.
+- Az éghajlathoz igazodik a növényzet, az állatvilág, a talaj, a felszínformálás és a földhasználat.
+- Az övek határa nem egyetlen magasságvonal: a lejtő kitettsége, a szél és a domborzat eltolja. A napos déli lejtőn magasabban húzódik, mint az északin.
+= Magassági határok
+? Mi a különbség az erdőhatár és a fahatár között?
+? Mi módosítja az éghajlati hóhatárt?
+- Az erdőhatár a zárt erdők felső határa. Az erdőirtás és a legeltetés lejjebb szoríthatja.
+- A fahatár magasabban van: eddig élnek meg a magányos, törpe növésű fák.
+- A hóhatár fölött évente több hó hullik, mint amennyi elolvad. A lejtés, a kitettség és a szél miatt a valós hóhatár eltér a számított éghajlatitól.
+- A hegyi növényeknek rövid tenyészidőhöz, hideghez, fagyhoz és erős UV-sugárzáshoz kell alkalmazkodniuk.
+= Az Alpok és az Andok övei
+? Mitől függ, hány öv alakul ki egy hegységben?
+? Milyen övek követik egymást az Alpokban?
+- Az övek száma a földrajzi szélességtől és a hegység magasságától függ: a forró övezet magas hegyeiben van a legtöbb.
+- Az Alpok övei alulról felfelé: lombhullató erdő, fenyőerdő, törpefenyves, havasi legelő, sziklahavas, végül az örök hó és jég.
+- A havasi legelő a fás növényzet fölötti füves öv, a sziklahavas köves, mohás-zuzmós felszín a hóhatár alatt.
+- Az Andokban a trópusi részeken az esőerdőtől az örök hóig jutunk; a hóhatár jóval magasabban van, mint az Alpokban.
+- A hegyvidéki övek nem pontos másai a vízszintes öveknek: a nappalok hossza és az évszakok az adott szélességhez igazodnak.
+= A hegység mint éghajlatválasztó
+? Hogyan befolyásolja egy hegylánc a két oldal éghajlatát?
+- Az éghajlatválasztó hegység két oldalán eltérő az éghajlat, mert a vonulat feltartja a légtömegeket.
+- A szél felőli oldalon a felemelkedő levegő lehűl, csapadékot ad; a szélárnyékos oldal száraz és melegebb.
+- Példák: az Alpok elválasztja a mediterrán és a közép-európai tájakat, a Himalája a monszunvidéket és a száraz Tibetet.
+= Gleccserek a hegységekben
+? Hogyan lesz a hóból gleccserjég?
+? Miről ismerhető fel az egykori gleccservölgy?
+- A hóhatár fölött összegyűlő hó tömörödve és újrafagyva csonthóvá (firnné), majd kékes, képlékeny gleccserjéggé alakul.
+- A lefelé csúszó gleccser U alakú völgyet formál, a végén gleccserpatak lép ki, amely finom kőzetlisztet szállít. Ilyen völgy a svájci Lauterbrunnental.
+- Emelt szint: a kárfülke a gleccser eredési helyének meredek falú, karosszék alakú mélyedése.
+- Emelt szint: az oldalmoréna a jég két szélén húzódik, a középmoréna két gleccser egyesülésekor, a belső oldalmorénák összeolvadásával keletkezik.
+= Gazdálkodás a hegyekben
+? Miért előnyös az állattartás a hegyvidéken?
+? Milyen természeti erőforrásokat hasznosítanak?
+- Havasi pásztorkodás: az állatokat (szarvasmarha, juh) nyáron a magashegyi legelőkre hajtják, télire a völgybe viszik; a kaszálók adják a téli takarmányt.
+- A nagy esésű folyók energiáját vízerőművek hasznosítják.
+- Jelentős a bányászat és az erdőgazdálkodás.
+- Az idegenforgalom fontos bevételi forrás: télen síelés, nyáron túrázás, gyógyüdülés.
+= Veszélyek és környezeti gondok
+? Hogyan keletkezik a lavina?
+? Miért veszélyes a hegyvidéki erdőirtás?
+- A lavina a lejtőn megcsúszó, lezúduló hó- vagy jégtömeg. Leginkább a 30–40°-os lejtőkön indul el, friss porhóból és olvadó, nedves hóból is. Veszélye előre jelezhető.
+- Az erdőirtás talajpusztuláshoz, csuszamláshoz vezet, és szélsőségesebb lesz a folyók vízjárása.
+- A bányászat és a nagy építkezések rombolják, szennyezik a környezetet.
+- A felmelegedés miatt az Alpokban csökken a hóbiztos napok száma, ezért az alacsonyabban fekvő síterepek kerülnek veszélybe.
+S A hegységekben a magassággal csökken a hőmérséklet, ezért a földrajzi övek egymás fölött, emeletesen rendeződnek el. Fő határvonalai az erdőhatár, a fahatár és a hóhatár. Az övek számát a földrajzi szélesség és a hegység magassága szabja meg, helyzetüket a kitettség és a szél is módosítja. A hegyvidék legelőt, vízenergiát, ásványkincset és idegenforgalmi vonzerőt kínál. Az erdőirtás, a lavinaveszély és a felmelegedés azonban sérülékennyé teszi.
+# 1210
+= A földtörténet kutatása
+? Miben különbözik a viszonylagos és a tényleges kormeghatározás?
+? Milyen élőlény maradványa lehet vezérkövület?
+- A földtörténet időegységei nagyságrendben: idő, időszak, kor. Az öt idő: ősidő, előidő, óidő, középidő, újidő.
+- Emelt szint: a viszonylagos (relatív) kormeghatározás csak sorrendet ad. Zavartalan településnél az alsó réteg az idősebb, az ősmaradvány segít az azonosításban.
+- Emelt szint: a vezérkövület rövid ideig élt, de nagy területen elterjedt faj maradványa, ezért jól jelzi a réteg korát.
+- Emelt szint: a tényleges (abszolút) kormeghatározás években adja meg a kort. A radioaktív elemnek egy felezési idő alatt mindig a fele bomlik el, ebből számítható a kőzet kora.
+- Emelt szint: a paleomágnesség a kőzetekbe „befagyott” egykori mágneses irány, amelyből a kontinensek régi helyzetére következtetnek.
+= Ősidő és előidő
+? Hogyan alakult ki a légkör és az ősóceán?
+? Miért volt fontos a kékbaktériumok megjelenése?
+- Ősidő (4,6–2,5 milliárd éve): megszilárdult a kéreg. Az őslégkör (elsődleges légkör) könnyű gázai, a hidrogén és a hélium nagyrészt elszöktek a világűrbe.
+- Emelt szint: a másodlagos légkör a vulkánok gázaiból keletkezett: vízgőz, szén-dioxid, nitrogén. A mai légkör 78% nitrogénből és 21% oxigénből áll, oxigénje a fotoszintézisből származik.
+- A lehűléskor kicsapódó vízgőzből ősóceán jött létre. Ennek vizében 3,5–3,8 milliárd éve jelentek meg az első élőlények, a baktériumok.
+- Az előidőben (2500–541 millió éve) a kékbaktériumok által termelt oxigén dúsulni kezdett a légkörben.
+- Ősi hegységképződések során alakultak ki az ősmasszívumok, a mai kontinensek magjai.
+= Óidő (541–252 millió éve)
+? Miért csak az óidőben hódíthatták meg az élőlények a szárazföldet?
+? Melyik két hegységképződés zajlott le az óidőben?
+- A megerősödő ózonréteg kiszűrte a káros ibolyántúli sugárzást, így megjelenhettek a szárazföldi növények, majd a négylábú gerincesek.
+- Kaledóniai hegységképződés: Ős-Európa és Ős-Észak-Amerika összeforrt. Emlékei: Skandináv-hegység, Skócia hegyei, az Appalache északi része.
+- Variszkuszi hegységképződés: a kontinensek Pangeává egyesültek. Emlékei: Francia-középhegység, Német-középhegység, Urál, az Appalache déli része.
+- Emelt szint: időszakai sorrendben: kambrium (gyorsan gazdagodó tengeri élővilág), ordovícium (tengeri gerinctelenek), szilur (első szárazföldi növények).
+- Emelt szint: ezután következett a devon (halak, első kétéltűek), a karbon (mocsárerdők, feketekőszén) és a perm (szárazabb éghajlat, összeállt a Pangea).
+- Az óidő végét az élővilág legnagyobb ismert kihalása zárta le, főleg a tengeri gerinctelenek pusztultak.
+= Az őskontinensek
+? Hogyan változott a szárazföldek elhelyezkedése az óidőtől a középidőig?
+- Emelt szint: az őskontinens a maiaktól eltérő, egykori összefüggő szárazulat. A déli Gondwana (Gondvána) a mai Dél-Amerika, Afrika, India, Ausztrália és az Antarktisz elődeit foglalta magába.
+- Emelt szint: az óidő végére létrejött Pangea szinte minden szárazföldet egyesített, a Panthalassza világóceán vette körül.
+- Emelt szint: a középidőben a Pangea északi részre, Laurázsiára és déli részre, Gondwanára szakadt, közöttük a Tethys óceán húzódott.
+= Középidő (252–66 millió éve)
+? Miért nevezik a középidőt a dinoszauruszok korának?
+? Milyen óceánok és hegységek kialakulása kezdődött meg?
+- A szárazföldeken a hüllők, a dinoszauruszok uralkodtak. A középidő végére a zárvatermő növények terjedtek el.
+- A Pangea feldarabolódott, felnyílt az Atlanti-óceán medencéje, és megkezdődött a Pacifikus- és az Eurázsiai-hegységrendszer kialakulása.
+- Emelt szint: időszakai a triász (első dinoszauruszok), a jura (a dinoszauruszok virágkora, első madarak) és a kréta (zárvatermők terjedése).
+- A középidő végén a dinoszauruszok sok más élőlénycsoporttal együtt kihaltak, ebben egy nagy meteorit becsapódásának is jelentős szerepe volt.
+= Újidő: a harmadidőszak
+? Hogyan keletkezett a Himalája?
+? Melyik hegységek tartoznak a két fiatal hegységrendszerhez?
+- A 66 millió éve kezdődött újidő első, hosszabb része a harmadidőszak. Elterjedtek az emlősök, kialakult a kontinensek mai helyzete.
+- Eurázsiai hegységképződés: a Tethys bezáródott, az ütköző lemezek között felgyűrődött az Atlasz, az Alpok, a Kárpátok és a Kaukázus. Az Indiai-lemez és Eurázsia ütközése emelte ki a Himaláját.
+- Pacifikus hegységképződés: a Csendes-óceán peremén ma is tart. Ide tartozik a Kordillerák, az Andok, Japán és Kamcsatka hegyvidéke.
+- Ekkor keletkezett a legfontosabb barnakőszéntelepek és a kőolaj- és földgázkészletek nagy része. Közép-Amerika földhídja összekötötte a két Amerikát.
+- Emelt szint: korai a paleocén, az eocén (meleg éghajlat), az oligocén (lehűlés, antarktiszi jég), a miocén (erős alpi hegységképződés) és a pliocén (további lehűlés).
+= Negyedidőszak: jégkor és jelenkor
+? Hogyan változott a tengerszint a jégkorszakok idején?
+? Mi kell egy nagy jégtakaró kialakulásához?
+- A negyedidőszak 2,6 millió éve kezdődött. Első kora a jégkor (pleisztocén), a második a mintegy 11 700 éve tartó jelenkor (holocén).
+- Jégtakaró borította Észak-Amerika és Észak-Európa nagy részét. Kialakulásához hűvös nyarak sorozata kell, amikor a téli hó nem olvad el.
+- Emelt szint: jégkorszak (glaciális) idején a jég előrenyomult, a tengerszint akár 120–130 m-rel süllyedt. Jégkorszakköz (interglaciális) idején a jég visszahúzódott, a tengerszint emelkedett.
+- Az Alföldön ekkor hideg sztyepp, a hegyekben tundra volt, a Szahara egyes időszakokban a mainál nedvesebb lehetett.
+- Az utolsó eljegesedés nagyjából 20 000 éve tetőzött. A negyedidőszakban gyorsult fel az ember fejlődése.
+- A holocén éghajlata kiegyenlítettebb, de volt benne lehűlés: 8200 éve, majd a 14–19. századi kisjégkorszak idején.
+- Az antropocén elnevezést egyes tudósok javasolták arra a korra, amelyben az ember már a Föld egészét átalakítja; hivatalosan nem fogadták el.
+S A Föld 4,6 milliárd éves történetét öt időre osztjuk, amelyeket a kőzetek és az ősmaradványok alapján tagolunk. Az ősóceánban megjelent élet oxigént termelt, az ózonréteg pedig lehetővé tette a szárazföldek benépesülését. Az óidő végére összeállt a Pangea, amely a középidőben, a dinoszauruszok korában feldarabolódott. A hegységrendszerek sorrendje: kaledóniai, variszkuszi, majd a pacifikus és az eurázsiai. A negyedidőszakban jégkorszakok és jégkorszakközök váltakoztak, ma a holocénben élünk.
