@@ -41,9 +41,6 @@ function usePicked(kind, key) {
   return d;
 }
 
-// az eredeti források a feladat F jelű forrásainak számozását folytatják (F1–F3 után F4, F5 …)
-export const lastF = (e) => Math.max(0, ...[...(e.sources || []), ...(e.F || [])].map((x) => Number(/^F(\d+)/.exec(x.label || '')?.[1]) || 0));
-
 function KeyText({ k }) {
   return <><div><b>Tényrögzítés:</b> {k[0]}</div><div><b>Megállapítás:</b> {k[1]}</div></>;
 }
@@ -113,16 +110,15 @@ function FactForm({ id, onInsert }) {
 
 export function EssaySources({ essay, onInsert }) {
   const d = usePicked('esszek', essay.id);
-  if (!d) return <p className="muted">Eredeti források betöltése…</p>;
-  if (d.error) return <p className="muted">Az eredeti forrásokat most nem sikerült betölteni. A feladat többi forrásával így is dolgozhatsz.</p>;
+  if (!d) return <p className="muted">Források betöltése…</p>;
+  if (d.error) return <p className="muted">A forrásokat most nem sikerült betölteni. Frissítsd az oldalt, vagy próbáld újra később.</p>;
   if (!d.list.length) return null;
-  const f0 = lastF(essay);
   return (
     <section className="vf-wrap">
-      <h3>📜 Eredeti történelmi források ({d.list.length})</h3>
-      <p className="small muted">Korabeli szövegek, törvények, visszaemlékezések és történészi írások. Ugyanúgy használhatod őket az esszédben, mint a feladat többi forrását: a javítókulcs ezekhez is megadja az elfogadható tényt és megállapítást.</p>
+      <h3>📜 Történelmi források ({d.list.length})</h3>
+      <p className="small muted">Korabeli szövegek, törvények, visszaemlékezések és történészi írások. Forrásonként rögzíts egy tényt, és fűzz hozzá egy megállapítást. A mintaesszé is ezekre épül, ugyanezekkel az F jelekkel.</p>
       {d.list.map((s, i) => (
-        <PickedSource key={s.id} s={s} n={`F${f0 + i + 1}`}>
+        <PickedSource key={s.id} s={s} n={`F${i + 1}`}>
           {onInsert && <FactForm id={s.id} onInsert={onInsert} />}
           {s.key && <details className="vf-key"><summary>Ellenőrzöm a javítókulccsal</summary><KeyText k={s.key} /></details>}
         </PickedSource>
@@ -131,17 +127,16 @@ export function EssaySources({ essay, onInsert }) {
   );
 }
 
-// a Javítókulcs fül forráshasználati listájának folytatása
+// a Javítókulcs fül forráshasználati listája
 export function EssaySourceKeys({ essay }) {
   const d = usePicked('esszek', essay.id);
-  if (!d) return <p className="muted">Az eredeti források javítókulcsának betöltése…</p>;
-  if (d.error) return <p className="muted">Az eredeti források javítókulcsát most nem sikerült betölteni.</p>;
-  const f0 = lastF(essay);
-  const rows = d.list.map((s, i) => ({ s, label: `F${f0 + i + 1}` })).filter((x) => x.s.key);
+  if (!d) return <p className="muted">A források javítókulcsának betöltése…</p>;
+  if (d.error) return <p className="muted">A források javítókulcsát most nem sikerült betölteni.</p>;
+  const rows = d.list.map((s, i) => ({ s, label: `F${i + 1}` })).filter((x) => x.s.key);
   if (!rows.length) return null;
   return (
     <>
-      <h3>Forráshasználat – eredeti történelmi források</h3>
+      <h3>Forráshasználat</h3>
       <p className="small muted">Forrásonként egy tény és egy hozzá kapcsolódó megállapítás várható. Más, a forrásból kiolvasható tény és helytálló következtetés is elfogadható. Nem kell minden forrást felhasználni.</p>
       <ul className="key-list">{rows.map(({ s, label }) => <li key={s.id}><span className="badge">{label}</span> <span className="muted small">{s.title}</span><KeyText k={s.key} /></li>)}</ul>
     </>

@@ -52,23 +52,6 @@ function Timer() {
   );
 }
 
-function Sources({ e }) {
-  return (
-    <div className="sources">
-      {e.sources.map((s) => (
-        <div key={s.label} className="source">
-          <div className="row gap center-v">
-            <span className="badge">{s.label}</span>
-            <span className="muted small">{s.kind}{s.title ? ` · ${s.title}` : ''}</span>
-          </div>
-          <p>{s.text}</p>
-          {s.origin && <div className="muted small">{s.origin}</div>}
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function Glossary({ e, text }) {
   return (
     <div className="glossary">
@@ -112,8 +95,6 @@ function Key({ e }) {
       <p>{e.fm}</p>
       <h3>Tájékozódás térben és időben</h3>
       <ul className="key-list">{e.T.map((r) => <Row key={r.label} r={r} />)}</ul>
-      <h3>Forráshasználat</h3>
-      <ul className="key-list">{e.F.map((r) => <Row key={r.label} r={r} />)}</ul>
       <EssaySourceKeys essay={e} />
       <h3>Eseménytörténeti ismeretek</h3>
       <ul className="key-list">{e.E.map((r) => <Row key={r.label} r={r} />)}</ul>
@@ -274,18 +255,14 @@ function EssayPage({ id }) {
 
       {tab === 'iras' && (
         <>
-          <details className="mb" open={e.sources.length <= 2}>
-            <summary>Források ({e.sources.length})</summary>
-            <Sources e={e} />
-          </details>
-          <details className="mb">
-            <summary>Eredeti történelmi források a témához</summary>
+          <details className="mb" open>
+            <summary>Források</summary>
             <EssaySources essay={e} onInsert={insert} />
           </details>
           <Writer e={e} text={text} setText={setText} showGloss={showGloss} setShowGloss={setShowGloss} />
         </>
       )}
-      {tab === 'forrasok' && <><Sources e={e} /><EssaySources essay={e} onInsert={insert} /></>}
+      {tab === 'forrasok' && <EssaySources essay={e} onInsert={insert} />}
       {tab === 'szoszedet' && <Glossary e={e} text={text} />}
       {tab === 'kulcs' && <Key e={e} />}
       {tab === 'minta' && <Sample e={e} />}

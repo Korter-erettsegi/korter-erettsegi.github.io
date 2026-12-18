@@ -39,7 +39,7 @@ export default function Essays() {
       <h1>Esszéműhely</h1>
       <p className="lead">
         Történelem esszéfeladatok a 2024-től érvényes vizsgakövetelmény témáihoz, közép- és emelt szinten. Minden
-        feladathoz tartozik forrás, válogatott eredeti történelmi szöveg, szószedet, javítókulcs és jelölt mintaesszé. Írhatsz szószedettel, vagy
+        feladathoz tartoznak eredeti történelmi források, szószedet, javítókulcs és jelölt mintaesszé. Írhatsz szószedettel, vagy
         önállóan, vizsgakörülmények között, időmérővel.
       </p>
 
