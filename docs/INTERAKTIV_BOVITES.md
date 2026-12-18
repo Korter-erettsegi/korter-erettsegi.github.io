@@ -46,11 +46,20 @@ A „KorTér interaktív játékfejlesztő csomag 1.0” az éles forráskód is
 - Az ellenőrzés a diák böngészőjében történik, ezért gyakorlásra való, osztályozásra nem. Minden tanár minden küldetést lát, ahogy a kvízeknél is.
 - Teszt: 6 új szabályteszt; az SQL kétszer lefuttatva és jogosultságra tesztelve helyi PostgreSQL 16-on; teljes tanár–diák folyamat böngészőben, ugyanazzal a helyi adatbázissal, hálózati hibával is.
 
+## 7. szakasz – Nagy ügyek, bővített szimulátor, Fogalomfejtő, Nagy ívek
+- **Nyomozó**: három nagy ügy valódi, vitatott kérdéssel (II. Lajos halála, Zrínyi halála, Kassa 1941). Nyolc forrásból hat kérhető ki; a diák megítéli a forrás közelségét és hatását három feltevésre, ellentmondást old fel, majd ítéletet hoz a bizonyosság fokával. A régi három ügy „rövid ügy” néven megmaradt. Kassa ügyéért nem jár jutalom. Tartalom: `src/nyomozas/deep.js`.
+- **Döntési szimulátor**: hat bővített helyzet (Aranybulla, Károly Róbert, kiegyezés, vasút és kapitalizmus, nemzetiségek, mai polgármester). Minden válasznak külön politikai, gazdasági és társadalmi magyarázata van; tanácsadók, jóslat, négy csoport hangulata, visszaható döntések, fogalmi kérdés, záró feladatok. Tartalom: `src/dontes/deep.js`.
+- **Leckékhez kötés**: minden történelemleckén új fül, „Döntések, fogalmak”. Szimuláció most 11 leckéhez van a 118-ból (a két korábbi helyzettel együtt); a többi lecke ezt jelzi, és a saját fogalmait meg a korszak áttekintését mutatja. Új helyzet a `lessons` mezővel köthető leckéhez (`tananyag első 8 jele:lecke sorszáma`).
+- **Fogalomfejtő** (`/fogalomfejto`): 66 fogalom hat csoportban, ismérvekkel, keverhető párral és két helyzettel. Tartalom: `src/fogalmak/data.js`.
+- **Nagy ívek** (`/folyamatok`): tíz korszak, hat szál (államforma, hatalmi ágak, vezető, társadalom, gazdaság, mindennapi élet), egymás alatt egyetemes és magyar sáv, a változás hajtóerőivel és gyakorlással. Tartalom: `src/folyamatok/data.js`.
+- Teszt: 7 új szabálypróba (minden döntési út kiszámolva, nincs minden területen gyengébb válasz). Böngészőben mind a hat helyzet és mindhárom ügy végigjátszva 1366 px-en, egy helyzet és mindhárom ügy 360 px-en; utánzott szerverrel.
+- **Tanári ellenőrzésre vár** minden új szöveg, különösen a nemzetiségi helyzet, a kassai ügy és a mai jogszabályokra utaló mondatok.
+
 ## Mentések
 Új, külön névtér a böngészőben: `korter.interactive.v1:…` (szoba, szoba-jutalom, csarnok, nyomozas), diákazonosítónként. A meglévő mentések és az adatbázis nem változtak, migráció nem kellett.
 
 ## Tesztek
-- `npm test`: 20 szabályteszt, mind sikeres.
+- `npm test`: 27 szabályteszt, mind sikeres.
 - Böngészőteszt (Chrome, 1366 és 390 px, utánzott szerverrel): a szoba végigjátszva újratöltéssel és újrajátszással; mind a 86 teremképpont kattintva; 20 meglévő oldal megnyílik JavaScript-hiba nélkül.
 
 ## Hiányosságok
