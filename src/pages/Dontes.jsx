@@ -4,12 +4,16 @@ import { useEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { SCENARIOS } from '../dontes/data.js';
 import { run, extremes, cleanSim, MAX } from '../dontes/rules.js';
+import { DEEP } from '../dontes/deep.js';
+import { cleanDeep } from '../dontes/deepRules.js';
+import DontesDeep from './DontesDeep.jsx';
 import { useSaved, List, Step } from './Nyomozas.jsx';
 
 export default function Dontes() {
   const { id } = useParams();
+  const deep = DEEP.find((x) => x.id === id); if (deep) return <DontesDeep key={deep.id} sc={deep} />;
   const sc = SCENARIOS.find((x) => x.id === id);
-  if (!sc) return <List title="⚖️ Döntési szimulátor" lead="Öt döntés, három mutató, és mindennek ára van. Döntéseid később is visszahatnak. A végén összeveted a játékot azzal, ami valóban történt." items={SCENARIOS.map((x) => ({ ...x, intro: x.role }))} base="/dontes" prefix="dontes-" clean={(v, x) => { const s = cleanSim(v, x); return { ...s, open: s.picks }; }} foot="A mutatók egyszerűsített oktatási modell értékei, nem történeti statisztikák." />;
+  if (!sc) return <List title="⚖️ Döntési szimulátor" lead="Minden döntésnek politikai, gazdasági és társadalmi ára van, és később is visszahat. A végén összeveted a játékot azzal, ami valóban történt." items={[...DEEP.map((x) => ({ ...x, intro: x.goal })), ...SCENARIOS.map((x) => ({ ...x, era: `${x.era} · rövidebb`, intro: x.role }))]} base="/dontes" prefix={(x) => (x.deep ? 'mely-' : 'dontes-')} clean={(v, x) => { const s = (x.deep ? cleanDeep : cleanSim)(v, x); return { ...s, open: s.picks }; }} foot="A mutatók egyszerűsített oktatási modell értékei, nem történeti statisztikák." />;
   return <Sim key={sc.id} sc={sc} />;
 }
 const sign = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '±0');

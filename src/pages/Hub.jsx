@@ -18,6 +18,8 @@ export const FEATURES = [
   ['tanulok', '/kovetelmenyek', '💡', 'Fogalomtár', 'Az érettségi fogalmai, évszámai, személyei, helyei magyarázattal.'],
   ['tanulok', '/vazlat', '📋', 'Vázlatok', 'Rövid, nyomtatható vázlatok témakörönként.'],
   ['tanulok', '/diasorok', '🎞️', 'Diasorok', 'A tanórák diái.'],
+  ['tanulok', '/folyamatok', '🕰️', 'Nagy ívek', 'Államformák, társadalom, gazdaság és mindennapi élet az ókortól napjainkig, egyetemes és magyar sávval.', 'tortenelem'],
+  ['tanulok', '/fogalomfejto', '💡', 'Fogalomfejtő', 'Izmusok, államformák, hatalmi ágak, gazdasági és társadalmi fogalmak érthetően, helyzetekkel.', 'tortenelem'],
   ['tanulok', '/forrasok', '📜', 'Forrásgyűjtemény', 'Képi és szöveges források elemzéssel.', 'tortenelem'],
   ['tanulok', '/abratar', '📊', 'Ábratár', 'Diagramok, ábrák értelmezése.', 'foldrajz'],
   ['tanulok', '/modellek', '🧪', 'Labor', 'Modellek, terepasztal, animációk.', 'foldrajz'],
@@ -40,9 +42,9 @@ export const FEATURES = [
   ['jatek', '/vetelkedo', '📺', 'Kvízcsata', 'Válasszatok kategóriát és tétet a kvízfalon!'],
   ['jatek', '/tarsas', '🎲', 'Idővándor', 'Dobj, válassz útvonalat, és gyűjtsd össze a hat ereklyét!'],
   ['jatek', '/szabaduloszoba', '🔐', 'Szabadulószoba', 'Fedezd fel a szobát, gyűjtsd össze az öt bizonyítékot, és juss ki időben!'],
-  ['jatek', '/nyomozo', '🔎', 'Történelmi nyomozó', 'Hat nyom, egy állítás: melyik három bizonyítja valóban?', 'tortenelem'],
+  ['jatek', '/nyomozo', '🔎', 'Történelmi nyomozó', 'Valódi, vitatott ügyek: kérj ki forrásokat, ütköztesd őket, és hozz ítéletet!', 'tortenelem'],
   ['jatek', '/feltaras', '⛏️', 'Régészeti feltárás', 'Tárd fel a leleteket, és döntsd el, mit bizonyítanak, és mit csak sejthetünk!', 'tortenelem'],
-  ['jatek', '/dontes', '🏛️', 'Döntési szimulátor', 'Reformkori követ vagy mezővárosi bíró vagy: öt döntés, és mindennek ára van.', 'tortenelem'],
+  ['jatek', '/dontes', '🏛️', 'Döntési szimulátor', 'Király tanácsosa, miniszter vagy polgármester vagy: minden döntésnek politikai, gazdasági és társadalmi ára van.', 'tortenelem'],
 ];
 
 // a Játéktér kártyái: [sorszám, régi név, típus, szín] útvonal szerint (ikon: /jatek-ikon/{sorszám}.webp)
