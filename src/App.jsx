@@ -72,6 +72,9 @@ const SubtopicPage = lazy(() => import('./pages/Topics.jsx').then((m) => ({ defa
 const MyProgress = lazy(() => import('./pages/MyProgress.jsx'));
 const LearnToLearn = lazy(() => import('./pages/LearnToLearn.jsx'));
 const KiDont = lazy(() => import('./pages/KiDont.jsx'));
+const MissionList = lazy(() => import('./pages/Kuldetesek.jsx').then((m) => ({ default: m.MissionList })));
+const MissionEditor = lazy(() => import('./pages/Kuldetesek.jsx').then((m) => ({ default: m.MissionEditor })));
+const MissionStudent = lazy(() => import('./pages/Kuldetesek.jsx').then((m) => ({ default: m.MissionStudent })));
 const Dontes = lazy(() => import('./pages/Dontes.jsx'));
 const Nyomozo = lazy(() => import('./pages/Nyomozas.jsx').then((m) => ({ default: m.Nyomozo })));
 const Feltaras = lazy(() => import('./pages/Nyomozas.jsx').then((m) => ({ default: m.Feltaras })));
@@ -363,7 +366,7 @@ function Footer() {
 
 // Diák tevékenységnapló: oldalváltáskor (kis késleltetéssel) elküldi, melyik oldalon jár, az oldal címével.
 // A tanár az Osztályok oldalon látja. Diáknézetben (tanár) nem naplóz.
-const KINDS = { tanulas: 'Tanulás', tanulok: 'Tanulok', gyakorlok: 'Gyakorlok', jatek: 'Játék', szobeli: 'Szóbeli', feladatgyujtemeny: 'Érettségi feladatok', lexikon: 'Fogalomtár', topografia: 'Topográfia', porgeto: 'Korpörgető', toronyostrom: 'Toronyroham', arena: 'TérHarc', birodalom: 'Trónra fel!', hos: 'KorHős', idoutazo: 'Időzavar', kivagyoken: 'Álarc mögött', vetelkedo: 'Kvízcsata', tarsas: 'Idővándor', szabaduloszoba: 'Szabadulószoba', nyomozo: 'Történelmi nyomozó', feltaras: 'Régészeti feltárás', dontes: 'Döntési szimulátor', forrasok: 'Forráselemzés', kviz: 'Kvíz' };
+const KINDS = { tanulas: 'Tanulás', tanulok: 'Tanulok', gyakorlok: 'Gyakorlok', jatek: 'Játék', szobeli: 'Szóbeli', feladatgyujtemeny: 'Érettségi feladatok', lexikon: 'Fogalomtár', topografia: 'Topográfia', porgeto: 'Korpörgető', toronyostrom: 'Toronyroham', arena: 'TérHarc', birodalom: 'Trónra fel!', hos: 'KorHős', idoutazo: 'Időzavar', kivagyoken: 'Álarc mögött', vetelkedo: 'Kvízcsata', tarsas: 'Idővándor', szabaduloszoba: 'Szabadulószoba', nyomozo: 'Történelmi nyomozó', feltaras: 'Régészeti feltárás', dontes: 'Döntési szimulátor', kuldetes: 'Küldetés', forrasok: 'Forráselemzés', kviz: 'Kvíz' };
 function ActivityLog() {
   const loc = useLocation();
   useEffect(() => {
@@ -484,6 +487,9 @@ function AppRoutes() {
       <Route path="/tanar/uj" element={<MaterialEditor />} />
       <Route path="/tanar/szerkeszt/:id" element={<MaterialEditor />} />
       <Route path="/tanar/kvizek" element={<QuizList />} />
+      <Route path="/tanar/kuldetesek" element={<MissionList />} />
+      <Route path="/tanar/kuldetesek/:id" element={<MissionEditor />} />
+      <Route path="/kuldetes/:id" element={<MissionStudent />} />
       <Route path="/tanar/diasor" element={<Slides />} />
       <Route path="/tanar/forras-import" element={<SourceImport />} />
       <Route path="/tanar/ppt-import" element={<PptImport />} />
