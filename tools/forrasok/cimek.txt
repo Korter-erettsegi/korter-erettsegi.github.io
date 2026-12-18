@@ -1,0 +1,26 @@
+// Beszédesebb cím a diasorból átvett forrásokhoz
+d1367cdf-cf4d-4f9b-be9a-56a42cf5ccfc Földművelés az Újbirodalomban: szántás és vízemelő (saduf)
+4b376471-60ca-4837-9ac2-5450209144f5 Az egyiptomi társadalom: írnok szobra
+3cd6f5de-b39e-4aa3-8093-9e5e481ce1ec Az athéni demokrácia dicsérete és bírálata
+5ed0c4d6-7f6d-48b7-84ec-360a768a3e84 Periklész és a napidíjak
+1e9f67f7-836d-498b-9752-b6480ffeaa59 Szolón reformjai
+ee6c8cd6-d0be-4e08-a8ab-485810d8d5a2 A rekonstruált Akropolisz
+1ecf1955-ec0e-41c9-9bfd-3d0cf2754233 Suetonius Caesar hatalmáról
+e5621038-766c-4762-8881-6112166f7f78 A pun háborúk: Róma terjeszkedése
+48c4bfb4-f049-41d2-8092-0622b42b1913 Az olümpiai játékok
+dfdfbe4f-aac2-4b57-adf2-464c95e58b90 Pheidiasz Athéné-szobra
+46ea7b24-1194-42aa-85a0-45b04202489d Hérodotosz, a „történetírás atyja”
+ac8c5f3e-b6eb-4427-9e3e-751531b54de4 Thuküdidész a történetírásról
+90e81f53-5ca7-4e03-85d7-debe0771b1ac Alexandria és a hellenisztikus tudomány
+94bdddff-0f42-4f58-bd80-da8256e3e573 Az alexandriai könyvtár, a Muszeion
+49f87a63-ee76-466d-8058-0141ea7064bc Pannónia: a balácai mozaik
+637ef716-74e0-4f3e-8cfe-e59e8c3d773b Pannónia: a brigetiói freskó
+dc069827-bd10-4bad-ab6a-222d9d69a060 A hegyi beszéd (Máté evangéliuma)
+86a37515-99b0-4997-b1b1-dc6f4da1401d Pál apostol a hit egyenlőségéről
+512280e6-f6af-478c-8d1d-cf02106e600e Plinius levele Traianus császárnak a keresztényekről, 112
+45b7566d-00d2-419e-bc75-e622ceba18d5 A milánói edictum, 313
+c5b219a7-4d27-48ed-af47-9d0e5c8b2ba6 Theodosius rendeletei az államvallásról, 380 és 391
+d12a364f-1f81-4ff9-b797-6ed6417ed5d0 Jézus korai ábrázolásai
+92aeb995-166c-4d2a-bf55-5ee5fe34da98 Jordanes a hunokról
+b8a654e5-1128-4129-8a85-ce92ea3375c1 Ammianus Marcellinus a hunokról
+d42c3fc9-e67b-4b88-9186-fdc872e42baa Constantinus és a Krisztus-monogram

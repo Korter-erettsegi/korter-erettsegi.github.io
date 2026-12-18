@@ -1,6 +1,7 @@
 // Tanulás: a lektorált tananyagok fejezetei idővonalon (egyetemes és magyar sáv), és fejezetenkénti feldolgozás a Mentorral
 import FgyPractice from '../FgyPractice.jsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { LessonSources } from '../ValogatottForrasok.jsx';
 import TopicSources from '../TopicSources.jsx';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useSubject, SubjectTabs, setSubject, isExamMat } from '../subject.jsx';
@@ -652,7 +653,7 @@ export function StudyChapter() {
             </div>
           )}
           <FullscreenBox className="panel study-panel">
-            {!ch && tab !== 'teljes' && tab !== 'tankonyv' && !(tab === 'cornell' && ready) && <div className="study-loading"><span className="spinner" /> A Mentor még dolgozik ezen a részen – addig olvasd a „Tananyag” fület!</div>}
+            {!ch && tab !== 'teljes' && tab !== 'tankonyv' && !(tab === 'cornell' && ready) && !(tab === 'forrasok' && mat?.subject === 'tortenelem') && <div className="study-loading"><span className="spinner" /> A Mentor még dolgozik ezen a részen – addig olvasd a „Tananyag” fület!</div>}
             {tab === 'tankonyv' && <TkPages tk={sub0?.tk} />}
             {tab === 'teljes' && <FullText key={`${mid}-${i}-${al}`} tk={sub0?.tk} pageImgs={sub0?.imgs} pdfUrl={full.pdfLinks?.find((l) => !l.url.includes('#page='))?.url} secs={full.secs} from={full.from} images={full.images} body={full.body} loading={full.loading} error={full.error} />}
             {ch && tab === 'vazlat' && <Timeline periods={periodsOf(ch, meta)} />}
@@ -683,7 +684,9 @@ export function StudyChapter() {
                 ))}
               </div>
             )}
-            {ch && tab === 'forrasok' && meta && <TopicSources from={meta.from} to={meta.to} scope={meta.scope} title={meta.title} />}
+            {tab === 'forrasok' && meta && (mat?.subject === 'tortenelem' && mat?.level !== 'alt'
+              ? <LessonSources key={`${mid}:${key}`} lessonKey={`${mid}:${key}`} from={meta.from} to={meta.to} scope={meta.scope} title={meta.title} />
+              : ch && <TopicSources from={meta.from} to={meta.to} scope={meta.scope} title={meta.title} />)}
             {cornCh && meta && ready !== undefined && tab === 'cornell' && <Cornell key={`${mid}:${key}`} ch={cornCh} meta={meta} secs={full.secs} title={cornCh.title} storeKey={`${mid}:${key}`} subject={mat?.subject} />}
             {ch && tab === 'kerdezz' && <Ask ctx={ctxText} title={ch.title} />}
             {ch && tab === 'video' && (

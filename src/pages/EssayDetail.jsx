@@ -4,6 +4,7 @@ import { loadEsszek, ESSAY_KINDS, LEVELS, normalize, wordCount } from '../data.j
 import { useAsync } from '../useAsync.js';
 import EraDesk, { eraFor } from '../EraDesk.jsx';
 import { useHero } from '../hero.jsx';
+import { EssaySources } from '../ValogatottForrasok.jsx';
 
 const GLOSS = [
   ['ido', 'Idő (évszámok)'],
@@ -242,6 +243,8 @@ function EssayPage({ id }) {
     }, 400);
   }, [text, storeKey]);
 
+  const insert = (s) => setText((x) => (x.trim() ? `${x.trimEnd()}\n\n${s}` : s));
+
   if (ess.loading) return <div className="container page"><p className="muted">Betöltés…</p></div>;
   if (!e) return <div className="container page"><h1>Nincs ilyen feladat</h1><Link to="/esszemuhely">Vissza</Link></div>;
 
@@ -274,10 +277,14 @@ function EssayPage({ id }) {
             <summary>Források ({e.sources.length})</summary>
             <Sources e={e} />
           </details>
+          <details className="mb">
+            <summary>Eredeti történelmi források a témához</summary>
+            <EssaySources essayId={e.id} onInsert={insert} />
+          </details>
           <Writer e={e} text={text} setText={setText} showGloss={showGloss} setShowGloss={setShowGloss} />
         </>
       )}
-      {tab === 'forrasok' && <Sources e={e} />}
+      {tab === 'forrasok' && <><Sources e={e} /><EssaySources essayId={e.id} onInsert={insert} /></>}
       {tab === 'szoszedet' && <Glossary e={e} text={text} />}
       {tab === 'kulcs' && <Key e={e} />}
       {tab === 'minta' && <Sample e={e} />}
