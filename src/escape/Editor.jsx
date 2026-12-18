@@ -8,26 +8,32 @@ import { toast } from '../hero.jsx';
 import { useGameScope } from '../games/ui.jsx';
 import { ROOM_IMAGES } from './rooms.js';
 import { taskFromBank } from './generate.js';
-import { checkTask } from './Player.jsx';
+import { checkTask } from './check.js';
 
-const TYPES = [['order', 'Időrend (sorba rendezés)'], ['choice', 'Egy jó válasz'], ['multi', 'Több jó válasz (forrásrészletek)'], ['match', 'Párosítás'], ['truefalse', 'Igaz / hamis (hamis állítások)'], ['code', 'Beírt megfejtés (kód)']];
+const TYPES = [['order', 'Időrend (sorba rendezés)'], ['choice', 'Egy jó válasz'], ['multi', 'Több jó válasz (forrásrészletek)'], ['match', 'Párosítás'], ['sort', 'Csoportosítás (kártyák csoportokba)'], ['reconstruct', 'Széttépett irat (szövegdarabok összeillesztése)'], ['truefalse', 'Igaz / hamis (hamis állítások)'], ['code', 'Beírt megfejtés (kód)']];
 const ROLE_L = { alap: 'Bizonyíték', lada: 'Láda (zárófeladat)', ajto: 'Kijárat' };
 const BANK = [['order', 'Időrend az évszámokból'], ['match-places', 'Helyszínek párosítása'], ['match-people', 'Személyek párosítása'], ['choice', 'Fogalomkérdés'], ['multi', 'Korszakhoz tartozó fogalmak'], ['truefalse', 'Igaz / hamis állítások']];
 
 // a feladat szöveges szerkesztése: soronként, egyszerű jelölésekkel
 const toText = (t) => {
   if (!t) return '';
-  if (t.type === 'order') return t.items.join('\n');
+  if (t.type === 'order' || t.type === 'reconstruct') return t.items.join('\n');
   if (t.type === 'choice') return t.options.map((o, k) => (k === t.answer ? `* ${o}` : o)).join('\n');
   if (t.type === 'multi') return t.options.map((o, k) => (t.answers.includes(k) ? `* ${o}` : o)).join('\n');
   if (t.type === 'match') return t.pairs.map(([l, r]) => `${l} = ${r}`).join('\n');
+  if (t.type === 'sort') return t.items.map((i) => `${i.s} = ${t.groups[i.g] || ''}`).join('\n');
   if (t.type === 'truefalse') return t.items.map((i) => `${i.t ? 'I' : 'H'}: ${i.s}`).join('\n');
   if (t.type === 'code') return (t.answers || []).join(' | ');
   return '';
 };
 const fromText = (type, prompt, txt) => {
   const L = String(txt || '').split('\n').map((x) => x.trim()).filter(Boolean);
-  if (type === 'order') return { type, prompt, items: L };
+  if (type === 'sort') {
+    const P = L.map((x) => { const k = x.lastIndexOf('='); return k > 0 ? [x.slice(0, k).trim(), x.slice(k + 1).trim()] : null; }).filter((p) => p && p[0] && p[1]);
+    const groups = [...new Set(P.map((p) => p[1]))];
+    return { type, prompt, groups, items: P.map(([s, g]) => ({ s, g: groups.indexOf(g) })) };
+  }
+  if (type === 'order' || type === 'reconstruct') return { type, prompt, items: L };
   if (type === 'choice') { const o = L.map((x) => x.replace(/^\*\s*/, '')); return { type, prompt, options: o, answer: Math.max(0, L.findIndex((x) => x.startsWith('*'))) }; }
   if (type === 'multi') return { type, prompt, options: L.map((x) => x.replace(/^\*\s*/, '')), answers: L.map((x, k) => (x.startsWith('*') ? k : -1)).filter((k) => k >= 0) };
   if (type === 'match') return { type, prompt, pairs: L.map((x) => x.split(/\s*=\s*/)).filter((p) => p.length >= 2).map(([l, ...r]) => [l, r.join(' = ')]) };
@@ -40,6 +46,8 @@ const HELP = {
   choice: 'Soronként egy válasz; a helyes elé tegyél * jelet.',
   multi: 'Soronként egy lehetőség; minden helyes elé * jel.',
   match: 'Soronként egy pár: bal oldal = jobb oldal.',
+  sort: 'Soronként: kártya = csoport neve. Legalább két különböző csoport kell.',
+  reconstruct: 'Soronként egy szövegdarab, a HELYES sorrendben (minden darab különböző legyen).',
   truefalse: 'Soronként: „I: igaz állítás” vagy „H: hamis állítás”.',
   code: 'Az elfogadott megfejtések | jellel elválasztva (kis- és nagybetű, ékezet nem számít).',
 };
@@ -88,11 +96,13 @@ export default function Editor({ room: initial, onSaved, onPlay, onBack }) {
       if (t.type === 'choice' && !(t.options || []).length) P.push(`${x.name}: nincsenek válaszlehetőségek.`);
       if (t.type === 'multi' && !(t.answers || []).length) P.push(`${x.name}: nincs megjelölt helyes válasz (* jel).`);
       if (t.type === 'match' && (t.pairs || []).length < 2) P.push(`${x.name}: legalább két pár kell.`);
+      if (t.type === 'sort' && ((t.groups || []).length < 2 || (t.items || []).length < 2)) P.push(`${x.name}: legalább két csoport és két kártya kell.`);
+      if (t.type === 'reconstruct' && ((t.items || []).length < 2 || new Set(t.items).size !== t.items.length)) P.push(`${x.name}: legalább két, egymástól különböző szövegdarab kell.`);
       if (t.type === 'order' && (t.items || []).length < 2) P.push(`${x.name}: legalább két esemény kell.`);
       if (t.type === 'code' && !(t.answers || []).length) P.push(`${x.name}: nincs megadva megfejtés.`);
       if (t.type === 'truefalse' && !(t.items || []).length) P.push(`${x.name}: nincsenek állítások.`);
       // a mintaválasz önmagát elfogadja-e
-      const sample = t.type === 'order' ? t.items : t.type === 'choice' ? t.answer : t.type === 'multi' ? t.answers : t.type === 'match' ? Object.fromEntries((t.pairs || []).map(([l, rr]) => [l, rr])) : t.type === 'truefalse' ? Object.fromEntries((t.items || []).map((i, k) => [k, i.t])) : (t.answers || [])[0];
+      const sample = t.type === 'order' || t.type === 'reconstruct' ? t.items : t.type === 'sort' ? Object.fromEntries((t.items || []).map((i, k) => [k, i.g])) : t.type === 'choice' ? t.answer : t.type === 'multi' ? t.answers : t.type === 'match' ? Object.fromEntries((t.pairs || []).map(([l, rr]) => [l, rr])) : t.type === 'truefalse' ? Object.fromEntries((t.items || []).map((i, k) => [k, i.t])) : (t.answers || [])[0];
       if (t.type && !checkTask(t, sample).ok) P.push(`${x.name}: a megoldás nem ellenőrizhető.`);
     });
     return P;
@@ -136,6 +146,7 @@ export default function Editor({ room: initial, onSaved, onPlay, onBack }) {
           <label className="field-label">Történet (küldetés)</label><textarea className="input" rows={5} value={r.intro || ''} onChange={(e) => set({ intro: e.target.value })} />
           <label className="field-label">Alapértelmezett játékidő</label>
           <div className="seg">{[[25, '25 perc'], [35, '35 perc'], [0, 'Nincs']].map(([m, l]) => <button key={m} type="button" className={(r.minutes ?? 25) === m ? 'on' : ''} onClick={() => set({ minutes: m })}>{l}</button>)}</div>
+          <label className="row gap center-v mt-s"><input type="checkbox" checked={!r.hintsOff} onChange={(e) => set({ hintsOff: !e.target.checked })} /> Segítségek engedélyezése (háromfokozatú)</label>
           <label className="field-label">Háttérkép (történelmi szobakép)</label>
           <div className="sz-bgs">{ROOM_IMAGES.map(([src, l]) => <button key={src} type="button" title={l} className={r.bg === src ? 'on' : ''} onClick={() => set({ bg: src })}><img src={src.replace('.jpg', '-kicsi.jpg')} alt={l} /></button>)}</div>
           <label className="btn btn-sm mt-s">📤 Saját kép feltöltése<input type="file" accept="image/*" hidden onChange={(e) => upload(e.target.files?.[0])} /></label>
