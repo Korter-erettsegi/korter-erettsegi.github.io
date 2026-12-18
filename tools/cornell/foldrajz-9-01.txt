@@ -7,6 +7,8 @@
 - A napi időszámítás alapja a Föld tengely körüli forgása.
 - A nap a Nap két egymást követő delelése között eltelt idő. A Nap akkor delel, amikor a legmagasabban látszik az égen: ekkor van helyi idő szerint déli 12 óra.
 - A helyi idő a Nap delelése alapján meghatározott idő; az ugyanazon a hosszúsági körön fekvő helyeken azonos.
+- A Nap látszólagos járása alapján különböztetjük meg a napszakokat: reggel, délelőtt, dél, délután, este, éjszaka.
+- Emelt szint: a valódi napidő a Nap tényleges delelését követi, ezért a napok hossza kissé ingadozik. Óráink a kiegyenlített középnapidő szerint járnak.
 - A Föld 24 óra alatt 360°-ot fordul, tehát 1 óra alatt 15°-ot. Egy hosszúsági fok 4 perc időeltérést jelent.
 - A Föld nyugatról kelet felé forog, ezért a keletebbi helyeken előbb delel a Nap. 15°-kal keletre egy órával több, 15°-kal nyugatra egy órával kevesebb a helyi idő.
 = Zónaidő és időzónák
@@ -41,6 +43,7 @@
 ? Miért van szükség szökőévre?
 ? Miben pontosabb a Gergely-naptár a Julius Caesar-féle naptárnál?
 - Az évi időszámítás alapja a Föld Nap körüli keringése, amely 365 nap 5 óra 48 perc 46 másodpercig tart.
+- Ez a csillagászati év, más néven napév.
 - A naptári év csak egész napokból állhat: 365 napos. A kimaradó idő négy év alatt 23 óra 15 perc 4 másodpercre nő, vagyis majdnem egy napra.
 - Ezért minden néggyel osztható év 366 napos szökőév lett. Ezt a szabályt Julius Caesar vezette be.
 - Mivel a négyévente beiktatott nap kissé több a kelleténél, a naptár lassan eltolódott a csillagászati évhez képest.
@@ -72,6 +75,7 @@ S Az időszámítás két csillagászati mozgáson alapul: a napi a Föld tengel
 - A lemezmozgások végső oka a Föld belső hője: a mélyebb és a felszínközeli részek hőmérséklete eltér.
 - A földköpeny anyaga szilárd, de nagyon lassan áramlik, és így egyenlíti ki a hőkülönbséget.
 - A köpeny hőkiegyenlítő áramlásának szakaszai: felszálló ág, vízszintes ág, leszálló ág.
+- Ezt a lassú anyagmozgást az érettségi követelmény magmaáramlás néven kéri.
 - A felszálló ág fölött óceánközépi hátság alakul ki, itt távolodnak a lemezek. A leszálló ágnál mélytengeri árok van, itt az egyik lemez alábukik.
 = Távolodó lemezszegélyek
 ? Mi történik az óceánközépi hátságok tengelyében?
@@ -91,6 +95,7 @@ S Az időszámítás két csillagászati mozgáson alapul: a napi a Föld tengel
 - A nagyobb sűrűségű, vékonyabb óceáni lemez a kontinentális vagy egy másik óceáni lemez alá bukik.
 - Az alábukás helyét mélytengeri árok jelzi: keskeny, mély, meredek falú képződmény, amelyben tengeri és szárazföldi üledék is felhalmozódik.
 - Az alábukó lemez anyaga a növekvő hőmérsékletű mélységben kisebb részben megolvad, nagyobb része szilárdan süllyed tovább a köpenyben.
+- Ez a beolvadás: az alábukó kőzetlemez anyaga a köpeny részévé válik.
 - Az alábukás mentén gyakoriak a földrengések, és vulkánok sorakoznak. Óceáni lemezek találkozásánál vulkáni szigetív alakulhat ki.
 - Két kontinentális lemezrész ütközésekor gyűrthegység emelkedik ki. Példa: a Himalája.
 = Elcsúszó lemezszegélyek
@@ -144,6 +149,7 @@ S A lemeztektonika szerint a kőzetburok egymáshoz képest mozgó kőzetlemezek
 - Éjszaka a tenger melegebb: fölötte van az alacsony légnyomás, ezért a szél a szárazföld felől fúj a tenger felé.
 - A nappali tengeri szél hűvösebb, párásabb levegőt hoz a partra, így mérsékli a hőséget.
 - A parti szél kisebb méretben nagy tavaknál is kialakul, például a Balatonnál.
+- Emelt szint: a városi szél hasonló elven működik, a felhevült belváros fölött felszálló levegő helyére a hűvösebb környék felől áramlik levegő.
 = Hegy-völgyi szélrendszer
 ? Mikor fúj völgyi, és mikor hegyi szél?
 ? Hol és mikor jellemző ez a szélrendszer?
@@ -203,6 +209,7 @@ S A légnyomás a levegő súlyából ered, felfelé haladva csökken, és a fel
 ? Hogyan különbözteted meg a frontokat a térképen?
 ? Mi az okklúziós front?
 - A piros A betű az alacsony légnyomású központot, a ciklont, a kék M betű a magas légnyomású központot, az anticiklont jelöli.
+- A mérsékelt övezeti anticiklon közepén leszálló légáramlás van, ezért száraz, derült az idő; nyáron meleget, télen gyakran hideget és ködöt hoz.
 - A hidegfront jele vastag kék vonal háromszögekkel, a melegfronté vastag piros vonal félkörökkel. A jelek a haladás irányába mutatnak.
 - Okklúziós front akkor alakul ki, amikor a hidegfront utoléri a melegfrontot. Jele lila vonal, háromszögekkel és félkörökkel.
 - A meteorológiai állomások jelei: a kör a felhőborítottságot, a vonal iránya a szélirányt, a vonalon lévő kis vonalak száma a szélsebességet, a szám a hőmérsékletet mutatja.
@@ -248,6 +255,7 @@ S A front eltérő hőmérsékletű légtömegek határa, a mérsékelt övezeti
 ? Milyen adatokat tartalmaz egy időjárás-jelentés?
 ? Hogyan változik az előrejelzés pontossága az idővel?
 - Az időjárás-előrejelzés a várható felhőzetet, csapadékot, szelet, valamint a legalacsonyabb és a legmagasabb hőmérsékletet adja meg.
+- Az időjárási elemek: napsugárzás, hőmérséklet, légnyomás, szél, felhőzet és csapadék. Ezek sokévi átlagai az éghajlati elemek.
 - Hazánkban a HungaroMet Magyar Meteorológiai Szolgáltató készít előrejelzést (met.hu).
 - Minél távolabbi napra szól az előrejelzés, annál bizonytalanabb.
 - Ellenőrzése: egy kiválasztott nap előrejelzését naponta feljegyezzük, majd összevetjük a tényleges időjárással.
@@ -301,6 +309,7 @@ S A légkör állapotát egyszerű eszközökkel is mérhetjük, ha betartjuk a 
 - Sokcellás zivatar: a cellából kiáramló hideg levegő (kifutószél) hidegfrontként emeli fel az előtte lévő meleg, nedves levegőt, így újabb cellák születnek. Gyakran 2–4 óráig tart.
 - Szupercella: olyan zivatarfelhő, amelyben forogva áramlik fel a levegő. 3–7 óráig is fennmaradhat.
 - A szupercellához orkán erejű szél, jégeső és felhőszakadás társul. A pusztító tornádók többsége szupercellában alakul ki.
+- A zivatar, a jégeső, a felhőszakadás, a viharos szél és a tornádó időjárási veszélyhelyzetek: kövesd a meteorológiai figyelmeztetéseket.
 = Futóáramlás és repülés
 ? Mi a futóáramlás, és hogyan befolyásolja a repülést?
 - A futóáramlás (jet stream) a magasban fújó, nagyon erős, nyugatias szél.
@@ -332,6 +341,7 @@ S A Déli-sark azért hidegebb az Északi-sarknál, mert magasan, egy kontinens 
 - A legjobb halászterületek ott vannak, ahol hideg és meleg tengeráramlás találkozik, vagy ahol tápanyagban gazdag hideg víz áramlik fel.
 - A legnagyobb halászó ország Kína. Jelentős még többek között Indonézia, Peru, Oroszország, az USA, India, Vietnám, Japán, Norvégia és Chile.
 - A nyílt vízi halászat fogása évtizedek óta már nem nő érdemben. Ennek fő oka a túlhalászás: több halat fognak ki, mint amennyi újratermelődik.
+- A halállományt halfogási kvótákkal védik.
 - A növekvő igényt egyre nagyobb részben a haltenyésztés elégíti ki.
 - El Niño idején Dél-Amerika nyugati partjainál felmelegszik a víz, gyengül a tápanyagot hozó feláramlás, ezért visszaesik a perui halfogás.
 = Ásványkincsek és energia
@@ -341,7 +351,7 @@ S A Déli-sark azért hidegebb az Északi-sarknál, mert magasan, egy kontinens 
 - A kitermelésre a partokon kőolaj-finomítás és petrolkémiai ipar épül.
 - A tengervíz elpárologtatásával sót nyernek.
 - Megújuló energiát ad az árapály-energia és a part menti szélenergia.
-- A tengervízből sótalanítással ivó- és öntözővíz állítható elő, de ez energiaigényes és drága.
+- A tengervízből sótalanítással ivóvíz és öntözővíz állítható elő, de ez energiaigényes és drága.
 = Hajózás és kikötők
 ? Miért a tengerhajózás a legfontosabb a világkereskedelemben?
 ? Mekkora a jelentősége az EU kikötőinek?
