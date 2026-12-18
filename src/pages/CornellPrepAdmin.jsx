@@ -5,6 +5,7 @@ import { materialStructure, chapterSections, subSections, structureFromLines } f
 import { lessonsFromMaterials } from '../altemak.js';
 import { normalize } from '../data.js';
 import { reqsForText } from '../reqHighlight.js';
+import { readyIndex } from '../readyCornell.js';
 
 // Tanári panel: a Cornell-jegyzetek előzetes elkészítése minden leckéhez és szóbeli tételhez,
 // hogy a diáknak ne kelljen lekérnie. Történelem: a feltöltött tananyag (PDF) + a középiskolai OH-tankönyv oldalai;
@@ -49,6 +50,7 @@ export default function CornellPrepAdmin() {
     })));
     const lessons = [...lessonsFromMaterials(list), ...alt];
     const done = new Set((chs || []).filter((c) => Number(c.v) >= V).map((c) => `${c.material_id}:${c.idx}`));
+    for (const k of await readyIndex()) done.add(k); // előre megírt jegyzet: ehhez nem kell MI
     const gy = (mats || []).filter((m) => /^OH Foldrajz gyujtemeny \d\d/i.test(m.title)).map((m) => ({ id: m.id, n: m.title.match(/(\d\d)/)[1] }));
     const oral = (orals || []).filter((o) => o.has);
     // szóbeli tételfájlok, amelyekből még nincs tétel (ugyanabból a sorszámból csak egy; a duplikált feltöltés kimarad)

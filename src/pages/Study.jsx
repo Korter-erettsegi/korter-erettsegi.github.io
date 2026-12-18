@@ -10,6 +10,7 @@ import { normalize } from '../data.js';
 import { useAuth } from '../App.jsx';
 import { useAsync } from '../useAsync.js';
 import { askAI, mdToHtml } from '../ai.js';
+import { readyCornell } from '../readyCornell.js';
 import { toast, useHero } from '../hero.jsx';
 import EraDesk, { eraFor } from '../EraDesk.jsx';
 import Cornell from './Cornell.jsx';
@@ -470,6 +471,14 @@ export function StudyChapter() {
   useEffect(() => { try { const f = sessionStorage.getItem('kortar-next-ful'); if (f && !sp2.get('ful') && TABS.some(([k]) => k === f)) setTab(f); sessionStorage.removeItem('kortar-next-ful'); } catch { /* nincs */ } }, []);
   const [more, setMore] = useState(false);
   const [full, setFull] = useState({ loading: true });
+  // előre megírt Cornell-jegyzet (undefined: még tölt, null: nincs) – az MI feldolgozására nem kell várni
+  const [ready, setReady] = useState(undefined);
+  useEffect(() => {
+    let off = false;
+    setReady(undefined);
+    readyCornell(mid, key).then((c) => { if (!off) setReady(c); });
+    return () => { off = true; };
+  }, [mid, key]);
 
   useEffect(() => {
     let off = false;
@@ -574,6 +583,8 @@ export function StudyChapter() {
     try { localStorage.setItem('kortar-folytasd', JSON.stringify({ to: `/tanulas/${mid}/${i}${sp2.get('al') ? `?al=${sp2.get('al')}` : ''}`, title: meta.title, mat: mat?.title || '', num: sub0?.num || '', subject: mat?.subject || '', level: mat?.level || '', at: Date.now() })); } catch { /* nincs tárhely */ }
   }, [meta?.title, mid, i, sp2.get('al')]);
 
+  // a kész jegyzet elsőbbséget kap az MI jegyzetével szemben
+  const cornCh = useMemo(() => (ready ? { title: meta?.title || '', ...(ch || {}), cornell: ready, cornellV: 3 } : ch), [ready, ch, meta?.title]);
   const ctxText = useMemo(() => (ch ? [
     `Fejezet: ${ch.title}`,
     ...(ch.outline || []).map((o) => `${o.h}: ${(o.points || []).join('; ')}`),
@@ -621,9 +632,9 @@ export function StudyChapter() {
 
       <AtlasMaps maps={sub0?.maps} />
       {err && <p className="error">{err}</p>}
-      {!ch && !err && !full.secs?.length && <div className="study-loading"><span className="spinner" /> A Mentor feldolgozza a fejezetet (először 20–60 másodperc, utána azonnal betölt)…</div>}
+      {!ch && !ready && !err && !full.secs?.length && <div className="study-loading"><span className="spinner" /> A Mentor feldolgozza a fejezetet (először 20–60 másodperc, utána azonnal betölt)…</div>}
 
-      {(ch || full.secs?.length) && (
+      {(ch || ready || full.secs?.length) && (
         <>
           {ch && <KnowBox ch={ch} />}
           <div className="study-tabs kt-lessontabs" role="tablist" aria-label="A lecke részei">
@@ -641,7 +652,7 @@ export function StudyChapter() {
             </div>
           )}
           <FullscreenBox className="panel study-panel">
-            {!ch && tab !== 'teljes' && tab !== 'tankonyv' && <div className="study-loading"><span className="spinner" /> A Mentor még dolgozik ezen a részen – addig olvasd a „Tananyag” fület!</div>}
+            {!ch && tab !== 'teljes' && tab !== 'tankonyv' && !(tab === 'cornell' && ready) && <div className="study-loading"><span className="spinner" /> A Mentor még dolgozik ezen a részen – addig olvasd a „Tananyag” fület!</div>}
             {tab === 'tankonyv' && <TkPages tk={sub0?.tk} />}
             {tab === 'teljes' && <FullText key={`${mid}-${i}-${al}`} tk={sub0?.tk} pageImgs={sub0?.imgs} pdfUrl={full.pdfLinks?.find((l) => !l.url.includes('#page='))?.url} secs={full.secs} from={full.from} images={full.images} body={full.body} loading={full.loading} error={full.error} />}
             {ch && tab === 'vazlat' && <Timeline periods={periodsOf(ch, meta)} />}
@@ -673,7 +684,7 @@ export function StudyChapter() {
               </div>
             )}
             {ch && tab === 'forrasok' && meta && <TopicSources from={meta.from} to={meta.to} scope={meta.scope} title={meta.title} />}
-            {ch && tab === 'cornell' && <Cornell ch={ch} meta={meta} secs={full.secs} title={ch.title} storeKey={`${mid}:${key}`} subject={mat?.subject} />}
+            {cornCh && meta && ready !== undefined && tab === 'cornell' && <Cornell key={`${mid}:${key}`} ch={cornCh} meta={meta} secs={full.secs} title={cornCh.title} storeKey={`${mid}:${key}`} subject={mat?.subject} />}
             {ch && tab === 'kerdezz' && <Ask ctx={ctxText} title={ch.title} />}
             {ch && tab === 'video' && (
               <div>
