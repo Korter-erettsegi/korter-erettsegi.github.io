@@ -61,6 +61,10 @@ export default function Learn() {
         <div className="kt-lgrid">
           <LearningCard featured to="/tanulas" icon="leckek" title={geo ? 'Leckék témakörönként' : 'Leckék időrendben'}
             desc={geo ? 'A 9–11. évfolyam tankönyveinek leckéi a tankönyv sorrendjében.' : 'A tananyag fejezetei idővonalon, egyetemes és magyar sávban.'} />
+          {!geo && <LearningCard to="/folyamatok" icon="leckek" title="Nagy ívek"
+            desc="Államformák, hatalmi ágak, társadalom, gazdaság és mindennapi élet az ókortól napjainkig, egymás alatt egyetemes és magyar sávval." />}
+          {!geo && <LearningCard to="/fogalomfejto" icon="fogalomtar" title="Fogalomfejtő"
+            desc="Izmusok, rendiség, államformák, gazdasági és állampolgári fogalmak érthetően, helyzetekkel." />}
           <LearningCard to="/csarnokok" img="./assets/korter/csarnokok/03_ereklye_atlasz.webp" title="Korszakok csarnokai"
             desc={geo ? 'Földrajzi gyűjtemény témakörönként, felidézéssel és ismétléssel.' : 'Múzeumi termek: gyűjtemények, felidézés, ismétlés, állampolgári és emlékezeti szárny.'} />
           <LearningCard to="/tanulj-tanulni" img="./assets/korter/tanulj/ikon.webp" title={geo ? 'Tanulj meg földrajzot tanulni!' : 'Tanulj meg történelmet tanulni!'}
