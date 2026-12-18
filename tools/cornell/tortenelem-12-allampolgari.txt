@@ -1,0 +1,396 @@
+@ 26b86063-41af-4b01-8053-dc2a8702a9eb
+# 1000
+= Az emberi jogok fogalma
+? Kit illetnek meg az emberi jogok?
+? Miben különböznek az állampolgári jogoktól?
+- Az emberi jogok minden embert születésétől fogva megilletnek, az államok nem adják, hanem elismerik és védik őket.
+- Nem függnek az állampolgárságtól: a külföldieket és a hontalanokat is megilletik.
+- Az állampolgári jogok ezzel szemben csak az adott állam polgáraira vonatkoznak, ilyen például az országgyűlési választójog.
+- Az emberi jogoktól senkit sem lehet önkényesen megfosztani.
+- Elismerésük és tiszteletben tartásuk a jogállam, vagyis a jog uralma alatt álló állam egyik alapfeltétele.
+= Nemzetközi dokumentumok
+? Melyik nyilatkozat fogalmazta meg elsőként világméretben az emberi jogokat?
+? Hol lehet jogorvoslatot kérni, ha egy európai állam megsérti az emberi jogokat?
+- Történelmi előzmény a francia Emberi és Polgári Jogok Nyilatkozata (1789), amely a szabadságot és a törvény előtti egyenlőséget hirdette.
+- Az ENSZ a második világháború szörnyűségei után, 1948. december 10-én fogadta el az Emberi Jogok Egyetemes Nyilatkozatát.
+- Az Európa Tanács tagállamai 1950-ben Rómában írták alá az Emberi Jogok Európai Egyezményét, amelyhez a rendszerváltoztatás után Magyarország is csatlakozott.
+- Emelt szint: az egyezmény megsértése miatt a Strasbourg városában működő Emberi Jogok Európai Bíróságához lehet fordulni. Ez az Európa Tanács, nem az Európai Unió bírósága.
+- Emelt szint: az Alapjogi Charta az uniós polgárok jogainak gyűjteménye. 2000-ben hirdették ki, 2009 óta jogilag kötelező.
+= Jogegyenlőség
+? Mit jelent a törvény előtti egyenlőség?
+? Milyen alapon tilos különbséget tenni emberek között?
+- A jogegyenlőség elve szerint a törvény előtt mindenki egyenlő, és minden ember jogképes.
+- Tilos hátrányosan megkülönböztetni valakit például nem, bőrszín, nyelv, vallás, nemzetiség, vélemény, vagyon, származás vagy fogyatékosság miatt.
+- A nők és a férfiak egyenjogúak.
+- A jogegyenlőséggel összefér, hogy az állam külön intézkedésekkel segíti a hátrányosabb helyzetűeket, például a fogyatékossággal élőket.
+= Személyi és szabadságjogok
+? Melyek a legfontosabb szabadságjogok?
+? Mi a különbség a gyülekezési és az egyesülési jog között?
+- Mindenkinek joga van az élethez, az emberi méltósághoz, a szabadsághoz és a személyi biztonsághoz. A halálbüntetést Magyarországon 1990-ben törölték el.
+- A magánszférát védi a jó hírnévhez, a magánlakás tiszteletben tartásához és a személyes adatok védelméhez való jog.
+- Szabadságjog a gondolat, a lelkiismeret és a vallás szabadsága, valamint a szólás- és sajtószabadság.
+- A gyülekezési jog békés tüntetések és gyűlések tartására, az egyesülési jog szervezetek, például egyesületek létrehozására vonatkozik.
+- A tulajdonhoz való jog is alapjog: kisajátítani csak kivételesen, közérdekből, teljes és azonnali kártalanítással lehet.
+= Jogok a bíróság előtt
+? Mit mond ki az ártatlanság vélelme?
+? Mit jelent a visszamenő hatály tilalma?
+- Mindenkinek joga van ahhoz, hogy ügyét független és pártatlan bíróság tisztességes, nyilvános tárgyaláson bírálja el.
+- Az ártatlanság vélelme: senki sem tekinthető bűnösnek, amíg felelősségét a bíróság jogerős határozata meg nem állapította.
+- A visszamenő hatály tilalma: senki sem büntethető olyan tettért, amely az elkövetésekor nem volt bűncselekmény.
+- A vádlottnak az eljárás minden szakaszában joga van a védelemhez.
+- A jogorvoslat joga azt jelenti, hogy a bírósági és hatósági döntések ellen például fellebbezni lehet.
+= Szociális jogok és gyermekjogok
+? Milyen jogok szolgálják az egészséget és a megélhetést?
+? Kinek a feladata a gyermekek védelme?
+- A gazdasági, szociális és kulturális jogok közé tartozik a munka és a foglalkozás szabad megválasztása, a pihenőidő és a művelődés joga.
+- Mindenkinek joga van a testi és lelki egészséghez, valamint az egészséges környezethez.
+- A gyermek joga, hogy a testi, szellemi és erkölcsi fejlődéséhez szükséges védelmet és gondoskodást megkapja.
+- A gyermek védelme a szülők, az állam és a társadalom közös felelőssége. Az ENSZ 1989-ben külön egyezményt fogadott el a gyermekek jogairól.
+= Korlátozás és jogvédelem
+? Mikor korlátozható egy alapvető jog?
+? Kihez fordulhat, akinek az alapvető jogait megsértették?
+- Alapvető jogot csak törvény szabályai szerint, a szükséges mértékben és arányosan lehet korlátozni, más alapjog vagy alkotmányos érték védelmében.
+- Különleges jogrendben (hadiállapot, szükségállapot, veszélyhelyzet) egyes jogok átmenetileg felfüggeszthetők vagy jobban korlátozhatók.
+- Az élethez és az emberi méltósághoz való jog ilyenkor sem függeszthető fel, és tilos a kínzás is.
+- Magyarországon az alapjogokat az Alaptörvény rögzíti. Jogsérelem esetén a bíróságokhoz, végső soron alkotmányjogi panasszal az Alkotmánybírósághoz lehet fordulni.
+- Emelt szint: az alapvető jogok biztosa (ombudsman) az Országgyűlés által választott, független tisztségviselő. Kivizsgálja a hatóságok jogsértéseit, és intézkedést kezdeményez.
+S Az emberi jogok minden embert születésétől fogva megilletnek, állampolgárságtól függetlenül. Legfontosabb dokumentumaik az 1789-es francia nyilatkozat, az ENSZ 1948-as Egyetemes Nyilatkozata és az 1950-es európai egyezmény. Alapjuk a jogegyenlőség: a törvény előtt mindenki egyenlő. Közéjük tartoznak a személyi és szabadságjogok, az igazságos bírósági eljáráshoz fűződő jogok és a szociális jogok. Magyarországon az Alaptörvény rögzíti őket, érvényesülésüket a bíróságok, az Alkotmánybíróság és az ombudsman védi.
+
+# 1001
+= Az állampolgárság
+? Hogyan lehet valaki magyar állampolgár?
+? Mit tesz lehetővé a kettős állampolgárság?
+- Az állampolgárság jogi kapocs az egyén és az állam között: jogokat ad, és kötelességekkel jár.
+- Magyar állampolgár gyermeke születésével magyar állampolgár lesz. Állampolgárság honosítással is szerezhető.
+- Kettős állampolgárság: valaki egyszerre két államnak a polgára. Ezt a magyar jog megengedi.
+- Egy 2010-ben elfogadott törvény óta a határon túli magyarok egyszerűsített honosítással, magyarországi lakóhely nélkül is kérhetik a magyar állampolgárságot.
+- Aki uniós tagállam polgára, az egyben uniós polgár is, így szabadon utazhat, tanulhat és munkát vállalhat a többi tagállamban.
+= Az Alaptörvény
+? Mikor lépett hatályba az Alaptörvény, és mit váltott fel?
+? Milyen részekből áll?
+- Az állampolgárok jogait és kötelességeit az ország alkotmánya, az Alaptörvény rögzíti.
+- Az Országgyűlés 2011 áprilisában kétharmados többséggel fogadta el, és 2012. január 1-jén lépett hatályba.
+- Az 1949-es, a rendszerváltoztatáskor alapvetően átdolgozott alkotmányt váltotta fel.
+- Részei: Nemzeti hitvallás, Alapvetés, Szabadság és felelősség, Az állam, Különleges jogrend.
+- Az ország neve Magyar Köztársaságról Magyarországra változott, államformája köztársaság maradt.
+- Módosításához az összes országgyűlési képviselő kétharmadának szavazata kell.
+= Mozgás, tartózkodás, védelem
+? Milyen jogai vannak a magyar állampolgárnak, ha külföldre utazik?
+? Kiutasítható-e magyar állampolgár Magyarországról?
+- Magyar állampolgár nem utasítható ki az országból, és külföldről bármikor hazatérhet.
+- Szabadon mozoghat az országban, megválaszthatja a lakóhelyét, elhagyhatja az országot, akár végleg is.
+- A jogszerűen szerzett állampolgárságtól senkit sem lehet megfosztani.
+- Külföldön a magyar állam védelme illeti meg: baj esetén a magyar nagykövetség vagy konzulátus segít.
+= Részvétel a közügyekben
+? Mi a különbség az aktív és a passzív választójog között?
+? Milyen szavazásokon vehet részt egy magyar állampolgár?
+- Aktív választójog: a polgár szavazhat. Passzív választójog: a polgárt megválaszthatják.
+- A nagykorú állampolgárok részt vehetnek az országgyűlési, a helyi önkormányzati és az európai parlamenti választásokon.
+- Európai Parlament: az uniós polgárok ötévente közvetlenül választják, Magyarország 21 képviselőt küld bele.
+- Országos népszavazáson az országgyűlési választáson is szavazó polgárok vehetnek részt.
+- Az állampolgár felkészültsége szerint közhivatalt viselhet, és kérelemmel, panasszal fordulhat a hatóságokhoz.
+= Művelődés és szociális biztonság
+? Melyik oktatási szint kötelező, és melyik ingyenes?
+? Milyen élethelyzetekben jár állami segítség?
+- Az alapfokú oktatás ingyenes és kötelező, a középfokú ingyenes és mindenki számára hozzáférhető.
+- A felsőoktatás a képességek alapján érhető el bárki számára.
+- A tankötelezettség ma 16 éves korig tart.
+- Az állam segítséget nyújt például betegség, anyaság, rokkantság, árvaság és önhibán kívüli munkanélküliség esetén. Az időskori megélhetést a nyugdíjrendszer szolgálja.
+- Az ellátások fedezetét a polgárok adói és járulékai teremtik meg.
+= Az állampolgári kötelességek
+? Melyek a legfontosabb állampolgári kötelességek?
+? Mit jelent a közteherviselés?
+- Mindenkinek meg kell tartania a jogszabályokat.
+- Közteherviselés: mindenki teherbíró képessége, illetve a gazdaságban való részvétele szerint adózik a közös szükségletekre.
+- A magyar állampolgárok kötelessége a haza védelme. A sorkatonaság békeidőben 2004-ben megszűnt, azóta önkéntes haderő működik.
+- A honvédelmi kötelesség fegyveres vagy fegyver nélküli katonai szolgálat, illetve polgári védelmi szolgálat formáját öltheti.
+- A szülők kötelesek gondoskodni kiskorú gyermekükről és taníttatásáról, a nagykorú gyermekek pedig rászoruló szüleikről.
+- Kötelességünk óvni a természeti és az épített környezetet is.
+S Az állampolgári jogok és kötelességek az állampolgársághoz kötődnek, és Magyarországon a 2012-ben hatályba lépett Alaptörvény rögzíti őket. A polgár szabadon utazhat és hazatérhet, külföldön számíthat az állam védelmére, választhat és választható. Joga van a művelődéshez, rászorulva pedig segítséget kap. Fő kötelességei a jogszabályok megtartása, az adófizetés, a haza védelme, a gyermekek taníttatása, valamint a környezet védelme.
+
+# 1050
+= A nemzetiség fogalma
+? Mitől lesz egy népcsoport törvényesen elismert nemzetiség?
+? Melyik 13 nemzetiséget ismeri el a magyar törvény?
+- Nemzetiség az a legalább egy évszázada Magyarországon élő népcsoport, amely számbeli kisebbségben van, és tagjai magyar állampolgárok.
+- További feltétel a saját nyelv, kultúra és hagyomány, valamint az összetartozás tudata, amely ezek megőrzésére irányul.
+- A törvény 13 nemzetiséget ismer el: bolgár, görög, horvát, lengyel, német, örmény, roma, román, ruszin, szerb, szlovák, szlovén és ukrán.
+- A jogszabályok korábban nemzeti és etnikai kisebbségekről beszéltek, 2012 óta egységesen a nemzetiség szót használják.
+- A magyarországi zsidóság saját döntése szerint nem nemzetiségként határozza meg magát.
+= Létszám és identitás
+? Miért nehéz pontosan megállapítani a nemzetiségek létszámát?
+? Melyik a két legnagyobb hazai nemzetiség?
+- A nemzetiséghez tartozás vállalása az egyén szabad döntése, a népszámláláson sem kötelező nyilatkozni róla.
+- A valós létszám ezért magasabb lehet a népszámlálási adatoknál.
+- A két legnépesebb nemzetiség a roma és a német: 2011-ben kb. 316 ezren, illetve 186 ezren, 2022-ben kb. 210 ezren, illetve 143 ezren vallották magukat ide tartozónak.
+- Jelentősebb létszámú még a szlovák, a román, a horvát és az ukrán közösség.
+- A nemzetiségek az országban szétszórtan, többnyire magyarokkal együtt élnek. Településeink csaknem felében él valamely nemzetiség.
+= Trianon után
+? Hogyan változott a nemzetiségek aránya Trianon következtében?
+? Mi volt a Volksbund?
+- 1920 után a lakosság mintegy 90%-a magyar anyanyelvű volt. A legnagyobb kisebbség a német (kb. 7%) és a szlovák (kb. 2%) volt.
+- A két világháború között gyors volt az asszimiláció, vagyis a többségi társadalomba való beolvadás, gyakori volt a névmagyarosítás.
+- 1938-ban alakult a Volksbund, a náci Németország által támogatott német szervezet. 1940-től ez volt a hazai németség egyetlen hivatalos szervezete.
+- A vele szemben álló németek egy része a Bonyhád központú Hűségmozgalomhoz csatlakozott.
+= A II. világháború után
+? Miért csökkent erősen a német és a szlovák lakosság száma?
+? Mi volt a lakosságcsere?
+- A németeket a kollektív bűnösség elve alapján büntették. A kitelepítésről a nagyhatalmak potsdami konferenciája (1945) is határozott.
+- 1946 és 1948 között mintegy 200 ezer magyarországi németet telepítettek ki Németország amerikai, majd szovjet megszállási övezetébe.
+- Csehszlovákiában több Beneš-dekrétum a magyarokat és a németeket kollektíven megfosztotta állampolgárságuktól és vagyonuktól.
+- Az 1946-os csehszlovák–magyar egyezmény nyomán lakosságcsere indult: a szlovákok önként jelentkeztek, a felvidéki magyarokat viszont kényszerrel költöztették át.
+- Mindezek után a magukat nemzetiségiként vallók aránya 1–2%-ra esett.
+= Nemzetiségek a pártállam idején
+? Miért romlott a délszlávok helyzete a Rákosi-korszakban?
+? Miben hozott változást a Kádár-korszak?
+- A szovjet–jugoszláv viszony megromlása után a déli határ mentén sok délszláv és magyar családot kitelepítettek vagy megfigyeltek.
+- Sokan félelemből eltitkolták nemzetiségüket, ami gyorsította a beolvadást.
+- A Kádár-korszakban nőtt a nemzetiségi iskolák száma. Anyanyelven azonban általában csak néhány tantárgyat tanítottak.
+- A szétszórtan élő közösségek nyelvvesztése ekkor is folytatódott.
+= Nemzetiségi jogok ma
+? Milyen jogaik vannak a nemzetiségeknek?
+? Ki védi a nemzetiségi jogokat?
+- Az Alaptörvény szerint a nemzetiségek a magyar politikai közösség részei és államalkotó tényezők.
+- Joguk van anyanyelvük és saját nevük használatához, kultúrájuk ápolásához és az anyanyelvi oktatáshoz.
+- Az első részletes nemzetiségi törvény 1993-ban született, a ma hatályosat 2011-ben fogadták el.
+- Emelt szint: jogaik érvényesülését az alapvető jogok biztosának nemzetiségi ügyekért felelős helyettese is figyelemmel kíséri.
+- Gond, hogy a családokban egyre kevésbé öröklődik tovább a nyelv, ezért nagy a nemzetiségi iskolák szerepe.
+= Önkormányzat és képviselet
+? Milyen szinteken hozhatnak létre önkormányzatot a nemzetiségek?
+? Mi a különbség a nemzetiségi képviselő és a szószóló között?
+- A nemzetiségek települési, területi és országos nemzetiségi önkormányzatot választhatnak.
+- Ezeket ma ötévente, a helyi önkormányzati választással egy napon választják. Az első választásokra 1994–1995-ben került sor.
+- 2014 óta a nemzetiségiként regisztrált választó pártlista helyett nemzetiségi listára szavazhat az országgyűlési választáson.
+- Nemzetiségi listáról kedvezményesen, kevesebb szavazattal is lehet mandátumot szerezni. Ez először 2018-ban, a németeknek sikerült.
+- Ha egy nemzetiség nem szerez mandátumot, szószólót küld: ő felszólalhat, de nem szavazhat az Országgyűlésben.
+S Magyarországon 13 elismert nemzetiség él, a két legnagyobb a roma és a német. Trianon után a lakosság mintegy tizede tartozott nemzetiséghez, a német kitelepítés és a csehszlovák–magyar lakosságcsere után már csak 1–2%-a vallotta magát annak. A pártállam idején folytatódott a beolvadás, a rendszerváltoztatás után viszont újra többen vállalták nemzetiségüket. A nemzetiségek államalkotó tényezők: használhatják nyelvüket, önkormányzatot választhatnak, és képviselőjük vagy szószólójuk lehet az Országgyűlésben.
+
+# 1100
+= A romák Magyarországon
+? Honnan származnak a romák, és mikor érkeztek Magyarországra?
+? Miért beszélünk több roma közösségről?
+- A romák (cigányok) ősei Indiából indultak el, Magyarország területére a XIV–XV. századtól érkeztek.
+- Több, nyelvében és hagyományaiban eltérő közösségük van: a többség magyar anyanyelvű, kisebb részük romani (például lovári) vagy beás nyelven is beszél.
+- A beás a román nyelv régies változata.
+- A népszámlálásokon kb. 316 ezren (2011), illetve 210 ezren (2022) vallották magukat romának. A kutatói becslések ennél jóval magasabbak, többségük 600 és 900 ezer közötti.
+- Legnagyobb arányban Északkelet-Magyarországon, valamint a Dél-Dunántúl egyes térségeiben élnek.
+= Történelmük 1945-ig
+? Miből éltek a roma családok a XIX–XX. század fordulóján?
+? Mi történt a romákkal a második világháború végén?
+- Az 1893-as országos összeírás kb. 275 ezer cigányt talált, közel 90%-uk már letelepedett életet élt.
+- Sokan kézművesek (fémművesek, teknővájók, vályogvetők) voltak, mások zenészként szereztek hírnevet.
+- A gyáripar kiszorította a kézműves termékeket, ezért sok család elszegényedett.
+- A két világháború között a hatóságok főleg rendészeti kérdésként kezelték a vándorló cigányokat, rendeletekkel korlátozták őket.
+- A romák is a nemzetiszocialista népirtás áldozatai voltak. Magyarországról 1944–1945-ben több ezer romát gyilkoltak meg vagy hurcoltak el.
+= A szocialista korszak
+? Milyen céljai voltak az 1961 utáni cigánypolitikának?
+? Milyen eredményei és árnyoldalai voltak?
+- 1957 és 1961 között működött a Magyarországi Cigányok Kulturális Szövetsége, amely a kultúrát és az érdekvédelmet szolgálta.
+- Az MSZMP 1961-ben kimondta, hogy a cigányság nem nemzetiség, hanem hátrányos helyzetű réteg. A cél az asszimiláció volt.
+- Megkezdték a telepek felszámolását, és az 1970-es évekre a roma férfiak nagy többsége munkához jutott, főleg segédmunkásként az építőiparban, a bányászatban és a nehéziparban.
+- A gyermekek túlnyomó része iskolába járt, sokukat azonban indokolatlanul kisegítő osztályba irányították.
+- Kevesen jutottak el középiskolába, és az előítéletek is fennmaradtak.
+= A rendszerváltoztatás hatása
+? Miért érintette különösen súlyosan a romákat a rendszerváltoztatás?
+? Hogyan erősítik egymást a hátrányok?
+- Az állami nagyüzemek bezárásakor először a szakképzetlen dolgozókat küldték el, így sok roma család vesztette el a megélhetését.
+- A tartós munkanélküliség szegénységhez és elköltözéshez vezetett. Egyes falvakban és városrészekben nőtt az elkülönülés.
+- A hátrányok összefüggnek: az alacsonyabb iskolázottság rosszabb munkaesélyt, ez kisebb jövedelmet, rosszabb lakást és egészségi állapotot eredményez.
+- Ezek a gondok a szegénységből és a kirekesztésből fakadnak, nem a származásból. Hasonló körülmények között bárkit sújtanak.
+= A diszkrimináció fogalma
+? Mi a különbség az előítélet és a diszkrimináció között?
+? Milyen területeken fordul elő hátrányos megkülönböztetés?
+- Sztereotípia: egy csoportról alkotott leegyszerűsítő kép. Előítélet: valódi ismeret nélkül, előre kialakított, többnyire ellenséges vélemény.
+- Diszkrimináció: valakit nem a tettei vagy képességei, hanem csoporthoz tartozása miatt ér hátrány. Jogellenes.
+- Példa: egy alkalmas jelentkezőt a származása miatt nem vesznek fel egy állásra, vagy nem adnak ki neki lakást.
+- Szegregáció: jogellenes elkülönítés, például ha a roma gyermekeket külön osztályban tanítják.
+- Emelt szint: a politikai korrektség olyan nyelvhasználati elv, amely kerüli a csoportokat sértő, megbélyegző kifejezéseket.
+= Fellépés a hátrányok ellen
+? Milyen jogszabály tiltja a diszkriminációt Magyarországon?
+? Mit jelent a pozitív diszkrimináció?
+- Az Alaptörvény tiltja a hátrányos megkülönböztetést, az egyenlő bánásmódról pedig 2003 óta külön törvény szól.
+- Akit diszkrimináció ér, bírósághoz vagy az alapvető jogok biztosához fordulhat.
+- Pozitív diszkrimináció (előnyben részesítés): hátrányos helyzetű csoportok átmeneti, célzott támogatása, például ösztöndíjjal vagy felzárkóztató programmal.
+- Társadalmi integráció: a közösség teljes jogú tagként vesz részt a társadalomban, miközben megőrizheti kultúráját. Az asszimiláció ezzel szemben beolvadás.
+- A legfontosabb eszközök: jó minőségű, közös oktatás, munkahelyek, lakhatási és egészségügyi programok.
+= Közösség és kultúra
+? Milyen szervezetek képviselik a romákat?
+? Mivel gazdagították a romák a magyar kultúrát?
+- A rendszerváltoztatás óta a romák elismert nemzetiség, települési és országos önkormányzatokat választanak.
+- Országos képviseletük az Országos Roma Önkormányzat.
+- A roma zenészek fontos szerepet játszottak a magyar népzene és a szórakoztató zene megőrzésében, terjesztésében.
+- Ismert roma származású alkotó például Lakatos Menyhért író, Choli Daróczi József költő és Péli Tamás festőművész.
+- Augusztus 2. a roma holokauszt emléknapja, április 8. a nemzetközi roma nap.
+S A romák Indiából származnak, és a XIV–XV. századtól élnek Magyarországon. Ma ők a legnagyobb hazai nemzetiség, többségük magyar anyanyelvű. A szocialista korszak munkát adott, de beolvasztásukra törekedett, a rendszerváltoztatáskor pedig sokan elvesztették állásukat, és szegénységbe kerültek. A diszkrimináció csoporthoz tartozás miatti hátrányos megkülönböztetés, amelyet törvény tilt. A felzárkózást az oktatás, a munkahelyteremtés és az előítéletek leküzdése segítheti.
+
+# 1150
+= Jogállam és államszervezet
+? Mit jelent a népszuverenitás és a hatalommegosztás?
+? Ki választja meg a kormányfőt?
+- Magyarország parlamentáris köztársaság: a kormány az Országgyűlésnek felel.
+- Népszuverenitás: a hatalom forrása a nép. Jogállam: az állam szervei is a jognak vannak alávetve.
+- Hatalommegosztás: a törvényhozó hatalom az egykamarás Országgyűlés, a végrehajtó a kormány, a bíráskodás a független bíróságok feladata.
+- A miniszterelnököt az Országgyűlés választja. Konstruktív bizalmatlansági indítvánnyal csak úgy buktatható meg, ha egyúttal új kormányfőt választanak.
+- Emelt szint: a köztársasági elnök az államfő. Az Országgyűlés öt évre választja, egyszer újraválasztható, kifejezi a nemzet egységét, és kitűzi a választásokat.
+= A hatalom ellenőrzése
+? Mi az Alkotmánybíróság feladata?
+? Hogyan épül fel a magyar bírósági rendszer?
+- A 15 tagú Alkotmánybíróság azt vizsgálja, hogy a jogszabályok összhangban vannak-e az Alaptörvénnyel. Döntése mindenkire kötelező.
+- Emelt szint: a legfőbb bírói szerv a Kúria, amely egységesíti az ítélkezést. Alatta ítélőtáblák, törvényszékek, valamint járásbíróságok és kerületi bíróságok működnek.
+- Emelt szint: az ügyészség független szervezet, vádat képvisel a büntetőperekben.
+- Emelt szint: az Állami Számvevőszék az Országgyűlés pénzügyi ellenőrző szerve, a közpénzek felhasználását vizsgálja.
+= Az Országgyűlés munkája
+? Milyen feladatai vannak az Országgyűlésnek?
+? Hogyan ellenőrizheti egy képviselő a kormányt?
+- Törvényeket alkot, elfogadja a költségvetést, és megválasztja a legfontosabb közjogi tisztségviselőket.
+- Az Alaptörvényt az összes képviselő kétharmada, a sarkalatos törvényeket a jelen lévők kétharmada módosíthatja.
+- Emelt szint: parlamenti frakció az egy párthoz tartozó képviselők szervezett csoportja.
+- Emelt szint: az interpelláció magyarázatot kérő képviselői kérdés a kormány tagjához. A válasz elfogadásáról végső soron szavaznak.
+- Emelt szint: a mentelmi jog miatt képviselő ellen csak az Országgyűlés hozzájárulásával indítható büntetőeljárás, kivéve a tettenérést.
+= Választójog és alapelvek
+? Mi a választójog négy alapelve?
+? Kinek nincs választójoga?
+- Általános: minden nagykorú magyar állampolgárt megillet. Egyenlő: minden választónak ugyanannyi szavazata van.
+- Közvetlen: a választó maga, közbeiktatott elektorok nélkül szavaz. Titkos: senki sem köteles elárulni, kire szavazott.
+- A bíróság egyes bűncselekmények elkövetőit eltilthatja a közügyektől, vagy belátási képesség hiányában kizárhat valakit a választójogból.
+- Közvetett demokrácia: a nép választott képviselők útján gyakorolja a hatalmat. Ma ez az általános forma.
+= Választási rendszerek
+? Miben tér el a többségi és az arányos rendszer?
+? Miért vegyes a magyar rendszer?
+- Emelt szint: többségi választás esetén egy választókerületben a legtöbb szavazatot kapó jelölt győz. Stabil kormányt segít, de sok szavazat elvész.
+- Emelt szint: arányos választás esetén a pártlisták a szavazatok arányában kapnak mandátumot. Pontosabb képet ad, de gyakrabban kell koalíciót, vagyis pártok közös kormányzásra kötött szövetségét létrehozni.
+- A magyar rendszer vegyes: egyéni választókerületekben és országos listán is lehet mandátumot szerezni.
+- 1990 és 2010 között 386 képviselőt választottak, rendszerint két fordulóban. A ma is alapul szolgáló törvényt 2011-ben fogadták el.
+= Az országgyűlési választás
+? Hogyan oszlik meg a 199 mandátum?
+? Hogyan hasznosulnak a töredékszavazatok?
+- Négyévente, egy fordulóban 199 képviselőt választanak: 106-ot egyéni választókerületben, 93-at országos listáról. Először 2014-ben alkalmazták.
+- A választó két szavazatot ad le: egyet egy egyéni jelöltre, egyet egy országos listára.
+- Az egyéni jelöltnek legalább 500 ajánlást kell gyűjtenie. A kerületben a legtöbb szavazatot kapó jelölt nyer, nincs érvényességi küszöb.
+- A listás helyekbe beszámítanak a töredékszavazatok: a vesztes jelöltek szavazatai és a győztesnek a győzelemhez már nem szükséges szavazatai.
+- Emelt szint: a parlamenti küszöb egy párt listájánál az érvényes listás szavazatok 5%-a, két párt közös listájánál 10%, háromnál vagy többnél 15%.
+= Népszavazás
+? Mit nevezünk közvetlen demokráciának?
+? Mikor érvényes és eredményes az országos népszavazás?
+- Közvetlen demokrácia: a polgárok maguk döntenek egy ügyben. Fő eszköze a népszavazás (referendum).
+- 200 ezer választó kezdeményezésére az Országgyűlésnek ki kell írnia. 100 ezer választó, a kormány vagy az államfő indítványára kiírhatja.
+- Érvényes, ha a választók több mint fele érvényesen szavaz, és eredményes, ha az érvényesen szavazók több mint fele azonos választ ad. Ekkor az Országgyűlést kötelezi.
+- Nem lehet népszavazást tartani többek között az Alaptörvény módosításáról, a költségvetésről és az adókról.
+- 1997-ben a NATO-hoz, 2003-ban az Európai Unióhoz való csatlakozásról szavaztak. A 2016-os és a 2022-es népszavazás érvénytelen volt.
+- A népi kezdeményezés (50 ezer aláírással) 2012 előtt létezett, az Alaptörvény már nem tartalmazza.
+S Magyarország parlamentáris köztársaság, ahol a nép főként választott képviselői útján gyakorolja a hatalmat. A választójog általános és egyenlő, a szavazás közvetlen és titkos. A vegyes, egyfordulós rendszerben négyévente 199 képviselőt választanak: 106-ot egyéni kerületben, 93-at országos listáról, 5%-os küszöbbel. A hatalmi ágakat egymás és független szervek, például az Alkotmánybíróság ellenőrzik. A közvetlen hatalomgyakorlás eszköze a népszavazás.
+
+# 1151
+= A helyi önkormányzás
+? Mi a helyi önkormányzás célja?
+? Miben különböztek a tanácsok az önkormányzatoktól?
+- A helyi önkormányzás a helyi közügyek önálló, demokratikus intézése és a helyi közhatalom gyakorlása a lakosság érdekében.
+- A választópolgárok választott képviselőik útján vagy helyi népszavazáson gyakorolják ezt a jogot.
+- 1950 és 1990 között tanácsok működtek, amelyek a központi hatalom utasításait hajtották végre.
+- Az első szabad önkormányzati választást 1990 őszén tartották, ekkor váltották fel az önkormányzatok a tanácsokat.
+- A mai szabályokat az Alaptörvény és egy 2011-ben elfogadott sarkalatos törvény tartalmazza.
+= Az önkormányzatok típusai
+? Milyen szintjei vannak az önkormányzatoknak?
+? Miért különleges Budapest helyzete?
+- Települési önkormányzat működik a községekben, a városokban és a fővárosi kerületekben.
+- Területi önkormányzat a vármegyei önkormányzat. A megyék neve 2023 óta vármegye.
+- Budapest önkormányzata kétszintű: a fővárosi és a 23 kerületi önkormányzatból áll, egyik sincs alárendelve a másiknak.
+- A vármegye nem felettese a településeknek: főleg területfejlesztési és tervezési feladatai vannak.
+= Szervezet és vezetők
+? Ki vezeti a települést, és ki a hivatalt?
+? Mi a képviselőtestület feladata?
+- Emelt szint: a képviselőtestület a település választott döntéshozó szerve. A fővárosban, a vármegyékben és a megyei jogú városokban a testület neve közgyűlés.
+- Emelt szint: a polgármester a település választott vezetője, aki összehívja és vezeti a testület üléseit. Budapest élén főpolgármester áll.
+- A vármegyei közgyűlés elnökét a közgyűlés választja meg saját tagjai közül.
+- A jegyző a polgármesteri hivatal szakmai vezetője, aki a döntések törvényességére is ügyel. Ma a polgármester nevezi ki pályázat alapján.
+- A testület döntéseit bizottságok készítik elő.
+= Hatáskörök
+? Milyen döntéseket hozhat egy önkormányzat?
+? Mi a viszonya az önkormányzati rendeletnek a törvényhez?
+- Az önkormányzat rendeletet alkot, amely csak a saját területén érvényes, és nem lehet ellentétes magasabb szintű jogszabállyal.
+- Elfogadja a helyi költségvetést, gazdálkodik az önkormányzat vagyonával, és helyi adót vezethet be.
+- Intézményeket tarthat fenn, kinevezi azok vezetőit, és helyi népszavazást írhat ki.
+- Önként más helyi közügyet is vállalhat, ha azt törvény nem utalja más szerv hatáskörébe, és kötelező feladatait el tudja látni.
+- Működése törvényességét a vármegyei, illetve fővárosi kormányhivatal felügyeli.
+= Feladatok
+? Melyek a települési önkormányzat fő feladatai?
+? Mely feladatok kerültek át az államhoz?
+- Településüzemeltetés: helyi utak, közvilágítás, köztemető, köztisztaság, parkok fenntartása.
+- Ellátások: óvoda, bölcsőde, egészségügyi alapellátás (például háziorvosi körzetek), gyermekétkeztetés, szociális segítség.
+- Helyi kultúra, könyvtár, sport, helyi közösségi közlekedés, településrendezés és a nemzetiségi ügyek támogatása.
+- A 2010-es évek elején az állam átvette az önkormányzati kórházakat, 2013-tól az iskolákat, amelyeket ma nagyrészt tankerületi központok tartanak fenn.
+- 2013-tól sok hatósági ügyet a járási hivatalok és a kormányablakok intéznek.
+= Bevételek
+? Miből gazdálkodik az önkormányzat?
+? Miért nem egyforma a települések lehetősége?
+- Saját bevétel a helyi adó, például az iparűzési adó, az építményadó vagy a telekadó, valamint a vagyon hasznosítása.
+- A kötelező feladatokhoz központi költségvetési támogatás jár.
+- A fejlesztések fontos forrásai az uniós és a hazai pályázatok.
+- Ahol sok a vállalkozás, több az iparűzési adó. A munkahelyek nélküli kistelepülések jobban függnek az állami támogatástól.
+= Önkormányzati választások
+? Ki szavazhat az önkormányzati választáson?
+? Miben tér el a kis és a nagy települések választási rendszere?
+- 2014 óta ötévente tartják (2014, 2019, 2024), korábban négyévente volt. A választás egyfordulós, a polgármestert közvetlenül választják.
+- A Magyarországon lakóhellyel rendelkező más uniós állampolgárok is szavazhatnak, sőt indulhatnak is.
+- Legfeljebb 10 ezer lakosú településen egyéni listás a választás: a legtöbb szavazatot kapó jelöltek jutnak a testületbe, sok közöttük a független.
+- 10 ezer lakos felett vegyes a rendszer: egyéni választókerületek és kompenzációs lista.
+- A vármegyei közgyűlést listán választják, a megyei jogú városok lakói erre nem szavaznak.
+S Az önkormányzatok a helyi közügyeket intézik önállóan, 1990-ben váltották fel a tanácsokat. Települési és vármegyei szinten működnek, Budapesten a fővárosnak és a kerületeknek is van önkormányzatuk. Döntéshozó szervük a képviselőtestület vagy a közgyűlés, a települést a polgármester vezeti, a hivatalt a jegyző irányítja. Feladatuk többek között az óvoda, az alapellátás és a településüzemeltetés, ehhez helyi adókat és állami támogatást használnak. Tagjaikat 2014 óta ötévente választják.
+
+# 1200
+= A népesség számának változása
+? Mikor volt a legnépesebb Magyarország, és mióta csökken a lakosság?
+? Mi a természetes szaporodás és fogyás?
+- Természetes szaporodás: több a születés, mint a halálozás. Természetes fogyás: a halálozás a több.
+- 1949 és 1980 között a lakosság 9,2 millióról 10,7 millióra nőtt.
+- 1981 a demográfiai fordulópont: azóta évről évre többen halnak meg, mint ahányan születnek.
+- A népszámlálások szerint 2011-ben 9,94 millió, 2022-ben 9,6 millió volt a lakosság, a 2020-as évek közepén pedig kb. 9,5 millió.
+= A születések száma
+? Mi volt a Ratkó-korszak?
+? Miért nőtt átmenetileg a születések száma az 1970-es években?
+- Ratkó-korszak: az 1950-es évek első felében szigorúan tiltották az abortuszt, és adót vetettek ki a gyermektelenekre. 1954-ben több mint 220 ezer gyermek született.
+- Az abortusz 1956-os engedélyezése után a születésszám meredeken csökkent.
+- Az állam 1967-ben bevezette a gyest (gyermekgondozási segély), emelte a családi pótlékot, és lakással segítette a nagycsaládosokat.
+- A támogatás és a Ratkó-korszakban születettek szülővé válása miatt az 1970-es évek közepén ismét sok, évi 190 ezer körüli gyermek született.
+- 2011-ben 90 ezernél is kevesebb gyermek született. A termékenység 2011 és 2021 között 1,2-ről 1,6-ra nőtt, majd újra visszaesett.
+- A népesség szinten tartásához nőnként átlagosan kb. 2,1 gyermek kellene.
+= A csökkenő gyermekvállalás okai
+? Miért születik kevesebb gyermek?
+? Csak magyar jelenség-e ez?
+- A nők tömegesen munkába álltak, a városi életmód pedig átalakította a hagyományos, többgyermekes családmodellt.
+- Az emberek tovább tanulnak, később alapítanak családot, és kevesebb gyermeket terveznek.
+- Szerepet játszik a lakáshelyzet, a megélhetés bizonytalansága és a szülőképes korú nők számának csökkenése is.
+- A jelenség a fejlett országok többségére jellemző.
+= Halálozás és élettartam
+? Miért romlottak a halálozási adatok a rendszerváltoztatásig?
+? Hogyan alakult azóta a várható élettartam?
+- Az 1960-as évektől az 1990-es évek elejéig a halálozás romlott, miközben a nyugati országokban javult.
+- Fő okai: szív- és érrendszeri betegségek, daganatok, dohányzás, túlzott alkoholfogyasztás, egészségtelen életmód.
+- A férfiak születéskor várható élettartama 1993-ban 65 év alatt volt, a 2020-as évek közepére kb. 74 év lett, a nőké kb. 80 év.
+- Ez az uniós átlagtól még mindig elmarad. A koronavírus-járvány (2020–2022) átmenetileg ismét növelte a halálozást.
+= Elöregedés és vándorlás
+? Milyen következményei vannak a társadalom elöregedésének?
+? Hogyan hat a vándorlás a népességre?
+- Elöregedés: nő az idősek aránya. Ma a lakosság több mint egyötöde 65 éven felüli.
+- A nyugdíjakat az aktív keresők járulékaiból fizetik, ezért kevesebb dolgozónak egyre több idős emberről kell gondoskodnia.
+- Nő az egészségügy és az idősgondozás terhe is, több ágazatban hiányzik a munkaerő.
+- A rendszerváltoztatás után sok határon túli magyar települt át, 2004, az uniós csatlakozás után pedig egyre többen vállaltak munkát Nyugat-Európában.
+- A modern kori migráció fő okai a jobb megélhetés keresése, a háborúk és az üldöztetés. Elöregedő országokban a bevándorlás pótolhat munkaerőt, de társadalmi vitákat is kiválthat.
+= Urbanizáció
+? Miért nőttek gyorsan a városok a szocialista korszakban?
+? Mi változott a rendszerváltoztatás után?
+- Urbanizáció: nő a városok és a városlakók száma, és terjed a városi életmód.
+- A szocialista iparosítás és a téeszesítés miatt tömegek költöztek vagy ingáztak a falvakból a városokba, főleg Budapestre.
+- Nőtt a társadalmi mobilitás: sokan kerültek más foglalkozásba, társadalmi helyzetbe vagy lakóhelyre.
+- Az 1990-es években sokan a nagyvárosok környékére, az agglomerációba költöztek (szuburbanizáció).
+- A munkahelyektől távoli kistelepülések tovább fogynak és öregszenek.
+= Tulajdon és munka
+? Hogyan alakultak át a tulajdonviszonyok 1989 után?
+? Miért ugrott meg a munkanélküliség a rendszerváltoztatáskor?
+- Az 1940-es évek végétől a vállalatokat államosították, a földeket az 1960-as évek elejére szövetkezetekbe vonták. Lakóház magántulajdonban is maradhatott.
+- A rendszerváltoztatás után privatizáció (magánosítás) zajlott, és vegyes, túlnyomóan magántulajdonú gazdaság jött létre.
+- A korábbi tulajdonosok részleges kárpótlást kaptak, kárpótlási jegyükkel árverésen termőföldet is vehettek.
+- A szocializmusban teljes foglalkoztatottságot hirdettek, de létezett kapun belüli munkanélküliség: sokaknak nem volt valódi munkájuk.
+- A veszteséges üzemek bezárása után, 1993-ban a munkanélküliség 12% körül tetőzött, később csökkent.
+- Ma a legtöbben a szolgáltatásokban dolgoznak, az ipar és a mezőgazdaság súlya kisebb.
+S Magyarország lakossága 1980 körül érte el a csúcsot 10,7 millió fővel, 1981 óta folyamatos a természetes fogyás. Oka a csökkenő születésszám és a magas halálozás, amelyen a Ratkó-korszak és a gyes csak átmenetileg változtatott. A társadalom elöregszik, ez terheli a nyugdíjrendszert és az egészségügyet. A szocialista iparosítás gyors városodást hozott, 1990 után az agglomerációk nőttek. A piacgazdaságra való áttérés privatizációval és átmenetileg magas munkanélküliséggel járt.

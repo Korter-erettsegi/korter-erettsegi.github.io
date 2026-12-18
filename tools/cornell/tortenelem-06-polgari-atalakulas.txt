@@ -1,0 +1,646 @@
+@ df58b809-b365-4a86-96f1-a0133156b17d
+# 1000
+= A forradalom előzményei
+? Miért került válságba a francia abszolutizmus?
+? Mit kívánt a felvilágosult polgárság?
+- A 18. században megerősödött a városi polgárság, de politikai jogai nem voltak. A felvilágosodás eszméi az ő érdekeit is kifejezték.
+- Céljuk a jogegyenlőség, az emberi jogok védelme és a népképviseletre épülő, alkotmányos állam volt.
+- XVI. Lajos (1774–1792) abszolút uralkodóként kormányzott, a rendi gyűlést 1614 óta nem hívták össze.
+- Az állam eladósodott: sokba kerültek a háborúk (például az amerikai függetlenségi háború támogatása) és a fényűző udvar.
+- A pénzügyminiszterek adóreformot javasoltak, de a kiváltságosok elutasították, hogy ők is adózzanak.
+- Az 1780-as évek végén a rossz termés drágulást és éhezést okozott, nőtt a szegények elégedetlensége.
+= A rendi gyűlés és a nemzetgyűlés
+? Kikből állt a harmadik rend?
+? Mit fogadtak meg a labdaházi esküben?
+- A király 1789 májusában Versailles-ba hívta össze a rendi gyűlést, hogy új adókat szavaztasson meg.
+- Az első rend a papság, a második a nemesség volt. A harmadik rendbe a lakosság több mint 90%-a tartozott: polgárok, parasztok, városi szegények.
+- A harmadik rend képviselői nemzetgyűléssé nyilvánították magukat, mert szinte az egész társadalmat képviselték.
+- A labdaházi esküben megfogadták, hogy nem oszlanak fel, amíg Franciaországnak nincs alkotmánya. Több felvilágosult pap és nemes is melléjük állt.
+- A testület ezután Alkotmányozó Nemzetgyűlés néven dolgozott.
+= 1789: a forradalom kitörése
+? Miért lett jelkép a Bastille ostroma?
+? Hogyan terjedt tovább a forradalom?
+- A forradalom a fennálló politikai és társadalmi rend gyors, erőszakos és gyökeres megváltoztatása.
+- A király csapatokat vont össze Párizs környékén. A felfegyverkezett nép 1789. július 14-én lőporért megostromolta és elfoglalta a Bastille-t.
+- Az erődöt a zsarnokság jelképének tartották, bár ekkor már csak hét rabot őriztek benne.
+- A városokban új vezetőségek és nemzetőrségek alakultak. Vidéken a parasztok kastélyokat támadtak meg: ez volt a nagy félelem időszaka.
+- Sok nemes külföldre menekült (emigráció).
+- Augusztusban a nemzetgyűlés eltörölte a rendi kiváltságokat, a nemesi adómentességet és az egyházi tizedet.
+= Az Emberi és Polgári Jogok Nyilatkozata
+? Milyen eszmékre és milyen mintára épült a nyilatkozat?
+? Mit jelent a szabadság a nyilatkozat szerint?
+- 1789. augusztus 26-án fogadták el. A készülő alkotmány alapelveit foglalta össze, egyik mintája az amerikai Függetlenségi nyilatkozat volt.
+- Az ember veleszületett, elidegeníthetetlen jogai: szabadság, tulajdon, biztonság és az elnyomással szembeni ellenállás.
+- Szabadság: mindent meg lehet tenni, ami másnak nem árt. Korlátot csak törvény szabhat.
+- Jogegyenlőség: a törvény mindenkire azonos, és tehetsége szerint bárki betölthet hivatalt.
+- Védi a vallás-, vélemény-, szólás- és sajtószabadságot.
+- A magántulajdon sérthetetlen: csak törvény alapján, közérdekből és kártalanítás mellett vehető el.
+= Államszervezeti elvek a nyilatkozatban
+? Melyik gondolkodó hatása ismerhető fel az egyes elvekben?
+? Mi az ártatlanság vélelme?
+- Népfelség (népszuverenitás): minden hatalom forrása a nemzet. Az elv Jean-Jacques Rousseau tanításához köthető.
+- Rousseau szerint az állam alapja társadalmi szerződés, a törvény pedig a közakaratot fejezi ki.
+- A hatalmi ágak megosztása Charles Louis Montesquieu elmélete: enélkül nincs valódi alkotmány.
+- Népképviselet: a polgárok személyesen vagy választott képviselőik útján részt vehetnek a törvényhozásban.
+- Az ártatlanság vélelme: senki nem tekinthető bűnösnek, amíg ezt bíróság ki nem mondja.
+- Az állam tisztviselői számon kérhetők a munkájukért.
+= A forradalom első intézkedései
+? Miért kellett a királynak Párizsba költöznie?
+? Hogyan próbálták kezelni az államcsődöt?
+- 1789 októberében a párizsi asszonyok menete kikényszerítette, hogy a királyi család Versailles-ból Párizsba költözzön.
+- A király sok változást csak kényszerből fogadott el, ezért nem bíztak benne.
+- Az államcsőd miatt lefoglalták és áruba bocsátották az egyházi birtokokat.
+- A földekre beváltható értékpapírt, assignatát adtak ki, amely papírpénzként gyorsan elértéktelenedett.
+- Feloszlatták a szerzetesrendek nagy részét, ami sok vallásos embert a forradalom ellen fordított.
+S A francia állam a 18. század végén eladósodott, ezért XVI. Lajos 1789-ben összehívta a rendi gyűlést. A harmadik rend képviselői nemzetgyűléssé alakultak, hogy alkotmányt készítsenek. A Bastille elfoglalása után az egész országban győzött a forradalom, és eltörölték a rendi kiváltságokat. Az Emberi és Polgári Jogok Nyilatkozata a felvilágosodás elveit rögzítette: a szabadságjogokat, a törvény előtti egyenlőséget, a népfelséget és a hatalmi ágak megosztását.
+
+# 1001
+= Az 1791-es alkotmány
+? Hogyan osztották meg a hatalmi ágakat?
+? Miben korlátozták a királyt?
+- Franciaország alkotmányos monarchia lett: a király hatalmát alkotmány és választott törvényhozás korlátozta.
+- A törvényhozás a Törvényhozó Gyűlésé volt, amelyet két évre választottak, vagyoni cenzus alapján.
+- A végrehajtó hatalmat a király gyakorolta minisztereivel. Rendelete csak miniszteri ellenjegyzéssel volt érvényes.
+- A királynak felfüggesztő vétója volt: késleltethette a törvényt, de végleg nem akadályozhatta meg.
+- Az ítélkezés választott, független bíróságok feladata lett.
+- A papokat állami alkalmazottá tették, és esküt követeltek tőlük. Nagy részük ezt megtagadta.
+= A király elveszti a bizalmat
+? Miért fordult szembe a közvélemény a királlyal?
+? Miért fenyegetőztek a külföldi uralkodók?
+- XVI. Lajos 1791 júniusában titokban el akarta hagyni az országot, de felismerték, és visszavitték Párizsba.
+- A szökési kísérlet után erősödött a köztársaság híveinek tábora.
+- A Habsburg Birodalom és Poroszország a forradalom terjedésétől tartott, ezért nyilatkozatban fenyegette meg Franciaországot.
+= Politikai csoportok és a háború
+? Ki miért támogatta vagy ellenezte a háborút?
+? Miben tértek el a girondiak és a jakobinusok?
+- Az alkotmányos monarchisták meg akarták őrizni a királyságot, és féltek a háborús vereségtől.
+- A girondiak a vagyonos polgárságot képviselték, védték a szabadságjogokat és a tulajdont. A háborútól a forradalom terjedését várták.
+- A jakobinusok radikálisabb változást akartak, és a párizsi szegényekre, a sans-culotte-okra támaszkodtak. Vezetőik közé tartozott Robespierre és Danton.
+- Robespierre ellenezte a háborút. A király viszont támogatta, mert francia vereséget és hatalma helyreállítását remélte.
+- 1792 áprilisában Franciaország hadat üzent a Habsburgoknak, és Poroszország is belépett a háborúba.
+= A királyság bukása, a köztársaság
+? Mi vezetett a monarchia megdöntéséhez?
+? Hogyan választották a Nemzeti Konventet?
+- A vereségek miatt pánik tört ki. 1792 augusztusában a tömeg megostromolta a királyi palotát, a királyt letartóztatták.
+- Szeptemberben Párizsban tömegesen gyilkolták le a börtönökben a forradalom vélt ellenségeit.
+- 1792. szeptember 20-án a francia sereg Valmynál megállította a poroszokat, novemberben Jemappes-nál legyőzte az osztrákokat.
+- Összeült a Nemzeti Konvent, amelyet cenzus nélküli, általános férfi választójog alapján választottak, és kikiáltotta a köztársaságot.
+- XVI. Lajost hazaárulásért elítélték, és 1793 januárjában guillotine-nal (nyaktilóval) kivégezték.
+= A jakobinusok hatalomra jutása
+? Milyen veszélyek fenyegették a köztársaságot 1793-ban?
+- A háborúba Anglia és Spanyolország is belépett, a frontokon romlott a helyzet.
+- Vendée megyében királypárti parasztfelkelés tört ki a kényszersorozás, az élelem elvétele és az egyházellenes intézkedések miatt.
+- A girondiak nem akarták korlátozni a szabadságjogokat és a szabad kereskedelmet.
+- 1793 júniusában a jakobinusok a párizsi nép fegyveres támogatásával megbuktatták a girondiakat.
+= A jakobinus diktatúra
+? Milyen eszközökkel kormányoztak a jakobinusok?
+? Kik lettek a terror áldozatai?
+- A Konvent legfontosabb végrehajtó szerve, a Közjóléti Bizottság felfüggesztette a szabadságjogokat, és terrorral kormányzott.
+- Emelt szint: 1793–1794 a jakobinus diktatúra időszaka, 1793 júniusától 1794 júliusáig tartott.
+- A diktatúra vezetője Maximilien Robespierre ügyvéd, a Közjóléti Bizottság tagja lett.
+- Rendkívüli intézkedései: általános hadkötelezettség, ármaximalizálás, törvény a gyanúsakról, forradalmi bíróságok.
+- Új naptárt vezettek be, üldözték az egyházat, és a Legfőbb Lény kultuszával új vallást akartak teremteni.
+- A kivégzettek száma kb. 35–40 ezer. Vendée-ben a polgárháború és a megtorlás több mint százezer halottat követelt.
+- A sans-culotte-ok radikális vezetői után a mérsékelt Danton is vérpadra került.
+= A diktatúra bukása és értékelése
+? Miért fordultak szembe Robespierre-rel?
+? Miről vitatkoznak a történészek?
+- 1794 nyarára a franciák leverték a felkeléseket, és a háborúban is győztek, a terror mégis erősödött.
+- A Konvent rettegő képviselői 1794 júliusában letartóztatták és kivégeztették Robespierre-t és híveit.
+- Az egyik értékelés szerint a rendkívüli eszközök mentették meg a forradalmat a külső és belső támadástól.
+- A másik szerint a terror elárulta 1789 eszméit. Egy kisebbség erőszakkal kényszerítette akaratát a többségre, mint később a 20. századi diktatúrák.
+S Az 1791-es alkotmány alkotmányos monarchiát teremtett, ám a király szökési kísérlete és az 1792-ben kezdődő háború megbuktatta. A Nemzeti Konvent kikiáltotta a köztársaságot, és 1793-ban kivégeztette XVI. Lajost. A háborús vereségek és a belső felkelések idején a jakobinusok vették át a hatalmat. Robespierre vezetésével diktatúrát építettek ki: hadkötelezettséggel, ármaximalizálással és terrorral védték a köztársaságot. 1794 júliusában a Konvent megbuktatta őket.
+
+# 1050
+= Napóleon útja a hatalomig
+? Mi tette népszerűvé Napóleont?
+? Hogyan lett egyeduralkodó?
+- Robespierre bukása után bizonytalan évek következtek: politikai csoportok versengtek, több puccskísérlet volt.
+- Bonaparte Napóleon korzikai kisnemesi családból származó tüzértiszt volt. Az 1796–97-es itáliai győzelmekkel vált híressé.
+- 1798-ban Egyiptomba vezetett hadjáratot, hogy gyengítse a brit befolyást, de az expedíció végül kudarcot vallott.
+- 1799 novemberében államcsínnyel magához ragadta a hatalmat, első konzulként kormányzott.
+- A franciák a sok vérontás után rendre vágytak, Napóleon pedig nyugalmat és nemzeti dicsőséget ígért.
+= A császárság belső rendje
+? Mit őrzött meg Napóleon a forradalomból, és mit nem?
+? Miért volt jelentős a Code Civil?
+- 1804–1814/1815 között I. Napóleon néven császárként uralkodott.
+- Korlátozta a sajtószabadságot, titkosrendőrséget és besúgóhálózatot működtetett.
+- 1804-ben életbe lépett a polgári törvénykönyv, a Code Civil. Rögzítette a törvény előtti egyenlőséget és a magántulajdon védelmét.
+- A törvénykönyv a nőket férjüknek rendelte alá, nem rendelkezhettek szabadon a vagyonnal.
+- A meghódított országokban is bevezették, így siettette a feudális jogrend felszámolását, és több állam törvényeinek lett mintája.
+= Hódítások és a nagy birodalom
+? Kik ellen harcolt Napóleon?
+? Miért nem tudta legyőzni Nagy-Britanniát?
+- Ellenfelei koalíciókba, vagyis szövetségekbe tömörültek: Nagy-Britannia, Ausztria, Poroszország, Oroszország.
+- Emelt szint: 1805-ben Austerlitznél, a „három császár csatájában” legyőzte az osztrák és az orosz sereget.
+- Ugyancsak 1805-ben a brit flotta Trafalgarnál győzött, így Anglia partjai biztonságban maradtak.
+- Emelt szint: 1806-ban kontinentális zárlatot hirdetett, vagyis megtiltotta a kereskedelmet a britekkel. A zárlat Európának is súlyos károkat okozott.
+- Testvéreit ültette több meghódított ország trónjára. A megszállás, az adók és a kényszersorozás nemzeti ellenállást váltott ki, például Spanyolországban és Tirolban.
+- Sikereinek titka: gyors csapatmozgások, jól használt tüzérség, lelkes nemzeti hadsereg és kiváló helyzetfelismerés.
+= Napóleon bukása
+? Melyik hadjárat indította el a birodalom összeomlását?
+? Mi volt a száznapos uralom?
+- 1812-ben hatalmas sereggel megtámadta Oroszországot. Az oroszok visszavonultak, felperzselték a földet.
+- Emelt szint: Borogyino Moszkvától nyugatra fekvő falu. Az itteni véres csata után Napóleon bevonult Moszkvába, de a cár nem kért békét.
+- A visszavonulás közben a hideg, az éhség és a támadások elpusztították serege nagy részét.
+- Emelt szint: 1813-ban Lipcsénél, a „népek csatájában” az orosz, porosz, osztrák és svéd seregek legyőzték.
+- 1814-ben lemondatták, Elba szigetére száműzték. A trónra visszatértek a Bourbonok (XVIII. Lajos).
+- 1815-ben visszatért, de száz nap után Waterloo mellett, a mai Belgiumban az angol és a porosz sereg végleg legyőzte. Szent Ilona szigetén halt meg 1821-ben.
+= A bécsi kongresszus (1814–1815)
+? Milyen elvek szerint rendezték át Európát?
+? Ki milyen területet kapott?
+- Elvei: a törvényes dinasztiák visszaállítása (legitimitás) és a nagyhatalmak egyensúlya.
+- Meghatározó alakja Klemens Metternich osztrák külügyminiszter, későbbi kancellár volt. A vesztes Franciaországot Talleyrand képviselte ügyesen.
+- A Habsburgok Lombardiát és Velencét, a poroszok a Rajna mentén kaptak területet. Oroszország megtartotta Finnországot és Besszarábiát, és megszerezte a lengyel területek nagy részét.
+- Nagy-Britannia tengeri támaszpontokat szerzett, például Máltát és Ceylont.
+- Létrejött a közel negyven tagállamú, laza Német Szövetség osztrák elnökséggel. Itália és a német terület széttagolt maradt.
+- Franciaországot megerősített szomszédok vették körül: a Németalföldi Királyság és a Szárd Királyság.
+= A Szent Szövetség
+? Mi volt a Szent Szövetség célja?
+? Hol avatkoztak be fegyverrel?
+- A Szent Szövetséget 1815-ben I. Sándor cár javaslatára az orosz, az osztrák és a porosz uralkodó kötötte meg.
+- Célja a forradalmak, a szabadságjogok és a nemzeti mozgalmak elfojtása volt. Szerintük az uralkodó hatalma Istentől ered.
+- Később több uralkodó, köztük a francia király is csatlakozott, Nagy-Britannia viszont kimaradt.
+- 1820-tól elv lett a fegyveres beavatkozás: 1821-ben osztrák csapatok Itáliában, 1823-ban franciák Spanyolországban verték le a forradalmat.
+- Emelt szint: I. Ferenc osztrák császár és magyar király uralma alatt Metternich cenzúrával, titkosrendőrséggel és besúgókkal tartotta fenn a rendet.
+- Emelt szint: I. Miklós orosz cár (1825–1855) trónra lépésekor leverte a reformokat követelő tisztek, a dekabristák felkelését.
+S Bonaparte Napóleon katonai sikereinek köszönhetően 1799-ben átvette a hatalmat, 1804-ben császár lett. Meghódította Európa nagy részét, és törvénykönyvével terjesztette a polgári jogrendet. Nagy-Britanniát nem tudta legyőzni, az 1812-es oroszországi hadjárat pedig elindította bukását, amely Lipcse után Waterloonál, 1815-ben vált véglegessé. A bécsi kongresszus a régi dinasztiákat és a hatalmi egyensúlyt állította helyre. A Szent Szövetség a forradalmak közös elfojtására jött létre.
+
+# 1100
+= A liberalizmus
+? Mit vár a liberalizmus az államtól?
+? Miért ragaszkodtak a korai liberálisok a cenzushoz?
+- A liberalizmus (szabadelvűség) a felvilágosodásból nőtt ki a 18–19. század fordulóján. Középpontjában az egyén szabadsága áll.
+- A szabadság egyetlen korlátja mások szabadsága. Fő jogok: élet, tulajdon, szólás, vallás, gyülekezés.
+- Célja a polgári állam: törvény előtti egyenlőség, alkotmány, hatalommegosztás, népképviselet.
+- Gazdasági elve a szabad verseny. Adam Smith szerint a piacot a kereslet és a kínálat szabályozza, az állam ne avatkozzon be.
+- Emelt szint: John Stuart Mill az egyéni és a véleményszabadság védelmezője volt, és kiállt a nők választójoga mellett.
+- A jakobinus terror emléke miatt a korai liberálisok csak a vagyonos, művelt polgároknak adtak volna szavazati jogot.
+= A konzervativizmus
+? Miért utasította el Burke a forradalmat?
+? Mi a különbség a konzervatív és az ókonzervatív álláspont között?
+- A konzervativizmus a hagyományokat, a vallást, a tekintélyt és a fennálló rend értékeit védi.
+- A francia forradalomra adott válaszként született meg. Szerinte a rendet a nemzedékek tapasztalata alakította ki.
+- Emelt szint: Edmund Burke brit politikus úgy vélte, hogy a hirtelen, gyökeres változás erőszakhoz és terrorhoz vezet.
+- A forradalom helyett a lassú, megfontolt reformot támogatja. A reform a viszonyok békés, törvényes átalakítása.
+- Az ókonzervatívok, például Metternich, szinte minden változást elleneztek.
+- A bal- és jobboldal elnevezés a francia forradalom nemzetgyűlésének ülésrendjéből ered. A 19. században a változást sürgetőket baloldalnak, a konzervatívokat jobboldalnak nevezték.
+= A nacionalizmus
+? Mi alkotja a nemzetet a nacionalizmus szerint?
+? Miben különbözik ez a rendi nemzetfelfogástól?
+- A nacionalizmus a nemzet összetartozását és önállóságát tartja a legfontosabbnak. A francia forradalom és a napóleoni háborúk terjesztették el.
+- Nemzet: közös nyelv, származás, történelem, kultúra és összetartozás-tudat kapcsolja össze.
+- Korábban a rendi felfogás csak a kiváltságosokat tekintette a nemzet részének, most viszont a társadalom minden rétege beletartozott.
+- Célja a nemzetállam: olyan ország, amelyet főleg egy nemzet lakik, és amely önállóan dönt ügyeiről.
+- A nemzeti mozgalmak ápolták a nyelvet, az irodalmat és a múltat, de néha hamis történelmi képet festettek.
+= Nemzeti mozgalmak Európában
+? Hol egyesítést, hol elszakadást akartak a nemzeti mozgalmak?
+- A széttagolt olasz és német területeken az egyesítés volt a cél.
+- Mazzini az Ifjú Itália szervezetben egységes, köztársasági Olaszországért küzdött. A fegyveres harc híres alakja Garibaldi lett.
+- Német földön tanárok és diákok főleg alkotmányos úton akarták az egységet.
+- Emelt szint: szeparatizmus, vagyis elszakadási törekvés főleg a soknemzetiségű (Habsburg, Oszmán, Orosz) birodalmakban jelentkezett.
+- A nacionalizmus kezdetben összekapcsolódott a liberalizmussal, a magyar reformkorban is.
+= A szocializmus kialakulása
+? Milyen problémára kereste a választ a szocializmus?
+? Miben áll szemben a liberalizmussal?
+- Az ipari forradalom a vagyontalan bérmunkásoknak (proletároknak) nyomort és kiszolgáltatottságot hozott.
+- A szocializmus a magántulajdon korlátozásával vagy közös tulajdonnal akar egyenlőbb társadalmat.
+- A liberálisokkal szemben állami beavatkozást sürget: munkásvédő törvényeket, segélyt, nyugdíjat, egészségügyi ellátást.
+- Az utópista szocialisták, például Robert Owen, mintaközösségeket hoztak létre, de ezek nem terjedtek el.
+= Marx tanítása
+? Mi az osztályharc Marx szerint?
+? Hogyan jutna el a társadalom a kommunizmusig?
+- Karl Marx német gondolkodó és Friedrich Engels a kizsákmányolást tartotta a társadalom fő bajának. Marx főműve A tőke.
+- Emelt szint: a Kommunista kiáltvány (1848) az ő közös programirata, amely a világ munkásait összefogásra szólította fel.
+- Szerintük a történelem mozgatója az osztályharc: saját korukban a burzsoázia (tőkések) és a proletariátus küzdelme.
+- A munkásoknak forradalommal kell megszerezniük a hatalmat, majd átmenetileg proletárdiktatúra következik.
+- Végcéljuk a kommunizmus: osztályok és magántulajdon nélküli társadalom, ahol mindenki szükségletei szerint részesül a javakból.
+S A 19. század politikai gondolkodását a francia forradalom és az ipari forradalom formálta. A liberalizmus az egyén szabadságát, az alkotmányt és a szabad versenyt, a konzervativizmus a hagyományt és a lassú reformot helyezte előtérbe. A nacionalizmus nemzetállamot akart, ezért egyesítő és elszakadó mozgalmakat egyaránt elindított. A szocializmus a munkásság nyomorára keresett megoldást. Marx szerint az osztályharc forradalomhoz, proletárdiktatúrához, végül kommunizmushoz vezet.
+
+# 1101
+= Az alkotmány
+? Mit szabályoz az alkotmány?
+? Melyek a legkorábbi polgári alkotmányok?
+- Az alkotmány az állam alaptörvénye, amellyel más jogszabály nem lehet ellentétes.
+- Tartalmazza az alapvető emberi és állampolgári jogokat, valamint azok biztosítékait.
+- Meghatározza a legfőbb állami szervek létrejöttét, feladatát és hatalmuk korlátait.
+- Korai írott példái az Amerikai Egyesült Államok 1787-es és Franciaország 1791-es alkotmánya.
+- Nagy-Britanniának nincs egységes írott alkotmánya: régi törvények és szokások együtt töltik be ezt a szerepet.
+= A hatalmi ágak megosztása
+? Melyik hatalmi ágat ki gyakorolja?
+? Miért kell megosztani a hatalmat?
+- Három ág: törvényhozó (országgyűlés), végrehajtó (kormány) és igazságszolgáltató (bíróságok) hatalom.
+- Célja a zsarnokság megelőzése: egyetlen ember vagy testület se szerezzen túl nagy hatalmat.
+- Az elvet Montesquieu dolgozta ki. A szervek ellenőrzik egymást, vezetőiket általában korlátozott időre választják.
+- Az amerikai alkotmány ezt „fékek és ellensúlyok” rendszerével valósítja meg.
+= Államformák és a kormány
+? Mi a különbség az alkotmányos monarchia és a köztársaság között?
+? Mit jelent a felelős kormány?
+- Alkotmányos monarchia: az uralkodó hatalmát törvény és parlament korlátozza. Angliában az 1689-es Jognyilatkozat alapozta meg.
+- Angliában a király a választáson győztes párt vezetőjét bízta meg kormányalakítással, ő lett a miniszterelnök. A tisztség az 1720-as évektől alakult ki.
+- Felelős kormány: a parlamentnek tartozik számadással, és távoznia kell, ha elveszti annak bizalmát.
+- Köztársaság: az államfőt, az elnököt meghatározott időre választják. Az Egyesült Államokban ő a végrehajtó hatalom feje is.
+- A Német Császárságban a kancellár a császárnak, nem pedig a parlamentnek volt felelős.
+= A képviseleti rendszer és a parlament
+? Miért van szükség képviselőkre?
+? Miben tér el az egy- és a kétkamarás parlament?
+- Nagy létszámú társadalomban a polgárok választott képviselők útján vesznek részt a törvényhozásban.
+- A parlament (országgyűlés) a népfelség megtestesítője. Törvényeket hoz, és ellenőrzi a kormányt.
+- Képviselőit meghatározott időre, általában 3–6 évre választják.
+- Egykamarás parlament: csak választott képviselők háza van, ilyen a mai magyar Országgyűlés.
+- Kétkamarás parlament: az alsóház mellett felsőház is működik, más elv szerint választott vagy kijelölt tagokkal. Ilyen a brit parlament és az amerikai Kongresszus.
+= A választójog
+? Mi a cenzus, és kiket zárt ki?
+? Hogyan bővült a választójog?
+- A választójog törvényben rögzített feltételekhez kötött jog. A rendi korban csak a kiváltságosoknak volt képviselete.
+- Cenzus: a szavazás feltétele, például vagyon, jövedelem, adó vagy műveltség. A 19. században a lakosság nagy részét kizárta.
+- Általános választójog: vagyoni és műveltségi feltétel nélküli szavazati jog. Eleinte csak a férfiakra vonatkozott, a 19. század második felétől terjedt.
+- A nyílt szavazást, amely befolyásolható volt, fokozatosan titkos szavazás váltotta fel.
+- A nők a legtöbb országban az első világháború után kaptak választójogot. A brit szüfrazsettek 1903-tól küzdöttek érte.
+- Ma a fő feltétel az állampolgárság és a nagykorúság.
+= A polgári állam és az emancipáció
+? Mi különbözteti meg a polgári államot a renditől?
+? Kikre terjedt ki az emancipáció?
+- A polgári állam alapja a jogegyenlőség, az alkotmányosság és a hatalommegosztás, nem pedig a születési kiváltság.
+- Létrejöttének feltétele a kiváltságok eltörlése és a jobbágyok felszabadítása volt.
+- Emancipáció: egy hátrányos helyzetű csoport egyenjogúsítása, például a zsidóké, a katolikus íreké (1829) vagy a nőké.
+- Az állam új feladatokat vállalt: kötelező elemi oktatás, közegészségügy, közlekedés, szociális ellátás.
+- Nőttek a kötelezettségek is: adófizetés, tankötelezettség, általános hadkötelezettség.
+S A polgári állam alapja az alkotmány, amely rögzíti a polgárok jogait és az állami szervek működését. A törvényhozó, a végrehajtó és az igazságszolgáltató hatalom megosztása a zsarnokságot akadályozza meg. A nép választott képviselői útján, a parlamentben gyakorolja a hatalmat, a felelős kormány ennek számol el. A 19. században a választójogot még cenzus korlátozta, de fokozatosan általánossá vált. Az emancipáció egyre több csoportnak adott egyenlő jogokat.
+
+# 1150
+= Az ipari forradalom fogalma és feltételei
+? Miért Nagy-Britanniában kezdődött az ipari forradalom?
+- Az ipari forradalom a gépi, gyári termelés gyors elterjedése. Átalakította a gazdaságot, a társadalmat és a mindennapokat.
+- Első szakasza kb. 1770–1780-tól a 19. század közepéig tartott. Nagy-Britanniából terjedt át Nyugat-Európára és az Egyesült Államokra.
+- A brit előnyök: stabil politika, gazdag szén- és vasérckészlet, csatornahálózat, gyarmati piacok és nyersanyagok.
+- A beruházásokhoz tőke és bankhitel kellett. Az Angol Bankot 1694-ben alapították.
+- A szabadalom 14 évre kizárólagos jogot adott a feltalálónak, ami ösztönözte az újítást.
+- Kapitalizmus: olyan gazdasági rendszer, amelyben tőkés vállalkozók haszon reményében fektetik be vagyonukat.
+= A mezőgazdaság átalakulása
+? Hogyan segítette a mezőgazdaság az ipart?
+? Miért jobb a vetésforgó a nyomásos gazdálkodásnál?
+- Emelt szint: a vetésforgó váltogatja a gabonát, a takarmány- és a kapásnövényeket, így nem kell ugart hagyni.
+- A takarmány lehetővé tette az istállózó állattartást, ebből több hús, tej és trágya lett.
+- Elterjedt a burgonya és a kukorica, nemesítették az állatfajtákat, megjelentek az első gépek.
+- A birtokosok bekerítették földjeiket, és sok kisbérlőt elküldtek, a nagyüzemben kevesebb munkás is elég volt.
+- A feleslegessé vált emberek a városokba mentek, és a gyárak olcsó munkaerejét adták.
+= A könnyűipar és a gőzgép
+? Miért a textiliparban indult a gépesítés?
+? Mi volt Watt gőzgépének újdonsága?
+- A textiliparban nagy volt a kereslet és kicsi a tőkeigény, ezért itt volt érdemes először gépesíteni.
+- Hargreaves az 1760-as években fonógépet, Cartwright 1785-ben gépi szövőszéket készített.
+- A gőzgépet kezdetben a bányavíz kiszivattyúzására használták (Savery, Newcomen).
+- James Watt 1769-ben szabadalmaztatta tökéletesített gőzgépét, amely jóval kevesebb szenet fogyasztott.
+- Később a dugattyú mozgását forgómozgássá alakította, így a gép szerszámgépeket is hajthatott.
+- A gőzgép miatt a gyár már nem kötődött folyóvízhez. 1785-ben megindult az első gőzüzemű fonoda.
+- A manufaktúrát a gyár váltotta fel. A tömegtermelés több és olcsóbb árut adott.
+= A nehézipar
+? Hogyan függött össze a könnyűipar és a nehézipar fejlődése?
+? Miért volt fontos a koksz?
+- A gépek iránti igény fellendítette a bányászatot, a kohászatot és a gépgyártást: a nehézipar lett a vezető ágazat.
+- A vasolvasztáshoz használt faszén miatt kiirtották az erdőket, Anglia vashiánnyal küzdött.
+- A Darby család a 18. században megoldotta a vasgyártást kőszénből készült koksszal.
+- A hengerelt vasból gőzgépek, sínek, mozdonyok és hajók készültek.
+- Megjelentek a gépeket készítő gépek: fúró-, gyalu- és marógép, eszterga.
+= A közlekedés és a hírközlés
+? Ki építette az első sikeres gőzhajót és gőzmozdonyt?
+? Milyen hatása volt a vasútnak?
+- Kezdetben csatornákon szállították a nehéz árut, és kőzúzalékos makadámutakat építettek.
+- Robert Fulton gőzhajója 1807-ben az Egyesült Államokban indult el. 1819-ben gőzgéppel is felszerelt hajó szelte át az Atlanti-óceánt.
+- George Stephenson 1814-ben építette első gőzmozdonyát. 1825-ben megnyílt a Stockton–Darlington vasútvonal.
+- A vasút lerövidítette az utazást, olcsóbbá tette a szállítást, és új piacokat kapcsolt be.
+- A vasútépítés még több vasat, szenet és gépet igényelt, vagyis a növekedés önmagát erősítette.
+- A hírközlést Samuel Morse vezetékes távírója gyorsította fel.
+= A népesség és a városok
+? Miért nőtt a népesség?
+? Mi az urbanizáció?
+- A népesség gyorsan nőtt, mert javult az élelmezés, és ritkultak az éhínségek, járványok.
+- Edward Jenner 1798-ban közzétett védőoltása visszaszorította a himlőt, a század egyik legsúlyosabb járványát.
+- Urbanizáció: a városok és a városi lakosság gyors növekedése, főleg a faluról beköltözők miatt.
+- Ipari nagyváros lett Manchester, a pamutipar központja, valamint Birmingham. Liverpool nagy kikötővé nőtt.
+S Az első ipari forradalom a 18. század második felében Nagy-Britanniában indult. A mezőgazdaság megújulása élelmet és munkaerőt adott az iparnak. A gépesítés a textiliparban kezdődött, majd James Watt gőzgépe lehetővé tette a gyári tömegtermelést. Ez fellendítette a szénbányászatot, a vaskohászatot és a gépgyártást. Fulton gőzhajója és Stephenson mozdonya a közlekedést forradalmasította, közben gyorsan nőtt a népesség és a városok lakossága.
+
+# 1151
+= Hatás a környezetre
+? Hogyan károsította az ipar a természetet?
+? Miért nem védték a környezetet?
+- A vállalkozók a minél nagyobb hasznot keresték, a környezeti károkkal nem törődtek.
+- Törvény sem kötelezte őket a károk megelőzésére vagy helyreállítására.
+- A széntüzelésű gőzgépek füstje a levegőt, a gyári hulladék a vizet és a talajt szennyezte.
+- A bányászat egész tájakat alakított át, a faszén és a tűzifa iránti igény miatt az erdők is fogytak.
+= A társadalom átalakulása
+? Kik voltak a proletárok?
+? Hogyan változott a földből élők aránya?
+- Az iparban új társadalmi réteg jött létre: a gyári bérmunkásság. A proletárnak nem volt vagyona, csak a munkabéréből élt.
+- A gyárosok, kereskedők és bankárok a vagyonos tőkés polgársághoz tartoztak.
+- Angliában a mezőgazdaságból élők aránya a 18. század közepi kb. 60%-ról száz év alatt nagyjából 22%-ra csökkent.
+- A polgári középosztály sajátos életmódot, öltözködést és viselkedési szabályokat alakított ki.
+= A munkások helyzete
+? Milyen volt a munkakörülmény a korai gyárakban?
+? Miért voltak kiszolgáltatottak a munkások?
+- Napi 14–16 órát dolgoztak alacsony bérért, veszélyes körülmények között, szigorú büntetések mellett.
+- Általános volt a női és a gyermekmunka, mert nekik kevesebbet fizettek. A bányákban is dolgoztak gyerekek.
+- Nem volt betegség, baleset vagy öregség esetére járó ellátás, sem fizetett szabadság.
+- A gépek és a válságok miatt tömeges lett a munkanélküliség: sokan akartak dolgozni, de nem kaptak állást.
+- A munkások a vagyoni cenzus miatt nem szavazhattak, így a parlamentben senki nem képviselte őket.
+= Élet az iparvárosokban
+? Hogyan különült el a gazdagok és a szegények lakóhelye?
+- Manchester és a többi iparváros gyorsabban nőtt, mint ahogy lakást és csatornát tudtak építeni.
+- A munkások zsúfolt bérkaszárnyákban, tömegszállásokon laktak, a füstölgő gyárak közelében.
+- Szegregáció: társadalmi csoportok elkülönülése vagy elkülönítése, itt a gazdag és a munkásnegyedek szétválása.
+- Az előkelő negyedekben már csatornáztak és köveztek, a külvárosokban járványok pusztítottak.
+- Az ipari forradalom előnyt is adott: olcsóbb lett a ruha, több az élelem, idővel nőtt az átlagos élettartam.
+= Géprombolás és chartizmus
+? Miért volt eredménytelen a géprombolás?
+? Mit követeltek a chartisták?
+- Az 1810-es években angol munkások gépeket törtek össze és gyárakat gyújtottak fel, mert a gépeket okolták a munkahelyek elvesztéséért.
+- A kormány katonasággal lépett fel, több résztvevőt kivégeztek vagy Ausztráliába száműztek.
+- A chartista mozgalom az 1830-as évek végétől aláírásgyűjtéssel (petíciókkal) követelt általános férfi választójogot.
+- Azt is kérték, hogy a képviselők fizetést kapjanak, mert így szegény ember is vállalhatta volna a megbízatást.
+- A parlament elutasította a kérvényeket, de munkásvédő törvényekkel igyekezett csökkenteni a feszültséget.
+= A szakszervezetek és a munkásvédelem
+? Mi a szakszervezet, és mi a legfőbb eszköze?
+? Milyen eredményeket értek el a munkások?
+- A szakszervezet a munkások érdekvédelmi szervezete. Sokuk önsegélyező egyletből nőtt ki.
+- Tárgyalással és sztrájkkal (közös munkabeszüntetéssel) harcolt a magasabb bérért és a rövidebb munkaidőért.
+- Nagy-Britanniában 1824-ben engedélyezték a működésüket, a sztrájkokat azonban még sokáig erőszakkal törték le.
+- Évtizedek alatt törvények korlátozták a gyermekmunkát és a munkaidőt, később elismerték a sztrájkjogot is.
+- A megoldatlan munkáskérdésből nőttek ki a szocialista eszmék és a munkáspártok.
+S Az ipari forradalom növelte a termelést, de súlyos ellentéteket is teremtett. A gyárak szennyezték a környezetet, a városokban zsúfolt munkásnegyedek alakultak ki. A bérmunkások hosszú munkaidőben, rossz körülmények között dolgoztak, és a munkanélküliség, a betegség ellen semmi nem védte őket. A géprombolás nem hozott eredményt. A szakszervezetek, a sztrájkok és a politikai mozgalmak viszont fokozatosan kikényszerítették az első munkásvédő törvényeket.
+
+# 1200
+= A tizenhárom gyarmat és Anglia
+? Miért romlott meg az anyaország és a gyarmatok viszonya?
+? Mit fejezett ki a „nincs adózás képviselet nélkül” elv?
+- A 18. század közepére Észak-Amerika keleti partján 13 angol gyarmat alakult ki, lakói főleg európai telepesek.
+- Északon farmok, ipar és kereskedelem, délen rabszolgákkal művelt ültetvények voltak (dohány, rizs, gyapot).
+- London a hétéves háború (1756–1763) költségei miatt új adókat vetett ki a gyarmatokra.
+- A gyarmatosok tiltakoztak, mert nem volt képviselőjük a londoni parlamentben.
+- 1773-ban a bostoni teadélután résztvevői tengerbe szórták a Kelet-indiai Társaság teáját. 1774-ben Philadelphiában összeült az első Kontinentális Kongresszus.
+= A függetlenségi háború
+? Milyen elvekre épült a Függetlenségi nyilatkozat?
+? Mi hozott fordulatot a háborúban?
+- A harcok 1775-ben kezdődtek. A gyarmati sereg főparancsnoka George Washington lett.
+- 1776. július 4-én a kongresszus elfogadta a Thomas Jefferson által megírt Függetlenségi nyilatkozatot.
+- A szöveg az emberek egyenlőségére, elidegeníthetetlen jogaira és a népfelségre hivatkozott, de a rabszolgaságot nem érintette.
+- Az 1777-es saratogai győzelem után Franciaország, majd Spanyolország is belépett a háborúba a britek ellen.
+- 1781-ben Yorktownnál a brit sereg megadta magát. Az 1783-as párizsi béke elismerte az Amerikai Egyesült Államok függetlenségét.
+= Az 1787-es alkotmány
+? Hogyan érvényesül a hatalommegosztás az USA-ban?
+? Kik nem szavazhattak?
+- Az ország szövetségi köztársaság: a tagállamoknak saját kormányuk és törvényhozásuk van, a közös ügyeket a szövetség intézi.
+- Törvényhozó hatalom: a Kongresszus. A Képviselőházban a helyek száma a lakossághoz igazodik, a Szenátusba minden állam két tagot küld.
+- Végrehajtó hatalom: az elektorok útján, négy évre választott elnök, aki államfő és kormányfő is. Az első George Washington volt (1789–1797).
+- Igazságszolgáltatás: a Legfelsőbb Bíróság, tagjait az elnök jelöli, a Szenátus erősíti meg, megbízatásuk élethosszig tart.
+- A választójog nem volt általános: kizárták a rabszolgákat, az indiánokat, a nőket és sok vagyontalan fehér férfit.
+= Terjeszkedés, Észak és Dél ellentéte
+? Hogyan nőtt meg az ország területe?
+? Miért ütközött Észak és Dél érdeke?
+- Louisianát Napóleontól, Floridát a spanyoloktól vették meg. Kaliforniát és Új-Mexikót Mexikótól háborúban szerezték.
+- A nyugatra vonuló telepesek kiszorították földjeikről az indián őslakosokat.
+- A déli ültetvényesek rabszolgákkal termelt gyapotot adtak el külföldre, ezért szabad kereskedelmet és alacsony vámot akartak.
+- Északon farmok és gyárak működtek szabad munkásokkal. Iparukat magas védővámokkal kívánták óvni.
+- Emelt szint: a Demokrata Párt a tagállami önállóságot hangsúlyozta, a század közepén a déli ültetvényesekre támaszkodott.
+- Emelt szint: a Republikánus Párt 1854-ben alakult, a rabszolgaság terjedése ellen és a védővámok mellett lépett fel.
+= A polgárháború (1861–1865)
+? Mi váltotta ki a polgárháborút?
+? Miért győzött Észak?
+- Abraham Lincoln republikánus politikus 1860-as megválasztása után végül 11 déli állam lépett ki, és megalakította a Konföderációt.
+- Az 1861–1865 között zajló polgárháborúban az északi Unió az ország egységéért harcolt. Több mint 600 ezren haltak meg.
+- Északnak nagyobb volt a népessége, fejlettebb az ipara és a vasúthálózata.
+- Az 1862-es telepítési törvény jelképes összegért földet adott a nyugati telepeseknek, ami növelte az Unió támogatottságát.
+- Emelt szint: 1863-ban Lincoln kiáltványa felszabadította a lázadó déli államok rabszolgáit, közülük sokan beálltak az északi seregbe.
+- 1865-ben alkotmánykiegészítés törölte el a rabszolgaságot az egész országban. Lincolnt a győzelem után meggyilkolták.
+= A szegregáció
+? Mi maradt megoldatlan a háború után?
+- A felszabadított feketék jogilag egyenlők lettek, de Délen nem kaptak földet, és akadályozták a szavazásukat.
+- Szegregáció: az „elkülönített, de egyenlő” elv alapján külön iskolát és vasúti kocsit jelöltek ki nekik.
+- Az elkülönítést csak a 20. század második felében, a polgárjogi mozgalom hatására számolták fel.
+= Az USA nagyhatalommá válása
+? Mi tette az USA-t vezető gazdasági hatalommá?
+? Hogyan terjeszkedett a tengeren túl?
+- Az egységes belső piac, a gazdag nyersanyagkincs, a vasút és a bevándorlók munkaereje gyors iparosodást hozott.
+- A 19. század végére az Egyesült Államok lett a világ első ipari hatalma.
+- 1898-ban legyőzte Spanyolországot: megszerezte a Fülöp-szigeteket és Puerto Ricót, Kuba pedig amerikai befolyás alá került.
+- Kínában a nyitott kapuk elvét hirdette, vagyis egyenlő kereskedelmi lehetőséget minden nagyhatalomnak.
+- Közép-Amerikában tőkével és fegyveres fenyegetéssel érvényesítette befolyását. 1914-ben megnyílt az amerikai ellenőrzésű Panama-csatorna.
+S A 13 észak-amerikai gyarmat 1776-ban kiáltotta ki függetlenségét, amelyet Anglia 1783-ban ismert el. Az 1787-es alkotmány szövetségi köztársaságot hozott létre a hatalmi ágak megosztásával. Az ipari Észak és a rabszolgatartó Dél ellentéte polgárháborúhoz vezetett, amelyben Lincoln vezetésével az Unió győzött, és eltörölték a rabszolgaságot. A feketéket Délen továbbra is elkülönítették. Az egységes ország a század végére a világ vezető ipari hatalmává vált.
+
+# 1201
+= A német egység előzményei
+? Miért volt széttagolt a német terület?
+? Mi sürgette, és mi gátolta az egységet?
+- A Német-római Császárság laza államhalmaz volt, 1806-ban, Napóleon nyomására megszűnt.
+- 1815-től a Német Szövetség kb. 40 államot fogott össze osztrák elnökséggel.
+- 1834-ben porosz vezetéssel vámunió (Zollverein) jött létre, amely közös piacot teremtett.
+- A nacionalizmus egy államot kívánt minden németnek, a fejedelmek viszont féltették önállóságukat.
+- 1848-ban a frankfurti parlament megpróbálta alulról létrehozni az egységet, de kudarcot vallott.
+= Nagynémet vagy kisnémet egység?
+? Miben tért el a két elképzelés?
+? Miért volt erősebb Poroszország?
+- Nagynémet megoldás: egység Ausztriával, a Habsburg-ház vezetésével.
+- Kisnémet megoldás: egység Ausztria nélkül, a porosz Hohenzollern-ház vezetésével.
+- Poroszország gyorsan iparosodott, vasutakat épített, és korszerűsítette hadseregét (általános hadkötelezettség, hátultöltős puska).
+- Ausztria lassabban fejlődött, eladósodott, és 1859-ben Itáliában vereséget szenvedett.
+= Bismarck és az egyesítő háborúk
+? Milyen eszközökkel teremtett egységet Bismarck?
+? Melyik háborúnak mi lett az eredménye?
+- Otto von Bismarck 1862-től porosz miniszterelnök volt. Úgy vélte, a nagy kérdéseket „vassal és vérrel”, nem beszédekkel döntik el.
+- Ügyes diplomáciával elérte, hogy ellenfelei ne fogjanak össze. 1864-ben Ausztriával közösen legyőzte Dániát.
+- Emelt szint: 1866-ban a königgrätzi csatában a poroszok megverték az osztrákokat, Ausztria kiszorult a német ügyekből.
+- A győzelem után porosz vezetéssel megalakult az Északnémet Szövetség.
+- 1870-ben a franciák vereséget szenvedtek Sedannál, III. Napóleon császár fogságba esett, uralma megbukott.
+- 1871 januárjában Versailles-ban kikiáltották a Német Császárságot, I. Vilmos porosz király lett a császár.
+= A francia–német ellentét és az olasz egység
+? Miért készültek visszavágásra a franciák?
+? Hogyan egyesült Olaszország?
+- Emelt szint: Elzász-Lotaringia vasércben gazdag, vegyes lakosságú terület, amelyet 1871-ben Németország elvett Franciaországtól.
+- A franciáknak nagy hadisarcot is fizetniük kellett, ezért visszavágásra (revansra) törekedtek.
+- Az olasz egységet a Szárd Királyság (Piemont) és miniszterelnöke, Cavour szervezte, 1859-ben francia segítséggel verte meg az osztrákokat.
+- Garibaldi önkéntesei 1860-ban elfoglalták Dél-Itáliát, 1861-ben megalakult az Olasz Királyság. Velence 1866-ban, Róma 1870-ben csatlakozott.
+= A Német Császárság belső élete
+? Kinek volt felelős a kancellár?
+? Miért vezettek be társadalombiztosítást?
+- Németország szövetségi állam maradt porosz túlsúllyal. A kancellárt a császár nevezte ki, neki volt felelős, nem a parlamentnek.
+- A birodalmi gyűlést általános férfi választójoggal választották, de hatásköre korlátozott volt.
+- Emelt szint: a kultúrharc az 1870-es években Bismarck küzdelme volt a katolikus egyház befolyása ellen. Bevezették a polgári házasságot és az állami anyakönyvezést.
+- Elsőként itt lett kötelező társadalombiztosítás: betegség (1883), baleset (1884), öregség és rokkantság (1889) esetére.
+- Célja a munkások helyzetének javítása és a radikális mozgalmak gyengítése volt.
+= Gazdasági fellendülés és szövetségek
+? Miért nőtt gyorsan a német gazdaság?
+? Mi volt Bismarck külpolitikai célja?
+- Az egységes piac, a szén- és vasérckincs, a tudomány és a bankok Európa vezető ipari hatalmává tették Németországot.
+- Különösen erős volt a nehézipar, a vegyipar, a gépgyártás és az elektromos ipar.
+- Bismarck Franciaország elszigetelésére törekedett, a gyarmatszerzést nem tartotta fontosnak.
+- 1879-ben szövetséget kötött az Osztrák–Magyar Monarchiával.
+- Emelt szint: 1882-ben Olaszország csatlakozásával létrejött a hármas szövetség, amely háború esetén kölcsönös segítséget ígért.
+= Gyarmati verseny és világpolitika
+? Mit jelent az imperializmus?
+? Hogyan változott a német politika II. Vilmos alatt?
+- Imperializmus: birodalomépítés, a nagyhatalmak versenye gyarmatokért, nyersanyagokért, piacokért és befolyásért.
+- A legnagyobb gyarmattartó Nagy-Britannia és Franciaország volt, Németországnak kevés és szegényebb terület jutott.
+- Emelt szint: a Szuezi-csatorna (1869) a Földközi- és a Vörös-tengert köti össze, az Indiába vezető brit útvonal kulcsa lett.
+- Emelt szint: Fashoda a Nílus mentén fekszik, 1898-ban itt majdnem háborúba keveredtek a britek és a franciák, végül a franciák visszavonultak.
+- II. Vilmos (1888–1918) 1890-ben menesztette Bismarckot. Gyarmatokat és erős flottát akart, ezzel szembekerült a britekkel.
+- Válaszul közeledtek egymáshoz ellenfelei: francia–orosz (1893), brit–francia (1904) és brit–orosz (1907) egyezményből alakult ki az antant.
+S A német egységet a vámunió és a nacionalizmus készítette elő, de Bismarck porosz miniszterelnök háborúkkal valósította meg. Königgrätznél Ausztriát, Sedannál Franciaországot győzték le a poroszok, majd 1871-ben Versailles-ban kikiáltották a Német Császárságot. Az egységes Németország gyorsan Európa vezető ipari hatalma lett, és elsőként vezetett be kötelező társadalombiztosítást. Bismarck szövetségekkel védte az elért eredményeket, II. Vilmos viszont világpolitikai szerepre tört, ami növelte a nagyhatalmi feszültséget.
+
+# 1202
+= A keleti kérdés
+? Mi volt a keleti kérdés lényege?
+? Miért voltak fontosak a tengerszorosok?
+- Emelt szint: a Balkán délkelet-európai félsziget, amely a 14–15. századtól az Oszmán (Török) Birodalom uralma alatt állt.
+- Az Oszmán Birodalom a 17. század végétől hanyatlott, a 19. században „Európa beteg embereként” emlegették.
+- Keleti kérdés: mi legyen a gyengülő birodalom európai területeinek és a tengerszorosoknak a sorsa.
+- A Boszporusz és a Dardanellák a Fekete- és a Földközi-tengert kapcsolja össze, kereskedelmi és katonai kulcspont.
+- A nyugati hatalmak fenn akarták tartani Törökországot, hogy Oroszország ne jusson ki a Földközi-tengerre.
+= A nagyhatalmak érdekei
+? Mivel indokolta az orosz beavatkozást a pánszlávizmus?
+? Miért terjeszkedett a Balkánon a Monarchia?
+- Emelt szint: a pánszlávizmus a szláv népek összetartozását hirdette, és Oroszország balkáni terjeszkedését szolgálta.
+- Oroszország a szláv és az ortodox keresztény népek védelmezőjeként lépett fel.
+- Az Osztrák–Magyar Monarchia számára a Balkán maradt az egyetlen terület, ahol növelhette befolyását.
+- A két birodalom érdekellentéte miatt a helyi viszályok nagyhatalmi válsággá nőhettek.
+= A krími háború és az első független államok
+? Ki győzött a krími háborúban?
+? Mely népek szereztek önállóságot?
+- A krími háborúban (1853–1856) Nagy-Britannia, Franciaország és a Szárd Királyság a törökök oldalán legyőzte Oroszországot.
+- Ausztria nem harcolt, de az oroszok ellen foglalt állást, ezzel felbomlott a Szent Szövetség együttműködése.
+- A 19. században a balkáni népeknél is megerősödött a nacionalizmus, mindegyik önálló nemzetállamot akart.
+- Görögország függetlenségét 1830-ban ismerték el a nagyhatalmak. Szerbia és a két román fejedelemség önkormányzatot kapott.
+- Havasalföld és Moldva Románia néven egyesült (1862).
+= Az 1877–78-as háború és a berlini kongresszus
+? Miért hívták össze a berlini kongresszust?
+? Milyen döntéseket hoztak?
+- 1875-ben Bosznia-Hercegovinában, 1876-ban Bulgáriában tört ki törökellenes felkelés, amelyet véresen megtoroltak.
+- Oroszország 1877-ben megtámadta a törököket, serege Isztambul közeléig jutott.
+- A nagyhatalmak nem engedtek túlzott orosz befolyást.
+- Emelt szint: 1878-ban a berlini kongresszus elismerte Szerbia, Románia és Montenegró függetlenségét, Bulgária pedig önkormányzatot kapott.
+- Az Osztrák–Magyar Monarchia megszállhatta (okkupálta) Bosznia-Hercegovinát.
+= Bosznia annexiója
+? Miért romlott meg a szerb–osztrák viszony?
+- Boszniában sok szerb élt, ezért Szerbia is igényt tartott a tartományra.
+- 1903-ban meggyilkolták a Monarchiával jó viszonyt ápoló szerb királyt, az új dinasztia orosz támogatást keresett.
+- 1908-ban a Monarchia bekebelezte (annektálta) Bosznia-Hercegovinát.
+- Az annexió Szerbiát és Oroszországot is szembefordította a Monarchiával. Bulgária ugyanekkor kiáltotta ki teljes függetlenségét.
+= Az ellentétek okai a Balkánon
+? Milyen okai voltak a területi vitáknak?
+? Hogyan kapcsolódott össze a vallás és a nemzetiség?
+- Etnikai ok: a népek keverten éltek, ugyanazt a területet több nemzet is magának követelte.
+- Történelmi ok: a bolgárok és a szerbek középkori nagy államaikra hivatkoztak, pedig ott már más népek is éltek.
+- Vallási ok: muszlim, ortodox és katolikus lakosság élt egymás mellett, a vallás gyakran nemzeti hovatartozást is jelentett.
+- A helyi ellentéteket a nagyhatalmak versengése tovább mélyítette.
+= A balkáni háborúk (1912–1913)
+? Ki ki ellen harcolt a két háborúban?
+? Miért nevezték a Balkánt lőporos hordónak?
+- Az első háborúban Szerbia, Bulgária, Görögország és Montenegró elvette a törökök szinte minden európai területét.
+- A győztesek összevesztek Macedónián. A második háborúban Bulgáriát legyőzték volt szövetségesei, Románia és a törökök.
+- 1912-ben Albánia kikiáltotta függetlenségét.
+- Szerbia megnövekedett területtel, orosz támogatással került szembe a Monarchiával, a vesztes Bulgária pedig a központi hatalmakhoz közeledett.
+- A térséget „Európa lőporos hordójának” hívták. 1914-ben innen indult az első világháború.
+S A Balkán a hanyatló Oszmán Birodalom része volt, területéért a helyi népek és a nagyhatalmak is versengtek: ez a keleti kérdés. A nacionalizmus hatására sorra alakultak a független államok, 1878-ban a berlini kongresszus döntött a határokról. Bosznia megszállása, majd 1908-as bekebelezése miatt a Monarchia szembekerült Szerbiával és Oroszországgal. A népek és vallások keveredése, valamint a történelmi igények két balkáni háborúhoz vezettek. A térség válsága robbantotta ki az első világháborút.
+
+# 1250
+= A második ipari forradalom fogalma
+? Miben különbözik a második ipari forradalom az elsőtől?
+- A 19. század második felétől, főleg 1870 után bontakozott ki, és a 20. századba is átnyúlt.
+- A tudomány eredményeit gyorsan alkalmazták az iparban: fizikát, kémiát, energiatant.
+- Új energiahordozó lett az elektromosság és a kőolaj a szén mellett.
+- Új vezető ágazatok: acélipar, gépgyártás, elektromos ipar, vegyipar, olajipar, autógyártás.
+- A változás nem éles határ: az első hullám folytatása nagyobb mennyiségben és jobb minőségben.
+= Acél, vegyipar, kőolaj
+? Miért volt fontos az olcsó acél?
+- A Bessemer- és a Siemens–Martin-eljárással nagy mennyiségben lehetett olcsó acélt gyártani.
+- Acélból készültek a sínek, hajók, gépek, fegyverek, a chicagói felhőkarcolók váza. Az Eiffel-torony (1889) még kovácsoltvasból épült.
+- A vegyipar műtrágyát, festéket, gyógyszert, gumit, majd műanyagot állított elő.
+- A kőolaj finomításából előbb világítóolaj, később főleg üzemanyag lett.
+= Az elektromosság
+? Mely találmányok tették használhatóvá az áramot?
+? Kik a legfontosabb magyar feltalálók?
+- A dinamó áramot fejleszt. Működési elvét Jedlik Ányos ismerte fel, gyakorlati változatát Siemens készítette el (1866–67).
+- Thomas Edison 1879-ben tartós, szénszálas izzólámpát mutatott be, 1882-ben pedig villamos erőművet indított New Yorkban.
+- Zipernowsky Károly, Déri Miksa és Bláthy Ottó transzformátora (1885) tette gazdaságossá az áram távolsági szállítását.
+- Emelt szint: Kandó Kálmán a vasút villamosításának úttörője volt, villanymozdonyai először Olaszországban jártak.
+= Közlekedés és hírközlés
+? Hogyan vált tömegcikké az autó?
+? Ki találta fel a telefont?
+- Otto négyütemű motorja (1876) után Benz és Daimler az 1880-as években benzinmotoros járművet épített.
+- Bánki Donát és Csonka János porlasztója javította a benzinmotor működését.
+- Zeppelin léghajója 1900-ban, a Wright fivérek motoros repülőgépe 1903-ban emelkedett fel.
+- A telefont Alexander Graham Bell szabadalmaztatta 1876-ban, a drót nélküli távírót Marconi fejlesztette ki.
+- Emelt szint: Puskás Tivadar a telefonközpont egyik úttörője, 1893-ban Budapesten indította el a telefonhírmondót.
+= Futószalag és tömegtermelés
+? Miért lett olcsóbb az autó?
+- A tömegtermelés nagy mennyiségű, egyforma árut jelent, részekre bontott munkával és gépekkel.
+- Henry Ford 1913-tól futószalagon gyártatta autóit, ezért egy kocsi összeszerelési ideje és ára is nagyot csökkent.
+- Emelt szint: a T-modell 1908-ban jelent meg, milliós sorozatban készült, és szélesebb rétegek is megvehették.
+= Nagyvállalatok és monopóliumok
+? Miért nőtt meg az üzemek mérete?
+? Mi a különbség a kartell és a tröszt között?
+- A nagyüzem egy termékre jutó költsége kisebb, de a beruházáshoz hatalmas tőke kellett.
+- A tőkét bankok és részvénytársaságok gyűjtötték össze. A részvényes a cég résztulajdonosa, és részesedik a nyereségből.
+- Emelt szint: a kartell önálló cégek megállapodása az árakról, a termelésről vagy a piac felosztásáról.
+- A tröszt egy irányítás alá vont, önállóságukat elvesztő cégek egyesülése.
+- Monopólium: egyetlen vállalat vagy csoport uralja a piacot, és diktálja az árakat. Mivel korlátozza a versenyt, az Egyesült Államok 1890-ben törvényt hozott ellene.
+= Új gazdasági nagyhatalmak
+? Hogyan változott meg a hatalmak sorrendje?
+? Hogyan zárkózott fel Japán?
+- Az Egyesült Államok és Németország ipara megelőzte Nagy-Britanniát és Franciaországot. A pénzügyek központja még London maradt.
+- New York a bevándorlás fő kapuja, kikötő és pénzügyi központ volt, a világ egyik legnagyobb városává nőtt.
+- Japán 1868-ban a Meidzsi-restaurációval kezdett gyors modernizációba: vasút, ipar, sorozott hadsereg, népoktatás.
+- Megszüntették a szamurájok kiváltságait. 1905-ben Japán már Oroszországot is legyőzte.
+- Az egyenlőtlen fejlődés miatt az új hatalmak a világ újrafelosztását akarták, ami háborús veszélyt jelentett.
+S A második ipari forradalom a 19. század második felétől a tudományra, az acélra, az elektromosságra és a kőolajra épült. Edison, Otto, Bell, a Wright fivérek és több magyar feltaláló átalakította az energiatermelést, a közlekedést és a hírközlést. Henry Ford futószalagja a tömegtermelés jelképe lett. Óriásvállalatok, kartellek és monopóliumok jöttek létre. Az élre az Egyesült Államok és Németország tört, Ázsiában Japán emelkedett fel, ami kiélezte a nagyhatalmak versenyét.
+
+# 1251
+= Népesség és orvostudomány
+? Miért nőtt tovább a népesség, ha kevesebb gyerek született?
+? Kik járultak hozzá a betegségek legyőzéséhez?
+- A 19. században népességrobbanás zajlott: néhány évtized alatt másfél-kétszeresére nőtt sok európai ország lélekszáma.
+- A század végén Nyugaton már csökkent a születések száma, de a halálozás is, ezért nőtt az élettartam.
+- Semmelweis Ignác 1847-ben felismerte, hogy a klóros kézmosás megelőzi a gyermekágyi lázat.
+- Louis Pasteur a kórokozók szerepét bizonyította, és oltást készített a veszettség ellen. Robert Koch azonosította a tüdővész (tbc) kórokozóját.
+- A tiszta ivóvíz, a csatorna és a fertőtlenítés visszaszorította a kolerát.
+= Kivándorlás
+? Honnan és miért indultak Amerikába?
+- A század végén Dél-, Közép- és Kelet-Európából milliók vándoroltak az Egyesült Államokba.
+- Fő ok a túlnépesedés, a földhiány és a szegénység volt, emellett Oroszországban a zsidóellenes erőszak (pogromok).
+- A legtöbb bevándorló New York kikötőjében lépett amerikai földre. Egy részük pénzt gyűjtött és hazatért.
+= A modern nagyváros
+? Mi változott a városok képében?
+? Hogyan töltötték szabadidejüket a városlakók?
+- Folytatódott az urbanizáció: több főváros lakossága meghaladta az egymilliót.
+- Kiépült a közvilágítás, a vízvezeték, a csatorna, a szemétszállítás, és megjelent a villamos, a földalatti.
+- Emelt szint: a historizmus a régi stílusokat (gótika, reneszánsz, barokk) élesztette újra középületeken, színházakon.
+- Emelt szint: a szecesszió a századforduló díszes, hullámzó vonalú, növényi motívumokat kedvelő stílusa volt, például Gaudí épületein.
+- Kialakult a tömegkultúra: mozi, kávéház, olcsó újság, turizmus. Terjedt a sport, 1896-ban Athénban rendezték az első újkori olimpiát.
+= Társadalom: centrum és periféria
+? Miben tért el Nyugat- és Kelet-Európa társadalma?
+? Hogyan változott a nők helyzete?
+- A centrumban (Nyugat-Európa, USA) nőtt az életszínvonal, és széles középosztály alakult ki: hivatalnokok, kisvállalkozók, szakmunkások.
+- A periférián, például Oroszországban, a régi rendi társadalom és az új ipari társadalom gondjai egyszerre jelentkeztek.
+- Itt gyenge volt a középosztály, sok a szegényparaszt és munkás, nagyobb volt a forradalom veszélye.
+- A nők irodákban, boltokban, telefonközpontokban is munkát kaptak, és megnyílt előttük a közép- és a felsőoktatás.
+- A nőmozgalmak egyenlő bért és választójogot követeltek.
+- A környezetszennyezés nőtt: a gyárak füstje és szennyvize ellen alig védekeztek.
+= Munkásmozgalom: szociáldemokrácia és anarchizmus
+? Milyen úton akarták javítani a munkások helyzetét a szociáldemokraták?
+- Szociáldemokrácia: forradalom helyett reformokkal, választójoggal és parlamenti munkával akarja csökkenteni az egyenlőtlenséget.
+- Programja: ingyenes oktatás, egészségügyi és szociális ellátás, a gazdagok nagyobb adója.
+- Emelt szint: az Internacionálé a munkásszervezetek nemzetközi szövetsége. Az első 1864-ben Londonban, a második 1889-ben Párizsban alakult.
+- Emelt szint: az anarchizmus minden államhatalmat elutasít, és önkéntes közösségekre épülő társadalmat akar. Egyes hívei merényleteket követtek el.
+= Keresztényszocializmus
+? Mit javasolt az egyház a munkáskérdés megoldására?
+- A keresztényszocializmus a vallás erkölcsi tanításából indul ki: az állam és a vagyonosok segítsék a rászorulókat.
+- Az osztályharc helyett a munkás és a munkaadó együttműködését hirdette, ezzel a szocialista eszmék terjedését is fékezni akarta.
+- Emelt szint: XIII. Leó pápa a Rerum Novarum enciklikában (1891) védte a magántulajdont, de igazságos bért és munkásvédelmet követelt.
+= Antiszemitizmus és cionizmus
+? Mire hivatkozott az új antiszemitizmus?
+? Mi a cionizmus célja?
+- A zsidóság a 19. században sok országban egyenjogú lett, és főleg a nagyvárosokban megindult a beolvadása (asszimiláció).
+- A modern antiszemitizmus nem a vallást, hanem a származást támadta, és bűnbakként a zsidókat okolta a kapitalizmus bajaiért.
+- Franciaországban a Dreyfus-ügy (1894-től) megosztotta a társadalmat: hamis kémváddal ítéltek el egy zsidó származású tisztet. 1906-ban tisztázták.
+- A cionizmus zsidó nemzeti mozgalom, célja önálló zsidó állam létrehozása volt Palesztinában.
+- Emelt szint: a pesti születésű Herzl Tivadar A zsidó állam című művében fejtette ki programját, 1897-ben Bázelben megszervezte az első cionista kongresszust.
+S A technika és az orvostudomány fejlődése nyomán nőtt az élettartam és a népesség, Kelet-Európából pedig milliók vándoroltak Amerikába. A nagyvárosokban megjelent a közvilágítás, a csatornázás, a tömegközlekedés és a tömegkultúra. A centrumban széles középosztály jött létre, a periférián megmaradtak a régi ellentétek. A társadalmi gondokra a szociáldemokrácia reformokkal, a keresztényszocializmus együttműködéssel, az anarchizmus az állam elutasításával válaszolt. A nemzeti eszme és az antiszemitizmus hatására megszületett a cionizmus.
