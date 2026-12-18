@@ -1,6 +1,9 @@
 import json,re,sys,glob
 ICON={'politika':'🏛️','gazdasag':'💰','tarsadalom':'👥','konfliktus':'⚔️','kultura':'📜','allam':'👑','termeszet':'🌍'}
-def sents(t): return [x.strip() for x in re.split(r'(?<=[.!?])\s+(?=[A-ZÁÉÍÓÖŐÚÜŰ0-9„])',t) if x.strip()]
+# a római szám („III. András”) és a „kb.” pontja nem mondatvég
+def sents(t):
+    t=re.sub(r'(^|[\s(„])([IVXLC]+|kb)\.\s+',lambda m:f'{m[1]}{m[2]}.\x01',t)
+    return [x.strip().replace('\x01',' ') for x in re.split(r'(?<=[.!?])\s+(?=[A-ZÁÉÍÓÖŐÚÜŰ0-9„])',t) if x.strip()]
 def parse(path):
     T=dict(sections=[],dates=[],concepts=[],people=[],places=[],periods=[],tips=[],qs=[])
     cur=None; mode=None
