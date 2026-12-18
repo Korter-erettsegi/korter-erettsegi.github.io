@@ -1,10 +1,10 @@
 """Kézzel írt Cornell-jegyzetek (tools/cornell/*.txt) → public/data/cornell/<tananyag>/<lecke>.json + index.json
 Forma:  @ tananyag-azonosító   # lecke sorszáma   = kulcsszó   ? kérdés   - jegyzetpont   S összefoglalás
-Futtatás a repó gyökeréből: python3 tools/cornell/build.py"""
+Futtatás a repó gyökeréből: python3 tools/cornell/build.py  (fájlnévvel: csak ellenőriz, nem ír)"""
 import glob, json, os, sys
 OUT = 'public/data/cornell'
 notes, bad = {}, []
-for f in sorted(glob.glob('tools/cornell/*.txt')):
+for f in sorted(sys.argv[1:] or glob.glob('tools/cornell/*.txt')):
     mid = cur = None
     for n, line in enumerate(open(f, encoding='utf-8'), 1):
         s = line.strip()
@@ -27,6 +27,8 @@ for key, c in notes.items():
     for r in c['rows']:
         if not r['q'] or len(r['notes']) < 3: bad.append(f'{key}: hiányos sor: {r["cue"]}')
 if bad: sys.exit('\n'.join(bad))
+if len(sys.argv) > 1:  # csak ellenőrzés: a megadott fájl(ok) formája rendben
+    print('Forma rendben:', ', '.join(f"{k.split(':')[1]} ({len(c['rows'])} sor, {sum(len(r['notes']) for r in c['rows'])} pont)" for k, c in notes.items())); sys.exit()
 for key, c in notes.items():
     mid, idx = key.split(':')
     os.makedirs(f'{OUT}/{mid}', exist_ok=True)
