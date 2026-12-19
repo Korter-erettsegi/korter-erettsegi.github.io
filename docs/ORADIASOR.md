@@ -12,4 +12,8 @@ Hely: Tanári felület → Diasor készítése → „Leckéből, képekkel és 
 
 **Képadat újragyártása:** `tools/diakepek` (OCR → `extract.py` → `javit.py` kézi javítások → `mkdata.py`). A szkriptek útvonalai a készítéskori munkakönyvtárra mutatnak.
 
-**Ismert korlát:** a tankönyvi képek a 1100 képpont széles oldalakból valók, nagyon nagy kivetítésen lágyabbak. A gépi felolvasásból maradhat elírás. Földrajzhoz és 5–8. osztályhoz a tankönyvi képek még nincsenek kivágva.
+**Ismert korlát:** a tankönyvi képek a 1100 képpont széles oldalakból valók, nagyon nagy kivetítésen lágyabbak. A gépi felolvasásból maradhat elírás. Az 5–8. osztályos történelemhez még nincs kész jegyzet és képkivágás.
+
+**Földrajz:** 524 tankönyvi ábra a `fold` kulcs alatt (`focr.sh` → `fextract.py` → `fmk.py`); az aláírás és a feladat szövege a könyv saját szövegéből való, nem gépi felolvasásból.
+
+**Kérdések, ok–következmény:** ha a leckéhez nincs feldolgozott fejezet, a `potKviz` az érettségi lexikonból, az `okPar` a kész jegyzet mondataiból állítja össze őket, MI nélkül.

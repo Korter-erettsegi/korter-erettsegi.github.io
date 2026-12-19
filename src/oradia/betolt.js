@@ -7,7 +7,7 @@ import { loadLexika } from '../data.js';
 import { loadLexImages, loadLexImageReviews, LEX_IMG } from '../lexImages.js';
 import { requirements, filterChapter } from '../kovetelmeny.js';
 import { kindOf } from '../sourceKinds.js';
-import { szures } from './valogat.js';
+import { szures, okPar, potKviz } from './valogat.js';
 
 const mem = {};
 const json = (p) => { if (!mem[p]) mem[p] = fetch(new URL(p, document.baseURI)).then((r) => { if (!r.ok) throw new Error(p); return r.json(); }).catch(() => { delete mem[p]; return null; }); return mem[p]; };
@@ -34,15 +34,20 @@ export async function leckeAnyag({ mat, lecke, level = 'emelt' }) {
   // a lecke részei: elsősorban a kézzel írt jegyzet, különben a feldolgozott fejezet vázlata
   const reszek = cornell?.rows?.length ? cornell.rows.map((r) => ({ cue: r.cue, q: r.q || [], notes: r.notes || [] }))
     : (raw?.outline || []).map((o) => ({ cue: o.h, q: [], notes: o.points || [] }));
-  if (!reszek.length) throw new Error('Ehhez a leckéhez még nincs kidolgozott jegyzet. Nyisd meg egyszer a leckét a Tanulás oldalon, utána a diasor is elkészül.');
+  if (!reszek.length) throw new Error('Ehhez a leckéhez még nincs kész jegyzet a KorTérben, ezért diasor sem készíthető belőle.');
   const base = { causes: [], dates: [], people: [], places: [], concepts: [], quiz: [], ...(raw || {}), outline: reszek.map((r) => ({ h: r.cue, points: r.notes })) };
   const szoveg = reszek.map((r) => `${r.cue} ${r.notes.join(' ')}`).join(' ');
   const ch = lex?.length ? szures(filterChapter(base, requirements(lex, { from: meta.from, to: meta.to, level, subject: mat.subject })), raw, szoveg, lex.filter((x) => x.s === mat.subject)) : base;
+  // minden kész jegyzetű leckéhez legyen kérdés és ok–következmény is, MI-feldolgozás nélkül
+  if (!ch.quiz?.length) ch.quiz = potKviz(ch, (lex || []).filter((x) => x.s === mat.subject && (level === 'emelt' || x.l === 'kozep')));
+  if (!ch.causes?.length) ch.causes = okPar(reszek);
   // tankönyvi képek a lecke oldalairól, a tankönyv aláírásával és kérdésével
   const kepek = [];
   (meta.tk || []).forEach((l) => { for (let p = l.p0; p <= l.p1; p += 1) (K?.tk?.[l.b]?.[p] || []).forEach(([x, y, w, h, f, c, q], i) => kepek.push({ id: `tk-${l.b}-${p}-${i}`, url: abs(`tortk/${l.b}/${p}.webp`), crop: [x, y, w, h], w, h, cim: c, kerdes: q || '', fajta: f === 1 ? 'abra' : 'kep', szines: f === 2, hol: `Történelem ${l.b}. tankönyv (OH), ${p}. o.` })); });
+  const ktv = String(mat.title).match(/Földrajz (\d+)\./)?.[1];
+  (meta.imgs || []).forEach((p) => (K?.fold?.[p] || []).forEach(([x, y, w, h, f, c, q], i) => kepek.push({ id: `${p}-${i}`, url: abs(p), crop: [x, y, w, h], w, h, cim: c, kerdes: q || '', fajta: f === 1 ? 'abra' : 'kep', szines: f === 2, hol: `Földrajz ${ktv || ''}. tankönyv (OH), ${meta.p0 + (Number(p.match(/-(\d+)\.webp$/)?.[1]) || 1) - 1}. o.` })));
   const terkepek = (meta.maps || []).map((m) => {
-    const a = K?.atlasz?.[`${m.src}#${m.ref}`]; if (!a) return m.rot || !m.src ? null : { id: `at-${m.src}-${m.ref}`, url: abs(m.src), w: 3, h: 4, cim: m.title, fajta: 'terkep', hol: `Atlasz (OH), ${m.ref}`, kerdes: '' };
+    const a = K?.atlasz?.[`${m.src}#${m.ref}`]; if (!a) return m.src ? { id: `at-${m.src}-${m.ref}`, url: abs(m.src), rot: m.rot || 0, meretlen: true, cim: m.title, fajta: 'terkep', hol: `${mat.subject === 'foldrajz' ? 'Földrajzi' : 'Történelmi'} atlasz (OH), ${m.ref}`, kerdes: '' } : null;
     const [x, y, w, h, rot, t] = a; return { id: `at-${m.src}-${m.ref}`, url: abs(m.src), crop: [x, y, w, h], rot, w: rot ? h : w, h: rot ? w : h, cim: t || m.title, fajta: 'terkep', hol: `Történelmi atlasz (OH), ${m.ref}. térkép`, kerdes: '' };
   }).filter(Boolean);
   // kézzel válogatott források
@@ -53,10 +58,10 @@ export async function leckeAnyag({ mat, lecke, level = 'emelt' }) {
     forrasok = ids.map((i) => by.get(i)).filter(Boolean).map((s) => ({ id: s.id, cim: forr.cim?.[s.id] || s.title, body: s.body, kind: kindOf(s), kep: s.images?.[0] ? { id: `src-${s.id}`, url: publicUrl(s.images[0].path), cim: forr.cim?.[s.id] || s.title, kerdes: '', fajta: 'kep', hol: 'Forrásgyűjtemény' } : null, kulcs: kulcs?.[s.id] || null }));
   }
   // lexikon-illusztrációk (a tanár által hibásnak jelöltek nélkül)
-  const L = (lex || []).filter((x) => x.s === mat.subject && (x.c === 'személy' || x.c === 'fogalom')).map((x) => {
-    const i = lexKep.get(x.id)?.i; return { id: x.id, t: x.t, c: x.c, x: x.x, kep: i && rev.get(x.id)?.status !== 'javitando' ? { id: `lex-${x.id}`, url: abs(`${LEX_IMG}${i}.webp`), w: 410, h: 306, cim: x.t, fajta: 'illusztracio', hol: 'KorTér Képes lexikon (mai illusztráció)' } : null };
+  const L = (lex || []).filter((x) => x.s === mat.subject && ['személy', 'fogalom', 'topográfia'].includes(x.c)).map((x) => {
+    const i = lexKep.get(x.id)?.i; return { id: x.id, t: x.t, c: x.c, x: x.x, kep: i && rev.get(x.id)?.status !== 'javitando' ? { id: `lex-${x.id}`, url: abs(`${LEX_IMG}${i}.webp`), w: 410, h: 306, cim: x.t, fajta: 'illusztracio', terkepes: x.c === 'topográfia', hol: 'KorTér Képes lexikon (mai illusztráció)' } : null };
   });
-  return { mat, meta, key, level, cim: String(meta.title || meta.label || 'Lecke'), osszegzes: cornell?.summary || '', reszek, ch, kepek, terkepek, forrasok, lex: L, feldolgozott: !!raw };
+  return { mat, meta, key, level, cim: String(meta.title || meta.label || 'Lecke'), osszegzes: cornell?.summary || '', reszek, ch, kepek, terkepek, forrasok, lex: L };
 }
 
 // kép betöltése és kivágása; a visszaadott adat a diára és a PowerPoint-fájlba is kerül

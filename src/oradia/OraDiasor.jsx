@@ -1,6 +1,6 @@
 // Tanári óradiasor-készítő: egy konkrét leckéhez a tananyagból, a tankönyvi képekből, az atlaszból és a válogatott forrásokból.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useSubject } from '../subject.jsx';
+import { useSubject, SubjectTabs } from '../subject.jsx';
 import { toast } from '../hero.jsx';
 import { leckeLista, leckeAnyag, kepAdat, kepVagva, kepUrit } from './betolt.js';
 import { diak, pptxKeszit, STILUS } from './deck.js';
@@ -34,7 +34,7 @@ export function Dia({ d }) {
   );
 }
 
-const ALAP = { level: 'emelt', nyito: true, ido: true, terkep: 2, kepelemzes: 2, szoveg: 2, ok: true, szemely: true, fogalom: true, terkep2: true, kviz: 5 };
+const ALAP = { level: 'emelt', nyito: true, ido: true, terkep: 2, kepelemzes: 2, szoveg: 2, ok: true, szemely: true, fogalom: true, hely: true, terkep2: true, kviz: 5 };
 export default function OraDiasor() {
   const [subject] = useSubject();
   const [lista, setLista] = useState(null); const [mat, setMat] = useState(''); const [key, setKey] = useState('');
@@ -54,6 +54,7 @@ export default function OraDiasor() {
         const a = await leckeAnyag({ mat: M, lecke: l, level: opt.level });
         // a feltöltött forrásképek valódi mérete kell a tördeléshez
         await Promise.all(a.forrasok.filter((f) => f.kep).map(async (f) => { const d = await kepAdat(f.kep); if (d) { f.kep.w = d.w; f.kep.h = d.h; } else f.kep = null; }));
+        a.terkepek = (await Promise.all(a.terkepek.map(async (k) => { if (!k.meretlen) return k; const d = await kepAdat(k); return d ? { ...k, w: d.w, h: d.h } : null; }))).filter(Boolean);
         if (n === ker.current) setA(a);
       } catch (e) { if (n === ker.current) setHiba(e.message); } finally { if (n === ker.current) setTolt(false); }
     })();
@@ -81,6 +82,7 @@ export default function OraDiasor() {
   return (
     <>
       <section className="panel">
+        <SubjectTabs />
         <div className="row gap wrap center-v">
           <select className="input" aria-label="Tananyag" value={mat} onChange={(e) => { setMat(e.target.value); setKey(''); }}>
             <option value="">{lista ? '1. Válassz tananyagot…' : 'Betöltés…'}</option>{(lista || []).map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}
@@ -91,10 +93,9 @@ export default function OraDiasor() {
         {tolt && <div className="notice mt"><span className="spinner" /> A lecke képeit, térképeit és forrásait gyűjtöm össze…</div>}
         {hiba && <p className="error mt">{hiba}</p>}
         {A && <>
-          <p className="od-mi mt"><b>Ehhez a leckéhez van:</b> {A.reszek.length} leckerész · {A.kepek.length} tankönyvi kép · {A.terkepek.length} atlasztérkép · {A.forrasok.length} válogatott forrás · {A.ch.dates.length} évszám · {A.ch.people.length} személy · {A.ch.concepts.length} fogalom</p>
-          {!A.feldolgozott && <p className="small muted">Ezt a leckét a Mentor még nem dolgozta fel, ezért nincs feleletválasztós kérdés és ok–következmény dia. <a href={`#/tanulas/${A.mat.id}/${Math.floor((A.key - 1000) / 50)}?al=${(A.key - 1000) % 50}`}>Nyisd meg egyszer a leckét</a>, és utána ezek is bekerülnek.</p>}
+          <p className="od-mi mt"><b>Ehhez a leckéhez van:</b> {A.reszek.length} leckerész · {A.kepek.length} tankönyvi kép · {A.terkepek.length} atlasztérkép · {A.forrasok.length} válogatott forrás{subject === 'foldrajz' ? ` · ${A.ch.places.length} földrajzi név` : ` · ${A.ch.dates.length} évszám · ${A.ch.people.length} személy`} · {A.ch.concepts.length} fogalom</p>
           <div className="row gap wrap center-v">{db('terkep', 'Térkép', [0, 1, 2])}{db('kepelemzes', 'Képelemzés', [0, 1, 2, 3, 4])}{db('szoveg', 'Szöveges forrás', [0, 1, 2, 3, 4, 6])}{db('kviz', 'Ellenőrző kérdés', [0, 3, 5, 8])}</div>
-          <div className="row gap wrap mt-s center-v">{chk('nyito', 'nyitókérdés')}{chk('ido', 'idővonal')}{chk('ok', 'ok–következmény')}{chk('szemely', 'személyek')}{chk('fogalom', 'fogalmak')}{chk('terkep2', 'gondolattérkép')}</div>
+          <div className="row gap wrap mt-s center-v">{chk('nyito', 'nyitókérdés')}{chk('ido', 'idővonal')}{chk('ok', 'ok–következmény')}{chk('szemely', 'személyek')}{chk('fogalom', 'fogalmak')}{subject === 'foldrajz' && chk('hely', 'földrajzi nevek')}{chk('terkep2', 'gondolattérkép')}</div>
           <div className="row gap wrap mt-s center-v"><b>Stílus:</b>{Object.entries(STILUS).map(([k, t]) => <button key={k} type="button" className={`sl-theme${stilus === k ? ' on' : ''}`} onClick={() => setStilus(k)} style={{ background: `#${t.papir}`, color: `#${t.tinta}`, borderColor: `#${t.arany}` }}><i style={{ background: `#${t.sotet}` }} /> {t.nev}</button>)}</div>
         </>}
       </section>
