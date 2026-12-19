@@ -97,6 +97,8 @@ const HpFix = lazy(() => import('./pages/Hosproba.jsx').then((m) => ({ default: 
 const HpMemorial = lazy(() => import('./pages/Hosproba.jsx').then((m) => ({ default: m.HosprobaMemorial })));
 const HpCert = lazy(() => import('./pages/Hosproba.jsx').then((m) => ({ default: m.HosprobaCertificate })));
 const HpTeacher = lazy(() => import('./pages/Hosproba.jsx').then((m) => ({ default: m.HosprobaTeacher })));
+const Folyamatok = lazy(() => import('./pages/Folyamatok.jsx'));
+const Fogalmak = lazy(() => import('./pages/Fogalmak.jsx'));
 const ScoreCalc = lazy(() => import('./pages/ScoreCalc.jsx'));
 const ArenaGame = lazy(() => import('./pages/Arena.jsx').then((m) => ({ default: m.ArenaGame })));
 
@@ -454,6 +456,9 @@ function AppRoutes() {
       <Route path="/nyomozo/:id" element={<Nyomozo />} />
       <Route path="/feltaras" element={<Feltaras />} />
       <Route path="/feltaras/:id" element={<Feltaras />} />
+      <Route path="/folyamatok" element={<Folyamatok />} />
+      <Route path="/fogalomfejto" element={<Fogalmak />} />
+      <Route path="/fogalomfejto/:id" element={<Fogalmak />} />
       <Route path="/csarnokok" element={<HallsHome />} />
       <Route path="/csarnokok/ag/:branch" element={<HallsBranch />} />
       <Route path="/csarnokok/terem/:roomId" element={<HallsRoom />} />

@@ -1,6 +1,6 @@
 // Tanulás: a lektorált tananyagok fejezetei idővonalon (egyetemes és magyar sáv), és fejezetenkénti feldolgozás a Mentorral
 import FgyPractice from '../FgyPractice.jsx';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { LessonSources } from '../ValogatottForrasok.jsx';
 import TopicSources from '../TopicSources.jsx';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
@@ -420,7 +420,8 @@ function TimeBands({ chapters, done }) {
 // ---------- Egy fejezet feldolgozása ----------
 const secsText = (secs) => secs.map((x) => `${x.h ? `## ${x.h}\n` : ''}${x.paras.map((p) => (p.bullet ? `- ${p.t}` : p.t)).join('\n')}`).join('\n\n').slice(0, 45000);
 
-const TABS = [['teljes', '📖 Teljes tananyag'], ['tankonyv', '📗 Tankönyv'], ['vazlat', '📋 Vázlat'], ['terkep', '🧠 Gondolattérkép'], ['lepesek', '🪜 Lépésről lépésre'], ['fogalmak', '💡 Fogalmak'], ['evszamok', '📅 Évszámok'], ['szemelyek', '👤 Személyek és helyek'], ['ok', '🔗 Ok és okozat'], ['cornell', '📓 Cornell-jegyzet'], ['forrasok', '📜 Források'], ['kerdezz', '🦉 Kérdezz'], ['video', '🎬 Videók']];
+const TABS = [['teljes', '📖 Teljes tananyag'], ['tankonyv', '📗 Tankönyv'], ['vazlat', '📋 Vázlat'], ['terkep', '🧠 Gondolattérkép'], ['lepesek', '🪜 Lépésről lépésre'], ['fogalmak', '💡 Fogalmak'], ['evszamok', '📅 Évszámok'], ['szemelyek', '👤 Személyek és helyek'], ['ok', '🔗 Ok és okozat'], ['cornell', '📓 Cornell-jegyzet'], ['forrasok', '📜 Források'], ['kerdezz', '🦉 Kérdezz'], ['video', '🎬 Videók'], ['dontes', '🏛️ Döntések, fogalmak']];
+const LeckeDontes = lazy(() => import('./LeckeDontes.jsx'));
 
 // „Ezt kell tudnod”: a fejezet legfontosabb pontjai egy pillantásra
 function KnowBox({ ch }) {
@@ -447,7 +448,7 @@ const STEPS = [
 ];
 const stepOf = (k) => STEPS.find((g) => g[3].includes(k))?.[0] || 'megertem';
 // egységes füles navigáció a leckén belül; a többi rész a „Továbbiak” alatt
-const LESSON_TABS = [['teljes', 'Tananyag'], ['vazlat', 'Vázlat'], ['cornell', 'Cornell-jegyzet'], ['terkep', 'Gondolattérkép'], ['fogalmak', 'Tanulókártyák'], ['lepesek', 'Gyakorlás']];
+const LESSON_TABS = [['teljes', 'Tananyag'], ['vazlat', 'Vázlat'], ['cornell', 'Cornell-jegyzet'], ['terkep', 'Gondolattérkép'], ['fogalmak', 'Tanulókártyák'], ['lepesek', 'Gyakorlás'], ['dontes', 'Döntések, fogalmak']];
 const EXTRA_TABS = [['tankonyv', 'Tankönyv oldalai'], ['evszamok', 'Évszámok'], ['szemelyek', 'Személyek és helyek'], ['ok', 'Ok és okozat'], ['forrasok', 'Források'], ['kerdezz', 'Kérdezz a Mentortól'], ['video', 'Videók']];
 
 export function StudyChapter() {
@@ -639,7 +640,7 @@ export function StudyChapter() {
         <>
           {ch && <KnowBox ch={ch} />}
           <div className="study-tabs kt-lessontabs" role="tablist" aria-label="A lecke részei">
-            {LESSON_TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
+            {LESSON_TABS.filter(([k]) => k !== 'dontes' || mat?.subject === 'tortenelem').map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
             <button type="button" role="tab" aria-selected={EXTRA_TABS.some(([k]) => k === tab)} aria-expanded={more || EXTRA_TABS.some(([k]) => k === tab)} className={EXTRA_TABS.some(([k]) => k === tab) ? 'active' : ''} onClick={() => setMore(!more)}>Továbbiak ▾</button>
           </div>
           {(more || EXTRA_TABS.some(([k]) => k === tab) || tab === 'lepesek') && (
@@ -653,7 +654,8 @@ export function StudyChapter() {
             </div>
           )}
           <FullscreenBox className="panel study-panel">
-            {!ch && tab !== 'teljes' && tab !== 'tankonyv' && !(tab === 'cornell' && ready) && !(tab === 'forrasok' && mat?.subject === 'tortenelem') && <div className="study-loading"><span className="spinner" /> A Mentor még dolgozik ezen a részen – addig olvasd a „Tananyag” fület!</div>}
+            {!ch && tab !== 'teljes' && tab !== 'dontes' && tab !== 'tankonyv' && !(tab === 'cornell' && ready) && !(tab === 'forrasok' && mat?.subject === 'tortenelem') && <div className="study-loading"><span className="spinner" /> A Mentor még dolgozik ezen a részen – addig olvasd a „Tananyag” fület!</div>}
+            {tab === 'dontes' && <Suspense fallback={<span className="spinner" />}><LeckeDontes mid={mid} idx={key} notes={ready} meta={meta} /></Suspense>}
             {tab === 'tankonyv' && <TkPages tk={sub0?.tk} />}
             {tab === 'teljes' && <FullText key={`${mid}-${i}-${al}`} tk={sub0?.tk} pageImgs={sub0?.imgs} pdfUrl={full.pdfLinks?.find((l) => !l.url.includes('#page='))?.url} secs={full.secs} from={full.from} images={full.images} body={full.body} loading={full.loading} error={full.error} />}
             {ch && tab === 'vazlat' && <Timeline periods={periodsOf(ch, meta)} />}

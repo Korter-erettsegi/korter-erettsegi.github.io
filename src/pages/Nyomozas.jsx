@@ -8,7 +8,9 @@ import { TaskView } from '../escape/Player.jsx';
 import { checkTask, ready } from '../escape/check.js';
 import { claimAward } from '../escape/save.js';
 import { CASES, SITES } from '../nyomozas/data.js';
-import { judge, cleanCase, cleanSite, layerTask, sortTask, load, store } from '../nyomozas/rules.js';
+import { DEEP_CASES } from '../nyomozas/deep.js';
+import NyomozoDeep from './NyomozoDeep.jsx';
+import { cleanDeepCase, judge, cleanCase, cleanSite, layerTask, sortTask, load, store } from '../nyomozas/rules.js';
 import './nyomozas.css';
 
 // állapot diákonként, automatikus mentéssel + egyszeri jutalom a befejezésért
@@ -26,7 +28,7 @@ export function List({ title, lead, items, base, prefix, clean, foot }) {
   return (
     <div className="container page ny">
       <h1>{title}</h1><p className="lead">{lead}</p>
-      <div className="ny-list">{items.map((x) => { const s = clean(load(who, prefix + x.id), x); const begun = s.done || s.read?.length || s.open?.length;
+      <div className="ny-list">{items.map((x) => { const s = clean(load(who, (typeof prefix === 'function' ? prefix(x) : prefix) + x.id), x); const begun = s.done || s.read?.length || s.open?.length;
         return <Link key={x.id} to={`${base}/${x.id}`} className="ny-item"><small>{x.era}</small><b>{x.title}</b><span>{x.claim || x.intro}</span><em>{s.done ? '✓ Megoldva, újranyitható' : begun ? 'Folytatás' : 'Kezdés'} →</em></Link>; })}</div>
       <p className="small muted">{foot || 'Oktatási célra összeállított anyag: a nyomok összefoglalók, a lelőhelyek kitaláltak.'}</p>
     </div>
@@ -36,8 +38,9 @@ export function List({ title, lead, items, base, prefix, clean, foot }) {
 // ---------- Nyomozó ----------
 export function Nyomozo() {
   const { id } = useParams();
+  const deep = DEEP_CASES.find((x) => x.id === id); if (deep) return <NyomozoDeep key={deep.id} c={deep} />;
   const c = CASES.find((x) => x.id === id);
-  if (!c) return <List title="🔎 Történelmi nyomozó" lead="Minden ügyben egy állítást vizsgálsz. Hat nyomból pontosan három támasztja alá közvetlenül: válaszd ki őket!" items={CASES} base="/nyomozo" prefix="nyomozo-" clean={cleanCase} />;
+  if (!c) return <List title="🔎 Történelmi nyomozó" lead="Valódi, máig vitatott ügyek. Te döntöd el, melyik forrást kéred ki, mennyit ér, melyik feltevést erősíti, és mennyire lehetsz biztos az ítéletben. A rövid ügyek bemelegítésre valók." foot="A források rövid összefoglalók. Az ítéletnél nem az számít, melyik történet izgalmasabb, hanem hogy mit bírnak el a bizonyítékok." items={[...DEEP_CASES.map((x) => ({ ...x, deep: true, era: `${x.era} · nagy ügy`, claim: x.q })), ...CASES.map((x) => ({ ...x, era: `${x.era} · rövid ügy` }))]} base="/nyomozo" prefix={(x) => (x.deep ? 'nagyugy-' : 'nyomozo-')} clean={(v, x) => (x.deep ? cleanDeepCase : cleanCase)(v, x)} />;
   return <Case key={c.id} c={c} />;
 }
 function Case({ c }) {
