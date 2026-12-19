@@ -30,7 +30,11 @@ export const tipusok = (targy) => Object.keys(KIND).filter((k) => targy !== 'fol
 const TK_KEY = 'kortar-vilag-targy';
 export const targyOf = (s) => { if (TARGY[s.targy]) return s.targy; try { const t = localStorage.getItem(TK_KEY); return TARGY[t] ? t : 'tortenelem'; } catch { return 'tortenelem'; } };
 export const setTargy = (t) => { try { localStorage.setItem(TK_KEY, t); } catch { /* nincs tárhely */ } };
-export const kerd = (tok, id, br, k, targy) => rpc('bv_ask', tok, { p_world: id, p_branch: br, p_kind: targy === 'foldrajz' ? `${k}:foldrajz` : `${k}:tortenelem` });
+export const kerd = (tok, id, br, k, targy) => rpc('bv_ask', tok, { p_world: id, p_branch: br, p_kind: `${k}:${targy}` }).catch((e) => {
+  if (e.message !== 'Ismeretlen feladat.') throw e;   // a szerver még a tárgyválasztás előtti változat
+  if (targy === 'foldrajz' || k === 'leiras') throw new Error('Ez a feladattípus még nincs bekapcsolva: a tanárnak frissítenie kell az adatbázist.');
+  return rpc('bv_ask', tok, { p_world: id, p_branch: br, p_kind: k });
+});
 export const STY = { gazdasag: 'gazdálkodó', keresk: 'kereskedő', vedelem: 'védekező', tartomany: 'tartományépítő' };
 // településfokozat a nyilvános adatokból: 1 falu, 2 mezőváros, 3 erődített város, 4 vár, 5 főváros
 export const TIER = ['', 'Falu', 'Mezőváros', 'Erődített város', 'Vár', 'Főváros'];

@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { toast } from '../hero.jsx';
 import { BR, FAZ, IMG, LVL, MUT, RES, STY, TEAM, art, colorOf, epul, fazis, fits, halad, ido, mente, ora, setUtem, lv, name, price, remember, rpc, teacherToken, tokenFor } from './api.js';
 import Tudas from './Tudas.jsx';
+import { nyitva, zarva } from './Vissza.jsx';
 import Terkep from './Terkep.jsx';
 import { Jaro, jarat, orjarat } from './Jaro.jsx';
 import { Esszek, Gyorsit, Nevek } from './Kiegeszitok.jsx';
@@ -22,6 +23,7 @@ export default function Jatek() {
     try { const s = await rpc('bv_state', tok, { p_world: id, p_full: !!all || !full.current.map }); take(s, n); } catch (e) { if (!dead.current) setErr(e); }
   }, [id, tok, take]);
   useEffect(() => { dead.current = false; load(true); return () => { dead.current = true; }; }, [load]);
+  const futo = st?.me && ['running', 'paused', 'lobby'].includes(st.state) ? st.me.town : ''; useEffect(() => { if (futo) nyitva(id, futo); else if (st?.state === 'ended' || err?.message?.startsWith('Nincs ilyen')) zarva(id); }, [id, futo, st?.state, err]);
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
   // frissítés a kör végén, közben ritkán; háttérben lévő lapon nem kérdez
   const left = st?.next_in != null ? Math.max(0, st.next_in - (now - at.current) / 1000) : 0;
