@@ -10,7 +10,18 @@ create table lexikon(id text primary key,s text,c text,l text,tk text,t text,e t
 create function _decay(a avatars) returns avatars language sql as $$ select a $$;
 create function _hero_grant(a avatars,p_units int,p_source text,p_category text,p_ref text,p_note text,p_flat int default null) returns json language plpgsql as $$ begin insert into hero_ledger(member_id,source,ref,units) values(a.member_id,p_source,p_ref,p_units); return '{}'; end $$;
 create function _member_by_token(p_token uuid) returns class_members language plpgsql stable as $$ declare m class_members; begin select * into m from class_members where token=p_token; if not found then raise exception 'Lépj be újra.'; end if; return m; end $$;
-create function _lex_wrong(p_id text,p_fld text,p_n int,p_prompt text default '') returns text[] language sql stable as $$ with it as (select * from lexikon where id=p_id) select array_agg(v) from (select distinct case p_fld when 'e' then l.e else l.t end v from lexikon l,it where l.s=it.s and l.c=it.c and l.id<>it.id and l.tk=it.tk limit p_n) z $$;
+-- azonos az éles változattal
+create function _lex_wrong(p_id text, p_fld text, p_n int, p_prompt text default '') returns text[] language sql stable as $$
+  with it as (select * from public.lexikon where id = p_id),
+  c as (select v, max(sc) sc from (
+      select case p_fld when 'e' then l.e else l.t end v, random() * 2.2
+        + case when it.c = 'évszám' and it.y is not null and l.y is not null then 9.0 / (1 + abs(l.y - it.y) / 25.0) else 0 end
+        + case when coalesce(it.kind, '') <> '' and l.kind = it.kind then 6 else 0 end + case when it.tm is not null and l.tm = it.tm then 3 else 0 end
+        + case when l.tk = it.tk then 2 else 0 end + case when (left(l.t, 1) ~ '[A-ZÁÉÍÓÖŐÚÜŰ]') = (left(it.t, 1) ~ '[A-ZÁÉÍÓÖŐÚÜŰ]') then 2.5 else 0 end sc
+      from public.lexikon l, it where l.s = it.s and l.c = it.c and l.id <> it.id and (it.c <> 'évszám' or l.y is distinct from it.y)) z
+    where v is not null and v <> (select case p_fld when 'e' then e else t end from it) and (coalesce(p_prompt, '') = '' or length(v) <= 3 or position(lower(v) in lower(p_prompt)) = 0) group by v)
+  select array_agg(v) from (select v from c order by sc desc limit p_n) q;
+$$;
 grant usage on schema public to anon, authenticated;
 create function _today() returns date language sql stable as $$ select (now() at time zone 'Europe/Budapest')::date $$;
 create table source_attempts(id uuid primary key default gen_random_uuid(), source_id uuid, member_id uuid, score numeric, max numeric, created_at timestamptz default clock_timestamp());

@@ -8,6 +8,7 @@ import { MenuIcon, ThemeSwitcher, useSlidingIndicator } from './ui/kit.jsx';
 import { useChatUnread } from './ChatBell.jsx';
 import InstallButton from './Install.jsx';
 import { SubjectSwitch, setAllowed, useAllowed, useSubject, setSubject } from './subject.jsx';
+import VisszaJatek from './vilag/Vissza.jsx';
 import { NavLink, Navigate, Route, Routes, Link, useLocation } from 'react-router-dom';
 import { getStudent, clearStudent, checkStudent } from './student.js';
 import { HeroProvider, HeroBadge, Toasts } from './hero.jsx';
@@ -559,6 +560,7 @@ export default function App() {
       <ZoomHost />
       <ActivityLog />
       <Header />
+      <VisszaJatek />
       <main>
         <Suspense fallback={<div className="container page"><p className="muted">Betöltés…</p></div>}>
         <AppRoutes />

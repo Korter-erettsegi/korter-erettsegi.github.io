@@ -35,3 +35,8 @@ test('minden járó és dolgozó figurának megvan a mozgóképe, a gyorsításh
   F.forEach(([, n, hova]) => { van(`m_${n}_a`); van(hova ? `m_${n}_j` : `m_${n}_m`); }); ['m_or_j', 'm_or_a', 'm_kovet_j', 'm_kovet_a', 'm_epito_m', 'e_gold'].forEach(van);
   assert.match(sql, /if t\.spur < 1 then raise exception/);
 });
+test('tárgyválasztás: a földrajzi témák pontosan egyeznek a lexikon témaköreivel', () => {
+  const api = fs.readFileSync(new URL('../src/vilag/api.js', import.meta.url), 'utf8'); const lex = JSON.parse(fs.readFileSync(new URL('../public/data/lexika.json', import.meta.url)));
+  const van = new Set(lex.filter((x) => x.s === 'foldrajz').map((x) => x.tk)); const t = [...api.match(/TKF = (.*);/)[1].matchAll(/\['([^']+)', '/g)].map((m) => m[1]);
+  assert.deepEqual(new Set(t), van); assert.match(sql, /'targy' in \('tortenelem', 'foldrajz'\)/);
+});

@@ -8,7 +8,7 @@ create or replace function ok(b boolean, m text) returns void language plpgsql a
 insert into classes(name) values ('A'), ('B'); insert into class_members(class_id, nickname, is_teacher) select id, name || g, g = 0 from classes, generate_series(0, 34) g; insert into avatars(member_id) select id from class_members;
 do $$
 #variable_conflict use_column
-declare w uuid; w2 uuid; w3 uuid; s json; t bv_town%rowtype; o bv_town%rowtype; k int; a json; g0 int; n int; tid uuid; r jsonb := _bv_rules(); cr int; wr int;
+declare w uuid; w2 uuid; w3 uuid; s json; t bv_town%rowtype; o bv_town%rowtype; k int; a json; g0 int; n int; tid uuid; r jsonb := _bv_rules(); cr int; wr int; th text; nm text;
 begin
   -- egyjátékos
   w := bv_create(tk('A1'), null, '{"tipus":"solo","camp":"tatar","perc":0,"capg":200,"capk":60,"bots":[1,4],"szint":"kozep"}'); s := bv_state(tk('A1'), w, true);
@@ -82,6 +82,14 @@ begin
   update bv_world set next_at = now() - interval '5 days' where id = w; select round into n from bv_world where id = w; for i in 1..6 loop perform _bv_tick(w); end loop; perform ok((select round from bv_world where id = w) - n between 20 and 28, 'öt nap távollét: legfeljebb egy nap pótlás (' || ((select round from bv_world where id = w) - n) || ' kör)');
   -- nincs kézi léptetés: mindig magától telik az idő
   w3 := bv_create(tk('A3'), null, '{"tipus":"solo","camp":"free","perc":0,"tick":0,"bots":[2]}'); s := bv_state(tk('A3'), w3); perform ok((s->'s'->>'tick')::int = 20 and (s->>'next_in')::numeric > 0, 'az idő mindig magától telik'); perform hiba(format('select bv_admin(tk(%L), %L, %L)', 'A3', w3, 'next'), '%');
+  -- tantárgyak: földrajz, történelem, vegyes; a világ beállítása az erősebb
+  select * into t from bv_town where world_id = w3 and member_id is not null;
+  foreach th in array '{fogalom:foldrajz,leiras:foldrajz,terkep:foldrajz,fogalom:tortenelem,leiras:tortenelem,terkep,evszam,krono}'::text[] loop for i in 1..12 loop
+    update bv_ask set at = now() - interval '9 s', open = false where town = t.id; a := bv_ask(tk('A3'), w3, (array['gaz','ved','all','kul'])[1 + i % 4], th); select ref into nm from bv_ask where town = t.id;
+    if split_part(nm, ':', 2) not like (case when th like '%foldrajz' then 'f%' when th like '%tortenelem' or th in ('evszam', 'krono') then 't%' else '%' end) or json_array_length(a->'o') <> 4 or (select count(distinct v) from json_array_elements_text(a->'o') v) <> 4 then raise exception 'HIBA tárgy: % % %', th, nm, a; end if;
+  end loop; end loop; perform ok(true, 'feladat tárgy szerint: földrajz és történelem, minden típusból négy különböző válasz');
+  update bv_world set s = bv_world.s || '{"targy":"foldrajz","topics":["7. Magyarország"]}' where id = w3; for i in 1..6 loop update bv_ask set at = now() - interval '9 s', open = false where town = t.id; perform bv_ask(tk('A3'), w3, 'gaz', 'terkep:tortenelem'); if (select l.tk from lexikon l, bv_ask q where q.town = t.id and l.id = split_part(q.ref, ':', 2)) <> '7. Magyarország' then raise exception 'HIBA téma'; end if; end loop;
+  update bv_ask set at = now() - interval '9 s', open = false where town = t.id; perform hiba(format('select bv_ask(tk(%L), %L, %L, %L)', 'A3', w3, 'gaz', 'evszam'), 'Földrajzból%'); perform ok(true, 'a tanár által rögzített tárgy és téma az erősebb'); select * into t from bv_town where world_id = w and member_id = (select id from class_members where nickname = 'A1');
   -- közös világ: tanár és 31 diák, csapatok
   perform set_config('t.uid', '00000000-0000-0000-0000-000000000001', true); w2 := bv_create(null, (select id from classes where name = 'A'), '{"tipus":"kozos","camp":"hunyadi","perc":45,"teams":2,"rival":true,"capg":40,"capk":15}'); perform set_config('t.uid', '', true);
   perform bv_admin(tk('A0'), w2, 'join'); for i in 1..31 loop perform bv_admin(tk('A' || i), w2, 'join'); end loop; perform hiba(format('select bv_admin(tk(%L), %L, %L)', 'A32', w2, 'join'), '%megtelt%');
