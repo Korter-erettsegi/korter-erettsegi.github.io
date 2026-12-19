@@ -59,7 +59,8 @@ export async function leckeAnyag({ mat, lecke, level = 'emelt' }) {
   }
   // lexikon-illusztrációk (a tanár által hibásnak jelöltek nélkül)
   const L = (lex || []).filter((x) => x.s === mat.subject && ['személy', 'fogalom', 'topográfia'].includes(x.c)).map((x) => {
-    const i = lexKep.get(x.id)?.i; return { id: x.id, t: x.t, c: x.c, x: x.x, kep: i && rev.get(x.id)?.status !== 'javitando' ? { id: `lex-${x.id}`, url: abs(`${LEX_IMG}${i}.webp`), w: 410, h: 306, cim: x.t, fajta: 'illusztracio', terkepes: x.c === 'topográfia', hol: 'KorTér Képes lexikon (mai illusztráció)' } : null };
+    const le = lexKep.get(x.id); const i = le?.px ? null : le?.i; const [kw, kh] = le?.a || [4, 3]; // a pontosítást igénylő ábra felirat nélkül félrevezető lenne a dián
+    return { id: x.id, t: x.t, c: x.c, x: x.x, kep: i && rev.get(x.id)?.status !== 'javitando' ? { id: `lex-${x.id}`, url: abs(`${LEX_IMG}${i}.webp`), w: kw * 100, h: kh * 100, cim: x.t, fajta: 'illusztracio', terkepes: x.c === 'topográfia', hol: 'KorTér Képes lexikon (mai illusztráció)' } : null };
   });
   return { mat, meta, key, level, cim: String(meta.title || meta.label || 'Lecke'), osszegzes: cornell?.summary || '', reszek, ch, kepek, terkepek, forrasok, lex: L };
 }

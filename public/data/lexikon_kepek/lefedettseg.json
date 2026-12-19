@@ -2,21 +2,21 @@
   "sourceRecords": 4037,
   "history": 1705,
   "geography": 2332,
-  "batch04NewVisuals": 84,
-  "batch04NewMaps": 197,
-  "batch04NewDiagrams": 42,
-  "batch04NewPrimaryFiles": 323,
-  "batch04AdditionalLinkedRecords": 66,
-  "uniqueImages": 1077,
+  "batch05NewVisuals": 60,
+  "batch05NewMaps": 62,
+  "batch05NewDiagrams": 63,
+  "batch05NewPrimaryFiles": 185,
+  "batch05AdditionalLinkedRecords": 21,
+  "uniqueImages": 1262,
   "uniqueByFormat": {
-    "generated_illustration": 414,
+    "generated_illustration": 474,
     "timeline_graphic": 168,
-    "gis_reference_map": 412,
-    "educational_diagram": 83
+    "gis_reference_map": 474,
+    "educational_diagram": 146
   },
-  "linkedDuplicateRecords": 124,
-  "withSpecificImage": 1201,
-  "pending": 2836,
+  "linkedDuplicateRecords": 145,
+  "withSpecificImage": 1407,
+  "pending": 2630,
   "bySubject": {
     "tortenelem": {
       "egyedi_kep_hianyzik": 1247,
@@ -24,10 +24,11 @@
       "azonos_tetel_kepujrahasznalat": 47
     },
     "foldrajz": {
-      "egyedi_kep_hianyzik": 1589,
-      "individualis_illusztracio": 666,
-      "azonos_tetel_kepujrahasznalat": 77
+      "individualis_illusztracio": 851,
+      "egyedi_kep_hianyzik": 1383,
+      "azonos_tetel_kepujrahasznalat": 98
     }
   },
-  "note": "A 04. csomag kizárólag új képeket és azonos tartalmú alapfokú lexikai tételek képkapcsolatait adja hozzá. Generált képek, saját oktatási sémák, forrásolt településpont-térképek. Tanári ellenőrzés szükséges."
+  "note": "Az 05. csomag kizárólag új képeket és azonos tartalmú alapfokú lexikai tételek képkapcsolatait adja hozzá. Generált képek, saját oktatási sémák, forrásolt referenciahelyek és térképi körvonalak. Tanári ellenőrzés szükséges.",
+  "korterMegjegyzes": "A csomag számai. Az alkalmazásban két képhozzárendelés (f231, a828) szakmai hiba miatt nincs bekapcsolva, ezért a földrajz 947/2332."
 }

@@ -14,3 +14,10 @@
 - 84 generált látványillusztráció (nem helyszíni fotó), 42 saját sematikus ábra, 197 településtérkép; további 66 alapfokú tétel azonos tartalmú kép újrahasználatával.
 - Településtérképek: közelítő települési pontok, nem településhatárok; háttér: Natural Earth 1:10m Admin 0/1 v4.1.0 (2019). A koordináták tételes forrása: terkep04.json.
 - Keringés és évszakok: https://science.nasa.gov/resource/seeing-equinoxes-and-solstices-from-space/
+
+## 05-ös csomag (földrajz, 2026. december)
+
+- 60 generált látványillusztráció (nem helyszíni fotó), 63 saját sematikus ábra, 62 térkép (47 referenciapont, 14 nagytáji felirat, 1 országkörvonal); további 21 alapfokú tétel azonos tartalmú kép újrahasználatával.
+- A pontok közelítő referenciahelyek, nem határok; a nagytájak határa nincs kijelölve. Háttér: Natural Earth (2019, generalizált). Koordináták és tételes forrás: terkep05.json.
+- Földtörténeti ábrák: az ICS 2024-12-es táblázatának kerekített értékei.
+- Nem bekapcsolt: f231 ábrája és az a828 képkapcsolata (indoklás: elutasitott_kepcellak.json). Pontosítás a képaláírásban: f166, f167, f168, f180, f210, f229, f758.
