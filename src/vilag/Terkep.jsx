@@ -49,7 +49,7 @@ function Unit({ p, kind, color, u, label, loop }) {
     <title>{label}</title>
     {kind === 'sereg' ? <><g transform={`scale(${s}) translate(0 -30)`} dangerouslySetInnerHTML={{ __html: csapat }} /></>
       : kind === 'szeker' ? <g transform={`scale(${right ? -1 : 1} 1)`}><image href={`${IMG}szeker.webp`} x={-27 * u} y={-29 * u} width={54 * u} height={32 * u} /></g>
-        : <g transform={`scale(${right ? 1 : -1} 1)`}><image href={`${IMG}kovet.webp`} x={-21 * u} y={-42 * u} width={42 * u} height={46 * u} /></g>}
+        : <g transform={`scale(${right ? 1 : -1} 1)`}><image href={`${IMG}${stop ? 'm_kovet_a' : 'm_kovet_j'}.webp`} x={-26 * u} y={-46 * u} width={52 * u} height={52 * u} /></g>}
     {kind !== 'sereg' && color && <circle cx={14 * u} cy={-26 * u} r={4.5 * u} fill="currentColor" stroke="#fff4d0" strokeWidth={1.2 * u} />}
   </g>;
 }

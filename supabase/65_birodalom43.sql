@@ -43,7 +43,8 @@ create table if not exists public.bv_town (
   auto boolean not null default false,     -- ha a játékos kéri: távollétében a tanács olcsó építkezéseket indít
   seen int not null default 0, seen_at timestamptz,
   event text, event_at int, events text[] not null default '{}',
-  gold int not null default 10,             -- arany: csak tanulásból és lassú alapbevételből; nem adható át, nem rabolható
+  gold int not null default 10,             -- arany: tanulásból, aranybányából és lassú alapbevételből; nem adható át, nem rabolható
+  spur int not null default 0,              -- ⚡ lendület: új feladat helyes megoldásáért 1 jár (legfeljebb 3); egy gyorsítás 1-be kerül
   disc text,                               -- érvényes anyagkedvezmény kutatási ága
   plan jsonb not null default '[]',        -- sorba tett építkezések: [{"b","p"}] vagy [{"k":"wall"}]
   style text, buy_at int not null default -9, push_at int not null default -99, hit_at int not null default -99, aid_at int not null default -99,
@@ -130,6 +131,7 @@ create or replace function public._bv_rules() returns jsonb language sql immutab
  "workshop":{"n":"Kovácsműhely","d":"Kézműves bevétel. Szintenként 2 fémet használ körönként.","c":[0,28,15,6,4],"t":2,"w":2,"e":[0,0,0,0,11],"in":2,"br":"gaz"},
  "mill":{"n":"Malom","d":"A terményfeldolgozás javítja az ellátást.","c":[0,40,22,5,8],"t":3,"w":2,"e":[14,0,0,0,0],"hall":2,"br":"gaz"},
  "watch":{"n":"Őrtorony","d":"Biztonság, és itt állítható fel őrség.","c":[0,26,30,4,8],"t":3,"w":1,"def":12,"hall":2,"br":"ved"},
+ "goldmine":{"n":"Aranybánya","lv":["Aranymosó","Aranybánya","Mélybánya","Kincstári bánya"],"d":"Aranyat termel ki. Az arany gyorsításra és anyagvásárlásra való; a gyorsításhoz feladatot is meg kell oldani.","c":[0,42,34,10,18],"t":4,"w":2,"au":1,"one":true,"hall":2,"br":"gaz"},
  "culture":{"n":"Templom és iskola","d":"Oktatás, kultúra, közösségi élet: növeli a bizalmat.","c":[0,32,28,0,10],"t":3,"w":1,"tr":1,"hall":2,"br":"kul"}},
 "wall":[null,{"n":"Vesszőkerítés","c":[0,20,0,0,0],"t":2,"hall":1},{"n":"Fapalánk","c":[0,45,8,0,5],"t":4,"hall":1},{"n":"Kőfal","c":[0,25,75,8,18],"t":8,"hall":2}],
 "square":[null,null,{"n":"Közösségi tér","c":[0,25,15,0,8],"t":3,"hall":1},{"n":"Városi főtér","c":[0,20,40,0,15],"t":5,"hall":2}],
@@ -177,7 +179,7 @@ create or replace function public._bv_rules() returns jsonb language sql immutab
  "hunyadi":{"at":18,"camp":"hunyadi","n":"Bevételek és terhek","d":"A zsoldossereg és az udvar pénzbe kerül. Honnan legyen?","o":[{"n":"Megállapodás a hozzájárulásról","c":[0,0,0,0,10],"tr":9,"x":"A kiszámítható teher könnyebben viselhető."},{"n":"Rendkívüli hadiadó","c":[0,0,0,0,-15],"tr":-5,"x":"Mátyás is szedett rendkívüli hadiadót: sok pénzt hozott, sok elégedetlenséget is."}]},
  "reform":{"at":18,"camp":"reform","n":"Mire költsünk először?","d":"Út és vasút kösse össze a térséget, vagy a helyi műhelyek erősödjenek?","o":[{"n":"Közlekedési beruházás","c":[0,0,10,0,12],"tr":9,"x":"A jobb út nagyobb piacot jelent."},{"n":"Helyi tartalék","c":[0,-8,0,0,0],"tr":1,"x":"Biztonságosabb, de nem köti össze a térséget."}]}},
 "learn":{"fogalom":[4,1],"evszam":[4,1],"valaszt":[5,1],"krono":[7,2],"terkep":[7,2],"forras":[12,4],"essze":[18,6]},
-"lvf":[1,1.8,3,4.6],"spend":{"speed":[8,2],"disc":2,"buy":[5,10]},"w":{"g":30,"i":20,"b":15,"d":15,"k":20},"fast":20,"slow":1800
+"lvf":[1,1.8,3,4.6],"spend":{"speed":[8,1],"disc":2,"buy":[5,10]},"w":{"g":30,"i":20,"b":15,"d":15,"k":20},"fast":20,"slow":1800
 }$j$::jsonb $$;
 
 -- ---------- Segédek ----------
@@ -365,16 +367,15 @@ begin
   elsif act = 'unplan' then
     update public.bv_town set plan = t.plan - (p->>'i')::int where bv_town.id = p_id; return 'Kivettük a sorból.';
 
-  elsif act = 'speed' then   -- 8 arany + 2 kutatási pont: legalább 4 körös munka egyszer, legfeljebb 25%-kal rövidül
+  elsif act = 'speed' then   -- 8 arany + 1 megoldott feladat: legalább 4 körös munka egyszer, legfeljebb 25%-kal rövidül
     select e into x from jsonb_array_elements(t.q) e where (e->>'p')::int = (p->>'p')::int;
     if x is null then raise exception 'Itt nem folyik építkezés.'; end if;
     if (x->>'t')::int < 4 then raise exception 'Csak legalább 4 körös munka gyorsítható. Rövidebbhez kérj anyagkedvezményt!'; end if;
     if x ? 's' then raise exception 'Ezt a munkát már gyorsítottad.'; end if;
     n := least((x->>'t')::int / 4, (x->>'left')::int - 1); if n < 1 then raise exception 'A következő körben úgyis elkészül.'; end if;
-    br := case x->>'b' when 'wall' then 'ved' when 'square' then 'kul' else r->'b'->(x->>'b')->>'br' end;
-    if t.gold < 8 then raise exception 'Ehhez 8 arany kell. Oldj meg feladatot a Tudásközpontban!'; end if;
-    a := least(2, (t.kp->>br)::int); b := 2 - a; if b > (t.kp->>'alt')::int then raise exception 'Ehhez 2 kutatási pont kell ebben az ágban vagy általánosan.'; end if;
-    update public.bv_town set gold = gold - 8, kp = t.kp || jsonb_build_object(br, (t.kp->>br)::int - a) || jsonb_build_object('alt', (t.kp->>'alt')::int - b),
+    if t.gold < 8 then raise exception 'Ehhez 8 arany kell. Bányászd ki, vagy oldj meg feladatot!'; end if;
+    if t.spur < 1 then raise exception 'A gyorsításhoz előbb oldj meg egy feladatot!'; end if;
+    update public.bv_town set gold = gold - 8, spur = spur - 1,
       q = (select jsonb_agg(case when e = x then e || jsonb_build_object('left', (e->>'left')::int - n, 's', true) else e end) from jsonb_array_elements(t.q) e) where bv_town.id = p_id;
     return format('A tudás gyorsít: %s körrel hamarabb elkészül.', n);
 
@@ -600,6 +601,9 @@ begin
       if p_lvl = 1 or not public._bv_try(w, p_id, 'event', '{"i":0}', r) then perform public._bv_try(w, p_id, 'event', '{"i":1}', r); end if;
       select * into t from public.bv_town where id = p_id;
     end if;
+    if st = 1 and p_lvl >= 3 and t.gold >= 5 and least(t.res[2], t.res[3]) < 45 and cmd < mx and public._bv_try(w, p_id, 'goldbuy', jsonb_build_object('r', case when t.res[2] <= t.res[3] then 2 else 3 end), r) then
+      cmd := cmd + 1; select * into t from public.bv_town where id = p_id;
+    end if;
     if p_lvl = 0 and least(t.res[1], t.res[2], t.res[3]) < 45 then return; end if;   -- költségkeret: tartalékot hagy
     -- 1) építkezés: a legsürgősebb szűk keresztmetszet
     if jsonb_array_length(t.q) < least(3, hall) then
@@ -614,6 +618,7 @@ begin
         when t.fort < (case when p_lvl = 1 then 1 else 2 end) then 'wall'
         when public._bv_lv(t.b, 'culture') = 0 then 'culture'
         when p_lvl >= 3 and public._bv_lv(t.b, 'workshop') = 0 then 'workshop'
+        when p_lvl >= 3 and public._bv_lv(t.b, 'goldmine') = 0 and cnt + jsonb_array_length(t.q) < 15 then 'goldmine'
         when p_lvl >= 2 and public._bv_lv(t.b, 'storage') < 2 then 'storage'
         when p_lvl >= 2 and t.square < 2 then 'square'
         when p_lvl >= 3 and hall < 3 then 'hall'
@@ -750,6 +755,7 @@ begin
       t.res[i] := case when c.net[i] >= 0 then greatest(t.res[i], least(c.cap, t.res[i] + c.net[i])) else greatest(0, t.res[i] + c.net[i]) end;
     end loop;
     if w.round % 4 = 0 then t.gold := t.gold + 1; end if;
+    if w.round % 3 = 0 then t.gold := t.gold + public._bv_lv(t.b, 'goldmine'); end if;   -- aranybánya: 3 körönként szintenként 1 arany
     if t.res[1] = 0 and t.pop <= 30 and w.round - t.aid_at >= 10 then   -- újrakezdési segítség
       t.res[1] := 40; t.aid_at := w.round; if t.bot is null then perform public._bv_say(w.id, w.round, t.id, 'A szomszédos falvak 40 élelmet küldtek az újrakezdéshez.'); end if;
     end if;
@@ -964,7 +970,7 @@ begin
     if was then
       v := public._bv_credit(t.id, 'tudas', q.attempt::text, q.ref, g, k + case when 'nyomda' = any(t.tech) then 1 else 0 end, q.branch, now()); g := coalesce(v[1], 0); k := coalesce(v[2], 0);
     end if;
-    update public.bv_town set learned = learned + 1 where id = t.id;
+    update public.bv_town set learned = learned + 1, spur = case when was then least(3, spur + 1) else spur end where id = t.id;
     -- a KorTér-hős is kap érte, feladatonként egyszer
     if was and not exists (select 1 from public.hero_ledger where member_id = t.member_id and source = 'birodalom' and ref = 'v43:' || q.ref) then
       select * into av from public.avatars where member_id = t.member_id for update;

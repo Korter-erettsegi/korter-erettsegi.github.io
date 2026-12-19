@@ -38,7 +38,7 @@ export const lv = (b, id) => b.reduce((n, x) => (x.b === id ? Math.max(n, x.l) :
 export const fits = (d, camp) => !(d.only && !d.only.includes(camp)) && !(d.not && d.not.includes(camp));
 export const colorOf = (n) => `hsl(${Math.round(n * 137.5) % 360} ${n % 2 ? 58 : 72}% ${[46, 38, 54][n % 3]}%)`;
 export const TEAM = ['', '🔴 Piros', '🔵 Kék', '🟢 Zöld', '🟡 Sárga', '🟣 Lila', '🟠 Narancs', '⚪ Fehér', '🟤 Barna'];
-const ART = { hall: ['guild', 'e_hall', 'e_hall', 'castle'], house: ['e_house4'], farm: ['farm', 'farm', 'orchard', 'orchard'], wood: ['e_wood'], stone: ['e_stone'], metal: ['mountain'], storage: ['e_storage'], market: ['e_market'], workshop: ['e_workshop'], mill: ['e_mill4'], watch: ['e_watch4'], culture: ['e_culture', 'e_culture', 'e_culture2'] };
+const ART = { hall: ['guild', 'e_hall', 'e_hall', 'castle'], house: ['e_house4'], farm: ['farm', 'farm', 'orchard', 'orchard'], wood: ['e_wood'], stone: ['e_stone'], metal: ['mountain'], storage: ['e_storage'], market: ['e_market'], workshop: ['e_workshop'], mill: ['e_mill4'], watch: ['e_watch4'], goldmine: ['e_gold'], culture: ['e_culture', 'e_culture', 'e_culture2'] };
 const REF = { house: ['e_house4', 'e_house4', 'apartment', 'apartment'], workshop: ['e_workshop', 'e_workshop', 'factory', 'factory'], hall: ['guild', 'guild', 'guild', 'guild'] };
 export const IMG = './assets/korter/birodalom43/';
 export const art = (id, l, camp) => { const a = (camp === 'reform' && REF[id]) || ART[id] || ['hut']; return `${IMG}${a[Math.min(l, a.length) - 1]}.webp`; };

@@ -5,7 +5,8 @@ import { toast } from '../hero.jsx';
 import { BR, FAZ, IMG, LVL, MUT, RES, STY, TEAM, art, colorOf, epul, fazis, fits, halad, lv, name, price, remember, rpc, teacherToken, tokenFor } from './api.js';
 import Tudas from './Tudas.jsx';
 import Terkep from './Terkep.jsx';
-import { Esszek, Nevek } from './Kiegeszitok.jsx';
+import { Jaro, jarat, orjarat } from './Jaro.jsx';
+import { Esszek, Gyorsit, Nevek } from './Kiegeszitok.jsx';
 import './vilag.css';
 
 const TABS = [['telep', '🏘️', 'Település'], ['terkep', '🗺️', 'Térkép'], ['tudas', '📚', 'Tudás'], ['iranyit', '🏛️', 'Irányítás'], ['kapcs', '🤝', 'Kapcsolatok'], ['rang', '🏆', 'Rangsor']];
@@ -66,7 +67,7 @@ export default function Jatek() {
 function Keszlet({ me }) {
   const kp = Object.values(me.kp).reduce((a, b) => a + b, 0);
   return <div className="bv-res">{RES.map(([n, ic], i) => <div key={n} title={`${n}: a raktár ${me.cap} egységig telik`}><span aria-hidden="true">{ic}</span><div><small>{n}</small><b className={i < 5 && me.res[i] >= me.cap ? 'full' : ''}>{me.res[i]}</b><em className={me.net[i] < 0 ? 'neg' : ''}>{me.net[i] >= 0 ? '+' : ''}{me.net[i]}</em></div></div>)}
-    <div title="Arany: tanulásért jár"><span aria-hidden="true">🪙</span><div><small>Arany</small><b>{me.gold}</b></div></div><div title="Kutatási pont: tanulásért jár"><span aria-hidden="true">🔬</span><div><small>Kutatás</small><b>{kp}</b></div></div><div title="Népesség és lakóhely"><span aria-hidden="true">👥</span><div><small>Lakók</small><b>{me.pop}/{me.housing}</b><em>{me.free} szabad</em></div></div><div title="Közösségi bizalom"><span aria-hidden="true">🤲</span><div><small>Bizalom</small><b className={me.trust < 50 ? 'neg' : ''}>{me.trust}%</b><em className={me.dtrust < 0 ? 'neg' : ''}>{me.dtrust > 0 ? '+' : ''}{me.dtrust}</em></div></div><div title="Biztonság / jelenlegi kockázat"><span aria-hidden="true">🛡️</span><div><small>Biztonság</small><b className={me.sec < me.risk ? 'neg' : ''}>{me.sec}</b><em>kell: {me.risk}</em></div></div></div>;
+    <div title="Arany: az aranybányából és tanulásért jár"><span aria-hidden="true">🪙</span><div><small>Arany</small><b>{me.gold}</b><em>{me.spur} ⚡</em></div></div><div title="Kutatási pont: tanulásért jár"><span aria-hidden="true">🔬</span><div><small>Kutatás</small><b>{kp}</b></div></div><div title="Népesség és lakóhely"><span aria-hidden="true">👥</span><div><small>Lakók</small><b>{me.pop}/{me.housing}</b><em>{me.free} szabad</em></div></div><div title="Közösségi bizalom"><span aria-hidden="true">🤲</span><div><small>Bizalom</small><b className={me.trust < 50 ? 'neg' : ''}>{me.trust}%</b><em className={me.dtrust < 0 ? 'neg' : ''}>{me.dtrust > 0 ? '+' : ''}{me.dtrust}</em></div></div><div title="Biztonság / jelenlegi kockázat"><span aria-hidden="true">🛡️</span><div><small>Biztonság</small><b className={me.sec < me.risk ? 'neg' : ''}>{me.sec}</b><em>kell: {me.risk}</em></div></div></div>;
 }
 function Esemeny({ R, me, act, busy }) {
   const e = R.events[me.event];
@@ -75,41 +76,43 @@ function Esemeny({ R, me, act, busy }) {
 
 // ---------- Település ----------
 const LAY = [[34, 28], [47, 23], [63, 27], [74, 35], [22, 39], [54, 36], [18, 51], [25, 62], [82, 46], [81, 57], [70, 63], [38, 40], [36, 66], [60, 66], [66, 46], [33, 52]];
-function Telep({ R, me, act, busy, camp, setTab, kor }) {
+function Telep({ R, me, act, busy, camp, setTab, kor, tok, id, reload }) {
   const [sel, setSel] = useState(me.b.find((x) => x.b === 'hall')?.p ?? 0); const box = useRef(null);
   const jobs = Object.fromEntries(me.q.map((q) => [q.p, q])); const slots = Math.min(3, lv(me.b, 'hall')); const pick = (p) => { setSel(p); if (window.innerWidth < 900) requestAnimationFrame(() => box.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })); };
   const fj = jobs[-1]; const ff = fj && fazis(halad(fj, kor)); const gy = [];   // a régi fal a befejezésig áll, az új az utolsó fázisban takarja el
   if (me.fort && !(fj && ff === 3)) gy.push([`g${me.fort}4`, '']); if (fj) gy.push([`g${fj.l}${ff}`, me.fort && ff < 3 ? ' kint' : '']);
-  const hol = (id) => { const b = [...me.b].filter((x) => x.b === id).sort((x, y) => y.l - x.l)[0]; return b && LAY[b.p]; };
-  const lak = LAK.map(([n, id]) => [n, hol(id)]).filter((x) => x[1]).map(([n, [x, y]]) => [n, x + (x > 60 ? -6.5 : 6.5), y + 5.5]);
-  const mun = me.q.map((q, i) => { const [x, y] = q.p >= 0 ? LAY[q.p] : q.p === -2 ? [57, 60] : [41, 80]; return [['epito', 'acs', 'kofarago'][q.p === -1 ? 2 : i % 2], x - 6, y + 5, q.p]; });
+  const hol = (x) => { const b = [...me.b].filter((z) => z.b === x).sort((y, z) => z.l - y.l)[0]; return b && LAY[b.p]; };
+  const mell = ([x, y]) => [x + (x > 60 ? -6.5 : 6.5), y + 6]; const cel = { storage: hol('storage'), market: hol('market'), munka: me.q.find((q) => q.p >= 0) && LAY[me.q.find((q) => q.p >= 0).p] };
+  const lak = LAK.map(([n, b, hova]) => { const o = hol(b); const c = hova && (cel[hova] || cel.storage || [50, 49]); return o && [n, jarat(mell(o), c && mell(c))]; }).filter(Boolean);
+  const mun = me.q.map((q, i) => { const [x, y] = q.p >= 0 ? LAY[q.p] : q.p === -2 ? [57, 60] : [41, 80]; return [q.p === -1 ? 'kofarago' : i % 2 ? 'favago' : 'epito', [[x - 6, y + 5.5]], q.p]; });
   return <div className="bv-ket">
     <div><div className="bv-stage" style={{ backgroundImage: `url(${IMG}terep.webp)` }}>
       {gy.map(([n, c]) => ['hat', 'elol'].map((f) => <img key={n + f} className={`bv-wall ${f}${c}`} src={`${IMG}${n}.webp`} alt={f === 'hat' && !c ? (me.fort ? R.wall[me.fort].n : `Épülő ${R.wall[1].n.toLowerCase()}`) : ''} />))}
       <button type="button" className={`bv-sq s${me.square}${sel === -2 ? ' on' : ''}`} onClick={() => pick(-2)}><b>{me.square > 1 ? R.square[me.square].n : 'Falutér'}</b><span aria-hidden="true">📚</span>{jobs[-2] && <i>⚒ {jobs[-2].left}</i>}</button>
       {LAY.map(([x, y], p) => { const b = me.b.find((z) => z.p === p); const j = jobs[p]; const id = b?.b || j?.b; const l = b?.l || j?.l; return <button key={p} type="button" className={`bv-plot${id ? '' : ' ures'}${sel === p ? ' on' : ''}${!b && j ? ' epul' : ''}`} style={{ left: `${x}%`, top: `${y}%`, zIndex: 10 + y }} aria-pressed={sel === p} aria-label={id ? `${name(R, id, l)}, ${l}. szint${j ? `, még ${j.left} kör` : ''}` : `Szabad telek (${p + 1}.)`} onClick={() => pick(p)}>{id ? <img src={b ? art(id, l, camp) : epul(id, fazis(halad(j, kor)))} alt="" draggable="false" /> : <span>＋</span>}{b && <em>{b.l}</em>}{j && <i>⚒ {j.left}</i>}</button>; })}
-      {lak.map(([n, x, y], i) => <img key={n} className="bv-lako" src={`${IMG}${n}.webp`} alt="" style={{ left: `${x}%`, top: `${y}%`, zIndex: Math.round(12 + y), animationDelay: `${-i * 3.1}s` }} />)}
-      {mun.map(([n, x, y, p]) => <img key={`m${p}`} className="bv-lako dolgozik" src={`${IMG}${n}.webp`} alt="" style={{ left: `${x}%`, top: `${y}%`, zIndex: p === -1 ? 95 : Math.round(13 + y) }} />)}
-      <div className="bv-orseg" role="img" aria-label={`${me.guard} őrségi csapat`}>{Array.from({ length: Math.min(5, me.guard) }, (_, i) => <img key={i} src={`${IMG}or.webp`} alt="" />)}</div>
+      {lak.map(([n, ut], i) => <Jaro key={n} n={n} ut={ut} i={i} />)}
+      {mun.map(([n, ut, p]) => <Jaro key={`m${p}`} n={n} ut={ut} i={0} z={p === -1 ? 95 : 0} />)}
+      <span className="sr-only">{me.guard} őrségi csapat járőrözik.</span>{Array.from({ length: Math.min(5, me.guard) }, (_, i) => <Jaro key={`o${i}`} n="or" ut={orjarat(i)} i={i} z={90} />)}
     </div>
       <div className="bv-sor"><button type="button" className={`btn btn-sm${sel === -1 ? ' btn-primary' : ''}`} onClick={() => pick(-1)}>🧱 {me.fort ? R.wall[me.fort].n : 'Fal építése'}</button><button type="button" className={`btn btn-sm${sel === -3 ? ' btn-primary' : ''}`} onClick={() => pick(-3)}>💂 Őrség: {me.guard}</button><span className="small">Építőcsoport: {me.q.length}/{slots} dolgozik</span></div>
-      <div className="bv-q">{me.q.map((q) => <Munka key={q.p} q={q} R={R} me={me} act={act} busy={busy} setTab={setTab} kor={kor} />)}</div>
+      <div className="bv-q">{me.q.map((q) => <Munka key={q.p} q={q} R={R} me={me} act={act} busy={busy} kor={kor} tok={tok} id={id} reload={reload} />)}</div>
       {me.plan.length > 0 && <div className="bv-plan"><b>Sorban:</b>{me.plan.map((x, i) => <span key={i}>{i + 1}. {x.k ? (x.k === 'wall' ? 'Városfal' : 'Központi tér') : R.b[x.b].n}<button type="button" aria-label="Kiveszem a sorból" disabled={busy} onClick={() => act('unplan', { i })}>✕</button></span>)}</div>}
       <label className="bv-check small"><input type="checkbox" checked={me.auto} disabled={busy} onChange={(e) => act('set', { k: 'auto', v: e.target.checked ? 'be' : 'ki' })} /> Ha nem vagyok itt, a tanács olcsó építkezéseket indíthat (tartalékot mindig hagy)</label></div>
     <section ref={box} className="panel bv-box">{sel === -3 ? <Orseg R={R} me={me} act={act} busy={busy} /> : sel < 0 ? <Kozter k={sel === -1 ? 'wall' : 'square'} R={R} me={me} act={act} busy={busy} setTab={setTab} kor={kor} /> : <Telek key={sel} p={sel} R={R} me={me} act={act} busy={busy} camp={camp} kor={kor} />}</section>
   </div>;
 }
-function Munka({ q, R, me, act, busy, setTab, kor }) {
+function Munka({ q, R, me, act, busy, kor, tok, id, reload }) {
   const h = halad(q, kor);
-  const br = q.b === 'wall' ? 'ved' : q.b === 'square' ? 'kul' : R.b[q.b].br; const n = Math.min(Math.floor(q.t / 4), q.left - 1); const van = me.gold >= 8 && me.kp[br] + me.kp.alt >= 2;
-  return <div className="bv-job"><span><b>{q.b === 'wall' || q.b === 'square' ? R[q.b][q.l].n : `${name(R, q.b, q.l)} ${q.l}.`}</b> még {q.left} kör<small className="bv-faz"><span className="bv-bar"><i style={{ width: `${h * 100}%` }} /></span>{FAZ[fazis(h)]} · {Math.floor(h * 100)}%</small></span>{q.s ? <small>⏩ gyorsítva</small> : q.t >= 4 && n > 0 && (van ? <button type="button" className="btn btn-sm btn-primary" disabled={busy} onClick={() => act('speed', { p: q.p })}>⏩ −{n} kör (8 🪙 2 🔬)</button> : <button type="button" className="btn btn-sm" onClick={() => setTab('tudas')}>📚 Tanulással gyorsítható</button>)}<button type="button" className="btn btn-sm" disabled={busy} aria-label="Építkezés leállítása" onClick={() => act('cancel', { p: q.p })}>✕</button></div>;
+  const br = q.b === 'wall' ? 'ved' : q.b === 'square' ? 'kul' : R.b[q.b].br; const n = Math.min(Math.floor(q.t / 4), q.left - 1); const cim = q.b === 'wall' || q.b === 'square' ? R[q.b][q.l].n : `${name(R, q.b, q.l)} ${q.l}.`;
+  return <div className="bv-job"><span><b>{q.b === 'wall' || q.b === 'square' ? R[q.b][q.l].n : `${name(R, q.b, q.l)} ${q.l}.`}</b> még {q.left} kör<small className="bv-faz"><span className="bv-bar"><i style={{ width: `${h * 100}%` }} /></span>{FAZ[fazis(h)]} · {Math.floor(h * 100)}%</small></span>{q.s ? <small>⏩ gyorsítva</small> : q.t >= 4 && n > 0 && <Gyorsit q={q} n={n} br={br} cim={cim} me={me} tok={tok} id={id} act={act} busy={busy} reload={reload} />}<button type="button" className="btn btn-sm" disabled={busy} aria-label="Építkezés leállítása" onClick={() => act('cancel', { p: q.p })}>✕</button></div>;
 }
-const LAK = [['foldmuves', 'farm'], ['favago', 'wood'], ['kofarago', 'stone'], ['kovacs', 'workshop'], ['molnar', 'mill'], ['fuvaros', 'storage'], ['kereskedo', 'market'], ['kronikas', 'culture'], ['gyogyito', 'house']];
+// [figura, munkahelye, ahová hord vagy jár]
+const LAK = [['foldmuves', 'farm', 'storage'], ['favago', 'wood', 'storage'], ['kofarago', 'stone'], ['banyasz', 'goldmine'], ['kovacs', 'workshop'], ['molnar', 'mill', 'storage'], ['fuvaros', 'storage', 'munka'], ['kereskedo', 'market', 'ter'], ['kronikas', 'culture', 'ter'], ['gyogyito', 'house', 'ter']];
 // Az építés négy képe: a kész kép halvány, amíg el nem készül
 const Fazisok = ({ kep, most, kesz }) => <ol className="bv-fazisok" aria-label="Az építkezés menete">{[1, 2, 3, 4].map((f) => <li key={f} className={kesz || f < most ? 'ok' : f === most ? 'most' : ''}><img src={`${IMG}${kep}${f}.webp`} alt="" loading="lazy" /><small>{['', 'alap', 'szerkezet', 'falazás', 'kész'][f]}</small></li>)}</ol>;
 const FKEP = { house: 'e_house', mill: 'e_mill', watch: 'e_watch' };
-const SOR = ['house', 'farm', 'wood', 'stone', 'metal', 'storage', 'hall', 'market', 'workshop', 'mill', 'watch', 'culture'];
-const gain = (d, l) => { const f = 1 + (l - 1) * .65; const o = []; d.e?.forEach((v, i) => v && o.push(`+${Math.floor(v * f)} ${RES[i][1]}`)); if (d.h) o.push(`+${d.h * l} lakóhely`); if (d.cap) o.push(`+${d.cap * l} raktár`); if (d.def) o.push(`+${d.def * l} biztonság`); if (d.tr) o.push(`+${Math.min(2, d.tr * l)} bizalom`); if (d.in) o.push(`−${d.in * l} ⛏️`); return o.join(' · '); };
+const SOR = ['house', 'farm', 'wood', 'stone', 'metal', 'storage', 'hall', 'market', 'workshop', 'mill', 'goldmine', 'watch', 'culture'];
+const gain = (d, l) => { const f = 1 + (l - 1) * .65; const o = []; d.e?.forEach((v, i) => v && o.push(`+${Math.floor(v * f)} ${RES[i][1]}`)); if (d.h) o.push(`+${d.h * l} lakóhely`); if (d.cap) o.push(`+${d.cap * l} raktár`); if (d.def) o.push(`+${d.def * l} biztonság`); if (d.tr) o.push(`+${Math.min(2, d.tr * l)} bizalom`); if (d.au) o.push(`+${d.au * l} 🪙 / 3 kör`); if (d.in) o.push(`−${d.in * l} ⛏️`); return o.join(' · '); };
 function Telek({ p, R, me, act, busy, camp, kor }) {
   const [sor, setSor] = useState(false);
   const b = me.b.find((x) => x.p === p); const j = me.q.find((x) => x.p === p);

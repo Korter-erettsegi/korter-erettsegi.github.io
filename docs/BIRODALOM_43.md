@@ -20,7 +20,8 @@ Nevezd el a települést és a birodalmat (✏️), építs, tedd sorba a követ
 
 ## Szabályok
 - **Idő:** 20, 60 vagy 120 mp-es kör; egyjátékosban kézi is. Hosszú kampányban két óra között 30 perces kör 7 és 20 óra között, vagy áll az idő. Nincs külön ütemező: a következő lekérdezés pótolja pontosan az eltelt köröket, világonkénti zárral (otthoni tempóban legfeljebb egy napot).
-- **Egyenlegek:** a pénz 💰 a gazdaság része. Az arany 🪙 és a kutatási pont 🔬 tanulásból jön (arany 4 körönként 1 magától is); nem adható át, nem rabolható, a határvitában nem számít.
+- **Egyenlegek:** a pénz 💰 a gazdaság része. Az arany 🪙 aranybányából és tanulásból, a kutatási pont 🔬 csak tanulásból jön (arany 4 körönként 1 magától is). A lendület ⚡ egy új feladat helyes megoldása, legfeljebb 3 gyűjthető. Nem adható át, nem rabolható, a határvitában nem számít.
+- **Gyorsítás:** 8 arany és 1 lendület; egy legalább 4 körös munkát egyszer, legfeljebb negyedével rövidít. Kibányászott arannyal sem lehet feladat nélkül gyorsítani. (Az eredeti megbízás 8 arany + 2 kutatási pontot írt; a tanár kérésére változott.)
 - **Jutalom:** fogalom, évszám 4/1; feleletválasztós 5/1; kronológia, térkép 7/2; forráselemzés 12/4; elfogadott esszé 18/6. Keret: 40 arany és 15 pont játékonként (hosszú kampányban naponta), tanár állíthatja.
 - **Igazolt értékelés:** a Tudásközpont kérdései, forráselemzés (60%-tól), szóbeli (60 ponttól), kiadott kvíz, Hőspróba, Toronyroham, TérHarc. Egy megoldás egy világban, egyszer fizet. **Nem fizet** a Korpörgető, a csarnokok és az esszéműhely „Kész vagyok” gombja, mert ezeket csak a böngésző jelenti be.
 - **Pont:** 30% gazdaság, 20% település és igazgatás, 15% bizalom, 15% diplomácia, 20% tudás, a világon belül arányítva.
@@ -30,7 +31,8 @@ Nevezd el a települést és a birodalmat (✏️), építs, tedd sorba a követ
 - **Fázisok:** 0–24% alapozás, 25–59% szerkezet, 60–99% falazás, tetőzés. A kész kép és a haszon csak a befejezéskor jön, a szerver számolja.
 - **Saját fáziskép** a lakóháznak, a malomnak és az őrtoronynak van; a többi új épület építés közben általános alapot és gerendavázat mutat, kész képet nem.
 - **Fal:** vesszőkerítés (+6 biztonság) → fapalánk (+18) → kőfal (+35). A régi fal védelme a befejezésig él. Egyszerűsített játékbeli sorrend, nem minden település járta végig.
-- **Karakterek:** 12 szerep a hozzá tartozó épület mellett; az építkezéseknél építőmester, ács vagy kőfaragó dolgozik. Álló képek, jelképes mozgással.
+- **Karakterek:** a munkahelyükön dolgoznak (kapálás, kalapálás, faragás), majd lépkedve elmennek a raktárhoz, a térre vagy az építkezéshez, és vissza. Az őrség a fal előtt járőrözik. A mozgóképeket a `mozgas.py` készíti az álló rajzokból (külön forgatott láb és kar). Csökkentett mozgás beállításnál állnak.
+- **Aranybánya:** 2. szintű udvartól, településenként egy; 3 körönként szintenként 1 arany.
 - **Nem vettük át** a csomag saját idő- és mentéskezelését (böngészőben számolt): közös világban a szerver a hiteles. Egy épülethez nem rendelhető 1–3 építő; helyette az udvar szintje adja a párhuzamos építőcsoportokat.
 
 ## Eltérések a megbízástól
@@ -67,6 +69,6 @@ Nevezd el a települést és a birodalmat (✏️), építs, tedd sorba a követ
 - Helyi Postgres 16: `tools/birodalom43/stub.sql`, `lex.py`, `supabase/65_birodalom43.sql`, majd `teszt.sql`, `parhuzamos.py`, `egyensuly.sql`.
 - Grafika: `taj.py` (mezők a tájképből), `telepulesek.py`, `lakok.py`, majd `epitkezes.py <assets/tiles>` (ez írja a végleges épületeket, falakat, karaktereket).
 
-Gépi egyensúly (135 kör, négy mérés átlaga): kezdő kb. 425, közepes 555, haladó 725, mester 775 pont; haladó játék teljes tudáskerettel 930.
+Gépi egyensúly (135 kör, négy mérés átlaga): kezdő kb. 450, közepes 580, haladó 725, mester 765 pont; haladó játék teljes tudáskerettel 930.
 
 A játékszámok egyensúlyi értékek, nem történeti adatok. A szövegek tanári ellenőrzésre várnak.

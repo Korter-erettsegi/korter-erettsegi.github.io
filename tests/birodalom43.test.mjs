@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const sql = fs.readFileSync(new URL('../supabase/65_birodalom43.sql', import.meta.url), 'utf8');
 const R = JSON.parse(sql.split('$j$')[1]);
-const src = ['Jatek', 'Tudas', 'Vilagok', 'Terkep', 'Kiegeszitok'].map((f) => fs.readFileSync(new URL(`../src/vilag/${f}.jsx`, import.meta.url), 'utf8')).join('\n');
+const src = ['Jatek', 'Tudas', 'Vilagok', 'Terkep', 'Kiegeszitok', 'Jaro'].map((f) => fs.readFileSync(new URL(`../src/vilag/${f}.jsx`, import.meta.url), 'utf8')).join('\n');
 
 test('szabálykönyv: a jutalmak a tanári terv szerint', () => {
   assert.deepEqual(R.learn, { fogalom: [4, 1], evszam: [4, 1], valaszt: [5, 1], krono: [7, 2], terkep: [7, 2], forras: [12, 4], essze: [18, 6] });
@@ -28,4 +28,10 @@ test('csak szerveren igazolt értékelés fizet', () => {
 });
 test('minden hivatkozott kép megvan', () => {
   for (const n of ['taj', 'terep', ...[1, 2, 3].flatMap((a) => [1, 2, 3, 4].flatMap((f) => [`g${a}${f}`, `d_fal${a}${f}`])), ...['house', 'mill', 'watch'].flatMap((b) => [1, 2, 3, 4].map((f) => `e_${b}${f}`)), 'epito', 'kovacs', 'molnar', 'fuvaros', 'kronikas', 'gyogyito', 't1', 't2', 't3', 't4', 't5', 'f1', 'f2', 'f3', 'szeker', 'kovet', 'or', 'tudos', 'foldmuves', 'favago', 'kofarago', 'acs', 'kereskedo']) assert.ok(fs.existsSync(new URL(`../public/assets/korter/birodalom43/${n}.webp`, import.meta.url)), n);
+});
+test('minden járó és dolgozó figurának megvan a mozgóképe, a gyorsításhoz feladat kell', () => {
+  const J = fs.readFileSync(new URL('../src/vilag/Jatek.jsx', import.meta.url), 'utf8'); const F = [...J.match(/const LAK = \[(.*)\];/)[1].matchAll(/\['(\w+)', '\w+'(, '\w+')?\]/g)]; assert.ok(F.length >= 10);
+  const van = (n) => assert.ok(fs.existsSync(new URL(`../public/assets/korter/birodalom43/${n}.webp`, import.meta.url)), n);
+  F.forEach(([, n, hova]) => { van(`m_${n}_a`); van(hova ? `m_${n}_j` : `m_${n}_m`); }); ['m_or_j', 'm_or_a', 'm_kovet_j', 'm_kovet_a', 'm_epito_m', 'e_gold'].forEach(van);
+  assert.match(sql, /if t\.spur < 1 then raise exception/);
 });
