@@ -128,7 +128,7 @@ create or replace function public._bv_rules() returns jsonb language sql immutab
  "metal":{"n":"Ércbánya","d":"A szerszám- és fegyverkészítés alapja.","c":[0,23,15,0,5],"t":2,"w":3,"e":[0,0,0,7,0],"br":"gaz"},
  "storage":{"n":"Magtár","d":"Növeli a tárolható készletet.","c":[0,23,10,0,2],"t":2,"w":0,"cap":90,"br":"gaz"},
  "market":{"n":"Piac","d":"Bevétel, árucsere és ajánlatok a többi településnek.","c":[0,30,17,0,8],"t":2,"w":2,"e":[0,0,0,0,8],"hall":2,"br":"gaz"},
- "workshop":{"n":"Kovácsműhely","d":"Kézműves bevétel. Szintenként 2 fémet használ körönként.","c":[0,28,15,6,4],"t":2,"w":2,"e":[0,0,0,0,11],"in":2,"br":"gaz"},
+ "workshop":{"n":"Kovácsműhely","d":"Kézműves bevétel. Szintenként 2 fémet használ el minden termeléskor.","c":[0,28,15,6,4],"t":2,"w":2,"e":[0,0,0,0,11],"in":2,"br":"gaz"},
  "mill":{"n":"Malom","d":"A terményfeldolgozás javítja az ellátást.","c":[0,40,22,5,8],"t":3,"w":2,"e":[14,0,0,0,0],"hall":2,"br":"gaz"},
  "watch":{"n":"Őrtorony","d":"Biztonság, és itt állítható fel őrség.","c":[0,26,30,4,8],"t":3,"w":1,"def":12,"hall":2,"br":"ved"},
  "goldmine":{"n":"Aranybánya","lv":["Aranymosó","Aranybánya","Mélybánya","Kincstári bánya"],"d":"Aranyat termel ki. Az arany gyorsításra és anyagvásárlásra való; a gyorsításhoz feladatot is meg kell oldani.","c":[0,42,34,10,18],"t":4,"w":2,"au":1,"one":true,"hall":2,"br":"gaz"},
@@ -156,12 +156,12 @@ create or replace function public._bv_rules() returns jsonb language sql immutab
 "tech":{
  "nyomasos":{"n":"Háromnyomásos gazdálkodás","br":"gaz","c":4,"e":"+15% élelem","d":"A föld egyharmada pihen, a többin őszi és tavaszi vetés van: nő a termés."},
  "ceh":{"n":"Céhszervezet","br":"gaz","c":6,"e":"+25% műhely- és piaci bevétel","d":"A céh szabályozza a minőséget, az árat és a mesterré válást."},
- "hitel":{"n":"Váltó és hitel","br":"gaz","c":8,"e":"+4 pénz körönként, olcsóbb vásárlás","d":"A váltóval nem kell pénzt szállítani, a hitel nagyobb üzletet enged."},
+ "hitel":{"n":"Váltó és hitel","br":"gaz","c":8,"e":"+4 pénz termelésenként, olcsóbb vásárlás","d":"A váltóval nem kell pénzt szállítani, a hitel nagyobb üzletet enged."},
  "kovar":{"n":"Kővárépítés","br":"ved","c":4,"e":"a fal olcsóbb (−25%) és fele idő alatt kész","d":"A tatárjárás után IV. Béla kővárak építésére ösztönzött, mert a kővárak jobban ellenálltak."},
  "banderium":{"n":"Szervezett őrség","br":"ved","c":6,"e":"őrségenként +3 biztonság a portyázók ellen","d":"A fizetett, felszerelt csapat megbízhatóbb, mint az alkalmi fegyveres."},
  "bastya":{"n":"Olaszbástyás erőd","br":"ved","c":8,"e":"+15 biztonság a portyázók ellen","d":"A 16. századi ágyúk ellen alacsony, vastag falú, sarokbástyás erődöket építettek."},
  "irasbeli":{"n":"Kancellária, írásbeliség","br":"all","c":4,"e":"+1 igazgatási kapacitás","d":"Az oklevél nyomot hagy: a jogok és adók számon kérhetők."},
- "jog":{"n":"Írott városjog","br":"all","c":6,"e":"+1 bizalom körönként","d":"A leírt kiváltság megvéd az önkénytől, és vonzza a betelepülőket."},
+ "jog":{"n":"Írott városjog","br":"all","c":6,"e":"+1 bizalom folyamatosan","d":"A leírt kiváltság megvéd az önkénytől, és vonzza a betelepülőket."},
  "hivatal":{"n":"Szakképzett hivatalnokok","br":"all","c":8,"e":"+2 igazgatási kapacitás","d":"A jogban járatos, fizetett tisztviselő a központtól függ, nem a helyi uraktól."},
  "iskola":{"n":"Káptalani iskola","br":"kul","c":4,"e":"gyorsabb népességnövekedés","d":"A középkorban az egyházi iskolák adták az írástudók nagy részét."},
  "nyomda":{"n":"Könyvnyomtatás","br":"kul","c":6,"e":"minden helyes válasz +1 kutatási pont","d":"Gutenberg után a könyv olcsóbb lett, a tudás gyorsabban terjedt."},
@@ -370,14 +370,14 @@ begin
   elsif act = 'speed' then   -- 8 arany + 1 megoldott feladat: legalább 4 körös munka egyszer, legfeljebb 25%-kal rövidül
     select e into x from jsonb_array_elements(t.q) e where (e->>'p')::int = (p->>'p')::int;
     if x is null then raise exception 'Itt nem folyik építkezés.'; end if;
-    if (x->>'t')::int < 4 then raise exception 'Csak legalább 4 körös munka gyorsítható. Rövidebbhez kérj anyagkedvezményt!'; end if;
+    if (x->>'t')::int < 4 then raise exception 'Ez rövid munka, hamar elkészül, nem kell gyorsítani.'; end if;
     if x ? 's' then raise exception 'Ezt a munkát már gyorsítottad.'; end if;
-    n := least((x->>'t')::int / 4, (x->>'left')::int - 1); if n < 1 then raise exception 'A következő körben úgyis elkészül.'; end if;
+    n := least((x->>'t')::int / 4, (x->>'left')::int - 1); if n < 1 then raise exception 'Mindjárt elkészül, nem kell gyorsítani.'; end if;
     if t.gold < 8 then raise exception 'Ehhez 8 arany kell. Bányászd ki, vagy oldj meg feladatot!'; end if;
     if t.spur < 1 then raise exception 'A gyorsításhoz előbb oldj meg egy feladatot!'; end if;
     update public.bv_town set gold = gold - 8, spur = spur - 1,
       q = (select jsonb_agg(case when e = x then e || jsonb_build_object('left', (e->>'left')::int - n, 's', true) else e end) from jsonb_array_elements(t.q) e) where bv_town.id = p_id;
-    return format('A tudás gyorsít: %s körrel hamarabb elkészül.', n);
+    return format('A tudás gyorsít: %s idővel hamarabb elkészül.', public._bv_ido(w, n));
 
   elsif act = 'disc' then   -- 2 kutatási pont: 10% anyagkedvezmény a következő, ebbe az ágba tartozó építkezésre
     br := p->>'br'; if br not in ('gaz', 'ved', 'all', 'kul') then raise exception 'Ismeretlen ág.'; end if;
@@ -386,7 +386,7 @@ begin
     update public.bv_town set disc = br, kp = t.kp || jsonb_build_object(br, (t.kp->>br)::int - a) || jsonb_build_object('alt', (t.kp->>'alt')::int - b) where bv_town.id = p_id; return 'A következő ide tartozó épület 10%-kal kevesebb anyagba kerül.';
   elsif act = 'goldbuy' then   -- 5 arany: 10 fa vagy 10 kő, körönként egyszer
     i := (p->>'r')::int; if i not in (2, 3) then raise exception 'Aranyért csak fát vagy követ vehetsz.'; end if;
-    if t.buy_at = w.round then raise exception 'Körönként egyszer vásárolhatsz aranyért.'; end if; if t.gold < 5 then raise exception 'Ehhez 5 arany kell.'; end if;
+    if t.buy_at = w.round then raise exception 'Most vásároltál aranyért. A következő termelés után megint lehet.'; end if; if t.gold < 5 then raise exception 'Ehhez 5 arany kell.'; end if;
     if t.res[i] + 10 > c.cap then raise exception 'Nem fér a raktárba.'; end if; t.res[i] := t.res[i] + 10;
     update public.bv_town set res = t.res, gold = gold - 5, buy_at = w.round where bv_town.id = p_id; return 'Megérkezett a 10 egység.';
 
@@ -436,7 +436,7 @@ begin
     if (d->>'mk')::boolean and public._bv_lv(t.b, 'market') < 1 then raise exception 'Működő piac kell hozzá.'; end if;
     if act = 'gov' and c.vill + 1 < (d->>'min')::int then raise exception 'Legalább % település kell hozzá.', d->>'min'; end if;
     n := case act when 'loc' then 6 - (w.round - t.loc_at) else 8 - (w.round - t.gov_at) end;
-    if n > 0 then raise exception 'Az előző átalakítás óta kevés idő telt el: még % kör.', n; end if;
+    if n > 0 then raise exception 'Az előző átalakítás óta kevés idő telt el: várj még ennyit: %.', public._bv_ido(w, n); end if;
     if t.trust < 50 then raise exception 'Legalább 50%% bizalom kell a változáshoz.'; end if;
     cost := array[0, 0, 0, 0, (d->>case act when 'loc' then 'fee' else 'cost' end)::int]; perform public._bv_need(t.res, cost);
     if act = 'loc' then update public.bv_town set loc = id, loc_at = w.round, res = public._bv_sub(t.res, cost) where bv_town.id = p_id;
@@ -449,7 +449,7 @@ begin
     return (d->>'n') || ' lépett életbe.';
 
   elsif act = 'program' then
-    if w.round - t.prog_at < 5 then raise exception '5 körönként egy közös program indítható.'; end if;
+    if w.round - t.prog_at < 5 then raise exception 'Nemrég volt közös program. Várj még egy kicsit!'; end if;
     perform public._bv_need(t.res, '{0,0,0,0,10}');
     if p->>'k' = 'food' then update public.bv_town set res = public._bv_sub(t.res, '{-5,0,0,0,10}'), trust = least(100, trust + 3), prog_at = w.round where bv_town.id = p_id;
     else update public.bv_town set res = public._bv_sub(t.res, '{0,-4,-4,0,10}'), prog_at = w.round where bv_town.id = p_id; end if;
@@ -491,11 +491,11 @@ begin
     select * into o from public.bv_town where bv_town.id = tl.owner for update;
     if o.tile = tl.n then raise exception 'A központi település nem foglalható el.'; end if;
     if public._bv_friend(t, o) then raise exception 'Szövetségessel nem vitázhatsz a határon.'; end if;
-    if w.round < public._bv_prot(w) then raise exception 'Kezdővédelem: határvita a %. körtől lehetséges.', public._bv_prot(w); end if;
-    if w.round - t.push_at < 3 then raise exception 'Két határvita között 3 körnek kell eltelnie.'; end if;
-    if o.hit_at = w.round then raise exception 'Ebben a körben már vitatták a határát.'; end if;
+    if w.round < public._bv_prot(w) then raise exception 'Kezdővédelem: határvita még % múlva lehetséges.', public._bv_ido(w, public._bv_prot(w) - w.round); end if;
+    if w.round - t.push_at < 3 then raise exception 'Nemrég vitattál határt. Várj egy kicsit a következővel!'; end if;
+    if o.hit_at = w.round then raise exception 'Épp most vitatták a határát. Próbáld kicsit később!'; end if;
     if o.score < t.score * .6 then raise exception '% sokkal gyengébb nálad: a kisebb településeket szabály védi.', o.town; end if;
-    if tl.safe_until > w.round then raise exception 'Itt nemrég rendeződött a határ: még % kör nyugalom.', tl.safe_until - w.round; end if;
+    if tl.safe_until > w.round then raise exception 'Itt nemrég rendeződött a határ: még % nyugalom.', public._bv_ido(w, tl.safe_until - w.round); end if;
     if t.guard < 2 then raise exception 'Legalább 2 őrségi csapat kell hozzá.'; end if;
     perform public._bv_need(t.res, '{15,0,0,0,25}');
     update public.bv_town set push_at = w.round where bv_town.id = t.id; update public.bv_town set hit_at = w.round where bv_town.id = o.id;
@@ -577,6 +577,11 @@ begin
   raise exception 'Ismeretlen művelet.';
 end $$;
 
+-- ennyi kör valódi ideje, emberi formában
+create or replace function public._bv_ido(w public.bv_world, n int) returns text language sql stable as $$
+  select case when s < 60 then s || ' másodperc' when s < 3600 then round(s / 60.0) || ' perc' else round(s / 3600.0, 1)::text || ' óra' end
+  from (select greatest(n, 1) * case when (w.s->>'rounds')::int > 0 or w.fast_until > now() then (w.s->>'tick')::int else 1800 end s) z;
+$$;
 create or replace function public._bv_prot(w public.bv_world) returns int language sql immutable as $$
   select case when (w.s->>'rounds')::int > 0 then greatest(3, least(25, (w.s->>'rounds')::int / 4)) else 25 end;
 $$;
@@ -1036,7 +1041,7 @@ begin
   if m.id is not null and not coalesce(m.is_teacher, false) then
     select count(*) into n from public.bv_world where host_member = m.id and state <> 'ended'; if n >= 3 then raise exception 'Egyszerre három futó világod lehet. Előbb zárj le egyet!'; end if;
   end if;
-  mins := coalesce((p->>'perc')::int, 0); if mins <> 0 then mins := greatest(10, least(90, mins)); end if; tk := coalesce((p->>'tick')::int, 20); if tk not in (0, 20, 60, 120) or (tk = 0 and (tip <> 'solo' or mins > 0)) then tk := 20; end if;
+  mins := coalesce((p->>'perc')::int, 0); if mins <> 0 then mins := greatest(10, least(90, mins)); end if; tk := coalesce((p->>'tick')::int, 20); if tk not in (20, 60, 120) then tk := 20; end if;
   s := jsonb_build_object('tipus', tip, 'camp', p->>'camp', 'rounds', mins * 60 / greatest(tk, 20), 'tick', tk, 'home', case when p->>'home' = 'ki' then 'ki' else 'nappal' end, 'capg', greatest(0, least(999, coalesce((p->>'capg')::int, 40))), 'capk', greatest(0, least(999, coalesce((p->>'capk')::int, 15))), 'teams', case when tip = 'solo' then 0 else greatest(0, least(8, coalesce((p->>'teams')::int, 0))) end,
     'rival', coalesce((p->>'rival')::boolean, true), 'szint', case when p->>'szint' = 'mind' then 'mind' else 'kozep' end, 'topics', coalesce(p->'topics', '[]'));
   if s->>'teams' = '1' then s := s || '{"teams":0}'; end if;
@@ -1055,7 +1060,7 @@ begin
   perform public._bv_map(p_w, n);
   for t in select id from public.bv_town where world_id = p_w order by random() loop perform public._bv_place(p_w, t.id); end loop;
   update public.bv_town z set seen = 0, sync_at = now() where z.world_id = p_w;
-  update public.bv_world set state = 'running', round = 0, next_at = case when s->>'tick' = '0' then 'infinity' else now() + make_interval(secs => (s->>'tick')::int) end, fast_until = now() + interval '45 minutes' where id = p_w;
+  update public.bv_world set state = 'running', round = 0, next_at = now() + make_interval(secs => (s->>'tick')::int), fast_until = now() + interval '45 minutes' where id = p_w;
   perform public._bv_say(p_w, 0, null, 'Megalakultak a települések. Kezdődik az építkezés!');
 end $$;
 
@@ -1100,11 +1105,8 @@ begin
   elsif p_act = 'unbot' then if w.state <> 'lobby' then raise exception 'A játék már elindult.'; end if; delete from public.bv_town where world_id = w.id and id = (p->>'town')::uuid and (bot is not null or member_id is distinct from (c.m).id);
   elsif p_act = 'start' then if w.state <> 'lobby' then raise exception 'A játék már elindult.'; end if; perform public._bv_start(w.id);
   elsif p_act = 'pause' then update public.bv_world set state = 'paused' where id = w.id and state = 'running';
-  elsif p_act = 'resume' then update public.bv_world set state = 'running', next_at = case when s->>'tick' = '0' then 'infinity' else now() + interval '10 seconds' end, fast_until = now() + interval '45 minutes' where id = w.id and state = 'paused';
+  elsif p_act = 'resume' then update public.bv_world set state = 'running', next_at = now() + interval '10 seconds', fast_until = now() + interval '45 minutes' where id = w.id and state = 'paused';
   elsif p_act = 'fast' then update public.bv_world set fast_until = now() + interval '45 minutes', next_at = least(next_at, now() + interval '10 seconds') where id = w.id and state = 'running';
-  elsif p_act = 'next' then   -- kézi körléptetés, csak egyjátékos kézi módban
-    if w.s->>'tick' <> '0' or w.state <> 'running' then raise exception 'Ebben a játékban magától telik az idő.'; end if;
-    update public.bv_world set next_at = now() where id = w.id; perform public._bv_tick(w.id);
   elsif p_act = 'rule' then   -- futás közben is állítható szabályok
     update public.bv_world set s = s || jsonb_strip_nulls(jsonb_build_object('rival', (p->>'rival')::boolean, 'capg', case when p ? 'capg' then greatest(0, least(999, (p->>'capg')::int)) end, 'capk', case when p ? 'capk' then greatest(0, least(999, (p->>'capk')::int)) end, 'topics', p->'topics')) where id = w.id and state <> 'ended';
   elsif p_act = 'essay' then
@@ -1139,7 +1141,7 @@ declare c record; w public.bv_world%rowtype; t public.bv_town%rowtype; k record;
 begin
   c := public._bv_caller(p_token, p_world); w := c.w;
   -- saját, hosszú játék: amíg a diák a KorTérben van, órai tempó
-  if w.state = 'running' and w.s->>'tipus' = 'solo' and w.s->>'tick' <> '0' and coalesce(w.fast_until, '-infinity') < now() + interval '40 minutes' then
+  if w.state = 'running' and w.s->>'tipus' = 'solo' and coalesce(w.fast_until, '-infinity') < now() + interval '40 minutes' then
     perform public._bv_tick(p_world); update public.bv_world set fast_until = now() + interval '45 minutes', next_at = least(next_at, now() + make_interval(secs => (s->>'tick')::int)) where id = p_world and state = 'running';
   end if;
   w := public._bv_tick(p_world);

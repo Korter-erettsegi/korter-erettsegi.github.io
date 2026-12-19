@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { useDialog } from '../escape/Player.jsx';
 import { toast } from '../hero.jsx';
-import { BR, KIND, rpc } from './api.js';
+import { BR, KIND, ido, rpc } from './api.js';
 
 export function Ablak({ title, onClose, children }) {
   const ref = useDialog(title, onClose);
@@ -35,8 +35,8 @@ export function Gyorsit({ q, n, br, cim, me, tok, id, act, busy, reload }) {
   useEffect(() => { if (o && !me.spur && !k && !wait) ker(); }, [o]); // eslint-disable-line react-hooks/exhaustive-deps
   const pick = async (i) => { if (a || wait) return; setWait(true); try { const r = await rpc('bv_answer', tok, { p_world: id, p_choice: i }); setA({ ...r, i }); await reload(); } catch (e) { toast(e.message, 'bad'); setO(false); } finally { setWait(false); } };
   const zar = () => { setO(false); setK(null); setA(null); }; const mehet = me.spur > 0 && me.gold >= 8;
-  return <><button type="button" className="btn btn-sm btn-primary" disabled={busy} onClick={() => setO(true)}>⏩ Gyorsítás: −{n} kör</button>
-    {o && <Ablak title={`Gyorsítás: ${cim}`} onClose={zar}><p>Egy megoldott feladat ⚡ és 8 🪙: <b>{n} körrel</b> hamarabb kész. Most van: <b>{me.spur} ⚡ · {me.gold} 🪙</b></p>
+  return <><button type="button" className="btn btn-sm btn-primary" disabled={busy} onClick={() => setO(true)}>⏩ Gyorsítás: −{ido(n)}</button>
+    {o && <Ablak title={`Gyorsítás: ${cim}`} onClose={zar}><p>Egy megoldott feladat ⚡ és 8 🪙: <b>{ido(n)}</b> időt nyersz. Most van: <b>{me.spur} ⚡ · {me.gold} 🪙</b></p>
       {k && <div className="bv-q1"><Kerdes q={k} a={a} wait={wait} pick={pick} /></div>}{wait && !k && <p role="status">Jön a feladat…</p>}
       {(a || me.spur > 0) && <div className="row gap wrap mt">{mehet && <button type="button" className="btn btn-primary" disabled={busy || wait} onClick={async () => { await act('speed', { p: q.p }); zar(); }}>⏩ Gyorsítom (8 🪙 1 ⚡)</button>}{(!mehet || (a && !a.ok)) && <button type="button" className="btn" disabled={wait} onClick={ker}>{a ? 'Új feladat' : 'Feladatot kérek'}</button>}</div>}
       {me.spur > 0 && me.gold < 8 && <p className="small">Még {8 - me.gold} arany hiányzik: adja az aranybánya, vagy egy újabb feladat.</p>}</Ablak>}</>;

@@ -2,7 +2,7 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import TAJ from './taj.json';
 import csapat from './csapat.js';
-import { IMG, LVL, RES, TERR, TIER, colorOf, price, tierOf } from './api.js';
+import { IMG, LVL, RES, TERR, TIER, colorOf, ido, mente, price, tierOf } from './api.js';
 import { Cost } from './Jatek.jsx';
 
 const W = TAJ.w; const H = TAJ.h;
@@ -111,11 +111,11 @@ function Map({ st, R, me, act, busy, map, setTab }) {
       <div className="bv-reteg">{me && <button type="button" aria-pressed={grow} className={grow ? 'on' : ''} onClick={() => setGrow(!grow)}>🚩 Terjeszkedés</button>}<button type="button" aria-pressed={grid} className={grid ? 'on' : ''} onClick={() => setGrid(!grid)}>⬡ Rács</button></div>
     </div>
     <section className="panel bv-box" aria-live="polite">{!s ? <p>Válassz egy helyet a térképen!</p> : <><h2>{own?.tile === sel ? own.town : `${TERR[s[3]]} ${nm(sel)}`}</h2>
-      {own?.tile === sel ? <><p><b>{TIER[tierOf(own, lands.find((l) => l.t === own.id).s.size - 1)]}</b>{own.empire ? ` · ${own.empire} központja` : ''}</p></> : <p>{R.kinds[s[3]].n} · körönként {R.kinds[s[3]].y.map((y, i) => (y ? `+${y} ${RES[i][1]}` : '')).filter(Boolean).join(' ')}</p>}
+      {own?.tile === sel ? <><p><b>{TIER[tierOf(own, lands.find((l) => l.t === own.id).s.size - 1)]}</b>{own.empire ? ` · ${own.empire} központja` : ''}</p></> : <p>{R.kinds[s[3]].n} · {mente()} {R.kinds[s[3]].y.map((y, i) => (y ? `+${y} ${RES[i][1]}` : '')).filter(Boolean).join(' ')}</p>}
       {own ? <p><span className="bv-dot" style={{ background: colorOf(own.color) }} /> {own.tile === sel ? '' : <><b>{own.empire || own.town}</b> – </>}{own.name}{own.bot ? ` (${LVL[own.bot][0].toLowerCase()} gép)` : ''}<br /><small>{R.gov[own.gov].n} · biztonság {own.sec} · {own.score} pont{own.id !== me?.id && fr ? ' · szövetséges' : ''}</small></p> : <p>Független falu.</p>}
       {me && own?.id === me.id && own.tile === sel && <button type="button" className="btn btn-primary" onClick={() => setTab('telep')}>🏘️ Belépek a településre</button>}
       {me && !own && (near(s) ? <><p>Csatlakozás: <Cost c={cost} res={me.res} /></p><button type="button" className="btn btn-primary" disabled={busy} onClick={() => act('annex', { n: sel })}>Csatlakozási szerződés</button><p className="small muted">2. szintű igazgatási udvar, piac és 55% bizalom kell. Kapacitásod: {me.vill + 1}/{me.admin} település.{me.vill + 1 >= me.admin ? ' Ennél több már rontja a bizalmat: fejleszd az államszervezetet!' : ''}</p></> : <p className="small muted">Csak a területeddel szomszédos falu csatlakozhat. A 🚩 Terjeszkedés gomb megmutatja, melyek azok.</p>)}
-      {me && own && !fr && own.tile !== sel && st.s.rival && near(s) && <><h3>Határvita</h3><p>A te erőd: <b>{me.push}</b> · a védelem: <b>{own.sec}</b>. {me.push > own.sec ? 'Most te vagy az erősebb.' : 'Most a másik fél az erősebb.'}</p><p><Cost c={[15, 0, 0, 0, 25]} res={me.res} /> · 2 őrségi csapat</p><button type="button" className="btn" disabled={busy || !!safe || st.round < st.prot} onClick={() => act('push', { n: sel })}>Igényt jelentek be</button><p className="small muted">{st.round < st.prot ? `Kezdővédelem: a ${st.prot}. körtől lehetséges.` : safe ? `Nyugalom még ${safe - st.round} körig.` : 'A siker 5, a kudarc 4 bizalomba kerül; kudarcnál egy csapat is elvész. A kutatás itt nem ad előnyt.'}</p></>}
+      {me && own && !fr && own.tile !== sel && st.s.rival && near(s) && <><h3>Határvita</h3><p>A te erőd: <b>{me.push}</b> · a védelem: <b>{own.sec}</b>. {me.push > own.sec ? 'Most te vagy az erősebb.' : 'Most a másik fél az erősebb.'}</p><p><Cost c={[15, 0, 0, 0, 25]} res={me.res} /> · 2 őrségi csapat</p><button type="button" className="btn" disabled={busy || !!safe || st.round < st.prot} onClick={() => act('push', { n: sel })}>Igényt jelentek be</button><p className="small muted">{st.round < st.prot ? `Kezdővédelem: még ${ido(st.prot - st.round)}.` : safe ? `Nyugalom még ${ido(safe - st.round)}.` : 'A siker 5, a kudarc 4 bizalomba kerül; kudarcnál egy csapat is elvész. A kutatás itt nem ad előnyt.'}</p></>}
       {me && own && own.id !== me.id && <button type="button" className="btn btn-sm" onClick={() => setTab('kapcs')}>🤝 Kapcsolatok</button>}</>}</section>
   </div>;
 }

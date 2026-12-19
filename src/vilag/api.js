@@ -42,6 +42,11 @@ const ART = { hall: ['guild', 'e_hall', 'e_hall', 'castle'], house: ['e_house4']
 const REF = { house: ['e_house4', 'e_house4', 'apartment', 'apartment'], workshop: ['e_workshop', 'e_workshop', 'factory', 'factory'], hall: ['guild', 'guild', 'guild', 'guild'] };
 export const IMG = './assets/korter/birodalom43/';
 export const art = (id, l, camp) => { const a = (camp === 'reform' && REF[id]) || ART[id] || ['hut']; return `${IMG}${a[Math.min(l, a.length) - 1]}.webp`; };
+// A szerver termelési ütemekben számol, a játékos valódi időt lát
+let UT = 20; export const setUtem = (len) => { UT = len || 20; };
+export const ora = (mp) => { const s = Math.max(1, Math.round(mp)); return s < 3600 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : `${Math.floor(s / 3600)} ó ${String(Math.floor((s % 3600) / 60)).padStart(2, '0')} p`; };
+export const ido = (n) => { const s = n * UT; return s < 60 ? `${s} mp` : s < 3600 ? `${Math.floor(s / 60)} perc${s % 60 ? ` ${s % 60} mp` : ''}` : `${Math.floor(s / 3600)} óra${s % 3600 ? ` ${Math.round((s % 3600) / 60)} perc` : ''}`; };
+export const mente = (n = 1) => { const s = n * UT; return s === 1800 ? 'félóránként' : s === 3600 ? 'óránként' : s === 60 ? 'percenként' : s % 60 ? `${s} másodpercenként` : `${s / 60} percenként`; };
 // Építési fázis a hátralévő időből: 0–24% alapozás, 25–59% szerkezet, 60–99% falazás, tetőzés. A kész kép csak a befejezéskor jelenik meg.
 export const FAZ = ['', 'Alapozás', 'Szerkezetépítés', 'Falazás, tetőzés'];
 export const halad = (q, kor = 0) => Math.min(.99, Math.max(0, (q.t - q.left + kor) / q.t));

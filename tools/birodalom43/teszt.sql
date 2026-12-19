@@ -58,8 +58,8 @@ begin
   select * into o from bv_town where id = t.id; perform ok(o.gold = t.gold + 18 and o.tk = t.tk + 6, 'L04 elfogadott esszé: +18 arany, +6 kutatás, egyszer');
   -- elköltés
   update bv_town set res = '{300,300,300,300,300}', b = b || '[{"p":12,"b":"storage","l":4}]', q = '[]', plan = '[]' where id = t.id; g0 := o.gold;
-  perform bv_act(tk('A1'), w, 'goldbuy', '{"r":3}'); perform hiba(format('select bv_act(tk(%L), %L, %L, %L)', 'A1', w, 'goldbuy', '{"r":3}'), '%Körönként egyszer%'); select * into t from bv_town where id = t.id; perform ok(t.res[3] = 310 and t.gold = g0 - 5, '5 arany = 10 kő, körönként egyszer');
-  perform bv_act(tk('A1'), w, 'build', '{"b":"stone","p":14}'); perform hiba(format('select bv_act(tk(%L), %L, %L, %L)', 'A1', w, 'speed', '{"p":14}'), '%legalább 4 körös%'); perform bv_act(tk('A1'), w, 'cancel', '{"p":14}');
+  perform bv_act(tk('A1'), w, 'goldbuy', '{"r":3}'); perform hiba(format('select bv_act(tk(%L), %L, %L, %L)', 'A1', w, 'goldbuy', '{"r":3}'), '%Most vásároltál%'); select * into t from bv_town where id = t.id; perform ok(t.res[3] = 310 and t.gold = g0 - 5, '5 arany = 10 kő, körönként egyszer');
+  perform bv_act(tk('A1'), w, 'build', '{"b":"stone","p":14}'); perform hiba(format('select bv_act(tk(%L), %L, %L, %L)', 'A1', w, 'speed', '{"p":14}'), '%rövid munka%'); perform bv_act(tk('A1'), w, 'cancel', '{"p":14}');
   perform hiba(format('select bv_act(tk(%L), %L, %L, %L)', 'A1', w, 'tech', '{"id":"bastya"}'), 'Előbb%'); perform bv_act(tk('A1'), w, 'disc', '{"br":"gaz"}'); update bv_town set res = '{300,300,300,300,300}' where id = t.id; perform bv_act(tk('A1'), w, 'build', '{"b":"house","p":15}'); select * into t from bv_town where id = t.id; perform ok(t.res[2] = 300 - 20 and t.disc is null, '10% anyagkedvezmény egyszer'); perform bv_act(tk('A1'), w, 'cancel', '{"p":15}');
   update bv_town set fort = 1 where id = t.id;
   perform bv_act(tk('A1'), w, 'public', '{"k":"wall"}'); g0 := (select gold from bv_town where id = t.id); update bv_town set spur = 0 where id = t.id; perform hiba(format('select bv_act(tk(%L), %L, %L, %L)', 'A1', w, 'speed', '{"p":-1}'), '%előbb oldj meg%');
@@ -77,8 +77,8 @@ begin
   -- idő: éjszaka nem halad, hosszú távollét korlátos
   update bv_world set fast_until = '2000-01-01' where id = w; perform ok((_bv_next((select z from bv_world z where id = w), timestamptz '2027-01-12 19:45+01')) = timestamptz '2027-01-13 07:00+01' and (_bv_next((select z from bv_world z where id = w), timestamptz '2027-01-12 10:00+01')) = timestamptz '2027-01-12 10:30+01', 'T09 otthoni tempó csak 7 és 20 óra között');
   update bv_world set next_at = now() - interval '5 days' where id = w; select round into n from bv_world where id = w; for i in 1..6 loop perform _bv_tick(w); end loop; perform ok((select round from bv_world where id = w) - n between 20 and 28, 'öt nap távollét: legfeljebb egy nap pótlás (' || ((select round from bv_world where id = w) - n) || ' kör)');
-  -- kézi körös mód
-  w3 := bv_create(tk('A3'), null, '{"tipus":"solo","camp":"free","perc":0,"tick":0,"bots":[2]}'); update bv_world set created_at = now() - interval '1 day' where id = w3; s := bv_state(tk('A3'), w3); perform ok((s->>'round')::int = 0 and s->>'next_in' is null, 'kézi mód: magától nem telik'); perform bv_admin(tk('A3'), w3, 'next'); perform ok((select round from bv_world where id = w3) = 1, 'kézi körléptetés');
+  -- nincs kézi léptetés: mindig magától telik az idő
+  w3 := bv_create(tk('A3'), null, '{"tipus":"solo","camp":"free","perc":0,"tick":0,"bots":[2]}'); s := bv_state(tk('A3'), w3); perform ok((s->'s'->>'tick')::int = 20 and (s->>'next_in')::numeric > 0, 'az idő mindig magától telik'); perform hiba(format('select bv_admin(tk(%L), %L, %L)', 'A3', w3, 'next'), '%');
   -- közös világ: tanár és 31 diák, csapatok
   perform set_config('t.uid', '00000000-0000-0000-0000-000000000001', true); w2 := bv_create(null, (select id from classes where name = 'A'), '{"tipus":"kozos","camp":"hunyadi","perc":45,"teams":2,"rival":true,"capg":40,"capk":15}'); perform set_config('t.uid', '', true);
   perform bv_admin(tk('A0'), w2, 'join'); for i in 1..31 loop perform bv_admin(tk('A' || i), w2, 'join'); end loop; perform hiba(format('select bv_admin(tk(%L), %L, %L)', 'A32', w2, 'join'), '%megtelt%');
