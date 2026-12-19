@@ -119,7 +119,7 @@ begin
       if found then
         goalbonus := (g ->> 'bonus')::int;
         a.coins := a.coins + goalbonus;
-        update public.avatars set coins = coins + goalbonus
+        update public.avatars av0 set coins = av0.coins + goalbonus
           where member_id in (select id from public.class_members where class_id = cls) and member_id <> a.member_id;
         insert into public.hero_ledger(member_id, class_id, source, coins, note, seen)
           select m.id, cls, 'osztalycel', goalbonus, 'Teljesítettétek az osztály heti célját! 🎉', false
