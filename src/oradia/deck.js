@@ -16,7 +16,10 @@ export const magas = (t, w, pt, font = TX, ls = 1.22) => {
   let sor = 0; String(t).split('\n').forEach((l) => { let c = 0; sor += 1; l.split(' ').forEach((sz) => { const h = sz.length; if (c && c + 1 + h > n) { sor += 1; c = 0; } if (h > n) sor += Math.ceil(h / n) - 1; c += (c ? 1 : 0) + h; }); });
   return sor * pt * ls / 72;
 };
-export const meret = (t, w, h, max, min, font) => { let p = max; while (p > min && magas(t, w, p, font) > h) p -= 0.5; return p; };
+export const meret = (t, w, h, max, min, font) => {
+  const szo = Math.max(...String(t).split(/[\s–-]+/).map((x) => x.length)); // a leghosszabb szó is férjen ki egy sorba
+  let p = max; while (p > min && (magas(t, w, p, font) > h || szo * p * (font === CIM ? 0.62 : 0.53) > w * 72)) p -= 0.5; return p;
+};
 
 // fontos nevek, évszámok, fogalmak kiemelése
 export function kiemel(text, terms) {
@@ -33,7 +36,7 @@ export function kepHely(k, x, y, w, h) { const m = Math.min(w / k.w, h / k.h); c
 
 export function diak(A, opt = {}, csere = {}) {
   const c = STILUS[opt.stilus] || STILUS.ejkek; const { meta, ch } = A;
-  const o = { level: 'emelt', nyito: true, ido: true, terkep: 2, szoveg: 2, kepelemzes: 2, ok: true, szemely: true, fogalom: true, terkep2: true, kviz: 5, ...opt };
+  const o = { level: 'emelt', nyito: true, ido: true, terkep: 2, szoveg: 2, kepelemzes: 2, ok: true, szemely: true, fogalom: true, hely: true, terkep2: true, kviz: 5, ...opt };
   const D = []; const hasznalt = [];
   const terms = [...(ch.people || []).map((x) => x.n), ...(ch.concepts || []).map((x) => x.t), ...(ch.places || []).map((x) => x.n)];
   const szoveg = A.reszek.map((r) => `${r.cue} ${r.notes.join(' ')}`).join(' ');
@@ -41,7 +44,7 @@ export function diak(A, opt = {}, csere = {}) {
   const T = (text, x, y, w, h, size, e = {}) => ({ k: 'text', text, x, y, w, h, size, color: c.tinta, font: TX, ...e });
   const I = (kep, x, y, w, h, e = {}) => { if (!hasznalt.includes(kep)) hasznalt.push(kep); return { k: 'img', kep, x, y, w, h, fit: 'contain', ...e }; };
   const uj = (id, cim, p, e = {}) => { D.push({ id, cim, bg: c.papir, p, ...e }); };
-  const fej = (cim, kis) => [R(0, 0, 0.28, H, c.sotet), R(0.28, 0, 0.05, H, c.arany), ...(kis ? [T(kis.toUpperCase(), 0.75, 0.34, 9, 0.3, 12, { color: c.halk, bold: true, sp: 2 })] : []),
+  const fej = (cim, kis) => [R(0, 0, 0.28, H, c.sotet), R(0.28, 0, 0.05, H, c.arany), ...(kis ? [T(rovid(kis, 80).toUpperCase(), 0.75, 0.34, 9, 0.3, 12, { color: c.halk, bold: true, sp: 2 })] : []),
     T(cim, 0.75, kis ? 0.6 : 0.42, 11.8, 0.75, meret(cim, 11.8, 0.7, 32, 22, CIM), { font: CIM, bold: true, color: c.sotet, valign: 'middle' })];
   const lehet = (slide, kep) => (Object.prototype.hasOwnProperty.call(csere, slide) ? (csere[slide] ? [...A.kepek, ...A.terkepek, ...forrasKep, ...A.lex.map((l) => l.kep)].find((k) => k?.id === csere[slide]) || null : null) : kep);
 
@@ -56,7 +59,7 @@ export function diak(A, opt = {}, csere = {}) {
   const resz = A.reszek.map((r, i) => {
     if (par[i]) return par[i];
     const t = ` ${norm(`${r.cue} ${r.notes.join(' ')}`)} `; const cu = norm(r.cue);
-    const l = A.lex.filter((x) => x.kep && !volt.has(x.kep.id) && norm(x.t).length > 3 && t.includes(` ${norm(x.t)}`)).sort((a, b) => cu.includes(norm(b.t)) - cu.includes(norm(a.t)) || b.t.length - a.t.length)[0];
+    const l = A.lex.filter((x) => x.kep && (x.c !== 'topográfia' || A.mat.subject === 'foldrajz') && !volt.has(x.kep.id) && norm(x.t).length > 3 && t.includes(` ${norm(x.t)}`)).sort((a, b) => cu.includes(norm(b.t)) - cu.includes(norm(a.t)) || b.t.length - a.t.length)[0];
     if (l) volt.add(l.kep.id); return l?.kep || null;
   });
   const S = stems(`${A.cim} ${A.cim} ${szoveg}`); const tema = stems(A.cim);
@@ -64,13 +67,13 @@ export function diak(A, opt = {}, csere = {}) {
   const szabad = maradek.map((k) => ({ k, p: rang(k) })).sort((a, b) => b.p - a.p);
 
   // ---- 1. borító ----
-  const borito = (k) => rang(k) + (k.szines ? 2.5 : 0) - (volt.has(k.id) ? 1.5 : 0);
+  const borito = (k) => rang(k) + (k.szines ? 2.5 : 0) - (volt.has(k.id) ? 1.5 : 0) - (k.w / k.h > 2 ? 2 : 0);
   const fotok = [...kepek].filter((k) => k.fajta === 'kep').sort((a, b) => borito(b) - borito(a));
-  const bk = lehet('borito', fotok[0] || resz.find(Boolean) || terk[0] || null);
+  const bk = lehet('borito', fotok[0] || resz.find((k) => k?.fajta === 'illusztracio' && !k.terkepes) || null);
   const ev = meta.from != null ? (meta.from < 0 ? `Kr. e. ${-meta.from}${meta.to != null && meta.to !== meta.from ? (meta.to < 0 ? `–${-meta.to}` : ` – Kr. u. ${meta.to}`) : ''}` : `${meta.from}${meta.to && meta.to !== meta.from ? `–${meta.to}` : ''}`) : '';
   const bw = bk ? 7.0 : 11.8; const bp = meret(A.cim, bw, 2.5, 46, 28, CIM);
   uj('borito', A.cim, [...(bk ? [I(bk, 8.1, 0, W - 8.1, H, { fit: 'cover' }), R(8.0, 0, 0.1, H, c.arany)] : [R(W - 0.5, 0, 0.5, H, c.arany)]),
-    T((A.mat.title || '').replace(/^\d+\.\s*/, '').toUpperCase(), 0.75, 0.8, bw, 0.6, 13, { color: c.arany, bold: true, sp: 2, valign: 'top' }),
+    T((A.mat.title || '').replace(/^\d+\.\s*/, '').replace(/\s*\(OH-[^)]*\)/, '').toUpperCase(), 0.75, 0.8, bw, 0.6, 13, { color: c.arany, bold: true, sp: 2, valign: 'top' }),
     T(A.cim, 0.75, 1.7, bw, 2.8, bp, { font: CIM, bold: true, color: 'FFFFFF', valign: 'bottom' }), R(0.75, 4.75, 1.6, 0.06, c.arany),
     ...(ev ? [T(ev, 0.75, 4.95, bw, 0.6, 24, { color: c.arany, font: CIM })] : []),
     ...(bk ? [T(`Kép: ${rovid(bk.cim, 120)}`, 0.75, 6.65, bw, 0.4, 11, { color: 'B9C2D2' })] : [])],
@@ -130,14 +133,14 @@ export function diak(A, opt = {}, csere = {}) {
       let yy = y; const res = Math.min(0.28, Math.max(0, (h - sum(pt)) / P.length));
       P.forEach((q) => { const hh = magas(q.t, w - 0.35, pt) + 0.06; e.push(R(x, yy + pt / 72 * 0.42, 0.13, 0.13, c.arany), T(kiemel(q.t, terms), x + 0.35, yy, w - 0.35, hh, pt, { valign: 'top' })); yy += hh + 0.09 + res; });
     };
-    const alairas = (k, x, y, w) => [T(`${rovid(k.cim, 150)}${k.fajta === 'illusztracio' ? ' (mai illusztráció)' : ''}`, x, y, w, 0.5, 12, { italic: true, color: c.halk, valign: 'top' })];
+    const alairas = (k, x, y, w) => [T(`${rovid(k.cim, Math.round(w * 22))}${k.fajta === 'illusztracio' ? ' (mai illusztráció)' : ''}`, x, y, w, 0.5, 12, { italic: true, color: c.halk, valign: 'top' })];
     const kdoboz = (x, y, w, h = 0.75) => (kerdes ? [R(x, y, w, h, c.sotet, { r: 0.06 }), T([{ t: 'Kérdés:  ', b: true, color: c.arany }, { t: kerdes }], x + 0.2, y, w - 0.4, h, meret(`Kérdés:  ${kerdes}`, w - 0.4, h - 0.1, 17, 11), { color: 'FFFFFF', valign: 'middle' })] : []);
     if (!kep) { lista(0.75, 1.75, 11.8, kerdes ? 4.4 : 5.2); e.push(...kdoboz(0.75, 6.4, 11.8)); } else {
       const ar = kep.w / kep.h;
-      if (ar > 2.1) { // széles kép: felül
+      if (ar > 2.7) { // széles kép: felül
         const b = kepHely(kep, 0.75, 1.55, 11.8, 2.55); e.push(I(kep, b.x, b.y, b.w, b.h), ...alairas(kep, 0.75, 4.12, 11.8)); lista(0.75, 4.55, 11.8, kerdes ? 1.85 : 2.6); e.push(...kdoboz(0.75, 6.6, 11.8, 0.6));
       } else {
-        const kw = ar < 0.85 ? 4.1 : 5.5; const jobb = i % 2 === 0; const kx = jobb ? W - 0.6 - kw : 0.75; const tx = jobb ? 0.75 : 0.75 + kw + 0.45; const tw = 11.95 - kw - 0.45;
+        const kw = ar < 0.85 ? 4.1 : ar > 1.9 ? 6.1 : 5.5; const jobb = i % 2 === 0; const kx = jobb ? W - 0.6 - kw : 0.75; const tx = jobb ? 0.75 : 0.75 + kw + 0.45; const tw = 11.95 - kw - 0.45;
         const b = kepHely(kep, kx, 1.6, kw, 4.95); const y0 = Math.max(1.6, b.y - 0.2); e.push(R(b.x - 0.06, y0 - 0.06, b.w + 0.12, b.h + 0.12, c.lap, { line: c.vonal }), I(kep, b.x, y0, b.w, b.h), ...alairas(kep, kx, y0 + b.h + 0.12, kw));
         lista(tx, 1.65, tw, kerdes ? 4.45 : 5.3); e.push(...kdoboz(tx, 6.4, tw));
       }
@@ -187,12 +190,16 @@ export function diak(A, opt = {}, csere = {}) {
   }
 
   // ---- 11. fogalmak ----
-  const fo = (ch.concepts || []).filter((x) => x.x).map((x) => ({ ...x, kep: lexTalalat(x.t, A.lex.filter((l) => l.c === 'fogalom'))?.kep || null })).sort((a, b) => !!b.kep - !!a.kep).slice(0, 12);
-  if (o.fogalom) for (let s = 0; s < fo.length; s += 6) {
+  const kartyak = (kulcs, cimke, lista, c0) => {
+  const fo = lista.filter((x) => x.x).map((x) => ({ ...x, kep: lexTalalat(x.t, A.lex.filter((l) => l.c === c0))?.kep || null })).sort((a, b) => !!b.kep - !!a.kep).slice(0, 12);
+  for (let s = 0; s < fo.length; s += 6) {
     const cs = fo.slice(s, s + 6); if (s && cs.length < 2) break; const oszl = cs.length < 3 ? cs.length : cs.length === 4 ? 2 : 3; const sor = Math.ceil(cs.length / oszl); const cw = (11.85 - 0.25 * (oszl - 1)) / oszl; const hh = sor === 1 ? 3.6 : 2.6;
-    uj(`fogalom${s / 6}`, 'Fogalmak', [...fej(s ? 'Fogalmak (folytatás)' : 'Fogalmak', A.cim), ...cs.flatMap((x, i) => { const X = 0.75 + (i % oszl) * (cw + 0.25); const Y = 1.6 + Math.floor(i / oszl) * (hh + 0.2); const iw = x.kep ? 1.35 : 0; const t = rovid(x.x, 190); const tw = cw - 0.35 - (iw ? iw + 0.1 : 0);
+    uj(`${kulcs}${s / 6}`, cimke, [...fej(s ? `${cimke} (folytatás)` : cimke, A.cim), ...cs.flatMap((x, i) => { const X = 0.75 + (i % oszl) * (cw + 0.25); const Y = 1.6 + Math.floor(i / oszl) * (hh + 0.2); const iw = x.kep ? 1.35 : 0; const t = rovid(x.x, 190); const tw = cw - 0.35 - (iw ? iw + 0.1 : 0);
       return [R(X, Y, cw, hh, c.lap, { line: c.vonal, r: 0.03 }), R(X, Y, cw, 0.55, c.sotet), T(x.t, X + 0.15, Y, cw - 0.3, 0.55, meret(x.t, cw - 0.3, 0.5, 18, 12, CIM), { font: CIM, bold: true, color: 'FFFFFF', valign: 'middle' }), ...(x.kep ? [I(x.kep, X + cw - iw - 0.1, Y + 0.68, iw, 1.3, { fit: 'cover' })] : []), T(t, X + 0.15, Y + 0.65, tw, hh - 0.75, meret(t, tw, hh - 0.8, 15, 10.5), { valign: 'top' })]; })], { jegyzet: cs.map((x) => `${x.t}: ${x.x}`).join('\n') });
   }
+  };
+  if (o.fogalom) kartyak('fogalom', 'Fogalmak', ch.concepts || [], 'fogalom');
+  if (o.hely && A.mat.subject === 'foldrajz') kartyak('hely', 'Földrajzi nevek', (ch.places || []).map((x) => ({ t: x.n, x: x.x })), 'topográfia');
 
   // ---- 12. összefoglaló gondolattérkép ----
   if (o.terkep2 && A.reszek.length >= 3) {

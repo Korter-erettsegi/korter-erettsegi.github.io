@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { mondatok, pontok, idezet, kiosztas, terkepSor, idorend, kviz, szures, nevKulcs } from '../src/oradia/valogat.js';
+import { mondatok, pontok, idezet, kiosztas, terkepSor, idorend, kviz, szures, nevKulcs, okPar, potKviz } from '../src/oradia/valogat.js';
 import { diak, kiemel, STILUS } from '../src/oradia/deck.js';
 
 const K = JSON.parse(fs.readFileSync(new URL('../public/data/diakepek.json', import.meta.url)));
@@ -42,8 +42,8 @@ test('a kiemelés a szöveget nem változtatja meg, és szó közepén nem kezd�
   assert.equal(k.map((x) => x.t).join(''), t); assert.deepEqual(k.filter((x) => x.b).map((x) => x.t), ['regálékból', 'aranyforintból', '1325']);
 });
 test('általános szavak és nem említett uralkodók nem kerülnek a diára', () => {
-  const ch = { people: [{ n: 'I. (Szent) István', x: '' }, { n: 'III. András', x: '' }], concepts: [{ t: 'király', x: '' }, { t: 'perszonálunió', x: '' }], places: [], dates: [] };
-  const s = szures(ch, null, 'A Szent Koronával koronázták meg. III. András halála. Király.', []);
+  const ch = { people: [{ n: 'I. (Szent) István', x: '' }, { n: 'III. András', x: '' }], concepts: [{ t: 'király', x: '' }, { t: 'perszonálunió', x: '' }, { t: 'szovjet', x: '' }], places: [], dates: [] };
+  const s = szures(ch, null, 'A Szent Koronával koronázták meg. III. András halála. Király. Perszonálunió jött létre, a Szovjetunióval is.', []);
   assert.deepEqual(s.people.map((x) => x.n), ['III. András']); assert.deepEqual(s.concepts.map((x) => x.t), ['perszonálunió']); assert.equal(nevKulcs('I. (Anjou) Károly'), nevKulcs('I. Károly'));
 });
 test('a kivágási adatok épek: létező lap, érvényes méret, van aláírás', () => {
@@ -63,4 +63,15 @@ test('minden kész jegyzetből ép diasor készül: semmi nem lóg ki a lapról,
       D.forEach((d) => d.p.forEach((e) => { if (e.k === 'vonal' || (e.k === 'text' && e.text === '?')) return; assert.ok(e.x >= 0 && e.y >= -0.01 && e.x + e.w <= 13.34 && e.y + e.h <= 7.51, `${k} ${d.id} ${JSON.stringify(e).slice(0, 160)}`); assert.ok(!/NaN|undefined/.test(JSON.stringify(e)), `${k} ${d.id}`); if (e.k === 'text') assert.ok(e.size >= 9, d.id); }));
     });
   });
+});
+test('kérdés és ok–következmény a kész jegyzetből: egy helyes válasz, nem árulja el magát', () => {
+  const F = lex.filter((x) => x.s === 'foldrajz'); const ch = { concepts: F.filter((x) => x.c === 'fogalom').slice(0, 60).map((x) => ({ t: x.t, x: x.x })), places: F.filter((x) => x.c === 'topográfia').slice(0, 30).map((x) => ({ n: x.t, x: x.x })), people: [], dates: [{ when: '1789', year: 1789, e: 'A Bastille ostroma.' }] };
+  const q = potKviz(ch, lex, 60); assert.ok(q.length > 30);
+  q.forEach((k) => { assert.equal(new Set(k.o).size, 4); assert.ok(k.c >= 0 && k.c < 4); if (k.cat !== 'evszam') assert.ok(!k.q.toLowerCase().includes(k.o[k.c].toLowerCase()), k.q); });
+  assert.ok(new Set(q.map((k) => k.c)).size === 4, 'a helyes válasz helye változik');
+  assert.deepEqual(okPar([{ notes: ['A gyáripar kiszorította a kézműves termékeket, ezért sok család elszegényedett.', 'Ez rövid volt és nem tartott sokáig, ezért mindenki örült neki nagyon.'] }]), [{ cause: 'A gyáripar kiszorította a kézműves termékeket', effect: 'Sok család elszegényedett' }]);
+});
+test('a földrajzi kivágások épek, és a leckék oldalaihoz tartoznak', () => {
+  let n = 0; Object.entries(K.fold || {}).forEach(([p, l]) => { assert.ok(fs.existsSync(new URL(`../public/${p}`, import.meta.url)), p); l.forEach(([x, y, w, h, f, c]) => { n += 1; assert.ok(x >= 0 && y >= 0 && w >= 105 && h >= 70 && x + w <= 1100 && y + h <= 1560 && [0, 1, 2].includes(f) && c.length > 3, `${p} ${c}`); }); });
+  assert.ok(n > 400, `${n} földrajzi kép`);
 });
