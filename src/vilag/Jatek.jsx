@@ -7,7 +7,7 @@ import Tudas from './Tudas.jsx';
 import { nyitva, zarva } from './Vissza.jsx';
 import Terkep from './Terkep.jsx';
 import Foter from './foter/Foter.jsx';
-import { korSzabaly } from './foter/terv.js';
+import { korSzabaly, korSzoveg } from './foter/terv.js';
 import { Esszek, Gyorsit, Nevek } from './Kiegeszitok.jsx';
 import './vilag.css';
 
@@ -37,7 +37,7 @@ export default function Jatek() {
   const act = useCallback(async (a, p = {}) => {
     setBusy(true); const n = ++seq.current; const key = `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`; const run = () => rpc('bv_act', tok, { p_world: id, p_act: a, p, p_key: key });
     try { const r = await run().catch((e) => { if (e.net) return new Promise((ok) => { setTimeout(ok, 900); }).then(run); throw e; });   // hálózati hibánál ugyanazzal a kulccsal: nem von le kétszer
-       take(r.state, n); toast(r.msg, 'ok'); return true; } catch (e) { toast(e.message, 'bad'); load(); return false; } finally { setBusy(false); }
+       take(r.state, n); toast(korSzoveg(r.msg, r.state?.s?.camp), 'ok'); return true; } catch (e) { toast(e.message, 'bad'); load(); return false; } finally { setBusy(false); }
   }, [id, tok, take, load]);
   const adm = async (a, p = {}) => { setBusy(true); try { const r = await rpc('bv_admin', tok, { p_world: id, p_act: a, p }); if (r.deleted) { nav('/birodalom/vilagok'); return; } if (a === 'start') full.current.map = null; await load(true); return true; } catch (e) { toast(e.message, 'bad'); return false; } finally { setBusy(false); } };
   const joinMe = async () => { try { const t = await teacherToken(st.cls); await rpc('bv_admin', t, { p_world: id, p_act: 'join' }); remember(id, t); full.current.map = null; setTok(t); } catch (e) { toast(e.message, 'bad'); } };
@@ -158,7 +158,7 @@ function Tanari({ st }) {
     <div className="bv-tabla"><table><thead><tr><th>Játékos</th><th>Stratégia</th><th>Tudás</th><th>✓ / ✗</th><th>🪙 / 🔬</th></tr></thead><tbody>{L.map((t) => <tr key={t.id}><td>{t.name}</td><td>{t.score - 2 * (t.m?.k || 0)}</td><td>{2 * (t.m?.k || 0)}</td><td>{t.learned} / {t.wrong}</td><td>{t.tg} / {t.tk}</td></tr>)}</tbody></table></div></section>;
 }
 function Rang({ st, me, adm, busy }) {
-  return <><div className="bv-ket egy"><section className="panel"><h2>Rangsor</h2><p className="small muted">Koppints egy sorra: öt mutatóból áll össze a pont. A csapatpont átlag, ezért a létszám nem számít.</p><Tabla st={st} me={me} adm={adm} busy={busy} /></section><section className="panel"><h2>Krónika</h2><ul className="bv-log">{st.log.map((l, i) => <li key={`${l[0]}${i}`} className={l[2] ? 'own' : ''}><small>{l[0]}.</small> {l[1]}</li>)}</ul></section></div><Tanari st={st} /></>;
+  return <><div className="bv-ket egy"><section className="panel"><h2>Rangsor</h2><p className="small muted">Koppints egy sorra: öt mutatóból áll össze a pont. A csapatpont átlag, ezért a létszám nem számít.</p><Tabla st={st} me={me} adm={adm} busy={busy} /></section><section className="panel"><h2>Krónika</h2><ul className="bv-log">{st.log.map((l, i) => <li key={`${l[0]}${i}`} className={l[2] ? 'own' : ''}><small>{l[0]}.</small> {korSzoveg(l[1], st.s.camp)}</li>)}</ul></section></div><Tanari st={st} /></>;
 }
 function Vege({ st, me, adm, ...c }) {
   const r = st.result?.towns || []; const win = st.result?.teams?.[0]; const hely = me ? r.findIndex((t) => t.id === me.id) + 1 : 0; const str = [...r].sort((a, b) => b.score - 2 * b.m.k - (a.score - 2 * a.m.k))[0]; const tm = Math.max(0, ...r.map((t) => t.m.k)); const tud = r.filter((t) => tm > 0 && t.m.k === tm); const n = (t) => t.empire || t.town; const en = st.towns.find((t) => t.id === me?.id);

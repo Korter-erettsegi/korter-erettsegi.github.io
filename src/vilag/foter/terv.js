@@ -64,6 +64,7 @@ export const felt = (m, sz, camp) => (szintek(camp)[sz]?.f || []).map(([n, f]) =
 export const szintOf = (m, camp) => { let s = 1; while (s < 6 && felt(m, s + 1, camp).every((x) => x[1])) s++; return s; };
 // A reformkorban a „fal” már nem erődítés: kerítés, vámsorompó, vámház. A szerver szabálya (biztonság, ár, idő) ugyanaz.
 const RFAL = [null, 'Vesszőkerítés', 'Deszkakerítés sorompóval', 'Téglakerítés vámházzal'];
+const CSERE = [[/Vesszőkerítés/g, RFAL[1]], [/Fapalánk/g, RFAL[2]], [/Kőfal/g, RFAL[3]]]; export const korSzoveg = (t, camp) => (camp === 'reform' && t ? CSERE.reduce((a, [b, c]) => a.replace(b, c), t) : t);   // a szerver írta krónika is a korszak nevét mutassa
 export const korSzabaly = (R, camp) => (camp !== 'reform' || !R ? R : { ...R, wall: R.wall.map((w, i) => w && { ...w, n: RFAL[i] }) });
 
 // A fal alaprajza: enyhén szabálytalan ovális. t = 0 a déli kapu, óramutató járása szerint.
