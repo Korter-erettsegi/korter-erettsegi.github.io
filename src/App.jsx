@@ -75,6 +75,10 @@ const KiDont = lazy(() => import('./pages/KiDont.jsx'));
 const MissionList = lazy(() => import('./pages/Kuldetesek.jsx').then((m) => ({ default: m.MissionList })));
 const MissionEditor = lazy(() => import('./pages/Kuldetesek.jsx').then((m) => ({ default: m.MissionEditor })));
 const MissionStudent = lazy(() => import('./pages/Kuldetesek.jsx').then((m) => ({ default: m.MissionStudent })));
+const Tatar = lazy(() => import('./pages/Tatar.jsx').then((m) => ({ default: m.default })));
+const TatarKiralysag = lazy(() => import('./pages/Tatar.jsx').then((m) => ({ default: m.Kiralysag })));
+const TatarHost = lazy(() => import('./pages/Tatar.jsx').then((m) => ({ default: m.VersenyHost })));
+const TatarJoin = lazy(() => import('./pages/Tatar.jsx').then((m) => ({ default: m.VersenyJoin })));
 const BirodalomHome = lazy(() => import('./pages/Kampany.jsx').then((m) => ({ default: m.BirodalomHome })));
 const CampaignPage = lazy(() => import('./pages/Kampany.jsx').then((m) => ({ default: m.CampaignPage })));
 const BirodalomTar = lazy(() => import('./pages/Kampany.jsx').then((m) => ({ default: m.Tar })));
@@ -445,6 +449,10 @@ function AppRoutes() {
       <Route path="/esszemuhely" element={<Essays />} />
       <Route path="/esszemuhely/:id" element={<EssayDetail />} />
       <Route path="/hos" element={<Hero />} />
+      <Route path="/tatar" element={<Tatar />} />
+      <Route path="/tatar/kiralysag" element={<TatarKiralysag />} />
+      <Route path="/tatar/verseny" element={<TatarHost />} />
+      <Route path="/tatar/verseny/:kod" element={<TatarJoin />} />
       <Route path="/birodalom" element={<BirodalomHome />} />
       <Route path="/birodalom/szabad" element={<Empire2 />} />
       <Route path="/birodalom/kampany/:id" element={<CampaignPage />} />
