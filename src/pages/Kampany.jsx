@@ -29,6 +29,7 @@ export function BirodalomHome() {
     <div className="container page ka">
       <h1>👑 Trónra fel!</h1>
       <p className="lead">Építs szabadon, vagy járj végig egy valódi történelmi korszakot.</p>
+      {hist && <Link to="/birodalom/vilagok" className="ka-free"><span><b>🏰 Közös Birodalom – új!</b><small>Egyedül a gép ellen vagy az osztállyal egy térképen (2–32 játékos). A településed akkor is fejlődik, amíg tanulsz.</small></span><em>Belépés →</em></Link>}
       <Link to="/birodalom/szabad" className="ka-free"><span><b>{student ? 'Saját birodalmam' : isTeacher ? 'Az osztályok birodalmai' : 'Szabad építés'}</b><small>{student || !isTeacher ? 'Szabad építés négy világban: folyóparti város, maja, inka és azték település.' : 'A diákok birodalmainak áttekintése.'}</small></span><em>Megnyitás →</em></Link>
       {hist && <>
         <h2 className="mt">Történelmi kampányok</h2>
