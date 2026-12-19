@@ -1,0 +1,795 @@
+[
+  {
+    "sourceId": "f1850",
+    "title": "Ajka",
+    "image": "kep/f1850.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/ajka ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 47.10196,
+      "lon": 17.55892
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1851",
+    "title": "Algyő",
+    "image": "kep/f1851.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geonames.org/7284899/algyo.html ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 46.33472,
+      "lon": 20.20849
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1852",
+    "title": "Baja",
+    "image": "kep/f1852.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/baja ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 46.18299,
+      "lon": 18.95307
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1853",
+    "title": "Balassagyarmat",
+    "image": "kep/f1853.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/balassagyarmat ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 48.07296,
+      "lon": 19.29614
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1854",
+    "title": "Balatonfüred",
+    "image": "kep/f1854.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/balatonfured ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 46.96188,
+      "lon": 17.87187
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1855",
+    "title": "Berente",
+    "image": "kep/f1855.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://en.wikipedia.org/wiki/Berente ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 48.24421,
+      "lon": 20.66331
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1858",
+    "title": "Bük",
+    "image": "kep/f1858.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geonames.org/3054597/buk.html ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 47.38486,
+      "lon": 16.75065
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1862",
+    "title": "Esztergom",
+    "image": "kep/f1862.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/esztergom ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 47.7928,
+      "lon": 18.74148
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1866",
+    "title": "Gyula",
+    "image": "kep/f1866.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/gyula ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 46.65,
+      "lon": 21.28333
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1864",
+    "title": "Gyöngyös",
+    "image": "kep/f1864.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/gyongyos ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 47.78257,
+      "lon": 19.928
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1863",
+    "title": "Gödöllő",
+    "image": "kep/f1863.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/godollo ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 47.59657,
+      "lon": 19.35515
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1867",
+    "title": "Hajdúszoboszló",
+    "image": "kep/f1867.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/hajduszoboszlo ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 47.45,
+      "lon": 21.4
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1868",
+    "title": "Harkány",
+    "image": "kep/f1868.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/harkany ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 45.85002,
+      "lon": 18.23668
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1869",
+    "title": "Hatvan",
+    "image": "kep/f1869.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/hatvan ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 47.66667,
+      "lon": 19.68333
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1870",
+    "title": "Hegyeshalom",
+    "image": "kep/f1870.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://en.wikipedia.org/wiki/Hegyeshalom ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 47.91291,
+      "lon": 17.15444
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1871",
+    "title": "Hévíz",
+    "image": "kep/f1871.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://en.wikipedia.org/wiki/H%C3%A9v%C3%ADz ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 46.79234,
+      "lon": 17.18497
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1873",
+    "title": "Jászberény",
+    "image": "kep/f1873.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/jaszbereny ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 47.5,
+      "lon": 19.91667
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1874",
+    "title": "Jászfényszaru",
+    "image": "kep/f1874.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://mapcarta.com/18447484 ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 47.56923,
+      "lon": 19.71682
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1875",
+    "title": "Kalocsa",
+    "image": "kep/f1875.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geonames.org/3050719/kalocsa.html ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 46.52981,
+      "lon": 18.97283
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1878",
+    "title": "Keszthely",
+    "image": "kep/f1878.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/keszthely ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 46.76812,
+      "lon": 17.24317
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1879",
+    "title": "Komárom",
+    "image": "kep/f1879.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/ujszony ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 47.74318,
+      "lon": 18.11913
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1646",
+    "title": "Amszterdam",
+    "image": "kep/f1646.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/netherlands/amsterdam ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 52.37403,
+      "lon": 4.88969
+    },
+    "country": "Hollandia",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1647",
+    "title": "Arad",
+    "image": "kep/f1647.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/romania/arad ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 46.18333,
+      "lon": 21.31667
+    },
+    "country": "Románia",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1336",
+    "title": "Atlanta",
+    "image": "kep/f1336.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/united-states/atlanta ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 33.749,
+      "lon": -84.38798
+    },
+    "country": "Egyesült Államok",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1359",
+    "title": "Toronto",
+    "image": "kep/f1359.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/canada/toronto ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 43.70643,
+      "lon": -79.39864
+    },
+    "country": "Kanada",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1360",
+    "title": "Vancouver",
+    "image": "kep/f1360.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/canada/vancouver ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 49.24966,
+      "lon": -123.11934
+    },
+    "country": "Kanada",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1491",
+    "title": "Tel Aviv-Jaffa",
+    "image": "kep/f1491.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/coordenadas/israel/tel-aviv ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 32.08088,
+      "lon": 34.78057
+    },
+    "country": "Izrael",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1492",
+    "title": "Tiencsin",
+    "image": "kep/f1492.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/china/tianjin ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 39.14222,
+      "lon": 117.17667
+    },
+    "country": "Kína",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "a690",
+    "title": "Bergen",
+    "image": "kep/a690.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/norway/bergen ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 60.39299,
+      "lon": 5.32415
+    },
+    "country": "Norvégia",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "a692",
+    "title": "Várna",
+    "image": "kep/a692.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/bulgaria/varna ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 43.21912,
+      "lon": 27.91024
+    },
+    "country": "Bulgária",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "a772",
+    "title": "Fiume",
+    "image": "kep/a772.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://enter.rijeka.hr/about-the-city-of-rijeka/ ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 45.33333,
+      "lon": 14.43333
+    },
+    "country": "Horvátország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "a655",
+    "title": "Perth",
+    "image": "kep/a655.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geonames.org/8829399 ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": -31.95111,
+      "lon": 115.86
+    },
+    "country": "Ausztrália",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1232",
+    "title": "Kilimandzsáró (Kilimandzsáró-csoport)",
+    "image": "kep/f1232.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://volcano.si.edu/volcano.cfm?vn=222150 ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": -3.07,
+      "lon": 37.35
+    },
+    "country": "Tanzánia",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1388",
+    "title": "Fuji (Fudzsi)",
+    "image": "kep/f1388.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://volcano.si.edu/volcano.cfm?vn=283030 ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 35.361,
+      "lon": 138.728
+    },
+    "country": "Japán",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1555",
+    "title": "Stromboli",
+    "image": "kep/f1555.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://volcano.si.edu/volcano.cfm?vn=211040 ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 38.789,
+      "lon": 15.213
+    },
+    "country": "Olaszország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1413",
+    "title": "Krakatau",
+    "image": "kep/f1413.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://volcano.si.edu/volcano.cfm?vn=262000 ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": -6.1009,
+      "lon": 105.4233
+    },
+    "country": "Indonézia",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1292",
+    "title": "Mount St. Helens",
+    "image": "kep/f1292.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.usgs.gov/volcanoes/mount-st.-helens ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 46.2,
+      "lon": -122.18
+    },
+    "country": "Egyesült Államok",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1300",
+    "title": "Popocatépetl",
+    "image": "kep/f1300.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://volcano.si.edu/volcano.cfm?vn=341090 ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 19.023,
+      "lon": -98.622
+    },
+    "country": "Mexikó",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1385",
+    "title": "Csomolungma (Mt. Everest)",
+    "image": "kep/f1385.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://collections.tepapa.govt.nz/place/2025893 ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 27.983,
+      "lon": 86.933
+    },
+    "country": "Nepál / Kína",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1250",
+    "title": "Asszuáni-gát (asszuáni Nagy-gát)",
+    "image": "kep/f1250.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geonames.org/361121/aswan-high-dam.html ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 23.97171,
+      "lon": 32.88313
+    },
+    "country": "Egyiptom",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1313",
+    "title": "Niagara-vízesés",
+    "image": "kep/f1313.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://niagarafalls.ca/recreation-culture-and-community/visiting-niagara-falls ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 43.083333,
+      "lon": -79.070833
+    },
+    "country": "Kanada / Egyesült Államok",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1932",
+    "title": "Pannonhalmi Főapátság",
+    "image": "kep/f1932.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://whc.unesco.org/en/list/758/maps/ ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 47.55889,
+      "lon": 17.78444
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1933",
+    "title": "Pécsi ókeresztény sírkamrák",
+    "image": "kep/f1933.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://whc.unesco.org/en/list/853/maps/ ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 46.07444,
+      "lon": 18.22778
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1934",
+    "title": "Tokaj-Hegyalja borvidéke",
+    "image": "kep/f1934.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://whc.unesco.org/en/list/1063/maps/ ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 48.15,
+      "lon": 21.35
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1924",
+    "title": "Hortobágyi Nemzeti Park",
+    "image": "kep/f1924.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://whc.unesco.org/en/list/474/maps/ ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 47.59458,
+      "lon": 21.156779999999998
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1930",
+    "title": "Budapest Várnegyed és a pesti Duna-part",
+    "image": "kep/f1930.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://whc.unesco.org/en/list/400/maps/ ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 47.49704722222222,
+      "lon": 19.042883333333336
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1929",
+    "title": "Budapest Andrássy út a Millenniumi földalattival",
+    "image": "kep/f1929.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://whc.unesco.org/en/list/400/maps/ ; Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "A pont egy ellenőrzött közelítő referenciahelyet mutat, nem objektum- vagy területhatárt. Generalizált térképi háttér, nem navigációs térkép.",
+    "coordinates": {
+      "lat": 47.504308333333334,
+      "lon": 19.06180277777778
+    },
+    "country": "Magyarország",
+    "mapKind": "reference_point"
+  },
+  {
+    "sourceId": "f1173",
+    "title": "Amerika",
+    "image": "kep/f1173.webp",
+    "imageType": "gis_reference_map",
+    "source": "Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "Valós generalizált partvonalak és háttérhatárok. A földrajzi nagytáj vagy óceán elhelyezkedését a felirat jelzi; nem határábrázolás.",
+    "mapKind": "regional_label"
+  },
+  {
+    "sourceId": "f1273",
+    "title": "Észak-Amerika",
+    "image": "kep/f1273.webp",
+    "imageType": "gis_reference_map",
+    "source": "Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "Valós generalizált partvonalak és háttérhatárok. A földrajzi nagytáj vagy óceán elhelyezkedését a felirat jelzi; nem határábrázolás.",
+    "mapKind": "regional_label"
+  },
+  {
+    "sourceId": "f1274",
+    "title": "Dél-Amerika",
+    "image": "kep/f1274.webp",
+    "imageType": "gis_reference_map",
+    "source": "Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "Valós generalizált partvonalak és háttérhatárok. A földrajzi nagytáj vagy óceán elhelyezkedését a felirat jelzi; nem határábrázolás.",
+    "mapKind": "regional_label"
+  },
+  {
+    "sourceId": "f1275",
+    "title": "Közép-Amerika",
+    "image": "kep/f1275.webp",
+    "imageType": "gis_reference_map",
+    "source": "Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "Valós generalizált partvonalak és háttérhatárok. A földrajzi nagytáj vagy óceán elhelyezkedését a felirat jelzi; nem határábrázolás.",
+    "mapKind": "regional_label"
+  },
+  {
+    "sourceId": "f1177",
+    "title": "Európa",
+    "image": "kep/f1177.webp",
+    "imageType": "gis_reference_map",
+    "source": "Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "Valós generalizált partvonalak és háttérhatárok. A földrajzi nagytáj vagy óceán elhelyezkedését a felirat jelzi; nem határábrázolás.",
+    "mapKind": "regional_label"
+  },
+  {
+    "sourceId": "f1176",
+    "title": "Ázsia",
+    "image": "kep/f1176.webp",
+    "imageType": "gis_reference_map",
+    "source": "Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "Valós generalizált partvonalak és háttérhatárok. A földrajzi nagytáj vagy óceán elhelyezkedését a felirat jelzi; nem határábrázolás.",
+    "mapKind": "regional_label"
+  },
+  {
+    "sourceId": "f1178",
+    "title": "Eurázsia",
+    "image": "kep/f1178.webp",
+    "imageType": "gis_reference_map",
+    "source": "Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "Valós generalizált partvonalak és háttérhatárok. A földrajzi nagytáj vagy óceán elhelyezkedését a felirat jelzi; nem határábrázolás.",
+    "mapKind": "regional_label"
+  },
+  {
+    "sourceId": "f1223",
+    "title": "Déli-sarkvidék (Antarktisz)",
+    "image": "kep/f1223.webp",
+    "imageType": "gis_reference_map",
+    "source": "Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "Valós generalizált partvonalak és háttérhatárok. A földrajzi nagytáj vagy óceán elhelyezkedését a felirat jelzi; nem határábrázolás.",
+    "mapKind": "regional_label"
+  },
+  {
+    "sourceId": "f1224",
+    "title": "Északi-sarkvidék (Arktisz)",
+    "image": "kep/f1224.webp",
+    "imageType": "gis_reference_map",
+    "source": "Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "Valós generalizált partvonalak és háttérhatárok. A földrajzi nagytáj vagy óceán elhelyezkedését a felirat jelzi; nem határábrázolás.",
+    "mapKind": "regional_label"
+  },
+  {
+    "sourceId": "f1179",
+    "title": "Atlanti-óceán",
+    "image": "kep/f1179.webp",
+    "imageType": "gis_reference_map",
+    "source": "Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "Valós generalizált partvonalak és háttérhatárok. A földrajzi nagytáj vagy óceán elhelyezkedését a felirat jelzi; nem határábrázolás.",
+    "mapKind": "regional_label"
+  },
+  {
+    "sourceId": "f1182",
+    "title": "Indiai-óceán",
+    "image": "kep/f1182.webp",
+    "imageType": "gis_reference_map",
+    "source": "Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "Valós generalizált partvonalak és háttérhatárok. A földrajzi nagytáj vagy óceán elhelyezkedését a felirat jelzi; nem határábrázolás.",
+    "mapKind": "regional_label"
+  },
+  {
+    "sourceId": "f1181",
+    "title": "Déli-óceán",
+    "image": "kep/f1181.webp",
+    "imageType": "gis_reference_map",
+    "source": "Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "Valós generalizált partvonalak és háttérhatárok. A földrajzi nagytáj vagy óceán elhelyezkedését a felirat jelzi; nem határábrázolás.",
+    "mapKind": "regional_label"
+  },
+  {
+    "sourceId": "f1183",
+    "title": "Jeges-óceán (Jeges-tenger)",
+    "image": "kep/f1183.webp",
+    "imageType": "gis_reference_map",
+    "source": "Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "Valós generalizált partvonalak és háttérhatárok. A földrajzi nagytáj vagy óceán elhelyezkedését a felirat jelzi; nem határábrázolás.",
+    "mapKind": "regional_label"
+  },
+  {
+    "sourceId": "f1180",
+    "title": "Csendes-óceán",
+    "image": "kep/f1180.webp",
+    "imageType": "gis_reference_map",
+    "source": "Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "Csendes-óceán-központú, átfordított generalizált világtérkép, nem határábrázolás.",
+    "mapKind": "regional_label"
+  },
+  {
+    "sourceId": "f1454",
+    "title": "Észak-Korea (Koreai Népi Demokratikus Köztársaság)",
+    "image": "kep/f1454.webp",
+    "imageType": "gis_reference_map",
+    "source": "Natural Earth (QGIS world_map.gpkg; generalizált 2019-es adminisztratív háttér), https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "note": "Az ország generalizált 2019-es adatállomány szerinti körvonala, nem jogi határállás.",
+    "mapKind": "country_outline"
+  }
+]

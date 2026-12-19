@@ -12,7 +12,7 @@ export function loadLexImages() {
   if (!cache) {
     cache = fetch(new URL('./data/lexikon_kepek/kepek.json', document.baseURI))
       .then((r) => { if (!r.ok) throw new Error(`kepek.json: ${r.status}`); return r.json(); })
-      .then((j) => new Map(Object.entries(j.records)))
+      .then((j) => new Map(Object.entries(j.records).map(([k, e]) => [k, e.sr != null ? { ...e, src: j.sources?.[e.sr] } : e])))
       .catch((e) => { cache = null; throw e; });
   }
   return cache;

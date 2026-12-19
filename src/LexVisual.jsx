@@ -8,17 +8,27 @@ const LEX_CAT = { 'fogalom': 'fogalom', 'személy': 'szemely', 'évszám': 'evsz
 export const catOf = (item) => LEX_CAT[item?.c] || item?.lexCat || item?.category || 'fogalom';
 
 function captionOf(e, cat) {
+  return `${alapFelirat(e, cat)}${e.px && e.t !== 'd' ? ` ${e.px}` : ''}`;
+}
+function alapFelirat(e, cat) {
+  if (e.t === 'gis' && ['reference_point', 'regional_label', 'country_outline'].includes(e.mk)) return `Tájékozódási térkép (Natural Earth, 2019, generalizált mai határok). ${e.gn || ''}`;
   if (e.t === 'gis' && e.mk === 'city') return `Statikus referenciatérkép (Natural Earth 1:10m Admin 0/1 v4.1.0, 2019, generalizált): a település pontjelölés; a „Területi körvonal” a vármegye határa, nem a településé. Mai határok, a térhatás grafikai kiemelés, nem magassági modell.`;
   if (e.t === 'gis' && e.mk === 'locality_point') return `Településtérkép (Natural Earth, 2019, generalizált mai határok). ${e.gn || ''}`;
   if (e.t === 'gis') return `Statikus referenciatérkép (Natural Earth 1:10m Admin 0/1 v4.1.0, 2019, generalizált)${e.ms ? ` – ${e.ms}` : ''}. Mai határok, nem történeti és nem jogi határállás; az arany a kiemelt hely vagy terület.`;
   if (e.t === 'tl') return `Idővonal a lexikon évszámából és eseményéből${e.us ? ' – nem méretarányos időmegjelölés' : ' – évekhez kötött skála'}. Szemléltető grafika, nem eseményjelenet.`;
-  if (e.t === 'd') return `Sematikus oktatási ábra – nem méretarányos, szakmai ellenőrzés alatt.${e.px || e.gn ? ` ${e.px || e.gn}` : ''}`;
-  if (e.gn && e.t === 'g') return `Generált, szemléltető illusztráció – nem helyszíni fotó. ${e.gn}`;
+  if (e.t === 'd') return `Sematikus oktatási ábra – nem méretarányos, szakmai ellenőrzés alatt.${e.gn ? ` ${e.gn}` : ''}${e.px ? ` ${e.px}` : ''}`;
+  if (e.gn && e.t === 'g') return `Generált, szemléltető illusztráció – nem helyszíni fotó. ${e.gn.replace(/^Generált fotószerű szemléltető illusztráció; nem valódi helyszíni fotó\.\s*/, '')}`.trim();
   if (e.m === 'emlekezet') return 'Szemléltető illusztráció – nem valódi áldozatfotó, nem korabeli dokumentum.';
   if (e.m === 'dokumentacio') return 'Generált szemléltetés – nem korabeli forrás vagy dokumentum.';
   if (cat === 'szemely') return 'Generált illusztráció, nem hiteles arckép.';
   if (cat === 'topografia') return 'Generált, szemléltető helyszínkép / rekonstrukció – nem fotó és nem térkép.';
   return 'Generált, szemléltető illusztráció – nem korabeli forrás.';
+}
+
+// a kép forrása: a benne lévő webcímek hivatkozásként
+export function Forras({ e }) {
+  if (!e?.src) return null;
+  return <span className="lv-forras"> Forrás: {e.src.split(/(https?:\/\/[^\s;,]+)/).map((x, i) => (i % 2 ? <a key={i} href={x} target="_blank" rel="noreferrer">{x.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]} ↗</a> : x))}</span>;
 }
 
 // a kép az emlékezeti szárnyban nem mutathat valós személyt generált arcképpel
@@ -46,7 +56,7 @@ export function LexThumb({ item }) {
       <button type="button" className="lv-thumb" onClick={() => setZoom(true)} aria-label={`Kép nagyítása: ${item.t}`}>
         <img src={src} alt="" width="120" height="89" loading="lazy" decoding="async" onError={() => setBad(true)} />
       </button>
-      {zoom && <Zoom src={src} alt={altOf(item, cat, e)} caption={captionOf(e, cat)} onClose={() => setZoom(false)} />}
+      {zoom && <Zoom src={src} alt={altOf(item, cat, e)} caption={<>{captionOf(e, cat)}<Forras e={e} /></>} onClose={() => setZoom(false)} />}
     </>
   );
 }
@@ -57,7 +67,7 @@ function Zoom({ src, alt, caption, onClose }) {
   const ref = useRef(null);
   useEffect(() => {
     const d = ref.current;
-    if (d && !d.open) { try { d.showModal(); } catch { d.setAttribute('open', ''); } }
+    if (d && !d.open) { try { d.showModal(); } catch { d.setAttribute('open', ''); } d.querySelector('button.btn')?.focus(); }
     const k = (ev) => { if (ev.key === 'Escape') onClose(); };
     window.addEventListener('keydown', k);
     return () => window.removeEventListener('keydown', k);
@@ -90,7 +100,7 @@ export function LexVisual({ item, hide = false, showMissing = true }) {
             <img src={src} alt={altOf(item, cat, e)} width="410" height="305" loading="lazy" decoding="async" onError={() => setBad(true)} />
           </button>
           <figcaption>
-            {captionOf(e, cat)}
+            {captionOf(e, cat)}<Forras e={e} />
             {e.s === 'r' && ' Azonos tétel képe (újrahasznosítva).'}
             {rev?.status !== 'jovahagyva' && <> <span className="lv-badge">tanári ellenőrzésre vár</span></>}
             {rev?.status === 'javitando' && <> <span className="lv-badge bad">javítandó{rev.note ? `: ${rev.note}` : ''}</span></>}
@@ -112,7 +122,7 @@ export function LexVisual({ item, hide = false, showMissing = true }) {
           <br /><span className="muted">Nem az egykori kiterjedés vagy határ: azt csak hitelesített történelmi térkép mutathatja.</span>
         </p>
       ) : e?.q ? <p className="lv-map small muted">🗺️ {e.t === 'gis' ? 'A fenti statikus térképkártya nem interaktív geometria; történeti kiterjedéshez hitelesített történelmi térkép kell.' : 'Térképi geometria (pont/vonal/terület) ehhez a tételhez még nincs – külön, forrásolt térképi adat készítendő.'}</p> : null)}
-      {zoom && src && <Zoom src={src} alt={altOf(item, cat, e)} caption={captionOf(e, cat)} onClose={() => setZoom(false)} />}
+      {zoom && src && <Zoom src={src} alt={altOf(item, cat, e)} caption={<>{captionOf(e, cat)}<Forras e={e} /></>} onClose={() => setZoom(false)} />}
     </div>
   );
 }
