@@ -7,7 +7,8 @@ import { useAuth } from '../App.jsx';
 import { useHero, toast } from '../hero.jsx';
 import { loadLexika } from '../data.js';
 import { WORLDS, CATS, TERRAIN, FOODS, CROPS, foodAllowed, spr } from '../empire2/data.js';
-import { generate, makeView, draw, toCell, canPlace, loadManifest, neigh, at } from '../empire2/engine.js';
+import { generate, makeView, tart, toCell, canPlace, neigh, at } from '../empire2/engine.js';
+import { draw, telepKep, ujKepnel } from '../empire2/taj.js';
 import Empire from './Empire.jsx';
 import './empire2.css';
 import './kidont.css';
@@ -40,7 +41,6 @@ function World() {
 
   useEffect(() => {
     srpc('empire2_get').then((d) => setAll(d || {})).catch((e) => { setErr(e.message); setAll({}); });
-    loadManifest();
   }, []);
   useEffect(() => {
     if (!all) return;
@@ -95,7 +95,7 @@ function Game({ st, update, hero, saved }) {
   const era = W.eras[Math.min(st.era, W.eras.length) - 1];
   const wrap = useRef(null); const cvs = useRef(null);
   const [view, setView] = useState(null);
-  const [zoom, setZoom] = useState(2.4);
+  const [zoom, setZoom] = useState(window.innerWidth < 760 ? 2.6 : 2.1);
   const [cur, setCur] = useState([Math.floor(st.N / 2), Math.floor(st.N / 2)]);
   const [tool, setTool] = useState(null); // épület-azonosító | 'ut' | null
   const [cat, setCat] = useState('lakas');
@@ -127,7 +127,7 @@ function Game({ st, update, hero, saved }) {
     const el = wrap.current; if (!el) return undefined;
     const ro = new ResizeObserver(() => {
       const w = el.clientWidth; const h = Math.max(420, Math.min(760, w * 0.7));
-      setView((v) => ({ ...makeView(st.N, w, h, zoom), panX: v?.panX || 0, panY: v?.panY || 0 }));
+      setView((v) => { const u = makeView(st.N, w, h, zoom); if (!v) { u.panY = h / 2 - u.oy - (st.N - 1) * u.hh; return tart(u); } const k = u.s / v.s; const kx = (v.w / 2 - v.ox - v.panX) * k; const ky = (v.h / 2 - v.oy - v.panY) * k; return tart({ ...u, panX: w / 2 - u.ox - kx, panY: h / 2 - u.oy - ky }); });   // nagyításkor a kép közepe marad a helyén
     });
     ro.observe(el); return () => ro.disconnect();
   }, [st.N, zoom]);
@@ -137,14 +137,14 @@ function Game({ st, update, hero, saved }) {
     if (!W.living) { people.current = []; return; }
     // a lakók az épületek melletti szabad földön és az utakon járnak
     const land = st.cells.filter((c) => !c.b && TERRAIN[c.t].build && (c.road || neigh(st.cells, st.N, c.x, c.y).some((n) => n.b)));
-    const n = Math.min(10, Math.ceil(stats.n / 2));
+    const n = Math.min(window.innerWidth < 760 ? 16 : 34, stats.n ? 3 + Math.round(stats.people / 5) : 0);
     const sprites = Object.entries(W.living).filter(([e]) => Number(e) <= st.era).flatMap(([e, l]) => l.map((s) => [Number(e), s]));
     const recent = sprites.filter(([e]) => e >= st.era - 1);
     people.current = Array.from({ length: land.length ? n : 0 }, (_, i) => {
-      const c = land[(i * 7) % land.length]; const pool = recent.length ? recent : sprites;
-      return { x: c.x, y: c.y, tx: c.x, ty: c.y, wait: 1500 + i * 700, dir: 1, sprite: pool[i % pool.length][1] };
+      const c = land[(i * 7 + Math.floor(i / land.length)) % land.length]; const pool = recent.length ? recent : sprites;
+      return { x: c.x, y: c.y, tx: c.x, ty: c.y, wait: 400 + (i % 9) * 600, dir: 1, sprite: pool[i % pool.length][1] };
     });
-  }, [stats.n, st.era, W]);
+  }, [stats.n, stats.people > 60, st.era, W]);
 
   // ---------- rajzolás (animáció, ha nincs csökkentett mozgás) ----------
   const frame = useRef(0);
@@ -165,23 +165,24 @@ function Game({ st, update, hero, saved }) {
           const cell = at(st.cells, st.N, Math.round(p.x), Math.round(p.y));
           const opts = cell ? neigh(st.cells, st.N, cell.x, cell.y).filter((n) => !TERRAIN[n.t].water && !TERRAIN[n.t].rock && !TERRAIN[n.t].forest && (!n.b || n.road)) : [];
           if (opts.length) { const n = opts[Math.floor(Math.random() * opts.length)]; p.tx = n.x + (Math.random() - 0.5) * 0.5; p.ty = n.y + (Math.random() - 0.5) * 0.5; }
-          p.wait = 2000 + Math.random() * 5000;
+          p.wait = Math.random() < 0.6 ? 0 : 1200 + Math.random() * 4000;
         } else {
-          const sp = 0.00022 * dt; p.x += (dx / d) * Math.min(sp, d); p.y += (dy / d) * Math.min(sp, d);
+          const sp = 0.00034 * dt; p.x += (dx / d) * Math.min(sp, d); p.y += (dy / d) * Math.min(sp, d);
           p.dir = (dx - dy) < 0 ? -1 : 1;
         }
       }
-      const night = dayMode === 'est' ? 0.32 : dayMode === 'auto' && !still ? Math.max(0, Math.sin(t / 30000) * 0.32) : 0;
+      const night = dayMode === 'est' ? 0.32 : dayMode === 'auto' && !still ? Math.max(0, Math.sin(t / 60000 - 0.6) * 0.26) : 0;
       const b = tool && tool !== 'ut' ? catalog[tool] : null;
       const pv = b && cur && at(st.cells, st.N, cur[0], cur[1]) ? { img: b.img, ok: canPlace(st, cur[0], cur[1], b).ok } : null;
-      draw(ctx, view, st, { t: still ? 0 : t, hover: cur, preview: pv, catalog, living: people.current, night, anim: anim.current });
+      draw(ctx, view, st, { t: still ? 0 : t, hover: cur, preview: pv, catalog, living: people.current, night, anim: anim.current, epit: b, csakUt: tool === 'ut' });
       if (!still) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     // a képek betöltése után még egyszer (csökkentett mozgásnál is)
+    let var_ = 0; if (still) ujKepnel(() => { clearTimeout(var_); var_ = setTimeout(() => requestAnimationFrame(tick), 120); });
     const again = setTimeout(() => requestAnimationFrame(tick), 600);
     frame.current += 1;
-    return () => { cancelAnimationFrame(raf); clearTimeout(again); };
+    return () => { cancelAnimationFrame(raf); clearTimeout(again); clearTimeout(var_); ujKepnel(null); };
   }, [view, st, cur, tool, dayMode, catalog]);
 
   // ---------- műveletek ----------
@@ -300,7 +301,7 @@ function Game({ st, update, hero, saved }) {
     if (drag.current) {
       const dx = e.clientX - drag.current.x; const dy = e.clientY - drag.current.y;
       // a húzás értékeit most olvassuk ki: a setView később fut le, amikor az egér már elengedve lehet (drag.current = null)
-      if (Math.abs(dx) + Math.abs(dy) > 6) { drag.current.moved = true; const nx = drag.current.px + dx; const ny = drag.current.py + dy; setView((v) => ({ ...v, panX: nx, panY: ny })); return; }
+      if (Math.abs(dx) + Math.abs(dy) > 6) { drag.current.moved = true; const nx = drag.current.px + dx; const ny = drag.current.py + dy; setView((v) => tart({ ...v, panX: nx, panY: ny })); return; }
     }
     const c = toCell(view, ...pos(e)); if (c && (c[0] !== cur?.[0] || c[1] !== cur?.[1])) setCur(c);
   };
@@ -317,7 +318,7 @@ function Game({ st, update, hero, saved }) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (tool && cur) place(cur[0], cur[1]); }
     if (e.key === 'Escape') setTool(null);
     if (e.key === '+') setZoom((z) => Math.min(5, z + 0.3));
-    if (e.key === '-') setZoom((z) => Math.max(0.8, z - 0.3));
+    if (e.key === '-') setZoom((z) => Math.max(1, z - 0.3));
   };
 
   const avail = W.buildings.filter((b) => b.era <= st.era);
@@ -358,7 +359,7 @@ function Game({ st, update, hero, saved }) {
             {cat === 'ut' ? <p className="small muted">Kattints a mezőkre az út megépítéséhez (1 🧱/mező). Az út összeköti az épületeket.</p>
               : avail.filter((b) => b.cat === cat).map((b) => (
                 <button key={b.id} className={`e2-bcard${tool === b.id ? ' on' : ''}`} aria-pressed={tool === b.id} onClick={() => setTool(tool === b.id ? null : b.id)}>
-                  <img src={spr(b.img)} alt="" loading="lazy" />
+                  <img src={telepKep(b.img)} alt="" loading="lazy" />
                   <span><b>{b.name}</b><small>🧱 {b.cost.anyag || 0}{b.cost.tudas ? ` · 📜 ${b.cost.tudas}` : ''}{!st.known.includes(b.id) ? ' · ❓ kérdés' : ''}</small></span>
                 </button>
               ))}
@@ -371,11 +372,11 @@ function Game({ st, update, hero, saved }) {
             <canvas ref={cvs} className="e2-canvas" tabIndex={0} role="application"
               aria-label={`${W.name} térképe. Nyilakkal mozoghatsz, Enterrel építhetsz, + és − gombbal nagyíthatsz.`}
               onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerLeave={() => { drag.current = null; }} onKeyDown={onKey}
-              onWheel={(e) => { if (e.ctrlKey || e.metaKey) return; setZoom((z) => Math.max(0.8, Math.min(5, z - Math.sign(e.deltaY) * 0.2))); }} />
+              onWheel={(e) => { if (e.ctrlKey || e.metaKey) return; setZoom((z) => Math.max(1, Math.min(5, z - Math.sign(e.deltaY) * 0.2))); }} />
             <div className="e2-zoom">
               <button onClick={() => setZoom((z) => Math.min(5, z + 0.3))} aria-label="Nagyítás">＋</button>
-              <button onClick={() => setZoom((z) => Math.max(0.8, z - 0.3))} aria-label="Kicsinyítés">－</button>
-              <button onClick={() => setView((v) => ({ ...v, panX: 0, panY: 0 }))} aria-label="Középre">⌖</button>
+              <button onClick={() => setZoom((z) => Math.max(1, z - 0.3))} aria-label="Kicsinyítés">－</button>
+              <button onClick={() => setView((v) => tart({ ...v, panX: 0, panY: v.h / 2 - v.oy - (st.N - 1) * v.hh }))} aria-label="Középre">⌖</button>
               <button onClick={() => setDayMode((m) => (m === 'nap' ? 'est' : m === 'est' ? (reduced() ? 'nap' : 'auto') : 'nap'))} aria-label="Napszak">{dayMode === 'nap' ? '☀️' : dayMode === 'est' ? '🌙' : '🌗'}</button>
             </div>
           </div>
@@ -387,7 +388,7 @@ function Game({ st, update, hero, saved }) {
             <h2 className="h3">{selB ? selB.name : T.name}</h2>
             <p className="small muted">{T.name}{T.info ? ` – ${T.info}` : ''}{selected.road ? ' · út' : ''}</p>
             {selB && <>
-              {selB.img && <img className="e2-selimg" src={spr(selB.img)} alt="" />}
+              {selB.img && <img className="e2-selimg" src={telepKep(selB.img)} alt="" />}
               <ul className="small e2-props">
                 {selB.pop ? <li>👥 {selB.pop} lakó</li> : null}{selB.food ? <li>🌾 {selB.food} élelem</li> : null}{selB.income ? <li>🧱 +{selB.income} anyag / tudáspróba</li> : null}
                 {selB.material ? <li>🪨 +{selB.material} kő</li> : null}{selB.knowledge ? <li>📜 +{selB.knowledge} tudás</li> : null}{selB.water ? <li>💧 {selB.water} vízellátás</li> : null}

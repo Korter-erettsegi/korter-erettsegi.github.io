@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { EP, REF, FAK, GY, H, KELLEK, STAND, TELEK, TER, UDVAR, UTAK, W, belul, epKep, felt, gyuru, halozat, korSzabaly, kozel, meret, szintOf, szintek, udvarok, utvonal } from '../src/vilag/foter/terv.js';
+import { EP, REF, FAK, GY, H, KELLEK, STAND, TELEK, TER, UDVAR, UTAK, W, belul, epKep, felt, gyuru, halozat, korSzabaly, korSzoveg, kozel, meret, szintOf, szintek, udvarok, utvonal } from '../src/vilag/foter/terv.js';
 const KEP = JSON.parse(fs.readFileSync(new URL('../src/vilag/foter/kepek.json', import.meta.url)));
 const R = JSON.parse(fs.readFileSync(new URL('../supabase/65_birodalom43.sql', import.meta.url), 'utf8').split('$j$')[1]);
 const ures = { b: [], fort: 0, square: 1, pop: 30, vill: 0 };
@@ -42,4 +42,7 @@ test('reformkor: a fal neve vált, a szabály (ár, idő, feltétel) nem', () =>
 test('organikus terjeszkedés: a melléképületek valódi lakóházhoz tartoznak, és a szinttel szaporodnak', () => {
   assert.equal(udvarok([{ p: 1, b: 'hall', l: 4 }], 6).length, 0); const h = (l) => [4, 12, 6].map((p) => ({ p, b: 'house', l })); const n = [1, 2, 3, 4].map((l) => udvarok(h(l), 4).length); assert.ok(n[0] === 0 && n[1] < n[2] && n[2] < n[3]);
   assert.ok(udvarok(h(4), 2).every((u) => !u.k), 'külváros csak mezővárostól'); assert.ok(udvarok(h(4), 6).every((u) => [4, 12, 6].includes(u.p))); assert.ok(GY.rx > 0);
+});
+test('reformkor: a szerver írta krónika is a korszak kerítésnevét mutatja', () => {
+  assert.equal(korSzoveg('Elkészült: Kőfal.', 'reform'), 'Elkészült: Téglakerítés vámházzal.'); assert.equal(korSzoveg('Elkészült: Fapalánk.', 'reform'), 'Elkészült: Deszkakerítés sorompóval.'); assert.equal(korSzoveg('Elkészült: Kőfal.', 'hunyadi'), 'Elkészült: Kőfal.'); assert.equal(korSzoveg(undefined, 'reform'), undefined);
 });

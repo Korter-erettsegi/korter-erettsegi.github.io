@@ -27,7 +27,7 @@
 .e2-bcard.on { border-color: #2fd08a; box-shadow: inset 0 0 0 1px #2fd08a; }
 .e2-bcard:focus-visible, .e2-canvas:focus-visible, .e2-crop:focus-visible { outline: 3px solid #0f7a6c; outline-offset: 2px; }
 .e2-canvaswrap { position: relative; border-radius: 18px; overflow: hidden; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15); touch-action: none; }
-.e2-canvas { display: block; cursor: crosshair; }
+.e2-canvas { display: block; cursor: crosshair; filter: brightness(1.06) contrast(1.05) saturate(1.06); }
 .e2-zoom { position: absolute; right: 10px; top: 10px; display: grid; gap: 6px; }
 .e2-zoom button { width: 38px; height: 38px; border-radius: 10px; border: 0; background: rgb(20 20 24 / .78); color: #f3e6c6; font-size: 1.1rem; cursor: pointer; }
 .e2-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
