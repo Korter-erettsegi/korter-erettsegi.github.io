@@ -775,8 +775,8 @@ begin
     -- építkezések
     if jsonb_array_length(t.q) > 0 then
       nb := '[]';
-      for e in select (x->>'p')::int p, x->>'b' b, (x->>'l')::int l, (x->>'left')::int - 1 lf from jsonb_array_elements(t.q) x loop
-        if e.lf > 0 then nb := nb || jsonb_build_object('p', e.p, 'b', e.b, 'l', e.l, 'left', e.lf); continue; end if;
+      for e in select (x->>'p')::int p, x->>'b' b, (x->>'l')::int l, (x->>'left')::int - 1 lf, x job from jsonb_array_elements(t.q) x loop
+        if e.lf > 0 then nb := nb || (e.job || jsonb_build_object('left', e.lf)); continue; end if;
         if e.p = -1 then t.fort := e.l; done := r->'wall'->e.l->>'n'; elsif e.p = -2 then t.square := e.l; done := r->'square'->e.l->>'n';
         else
           t.b := coalesce((select jsonb_agg(x) from jsonb_array_elements(t.b) x where (x->>'p')::int <> e.p), '[]') || jsonb_build_object('p', e.p, 'b', e.b, 'l', e.l);
