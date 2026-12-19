@@ -114,6 +114,7 @@ a { color: inherit; }
 .kt-lgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .kt-lcard { display: flex; align-items: center; gap: 16px; min-height: 108px; padding: 16px 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); color: var(--fg); text-decoration: none; box-shadow: var(--shadow); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
 .kt-lcard:hover { transform: translateY(-3px); box-shadow: var(--shadow-hi); border-color: color-mix(in srgb, var(--gold) 55%, var(--border)); }
+.kt-lcard-ic { flex: none; } /* hosszú leírás mellett se nyomódjon össze az ikon */
 .kt-lcard-ic .kt-ic, .kt-lcard-ic .kt-subic { width: 46px; height: 46px; }
 .kt-lcard-sep { align-self: stretch; width: 1px; background: var(--border); flex: none; margin: 6px 0; }
 .kt-lcard-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
