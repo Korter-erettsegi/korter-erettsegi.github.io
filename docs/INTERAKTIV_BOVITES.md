@@ -52,6 +52,7 @@ A „KorTér interaktív játékfejlesztő csomag 1.0” az éles forráskód is
 - **Leckékhez kötés**: minden történelemleckén új fül, „Döntések, fogalmak”. Szimuláció most 12 leckéhez van a 118-ból (a két korábbi helyzettel együtt); a többi lecke ezt jelzi, és a saját fogalmait meg a korszak áttekintését mutatja. Új helyzet a `lessons` mezővel köthető leckéhez (`tananyag első 8 jele:lecke sorszáma`).
 - **Fogalomfejtő** (`/fogalomfejto`): 66 fogalom hat csoportban, ismérvekkel, keverhető párral és két helyzettel. Tartalom: `src/fogalmak/data.js`.
 - **Nagy ívek** (`/folyamatok`): tíz korszak, hat szál (államforma, hatalmi ágak, vezető, társadalom, gazdaság, mindennapi élet), egymás alatt egyetemes és magyar sáv, a változás hajtóerőivel és gyakorlással. Tartalom: `src/folyamatok/data.js`.
+  - Korszakválasztó (`src/pages/KorszakValto.jsx`): egy korszak, két párhuzamos sáv, összevetés másik korszakkal, felidézés. A három hatalmi ág szövege: `src/folyamatok/agak.js` (tanári ellenőrzésre vár).
 - Teszt: 7 új szabálypróba (minden döntési út kiszámolva, nincs minden területen gyengébb válasz). Böngészőben mind a hat helyzet és mindhárom ügy végigjátszva 1366 px-en, egy helyzet és mindhárom ügy 360 px-en; utánzott szerverrel.
 - **Tanári ellenőrzésre vár** minden új szöveg, különösen a nemzetiségi helyzet, a kassai ügy és a mai jogszabályokra utaló mondatok.
 

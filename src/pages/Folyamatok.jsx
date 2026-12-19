@@ -6,28 +6,23 @@ import { THREADS, EPOCHS, SHIFTS } from '../folyamatok/data.js';
 import { DIMS } from '../dontes/deepRules.js';
 import { Chips } from './DontesDeep.jsx';
 import { Step } from './Nyomozas.jsx';
+import KorszakValto from './KorszakValto.jsx';
 import './mely.css';
 
-const VIEWS = [['szal', 'Egy szál végig'], ['korszak', 'Egy korszak egyben'], ['gyakorlas', 'Gyakorlás']];
+const VIEWS = [['szal', 'Korszakválasztó'], ['korszak', 'Egy korszak egyben'], ['gyakorlas', 'Gyakorlás']];
 export default function Folyamatok() {
   const [sp, setSp] = useSearchParams(); const get = (k, ok, d) => (ok.includes(sp.get(k)) ? sp.get(k) : d);
   const view = get('nezet', VIEWS.map((v) => v[0]), 'szal'); const th = get('szal', THREADS.map((t) => t[0]), 'hatalom'); const ep = get('kor', EPOCHS.map((e) => e.id), 'kelet');
-  const set = (p) => setSp((o) => { const n = new URLSearchParams(o); Object.entries(p).forEach(([k, v]) => n.set(k, v)); return n; }, { replace: true });
+  const set = (p) => setSp((o) => { const n = new URLSearchParams(o); Object.entries(p).forEach(([k, v]) => (v ? n.set(k, v) : n.delete(k))); return n; }, { replace: true });
   const T = THREADS.find((t) => t[0] === th); const ei = EPOCHS.findIndex((e) => e.id === ep); const E = EPOCHS[ei];
   return (
     <div className="container page ny ml">
-      <h1>🕰️ Nagy ívek</h1><p className="lead">Az ókori templomgazdaságtól napjainkig: mi változott, mi hajtotta, és mit éltek meg belőle az emberek? Felül az egyetemes, alatta a magyar történelem.</p>
+      <h1>🕰️ Nagy ívek</h1><p className="lead">Az ókori templomgazdaságtól napjainkig: mi változott, mi hajtotta, és mit éltek meg belőle az emberek? Válassz korszakot, és nézd egymás mellett az egyetemes és a magyar történelmet!</p>
       <div className="study-tabs" role="tablist" aria-label="Nézet">{VIEWS.map(([k, t]) => <button key={k} type="button" role="tab" aria-selected={view === k} className={view === k ? 'active' : ''} onClick={() => set({ nezet: k })}>{t}</button>)}</div>
       {view !== 'korszak' && <div className="ml-chips" role="group" aria-label="Szál">{THREADS.map(([k, ic, t]) => <button key={k} type="button" className={`ml-chip${th === k ? ' on' : ''}`} aria-pressed={th === k} onClick={() => set({ szal: k })}>{ic} {t}</button>)}</div>}
       {view === 'szal' && <>
-        <p><b>{T[3]}</b> <span className="small muted">Görgess oldalra az időben!</span></p>
-        <div className="ml-lanes" tabIndex={0} role="region" aria-label={`${T[2]}: egyetemes és magyar sáv`}><div className="ml-grid">
-          <div className="ml-lane">Korszak</div>{EPOCHS.map((e) => <div key={e.id} className="ml-ep"><b>{e.t}</b><small>{e.y}</small></div>)}
-          <div className="ml-lane">🌍 Egyetemes</div>{EPOCHS.map((e) => <div key={e.id} className="ml-cell w"><b>{e.w[th][0]}</b><span>{e.w[th][1]}</span></div>)}
-          <div className="ml-lane">🇭🇺 Magyar</div>{EPOCHS.map((e) => <div key={e.id} className="ml-cell h"><b>{e.h[th][0]}</b><span>{e.h[th][1]}</span></div>)}
-          <div className="ml-lane">Mi hajtotta?</div>{EPOCHS.map((e, i) => <div key={e.id} className="ml-why">{SHIFTS[i] ? <><b>{SHIFTS[i].m}</b><br />{SHIFTS[i][{ hatalom: 'p', agak: 'p', vezeto: 'p', tarsadalom: 't', gazdasag: 'g', elet: 't' }[th]]}</> : 'Itt indul a történet: az állam és az írás megjelenésével.'}</div>)}
-        </div></div>
-        <p className="small muted">A korszakhatárok kerekítettek, a folyamatok országonként más ütemben zajlottak.</p></>}
+        <p><b>{T[3]}</b></p>
+        <KorszakValto T={T} ep={ep} masik={sp.get('masik') || ''} sav={sp.get('sav') === 'h' ? 'h' : 'w'} set={set} /></>}
       {view === 'korszak' && <>
         <div className="ml-chips" role="group" aria-label="Korszak">{EPOCHS.map((e) => <button key={e.id} type="button" className={`ml-chip${ep === e.id ? ' on' : ''}`} aria-pressed={ep === e.id} onClick={() => set({ kor: e.id })}>{e.t}</button>)}</div>
         <h2>{E.t} <small className="muted">{E.y}</small></h2>
