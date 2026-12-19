@@ -75,6 +75,10 @@ const KiDont = lazy(() => import('./pages/KiDont.jsx'));
 const MissionList = lazy(() => import('./pages/Kuldetesek.jsx').then((m) => ({ default: m.MissionList })));
 const MissionEditor = lazy(() => import('./pages/Kuldetesek.jsx').then((m) => ({ default: m.MissionEditor })));
 const MissionStudent = lazy(() => import('./pages/Kuldetesek.jsx').then((m) => ({ default: m.MissionStudent })));
+const BirodalomHome = lazy(() => import('./pages/Kampany.jsx').then((m) => ({ default: m.BirodalomHome })));
+const CampaignPage = lazy(() => import('./pages/Kampany.jsx').then((m) => ({ default: m.CampaignPage })));
+const BirodalomTar = lazy(() => import('./pages/Kampany.jsx').then((m) => ({ default: m.Tar })));
+const ScenarioPage = lazy(() => import('./pages/Kampany.jsx').then((m) => ({ default: m.ScenarioPage })));
 const Dontes = lazy(() => import('./pages/Dontes.jsx'));
 const Nyomozo = lazy(() => import('./pages/Nyomozas.jsx').then((m) => ({ default: m.Nyomozo })));
 const Feltaras = lazy(() => import('./pages/Nyomozas.jsx').then((m) => ({ default: m.Feltaras })));
@@ -441,7 +445,11 @@ function AppRoutes() {
       <Route path="/esszemuhely" element={<Essays />} />
       <Route path="/esszemuhely/:id" element={<EssayDetail />} />
       <Route path="/hos" element={<Hero />} />
-      <Route path="/birodalom" element={<Empire2 />} />
+      <Route path="/birodalom" element={<BirodalomHome />} />
+      <Route path="/birodalom/szabad" element={<Empire2 />} />
+      <Route path="/birodalom/kampany/:id" element={<CampaignPage />} />
+      <Route path="/birodalom/szcenario/:id" element={<ScenarioPage />} />
+      <Route path="/birodalom/tar" element={<BirodalomTar />} />
       <Route path="/birodalom/regi" element={<Empire />} />
       <Route path="/ki-dont" element={<KiDont />} />
       <Route path="/dontes" element={<Dontes />} />
