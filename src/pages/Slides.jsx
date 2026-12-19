@@ -13,6 +13,7 @@ import { buildClassic, makeClassicPptx, parchment } from '../classicDeck.js';
 import { requirements, filterChapter } from '../kovetelmeny.js';
 import { loadLexika } from '../data.js';
 import { lessonPool } from '../lessonPool.js';
+import OraDiasor from '../oradia/OraDiasor.jsx';
 
 export const THEMES = {
   klasszikus: { name: 'Érettségi vázlat (pergamen, a te stílusod)', bg: 'F3E1A6', head: '7B2A1C', accent: 'D9B45A', text: '1A1A1A', soft: 'FFF7DC' },
@@ -132,7 +133,7 @@ export async function makePptx(slides, th, fileName) {
 // ---------- az oldal ----------
 export default function Slides() {
   const { isTeacher } = useAuth();
-  const [src, setSrc] = useState('fejezet');
+  const [src, setSrc] = useState('lecke');
   const [mats, setMats] = useState([]);
   const [subject] = useSubject();
   const [mat, setMat] = useState('');
@@ -230,10 +231,11 @@ export default function Slides() {
     <div className="container page">
       <p><Link to="/tanar">← Tanári felület</Link></p>
       <h1>🎞️ Diasor készítése (Canva / PowerPoint)</h1>
-      <p className="lead">Válassz egy tananyag-fejezetet vagy egy szóbeli tételt: a diasort a Mentor kidolgozásából rakom össze. Letöltöd PowerPoint fájlként, és Canvában megnyitva szerkeszthető bemutató lesz belőle.</p>
+      <p className="lead">Válassz egy leckét: a diasor a tananyagból, a tankönyv képeiből és ábráiból, az atlasz térképeiből és a válogatott forrásokból áll össze. Letöltöd PowerPoint-fájlként, és tovább szerkesztheted.</p>
 
-      <section className="panel">
-        <div className="seg mb">{[['fejezet', '📚 Tananyag-fejezetből'], ['tetel', '🎓 Szóbeli tételből']].map(([k, l]) => <button key={k} className={src === k ? 'on' : ''} onClick={() => { setSrc(k); }}>{l}</button>)}</div>
+      <div className="seg mb">{[['lecke', '🖼️ Leckéből, képekkel és forrásokkal'], ['fejezet', '📚 Egész fejezetből (vázlat)'], ['tetel', '🎓 Szóbeli tételből']].map(([k, l]) => <button key={k} className={src === k ? 'on' : ''} onClick={() => { setSrc(k); }}>{l}</button>)}</div>
+      {src === 'lecke' && <OraDiasor />}
+      {src !== 'lecke' && <section className="panel">
         {src === 'fejezet' ? (
           <div className="row gap wrap center-v">
             <select className="input" value={mat} onChange={(e) => loadDigest(e.target.value)}>
@@ -286,7 +288,7 @@ export default function Slides() {
             </button>
           ))}
         </div>
-      </section>
+      </section>}
 
       {classic && (
         <section className="mt">
