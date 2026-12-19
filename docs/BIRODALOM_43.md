@@ -30,9 +30,9 @@ Nevezd el a települést és a birodalmat (✏️), építs, tedd sorba a követ
 
 ## Építkezés, fal, karakterek (Karakter–Építkezés–Várfal v1 csomag)
 - **Fázisok:** 0–24% alapozás, 25–59% szerkezet, 60–99% falazás, tetőzés. A kész kép és a haszon csak a befejezéskor jön, a szerver számolja.
-- **Saját fáziskép** a lakóháznak, a malomnak és az őrtoronynak van; a többi új épület építés közben általános alapot és gerendavázat mutat, kész képet nem.
+- **Fázisképek:** új épületnél alapozás, falazás, tetőszerkezet, befejezés látszik. Fejlesztéskor a régi ház áll, körülötte állvány nő. A kész kép csak a befejezéskor teljes.
 - **Fal:** vesszőkerítés (+6 biztonság) → fapalánk (+18) → kőfal (+35). A régi fal védelme a befejezésig él. Egyszerűsített játékbeli sorrend, nem minden település járta végig.
-- **Karakterek:** a munkahelyükön dolgoznak (kapálás, kalapálás, faragás), majd lépkedve elmennek a raktárhoz, a térre vagy az építkezéshez, és vissza. Az őrség a fal előtt járőrözik. A mozgóképeket a `mozgas.py` készíti az álló rajzokból (külön forgatott láb és kar). Csökkentett mozgás beállításnál állnak.
+- **Főtér:** a rajz leírása: `docs/FOTER.md`.
 - **Aranybánya:** 2. szintű udvartól, településenként egy; 3 körönként szintenként 1 arany.
 - **Nem vettük át** a csomag saját idő- és mentéskezelését (böngészőben számolt): közös világban a szerver a hiteles. Egy épülethez nem rendelhető 1–3 építő; helyette az udvar szintje adja a párhuzamos építőcsoportokat.
 
@@ -68,7 +68,7 @@ Nevezd el a települést és a birodalmat (✏️), építs, tedd sorba a követ
 ## Tesztek futtatása
 - `npm test`
 - Helyi Postgres 16: `tools/birodalom43/stub.sql`, `lex.py`, `supabase/65_birodalom43.sql`, majd `teszt.sql`, `parhuzamos.py`, `egyensuly.sql`.
-- Grafika: `taj.py` (mezők a tájképből), `telepulesek.py`, `lakok.py`, majd `epitkezes.py <assets/tiles>` (ez írja a végleges épületeket, falakat, karaktereket).
+- Grafika: `taj.py` (mezők a tájképből), `telepulesek.py`, `lakok.py`, `mozgas.py`, majd `epitkezes.py <assets/tiles>` (ez írja a végleges épületeket, falakat, karaktereket).
 
 Gépi egyensúly (135 kör, négy mérés átlaga): kezdő kb. 450, közepes 580, haladó 725, mester 765 pont; haladó játék teljes tudáskerettel 930.
 

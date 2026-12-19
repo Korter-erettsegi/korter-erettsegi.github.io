@@ -2,6 +2,7 @@
 import { supabase } from '../supabase.js';
 import { getStudent } from '../student.js';
 import { teacherToken } from '../pages/Arena.jsx';
+import { epKep } from './foter/terv.js';
 
 const KEY = 'kortar-vilag-tanar';   // melyik világban játszik a tanár saját játékosként: { világ: token }
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
@@ -50,10 +51,9 @@ export const lv = (b, id) => b.reduce((n, x) => (x.b === id ? Math.max(n, x.l) :
 export const fits = (d, camp) => !(d.only && !d.only.includes(camp)) && !(d.not && d.not.includes(camp));
 export const colorOf = (n) => `hsl(${Math.round(n * 137.5) % 360} ${n % 2 ? 58 : 72}% ${[46, 38, 54][n % 3]}%)`;
 export const TEAM = ['', '🔴 Piros', '🔵 Kék', '🟢 Zöld', '🟡 Sárga', '🟣 Lila', '🟠 Narancs', '⚪ Fehér', '🟤 Barna'];
-const ART = { hall: ['guild', 'e_hall', 'e_hall', 'castle'], house: ['e_house4'], farm: ['farm', 'farm', 'orchard', 'orchard'], wood: ['e_wood'], stone: ['e_stone'], metal: ['mountain'], storage: ['e_storage'], market: ['e_market'], workshop: ['e_workshop'], mill: ['e_mill4'], watch: ['e_watch4'], goldmine: ['e_gold'], culture: ['e_culture', 'e_culture', 'e_culture2'] };
-const REF = { house: ['e_house4', 'e_house4', 'apartment', 'apartment'], workshop: ['e_workshop', 'e_workshop', 'factory', 'factory'], hall: ['guild', 'guild', 'guild', 'guild'] };
 export const IMG = './assets/korter/birodalom43/';
-export const art = (id, l, camp) => { const a = (camp === 'reform' && REF[id]) || ART[id] || ['hut']; return `${IMG}${a[Math.min(l, a.length) - 1]}.webp`; };
+// ugyanaz a kép a választóban, mint a főtéren
+export const art = (id, l, camp) => `./assets/korter/foter/${epKep(id, l, camp)[0]}.webp`;
 // A szerver termelési ütemekben számol, a játékos valódi időt lát
 let UT = 20; export const setUtem = (len) => { UT = len || 20; };
 export const ora = (mp) => { const s = Math.max(1, Math.round(mp)); return s < 3600 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : `${Math.floor(s / 3600)} ó ${String(Math.floor((s % 3600) / 60)).padStart(2, '0')} p`; };
@@ -63,7 +63,4 @@ export const mente = (n = 1) => { const s = n * UT; return s === 1800 ? 'félór
 export const FAZ = ['', 'Alapozás', 'Szerkezetépítés', 'Falazás, tetőzés'];
 export const halad = (q, kor = 0) => Math.min(.99, Math.max(0, (q.t - q.left + kor) / q.t));
 export const fazis = (h) => (h < .25 ? 1 : h < .6 ? 2 : 3);
-// Saját fázisképe a lakóháznak, a malomnak és az őrtoronynak van; a többinél általános alap és gerendaváz látszik.
-const FK = { house: 'e_house', mill: 'e_mill', watch: 'e_watch' };
-export const epul = (id, f) => `${IMG}${FK[id] ? FK[id] + f : `e_house${Math.min(f, 2)}`}.webp`;
 export const name = (R, id, l) => R.b[id]?.lv?.[l - 1] || R.b[id]?.n || R[id]?.[l]?.n || id;
