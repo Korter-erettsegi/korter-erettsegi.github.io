@@ -2,22 +2,22 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from '../hero.jsx';
-import { BR, IMG, KIND, ido, rpc } from './api.js';
-import { ICO, Kerdes } from './Kiegeszitok.jsx';
+import { BR, IMG, KIND, ido, kerd, rpc, targyOf, tipusok } from './api.js';
+import { ICO, Kerdes, Targyak } from './Kiegeszitok.jsx';
 
 const MIT = { gaz: 'műhelyek, földek, piac', ved: 'falak, őrség', all: 'igazgatás, jog', kul: 'iskola, nyomda, tér' };
 const MAS = [['/forrasok', '📜', 'Forráselemzés', 'forras', '60%-tól'], ['/szobeli', '🎤', 'Szóbeli felelet', 'forras', '60 ponttól'], ['/feladatok', '📝', 'Kiadott kvíz', 'valaszt', 'jó válaszonként, legfeljebb 5'], ['/hosproba', '🛡️', 'Hőspróba', 'valaszt', 'jó válaszonként'], ['/toronyostrom', '🏰', 'Toronyroham', 'valaszt', 'szintenként, legfeljebb 3'], ['/arena', '⚔️', 'TérHarc', 'valaszt', 'jó válaszonként, legfeljebb 3']];
 
 export default function Tudas({ st, R, me, act, busy, tok, id, reload }) {
-  const [br, setBr] = useState('ved'); const [q, setQ] = useState(null); const [a, setA] = useState(null); const [wait, setWait] = useState(false);
-  const ask = async (kind) => { setWait(true); try { setQ(await rpc('bv_ask', tok, { p_world: id, p_branch: br, p_kind: kind })); setA(null); } catch (e) { toast(e.message, 'bad'); } finally { setWait(false); } };
+  const [br, setBr] = useState('ved'); const [q, setQ] = useState(null); const [a, setA] = useState(null); const [wait, setWait] = useState(false); const [tg, setTg] = useState(() => targyOf(st.s));
+  const ask = async (kind) => { setWait(true); try { setQ(await kerd(tok, id, br, kind, tg)); setA(null); } catch (e) { toast(e.message, 'bad'); } finally { setWait(false); } };
   const pick = async (i) => { if (a || wait) return; setWait(true); try { const r = await rpc('bv_answer', tok, { p_world: id, p_choice: i }); setA({ ...r, i }); reload(); } catch (e) { toast(e.message, 'bad'); setQ(null); } finally { setWait(false); } };
   return <div>
     <section className="panel bv-tudfej"><img src={`${IMG}tudos.webp`} alt="" /><div><h2>Tudásközpont</h2><p>A településed tanulás nélkül is fejlődik. A megoldott feladat <b>aranyat</b> és <b>kutatási pontot</b> ad, és lendületet ⚡: ezekkel haladsz gyorsabban.</p><Keret st={st} /></div></section>
     <section className="panel mt"><h2>Mire használod a tudásod?</h2>
       <div className="bv-br" role="group" aria-label="Kutatási ág">{['gaz', 'ved', 'all', 'kul'].map((k) => <button key={k} type="button" className={br === k ? 'on' : ''} aria-pressed={br === k} disabled={!!q && !a} onClick={() => { setBr(k); setQ(null); setA(null); }}><span aria-hidden="true">{BR[k][1]}</span><b>{BR[k][0]}</b><small>{MIT[k]}</small><em>🔬 {me.kp[k]}</em></button>)}</div>
       <p className="small">Általános pont, bármelyik ágban: <b>⭐ {me.kp.alt}</b> (a KorTér többi feladatából).</p>
-      {!q ? <><h3>Válassz feladatot!</h3><div className="bv-kinds">{Object.entries(KIND).map(([k, t]) => <button key={k} type="button" className="btn" disabled={wait} onClick={() => ask(k)}>{ICO[k]} {t}<small>+{R.learn[k][0]} 🪙 +{R.learn[k][1]} 🔬 +1 ⚡</small></button>)}</div></>
+      {!q ? <><h3>Válassz feladatot!</h3><Targyak s={st.s} v={tg} on={setTg} disabled={wait} /><div className="bv-kinds">{tipusok(tg).map((k) => [k, KIND[k]]).map(([k, t]) => <button key={k} type="button" className="btn" disabled={wait} onClick={() => ask(k)}>{ICO[k]} {t}<small>+{(R.learn[k] || R.learn.fogalom)[0]} 🪙 +{(R.learn[k] || R.learn.fogalom)[1]} 🔬 +1 ⚡</small></button>)}</div></>
         : <div className="bv-q1"><Kerdes q={q} a={a} wait={wait} pick={pick} />
           {a && <div className="row gap wrap"><button type="button" className="btn btn-primary" autoFocus disabled={wait} onClick={() => ask(q.kind)}>Következő</button><button type="button" className="btn" onClick={() => { setQ(null); setA(null); }}>Másik feladattípus</button></div>}</div>}
       <p className="small muted">Egy feladat egyszer ad teljes jutalmat. Rossz válaszért nincs levonás.</p></section>

@@ -6,7 +6,7 @@ import { supabase } from '../supabase.js';
 import { useAsync } from '../useAsync.js';
 import { getStudent } from '../student.js';
 import { toast } from '../hero.jsx';
-import { IMG, LVL, STY, TK, remember, rpc, teacherToken } from './api.js';
+import { IMG, LVL, STY, TK, TKF, remember, rpc, teacherToken } from './api.js';
 import './vilag.css';
 
 const CAMPS = [['free', 'Szabad birodalomépítés', 'középkori–kora újkori modell'], ['tatar', 'Újjáépítés a tatárjárás után', '1242 utáni modell'], ['hunyadi', 'A Hunyadiak kora', '15. századi modell'], ['reform', 'A reformkor', '19. századi modell']];
@@ -41,7 +41,7 @@ export default function Vilagok() {
     setBusy(true);
     try {
       const tok = await tokOf(play || neu.tipus === 'solo');
-      const id = await rpc('bv_create', tok, { p_class: teacher ? cls : null, p: { tipus: neu.tipus, title: neu.title, camp: neu.camp, perc: neu.perc, teams: neu.teams, rival: neu.rival, szint: neu.szint, topics: neu.topics, bots: neu.bots, style: neu.style, tick: neu.tick, home: neu.home, capg: KERET[neu.keret][0], capk: KERET[neu.keret][1], town: neu.town, empire: neu.empire } });
+      const id = await rpc('bv_create', tok, { p_class: teacher ? cls : null, p: { tipus: neu.tipus, title: neu.title, camp: neu.camp, perc: neu.perc, teams: neu.teams, rival: neu.rival, szint: neu.szint, targy: neu.targy, topics: neu.topics.filter((t) => neu.targy === 'vegyes' || (neu.targy === 'foldrajz') === TKF.some((x) => x[0] === t)), bots: neu.bots, style: neu.style, tick: neu.tick, home: neu.home, capg: KERET[neu.keret][0], capk: KERET[neu.keret][1], town: neu.town, empire: neu.empire } });
       go(id, tok);
     } catch (e) { toast(e.message, 'bad'); } finally { setBusy(false); }
   };
@@ -57,7 +57,7 @@ export default function Vilagok() {
       {err && <p className="feedback bad" role="alert">{err}</p>}
 
       <h2>Új játék</h2>
-      <div className="bv-modes">{MODES.map((m) => <button key={m.id} type="button" className={neu?.id === m.id ? 'on' : ''} aria-pressed={neu?.id === m.id} onClick={() => setNeu({ ...m, title: '', camp: neu?.camp || 'free', rival: true, szint: 'kozep', topics: [], tick: 20, home: 'nappal', keret: m.perc || m.tipus !== 'solo' ? 'alap' : 'dupla', style: '', town: '', empire: '' })}><span aria-hidden="true">{m.ic}</span><b>{m.t}</b><small>{m.d}</small></button>)}</div>
+      <div className="bv-modes">{MODES.map((m) => <button key={m.id} type="button" className={neu?.id === m.id ? 'on' : ''} aria-pressed={neu?.id === m.id} onClick={() => setNeu({ ...m, title: '', camp: neu?.camp || 'free', rival: true, szint: 'kozep', targy: 'vegyes', topics: [], tick: 20, home: 'nappal', keret: m.perc || m.tipus !== 'solo' ? 'alap' : 'dupla', style: '', town: '', empire: '' })}><span aria-hidden="true">{m.ic}</span><b>{m.t}</b><small>{m.d}</small></button>)}</div>
       {neu && <section className="panel bv-new">
         <div className="bv-camps" role="group" aria-label="Korszak">{CAMPS.map(([k, t, y]) => <button key={k} type="button" className={neu.camp === k ? 'on' : ''} aria-pressed={neu.camp === k} onClick={() => up({ camp: k })}><img src={`${IMG}k_${k}.webp`} alt="" /><b>{t}</b><small>{y}</small></button>)}</div>
         <div className="bv-form">
@@ -68,11 +68,12 @@ export default function Vilagok() {
           {!neu.perc && neu.tipus !== 'solo' && <label>Két óra között<select className="input" value={neu.home} onChange={(e) => up({ home: e.target.value })}><option value="nappal">lassan halad, 7 és 20 óra között</option><option value="ki">áll az idő</option></select></label>}
           <label>Tanulási jutalom kerete<select className="input" value={neu.keret} onChange={(e) => up({ keret: e.target.value })}><option value="alap">40 arany, 15 kutatási pont</option><option value="dupla">80 arany, 30 kutatási pont</option><option value="nincs">Nincs keret</option></select></label>
           {(!teacher || play || neu.tipus === 'solo') && <><label>Településed neve<input className="input" maxLength={24} value={neu.town} placeholder="ha üres, a térkép ad nevet" onChange={(e) => up({ town: e.target.value })} /></label><label>Birodalmad neve<input className="input" maxLength={24} value={neu.empire} placeholder="később is megadhatod" onChange={(e) => up({ empire: e.target.value })} /></label></>}
+          <label>Feladatok tárgya<select className="input" value={neu.targy} onChange={(e) => up({ targy: e.target.value })}><option value="vegyes">Mindkettő, a játékos választ</option><option value="tortenelem">Csak történelem</option><option value="foldrajz">Csak földrajz</option></select></label>
           <label>Feladatok szintje<select className="input" value={neu.szint} onChange={(e) => up({ szint: e.target.value })}><option value="kozep">Középszint</option><option value="mind">Közép és emelt</option></select></label>
           <label className="bv-check"><input type="checkbox" checked={neu.rival} onChange={(e) => up({ rival: e.target.checked })} /> Határvita engedélyezve (kezdővédelem után)</label>
         </div>
         <fieldset><legend>Gépi ellenfelek ({neu.bots.length})</legend><div className="bv-bots">{[1, 2, 3, 4].map((l) => { const n = neu.bots.filter((b) => b === l).length; return <div key={l}><b>{LVL[l][0]}</b><small>{LVL[l][1]}</small><span className="bv-step"><button type="button" aria-label={`${LVL[l][0]}: kevesebb`} disabled={!n} onClick={() => { const b = [...neu.bots]; b.splice(b.indexOf(l), 1); up({ bots: b }); }}>−</button><output>{n}</output><button type="button" aria-label={`${LVL[l][0]}: több`} disabled={neu.bots.length >= 12} onClick={() => up({ bots: [...neu.bots, l] })}>＋</button></span></div>; })}</div><label className="bv-check">Játékstílus: <select className="input" value={neu.style} onChange={(e) => up({ style: e.target.value })}><option value="">vegyes</option>{Object.entries(STY).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select></label><p className="small muted">A gép ugyanazokkal a szabályokkal és költségekkel játszik, mint te. Csak a döntései jobbak.</p></fieldset>
-        <fieldset><legend>A feladatok témája</legend><div className="bv-topics">{TK.map((t) => <label key={t} className="bv-check"><input type="checkbox" checked={neu.topics.includes(t)} onChange={() => up({ topics: neu.topics.includes(t) ? neu.topics.filter((x) => x !== t) : [...neu.topics, t] })} /> {t.slice(3)}</label>)}</div><p className="small muted">Ha egyet sem jelölsz be, a kutatási ág adja a témát: védelemhez például az Árpád-kor és a török kor.</p></fieldset>
+        <fieldset><legend>A feladatok témája</legend>{[['tortenelem', '📜 Történelem', TK.map((t) => [t, t.slice(3)])], ['foldrajz', '🌍 Földrajz', TKF]].filter(([k]) => neu.targy === 'vegyes' || neu.targy === k).map(([k, c, l]) => <div key={k}>{neu.targy === 'vegyes' && <b className="small">{c}</b>}<div className="bv-topics">{l.map(([t, n]) => <label key={t} className="bv-check"><input type="checkbox" checked={neu.topics.includes(t)} onChange={() => up({ topics: neu.topics.includes(t) ? neu.topics.filter((x) => x !== t) : [...neu.topics, t] })} /> {n}</label>)}</div></div>)}<p className="small muted">Ha egyet sem jelölsz be, a kutatási ág adja a témát: védelemhez például az Árpád-kor és a török kor.</p></fieldset>
         <button type="button" className="btn btn-primary" disabled={busy || (neu.tipus === 'solo' && !neu.bots.length) || (teacher && !cls)} onClick={create}>{neu.tipus === 'solo' ? 'Indítás' : 'Világ létrehozása'}</button>{neu.tipus === 'solo' && !neu.bots.length && <span className="small muted"> Válassz legalább egy ellenfelet!</span>}
       </section>}
 

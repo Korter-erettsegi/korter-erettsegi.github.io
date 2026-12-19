@@ -77,7 +77,7 @@ function Esemeny({ R, me, act, busy }) {
 
 // ---------- Település ----------
 const LAY = [[34, 28], [47, 23], [63, 27], [74, 35], [22, 39], [54, 36], [18, 51], [25, 62], [82, 46], [81, 57], [70, 63], [38, 40], [36, 66], [60, 66], [66, 46], [33, 52]];
-function Telep({ R, me, act, busy, camp, setTab, kor, left, tok, id, reload }) {
+function Telep({ st, R, me, act, busy, camp, setTab, kor, left, tok, id, reload }) {
   const [sel, setSel] = useState(me.b.find((x) => x.b === 'hall')?.p ?? 0); const box = useRef(null);
   const jobs = Object.fromEntries(me.q.map((q) => [q.p, q])); const slots = Math.min(3, lv(me.b, 'hall')); const pick = (p) => { setSel(p); if (window.innerWidth < 900) requestAnimationFrame(() => box.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })); };
   const fj = jobs[-1]; const ff = fj && fazis(halad(fj, kor)); const gy = [];   // a régi fal a befejezésig áll, az új az utolsó fázisban takarja el
@@ -96,16 +96,16 @@ function Telep({ R, me, act, busy, camp, setTab, kor, left, tok, id, reload }) {
       <span className="sr-only">{me.guard} őrségi csapat járőrözik.</span>{Array.from({ length: Math.min(5, me.guard) }, (_, i) => <Jaro key={`o${i}`} n="or" ut={orjarat(i)} i={i} z={90} />)}
     </div>
       <div className="bv-sor"><button type="button" className={`btn btn-sm${sel === -1 ? ' btn-primary' : ''}`} onClick={() => pick(-1)}>🧱 {me.fort ? R.wall[me.fort].n : 'Fal építése'}</button><button type="button" className={`btn btn-sm${sel === -3 ? ' btn-primary' : ''}`} onClick={() => pick(-3)}>💂 Őrség: {me.guard}</button><span className="small">Építőcsoport: {me.q.length}/{slots} dolgozik</span></div>
-      <div className="bv-q">{me.q.map((q) => <Munka key={q.p} q={q} R={R} me={me} act={act} busy={busy} kor={kor} left={left} tok={tok} id={id} reload={reload} />)}</div>
+      <div className="bv-q">{me.q.map((q) => <Munka key={q.p} q={q} R={R} me={me} act={act} busy={busy} kor={kor} left={left} s={st.s} tok={tok} id={id} reload={reload} />)}</div>
       {me.plan.length > 0 && <div className="bv-plan"><b>Sorban:</b>{me.plan.map((x, i) => <span key={i}>{i + 1}. {x.k ? (x.k === 'wall' ? 'Városfal' : 'Központi tér') : R.b[x.b].n}<button type="button" aria-label="Kiveszem a sorból" disabled={busy} onClick={() => act('unplan', { i })}>✕</button></span>)}</div>}
       <label className="bv-check small"><input type="checkbox" checked={me.auto} disabled={busy} onChange={(e) => act('set', { k: 'auto', v: e.target.checked ? 'be' : 'ki' })} /> Ha nem vagyok itt, a tanács olcsó építkezéseket indíthat (tartalékot mindig hagy)</label></div>
     <section ref={box} className="panel bv-box">{sel === -3 ? <Orseg R={R} me={me} act={act} busy={busy} /> : sel < 0 ? <Kozter k={sel === -1 ? 'wall' : 'square'} R={R} me={me} act={act} busy={busy} setTab={setTab} kor={kor} left={left} /> : <Telek key={sel} p={sel} R={R} me={me} act={act} busy={busy} camp={camp} kor={kor} left={left} />}</section>
   </div>;
 }
-function Munka({ q, R, me, act, busy, kor, left, tok, id, reload }) {
+function Munka({ q, R, me, act, busy, kor, left, s, tok, id, reload }) {
   const h = halad(q, kor);
   const br = q.b === 'wall' ? 'ved' : q.b === 'square' ? 'kul' : R.b[q.b].br; const n = Math.min(Math.floor(q.t / 4), q.left - 1); const cim = q.b === 'wall' || q.b === 'square' ? R[q.b][q.l].n : `${name(R, q.b, q.l)} ${q.l}.`;
-  return <div className="bv-job"><span><b>{q.b === 'wall' || q.b === 'square' ? R[q.b][q.l].n : `${name(R, q.b, q.l)} ${q.l}.`}</b> még {hatra(q, left)}<small className="bv-faz"><span className="bv-bar"><i style={{ width: `${h * 100}%` }} /></span>{FAZ[fazis(h)]} · {Math.floor(h * 100)}%</small></span>{q.s ? <small>⏩ gyorsítva</small> : q.t >= 4 && n > 0 && <Gyorsit q={q} n={n} br={br} cim={cim} me={me} tok={tok} id={id} act={act} busy={busy} reload={reload} />}<button type="button" className="btn btn-sm" disabled={busy} aria-label="Építkezés leállítása" onClick={() => act('cancel', { p: q.p })}>✕</button></div>;
+  return <div className="bv-job"><span><b>{q.b === 'wall' || q.b === 'square' ? R[q.b][q.l].n : `${name(R, q.b, q.l)} ${q.l}.`}</b> még {hatra(q, left)}<small className="bv-faz"><span className="bv-bar"><i style={{ width: `${h * 100}%` }} /></span>{FAZ[fazis(h)]} · {Math.floor(h * 100)}%</small></span>{q.s ? <small>⏩ gyorsítva</small> : q.t >= 4 && n > 0 && <Gyorsit q={q} n={n} br={br} cim={cim} me={me} s={s} tok={tok} id={id} act={act} busy={busy} reload={reload} />}<button type="button" className="btn btn-sm" disabled={busy} aria-label="Építkezés leállítása" onClick={() => act('cancel', { p: q.p })}>✕</button></div>;
 }
 // [figura, munkahelye, ahová hord vagy jár]
 const LAK = [['foldmuves', 'farm', 'storage'], ['favago', 'wood', 'storage'], ['kofarago', 'stone'], ['banyasz', 'goldmine'], ['kovacs', 'workshop'], ['molnar', 'mill', 'storage'], ['fuvaros', 'storage', 'munka'], ['kereskedo', 'market', 'ter'], ['kronikas', 'culture', 'ter'], ['gyogyito', 'house', 'ter']];

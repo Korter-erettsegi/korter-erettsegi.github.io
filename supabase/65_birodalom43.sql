@@ -917,23 +917,33 @@ begin
   else if not public.is_teacher() then raise exception 'Lépj be újra.'; end if; host := true; end if;
 end $$;
 
+-- a leírásból kitakarja magát a kifejezést (kis- és nagybetűvel is)
+create or replace function public._bv_rejt(p_x text, p_t text, p_n int default 170) returns text language sql immutable as $$
+  select case when length(v) > p_n then left(v, p_n) || '…' else v end from (select replace(replace(replace(coalesce(p_x, ''), p_t, '…'), lower(left(p_t, 1)) || substr(p_t, 2), '…'), upper(left(p_t, 1)) || substr(p_t, 2), '…') v) z;
+$$;
+-- p_kind: 'típus' vagy 'típus:tárgy' (tortenelem, foldrajz); a világ beállítása (s.targy) felülírja
 create or replace function public.bv_ask(p_token uuid, p_world uuid, p_branch text, p_kind text) returns json language plpgsql security definer set search_path = public as $$
-declare c record; pr public.bv_ask%rowtype; it public.lexikon%rowtype; q text; ans text; wrong text[]; opts text[]; ci int; knd text; rf text; tms text[]; tks text[]; ys int[]; ids text[]; later boolean; tries int := 0; rw jsonb;
+declare c record; pr public.bv_ask%rowtype; it public.lexikon%rowtype; q text; ans text; wrong text[]; opts text[]; ci int; knd text; rf text; tms text[]; tks text[]; ys int[]; ids text[]; later boolean; tries int := 0; rw jsonb; sj text := nullif(split_part(p_kind, ':', 2), ''); tf text[]; lx text;
 begin
-  c := public._bv_caller(p_token, p_world); if (c.t).id is null then raise exception 'Csak játékos kérhet feladatot.'; end if;
-  if p_branch not in ('gaz', 'ved', 'all', 'kul') or p_kind not in ('fogalom', 'evszam', 'krono', 'terkep') then raise exception 'Ismeretlen feladat.'; end if;
+  c := public._bv_caller(p_token, p_world); if (c.t).id is null then raise exception 'Csak játékos kérhet feladatot.'; end if; p_kind := split_part(p_kind, ':', 1);
+  if p_branch not in ('gaz', 'ved', 'all', 'kul') or p_kind not in ('fogalom', 'evszam', 'krono', 'terkep', 'leiras') then raise exception 'Ismeretlen feladat.'; end if;
+  sj := case when (c.w).s->>'targy' in ('tortenelem', 'foldrajz') then (c.w).s->>'targy' when sj in ('tortenelem', 'foldrajz') then sj when (c.w).s->>'targy' = 'vegyes' and p_kind not in ('evszam', 'krono') and random() < .5 then 'foldrajz' else 'tortenelem' end;
+  if sj = 'foldrajz' and p_kind in ('evszam', 'krono') then raise exception 'Földrajzból most nincs több ilyen feladat. Válassz másik típust!'; end if; lx := case sj when 'foldrajz' then 'f%' else 't%' end;
   select * into pr from public.bv_ask where town = (c.t).id;
-  if found and pr.open and pr.branch = p_branch and pr.kind = p_kind then return json_build_object('q', pr.data->>'q', 'o', pr.data->'o', 'kind', pr.kind, 'branch', pr.branch, 'gold', pr.data->'g', 'kp', pr.data->'k'); end if;
+  if found and pr.open and pr.branch = p_branch and pr.kind = p_kind and split_part(pr.ref, ':', 2) like lx then return json_build_object('q', pr.data->>'q', 'o', pr.data->'o', 'kind', pr.kind, 'branch', pr.branch, 'gold', pr.data->'g', 'kp', pr.data->'k'); end if;
   if found and now() - pr.at < interval '2 seconds' then raise exception 'Egy pillanat…'; end if;
-  tks := array(select jsonb_array_elements_text(coalesce((c.w).s->'topics', '[]')));
+  tks := array(select tema.v from jsonb_array_elements_text(coalesce((c.w).s->'topics', '[]')) tema(v) where exists (select 1 from public.lexikon l where l.s = sj and l.tk = tema.v));   -- csak a tárgyhoz tartozó témák
   tms := case p_branch
     when 'ved' then array['A magyar nép eredete és az Árpád-kor', 'A török hódoltság kora Magyarország', 'Hódító birodalmak', 'A forradalom és a szabadságharc']
     when 'all' then array['A középkori Magyar Királyság fénykora', 'Civilizáció és államszervezet az ókorban', 'A felvilágosodás kora', 'Magyarország a 18. században', 'A dualizmus kora', 'A rendszerváltoztatás folyamata', 'Magyarország a 21. században']
     when 'gaz' then array['A középkori Európa', 'A középkori Magyar Királyság fénykora', 'A kora újkor', 'Az új eszmék és az iparosodás kora', 'A reformkor', 'A dualizmus kora']
     else array['Vallások az ókorban', 'A középkori Európa', 'A kora újkor', 'A felvilágosodás kora', 'A reformkor', 'A nemzetállamok születése és a szocialista eszmék megjelenése'] end;
+  if sj = 'foldrajz' then   -- a kutatási ághoz illő földrajzi témakörök; topográfiából bármi jöhet
+    tms := null; if cardinality(tks) = 0 and p_kind <> 'terkep' then tf := case p_branch when 'gaz' then '{6.}' when 'ved' then '{3.,10.}' when 'all' then '{1.,5.}' else '{2.,4.}' end::text[]; end if;
+  end if;
   loop
     tries := tries + 1; if tries > 12 then raise exception 'Ehhez a témához most nincs több ilyen feladat. Válassz másik típust!'; end if;
-    if tries > 4 then tms := null; end if; if tries > 8 then tks := '{}'; end if;
+    if tries > 4 then tms := null; tf := null; end if; if tries > 8 then tks := '{}'; end if;
     if p_kind = 'krono' then
       select array_agg(d.e order by d.o), array_agg(d.y order by d.o), array_agg(d.id order by d.o) into opts, ys, ids from (
         select z.*, random() o from (select distinct on (l.y) l.id, l.e, l.y from public.lexikon l where l.s = 'tortenelem' and l.c = 'évszám' and l.y is not null and l.e is not null and l.id like 't%'
@@ -943,18 +953,24 @@ begin
       later := random() < .4; ci := 0; for i in 2..4 loop if (later and ys[i] > ys[ci + 1]) or (not later and ys[i] < ys[ci + 1]) then ci := i - 1; end if; end loop;
       q := case when later then 'Melyik történt a legkésőbb?' else 'Melyik történt a legkorábban?' end; rf := 'krono:' || ids[ci + 1]; ans := opts[ci + 1] || ' (' || (select l.t from public.lexikon l where l.id = ids[ci + 1]) || ')';
     else
-      select l.* into it from public.lexikon l where l.s = 'tortenelem' and l.id like 't%' and (case p_kind when 'evszam' then l.c = 'évszám' and l.e is not null when 'terkep' then l.c = 'topográfia' else l.c in ('fogalom', 'személy') end)
+      select l.* into it from public.lexikon l where l.s = sj and l.id like lx and (tf is null or split_part(l.tk, ' ', 1) = any(tf)) and (case p_kind when 'evszam' then l.c = 'évszám' and l.e is not null when 'terkep' then l.c = 'topográfia' else l.c in ('fogalom', 'személy') end)
         and (cardinality(tks) = 0 or l.tk = any(tks)) and (cardinality(tks) > 0 or tms is null or l.tm = any(tms)) and (coalesce((c.w).s->>'szint', 'kozep') = 'mind' or l.l = 'kozep')
         and not exists (select 1 from public.lex_memorial x where x.id = l.id)
         order by exists (select 1 from public.bv_earn e where e.town = (c.t).id and e.src = 'tudas' and e.ref = p_kind || ':' || l.id), random() limit 1;
       if not found then continue; end if;
-      if p_kind = 'evszam' then q := 'Mikor történt: ' || it.e || '?'; else q := (case when it.c = 'személy' then 'Kire illik a leírás? ' when p_kind = 'terkep' then 'Melyik helyre illik a leírás? ' else 'Melyik fogalomra illik a leírás? ' end) || left(replace(coalesce(it.x, ''), it.t, '…'), 260); end if;
+      if p_kind = 'leiras' then   -- fordítva: a névhez kell a leírást megtalálni
+        q := case when it.c = 'személy' then 'Ki volt ő: ' else 'Mit jelent: ' end || it.t || '?';
+        select array_agg(z.d) into wrong from (select distinct on (w.v) public._bv_rejt(l.x, l.t) d from unnest(public._lex_wrong(it.id, 't', 3, '')) w(v) join public.lexikon l on l.s = it.s and l.c = it.c and l.t = w.v and l.x is not null order by w.v, l.id) z;
+        ans := public._bv_rejt(it.x, it.t); if coalesce(cardinality(wrong), 0) < 3 or ans = any(wrong) then continue; end if;
+      else
+      if p_kind = 'evszam' then q := 'Mikor történt: ' || it.e || '?'; else q := (case when it.c = 'személy' then 'Kire illik a leírás? ' when p_kind = 'terkep' then 'Melyik helyre illik a leírás? ' else 'Melyik fogalomra illik a leírás? ' end) || public._bv_rejt(it.x, it.t, 260); end if;
       ans := it.t; wrong := public._lex_wrong(it.id, 't', 3, q); if coalesce(cardinality(wrong), 0) < 3 then continue; end if;
+      end if;
       select array_agg(v order by random()) into opts from unnest(wrong || ans) v; select i - 1 into ci from unnest(opts) with ordinality u(v, i) where v = ans limit 1; rf := p_kind || ':' || it.id;
     end if;
     exit;
   end loop;
-  rw := public._bv_rules()->'learn'->p_kind;
+  rw := public._bv_rules()->'learn'->(case p_kind when 'leiras' then 'fogalom' else p_kind end);
   if exists (select 1 from public.bv_earn where town = (c.t).id and src = 'tudas' and ref = rf and win in (date '2000-01-01', public._today())) then rw := '[0,0]'; end if;   -- ugyanarra ebben az időszakban nincs újabb jutalom
   insert into public.bv_ask(town, ref, kind, branch, data) values ((c.t).id, rf, p_kind, p_branch, jsonb_build_object('q', q, 'o', to_jsonb(opts), 'c', ci, 'a', ans, 'g', rw->0, 'k', rw->1))
     on conflict (town) do update set ref = excluded.ref, kind = excluded.kind, branch = excluded.branch, data = excluded.data, attempt = gen_random_uuid(), at = now(), open = true;
@@ -1043,7 +1059,7 @@ begin
   end if;
   mins := coalesce((p->>'perc')::int, 0); if mins <> 0 then mins := greatest(10, least(90, mins)); end if; tk := coalesce((p->>'tick')::int, 20); if tk not in (20, 60, 120) then tk := 20; end if;
   s := jsonb_build_object('tipus', tip, 'camp', p->>'camp', 'rounds', mins * 60 / greatest(tk, 20), 'tick', tk, 'home', case when p->>'home' = 'ki' then 'ki' else 'nappal' end, 'capg', greatest(0, least(999, coalesce((p->>'capg')::int, 40))), 'capk', greatest(0, least(999, coalesce((p->>'capk')::int, 15))), 'teams', case when tip = 'solo' then 0 else greatest(0, least(8, coalesce((p->>'teams')::int, 0))) end,
-    'rival', coalesce((p->>'rival')::boolean, true), 'szint', case when p->>'szint' = 'mind' then 'mind' else 'kozep' end, 'topics', coalesce(p->'topics', '[]'));
+    'rival', coalesce((p->>'rival')::boolean, true), 'szint', case when p->>'szint' = 'mind' then 'mind' else 'kozep' end, 'topics', coalesce(p->'topics', '[]'), 'targy', case when p->>'targy' in ('tortenelem', 'foldrajz') then p->>'targy' else 'vegyes' end);
   if s->>'teams' = '1' then s := s || '{"teams":0}'; end if;
   insert into public.bv_world(class_id, host_member, title, s) values (cls, m.id, left(coalesce(nullif(btrim(p->>'title'), ''), case when tip = 'solo' then 'Saját birodalom' else 'Osztálybirodalom' end), 50), s) returning * into w;
   if m.id is not null then

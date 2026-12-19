@@ -23,7 +23,14 @@ export async function rpc(fn, tok, args = {}) {
 
 export const RES = [['Élelem', '🌾'], ['Fa', '🪵'], ['Kő', '🪨'], ['Fém', '⛏️'], ['Pénz', '💰']];
 export const BR = { gaz: ['Gazdaság', '⚒️'], ved: ['Védelem', '🛡️'], all: ['Államszervezés', '🏛️'], kul: ['Kultúra', '📚'], alt: ['Általános', '⭐'] };
-export const KIND = { fogalom: 'Fogalom, személy', evszam: 'Évszám', krono: 'Kronológia', terkep: 'Topográfia' };
+export const KIND = { fogalom: 'Fogalom, személy', leiras: 'Melyik leírás illik rá?', evszam: 'Évszám', krono: 'Kronológia', terkep: 'Topográfia' };
+export const TARGY = { tortenelem: ['📜', 'Történelem'], foldrajz: ['🌍', 'Földrajz'] };
+export const tipusok = (targy) => Object.keys(KIND).filter((k) => targy !== 'foldrajz' || !['evszam', 'krono'].includes(k));
+// Melyik tárgyból jöjjön a feladat: ha a játék rögzíti, az az irányadó; különben a diák választ, és ezt a böngésző megjegyzi
+const TK_KEY = 'kortar-vilag-targy';
+export const targyOf = (s) => { if (TARGY[s.targy]) return s.targy; try { const t = localStorage.getItem(TK_KEY); return TARGY[t] ? t : 'tortenelem'; } catch { return 'tortenelem'; } };
+export const setTargy = (t) => { try { localStorage.setItem(TK_KEY, t); } catch { /* nincs tárhely */ } };
+export const kerd = (tok, id, br, k, targy) => rpc('bv_ask', tok, { p_world: id, p_branch: br, p_kind: targy === 'foldrajz' ? `${k}:foldrajz` : `${k}:tortenelem` });
 export const STY = { gazdasag: 'gazdálkodó', keresk: 'kereskedő', vedelem: 'védekező', tartomany: 'tartományépítő' };
 // településfokozat a nyilvános adatokból: 1 falu, 2 mezőváros, 3 erődített város, 4 vár, 5 főváros
 export const TIER = ['', 'Falu', 'Mezőváros', 'Erődített város', 'Vár', 'Főváros'];
@@ -31,6 +38,7 @@ export const tierOf = (t, vill) => (t.fort === 3 && vill >= 3 ? 5 : t.fort === 3
 export const MUT = [['g', 'Gazdaság', 30], ['i', 'Település, igazgatás', 20], ['b', 'Bizalom, ellátás', 15], ['d', 'Diplomácia, befolyás', 15], ['k', 'Igazolt tudás', 20]];
 export const LVL = [null, ['Kezdő', 'Békés, lassan fejlődik, főleg gazdálkodik.'], ['Közepes', 'Kereskedik, falat épít, szövetséget köt.'], ['Haladó', 'Tudatosan bővíti a területét és a gazdaságát.'], ['Mester', 'A hiányokhoz és az ellenfelekhez igazítja a terveit.']];
 export const TK = ['1. Az ókor', '2. A középkor', '3. A kora újkor', '4. Az újkor', '5. A világháborúk kora', '6. A hidegháború kora', '7. A jelenkor'];
+export const TKF = [['1. Tájékozódás a földrajzi térben', 'Térkép, tájékozódás'], ['2. Tájékozódás a kozmikus térben és az időben', 'A Világegyetem és a Föld'], ['3. A geoszférák földrajza', 'Kőzet-, levegő- és vízburok'], ['4. A geoszférák kölcsönhatásai, a földrajzi övezetesség', 'Felszínformálás, övezetesség'], ['5. Átalakuló települések, eltérő demográfiai problémák a 21. században', 'Népesség, települések'], ['6. A nemzetgazdaságtól a globális világgazdaságig', 'Világgazdaság, pénzügyek'], ['10. Helyi problémák, globális kihívások, a fenntartható jövő dilemmái', 'Globális problémák'], ['7. Magyarország', 'Topográfia: Magyarország'], ['6. Európa', 'Topográfia: Európa'], ['5. Ázsia', 'Topográfia: Ázsia'], ['2. Afrika', 'Topográfia: Afrika'], ['3. Amerika', 'Topográfia: Amerika'], ['4. Ausztrália és Óceánia', 'Topográfia: Ausztrália, Óceánia'], ['1. Föld', 'Topográfia: a Föld egésze']];
 export const TERR = { mezo: '🌾', erdo: '🌲', hegy: '⛰️', erc: '⛏️', rev: '⚓', folyo: '💧' };
 // ugyanaz a képlet, mint a szerver _bv_price függvényében (numeric round: a fél felfelé kerekül)
 export const price = (c, lvf, l = 1, f = 1) => c.map((v) => Math.round(+(v * lvf[l - 1] * f).toFixed(6)));
