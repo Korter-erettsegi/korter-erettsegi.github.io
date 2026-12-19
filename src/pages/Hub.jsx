@@ -30,6 +30,7 @@ export const FEATURES = [
   ['gyakorlok', '/topografia', '🗺️', 'Topográfia (földrajz)', 'Térképes gyakorlás földrajzból.', 'foldrajz'],
   ['gyakorlok', '/feladatok', '🧩', 'Feladatok, kvízek', 'A tanár által kiadott feladatok és kvízek.'],
   ['gyakorlok', '/esszemuhely', '🖋️', 'Esszéműhely', 'Esszék, kifejtős feladatok szempontokkal.', 'tortenelem'],
+  ['jatek', '/tatar', '🏇', 'Jönnek a tatárok!', 'Te vagy a király, és három perced van megmenteni az országot. Egyedül vagy az osztállyal.', 'tortenelem'],
   ['jatek', '/hos', '🦸', 'KorHős', 'Minden jó válasszal aranyat és tapasztalatot kap a hősöd – szintlépéskor új képességet szerzel.'],
   ['jatek', '/toronyostrom', '🏰', 'Toronyroham', 'Jó válasz, új emelet. Felérsz a zászlóig?'],
   ['jatek', '/birodalom', '👑', 'Trónra fel!', 'Építs várat a megszerzett aranyból, és szerezz új tartományokat!'],
@@ -49,6 +50,7 @@ export const FEATURES = [
 
 // a Játéktér kártyái: [sorszám, régi név, típus, szín] útvonal szerint (ikon: /jatek-ikon/{sorszám}.webp)
 export const GAMES = {
+  '/tatar': [0, '', 'Akció', '#ff6754'],
   '/hos': [1, 'Hősöm', 'Karakter', '#11e5cb'],
   '/toronyostrom': [2, 'Toronyostrom', 'Kihívás', '#b480ff'],
   '/birodalom': [3, 'Birodalom', 'Stratégia', '#ffc338'],
