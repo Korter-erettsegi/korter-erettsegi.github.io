@@ -12,3 +12,10 @@ create function _hero_grant(a avatars,p_units int,p_source text,p_category text,
 create function _member_by_token(p_token uuid) returns class_members language plpgsql stable as $$ declare m class_members; begin select * into m from class_members where token=p_token; if not found then raise exception 'Lépj be újra.'; end if; return m; end $$;
 create function _lex_wrong(p_id text,p_fld text,p_n int,p_prompt text default '') returns text[] language sql stable as $$ with it as (select * from lexikon where id=p_id) select array_agg(v) from (select distinct case p_fld when 'e' then l.e else l.t end v from lexikon l,it where l.s=it.s and l.c=it.c and l.id<>it.id and l.tk=it.tk limit p_n) z $$;
 grant usage on schema public to anon, authenticated;
+create function _today() returns date language sql stable as $$ select (now() at time zone 'Europe/Budapest')::date $$;
+create table source_attempts(id uuid primary key default gen_random_uuid(), source_id uuid, member_id uuid, score numeric, max numeric, created_at timestamptz default clock_timestamp());
+create table quiz_attempts(id uuid primary key default gen_random_uuid(), assignment_id uuid, member_id uuid, score int, max int, finished_at timestamptz);
+create table oral_attempts(id uuid primary key default gen_random_uuid(), member_id uuid, topic_id uuid, score int, created_at timestamptz default clock_timestamp());
+create table hp_q(id uuid primary key default gen_random_uuid(), member_id uuid, source_id text, correct boolean, answered_at timestamptz);
+create table ladder_games(id uuid primary key default gen_random_uuid(), member_id uuid, k int, finished_at timestamptz);
+create table arenas(id uuid primary key default gen_random_uuid(), finished_at timestamptz); create table arena_players(id uuid primary key default gen_random_uuid(), arena_id uuid, member_id uuid, correct int);

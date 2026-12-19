@@ -21,9 +21,14 @@ export async function rpc(fn, tok, args = {}) {
   return data;
 }
 
-export const RES = [['Élelem', '🌾'], ['Fa', '🪵'], ['Kő', '🪨'], ['Fém', '⛏️'], ['Arany', '🪙']];
-export const BR = { gaz: ['Gazdaság', '💰'], ved: ['Védelem', '🛡️'], all: ['Államszervezés', '🏛️'], kul: ['Kultúra', '📚'], alt: ['Általános', '⭐'] };
+export const RES = [['Élelem', '🌾'], ['Fa', '🪵'], ['Kő', '🪨'], ['Fém', '⛏️'], ['Pénz', '💰']];
+export const BR = { gaz: ['Gazdaság', '⚒️'], ved: ['Védelem', '🛡️'], all: ['Államszervezés', '🏛️'], kul: ['Kultúra', '📚'], alt: ['Általános', '⭐'] };
 export const KIND = { fogalom: 'Fogalom, személy', evszam: 'Évszám', krono: 'Kronológia', terkep: 'Topográfia' };
+export const STY = { gazdasag: 'gazdálkodó', keresk: 'kereskedő', vedelem: 'védekező', tartomany: 'tartományépítő' };
+// településfokozat a nyilvános adatokból: 1 falu, 2 mezőváros, 3 erődített város, 4 vár, 5 főváros
+export const TIER = ['', 'Falu', 'Mezőváros', 'Erődített város', 'Vár', 'Főváros'];
+export const tierOf = (t, vill) => (t.fort === 3 && vill >= 3 ? 5 : t.fort === 3 ? 4 : t.fort === 2 ? 3 : t.pop >= 65 ? 2 : 1);
+export const MUT = [['g', 'Gazdaság', 30], ['i', 'Település, igazgatás', 20], ['b', 'Bizalom, ellátás', 15], ['d', 'Diplomácia, befolyás', 15], ['k', 'Igazolt tudás', 20]];
 export const LVL = [null, ['Kezdő', 'Békés, lassan fejlődik, főleg gazdálkodik.'], ['Közepes', 'Kereskedik, falat épít, szövetséget köt.'], ['Haladó', 'Tudatosan bővíti a területét és a gazdaságát.'], ['Mester', 'A hiányokhoz és az ellenfelekhez igazítja a terveit.']];
 export const TK = ['1. Az ókor', '2. A középkor', '3. A kora újkor', '4. Az újkor', '5. A világháborúk kora', '6. A hidegháború kora', '7. A jelenkor'];
 export const TERR = { mezo: '🌾', erdo: '🌲', hegy: '⛰️', erc: '⛏️', rev: '⚓', folyo: '💧' };
@@ -32,9 +37,16 @@ export const price = (c, lvf, l = 1, f = 1) => c.map((v) => Math.round(+(v * lvf
 export const lv = (b, id) => b.reduce((n, x) => (x.b === id ? Math.max(n, x.l) : n), 0);
 export const fits = (d, camp) => !(d.only && !d.only.includes(camp)) && !(d.not && d.not.includes(camp));
 export const colorOf = (n) => `hsl(${Math.round(n * 137.5) % 360} ${n % 2 ? 58 : 72}% ${[46, 38, 54][n % 3]}%)`;
-export const TEAM = ['', '🔴 Piros', '🔵 Kék', '🟢 Zöld', '🟡 Sárga'];
-const ART = { hall: ['hut', 'guild', 'guild', 'castle'], house: ['hut', 'hut', 'hut', 'hut'], farm: ['farm', 'farm', 'orchard', 'orchard'], wood: ['forest'], stone: ['mountain'], metal: ['mountain'], storage: ['granary'], market: ['market'], workshop: ['workshop'], mill: ['mill'], watch: ['tower'], culture: ['church'] };
-const REF = { house: ['hut', 'hut', 'apartment', 'apartment'], workshop: ['workshop', 'workshop', 'factory', 'factory'], hall: ['guild', 'guild', 'guild', 'guild'] };
+export const TEAM = ['', '🔴 Piros', '🔵 Kék', '🟢 Zöld', '🟡 Sárga', '🟣 Lila', '🟠 Narancs', '⚪ Fehér', '🟤 Barna'];
+const ART = { hall: ['guild', 'e_hall', 'e_hall', 'castle'], house: ['e_house4'], farm: ['farm', 'farm', 'orchard', 'orchard'], wood: ['e_wood'], stone: ['e_stone'], metal: ['mountain'], storage: ['e_storage'], market: ['e_market'], workshop: ['e_workshop'], mill: ['e_mill4'], watch: ['e_watch4'], culture: ['e_culture', 'e_culture', 'e_culture2'] };
+const REF = { house: ['e_house4', 'e_house4', 'apartment', 'apartment'], workshop: ['e_workshop', 'e_workshop', 'factory', 'factory'], hall: ['guild', 'guild', 'guild', 'guild'] };
 export const IMG = './assets/korter/birodalom43/';
 export const art = (id, l, camp) => { const a = (camp === 'reform' && REF[id]) || ART[id] || ['hut']; return `${IMG}${a[Math.min(l, a.length) - 1]}.webp`; };
+// Építési fázis a hátralévő időből: 0–24% alapozás, 25–59% szerkezet, 60–99% falazás, tetőzés. A kész kép csak a befejezéskor jelenik meg.
+export const FAZ = ['', 'Alapozás', 'Szerkezetépítés', 'Falazás, tetőzés'];
+export const halad = (q, kor = 0) => Math.min(.99, Math.max(0, (q.t - q.left + kor) / q.t));
+export const fazis = (h) => (h < .25 ? 1 : h < .6 ? 2 : 3);
+// Saját fázisképe a lakóháznak, a malomnak és az őrtoronynak van; a többinél általános alap és gerendaváz látszik.
+const FK = { house: 'e_house', mill: 'e_mill', watch: 'e_watch' };
+export const epul = (id, f) => `${IMG}${FK[id] ? FK[id] + f : `e_house${Math.min(f, 2)}`}.webp`;
 export const name = (R, id, l) => R.b[id]?.lv?.[l - 1] || R.b[id]?.n || R[id]?.[l]?.n || id;
