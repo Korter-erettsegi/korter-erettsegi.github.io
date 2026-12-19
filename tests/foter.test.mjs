@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { EP, REF, FAK, GY, H, KELLEK, SZINT, STAND, TELEK, TER, UDVAR, UTAK, W, belul, epKep, felt, gyuru, halozat, kozel, meret, szintOf, udvarok, utvonal } from '../src/vilag/foter/terv.js';
+import { EP, REF, FAK, GY, H, KELLEK, STAND, TELEK, TER, UDVAR, UTAK, W, belul, epKep, felt, gyuru, halozat, korSzabaly, kozel, meret, szintOf, szintek, udvarok, utvonal } from '../src/vilag/foter/terv.js';
 const KEP = JSON.parse(fs.readFileSync(new URL('../src/vilag/foter/kepek.json', import.meta.url)));
 const R = JSON.parse(fs.readFileSync(new URL('../supabase/65_birodalom43.sql', import.meta.url), 'utf8').split('$j$')[1]);
 const ures = { b: [], fort: 0, square: 1, pop: 30, vill: 0 };
@@ -27,12 +27,17 @@ test('úthálózat: minden telek gyalog elérhető a térről, minden fejlettsé
   for (let sz = 1; sz <= 6; sz++) { const G = halozat(sz); const k = kozel(G, [TER.x, TER.y]); for (const p of TELEK) { const v = kozel(G, p); const u = utvonal(G, k, v); assert.deepEqual(u[u.length - 1], G.P[v], `${sz}. fok`); } }
   assert.ok(UTAK.every((u) => u[2].length > 2));
 });
-test('hat fejlettségi fok, egymásra épülő, a szabálykönyvvel elérhető feltételekkel', () => {
-  assert.equal(SZINT.length, 7); assert.equal(szintOf(ures), 1); const b = (s) => s.split(' ').map((x, p) => ({ p, b: x.split('.')[0], l: +x.split('.')[1] }));
-  const l = [{ ...ures, fort: 1, b: b('hall.1 house.1 house.1 farm.1 wood.1') }, { ...ures, fort: 1, square: 2, b: b('hall.2 house.1 house.1 farm.1 market.1') }, { ...ures, fort: 3, square: 3, b: b('hall.3 house.2 house.2 farm.2 market.1') },
-    { ...ures, fort: 3, square: 3, pop: 100, b: b('hall.3 house.4 house.4 farm.4 market.4 culture.2 storage.3') }, { ...ures, fort: 3, square: 3, pop: 150, vill: 2, b: b('hall.4 house.4 house.4 farm.4 market.4 culture.3 storage.3') }];
-  l.forEach((m, i) => assert.equal(szintOf(m), i + 2)); assert.equal(szintOf({ ...l[4], fort: 0 }), 1, 'a fokok nem ugorhatók át'); assert.ok(felt(l[4], 6).every((x) => x[1]));
-  for (const x of ['hall', 'market', 'culture']) assert.ok(R.b[x]); assert.equal(R.wall.length, 4); assert.equal(R.square.length, 4);
+test('hat fejlettségi fok minden korszakban, egymásra épülve, a szabálykönyvvel elérhető feltételekkel', () => {
+  const b = (s) => s.split(' ').map((x, p) => ({ p, b: x.split('.')[0], l: +x.split('.')[1] })); const V = { pop: 150, vill: 2, b: b('hall.4 house.4 house.4 farm.4 market.4 culture.3 storage.3 workshop.3') };
+  for (const c of Object.keys(R.camp)) {
+    const S = szintek(c); assert.equal(S.length, 7); assert.equal(new Set(S.slice(1).map((x) => x.n)).size, 6); assert.ok(S.slice(1).every((x) => x.d.length > 20)); assert.equal(szintOf(ures, c), 1); assert.equal(szintOf({ ...ures, ...V, fort: 3, square: 3 }, c), 6);
+    assert.equal(szintOf({ ...ures, b: b('hall.2 house.1 house.1 farm.1 culture.1') }, c), 2); assert.equal(szintOf({ ...ures, square: 2, pop: 50, b: b('hall.2 house.1 house.1 farm.1 culture.1 market.1') }, c), 3, 'a mezővároshoz nem kell fal');
+  }
+  const f = { ...ures, ...V, fort: 0, square: 3 }; assert.equal(szintOf(f, 'hunyadi'), 3, 'fal nélkül nincs fallal kerített város'); assert.equal(szintOf(f, 'reform'), 6, 'a reformkorban nem feltétel a fal');
+  for (const c of ['free', 'hunyadi', 'reform', 'tatar']) assert.ok(!szintek(c).some((x) => x?.n === 'Nagyközség')); assert.ok(felt(f, 4, 'hunyadi').some((x) => !x[1]));
+});
+test('reformkor: a fal neve vált, a szabály (ár, idő, feltétel) nem', () => {
+  const K = korSzabaly(R, 'reform'); assert.equal(korSzabaly(R, 'hunyadi'), R); [1, 2, 3].forEach((i) => { assert.deepEqual({ ...K.wall[i], n: 0 }, { ...R.wall[i], n: 0 }); assert.ok(!/fal|palánk/i.test(K.wall[i].n)); });
 });
 test('organikus terjeszkedés: a melléképületek valódi lakóházhoz tartoznak, és a szinttel szaporodnak', () => {
   assert.equal(udvarok([{ p: 1, b: 'hall', l: 4 }], 6).length, 0); const h = (l) => [4, 12, 6].map((p) => ({ p, b: 'house', l })); const n = [1, 2, 3, 4].map((l) => udvarok(h(l), 4).length); assert.ok(n[0] === 0 && n[1] < n[2] && n[2] < n[3]);

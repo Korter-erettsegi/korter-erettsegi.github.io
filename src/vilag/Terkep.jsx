@@ -2,6 +2,7 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import TAJ from './taj.json';
 import csapat from './csapat.js';
+import { szintOf, szintek } from './foter/terv.js';
 import { IMG, LVL, RES, TERR, TIER, colorOf, ido, mente, price, tierOf } from './api.js';
 import { Cost } from './Jatek.jsx';
 
@@ -111,7 +112,7 @@ function Map({ st, R, me, act, busy, map, setTab }) {
       <div className="bv-reteg">{me && <button type="button" aria-pressed={grow} className={grow ? 'on' : ''} onClick={() => setGrow(!grow)}>🚩 Terjeszkedés</button>}<button type="button" aria-pressed={grid} className={grid ? 'on' : ''} onClick={() => setGrid(!grid)}>⬡ Rács</button></div>
     </div>
     <section className="panel bv-box" aria-live="polite">{!s ? <p>Válassz egy helyet a térképen!</p> : <><h2>{own?.tile === sel ? own.town : `${TERR[s[3]]} ${nm(sel)}`}</h2>
-      {own?.tile === sel ? <><p><b>{TIER[tierOf(own, lands.find((l) => l.t === own.id).s.size - 1)]}</b>{own.empire ? ` · ${own.empire} központja` : ''}</p></> : <p>{R.kinds[s[3]].n} · {mente()} {R.kinds[s[3]].y.map((y, i) => (y ? `+${y} ${RES[i][1]}` : '')).filter(Boolean).join(' ')}</p>}
+      {own?.tile === sel ? <><p><b>{own.id === me?.id ? szintek(st.s.camp)[szintOf(me, st.s.camp)].n : TIER[tierOf(own, lands.find((l) => l.t === own.id).s.size - 1)]}</b>{own.empire ? ` · ${own.empire} központja` : ''}</p></> : <p>{R.kinds[s[3]].n} · {mente()} {R.kinds[s[3]].y.map((y, i) => (y ? `+${y} ${RES[i][1]}` : '')).filter(Boolean).join(' ')}</p>}
       {own ? <p><span className="bv-dot" style={{ background: colorOf(own.color) }} /> {own.tile === sel ? '' : <><b>{own.empire || own.town}</b> – </>}{own.name}{own.bot ? ` (${LVL[own.bot][0].toLowerCase()} gép)` : ''}<br /><small>{R.gov[own.gov].n} · biztonság {own.sec} · {own.score} pont{own.id !== me?.id && fr ? ' · szövetséges' : ''}</small></p> : <p>Független falu.</p>}
       {me && own?.id === me.id && own.tile === sel && <button type="button" className="btn btn-primary" onClick={() => setTab('telep')}>🏘️ Belépek a településre</button>}
       {me && !own && (near(s) ? <><p>Csatlakozás: <Cost c={cost} res={me.res} /></p><button type="button" className="btn btn-primary" disabled={busy} onClick={() => act('annex', { n: sel })}>Csatlakozási szerződés</button><p className="small muted">2. szintű igazgatási udvar, piac és 55% bizalom kell. Kapacitásod: {me.vill + 1}/{me.admin} település.{me.vill + 1 >= me.admin ? ' Ennél több már rontja a bizalmat: fejleszd az államszervezetet!' : ''}</p></> : <p className="small muted">Csak a területeddel szomszédos falu csatlakozhat. A 🚩 Terjeszkedés gomb megmutatja, melyek azok.</p>)}

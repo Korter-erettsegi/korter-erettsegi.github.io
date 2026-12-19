@@ -42,17 +42,29 @@ export const STAND = [[690, 520, 'stand_piros2', 62], [955, 512, 'stand_kek', 72
 
 const lv = (b, id) => b.reduce((n, x) => (x.b === id ? Math.max(n, x.l) : n), 0);
 const ossz = (b) => b.reduce((n, x) => n + x.l, 0);
-// Hat fejlettségi fok. Minden fok az előzőre épül; a feltételek a játék meglévő adataiból (épület, fal, tér, népesség, falvak) jönnek.
-export const SZINT = [null,
-  { n: 'Falu', d: 'Földutak, kút és néhány gazdaság.', f: [] },
-  { n: 'Nagyközség', d: 'Bővülő porták, kerítés, kialakuló tér.', f: [['5 épület', (m) => m.b.length >= 5], ['kerítés vagy fal', (m) => m.fort >= 1]] },
-  { n: 'Mezőváros', d: 'Heti vásár, mesterségek, kavicsozott utcák.', f: [['2. szintű udvar', (m) => lv(m.b, 'hall') >= 2], ['közösségi tér', (m) => m.square >= 2], ['piac', (m) => lv(m.b, 'market') >= 1]] },
-  { n: 'Város', d: 'Kőfal, tornyok, kövezett főtér, tanácsház.', f: [['3. szintű tanácsház', (m) => lv(m.b, 'hall') >= 3], ['kőfal', (m) => m.fort >= 3], ['városi főtér', (m) => m.square >= 3]] },
-  { n: 'Királyi város', d: 'Díszkút, polgárházak, népes külváros.', f: [['2. szintű templom', (m) => lv(m.b, 'culture') >= 2], ['100 lakó', (m) => m.pop >= 100], ['összesen 24 épületszint', (m) => ossz(m.b) >= 24]] },
-  { n: 'Birodalmi központ', d: 'Díszes tartományi központ, messze nyúló külvárosok.', f: [['4. szintű tartományi központ', (m) => lv(m.b, 'hall') >= 4], ['3. szintű templom és iskola', (m) => lv(m.b, 'culture') >= 3], ['150 lakó', (m) => m.pop >= 150], ['2 csatolt falu', (m) => (m.vill || 0) >= 2]] },
-];
-export const felt = (m, sz) => (SZINT[sz]?.f || []).map(([n, f]) => [n, !!f(m)]);
-export const szintOf = (m) => { let s = 1; while (s < 6 && felt(m, s + 1).every((x) => x[1])) s++; return s; };
+// Hat fejlettségi fok, egymásra épülve; a feltételek a játék meglévő adataiból (épület, fal, tér, népesség, falvak) jönnek.
+// A fokok neve korszakonként más: a középkorban a kőfal a „civitas” jele, a mezőváros fal nélkül is mezőváros; a reformkorban már nem a fal, hanem a jogállás számít.
+const ep = (id, l) => (m) => lv(m.b, id) >= l; const VEG = [['4. szintű tartományi központ', ep('hall', 4)], ['3. szintű templom és iskola', ep('culture', 3)], ['150 lakó', (m) => m.pop >= 150], ['2 csatolt falu', (m) => (m.vill || 0) >= 2]];
+const FALU = { n: 'Falu', d: 'Földutak, kút és néhány gazdaság.', f: [] };
+const EGYH = { n: 'Egyházas falu', d: 'Népesebb falu, saját templommal: a környék ide jár misére.', f: [['5 épület', (m) => m.b.length >= 5], ['templom', ep('culture', 1)]] };
+const MEZO = { n: 'Mezőváros', d: 'Földesúri város heti vásárral és iparosokkal. Kőfala többnyire nincs.', f: [['piac', ep('market', 1)], ['közösségi tér', (m) => m.square >= 2], ['50 lakó', (m) => m.pop >= 50]] };
+const VAROS = { n: 'Fallal kerített város', d: 'Saját bírája és tanácsa van, kőfal védi.', f: [['3. szintű tanácsház', ep('hall', 3)], ['kőfal', (m) => m.fort >= 3], ['városi főtér', (m) => m.square >= 3]] };
+const KIRV = { n: 'Királyi város', d: 'A király földjén áll, kiváltságlevele védi a polgárait.', f: [['2. szintű templom', ep('culture', 2)], ['100 lakó', (m) => m.pop >= 100], ['összesen 24 épületszint', (m) => ossz(m.b) >= 24]] };
+const KOZP = { n: 'Birodalmi központ', d: 'Díszes tartományi központ, messze nyúló külvárosok.', f: VEG };
+const SOR = {
+  kozep: [null, FALU, EGYH, MEZO, VAROS, KIRV, KOZP],
+  hunyadi: [null, FALU, EGYH, MEZO, VAROS, { ...KIRV, n: 'Szabad királyi város', d: 'Csak a királynak adózik, polgárai maguk választják bírájukat.' }, KOZP],
+  reform: [null, FALU, EGYH, { ...MEZO, d: 'Vásáros hely, de lakói még a földesúrnak tartoznak szolgáltatással.' },
+    { n: 'Megváltakozott mezőváros', d: 'Örökváltsággal megszabadult a földesúri terhektől, maga intézi az ügyeit.', f: [['3. szintű tanácsház', ep('hall', 3)], ['városi főtér', (m) => m.square >= 3], ['2. szintű piac', ep('market', 2)]] },
+    { n: 'Szabad királyi város', d: 'Gyáripar és polgári lakóházak; követet küld az országgyűlésbe.', f: [['manufaktúra (3. szintű műhely)', ep('workshop', 3)], ['2. szintű templom', ep('culture', 2)], ['100 lakó', (m) => m.pop >= 100]] },
+    { ...KOZP, d: 'Vasút, iskolák, közigazgatás: az ország egyik szellemi és gazdasági központja.' }],
+};
+export const szintek = (camp) => SOR[camp] || SOR.kozep;
+export const felt = (m, sz, camp) => (szintek(camp)[sz]?.f || []).map(([n, f]) => [n, !!f(m)]);
+export const szintOf = (m, camp) => { let s = 1; while (s < 6 && felt(m, s + 1, camp).every((x) => x[1])) s++; return s; };
+// A reformkorban a „fal” már nem erődítés: kerítés, vámsorompó, vámház. A szerver szabálya (biztonság, ár, idő) ugyanaz.
+const RFAL = [null, 'Vesszőkerítés', 'Deszkakerítés sorompóval', 'Téglakerítés vámházzal'];
+export const korSzabaly = (R, camp) => (camp !== 'reform' || !R ? R : { ...R, wall: R.wall.map((w, i) => w && { ...w, n: RFAL[i] }) });
 
 // A fal alaprajza: enyhén szabálytalan ovális. t = 0 a déli kapu, óramutató járása szerint.
 export const gyuru = (t) => { const a = Math.PI / 2 + t * 2 * Math.PI; const r = 1 + .012 * Math.sin(3 * a + 1) + .008 * Math.sin(5 * a); return [GY.x + GY.rx * r * Math.cos(a), GY.y + GY.ry * r * Math.sin(a)]; };
@@ -101,5 +113,12 @@ export const EP = {
   farm: [['farm_1', 168], ['farm_2', 178], ['farm_3', 190], ['farm_4', 200]], wood: [['wood', 140], ['wood', 154], ['wood', 168], ['wood', 180]], stone: [['stone', 138], ['stone', 152], ['stone', 166], ['stone', 178]],
   goldmine: [['gold', 138], ['gold', 152], ['gold', 166], ['gold', 178]], mill: [['mill_1', 138], ['mill_1', 148], ['mill_3', 158], ['mill_3', 170]],
 };
-export const REF = { house: [, , ['berhaz', 150], ['berhaz', 178]], workshop: [, , ['gyar', 158], ['gyar', 184]], hall: [, , , ['megyehaza', 190]] };
+export const REF = {
+  house: [['house_1', 124], ['r_kishaz', 106], ['r_haz', 152], ['r_berpalota', 178]], hall: [['r_kishaz', 124], ['r_kuria', 214], ['r_kollegium', 226], ['r_palota', 226]], culture: [['kapolna', 168], ['templom', 182], ['r_barokk', 206], ['r_nagytemplom', 214]],
+  market: [['market_1', 112], ['market_2', 160], ['r_piac_3', 194], ['r_piac_4', 214]], workshop: [['workshop_1', 118], ['workshop_3', 146], ['gyar', 158], ['gyar', 184]], storage: [['storage_1', 102], ['storage_2', 134], ['storage_3', 142], ['storage_3', 162]], watch: [['watch_1', 72], ['watch_2', 86], ['watch_3', 100], ['watch_3', 118]],
+};
 export const epKep = (b, l, camp) => (camp === 'reform' && REF[b]?.[l - 1]) || (EP[b] || EP.house)[Math.min(4, Math.max(1, l)) - 1];
+// Reformkori kellékek: fasor az utcák mentén, lámpák a tér körül, vasútállomás a városon kívül
+export const FASOR = [[778, 668, 4], [892, 668, 4], [768, 728, 4], [880, 728, 4], [758, 792, 4], [872, 792, 4], [862, 392, 5], [946, 392, 5], [880, 300, 5], [958, 300, 5], [1120, 530, 5], [1200, 528, 5]];
+export const LAMPA = [[700, 548], [760, 486], [900, 486], [962, 548], [920, 618], [742, 618], [800, 700], [868, 700], [880, 350], [1040, 525], [600, 628]];
+export const ALLOMAS = [1150, 922, 268];
