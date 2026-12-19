@@ -86,6 +86,8 @@ const ScenarioPage = lazy(() => import('./pages/Kampany.jsx').then((m) => ({ def
 const Dontes = lazy(() => import('./pages/Dontes.jsx'));
 const Nyomozo = lazy(() => import('./pages/Nyomozas.jsx').then((m) => ({ default: m.Nyomozo })));
 const Feltaras = lazy(() => import('./pages/Nyomozas.jsx').then((m) => ({ default: m.Feltaras })));
+const Vilagok = lazy(() => import('./vilag/Vilagok.jsx'));
+const VilagJatek = lazy(() => import('./vilag/Jatek.jsx'));
 const Empire2 = lazy(() => import('./pages/Empire2.jsx'));
 const HallsHome = lazy(() => import('./pages/Halls.jsx').then((m) => ({ default: m.HallsHome })));
 const HallsBranch = lazy(() => import('./pages/Halls.jsx').then((m) => ({ default: m.HallsBranch })));
@@ -454,6 +456,8 @@ function AppRoutes() {
       <Route path="/tatar/verseny" element={<TatarHost />} />
       <Route path="/tatar/verseny/:kod" element={<TatarJoin />} />
       <Route path="/birodalom" element={<BirodalomHome />} />
+      <Route path="/birodalom/vilagok" element={<Vilagok />} />
+      <Route path="/birodalom/vilag/:id" element={<VilagJatek />} />
       <Route path="/birodalom/szabad" element={<Empire2 />} />
       <Route path="/birodalom/kampany/:id" element={<CampaignPage />} />
       <Route path="/birodalom/szcenario/:id" element={<ScenarioPage />} />
