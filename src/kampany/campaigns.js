@@ -26,10 +26,25 @@ export const CAMPAIGNS = [
     "Ismeret"
    ]
   ],
-  "start": [32, 30, 26, 0],
-  "income": [8, 6, 5, 0],
+  "start": [
+   32,
+   30,
+   26,
+   0
+  ],
+  "income": [
+   8,
+   6,
+   5,
+   0
+  ],
   "trust": "Közösségi bizalom",
-  "bounds": [46, 48.32, 16.9, 21.6],
+  "bounds": [
+   46,
+   48.32,
+   16.9,
+   21.6
+  ],
   "phases": [
    {
     "date": "1241–1242",
@@ -41,7 +56,7 @@ export const CAMPAIGNS = [
       "name": "Muhi",
       "lat": 47.976,
       "lon": 20.932,
-      "art": "kornyezet/gabonafold",
+      "art": "epulet/muhi_memorial",
       "desc": "A muhi csata 1241-ben a tatárjárás egyik döntő eseménye. A vereség után a mongol sereg előtt megnyílt az ország.",
       "task": {
        "type": "choice",
@@ -60,7 +75,7 @@ export const CAMPAIGNS = [
       "name": "Esztergom",
       "lat": 47.791,
       "lon": 18.742,
-      "art": "okor_kozepkor/kozepkori_templom",
+      "art": "epulet/esztergom_1240",
       "desc": "Esztergom országos jelentőségű egyházi központ. A várost feldúlták, de a fellegvár kitartott, és az egyházi szervezet tovább működött.",
       "task": {
        "type": "match",
@@ -88,11 +103,26 @@ export const CAMPAIGNS = [
       "id": "granary",
       "name": "Közös magtár",
       "loc": "muhi",
-      "art": "okor_kozepkor/magtar",
-      "cost": [10, 12, 4, 0],
+      "art": "epulet/medieval_granary_1250",
+      "cost": [
+       10,
+       12,
+       4,
+       0
+      ],
       "turns": 1,
-      "effect": [0, 0, 0, 0],
-      "bonus": [4, 0, 0, 0],
+      "effect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "bonus": [
+       4,
+       0,
+       0,
+       0
+      ],
       "desc": "Raktár a hiány idejére. Nem egy valódi muhi épületet ábrázol.",
       "required": true
      },
@@ -101,10 +131,25 @@ export const CAMPAIGNS = [
       "name": "Gazdaságok helyreállítása",
       "loc": "esztergom",
       "art": "kornyezet/gabonafold",
-      "cost": [7, 8, 7, 0],
+      "cost": [
+       7,
+       8,
+       7,
+       0
+      ],
       "turns": 1,
-      "effect": [4, 0, 0, 0],
-      "bonus": [2, 1, 0, 0],
+      "effect": [
+       4,
+       0,
+       0,
+       0
+      ],
+      "bonus": [
+       2,
+       1,
+       0,
+       0
+      ],
       "desc": "A földművelés újraindítása.",
       "required": false
      }
@@ -115,15 +160,35 @@ export const CAMPAIGNS = [
      "options": [
       {
        "label": "Élelmiszersegély",
-       "cost": [8, 0, 4, 0],
-       "gain": [0, 0, 0, 0],
+       "cost": [
+        8,
+        0,
+        4,
+        0
+       ],
+       "gain": [
+        0,
+        0,
+        0,
+        0
+       ],
        "trust": 12,
        "desc": "A megélhetés támogatása növeli a közösségi bizalmat."
       },
       {
        "label": "Tartalékot képezünk",
-       "cost": [0, 0, 0, 0],
-       "gain": [4, 5, 3, 0],
+       "cost": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        4,
+        5,
+        3,
+        0
+       ],
        "trust": -3,
        "desc": "Több készlet marad, de a gyors segítség elmarad."
       }
@@ -197,10 +262,25 @@ export const CAMPAIGNS = [
       "name": "Városi vásártér",
       "loc": "pest",
       "art": "okor_kozepkor/piacter",
-      "cost": [8, 15, 12, 1],
+      "cost": [
+       8,
+       15,
+       12,
+       1
+      ],
       "turns": 2,
-      "effect": [0, 0, 5, 0],
-      "bonus": [0, 0, 3, 0],
+      "effect": [
+       0,
+       0,
+       5,
+       0
+      ],
+      "bonus": [
+       0,
+       0,
+       3,
+       0
+      ],
       "desc": "A kereskedelem minden körben bevételt hoz.",
       "required": true
      },
@@ -209,10 +289,25 @@ export const CAMPAIGNS = [
       "name": "Falusi gazdaságok",
       "loc": "szeged",
       "art": "okor_kozepkor/paraszthaz",
-      "cost": [12, 10, 6, 1],
+      "cost": [
+       12,
+       10,
+       6,
+       1
+      ],
       "turns": 1,
-      "effect": [0, 0, 0, 0],
-      "bonus": [3, 2, 0, 0],
+      "effect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "bonus": [
+       3,
+       2,
+       0,
+       0
+      ],
       "desc": "A közösségi és termelési hálózat bővítése.",
       "required": false
      }
@@ -223,15 +318,35 @@ export const CAMPAIGNS = [
      "options": [
       {
        "label": "Kedvezmények a telepeseknek",
-       "cost": [0, 0, 8, 0],
-       "gain": [8, 0, 0, 0],
+       "cost": [
+        0,
+        0,
+        8,
+        0
+       ],
+       "gain": [
+        8,
+        0,
+        0,
+        0
+       ],
        "trust": 10,
        "desc": "Rövid távon kisebb bevétel, de több embernek lesz érdemes letelepednie."
       },
       {
        "label": "Mérsékelt vásári díjak",
-       "cost": [0, 3, 0, 0],
-       "gain": [0, 0, 8, 0],
+       "cost": [
+        0,
+        3,
+        0,
+        0
+       ],
+       "gain": [
+        0,
+        0,
+        8,
+        0
+       ],
        "trust": 2,
        "desc": "A bevételek gyorsabban gyarapodnak."
       }
@@ -249,7 +364,7 @@ export const CAMPAIGNS = [
       "name": "Visegrád",
       "lat": 47.786,
       "lon": 18.97,
-      "art": "okor_kozepkor/vartorony",
+      "art": "epulet/visegrad_citadel_1270",
       "desc": "A visegrádi fellegvár a tatárjárás után IV. Béla uralkodása alatt épült, Laszkarisz Mária támogatásával.",
       "task": {
        "type": "choice",
@@ -268,7 +383,7 @@ export const CAMPAIGNS = [
       "name": "Buda",
       "lat": 47.503,
       "lon": 19.034,
-      "art": "okor_kozepkor/kapu_varosfal",
+      "art": "epulet/buda_1243",
       "desc": "Buda városi fejlődésének a tatárjárás utáni átalakulás adott lendületet. A város, az utak és az intézmények összekapcsolódása az újjáépítés kulcsa.",
       "task": {
        "type": "order",
@@ -289,11 +404,26 @@ export const CAMPAIGNS = [
       "id": "stone",
       "name": "Visegrádi kőépítkezés",
       "loc": "visegrad",
-      "art": "okor_kozepkor/vartorony",
-      "cost": [9, 26, 19, 3],
+      "art": "epulet/visegrad_citadel_1270",
+      "cost": [
+       9,
+       26,
+       19,
+       3
+      ],
       "turns": 2,
-      "effect": [0, 0, 5, 0],
-      "bonus": [0, 1, 0, 0],
+      "effect": [
+       0,
+       0,
+       5,
+       0
+      ],
+      "bonus": [
+       0,
+       1,
+       0,
+       0
+      ],
       "desc": "Sok anyagot és időt igénylő építkezés.",
       "required": true
      },
@@ -302,10 +432,25 @@ export const CAMPAIGNS = [
       "name": "Városi műhelyek",
       "loc": "buda",
       "art": "okor_kozepkor/kezmuves_muhely",
-      "cost": [7, 11, 12, 2],
+      "cost": [
+       7,
+       11,
+       12,
+       2
+      ],
       "turns": 1,
-      "effect": [0, 0, 4, 0],
-      "bonus": [0, 1, 3, 0],
+      "effect": [
+       0,
+       0,
+       4,
+       0
+      ],
+      "bonus": [
+       0,
+       1,
+       3,
+       0
+      ],
       "desc": "Kézműipari és városi kapacitás.",
       "required": false
      }
@@ -316,15 +461,35 @@ export const CAMPAIGNS = [
      "options": [
       {
        "label": "Városok és megélhetés",
-       "cost": [6, 5, 8, 0],
-       "gain": [0, 0, 0, 1],
+       "cost": [
+        6,
+        5,
+        8,
+        0
+       ],
+       "gain": [
+        0,
+        0,
+        0,
+        1
+       ],
        "trust": 12,
        "desc": "A közösségek megerősödnek."
       },
       {
        "label": "Építési tartalék",
-       "cost": [0, 0, 5, 0],
-       "gain": [0, 9, 0, 0],
+       "cost": [
+        0,
+        0,
+        5,
+        0
+       ],
+       "gain": [
+        0,
+        9,
+        0,
+        0
+       ],
        "trust": 3,
        "desc": "További építkezések anyagi alapja készül el."
       }
@@ -359,10 +524,25 @@ export const CAMPAIGNS = [
     "Ismeret"
    ]
   ],
-  "start": [29, 29, 30, 0],
-  "income": [7, 6, 7, 0],
+  "start": [
+   29,
+   29,
+   30,
+   0
+  ],
+  "income": [
+   7,
+   6,
+   7,
+   0
+  ],
   "trust": "Rendi támogatás",
-  "bounds": [44.55, 48.42, 16.15, 24.3],
+  "bounds": [
+   44.55,
+   48.42,
+   16.15,
+   24.3
+  ],
   "phases": [
    {
     "date": "1456–1458",
@@ -374,7 +554,7 @@ export const CAMPAIGNS = [
       "name": "Nándorfehérvár",
       "lat": 44.82,
       "lon": 20.46,
-      "art": "okor_kozepkor/vartorony",
+      "art": "epulet/nandor_1456",
       "desc": "Az 1456. évi nándorfehérvári győzelem Hunyadi János pályájának és az ország történetének kiemelkedő eseménye. A győzelem évtizedekre megállította az oszmán előrenyomulást.",
       "task": {
        "type": "choice",
@@ -393,7 +573,7 @@ export const CAMPAIGNS = [
       "name": "Kolozsvár",
       "lat": 46.77,
       "lon": 23.59,
-      "art": "okor_kozepkor/kezmuves_muhely",
+      "art": "epulet/kolozsvar_birthhouse_1443",
       "desc": "Hunyadi Mátyás szülővárosa. 1458-ban magyar királlyá választották.",
       "task": {
        "type": "order",
@@ -413,11 +593,26 @@ export const CAMPAIGNS = [
       "id": "stores",
       "name": "Országos ellátási raktár",
       "loc": "nandor",
-      "art": "okor_kozepkor/magtar",
-      "cost": [11, 12, 10, 0],
+      "art": "epulet/medieval_granary_1250",
+      "cost": [
+       11,
+       12,
+       10,
+       0
+      ],
       "turns": 1,
-      "effect": [0, 0, 0, 0],
-      "bonus": [4, 1, 0, 0],
+      "effect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "bonus": [
+       4,
+       1,
+       0,
+       0
+      ],
       "desc": "Ellátás az ország működéséhez.",
       "required": true
      },
@@ -426,10 +621,25 @@ export const CAMPAIGNS = [
       "name": "Városi céhműhely",
       "loc": "kolozsvar",
       "art": "okor_kozepkor/kezmuves_muhely",
-      "cost": [5, 10, 8, 1],
+      "cost": [
+       5,
+       10,
+       8,
+       1
+      ],
       "turns": 1,
-      "effect": [0, 0, 2, 0],
-      "bonus": [0, 2, 1, 0],
+      "effect": [
+       0,
+       0,
+       2,
+       0
+      ],
+      "bonus": [
+       0,
+       2,
+       1,
+       0
+      ],
       "desc": "Kézműipar és javak előállítása.",
       "required": false
      }
@@ -440,15 +650,35 @@ export const CAMPAIGNS = [
      "options": [
       {
        "label": "Megállapodás a rendekkel",
-       "cost": [0, 0, 10, 0],
-       "gain": [0, 2, 0, 0],
+       "cost": [
+        0,
+        0,
+        10,
+        0
+       ],
+       "gain": [
+        0,
+        2,
+        0,
+        0
+       ],
        "trust": 12,
        "desc": "A tanács támogatást szerez, de a kincstárból engedményeket tesz."
       },
       {
        "label": "Kincstári tartalék megtartása",
-       "cost": [0, 0, 0, 0],
-       "gain": [0, 0, 8, 0],
+       "cost": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        0,
+        0,
+        8,
+        0
+       ],
        "trust": -4,
        "desc": "Több erőforrás áll rendelkezésre, de nehezebb az együttműködés."
       }
@@ -466,7 +696,7 @@ export const CAMPAIGNS = [
       "name": "Buda",
       "lat": 47.5,
       "lon": 19.04,
-      "art": "ujkor_jelenkor/reneszansz_palota",
+      "art": "epulet/buda_royal_palace",
       "desc": "A királyi udvar és a kincstár működése a bevételektől függött. Mátyás adópolitikája a központi hatalom anyagi feltételeit erősítette.",
       "task": {
        "type": "match",
@@ -493,7 +723,7 @@ export const CAMPAIGNS = [
       "name": "Pozsony",
       "lat": 48.15,
       "lon": 17.11,
-      "art": "okor_kozepkor/piacter",
+      "art": "epulet/pozsony_castle_1540",
       "desc": "A nyugati kereskedelmi kapcsolatok és a városok megmutatják a gazdasági erőforrások jelentőségét.",
       "task": {
        "type": "sort",
@@ -529,11 +759,26 @@ export const CAMPAIGNS = [
       "id": "treasury",
       "name": "Kincstári hivatal",
       "loc": "buda",
-      "art": "ujkor_jelenkor/reneszansz_palota",
-      "cost": [6, 15, 17, 2],
+      "art": "epulet/buda_royal_palace",
+      "cost": [
+       6,
+       15,
+       17,
+       2
+      ],
       "turns": 2,
-      "effect": [0, 0, 0, 0],
-      "bonus": [0, 0, 5, 0],
+      "effect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "bonus": [
+       0,
+       0,
+       5,
+       0
+      ],
       "desc": "Rendszeres királyi bevétel.",
       "required": true
      },
@@ -542,34 +787,86 @@ export const CAMPAIGNS = [
       "name": "Kereskedelmi piac",
       "loc": "pozsony",
       "art": "okor_kozepkor/piacter",
-      "cost": [8, 12, 12, 1],
+      "cost": [
+       8,
+       12,
+       12,
+       1
+      ],
       "turns": 1,
-      "effect": [0, 0, 3, 0],
-      "bonus": [0, 0, 3, 0],
+      "effect": [
+       0,
+       0,
+       3,
+       0
+      ],
+      "bonus": [
+       0,
+       0,
+       3,
+       0
+      ],
       "desc": "A kereskedelmi erő fenntartása.",
       "required": false
      }
     ],
     "decision": {
      "title": "A királyi bevételek kezelése",
-     "prompt": "Melyik utat választod?",
+     "prompt": "Pénz kell a hadseregre és az udvarra, de a terheket valaki megfizeti. Mennyi adót vetsz ki?",
      "options": [
       {
        "label": "Nagyobb központi bevétel",
-       "cost": [0, 0, 0, 0],
-       "gain": [0, 0, 18, 0],
+       "cost": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        0,
+        0,
+        18,
+        0
+       ],
        "trust": -10,
        "desc": "Sürgős fejlesztésekre több pénz jut, de a terhek növelése ellenállást válthat ki."
       },
       {
+       "label": "Egyezség a rendekkel",
+       "cost": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        0,
+        0,
+        9,
+        0
+       ],
+       "trust": -2,
+       "desc": "Közepes bevétel, kisebb ellenállás, a rendek viszont beleszólnak a felhasználásába."
+      },
+      {
        "label": "Mérsékeltebb terhek",
-       "cost": [0, 2, 7, 0],
-       "gain": [3, 0, 0, 0],
+       "cost": [
+        0,
+        2,
+        7,
+        0
+       ],
+       "gain": [
+        3,
+        0,
+        0,
+        0
+       ],
        "trust": 9,
        "desc": "A társadalmi támogatás stabilabb, a bővítés lassabb."
       }
      ],
-     "history": "A XV. századi királyi hatalom működésének egyik alapfeltétele a bevételek biztosítása volt. A döntés nem konkrét történelmi rendelet újrajátszása."
+     "history": "Mátyás szinte évente szedetett rendkívüli hadiadót a jobbágytelkek után, és ebből tartotta fenn zsoldosait. Halála után a rendek épp ennek eltörlését szabták feltételül utódának. A választható lehetőségek oktatási modellt alkotnak, nem egy konkrét rendeletet."
     }
    },
    {
@@ -582,7 +879,7 @@ export const CAMPAIGNS = [
       "name": "Visegrád",
       "lat": 47.79,
       "lon": 18.97,
-      "art": "ujkor_jelenkor/reneszansz_palota",
+      "art": "epulet/visegrad_palace_1485",
       "desc": "Mátyás udvarában a reneszánsz és későgótikus művészet együtt volt jelen; Visegrád királyi palotája ennek fontos emlékhelye.",
       "task": {
        "type": "choice",
@@ -601,7 +898,7 @@ export const CAMPAIGNS = [
       "name": "Budai udvar",
       "lat": 47.497,
       "lon": 19.04,
-      "art": "ujkor_jelenkor/reneszansz_palota",
+      "art": "epulet/buda_royal_palace",
       "desc": "A Bibliotheca Corviniana Mátyás király híres könyvtára volt. A kéziratok és a tudósok támogatása az uralkodói tekintélyt is szolgálta.",
       "task": {
        "type": "match",
@@ -629,11 +926,26 @@ export const CAMPAIGNS = [
       "id": "library",
       "name": "Corvina-könyvtár",
       "loc": "buda_court",
-      "art": "ujkor_jelenkor/reneszansz_palota",
-      "cost": [6, 16, 24, 3],
+      "art": "epulet/corvina_library_1485",
+      "cost": [
+       6,
+       16,
+       24,
+       3
+      ],
       "turns": 2,
-      "effect": [0, 0, 0, 4],
-      "bonus": [0, 0, 0, 1],
+      "effect": [
+       0,
+       0,
+       0,
+       4
+      ],
+      "bonus": [
+       0,
+       0,
+       0,
+       1
+      ],
       "desc": "Tudás és uralkodói tekintély. A kép jelképes.",
       "required": true
      },
@@ -641,11 +953,26 @@ export const CAMPAIGNS = [
       "id": "court",
       "name": "Királyi palotaműhely",
       "loc": "visegrad",
-      "art": "ujkor_jelenkor/reneszansz_palota",
-      "cost": [8, 14, 16, 2],
+      "art": "epulet/visegrad_palace_1485",
+      "cost": [
+       8,
+       14,
+       16,
+       2
+      ],
       "turns": 2,
-      "effect": [0, 0, 0, 0],
-      "bonus": [0, 2, 0, 1],
+      "effect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "bonus": [
+       0,
+       2,
+       0,
+       1
+      ],
       "desc": "Udvari mesterségek és művészeti tevékenység.",
       "required": false
      }
@@ -656,15 +983,35 @@ export const CAMPAIGNS = [
      "options": [
       {
        "label": "Tudósok és könyvkultúra pártolása",
-       "cost": [0, 4, 12, 0],
-       "gain": [0, 0, 0, 3],
+       "cost": [
+        0,
+        4,
+        12,
+        0
+       ],
+       "gain": [
+        0,
+        0,
+        0,
+        3
+       ],
        "trust": 8,
        "desc": "A műveltség és a reprezentáció révén erősödik a tekintély."
       },
       {
        "label": "A kincstár stabilizálása",
-       "cost": [0, 0, 0, 0],
-       "gain": [0, 0, 11, 0],
+       "cost": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        0,
+        0,
+        11,
+        0
+       ],
        "trust": 2,
        "desc": "Biztosabb pénzügyi helyzet marad fenn."
       }
@@ -699,10 +1046,25 @@ export const CAMPAIGNS = [
     "Ismeret"
    ]
   ],
-  "start": [29, 30, 30, 0],
-  "income": [7, 7, 6, 0],
+  "start": [
+   29,
+   30,
+   30,
+   0
+  ],
+  "income": [
+   7,
+   7,
+   6,
+   0
+  ],
   "trust": "Társadalmi támogatás",
-  "bounds": [46.75, 48.25, 16.35, 22],
+  "bounds": [
+   46.75,
+   48.25,
+   16.35,
+   22
+  ],
   "phases": [
    {
     "date": "1825–1832",
@@ -714,7 +1076,7 @@ export const CAMPAIGNS = [
       "name": "Nagycenk",
       "lat": 47.606,
       "lon": 16.697,
-      "art": "ujkor_jelenkor/reneszansz_palota",
+      "art": "epulet/nagycenk_mansion_1840",
       "desc": "Széchenyi István családi birtokközpontja. A Hitel 1830-ban jelent meg; a birtokfejlesztés és a korszerű gazdálkodás kérdéseit is tárgyalta.",
       "task": {
        "type": "choice",
@@ -733,7 +1095,7 @@ export const CAMPAIGNS = [
       "name": "Pozsony",
       "lat": 48.144,
       "lon": 17.108,
-      "art": "ujkor_jelenkor/reneszansz_palota",
+      "art": "epulet/pozsony_diet_1840",
       "desc": "A rendi országgyűlések fontos helyszíne. 1825-ben Széchenyi felajánlása hozzájárult a Magyar Tudós Társaság létrejöttéhez.",
       "task": {
        "type": "order",
@@ -752,11 +1114,26 @@ export const CAMPAIGNS = [
       "id": "academy",
       "name": "Tudós társaság támogatása",
       "loc": "pozsony",
-      "art": "ujkor_jelenkor/iskola_konyvtar",
-      "cost": [3, 13, 16, 2],
+      "art": "epulet/reform_study_1825",
+      "cost": [
+       3,
+       13,
+       16,
+       2
+      ],
       "turns": 1,
-      "effect": [0, 0, 0, 3],
-      "bonus": [0, 0, 0, 1],
+      "effect": [
+       0,
+       0,
+       0,
+       3
+      ],
+      "bonus": [
+       0,
+       0,
+       0,
+       1
+      ],
       "desc": "A felajánlás támogatása. Az Akadémia székháza nem Pozsonyban állt.",
       "required": true
      },
@@ -765,10 +1142,25 @@ export const CAMPAIGNS = [
       "name": "Korszerű mintagazdaság",
       "loc": "nagycenk",
       "art": "kornyezet/gabonafold",
-      "cost": [9, 11, 10, 1],
+      "cost": [
+       9,
+       11,
+       10,
+       1
+      ],
       "turns": 1,
-      "effect": [0, 0, 2, 0],
-      "bonus": [3, 0, 0, 0],
+      "effect": [
+       0,
+       0,
+       2,
+       0
+      ],
+      "bonus": [
+       3,
+       0,
+       0,
+       0
+      ],
       "desc": "Gazdálkodási fejlesztések szemléltetése.",
       "required": false
      }
@@ -779,15 +1171,35 @@ export const CAMPAIGNS = [
      "options": [
       {
        "label": "Gazdasági korszerűsítés",
-       "cost": [0, 0, 6, 0],
-       "gain": [0, 6, 3, 0],
+       "cost": [
+        0,
+        0,
+        6,
+        0
+       ],
+       "gain": [
+        0,
+        6,
+        3,
+        0
+       ],
        "trust": 3,
        "desc": "További fejlesztésekhez termelőkapacitást nyersz."
       },
       {
        "label": "Oktatás és közéleti párbeszéd",
-       "cost": [0, 5, 5, 0],
-       "gain": [0, 0, 0, 2],
+       "cost": [
+        0,
+        5,
+        5,
+        0
+       ],
+       "gain": [
+        0,
+        0,
+        0,
+        2
+       ],
        "trust": 12,
        "desc": "A reformok társadalmi támogatottsága növekszik."
       }
@@ -805,7 +1217,7 @@ export const CAMPAIGNS = [
       "name": "Vác",
       "lat": 47.779,
       "lon": 19.13,
-      "art": "ujkor_jelenkor/vasutallomas",
+      "art": "epulet/vac_rail_1846",
       "desc": "1846-ban Pest és Vác között megnyílt Magyarország első gőzvontatású vasútvonala.",
       "task": {
        "type": "choice",
@@ -824,7 +1236,7 @@ export const CAMPAIGNS = [
       "name": "Buda és Pest – Duna",
       "lat": 47.498,
       "lon": 19.043,
-      "art": "kornyezet/hid",
+      "art": "epulet/chain_bridge_1849",
       "desc": "Az állandó híd építése a reformkorban indult, a Lánchíd 1849-ben készült el. A játékban a reformkorhoz az előkészítés és az építkezés tartozik.",
       "task": {
        "type": "match",
@@ -852,11 +1264,26 @@ export const CAMPAIGNS = [
       "id": "rail1846",
       "name": "Pest–Vác vasút előkészítése",
       "loc": "vac",
-      "art": "ujkor_jelenkor/vasutallomas",
-      "cost": [5, 20, 20, 3],
+      "art": "epulet/vac_rail_1846",
+      "cost": [
+       5,
+       20,
+       20,
+       3
+      ],
       "turns": 2,
-      "effect": [0, 0, 4, 0],
-      "bonus": [0, 1, 3, 0],
+      "effect": [
+       0,
+       0,
+       4,
+       0
+      ],
+      "bonus": [
+       0,
+       1,
+       3,
+       0
+      ],
       "desc": "Az 1846-os megnyitáshoz vezető fejlesztési folyamat modellje.",
       "required": true
      },
@@ -864,11 +1291,26 @@ export const CAMPAIGNS = [
       "id": "chain",
       "name": "Lánchíd építési program",
       "loc": "buda",
-      "art": "kornyezet/hid",
-      "cost": [6, 19, 22, 2],
+      "art": "epulet/chain_bridge_1849",
+      "cost": [
+       6,
+       19,
+       22,
+       2
+      ],
       "turns": 2,
-      "effect": [0, 0, 0, 0],
-      "bonus": [0, 1, 2, 0],
+      "effect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "bonus": [
+       0,
+       1,
+       2,
+       0
+      ],
       "desc": "Építési szakasz, nem 1848 előtti átadás; a tényleges befejezés 1849.",
       "required": false
      }
@@ -879,15 +1321,35 @@ export const CAMPAIGNS = [
      "options": [
       {
        "label": "Közlekedési beruházás",
-       "cost": [4, 7, 12, 0],
-       "gain": [0, 0, 8, 0],
+       "cost": [
+        4,
+        7,
+        12,
+        0
+       ],
+       "gain": [
+        0,
+        0,
+        8,
+        0
+       ],
        "trust": 7,
        "desc": "A fejlesztés a közlekedési gazdaságot ösztönzi."
       },
       {
        "label": "Helyi vállalkozások támogatása",
-       "cost": [0, 2, 7, 0],
-       "gain": [5, 4, 0, 0],
+       "cost": [
+        0,
+        2,
+        7,
+        0
+       ],
+       "gain": [
+        5,
+        4,
+        0,
+        0
+       ],
        "trust": 6,
        "desc": "A helyi termelési kapacitás növekszik."
       }
@@ -905,7 +1367,7 @@ export const CAMPAIGNS = [
       "name": "Pest – nyilvánosság",
       "lat": 47.495,
       "lon": 19.06,
-      "art": "ujkor_jelenkor/nyomda",
+      "art": "epulet/pest_print_1848",
       "desc": "Pest növekvő sajtója és közélete segítette a reformeszmékről szóló vitát. 1844-ben törvény iktatta be a magyar hivatalos nyelv használatát.",
       "task": {
        "type": "sort",
@@ -940,7 +1402,7 @@ export const CAMPAIGNS = [
       "name": "Debrecen",
       "lat": 47.531,
       "lon": 21.627,
-      "art": "okor_kozepkor/kozepkori_templom",
+      "art": "epulet/debrecen_college_1840",
       "desc": "A kollégium és a városi élet a reformkori művelődés példája. Az áprilisi törvények 1848-ban új jogi keretet teremtettek.",
       "task": {
        "type": "order",
@@ -960,11 +1422,26 @@ export const CAMPAIGNS = [
       "id": "public",
       "name": "Reformkori nyomda és olvasókör",
       "loc": "pest",
-      "art": "ujkor_jelenkor/nyomda",
-      "cost": [4, 14, 14, 2],
+      "art": "epulet/pest_print_1848",
+      "cost": [
+       4,
+       14,
+       14,
+       2
+      ],
       "turns": 1,
-      "effect": [0, 0, 0, 3],
-      "bonus": [0, 0, 1, 1],
+      "effect": [
+       0,
+       0,
+       0,
+       3
+      ],
+      "bonus": [
+       0,
+       0,
+       1,
+       1
+      ],
       "desc": "A nyilvánosság és az eszmecsere intézményeinek modellje.",
       "required": true
      },
@@ -972,11 +1449,26 @@ export const CAMPAIGNS = [
       "id": "college",
       "name": "Művelődési program",
       "loc": "debrecen",
-      "art": "ujkor_jelenkor/iskola_konyvtar",
-      "cost": [4, 13, 16, 2],
+      "art": "epulet/debrecen_college_1840",
+      "cost": [
+       4,
+       13,
+       16,
+       2
+      ],
       "turns": 1,
-      "effect": [0, 0, 0, 0],
-      "bonus": [0, 1, 0, 2],
+      "effect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "bonus": [
+       0,
+       1,
+       0,
+       2
+      ],
       "desc": "Tudás és közösségi részvétel.",
       "required": false
      }
@@ -987,15 +1479,35 @@ export const CAMPAIGNS = [
      "options": [
       {
        "label": "Társadalmi párbeszéd",
-       "cost": [0, 6, 5, 0],
-       "gain": [0, 0, 0, 2],
+       "cost": [
+        0,
+        6,
+        5,
+        0
+       ],
+       "gain": [
+        0,
+        0,
+        0,
+        2
+       ],
        "trust": 14,
        "desc": "A támogatottság nő, a szervezés munkaigényes."
       },
       {
        "label": "Gazdasági alkalmazkodás",
-       "cost": [5, 2, 6, 0],
-       "gain": [4, 3, 4, 0],
+       "cost": [
+        5,
+        2,
+        6,
+        0
+       ],
+       "gain": [
+        4,
+        3,
+        4,
+        0
+       ],
        "trust": 6,
        "desc": "A gazdasági alapok erősödnek."
       }

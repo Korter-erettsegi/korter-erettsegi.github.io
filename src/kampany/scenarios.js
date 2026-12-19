@@ -1,4 +1,4 @@
-// Birodalom – 11 rövid történelmi szcenárió: négy állomás és egy döntés. sensitive: dokumentáló modul, pont és jutalom nélkül.
+// Birodalom – 12 rövid történelmi szcenárió: négy állomás és egy döntés. sensitive: dokumentáló modul, pont és jutalom nélkül.
 export const SCENARIOS = [
  {
   "id": "tatar",
@@ -10,7 +10,7 @@ export const SCENARIOS = [
   "nodes": [
    {
     "name": "Muhi – történelmi emlékhely",
-    "art": "kornyezet/gabonafold",
+    "art": "epulet/muhi_memorial",
     "desc": "A muhi vereség emléke és a történelmi következmények.",
     "task": {
      "type": "choice",
@@ -26,7 +26,7 @@ export const SCENARIOS = [
    },
    {
     "name": "Királyi udvar",
-    "art": "okor_kozepkor/vartorony",
+    "art": "epulet/esztergom_1240",
     "desc": "IV. Béla újjáépítő politikája.",
     "task": {
      "type": "match",
@@ -82,7 +82,7 @@ export const SCENARIOS = [
    },
    {
     "name": "Kővár és piactér",
-    "art": "okor_kozepkor/kapu_varosfal",
+    "art": "epulet/visegrad_citadel_1270",
     "desc": "Az ország tartós megerősítése.",
     "task": {
      "type": "order",
@@ -122,7 +122,7 @@ export const SCENARIOS = [
   "nodes": [
    {
     "name": "Nándorfehérvár emlékezete",
-    "art": "okor_kozepkor/vartorony",
+    "art": "epulet/nandor_1456",
     "desc": "Hunyadi János és az 1456-os győzelem történelmi jelentősége.",
     "task": {
      "type": "choice",
@@ -138,7 +138,7 @@ export const SCENARIOS = [
    },
    {
     "name": "Buda – királyi udvar",
-    "art": "ujkor_jelenkor/reneszansz_palota",
+    "art": "epulet/buda_royal_palace",
     "desc": "Mátyás uralkodása és a központosítás.",
     "task": {
      "type": "match",
@@ -162,7 +162,7 @@ export const SCENARIOS = [
    },
    {
     "name": "Visegrád – művelődés",
-    "art": "okor_kozepkor/kezmuves_muhely",
+    "art": "epulet/visegrad_palace_1485",
     "desc": "Reneszánsz udvari kultúra.",
     "task": {
      "type": "choice",
@@ -218,7 +218,7 @@ export const SCENARIOS = [
   "nodes": [
    {
     "name": "Mohács – korszakhatár",
-    "art": "kornyezet/gabonafold",
+    "art": "epulet/mohacs_memorial",
     "desc": "A mohácsi vereség történeti jelentősége.",
     "task": {
      "type": "choice",
@@ -234,7 +234,7 @@ export const SCENARIOS = [
    },
    {
     "name": "Pozsony – királyi Magyarország",
-    "art": "okor_kozepkor/vartorony",
+    "art": "epulet/pozsony_castle_1540",
     "desc": "Habsburg Ferdinánd és a királyi Magyarország.",
     "task": {
      "type": "match",
@@ -258,7 +258,7 @@ export const SCENARIOS = [
    },
    {
     "name": "Buda – hódoltság",
-    "art": "ujkor_jelenkor/reneszansz_palota",
+    "art": "epulet/buda_royal_palace",
     "desc": "1541 jelentősége, a három részre szakadás.",
     "task": {
      "type": "choice",
@@ -274,7 +274,7 @@ export const SCENARIOS = [
    },
    {
     "name": "Erdély és a határvidék",
-    "art": "okor_kozepkor/kapu_varosfal",
+    "art": "epulet/gyulafehervar_princely_1620",
     "desc": "Eltérő politikai berendezkedések.",
     "task": {
      "type": "match",
@@ -314,6 +314,131 @@ export const SCENARIOS = [
   }
  },
  {
+  "id": "ottoman",
+  "title": "Végvárak és hódoltsági városok",
+  "date": "1541–1699",
+  "image": "csarnokok/korauj_magyar.webp",
+  "intro": "Hogyan éltek az emberek két birodalom határán?",
+  "sensitive": false,
+  "nodes": [
+   {
+    "name": "Eger – végvári élet",
+    "art": "epulet/eger_1552",
+    "desc": "Az egri vár 1552-ben ellenállt az ostromnak, 1596-ban azonban elesett.",
+    "task": {
+     "type": "order",
+     "prompt": "Rakd időrendbe a végvári harcok fordulópontjait!",
+     "items": [
+      "Jurisics Miklós megvédi Kőszeget",
+      "Buda oszmán kézre kerül",
+      "Dobó István megvédi Egert",
+      "Zrínyi Miklós kirohanása Szigetvárnál"
+     ],
+     "explain": "1532 → 1541 → 1552 → 1566. A várak lassították a hódítást, de egyenként nem tudták megállítani."
+    }
+   },
+   {
+    "name": "Szigetvár – kettős fennhatóság",
+    "art": "epulet/szigetvar_ottoman_1570",
+    "desc": "Az 1566-ban elfoglalt várat az oszmánok újjáépítették. A környékbeli falvak innen és túlról is kaptak adószedőt.",
+    "task": {
+     "type": "match",
+     "prompt": "Melyik adót ki szedte?",
+     "pairs": [
+      [
+       "Dzsizje (fejadó)",
+       "A szultáni kincstár a nem muszlimoktól"
+      ],
+      [
+       "Földesúri cenzus és kilenced",
+       "A magyar földesúr, sokszor a végváriak segítségével"
+      ],
+      [
+       "Tized",
+       "Eredetileg a katolikus egyház"
+      ]
+     ],
+     "explain": "A hódoltság népe gyakran kétfelé adózott. Ez nagy teher volt, de azt is jelezte, hogy a magyar intézmények nem tűntek el teljesen."
+    }
+   },
+   {
+    "name": "Pécs – oszmán város",
+    "art": "epulet/pecs_dzsami_1570",
+    "desc": "Gázi Kászim pasa dzsámija a főtéren áll, ma templom. A hódoltsági városokba főleg katonák, kézművesek és kereskedők költöztek, nagy részük a Balkánról.",
+    "task": {
+     "type": "match",
+     "prompt": "Mire szolgáltak az oszmán város épületei?",
+     "pairs": [
+      [
+       "Dzsámi",
+       "Közös pénteki ima"
+      ],
+      [
+       "Medresze",
+       "Vallási és jogi iskola"
+      ],
+      [
+       "Türbe",
+       "Sírkápolna"
+      ],
+      [
+       "Hamam",
+       "Gőzfürdő"
+      ]
+     ],
+     "explain": "Pécs az oszmán kultúra egyik magyarországi központja lett. A katolikus, református és unitárius lakosok egy része is ott maradt."
+    }
+   },
+   {
+    "name": "Buda – tartományi központ",
+    "art": "epulet/buda_kiraly_bath_1570",
+    "desc": "Budán pasa székelt. A Király fürdő építése 1565-ben kezdődött.",
+    "task": {
+     "type": "sort",
+     "prompt": "Mi változott meg tartósan, és mi maradt fenn a hódoltságban?",
+     "groups": [
+      "Megváltozott",
+      "Részben fennmaradt"
+     ],
+     "items": [
+      {
+       "s": "A föld tulajdonosa a szultán lett",
+       "g": 0
+      },
+      {
+       "s": "Sok apró falu elnéptelenedett",
+       "g": 0
+      },
+      {
+       "s": "A mezővárosok választott bíróval intézték ügyeiket",
+       "g": 1
+      },
+      {
+       "s": "Protestáns és katolikus gyülekezetek működtek",
+       "g": 1
+      }
+     ],
+     "explain": "A háborúk és a kettős adózás miatt sok falu elpusztult, a nagy alföldi mezővárosok viszont önkormányzattal és marhatartással éltek tovább."
+    }
+   }
+  ],
+  "decision": {
+   "title": "Múzeumi tanösvény",
+   "prompt": "Tanösvényt tervezel a török korról. Mi legyen a fő szál?",
+   "options": [
+    {
+     "label": "Várak és katonák",
+     "desc": "Látványos és ismert, de azt sugallhatja, hogy a korszak csak harcból állt."
+    },
+    {
+     "label": "Hétköznapok a hódoltságban",
+     "desc": "Megmutatja az adózást, a piacot és a vallások együttélését, a háború pusztítása viszont háttérbe kerülhet."
+    }
+   ],
+   "history": "A két nézőpont együtt ad teljes képet: állandó határháború és pusztulás az egyik oldalon, működő mezővárosok, kereskedelem és kulturális hatások a másikon."
+  }
+ },
+ {
   "id": "reformation",
   "title": "Reformáció és megújulás",
   "date": "16–17. század",
@@ -323,7 +448,7 @@ export const SCENARIOS = [
   "nodes": [
    {
     "name": "Wittenberg – Luther",
-    "art": "okor_kozepkor/kozepkori_templom",
+    "art": "epulet/wittenberg_1517",
     "desc": "A reformáció kezdeti szakasza.",
     "task": {
      "type": "choice",
@@ -339,7 +464,7 @@ export const SCENARIOS = [
    },
    {
     "name": "Genf – Kálvin",
-    "art": "okor_kozepkor/kozepkori_templom",
+    "art": "epulet/geneva_1550",
     "desc": "Eltérő protestáns irányzatok.",
     "task": {
      "type": "match",
@@ -363,7 +488,7 @@ export const SCENARIOS = [
    },
    {
     "name": "Debrecen – iskola és nyomda",
-    "art": "ujkor_jelenkor/nyomda",
+    "art": "epulet/debrecen_print_1561",
     "desc": "Anyanyelvű művelődés és nyomtatás.",
     "task": {
      "type": "choice",
@@ -379,7 +504,7 @@ export const SCENARIOS = [
    },
    {
     "name": "Nagyszombat – oktatás",
-    "art": "ujkor_jelenkor/iskola_konyvtar",
+    "art": "epulet/nagyszombat_university_1640",
     "desc": "Katolikus megújulás és oktatási intézmények.",
     "task": {
      "type": "sort",
@@ -436,7 +561,7 @@ export const SCENARIOS = [
   "nodes": [
    {
     "name": "Pozsony – országgyűlés",
-    "art": "ujkor_jelenkor/reneszansz_palota",
+    "art": "epulet/pozsony_diet_1840",
     "desc": "Rendi politika és reformtörekvések.",
     "task": {
      "type": "choice",
@@ -452,7 +577,7 @@ export const SCENARIOS = [
    },
    {
     "name": "Széchenyi műhelye",
-    "art": "okor_kozepkor/kezmuves_muhely",
+    "art": "epulet/nagycenk_mansion_1840",
     "desc": "Hitel, közlekedés és modernizáció.",
     "task": {
      "type": "match",
@@ -476,7 +601,7 @@ export const SCENARIOS = [
    },
    {
     "name": "Pest-Buda – Lánchíd",
-    "art": "kornyezet/hid",
+    "art": "epulet/chain_bridge_1849",
     "desc": "Közlekedés és gazdasági integráció.",
     "task": {
      "type": "choice",
@@ -492,7 +617,7 @@ export const SCENARIOS = [
    },
    {
     "name": "Nyilvánosság és társadalom",
-    "art": "ujkor_jelenkor/nyomda",
+    "art": "epulet/pest_print_1848",
     "desc": "Közteherviselés, jogegyenlőség, sajtó.",
     "task": {
      "type": "sort",
@@ -549,7 +674,7 @@ export const SCENARIOS = [
   "nodes": [
    {
     "name": "Pilvax és pesti nyomda",
-    "art": "ujkor_jelenkor/nyomda",
+    "art": "epulet/pest_print_1848",
     "desc": "A márciusi események és a 12 pont.",
     "task": {
      "type": "sort",
@@ -581,7 +706,7 @@ export const SCENARIOS = [
    },
    {
     "name": "Pozsonyi országgyűlés",
-    "art": "ujkor_jelenkor/reneszansz_palota",
+    "art": "epulet/pozsony_diet_1840",
     "desc": "Áprilisi törvények és a polgári átalakulás.",
     "task": {
      "type": "match",
@@ -605,7 +730,7 @@ export const SCENARIOS = [
    },
    {
     "name": "Debrecen – politikai központ",
-    "art": "ujkor_jelenkor/varosi_lakohaz",
+    "art": "epulet/debrecen_greatchurch_1849",
     "desc": "A szabadságharc politikai fordulópontjai.",
     "task": {
      "type": "order",
@@ -662,7 +787,7 @@ export const SCENARIOS = [
   "nodes": [
    {
     "name": "Békeszerződés – Trianon",
-    "art": "ujkor_jelenkor/iskola_konyvtar",
+    "art": "epulet/grand_trianon_1920",
     "desc": "A határváltozás és a társadalmi-gazdasági következmények.",
     "task": {
      "type": "choice",
@@ -678,7 +803,7 @@ export const SCENARIOS = [
    },
    {
     "name": "Budapest – konszolidáció",
-    "art": "ujkor_jelenkor/varosi_lakohaz",
+    "art": "epulet/parliament_1956",
     "desc": "Bethlen-korszak és politikai stabilizáció.",
     "task": {
      "type": "match",
@@ -847,7 +972,7 @@ export const SCENARIOS = [
    },
    {
     "name": "Békerendezés",
-    "art": "ujkor_jelenkor/iskola_konyvtar",
+    "art": "epulet/grand_trianon_1920",
     "desc": "A háború és a békeszerződések időrendje.",
     "task": {
      "type": "order",
@@ -992,7 +1117,7 @@ export const SCENARIOS = [
   "nodes": [
    {
     "name": "Egyetemi ifjúság – követelések",
-    "art": "ujkor_jelenkor/iskola_konyvtar",
+    "art": "epulet/bme_1956",
     "desc": "A politikai és társadalmi követelések.",
     "task": {
      "type": "choice",
@@ -1008,7 +1133,7 @@ export const SCENARIOS = [
    },
    {
     "name": "Országgyűlés és politika",
-    "art": "ujkor_jelenkor/reneszansz_palota",
+    "art": "epulet/parliament_1956",
     "desc": "Nagy Imre és a politikai átalakulás.",
     "task": {
      "type": "match",
@@ -1105,7 +1230,7 @@ export const SCENARIOS = [
   "nodes": [
    {
     "name": "Washington és Moszkva",
-    "art": "ujkor_jelenkor/reneszansz_palota",
+    "art": "epulet/cold_diplomacy",
     "desc": "Szuperhatalmak és kétpólusú rend.",
     "task": {
      "type": "match",
@@ -1129,7 +1254,7 @@ export const SCENARIOS = [
    },
    {
     "name": "Berlin – megosztottság",
-    "art": "ujkor_jelenkor/varosi_lakohaz",
+    "art": "epulet/berlin_wall_1980s",
     "desc": "A német megosztottság és a berlini fal jelképe.",
     "task": {
      "type": "choice",

@@ -78,15 +78,30 @@ export function valid(c, x) {
   if (!Array.isArray(x.res) || x.res.length !== c.start.length || !x.res.every((n) => int(n, 0, 999))) return false;
   if (![x.done, x.first].every((a) => Array.isArray(a) && new Set(a).size === a.length && a.every((i) => locs.includes(i))) || !isObj(x.projects) || !isObj(x.decisions)) return false;
   if (!Object.entries(x.projects).every(([k, q]) => { const p = pr.find((y) => y.id === k); return p && isObj(q) && typeof q.done === 'boolean' && int(q.left, 0, p.turns); })) return false;
-  if (!Object.entries(x.decisions).every(([k, v]) => int(Number(k), 0, x.phase) && int(v, 0, 1))) return false;
+  if (!Object.entries(x.decisions).every(([k, v]) => int(Number(k), 0, x.phase) && int(v, 0, c.phases[Number(k)].decision.options.length - 1))) return false;
+  if (x.words !== undefined && (typeof x.words !== 'string' || x.words.length > 1200)) return false;
   if (!Array.isArray(x.log) || x.log.length > 100 || !x.log.every((l) => isObj(l) && typeof l.text === 'string' && int(l.turn, 1, 100000))) return false;
   for (let i = 0; i < (x.finished ? c.phases.length : x.phase); i++) if (!checks(c, { ...x, phase: i }).every((y) => y.ok)) return false;
   return true;
 }
 const path = (who, id) => `${KEY}:${who}:${id}`;
+// térképtű helye: a pont pontos, a felirat szükség esetén elmozdul, hogy a közeli pontok ne takarják egymást
+export function place(b, pts, gap = 14) {
+  const at = pts.map(([la, lo], i) => { const x = ((lo - b[2]) / (b[3] - b[2])) * 100; const y = ((b[1] - la) / (b[1] - b[0])) * 100; return { x, y, bx: x + (i % 2 ? 1 : -1) * 0.5, by: y - 9 }; });
+  for (let k = 0; k < 200; k++) {
+    for (let i = 0; i < at.length; i++) for (let j = i + 1; j < at.length; j++) {
+      const p = at[i]; const q = at[j]; let dx = q.bx - p.bx; const dy = q.by - p.by; let d = Math.hypot(dx, dy); if (d >= gap) continue; if (d < 0.01) { dx = 1; d = 1; }
+      const m = (gap - d) / 2; p.bx -= (dx / d) * m; p.by -= (dy / d) * m; q.bx += (dx / d) * m; q.by += (dy / d) * m;
+    }
+    at.forEach((p) => { p.bx = lim2(p.bx); p.by = lim2(p.by); });
+  }
+  return at;
+}
+const lim2 = (n) => Math.max(5, Math.min(95, n));
 export function load(who, c) { try { const r = window.localStorage.getItem(path(who, c.id)); const x = r && r.length < 40000 ? JSON.parse(r) : null; return valid(c, x) ? x : null; } catch { return null; } }
 export function save(who, id, s) { try { window.localStorage.setItem(path(who, id), JSON.stringify(s)); return true; } catch { return false; } }
 
 // rövid szcenárió: { done: [állomás], first: [állomás], choice: 0|1|null }
-export function cleanScen(x) { const a = (l) => (Array.isArray(l) ? [...new Set(l.filter((i) => Number.isInteger(i) && i >= 0 && i < 4))] : []); const s = isObj(x) ? x : {}; const done = a(s.done); return { done, first: a(s.first).filter((i) => done.includes(i)), choice: done.length === 4 && [0, 1].includes(s.choice) ? s.choice : null }; }
+// soc: a két korszakpróba közül a megoldottak; words: a diák saját megfogalmazása
+export function cleanScen(x) { const a = (l) => (Array.isArray(l) ? [...new Set(l.filter((i) => Number.isInteger(i) && i >= 0 && i < 4))] : []); const s = isObj(x) ? x : {}; const done = a(s.done); return { done, first: a(s.first).filter((i) => done.includes(i)), choice: done.length === 4 && [0, 1].includes(s.choice) ? s.choice : null, soc: [0, 1].filter((i) => Array.isArray(s.soc) && s.soc.includes(i)), words: typeof s.words === 'string' ? s.words.slice(0, 1200) : '' }; }
 export function loadScen(who, id) { try { return cleanScen(JSON.parse(window.localStorage.getItem(path(who, `rovid-${id}`)) || 'null')); } catch { return cleanScen(null); } }

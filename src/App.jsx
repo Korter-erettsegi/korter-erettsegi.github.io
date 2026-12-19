@@ -77,6 +77,7 @@ const MissionEditor = lazy(() => import('./pages/Kuldetesek.jsx').then((m) => ({
 const MissionStudent = lazy(() => import('./pages/Kuldetesek.jsx').then((m) => ({ default: m.MissionStudent })));
 const BirodalomHome = lazy(() => import('./pages/Kampany.jsx').then((m) => ({ default: m.BirodalomHome })));
 const CampaignPage = lazy(() => import('./pages/Kampany.jsx').then((m) => ({ default: m.CampaignPage })));
+const BirodalomTar = lazy(() => import('./pages/Kampany.jsx').then((m) => ({ default: m.Tar })));
 const ScenarioPage = lazy(() => import('./pages/Kampany.jsx').then((m) => ({ default: m.ScenarioPage })));
 const Dontes = lazy(() => import('./pages/Dontes.jsx'));
 const Nyomozo = lazy(() => import('./pages/Nyomozas.jsx').then((m) => ({ default: m.Nyomozo })));
@@ -448,6 +449,7 @@ function AppRoutes() {
       <Route path="/birodalom/szabad" element={<Empire2 />} />
       <Route path="/birodalom/kampany/:id" element={<CampaignPage />} />
       <Route path="/birodalom/szcenario/:id" element={<ScenarioPage />} />
+      <Route path="/birodalom/tar" element={<BirodalomTar />} />
       <Route path="/birodalom/regi" element={<Empire />} />
       <Route path="/ki-dont" element={<KiDont />} />
       <Route path="/dontes" element={<Dontes />} />
