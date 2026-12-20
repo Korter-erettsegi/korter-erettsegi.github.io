@@ -38,9 +38,9 @@ function useView(key, defZoom = 1) {
   const [tip, setTip] = useState(null);
   useEffect(() => { setStore(`kortar-${key}-lane`, lane); setStore(`kortar-${key}-zoom`, zoom); }, [lane, zoom]);
   useEffect(() => { setTip(null); }, [q, reqOnly, lane]);
-  const zoomBy = (d) => setZoom((z) => Math.min(3, Math.max(0.6, Math.round((z + d) * 10) / 10)));
+  const zoomBy = (d) => setZoom((z) => Math.min(6, Math.max(0.6, Math.round((z + d) * 10) / 10)));
   const fs = useFullscreen();
-  return { lane, setLane, zoom, zoomBy, reqOnly, setReqOnly, q, setQ, tip, setTip, fs };
+  return { lane, setLane, zoom, setZoom, zoomBy, reqOnly, setReqOnly, q, setQ, tip, setTip, fs };
 }
 
 // a kártya: halvány sorszám, alatta a cím legfeljebb két sorban; bal oldali színcsík
@@ -120,11 +120,12 @@ const yearAt = (f) => { let lo = -3000, hi = 2026; for (let i = 0; i < 40; i += 
 const SCRUB_TICKS = [-3000, -1000, 0, 500, 1000, 1500, 1800, 1900, 2000];
 
 // csúszka az idővonal fölött: az egész időszalag kicsiben, rajta a látható szakasz ablaka
-function Scrubber({ wrapRef, W, PAD, dep }) {
+function Scrubber({ wrapRef, W, PAD, dep, onRange }) {
   const span = W - PAD - 30;
   const [win, setWin] = useState([0, 0.3]);
   const strip = useRef(null);
   const drag = useRef(null);
+  const [live, setLive] = useState(null); // szél húzása közben a kijelölt szakasz
   const read = () => {
     const el = wrapRef.current; if (!el) return;
     const a = (el.scrollLeft) / span, b = (el.scrollLeft + el.clientWidth - PAD) / span;
@@ -132,36 +133,51 @@ function Scrubber({ wrapRef, W, PAD, dep }) {
   };
   useEffect(() => {
     const el = wrapRef.current; if (!el) return undefined;
-    read(); el.addEventListener('scroll', read, { passive: true }); window.addEventListener('resize', read);
-    return () => { el.removeEventListener('scroll', read); window.removeEventListener('resize', read); };
+    read(); el.addEventListener('scroll', read, { passive: true });
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(read) : null; ro?.observe(el);
+    return () => { el.removeEventListener('scroll', read); ro?.disconnect(); };
   }, [W, dep]);
   const goTo = (f, smooth) => { const el = wrapRef.current; if (!el) return; const w = win[1] - win[0]; el.scrollTo({ left: Math.max(0, (f - w / 2) * span), behavior: smooth ? 'smooth' : 'auto' }); };
   const fracOf = (e) => { const r = strip.current.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); };
   const down = (e) => {
     e.preventDefault();
-    const f = fracOf(e); const mid = (win[0] + win[1]) / 2;
-    drag.current = (f >= win[0] && f <= win[1]) ? f - mid : 0; // az ablakot megfogva ott marad a fogás
     strip.current.setPointerCapture?.(e.pointerId);
-    goTo(f - drag.current, drag.current === 0 && !(f >= win[0] && f <= win[1]));
+    const edge = e.target.dataset?.edge;
+    if (edge) { drag.current = { edge }; setLive([...win]); return; }
+    const f = fracOf(e); const mid = (win[0] + win[1]) / 2; const inside = f >= win[0] && f <= win[1];
+    drag.current = { off: inside ? f - mid : 0 };
+    goTo(f - drag.current.off, !inside);
   };
-  const move = (e) => { if (drag.current != null) goTo(fracOf(e) - drag.current, false); };
-  const up = () => { drag.current = null; };
+  const move = (e) => {
+    const d = drag.current; if (!d) return;
+    const f = fracOf(e);
+    if (d.edge) setLive((r) => (d.edge === 'l' ? [Math.min(f, r[1] - 0.02), r[1]] : [r[0], Math.max(f, r[0] + 0.02)]));
+    else goTo(f - d.off, false);
+  };
+  const up = () => {
+    const d = drag.current; drag.current = null;
+    if (d?.edge && live) { onRange(live[0], live[1]); setLive(null); }
+  };
   const key = (e) => {
     const d = { ArrowLeft: -0.03, ArrowRight: 0.03, PageUp: -0.15, PageDown: 0.15 }[e.key];
     const mid = (win[0] + win[1]) / 2;
     if (d) { e.preventDefault(); goTo(mid + d, true); } else if (e.key === 'Home') goTo(0, true); else if (e.key === 'End') goTo(1, true);
   };
-  const y0 = yearAt(win[0]), y1 = yearAt(win[1]);
+  const [a, b] = live || win;
+  const y0 = yearAt(a), y1 = yearAt(b);
+  const all = !live && a <= 0.001 && b >= 0.999;
   return (
-    <div className="tb-scrub" ref={strip} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
-      role="slider" tabIndex={0} aria-label="Időszalag csúszka" aria-valuemin={-3000} aria-valuemax={2026} aria-valuenow={yearAt((win[0] + win[1]) / 2)}
+    <div className={`tb-scrub${all ? ' all' : ''}`} ref={strip} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
+      role="slider" tabIndex={0} aria-label="Időszalag csúszka: húzd az ablakot, vagy a széleit a nagyításhoz" aria-valuemin={-3000} aria-valuemax={2026} aria-valuenow={yearAt((a + b) / 2)}
       aria-valuetext={`${yearLabel(y0)} – ${yearLabel(y1)}`} onKeyDown={key}>
       <div className="tb-scrub-track">
         {UNIVERSAL.map((e) => <i key={e.name} style={{ left: `${tpos(e.from) * 100}%`, width: `${(tpos(e.to) - tpos(e.from)) * 100}%`, background: eraOfYear(e.from)[1] }} title={e.name} />)}
       </div>
       {SCRUB_TICKS.map((t) => <span key={t} className="tb-scrub-tick" style={{ left: `${tpos(t) * 100}%` }}>{yearLabel(t)}</span>)}
-      <div className="tb-scrub-win" style={{ left: `${win[0] * 100}%`, width: `${Math.max(1.5, (win[1] - win[0]) * 100)}%` }}>
-        <span>{yearLabel(y0)} – {y1 >= 2026 ? 'ma' : yearLabel(y1)}</span>
+      <div className={`tb-scrub-win${live ? ' sizing' : ''}`} style={{ left: `${a * 100}%`, width: `${Math.max(1.5, (b - a) * 100)}%` }}>
+        <b className="tb-scrub-h l" data-edge="l" title="Húzd a nagyításhoz" />
+        <b className="tb-scrub-h r" data-edge="r" title="Húzd a nagyításhoz" />
+        <span>{all ? 'Az egész idővonal – húzd a széleket a nagyításhoz' : `${yearLabel(y0)} – ${y1 >= 2026 ? 'ma' : yearLabel(y1)}`}</span>
       </div>
     </div>
   );
@@ -179,9 +195,29 @@ export function TimeBands({ chapters, done }) {
   const ws = words(v.q);
   const list = all.filter((c) => (!v.reqOnly || c.topics.length) && ws.every((w) => c.hay.includes(w)));
 
-  const W = Math.round(2400 * v.zoom);
+  const [cw, setCw] = useState(0);
+  useEffect(() => {
+    const el = wrapRef.current; if (!el) return undefined;
+    const f = () => setCw(el.clientWidth);
+    f(); const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(f) : null; ro?.observe(el);
+    return () => ro?.disconnect();
+  }, []);
   const PAD = 190;
+  const W = Math.max(Math.round(2400 * v.zoom), cw);
   const x = (y) => PAD + tpos(y) * (W - PAD - 30);
+  // a csúszkán kijelölt szakasz kitölti a képernyőt
+  const pending = useRef(null);
+  const onRange = (a, b) => {
+    const el = wrapRef.current; if (!el) return;
+    const w = Math.max(0.02, b - a);
+    const z = Math.min(6, Math.max(0.6, ((el.clientWidth - PAD) / w + PAD + 30) / 2400));
+    pending.current = a;
+    v.setZoom(Math.round(z * 100) / 100);
+  };
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (el && pending.current != null) { el.scrollLeft = pending.current * (W - PAD - 30); pending.current = null; }
+  }, [W]);
   const CARD_H = 54, GAP = 10, RH = CARD_H + GAP, CARD_MIN = 230;
   const rows = (src) => {
     const ends = [];
@@ -269,7 +305,7 @@ export function TimeBands({ chapters, done }) {
     <div className={shellClass(v)} ref={v.fs.ref}>
       <Toolbar v={v} lanes={[['uni', 'Csak egyetemes'], ['hun', 'Csak magyar']]} req legend={ERAS.map(([, c, n]) => [c, n])} placeholder="Keresés: lecke, sorszám vagy téma (pl. reformáció, 1.5.1)" />
       <Count v={v} n={list.length} />
-      <Scrubber wrapRef={wrapRef} W={W} PAD={PAD} dep={v.fs.on} />
+      <Scrubber wrapRef={wrapRef} W={W} PAD={PAD} dep={v.fs.on} onRange={onRange} />
       <div className="timebands-wrap" ref={wrapRef}>
         <div className="tb-inner" style={{ width: W, height: H }}>
           <div className="tb-labels" style={{ height: H }}>
