@@ -115,6 +115,58 @@ function stack(items, gap = 8, maxLevels = 4) {
   });
 }
 
+// tpos megfordítása: helyzet (0–1) → évszám
+const yearAt = (f) => { let lo = -3000, hi = 2026; for (let i = 0; i < 40; i += 1) { const m = (lo + hi) / 2; if (tpos(m) < f) lo = m; else hi = m; } return Math.round(lo); };
+const SCRUB_TICKS = [-3000, -1000, 0, 500, 1000, 1500, 1800, 1900, 2000];
+
+// csúszka az idővonal fölött: az egész időszalag kicsiben, rajta a látható szakasz ablaka
+function Scrubber({ wrapRef, W, PAD, dep }) {
+  const span = W - PAD - 30;
+  const [win, setWin] = useState([0, 0.3]);
+  const strip = useRef(null);
+  const drag = useRef(null);
+  const read = () => {
+    const el = wrapRef.current; if (!el) return;
+    const a = (el.scrollLeft) / span, b = (el.scrollLeft + el.clientWidth - PAD) / span;
+    setWin([Math.max(0, a), Math.min(1, b)]);
+  };
+  useEffect(() => {
+    const el = wrapRef.current; if (!el) return undefined;
+    read(); el.addEventListener('scroll', read, { passive: true }); window.addEventListener('resize', read);
+    return () => { el.removeEventListener('scroll', read); window.removeEventListener('resize', read); };
+  }, [W, dep]);
+  const goTo = (f, smooth) => { const el = wrapRef.current; if (!el) return; const w = win[1] - win[0]; el.scrollTo({ left: Math.max(0, (f - w / 2) * span), behavior: smooth ? 'smooth' : 'auto' }); };
+  const fracOf = (e) => { const r = strip.current.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); };
+  const down = (e) => {
+    e.preventDefault();
+    const f = fracOf(e); const mid = (win[0] + win[1]) / 2;
+    drag.current = (f >= win[0] && f <= win[1]) ? f - mid : 0; // az ablakot megfogva ott marad a fogás
+    strip.current.setPointerCapture?.(e.pointerId);
+    goTo(f - drag.current, drag.current === 0 && !(f >= win[0] && f <= win[1]));
+  };
+  const move = (e) => { if (drag.current != null) goTo(fracOf(e) - drag.current, false); };
+  const up = () => { drag.current = null; };
+  const key = (e) => {
+    const d = { ArrowLeft: -0.03, ArrowRight: 0.03, PageUp: -0.15, PageDown: 0.15 }[e.key];
+    const mid = (win[0] + win[1]) / 2;
+    if (d) { e.preventDefault(); goTo(mid + d, true); } else if (e.key === 'Home') goTo(0, true); else if (e.key === 'End') goTo(1, true);
+  };
+  const y0 = yearAt(win[0]), y1 = yearAt(win[1]);
+  return (
+    <div className="tb-scrub" ref={strip} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
+      role="slider" tabIndex={0} aria-label="Időszalag csúszka" aria-valuemin={-3000} aria-valuemax={2026} aria-valuenow={yearAt((win[0] + win[1]) / 2)}
+      aria-valuetext={`${yearLabel(y0)} – ${yearLabel(y1)}`} onKeyDown={key}>
+      <div className="tb-scrub-track">
+        {UNIVERSAL.map((e) => <i key={e.name} style={{ left: `${tpos(e.from) * 100}%`, width: `${(tpos(e.to) - tpos(e.from)) * 100}%`, background: eraOfYear(e.from)[1] }} title={e.name} />)}
+      </div>
+      {SCRUB_TICKS.map((t) => <span key={t} className="tb-scrub-tick" style={{ left: `${tpos(t) * 100}%` }}>{yearLabel(t)}</span>)}
+      <div className="tb-scrub-win" style={{ left: `${win[0] * 100}%`, width: `${Math.max(1.5, (win[1] - win[0]) * 100)}%` }}>
+        <span>{yearLabel(y0)} – {y1 >= 2026 ? 'ma' : yearLabel(y1)}</span>
+      </div>
+    </div>
+  );
+}
+
 // ---------- történelem (érettségi): időskálás idővonal ----------
 export function TimeBands({ chapters, done }) {
   const v = useView('tb', 1.3);
@@ -217,6 +269,7 @@ export function TimeBands({ chapters, done }) {
     <div className={shellClass(v)} ref={v.fs.ref}>
       <Toolbar v={v} lanes={[['uni', 'Csak egyetemes'], ['hun', 'Csak magyar']]} req legend={ERAS.map(([, c, n]) => [c, n])} placeholder="Keresés: lecke, sorszám vagy téma (pl. reformáció, 1.5.1)" />
       <Count v={v} n={list.length} />
+      <Scrubber wrapRef={wrapRef} W={W} PAD={PAD} dep={v.fs.on} />
       <div className="timebands-wrap" ref={wrapRef}>
         <div className="tb-inner" style={{ width: W, height: H }}>
           <div className="tb-labels" style={{ height: H }}>
