@@ -1,0 +1,376 @@
+// Tanulás – a tananyag áttekintő nézetei egységes, sötét, letisztult megjelenéssel:
+//  - TimeBands: történelem (érettségi) – időskálás idővonal, egyetemes és magyar sáv
+//  - LessonGrid: történelem 5–8. és földrajz 9–11. – témakör-oszlopok, sávonként a leckék
+//  - GeoBoard: földrajz 5–8. – témakör-kártyák a fejezetekkel
+// Mindegyikben: szűrők, kereső (címre, sorszámra és érettségi témakörre), nagyítás, teljes képernyő, súgóbuborék.
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { UNIVERSAL, HUNGARIAN, tpos, TICKS, yearLabel } from '../studyEras.js';
+import { subtopicsOfLesson } from '../altemak.js';
+import { subtopicById, topicByKey } from '../graphics.js';
+import { useFullscreen } from '../FullscreenBox.jsx';
+import './timeline.css';
+
+// ---------- közös ----------
+export const ERAS = [[476, '#10B981', 'Ókor'], [1492, '#F59E0B', 'Középkor'], [1789, '#3B82F6', 'Kora újkor'], [1914, '#8B5CF6', 'Újkor'], [Infinity, '#F43F5E', 'Jelenkor']];
+const eraOfYear = (y) => ERAS.find(([to]) => y < to);
+const NEUTRAL = '#64748B';
+const norm = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const words = (q) => norm(q).split(/\s+/).filter(Boolean);
+// a lecke érettségi témakörei (a követelményrendszer altémái)
+const topicsOf = (num, label) => subtopicsOfLesson(num, label).map((id) => {
+  const s = subtopicById(id); const t = s && topicByKey(s.key);
+  return s ? `${t ? `${t.title} – ` : ''}${s.title}` : null;
+}).filter(Boolean);
+// „1.5.1. Cím” → ['1.5.1.', 'Cím']
+const splitNum = (title, num) => {
+  const m = String(title || '').match(/^\s*((?:\d+\.)+\d*(?:[-–]\d+)?\.?|[IVX]+\.(?:\d+(?:[-–]\d+)?)?\.?)\s+(.*)$/);
+  return m ? [m[1].replace(/\.?$/, '.'), m[2]] : [num ? `${num}.` : '', title];
+};
+const getStore = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
+const setStore = (k, v) => { try { localStorage.setItem(k, String(v)); } catch { /* nincs tárhely */ } };
+
+function useView(key, defZoom = 1) {
+  const [lane, setLane] = useState(() => getStore(`kortar-${key}-lane`, 'all'));
+  const [zoom, setZoom] = useState(() => Number(getStore(`kortar-${key}-zoom`, defZoom)) || defZoom);
+  const [reqOnly, setReqOnly] = useState(false);
+  const [q, setQ] = useState('');
+  const [tip, setTip] = useState(null);
+  useEffect(() => { setStore(`kortar-${key}-lane`, lane); setStore(`kortar-${key}-zoom`, zoom); }, [lane, zoom]);
+  useEffect(() => { setTip(null); }, [q, reqOnly, lane]);
+  const zoomBy = (d) => setZoom((z) => Math.min(3, Math.max(0.6, Math.round((z + d) * 10) / 10)));
+  const fs = useFullscreen();
+  return { lane, setLane, zoom, zoomBy, reqOnly, setReqOnly, q, setQ, tip, setTip, fs };
+}
+
+// a kártya: halvány sorszám, alatta a cím legfeljebb két sorban; bal oldali színcsík
+function Card({ v, acc, done, extra, num, title, tipData, to, style }) {
+  const nav = useNavigate();
+  const go = () => nav(to);
+  const show = (e) => v.setTip({ ...tipData, x: e.clientX, y: e.clientY });
+  return (
+    <div className={`tb-card${done ? ' done' : ''}${extra ? ' extra' : ''}`} style={{ '--acc': acc, ...style }} role="link" tabIndex={0}
+      aria-label={`${num} ${title}`}
+      onClick={go} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }}
+      onMouseEnter={show} onMouseMove={show} onMouseLeave={() => v.setTip(null)}
+      onFocus={(e) => { const r = e.currentTarget.getBoundingClientRect(); v.setTip({ ...tipData, x: r.left + 20, y: r.bottom }); }} onBlur={() => v.setTip(null)}>
+      {(num || done) && <span className="tb-num">{done ? '✓ ' : ''}{num}{extra ? ' · kiegészítő' : ''}</span>}
+      <span className="tb-title">{title}</span>
+    </div>
+  );
+}
+
+function Tip({ tip }) {
+  if (!tip) return null;
+  return (
+    <div className="tb-tip" role="tooltip" style={{ left: Math.max(8, Math.min(tip.x + 14, window.innerWidth - 340)), top: Math.max(8, Math.min(tip.y + 16, window.innerHeight - 170)) }}>
+      <b>{tip.title}</b>
+      {tip.sub && <div className="tb-tip-y" style={{ color: tip.acc }}>{tip.sub}</div>}
+      {tip.topics?.length > 0 && <div className="tb-tip-t">📌 {tip.topics.join(' · ')}</div>}
+      {tip.mat && <div className="tb-tip-m">{tip.mat}</div>}
+    </div>
+  );
+}
+
+function Toolbar({ v, lanes, req, zoom = true, legend, placeholder }) {
+  return (
+    <div className="tb-toolbar" role="toolbar" aria-label="Szűrés és nézet">
+      {(lanes || req) && <div className="tb-seg" role="group" aria-label="Szűrő">
+        {lanes && [['all', 'Összes'], ...lanes].map(([k, t]) => (
+          <button key={k} className={v.lane === k ? 'on' : ''} aria-pressed={v.lane === k} onClick={() => v.setLane(k)}>{t}</button>
+        ))}
+        {req && <button className={v.reqOnly ? 'on' : ''} aria-pressed={v.reqOnly} onClick={() => v.setReqOnly((x) => !x)} title="Csak az érettségi követelmény témaköreihez kapcsolt leckék">Érettségi követelmény</button>}
+      </div>}
+      <div className="tb-search">
+        <span aria-hidden="true">🔎</span>
+        <input type="search" value={v.q} onChange={(e) => v.setQ(e.target.value)} placeholder={placeholder || 'Keresés: lecke, sorszám vagy téma'} aria-label="Keresés leckére vagy témára" autoComplete="off" />
+        {v.q && <button className="tb-x" onClick={() => v.setQ('')} aria-label="Keresés törlése">✕</button>}
+      </div>
+      {zoom && <div className="tb-zoom" role="group" aria-label="Nagyítás">
+        <button onClick={() => v.zoomBy(-0.2)} aria-label="Kicsinyítés">−</button>
+        <span>{Math.round(v.zoom * 100)}%</span>
+        <button onClick={() => v.zoomBy(0.2)} aria-label="Nagyítás">+</button>
+      </div>}
+      <button className="tb-fs" onClick={v.fs.toggle} title={v.fs.on ? 'Kilépés a teljes képernyőből (Esc)' : 'Teljes képernyő'}>{v.fs.on ? '✕ Kilépés' : '⛶ Teljes képernyő'}</button>
+      {legend && <div className="tb-legend" aria-hidden="true">{legend.map(([c, n]) => <span key={n}><i style={{ background: c }} />{n}</span>)}</div>}
+    </div>
+  );
+}
+
+function Count({ v, n }) {
+  if (!v.q && !v.reqOnly) return null;
+  return <p className="tb-count">{n ? `${n} lecke felel meg.` : 'Nincs ilyen lecke. Próbálj más szót, vagy kapcsold ki a szűrőt.'}</p>;
+}
+
+const shellClass = (v) => `tb-shell${v.fs.on ? ' fs-on tb-full' : ''}${v.fs.pseudo ? ' fs-pseudo' : ''}`;
+
+// címkék elhelyezése szintekre, hogy ne takarják egymást
+function stack(items, gap = 8, maxLevels = 4) {
+  const ends = [];
+  return items.map((it) => {
+    let l = ends.findIndex((e) => e < it.x - gap);
+    if (l < 0) { l = ends.length < maxLevels ? ends.length : ends.indexOf(Math.min(...ends)); }
+    ends[l] = it.x + it.w;
+    return { ...it, l };
+  });
+}
+
+// ---------- történelem (érettségi): időskálás idővonal ----------
+export function TimeBands({ chapters, done }) {
+  const v = useView('tb', 1.3);
+  const wrapRef = useRef(null);
+  const all = useMemo(() => chapters.map((c) => {
+    const [num, title] = splitNum(c.title, c.num);
+    const topics = c.num ? topicsOf(c.num, c.title) : [];
+    return { ...c, numTxt: num, titleTxt: title, topics, hay: norm(`${c.title} ${c.num || ''} ${c.mat.title} ${topics.join(' ')}`) };
+  }), [chapters]);
+  const ws = words(v.q);
+  const list = all.filter((c) => (!v.reqOnly || c.topics.length) && ws.every((w) => c.hay.includes(w)));
+
+  const W = Math.round(2400 * v.zoom);
+  const PAD = 190;
+  const x = (y) => PAD + tpos(y) * (W - PAD - 30);
+  const CARD_H = 54, GAP = 10, RH = CARD_H + GAP, CARD_MIN = 230;
+  const rows = (src) => {
+    const ends = [];
+    return [...src].sort((a, b) => a.from - b.from).map((c) => {
+      const x0 = x(c.from), x1 = Math.max(x(c.to), x0 + CARD_MIN);
+      let r = ends.findIndex((e) => e < x0 - GAP);
+      if (r < 0) { r = ends.length; ends.push(0); }
+      ends[r] = x1;
+      return { ...c, x0, x1, r };
+    });
+  };
+  const showU = v.lane !== 'hun', showH = v.lane !== 'uni';
+  const uni = showU ? rows(list.filter((c) => c.scope === 'egyetemes' || c.scope === 'vegyes')) : [];
+  const hun = showH ? rows(list.filter((c) => c.scope === 'magyar' || c.scope === 'vegyes')) : [];
+  const other = list.filter((c) => c.scope === 'egyeb');
+  const nRows = (l) => Math.max(1, ...l.map((c) => c.r + 1));
+
+  // korszaknevek és jelzések szintekre bontva
+  const eraLabels = (eras) => stack(eras.map((e) => ({ e, x: x(e.from) + 8, w: Math.max(e.name.length * 7.2, 70) })), 10, 3);
+  const markLabels = (eras) => stack(eras.flatMap((e) => (e.marks || []).map(([yr, t]) => ({ yr, t: `${yr}: ${t}`, x: x(yr) + 4, w: `${yr}: ${t}`.length * 5.6 }))).sort((a, b) => a.x - b.x), 10, 4);
+  const lay = (eras, l) => {
+    const el = eraLabels(eras), ml = markLabels(eras);
+    const head = 14 + (Math.max(0, ...el.map((a) => a.l)) + 1) * 30;
+    const foot = ml.length ? (Math.max(0, ...ml.map((a) => a.l)) + 1) * 13 + 8 : 6;
+    return { el, ml, head, h: head + nRows(l) * RH + foot };
+  };
+  const LU = lay(UNIVERSAL, uni), LH = lay(HUNGARIAN, hun);
+  const yAxis = 34;
+  let y = 66;
+  const yU = y; if (showU) y += LU.h + 40;
+  const yH = y; if (showH) y += LH.h + 20;
+  const H = y + 10;
+
+  const first = [...uni, ...hun].sort((a, b) => a.x0 - b.x0)[0];
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (el && first && (v.q || v.reqOnly)) el.scrollTo({ left: Math.max(0, first.x0 - PAD - 20), top: 0, behavior: 'smooth' });
+  }, [v.q, v.reqOnly, v.lane, v.zoom]);
+
+  const band = (eras, y0, L, cls) => (
+    <g className={cls}>
+      {eras.map((e) => {
+        const w = Math.max(2, x(e.to) - x(e.from));
+        return (
+          <g key={e.name}>
+            <title>{`${e.name}\n▶ ${e.start}\n◀ ${e.end}`}</title>
+            <rect x={x(e.from)} y={y0} width={w} height={L.h} style={{ fill: eraOfYear(e.from)[1] }} className="tb-zone" />
+            <line x1={x(e.from)} x2={x(e.from)} y1={y0} y2={y0 + L.h} className="tb-bound" />
+          </g>
+        );
+      })}
+      <line x1={x(eras[eras.length - 1].to)} x2={x(eras[eras.length - 1].to)} y1={y0} y2={y0 + L.h} className="tb-bound" />
+      {L.el.map(({ e, l }) => {
+        const w = x(e.to) - x(e.from);
+        const ly = y0 + 20 + l * 30;
+        return (
+          <g key={`t-${e.name}`}>
+            <title>{`${e.name}\n▶ ${e.start}\n◀ ${e.end}`}</title>
+            <text x={x(e.from) + 8} y={ly} className="tb-era" style={{ fill: eraOfYear(e.from)[1] }}>{e.name}</text>
+            <text x={x(e.from) + 8} y={ly + 13} className="tb-edge">{w > 260 ? `▶ ${e.start}` : `${yearLabel(e.from)}–${e.to >= 2026 ? '' : yearLabel(e.to)}`}</text>
+          </g>
+        );
+      })}
+      {L.ml.map((m) => (
+        <g key={`m-${m.yr}`}>
+          <line x1={x(m.yr)} x2={x(m.yr)} y1={y0 + L.head - 6} y2={y0 + L.h - 4 - m.l * 13} className="tb-mark" />
+          <text x={m.x} y={y0 + L.h - 6 - m.l * 13} className="tb-marktext">{m.t}</text>
+        </g>
+      ))}
+    </g>
+  );
+  const cards = (l, y0, L) => l.map((c) => {
+    const key = `${c.mat.id}:${c.key ?? c.idx}`;
+    const [, acc, era] = eraOfYear(c.from);
+    return (
+      <foreignObject key={`${key}-${y0}`} x={c.x0} y={y0 + L.head + c.r * RH} width={c.x1 - c.x0} height={CARD_H} className="tb-fo">
+        <Card v={v} acc={acc} done={done.has(key)} num={c.numTxt} title={c.titleTxt}
+          to={`/tanulas/${c.mat.id}/${c.idx}${c.subK != null ? `?al=${c.subK}` : ''}`}
+          tipData={{ title: c.title, acc, sub: `${yearLabel(c.from)}${c.to !== c.from ? ` – ${yearLabel(c.to)}` : ''} · ${era}`, topics: c.topics, mat: c.mat.title }} />
+      </foreignObject>
+    );
+  });
+
+  return (
+    <div className={shellClass(v)} ref={v.fs.ref}>
+      <Toolbar v={v} lanes={[['uni', 'Csak egyetemes'], ['hun', 'Csak magyar']]} req legend={ERAS.map(([, c, n]) => [c, n])} placeholder="Keresés: lecke, sorszám vagy téma (pl. reformáció, 1.5.1)" />
+      <Count v={v} n={list.length} />
+      <div className="timebands-wrap" ref={wrapRef}>
+        <div className="tb-inner" style={{ width: W, height: H }}>
+          <div className="tb-labels" style={{ height: H }}>
+            {showU && <div className="tb-lanelabel" style={{ top: yU, height: LU.h }}><span>Egyetemes történelem</span></div>}
+            {showH && <div className="tb-lanelabel" style={{ top: yH, height: LH.h }}><span>Magyar történelem</span></div>}
+          </div>
+          <svg className="timebands" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label="Idővonal: egyetemes és magyar történelem">
+            <g className="tb-axis">
+              <line x1={PAD} x2={W - 30} y1={yAxis} y2={yAxis} />
+              {TICKS.map((t) => (
+                <g key={t}><line x1={x(t)} x2={x(t)} y1={yAxis - 4} y2={yAxis + 4} /><text x={x(t)} y={yAxis - 10} textAnchor="middle">{yearLabel(t)}</text></g>
+              ))}
+            </g>
+            {showU && band(UNIVERSAL, yU, LU, 'tb-uni')}
+            {showU && showH && <line x1={0} x2={W} y1={yU + LU.h + 20} y2={yU + LU.h + 20} className="tb-split" />}
+            {showH && band(HUNGARIAN, yH, LH, 'tb-hun')}
+            <g className="tb-cards">{cards(uni, yU, LU)}{cards(hun, yH, LH)}</g>
+          </svg>
+        </div>
+      </div>
+      <Tip tip={v.tip} />
+      {other.length > 0 && (
+        <div className="study-chips" style={{ marginTop: 8 }}>
+          <span className="small muted">Korszakhoz nem köthető fejezetek:</span>
+          {other.map((c) => <Link key={`${c.mat.id}-${c.idx}`} className="study-chip" to={`/tanulas/${c.mat.id}/${c.idx}`}>{c.title}</Link>)}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ---------- történelem 5–8. és földrajz 9–11.: témakör-oszlopok, sávonként a leckék ----------
+export const GEO_LANES = [['termeszet', 'Természetföldrajz', '#10B981'], ['tarsadalom', 'Társadalomföldrajz', '#3B82F6'], ['gazdasag', 'Gazdaságföldrajz', '#F59E0B']];
+export const ALT_LANES = [['egyetemes', 'Egyetemes történelem'], ['magyar', 'Magyar történelem'], ['egyeb', 'Személyes történelem']];
+// 5–8. évfolyam: a témakör korszaka a címéből, ha nem derül ki, az évfolyamból
+const ALT_ERA = [
+  [/személyes/i, null],
+  [/ókor|őskor|kereszténység/i, 0], [/középkor|árpád|államalapítás|magyar királyság/i, 1],
+  [/újkor első|felfedez|reformáció|török/i, 2], [/modern kor|dualizmus|reformkor|1848/i, 3],
+  [/világháború|diktatúr|horthy|megosztott|szovjet|forradalomtól|ezredforduló|demokratikus|népesedés|régiók|mérlegen|együttélés/i, 4],
+];
+const altAccent = (m, c) => {
+  const hit = ALT_ERA.find(([re]) => re.test(c.title));
+  if (hit) return hit[1] == null ? [NEUTRAL, 'Személyes történelem'] : [ERAS[hit[1]][1], ERAS[hit[1]][2]];
+  const g = { 5: 0, 6: 1, 7: 3, 8: 4 }[m.digest.grade];
+  return g == null ? [NEUTRAL, ''] : [ERAS[g][1], ERAS[g][2]];
+};
+
+export function LessonGrid({ mats, done, kind = 'geo', note }) {
+  const geo = kind === 'geo';
+  const v = useView(geo ? 'gl-geo' : 'gl-alt', 1);
+  const wrapRef = useRef(null);
+  const lanesDef = geo ? GEO_LANES : ALT_LANES;
+  const list = mats.filter((m) => m.digest?.geo).sort((a, b) => (a.digest.grade || 0) - (b.digest.grade || 0));
+
+  // minden lecke egy helyen, kereséshez és szűréshez előkészítve
+  const cols = useMemo(() => list.flatMap((m) => (m.digest.chapters || []).map((c) => {
+    const acc = geo ? null : altAccent(m, c);
+    const items = (c.subs || []).map((x, j) => {
+      const key = `${m.id}:${1000 + c.idx * 50 + j}`;
+      const [num, title] = splitNum(x.label || x.title, x.num);
+      const topics = geo && x.num ? topicsOf(x.num, x.label) : [];
+      const laneAcc = geo ? (GEO_LANES.find(([k]) => k === x.lane) || [])[2] || NEUTRAL : acc[0];
+      return { x, j, key, num, title, topics, acc: laneAcc, era: geo ? (GEO_LANES.find(([k]) => k === x.lane) || [])[1] : acc[1],
+        hay: norm(`${x.label} ${x.num || ''} ${c.title} ${topics.join(' ')}`) };
+    });
+    return { m, c, items };
+  })), [mats, kind]);
+
+  const ws = words(v.q);
+  const ok = (it) => (!v.reqOnly || it.topics.length) && ws.every((w) => it.hay.includes(w));
+  const lanes = lanesDef.filter(([k]) => (v.lane === 'all' || v.lane === k) && cols.some((col) => col.items.some((it) => it.x.lane === k)));
+  const filtering = !!(v.q || v.reqOnly);
+  const shown = cols.filter((col) => !filtering || col.items.some((it) => ok(it) && lanes.some(([k]) => k === it.x.lane)));
+  const n = shown.reduce((s, col) => s + col.items.filter((it) => ok(it) && lanes.some(([k]) => k === it.x.lane)).length, 0);
+  const colW = Math.round(240 * v.zoom);
+
+  useEffect(() => { if (filtering) wrapRef.current?.scrollTo({ left: 0, top: 0, behavior: 'smooth' }); }, [v.q, v.reqOnly]);
+  if (!list.length) return <p className="muted">Még nincs feltöltött tankönyv.</p>;
+
+  const laneFilter = lanesDef.filter(([k]) => cols.some((col) => col.items.some((it) => it.x.lane === k))).map(([k, t]) => [k, t]);
+  const legend = geo ? GEO_LANES.map(([, t, c]) => [c, t]) : [...ERAS.map(([, c, t]) => [c, t]), [NEUTRAL, 'Személyes']];
+  return (
+    <div className={shellClass(v)} ref={v.fs.ref}>
+      <Toolbar v={v} lanes={laneFilter.length > 1 ? laneFilter : null} req={geo} legend={legend}
+        placeholder={geo ? 'Keresés: lecke, sorszám vagy téma (pl. földrengés, 9/2.5)' : 'Keresés: lecke vagy témakör (pl. honfoglalás)'} />
+      <Count v={v} n={n} />
+      <div className="timebands-wrap" ref={wrapRef}>
+        <div className="gl2" style={{ gridTemplateColumns: `176px repeat(${shown.length}, ${colW}px)` }}>
+          <div className="gl2-corner">{geo ? 'Témakörök →' : 'Témakörök →'}</div>
+          {shown.map(({ m, c }, k) => (
+            <div key={`h-${m.id}-${c.idx}`} className={`gl2-head${k === 0 || shown[k - 1].m.id !== m.id ? ' first' : ''}`}>
+              <span className="gl2-grade">{m.digest.grade}. évfolyam</span>
+              <b title={c.title}>{c.title}</b>
+            </div>
+          ))}
+          {lanes.map(([lane, name]) => [
+            <div key={`l-${lane}`} className="gl2-lane"><span>{name}</span></div>,
+            ...shown.map(({ m, c, items }, k) => (
+              <div key={`${lane}-${m.id}-${c.idx}`} className={`gl2-cell tb-cards${k === 0 || shown[k - 1].m.id !== m.id ? ' first' : ''}`}>
+                {items.filter((it) => it.x.lane === lane && ok(it)).map((it) => (
+                  <Card key={it.key} v={v} acc={it.acc} done={done.has(it.key)} extra={it.x.extra} num={it.num} title={it.title}
+                    to={`/tanulas/${m.id}/${c.idx}?al=${it.j}`}
+                    tipData={{ title: it.x.label || it.title, acc: it.acc, sub: `${m.digest.grade}. évfolyam · ${c.title}${it.era ? ` · ${it.era}` : ''}`, topics: it.topics, mat: it.x.extra ? 'Kiegészítő tananyag' : '' }} />
+                ))}
+              </div>
+            )),
+          ])}
+        </div>
+      </div>
+      <Tip tip={v.tip} />
+      {note && <p className="small muted" style={{ marginTop: 6 }}>{note}</p>}
+    </div>
+  );
+}
+
+// ---------- földrajz 5–8.: témakör-kártyák ----------
+export function GeoBoard({ mats, done, titleOf, numOf, icons }) {
+  const v = useView('gb', 1);
+  const list = mats.filter((m) => m.digest?.chapters?.length).sort((a, b) => numOf(a) - numOf(b));
+  if (!list.length) return <p className="muted">Még nincs feldolgozott földrajz tananyag.</p>;
+  const ws = words(v.q);
+  const clean = (t) => t.replace(/^\s*(\d+|[IVX]+)\.\s*/, '');
+  let n = 0;
+  const boards = list.map((m, i) => {
+    const acc = ERAS[i % ERAS.length][1];
+    const chs = m.digest.chapters.filter((c) => !/feladatgy|^bevezet/i.test(c.title));
+    const vis = chs.filter((c) => ws.every((w) => norm(`${c.title} ${titleOf(m)}`).includes(w)));
+    n += vis.length;
+    return { m, acc, chs, vis };
+  }).filter((b) => b.vis.length || !v.q);
+  return (
+    <div className={shellClass(v)} ref={v.fs.ref}>
+      <Toolbar v={v} zoom={false} placeholder="Keresés: témakör vagy fejezet (pl. légkör, Európa)" />
+      <Count v={v} n={n} />
+      <div className="gb2 tb-cards">
+        {boards.map(({ m, acc, chs, vis }) => {
+          const k = chs.filter((c) => done.has(`${m.id}:${c.idx}`)).length;
+          return (
+            <section key={m.id} className="gb2-card" style={{ '--acc': acc }}>
+              <header><span aria-hidden="true">{icons[(numOf(m) - 1) % 12] || '📘'}</span><b>{titleOf(m)}</b></header>
+              <div className="gb2-prog" aria-label={`${k} / ${chs.length} kész`}><i style={{ width: `${(100 * k) / Math.max(1, chs.length)}%` }} /></div>
+              <span className="gb2-meta">{chs.length} fejezet · {k} kész</span>
+              <div className="gb2-list">
+                {vis.map((c) => (
+                  <Card key={c.idx} v={v} acc={acc} done={done.has(`${m.id}:${c.idx}`)} num={`${c.idx + 1}.`} title={clean(c.title)}
+                    to={`/tanulas/${m.id}/${c.idx}`} tipData={{ title: clean(c.title), acc, sub: titleOf(m), topics: [], mat: c.summary ? `${c.summary.slice(0, 180)}${c.summary.length > 180 ? '…' : ''}` : '' }} />
+                ))}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+      <Tip tip={v.tip} />
+    </div>
+  );
+}

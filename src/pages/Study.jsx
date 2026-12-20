@@ -28,7 +28,7 @@ import { UNIVERSAL, HUNGARIAN, tpos, TICKS, yearLabel } from '../studyEras.js';
 import { subtopicsOfLesson } from '../altemak.js';
 import { subtopicById, topicByKey } from '../graphics.js';
 import { TopicBanner } from '../ui/kit.jsx';
-import './timeline.css';
+import { TimeBands, LessonGrid, GeoBoard } from './TimelineViews.jsx';
 
 const MAT_COLORS = ['#b5651d', '#2e86ab', '#7b4b94', '#2a9d8f', '#c8553d', '#5f7a2b', '#8d5a97', '#d17a22', '#3d5a80', '#9c6644', '#457b9d', '#6a4c93', '#588157'];
 
@@ -166,13 +166,13 @@ export function StudyHome() {
             </select>
           );
         })()}
-        <span className="small muted">{subj === 'foldrajz' ? '✓ = már feldolgoztad.' : 'Görgesd oldalra az idővonalat. ✓ = már feldolgoztad.'}</span>
+        <span className="small muted">{subj === 'foldrajz' ? '✓ = már feldolgoztad.' : 'Görgesd az idővonalat, vagy tedd teljes képernyőre. ✓ = már feldolgoztad.'}</span>
       </div>
 
       {mats && subj === 'tortenelem' && !alt && <TimeBands chapters={shown} done={done} />}
-      {mats && subj === 'tortenelem' && alt && <GeoLine mats={subjMats.filter((m) => !filter || m.id === filter)} done={done} lanes={ALT_LANES} note="Görgesd oldalra: balról jobbra az 5., 6., 7. és 8. évfolyam témakörei, a tankönyv sorrendjében, külön sávban az egyetemes és a magyar történelem. * = kiegészítő lecke. Forrás: Oktatási Hivatal, Történelem 5–8. tankönyv és Képes történelmi atlasz általános iskolásoknak." />}
-      {mats && subj === 'foldrajz' && !alt && <GeoLine mats={subjMats.filter((m) => !filter || m.id === filter)} done={done} />}
-      {mats && subj === 'foldrajz' && alt && <GeoBoard mats={subjMats.filter((m) => !filter || m.id === filter)} done={done} />}
+      {mats && subj === 'tortenelem' && alt && <LessonGrid kind="alt" mats={subjMats.filter((m) => !filter || m.id === filter)} done={done} note="Balról jobbra az 5., 6., 7. és 8. évfolyam témakörei, a tankönyv sorrendjében. Forrás: Oktatási Hivatal, Történelem 5–8. tankönyv és Képes történelmi atlasz általános iskolásoknak." />}
+      {mats && subj === 'foldrajz' && !alt && <LessonGrid kind="geo" mats={subjMats.filter((m) => !filter || m.id === filter)} done={done} note="Balról jobbra a 9., a 10. és a 11. évfolyam témakörei, a tankönyv sorrendjében. Forrás: Oktatási Hivatal, Földrajz 9., 10. és 11. tankönyv." />}
+      {mats && subj === 'foldrajz' && alt && <GeoBoard mats={subjMats.filter((m) => !filter || m.id === filter)} done={done} titleOf={geoTitle} numOf={geoNum} icons={GEO_ICONS} />}
 
       {subj === 'tortenelem' && <details className="panel mt study-eras">
         <summary><b>📏 Korszakhatárok</b> – kezdő és záró évszám, a határt jelző eseménnyel</summary>
@@ -261,241 +261,6 @@ const GEO_ICONS = ['🧭', '🪐', '🌋', '🌬️', '🌊', '⛰️', '🏙️
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 const geoNum = (m) => parseInt((m.title.match(/(\d+)/) || [])[1], 10) || 99;
 export const geoTitle = (m) => { const n = geoNum(m); return /gyujtemeny|gyűjtemény/i.test(m.title) && GEO_TEMAKOR[n - 1] ? `${ROMAN[n - 1]}. ${GEO_TEMAKOR[n - 1]}` : m.title; };
-const cleanCh = (t) => t.replace(/^\s*(\d+|[IVX]+)\.\s*/, '');
-function GeoBoard({ mats, done }) {
-  const list = mats.filter((m) => m.digest?.chapters?.length).sort((a, b) => geoNum(a) - geoNum(b));
-  if (!list.length) return <p className="muted">Még nincs feldolgozott földrajz tananyag.</p>;
-  return (
-    <div className="geo-board">
-      {list.map((m) => {
-        const n0 = geoNum(m);
-        const chs = m.digest.chapters.filter((c) => !/feladatgy|^bevezet/i.test(c.title));
-        const n = chs.filter((c) => done.has(`${m.id}:${c.idx}`)).length;
-        return (
-          <div key={m.id} className="geo-card" style={{ '--mc': m.color }}>
-            <div className="geo-card-head">
-              <span className="geo-num">{GEO_ICONS[(n0 - 1) % 12] || '📘'}</span>
-              <b>{geoTitle(m)}</b>
-            </div>
-            <div className="geo-prog"><i style={{ width: `${(100 * n) / Math.max(1, chs.length)}%` }} /></div>
-            <span className="small muted">{chs.length} fejezet · {n} kész</span>
-            <ol className="geo-chs">
-              {chs.map((c) => (
-                <li key={c.idx}><Link className={done.has(`${m.id}:${c.idx}`) ? 'done' : ''} to={`/tanulas/${m.id}/${c.idx}`}>{done.has(`${m.id}:${c.idx}`) ? '✓ ' : ''}{cleanCh(c.title)}</Link></li>
-              ))}
-            </ol>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-// Földrajz: a 9–10–11. évfolyam tankönyveinek témakörei sorban egy vonalon, három sávban
-// (természet-, társadalom- és gazdaságföldrajz); minden lecke a saját tankönyvi oldalaival nyílik meg
-const GEO_LANES = [['termeszet', '🏔️ Természetföldrajz'], ['tarsadalom', '👥 Társadalomföldrajz'], ['gazdasag', '🏭 Gazdaságföldrajz']];
-const ALT_LANES = [['egyetemes', '🌍 Egyetemes történelem'], ['magyar', '🇭🇺 Magyar történelem'], ['egyeb', '🧭 Személyes történelem']];
-function GeoLine({ mats, done, lanes = GEO_LANES, note }) {
-  const list = mats.filter((m) => m.digest?.geo).sort((a, b) => (a.digest.grade || 0) - (b.digest.grade || 0));
-  if (!list.length) return <p className="muted">Még nincs feltöltött tankönyv.</p>;
-  // üres sáv (pl. nincs „személyes történelem” lecke a szűrt évfolyamon) nem jelenik meg
-  lanes = lanes.filter(([lane]) => list.some((m) => (m.digest.chapters || []).some((c) => (c.subs || []).some((x) => x.lane === lane))));
-  const cols = list.flatMap((m) => (m.digest.chapters || []).map((c) => ({ m, c })));
-  return (
-    <div className="geoline-wrap">
-      <div className="geoline" style={{ gridTemplateColumns: `170px repeat(${cols.length}, 250px)` }}>
-        <div className="gl-corner">Témakörök →</div>
-        {cols.map(({ m, c }, k) => (
-          <div key={`h-${m.id}-${c.idx}`} className={`gl-head${k === 0 || cols[k - 1].m.id !== m.id ? ' gl-first' : ''}`}>
-            <span className="gl-grade">{m.digest.grade}. évfolyam</span>
-            <b>{c.title}</b>
-          </div>
-        ))}
-        {lanes.map(([lane, name]) => [
-          <div key={`l-${lane}`} className={`gl-lane gl-${lane}`}>{name}</div>,
-          ...cols.map(({ m, c }, k) => (
-            <div key={`${lane}-${m.id}-${c.idx}`} className={`gl-cell gl-${lane}${k === 0 || cols[k - 1].m.id !== m.id ? ' gl-first' : ''}`}>
-              {(c.subs || []).map((x, j) => (x.lane === lane ? (
-                <Link key={j} className={`gl-item${done.has(`${m.id}:${1000 + c.idx * 50 + j}`) ? ' done' : ''}${x.extra ? ' extra' : ''}`} to={`/tanulas/${m.id}/${c.idx}?al=${j}`} title={x.extra ? 'Kiegészítő tananyag' : undefined}>
-                  {done.has(`${m.id}:${1000 + c.idx * 50 + j}`) ? '✓ ' : ''}{x.label}{x.extra ? ' *' : ''}
-                </Link>
-              ) : null))}
-            </div>
-          )),
-        ])}
-      </div>
-      <p className="small muted">{note || 'Görgesd oldalra: balról jobbra a 9., a 10. és a 11. évfolyam témakörei, a tankönyv sorrendjében. * = kiegészítő tananyag. Forrás: Oktatási Hivatal, Földrajz 9., 10. és 11. tankönyv.'}</p>
-    </div>
-  );
-}
-
-// Két párhuzamos sáv: egyetemes és magyar történelem, a korszakhatárok évszámmal és eseménnyel
-// Sötét, letisztult megjelenés: a kártya bal csíkja jelzi a korszakot; szűrő, kereső (témára is), nagyítás, súgó-buborék
-const TB_ACCENT = [[476, '#10B981', 'Ókor'], [1492, '#F59E0B', 'Középkor'], [1789, '#3B82F6', 'Kora újkor'], [1914, '#8B5CF6', 'Újkor'], [Infinity, '#F43F5E', 'Jelenkor']];
-const tbAccent = (y) => TB_ACCENT.find(([to]) => y < to);
-// a lecke érettségi témakörei (a követelményrendszer altémái)
-const tbTopics = (c) => subtopicsOfLesson(c.num, c.title).map((id) => { const s = subtopicById(id); const t = s && topicByKey(s.key); return s ? `${t ? `${t.title} – ` : ''}${s.title}` : null; }).filter(Boolean);
-const tbSplit = (c) => {
-  const m = String(c.title || '').match(/^\s*((?:\d+\.)+\d*(?:-\d+)?\.?)\s*(.*)$/);
-  return m ? [m[1].replace(/\.?$/, '.'), m[2]] : [c.num ? `${c.num}.` : `${c.idx + 1}.`, c.short || c.title];
-};
-const tbNorm = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-
-function TimeBands({ chapters, done }) {
-  const nav = useNavigate();
-  const [laneF, setLaneF] = useState(() => { try { return localStorage.getItem('kortar-tb-lane') || 'all'; } catch { return 'all'; } });
-  const [reqOnly, setReqOnly] = useState(false);
-  const [q, setQ] = useState('');
-  const [zoom, setZoom] = useState(() => { try { return Number(localStorage.getItem('kortar-tb-zoom')) || 1.3; } catch { return 1.3; } });
-  const [tip, setTip] = useState(null);
-  useEffect(() => { try { localStorage.setItem('kortar-tb-lane', laneF); localStorage.setItem('kortar-tb-zoom', String(zoom)); } catch { /* nincs tárhely */ } }, [laneF, zoom]);
-  const zoomBy = (d) => setZoom((z) => Math.min(3, Math.max(0.7, Math.round((z + d) * 10) / 10)));
-
-  // keresés: cím, sorszám, tananyag és az érettségi témakör (altéma) neve alapján
-  const all = useMemo(() => chapters.map((c) => { const topics = tbTopics(c); return { ...c, topics, hay: tbNorm(`${c.title} ${c.num || ''} ${c.mat.title} ${topics.join(' ')}`) }; }), [chapters]);
-  const words = tbNorm(q).split(/\s+/).filter(Boolean);
-  const list = all.filter((c) => (!reqOnly || c.topics.length) && words.every((w) => c.hay.includes(w)));
-
-  const wrapRef = useRef(null);
-  useEffect(() => { setTip(null); }, [q, reqOnly, laneF]);
-  const W = Math.round(2400 * zoom);
-  const PAD = 190; // a rögzített sávcímkék helye
-  const x = (y) => PAD + tpos(y) * (W - PAD - 30);
-  const CARD_H = 54, GAP = 10, RH = CARD_H + GAP, CARD_MIN = 230;
-  const rows = (src) => {
-    const ends = [];
-    return [...src].sort((a, b) => a.from - b.from).map((c) => {
-      const x0 = x(c.from), x1 = Math.max(x(c.to), x0 + CARD_MIN);
-      let r = ends.findIndex((e) => e < x0 - GAP);
-      if (r < 0) { r = ends.length; ends.push(0); }
-      ends[r] = x1;
-      return { ...c, x0, x1, r };
-    });
-  };
-  const showU = laneF !== 'hun', showH = laneF !== 'uni';
-  const uni = showU ? rows(list.filter((c) => c.scope === 'egyetemes' || c.scope === 'vegyes')) : [];
-  const hun = showH ? rows(list.filter((c) => c.scope === 'magyar' || c.scope === 'vegyes')) : [];
-  const other = list.filter((c) => c.scope === 'egyeb');
-  const nRows = (l) => Math.max(1, ...l.map((c) => c.r + 1));
-  const HEAD = 62; // korszaknév és határévek a sáv tetején
-  const yAxis = 34;
-  let y = 66;
-  const yU = y, hU = showU ? HEAD + nRows(uni) * RH + 14 : 0; if (showU) y += hU + 40;
-  const yH = y, hH = showH ? HEAD + nRows(hun) * RH + 14 : 0; if (showH) y += hH + 20;
-  const H = y + 10;
-
-  const band = (eras, y0, h, cls) => (
-    <g className={cls}>
-      {eras.map((e, i) => {
-        const w = Math.max(2, x(e.to) - x(e.from));
-        const [, col] = tbAccent(e.from);
-        const wide = w > 230;
-        const ly = y0 + 18 + (wide ? 0 : (i % 2) * 22);
-        return (
-          <g key={e.name}>
-            <title>{`${e.name}\n▶ ${e.start}\n◀ ${e.end}`}</title>
-            <rect x={x(e.from)} y={y0} width={w} height={h} style={{ fill: col }} className="tb-zone" />
-            <line x1={x(e.from)} x2={x(e.from)} y1={y0} y2={y0 + h} className="tb-bound" />
-            <text x={x(e.from) + 8} y={ly} className="tb-era" style={{ fill: col }}>{wide || e.name.length * 7.4 < w ? e.name : `${e.name.slice(0, Math.max(3, Math.floor(w / 7.4) - 1))}…`}</text>
-            <text x={x(e.from) + 8} y={ly + 14} className="tb-edge">{wide ? `▶ ${e.start}` : `${yearLabel(e.from)}–${e.to >= 2026 ? '' : yearLabel(e.to)}`}</text>
-            {(e.marks || []).map(([yr, t]) => (
-              <g key={yr}>
-                <line x1={x(yr)} x2={x(yr)} y1={y0 + HEAD - 6} y2={y0 + h} className="tb-mark" />
-                <text x={x(yr) + 4} y={y0 + h - 5} className="tb-marktext">{yr}: {t}</text>
-              </g>
-            ))}
-          </g>
-        );
-      })}
-      <line x1={x(eras[eras.length - 1].to)} x2={x(eras[eras.length - 1].to)} y1={y0} y2={y0 + h} className="tb-bound" />
-    </g>
-  );
-  // keresés vagy szűrés után az első találathoz görget
-  const first = [...uni, ...hun].sort((a, b) => a.x0 - b.x0)[0];
-  useEffect(() => {
-    const el = wrapRef.current;
-    if (el && first && (q || reqOnly)) el.scrollTo({ left: Math.max(0, first.x0 - PAD - 20), behavior: 'smooth' });
-  }, [q, reqOnly, laneF, zoom]);
-  const show = (e, c) => setTip({ c, x: e.clientX, y: e.clientY });
-  const cards = (l, y0) => l.map((c) => {
-    const key = `${c.mat.id}:${c.key ?? c.idx}`;
-    const [num, title] = tbSplit(c);
-    const [, col] = tbAccent(c.from);
-    const go = () => nav(`/tanulas/${c.mat.id}/${c.idx}${c.subK != null ? `?al=${c.subK}` : ''}`);
-    return (
-      <foreignObject key={`${key}-${y0}`} x={c.x0} y={y0 + HEAD + c.r * RH} width={c.x1 - c.x0} height={CARD_H} className="tb-fo">
-        <div className={`tb-card${done.has(key) ? ' done' : ''}`} style={{ '--acc': col }} role="link" tabIndex={0}
-          aria-label={`${num} ${title}, ${yearLabel(c.from)}–${yearLabel(c.to)}`}
-          onClick={go} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }}
-          onMouseEnter={(e) => show(e, c)} onMouseMove={(e) => show(e, c)} onMouseLeave={() => setTip(null)}
-          onFocus={(e) => { const r = e.currentTarget.getBoundingClientRect(); setTip({ c, x: r.left + 20, y: r.bottom }); }} onBlur={() => setTip(null)}>
-          <span className="tb-num">{done.has(key) ? '✓ ' : ''}{num}</span>
-          <span className="tb-title">{title}</span>
-        </div>
-      </foreignObject>
-    );
-  });
-
-  return (
-    <div className="tb-shell">
-      <div className="tb-toolbar" role="toolbar" aria-label="Idővonal szűrése">
-        <div className="tb-seg" role="group" aria-label="Sáv">
-          {[['all', 'Összes'], ['uni', 'Csak egyetemes'], ['hun', 'Csak magyar']].map(([k, t]) => (
-            <button key={k} className={laneF === k ? 'on' : ''} aria-pressed={laneF === k} onClick={() => setLaneF(k)}>{t}</button>
-          ))}
-          <button className={reqOnly ? 'on' : ''} aria-pressed={reqOnly} onClick={() => setReqOnly((v) => !v)} title="Csak az érettségi követelmény témaköreihez kapcsolt leckék">Érettségi követelmény</button>
-        </div>
-        <div className="tb-search">
-          <span aria-hidden="true">🔎</span>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Keresés: lecke, sorszám vagy téma (pl. reformáció, 1.5.1)" aria-label="Keresés leckére vagy témára" />
-          {q && <button className="tb-x" onClick={() => setQ('')} aria-label="Keresés törlése">✕</button>}
-        </div>
-        <div className="tb-zoom" role="group" aria-label="Nagyítás">
-          <button onClick={() => zoomBy(-0.2)} aria-label="Kicsinyítés">−</button>
-          <span>{Math.round(zoom * 100)}%</span>
-          <button onClick={() => zoomBy(0.2)} aria-label="Nagyítás">+</button>
-        </div>
-        <div className="tb-legend" aria-hidden="true">{TB_ACCENT.map(([, c, n]) => <span key={n}><i style={{ background: c }} />{n}</span>)}</div>
-      </div>
-      {(q || reqOnly) && <p className="tb-count">{list.length ? `${list.length} lecke felel meg.` : 'Nincs ilyen lecke. Próbálj más szót, vagy kapcsold ki a szűrőt.'}</p>}
-      <div className="timebands-wrap" ref={wrapRef}>
-        <div className="tb-inner" style={{ width: W, height: H }}>
-          <div className="tb-labels" style={{ height: H }}>
-            {showU && <div className="tb-lanelabel" style={{ top: yU, height: hU }}><span>Egyetemes történelem</span></div>}
-            {showH && <div className="tb-lanelabel" style={{ top: yH, height: hH }}><span>Magyar történelem</span></div>}
-          </div>
-          <svg className="timebands" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label="Idővonal: egyetemes és magyar történelem">
-            <g className="tb-axis">
-              <line x1={PAD} x2={W - 30} y1={yAxis} y2={yAxis} />
-              {TICKS.map((t) => (
-                <g key={t}><line x1={x(t)} x2={x(t)} y1={yAxis - 4} y2={yAxis + 4} /><text x={x(t)} y={yAxis - 10} textAnchor="middle">{yearLabel(t)}</text></g>
-              ))}
-            </g>
-            {showU && band(UNIVERSAL, yU, hU, 'tb-uni')}
-            {showU && showH && <line x1={0} x2={W} y1={yU + hU + 20} y2={yU + hU + 20} className="tb-split" />}
-            {showH && band(HUNGARIAN, yH, hH, 'tb-hun')}
-            <g className="tb-cards">{cards(uni, yU)}{cards(hun, yH)}</g>
-          </svg>
-        </div>
-      </div>
-      {tip && (
-        <div className="tb-tip" role="tooltip" style={{ left: Math.min(tip.x + 14, window.innerWidth - 340), top: Math.min(tip.y + 16, window.innerHeight - 160) }}>
-          <b>{tip.c.title}</b>
-          <div className="tb-tip-y" style={{ color: tbAccent(tip.c.from)[1] }}>{yearLabel(tip.c.from)}{tip.c.to !== tip.c.from ? ` – ${yearLabel(tip.c.to)}` : ''} · {tbAccent(tip.c.from)[2]}</div>
-          {tip.c.topics.length > 0 && <div className="tb-tip-t">📌 {tip.c.topics.join(' · ')}</div>}
-          <div className="tb-tip-m">{tip.c.mat.title}</div>
-        </div>
-      )}
-      {other.length > 0 && (
-        <div className="study-chips" style={{ marginTop: 8 }}>
-          <span className="small muted">Korszakhoz nem köthető fejezetek:</span>
-          {other.map((c) => <Link key={`${c.mat.id}-${c.idx}`} className="study-chip" to={`/tanulas/${c.mat.id}/${c.idx}`}>{c.title}</Link>)}
-        </div>
-      )}
-    </div>
-  );
-}
-
 // ---------- Egy fejezet feldolgozása ----------
 const secsText = (secs) => secs.map((x) => `${x.h ? `## ${x.h}\n` : ''}${x.paras.map((p) => (p.bullet ? `- ${p.t}` : p.t)).join('\n')}`).join('\n\n').slice(0, 45000);
 
