@@ -43,10 +43,38 @@ function useView(key, defZoom = 1) {
   return { lane, setLane, zoom, setZoom, zoomBy, reqOnly, setReqOnly, q, setQ, tip, setTip, fs };
 }
 
+// a terület megfogása és húzása egérrel (érintőképernyőn a böngésző magától görget)
+function useDragPan(ref) {
+  useEffect(() => {
+    const el = ref.current; if (!el) return undefined;
+    let st = null;
+    const down = (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (e.target.closest('input, button, a, .tb-scrub')) return;
+      st = { x: e.clientX, y: e.clientY, l: el.scrollLeft, t: el.scrollTop, moved: false, id: e.pointerId };
+      el.dataset.dragged = '';
+    };
+    const move = (e) => {
+      if (!st) return;
+      const dx = e.clientX - st.x, dy = e.clientY - st.y;
+      if (!st.moved && Math.abs(dx) + Math.abs(dy) < 5) return;
+      if (!st.moved) { st.moved = true; el.classList.add('tb-grabbing'); el.setPointerCapture?.(st.id); window.getSelection?.()?.removeAllRanges(); }
+      el.scrollLeft = st.l - dx; el.scrollTop = st.t - dy;
+      e.preventDefault();
+    };
+    const up = () => {
+      if (st?.moved) { el.dataset.dragged = '1'; setTimeout(() => { el.dataset.dragged = ''; }, 0); }
+      st = null; el.classList.remove('tb-grabbing');
+    };
+    el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    return () => { el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
+  }, []);
+}
+
 // a kártya: halvány sorszám, alatta a cím legfeljebb két sorban; bal oldali színcsík
 function Card({ v, acc, done, extra, num, title, tipData, to, style }) {
   const nav = useNavigate();
-  const go = () => nav(to);
+  const go = (e) => { if (e?.currentTarget?.closest('.timebands-wrap')?.dataset.dragged === '1') return; nav(to); };
   const show = (e) => v.setTip({ ...tipData, x: e.clientX, y: e.clientY });
   return (
     <div className={`tb-card${done ? ' done' : ''}${extra ? ' extra' : ''}`} style={{ '--acc': acc, ...style }} role="link" tabIndex={0}
@@ -187,6 +215,7 @@ function Scrubber({ wrapRef, W, PAD, dep, onRange }) {
 export function TimeBands({ chapters, done }) {
   const v = useView('tb', 1.3);
   const wrapRef = useRef(null);
+  useDragPan(wrapRef);
   const all = useMemo(() => chapters.map((c) => {
     const [num, title] = splitNum(c.title, c.num);
     const topics = c.num ? topicsOf(c.num, c.title) : [];
@@ -358,6 +387,7 @@ export function LessonGrid({ mats, done, kind = 'geo', note }) {
   const geo = kind === 'geo';
   const v = useView(geo ? 'gl-geo' : 'gl-alt', 1);
   const wrapRef = useRef(null);
+  useDragPan(wrapRef);
   const lanesDef = geo ? GEO_LANES : ALT_LANES;
   const list = mats.filter((m) => m.digest?.geo).sort((a, b) => (a.digest.grade || 0) - (b.digest.grade || 0));
 

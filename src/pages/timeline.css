@@ -104,3 +104,9 @@
 .tb-shell .tb-scrub-h::after { content: ''; position: absolute; top: 4px; bottom: 4px; left: 4px; width: 4px; border-radius: 2px; background: #E6EAF2; }
 .tb-shell .tb-scrub-h.l { left: -8px; } .tb-shell .tb-scrub-h.r { right: -8px; }
 .tb-shell .tb-scrub.all .tb-scrub-win { cursor: default; }
+
+/* a terület húzása egérrel */
+.tb-shell .timebands-wrap { cursor: grab; user-select: none; -webkit-user-select: none; }
+.tb-shell .timebands-wrap.tb-grabbing, .tb-shell .timebands-wrap.tb-grabbing * { cursor: grabbing !important; }
+.tb-shell .timebands-wrap.tb-grabbing .tb-card { transform: none; pointer-events: none; }
+.tb-shell .timebands-wrap .tb-card { cursor: pointer; }
