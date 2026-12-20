@@ -19,6 +19,7 @@
 - Hammurapi törvényoszlopa példaként szolgáló ítéletek gyűjteménye: a büntetés a társadalmi helyzettől függött, és gyakran a „szemet szemért” elvet követte.
 - Vallása politeizmus (többistenhit): az istenek kiszámíthatatlanok, ezért fontos volt a jóslás. Babilon védőistene Marduk volt.
 - Jellegzetes épület a zikkurat, az agyagtéglából épített toronytemplom. Hatvanas számrendszerük él tovább a kör 360 fokában és az órák beosztásában.
+- Az ókori Mezopotámia leghíresebb irodalmi műve a Gilgames-eposz: egy uruki király útja a halhatatlanság nyomában, benne az özönvíz történetével.
 = Egyiptom
 ? Miért építettek piramisokat, és miért mumifikáltak?
 ? Miben tért el a hieroglif írás az ékírástól?
@@ -28,6 +29,9 @@
 - Hitük szerint a túlvilági élet feltétele a test megmaradása, ezért a holttestet bebalzsamozták: így készült a múmia.
 - A hieroglifa képszerű írásjel, amely szavakat, szótagokat vagy hangokat jelöl; főleg ünnepélyes, vallási szövegekhez használták.
 - Emelt szint: fő isteneik Ré napisten, Ozirisz, a túlvilág ura és Ízisz, a termékenység istennője.
+- Emelt szint: a hagyomány szerint Kr. e. 3000 körül Ménész egyesítette Alsó- és Felső-Egyiptomot, és alapította meg az első dinasztiát.
+- Emelt szint: a sólyomfejű Hórusz a fáraók oltalmazója volt, a sakálfejű Anubisz a balzsamozás és a halottak útjának istene.
+- Kheopsz egyiptomi nevén Hufu; piramisa az Óbirodalom idején készült. A Nílus áradásainak megfigyeléséből született a 365 napos naptár.
 = Fönícia és a zsidó állam
 ? Miért fontos a föníciai írás?
 ? Miben különbözött a zsidó vallás a környező népekétől?
@@ -39,6 +43,8 @@
 - Ábrahám az ősatya, akivel Isten szövetséget kötött. Mózes kivezette népét Egyiptomból, és átvette Istentől a Tízparancsolatot.
 - A próféta Isten akaratának közvetítője. A hit alapja a szent könyv, az Ószövetség (Héber Biblia).
 - A babiloni fogság (Kr. e. VI. század) idején vált a vallás tisztán egyistenhívővé. Ekkor kezdődött a zsidóság szétszóródása, a diaszpóra.
+- A zsidó vallás ünnepei közül a heti pihenőnap a szombat, a Pészah az egyiptomi kivonulásra, a Hanuka a templom újraszentelésére emlékezik.
+- A héber Biblia első öt könyve, Mózes öt könyve a Tóra. Isten nevét a héber szöveg négy mássalhangzóval írja, magyarul Jahve alakban ismert.
 = India és Kína vallásai
 ? Mi a kasztrendszer, és hogyan kapcsolódik a lélekvándorláshoz?
 ? Mit tanított Buddha?
@@ -48,6 +54,9 @@
 - Emelt szint: a buddhizmus alapítója Buddha (Kr. e. 6. század). Tanítása szerint a szenvedés oka a vágy; aki legyőzi, eljut a nirvánába. A kasztrendszert elutasította.
 - Kínában Konfuciusz a hagyományok és a család tiszteletét hirdette. Emelt szint: a taoizmus a természet rendjéhez való alkalmazkodást tanítja.
 - Kína nevezetes emlékei a Nagy Fal és Si Huang-ti császár agyaghadserege.
+- A buddhizmust Sziddhárta Gautama, a Buddha („a megvilágosodott”) alapította a Kr. e. VI. században; a cél a lélekvándorlás körforgásából való kilépés, a nirvána.
+- Kínát Kr. e. 221-ben Csin Si Huang-ti egyesítette: egységesítette az írást és a mértékeket, és elkezdte a nagy fal építését.
+- Emelt szint: a perzsa vallást Zarathustra alapította; tanítása a jó (Ahura Mazda) és a rossz (Ahriman) örök küzdelmére épül.
 = A politeizmus és a monoteizmus összehasonlítása
 ? Miben tér el a két vallástípus istenképe?
 ? Melyik ókori nép volt egyistenhívő?
@@ -139,6 +148,7 @@ S Athénban az arisztokrácia uralmát Szolón vagyoni alapú reformja lazított
 - Kr. e. 494-től néptribunust választhattak, akinek személye sérthetetlen volt, és megvétózhatta a plebejusokat sértő döntéseket.
 - A XII táblás törvények (Kr. e. 451) írásba foglalták a jogot. Kr. e. 326-ban megszűnt az adósrabszolgaság.
 - Kr. e. 287-től a plebejus népgyűlés határozata mindenkire kötelező lett: teljessé vált a jogegyenlőség, a patríciusok és a gazdag plebejusok összeolvadtak (nobilitas).
+- Emelt szint: Kr. e. 367-ben a Licinius–Sextius-féle törvények a konzulságot is megnyitották a plebejusok előtt.
 = A köztársaság államszervezete
 ? Hogyan akadályozták meg, hogy egy ember kezében legyen a hatalom?
 ? Mi volt a senatus szerepe?
@@ -176,6 +186,7 @@ S Athénban az arisztokrácia uralmát Szolón vagyoni alapú reformja lazított
 - Elfogytak a magukat felszerelni képes katonák, ezért Marius vagyontalanokat toborzott zsoldért, 16 évre, a végén földdel jutalmazva őket.
 - A légió (kb. 6000 gyalogos) katonája már hadvezéréhez volt hű, nem az államhoz. Ez utat nyitott az egyeduralomnak.
 - Az itáliai szövetségesek fegyverrel kényszerítették ki a római polgárjogot (Kr. e. 91–88).
+- Emelt szint: Marius és Sulla polgárháborúja után Sulla diktátorként (Kr. e. 82–79) a szenátus hatalmát állította vissza, ellenfeleit proskripciós listákkal üldözte.
 = Julius Caesar egyeduralma
 ? Mi volt az első triumvirátus célja?
 ? Milyen reformokat vezetett be Caesar, és miért ölték meg?
@@ -183,6 +194,7 @@ S Athénban az arisztokrácia uralmát Szolón vagyoni alapú reformja lazított
 - Caesar Gallia helytartójaként hű hadsereget szerzett. Kr. e. 49-ben átlépte a Rubicont, majd Pharszalosznál legyőzte Pompeiust (Kr. e. 48).
 - Örökös dictatorként földet osztott, polgárjogot adott provinciák lakóinak, 900 főre bővítette a senatust, és bevezette a Julianus-naptárt a szökőévekkel.
 - Kr. e. 44-ben, március idusán a köztársaságpártiak Brutus és Cassius vezetésével meggyilkolták.
+- Caesar halála után Octavianus és Antonius Kr. e. 42-ben Philippinél győzte le a gyilkosokat; Kr. e. 31-ben Octavianus Actiumnál Antonius és Kleopatra seregét is legyőzte.
 = Augustus és a principátus
 ? Hogyan jutott egyeduralomra Octavianus?
 ? Miért nevezzük a principátust leplezett egyeduralomnak?
@@ -210,6 +222,7 @@ S Róma Kr. e. 510 körül lett köztársaság, ahol a plebejusok hosszú küzde
 - Pallasz Athéné a bölcsesség, a mesterségek és az igazságos háború istennője, Athén védője. Szent állata a bagoly.
 - Emelt szint: Héra Zeusz felesége, a házasság védője; Poszeidon a tenger istene; Arész a hadisten; Aphrodité a szerelem és a szépség istennője.
 - Apollón a jóslás és a művészetek, Artemisz a vadászat, Hermész a kereskedők, Dionüszosz a bor, Hadész az alvilág istene.
+- Hádész az alvilág ura, Héphaisztosz a tűz és a kovácsok istene.
 = Az istenek tisztelete
 ? Hogyan nyerték meg az istenek jóindulatát?
 ? Hogyan épült fel egy görög templom?
@@ -308,6 +321,7 @@ S A görög kultúra Athén fénykorában, a Kr. e. V–IV. században érte el 
 - A szennyvizet csatornák vezették el, és nyilvános illemhelyek is működtek.
 - A fürdő (thermae) hideg és meleg vizes medencékből állt, padlófűtéssel; tisztálkodásra és társas életre szolgált.
 - A kövezett utak a légiók, a közigazgatás és a kereskedelem gyors mozgását szolgálták. Távolságaikat mérföldkövek jelezték.
+- Róma fő szennyvízcsatornája, a Cloaca Maxima ma is működik.
 = Lakóházak
 ? Hogyan laktak a gazdagok és a szegények Rómában?
 - A módosak kertes házban (domus) éltek, amelynek közepe a nyitott tetejű átrium volt.
@@ -371,6 +385,7 @@ S Pannónia a Duna menti határvédelem és a borostyánút miatt volt fontos R�
 - Vándortanítóként, tizenkét tanítványával, az apostolokkal járta az országot.
 - A főpapok veszélyesnek tartották. A római helytartó, Poncius Pilátus keresztre feszíttette.
 - A keresztény hit szerint harmadnapra feltámadt, és halálával megváltotta az emberiséget.
+- Jézust Pontius Pilatus római helytartó ítélte kereszthalálra. Emelt szint: a Holt-tenger melletti Kumránban talált tekercsek a kor zsidó vallási közösségeinek életét mutatják be.
 = A keresztény tanítás
 ? Melyek Jézus legfontosabb tanításai?
 ? Hogyan lehet üdvözülni a keresztény hit szerint?
@@ -444,6 +459,7 @@ S A kereszténység a római uralom alatt élő zsidóság Messiás-várásábó
 - Germán királyságok jöttek létre a birodalom területén: nyugati gótok Hispániában, frankok és burgundok Galliában, vandálok Észak-Afrikában, angolszászok Britanniában.
 - 476-ban Odoaker germán vezér letette az utolsó császárt, Romulus Augustulust. Ez az ókor végének jelképes dátuma.
 - A bukás okai: gazdasági hanyatlás, belső harcok, túl hosszú határok, germán és hun támadások.
+- A Nyugatrómai Birodalom utolsó székhelye Ravenna volt.
 = A továbbélő Kelet
 ? Miért maradt fenn a Keletrómai Birodalom?
 - A Keletrómai (Bizánci) Birodalom erős gazdasága, jó fekvése és diplomáciája révén közel ezer évig, 1453-ig fennmaradt.
