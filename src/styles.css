@@ -2983,3 +2983,8 @@ strong.req { font-weight: 800; font-style: italic; color: #111 !important; }
 .vf-form { display: grid; gap: 5px; justify-items: start; } .vf-form label { font-size: .88rem; font-weight: 600; } .vf-form textarea { width: 100%; }
 .vf-ess { border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin-top: 14px; } .vf-ess ul { margin: 6px 0 0; }
 .vf-key { margin-top: 10px; } .vf-key > summary { cursor: pointer; font-weight: 600; font-size: .9rem; } .vf-key > div { margin-top: 5px; }
+
+/* kezdőlap fejléce: tanári belépés link */
+.ah-teacher-link { font-family: var(--serif); font-weight: 600; color: var(--fg); text-decoration: none; padding: 6px 4px 6px 16px; margin-left: 6px; border-left: 1px solid var(--border); white-space: nowrap; transition: color .2s ease; }
+.ah-teacher-link:hover { color: var(--gold); }
+@media (max-width: 420px) { .ah-teacher-link { font-size: .9rem; padding-left: 10px; } }

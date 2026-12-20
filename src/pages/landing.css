@@ -1,0 +1,167 @@
+/* Kezdőlap és diákbelépés – prémium sötétkék–arany–elefántcsont arculat */
+.lf {
+  --lf-navy: #0E1F3D;
+  --lf-navy-2: #18305A;
+  --lf-gold: #C9A042;
+  --lf-gold-2: #E7C774;
+  --lf-ivory: #FBF6EC;
+  --lf-ink: #0E1B30;
+  --lf-text: #3A4658;
+  --lf-card: #FFFFFF;
+  --lf-line: #E8DDC6;
+  --lf-field: #FFFFFF;
+  position: relative;
+  min-height: calc(100vh - var(--nav-h, 70px));
+  min-height: calc(100dvh - var(--nav-h, 70px));
+  padding: clamp(16px, 3.2vh, 36px) clamp(16px, 3vw, 44px) 18px;
+  display: flex; flex-direction: column; justify-content: center;
+  background:
+    radial-gradient(1100px 520px at 12% -10%, rgb(201 160 66 / .14), transparent 60%),
+    radial-gradient(900px 600px at 110% 110%, rgb(14 31 61 / .07), transparent 60%),
+    var(--lf-ivory);
+  color: var(--lf-text);
+}
+[data-theme='dark'] .lf {
+  --lf-ivory: #0B1220;
+  --lf-ink: #F6F0E2;
+  --lf-text: #B9C2D0;
+  --lf-card: #121C2E;
+  --lf-line: #2A3850;
+  --lf-field: #0E1728;
+  background:
+    radial-gradient(1100px 520px at 12% -10%, rgb(201 160 66 / .12), transparent 60%),
+    radial-gradient(900px 600px at 110% 110%, rgb(80 120 200 / .10), transparent 60%),
+    var(--lf-ivory);
+}
+
+.lf-grid {
+  width: 100%; max-width: 1360px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
+  gap: clamp(20px, 3vw, 44px); align-items: center;
+}
+
+/* bal hasáb: bemutatkozás */
+.lf-intro { min-width: 0; animation: lf-up .6s cubic-bezier(.2, .7, .2, 1) both; }
+.lf-title {
+  font-family: var(--serif); font-weight: 800; color: var(--lf-ink);
+  font-size: clamp(2.2rem, 4.6vw, 4.1rem); line-height: 1.02; letter-spacing: -.01em; margin: 0 0 .18em;
+}
+.lf-sub { font-family: var(--serif); font-size: clamp(1.05rem, 1.7vw, 1.6rem); color: var(--lf-text); margin: 0 0 clamp(12px, 2.4vh, 26px); }
+.lf-feats { list-style: none; padding: 0; margin: 0 0 clamp(14px, 2.6vh, 28px); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; }
+.lf-feats li { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--lf-ink); font-size: clamp(.95rem, 1.15vw, 1.15rem); padding: 4px clamp(12px, 1.8vw, 26px); }
+.lf-feats li:first-child { padding-left: 0; }
+.lf-feats li + li { border-left: 1.5px solid color-mix(in srgb, var(--lf-gold) 55%, transparent); }
+.lf-feats svg { width: clamp(30px, 2.8vw, 44px); height: auto; color: #A77A22; flex: none; }
+[data-theme='dark'] .lf-feats svg { color: var(--lf-gold-2); }
+
+.lf-hero {
+  margin: 0; border-radius: 22px; overflow: hidden; position: relative;
+  box-shadow: 0 2px 6px rgb(14 31 61 / .10), 0 22px 48px -18px rgb(14 31 61 / .38);
+  max-height: calc(100dvh - var(--nav-h, 70px) - 300px); min-height: 180px;
+  aspect-ratio: 936 / 430;
+}
+.lf-hero img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.01); transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+.lf-hero:hover img { transform: scale(1.04); }
+.lf-hero::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .18); pointer-events: none; }
+
+/* jobb hasáb: belépés */
+.lf-card {
+  position: relative; background: var(--lf-card); border: 1px solid var(--lf-line); border-radius: 22px;
+  padding: clamp(16px, 2.6vh, 30px) clamp(20px, 2.4vw, 40px);
+  box-shadow: 0 1px 2px rgb(14 31 61 / .06), 0 24px 60px -24px rgb(14 31 61 / .30);
+  display: flex; flex-direction: column;
+  animation: lf-up .6s .08s cubic-bezier(.2, .7, .2, 1) both;
+}
+.lf-card::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(160deg, rgb(201 160 66 / .55), transparent 35%, transparent 70%, rgb(201 160 66 / .35));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.lf-logo {
+  width: clamp(96px, 15vh, 150px); height: auto; align-self: center; margin-bottom: 4px;
+  filter: drop-shadow(0 8px 16px rgb(14 31 61 / .18));
+  border-radius: 22%;
+  animation: lf-float 6s ease-in-out 1s infinite;
+}
+.lf-card-title { font-family: var(--serif); font-weight: 800; color: var(--lf-ink); text-align: center; font-size: clamp(1.6rem, 2.4vw, 2.3rem); margin: 0; }
+.lf-card-sub { font-family: var(--serif); text-align: center; margin: 2px 0 clamp(8px, 1.6vh, 16px); color: var(--lf-text); font-size: 1.08rem; }
+.lf-label { font-weight: 700; color: var(--lf-ink); font-size: .95rem; margin: clamp(6px, 1.1vh, 12px) 0 5px; }
+.lf-input {
+  font: inherit; font-size: 1.05rem; width: 100%; padding: clamp(9px, 1.4vh, 12px) 14px; border-radius: 10px;
+  border: 1.5px solid var(--lf-line); background: var(--lf-field); color: var(--lf-ink);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.lf-input::placeholder { color: color-mix(in srgb, var(--lf-text) 70%, transparent); }
+.lf-input:focus { outline: none; border-color: var(--lf-gold); box-shadow: 0 0 0 4px rgb(201 160 66 / .20); }
+.lf-code { letter-spacing: .08em; text-transform: uppercase; }
+.lf-code::placeholder { text-transform: none; letter-spacing: .02em; }
+.lf-btn {
+  margin-top: clamp(12px, 2vh, 20px); display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  font: inherit; font-family: var(--serif); font-weight: 700; font-size: 1.3rem; color: #FFFFFF; cursor: pointer;
+  padding: clamp(10px, 1.6vh, 14px) 20px; border-radius: 12px; border: 1.5px solid var(--lf-gold);
+  background: linear-gradient(180deg, var(--lf-navy-2), var(--lf-navy));
+  box-shadow: 0 1px 0 rgb(255 255 255 / .12) inset, 0 10px 24px -10px rgb(14 31 61 / .65);
+  transition: transform .18s ease, box-shadow .25s ease, filter .2s ease;
+}
+.lf-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 1px 0 rgb(255 255 255 / .12) inset, 0 16px 30px -12px rgb(14 31 61 / .7); }
+.lf-btn:active:not(:disabled) { transform: translateY(0); }
+.lf-btn:focus-visible { outline: 3px solid rgb(201 160 66 / .55); outline-offset: 2px; }
+.lf-btn:disabled { filter: saturate(.6) brightness(.95); cursor: progress; }
+.lf-arrow { width: 26px; height: 26px; color: var(--lf-gold-2); transition: transform .2s ease; }
+.lf-btn:hover .lf-arrow { transform: translateX(4px); }
+[data-theme='dark'] .lf-btn { background: linear-gradient(180deg, #D9B458, #B98F33); color: #0B1220; border-color: #E7C774; }
+[data-theme='dark'] .lf-btn .lf-arrow { color: #0B1220; }
+
+.lf-card-foot { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; font-size: .88rem; }
+.lf-help summary { cursor: pointer; color: var(--lf-text); text-decoration: underline dotted; text-underline-offset: 3px; }
+.lf-help p { margin: 6px 0 0; color: var(--lf-text); }
+.lf .notice { margin: 8px 0 0; }
+
+/* időszakos üdvözlet */
+.lf-season { margin: clamp(10px, 2vh, 22px) auto 0; display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; max-width: 1100px; animation: lf-fade 1s .4s both; }
+.lf-season em { font-family: var(--serif); font-size: clamp(1rem, 1.5vw, 1.4rem); color: #8A5A16; text-align: center; }
+[data-theme='dark'] .lf-season em { color: var(--lf-gold-2); }
+.lf-season-icon { flex: none; display: inline-flex; }
+.lf-season-icon svg { height: 36px; width: auto; }
+.lf-season-line { flex: 1; height: 1.5px; max-width: 240px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--lf-gold) 70%, transparent)); }
+.lf-season-line:last-child { transform: scaleX(-1); }
+
+@keyframes lf-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes lf-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lf-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+/* alacsony asztali képernyő: a belépés görgetés nélkül is elférjen */
+@media (min-width: 961px) and (max-height: 760px) {
+  .lf-logo { width: 84px; }
+  .lf-card-sub { margin-bottom: 4px; }
+  .lf-label { margin-top: 6px; }
+  .lf-feats { margin-bottom: 12px; }
+}
+
+/* tablet és mobil: egy hasáb, a belépés kerül előre */
+@media (max-width: 960px) {
+  .lf { justify-content: flex-start; padding-top: 18px; }
+  .lf-grid { grid-template-columns: 1fr; max-width: 620px; }
+  .lf-card { order: -1; }
+  .lf-intro { text-align: center; }
+  .lf-feats { justify-content: center; }
+  .lf-hero { max-height: none; }
+}
+@media (max-width: 560px) {
+  .lf { padding: 12px 12px 14px; }
+  .lf-card { border-radius: 18px; padding: 16px 16px 14px; }
+  .lf-logo { width: 88px; }
+  .lf-title { font-size: 2rem; }
+  .lf-feats li { padding: 4px 10px; font-size: .9rem; gap: 6px; }
+  .lf-feats svg { width: 26px; }
+  .lf-hero { border-radius: 16px; }
+  .lf-feats { gap: 4px 14px; }
+  .lf-feats li, .lf-feats li:first-child { padding: 2px 0; }
+  .lf-feats li + li { border-left: 0; }
+  .lf-season-line { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lf-intro, .lf-card, .lf-season, .lf-logo { animation: none; }
+  .lf-hero img, .lf-btn, .lf-arrow { transition: none; }
+}

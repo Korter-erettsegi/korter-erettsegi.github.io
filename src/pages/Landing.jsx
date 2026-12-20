@@ -1,9 +1,35 @@
-import { isChristmasSeason, SantaHand, GlowingTree, Snow } from '../Christmas.jsx';
 import InstallButton from '../Install.jsx';
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { joinClass } from '../student.js';
 import { useAuth } from '../App.jsx';
+import { SeasonGreeting } from '../seasons.jsx';
+import './landing.css';
+
+const APP = 'KorTér';
+
+// vonalas ikonok a bemutatkozó sávhoz (arany körvonal, a téma színét követik)
+const IconBooks = () => (
+  <svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
+    <path d="M6 33l20 7 16-9-20-6z" /><path d="M6 33v5l20 7 16-9v-5" /><path d="M8 24l20 7 14-8-20-6z" /><path d="M8 24v5l18 6" />
+    <path d="M10 15l20 7 12-7-20-6z" /><path d="M10 15v5l18 6 14-8" />
+  </g></svg>
+);
+const IconTarget = () => (
+  <svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+    <circle cx="22" cy="26" r="16" /><circle cx="22" cy="26" r="10" /><circle cx="22" cy="26" r="4" />
+    <path d="M22 26L40 8" /><path d="M34 8h6v6" /><path d="M36 4v6h6" />
+  </g></svg>
+);
+const IconTasks = () => (
+  <svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="9" y="6" width="30" height="38" rx="4" /><path d="M18 6v-1h12v4H18z" />
+    <path d="M15 18l3 3 5-5" /><path d="M27 19h7" /><path d="M15 29l3 3 5-5" /><path d="M27 30h7" /><path d="M15 39h19" />
+  </g></svg>
+);
+const Arrow = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" className="lf-arrow"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
 
 export default function Landing() {
   const { setStudent } = useAuth();
@@ -36,47 +62,53 @@ export default function Landing() {
   };
 
   return (
-    <div className={`landing${isChristmasSeason() ? ' xmas-landing' : ''}`}>
-      {isChristmasSeason() && <SantaHand />}
-      {isChristmasSeason() ? (
-        <div className="xmas-landing-top">
-          <Snow count={28} />
-          <img src="./logo.png" alt="KorTér logó" className="landing-logo" />
-          <GlowingTree />
-        </div>
-      ) : <img src="./logo.png" alt="KorTér logó" className="landing-logo" />}
-      {isChristmasSeason() && <p className="xmas-greet xmas-greet-land">🎄 Boldog karácsonyt és eredményes felkészülést!</p>}
-      <h1>KorTér</h1>
-      <p className="landing-tag">Érettségi felkészítő történelemből és földrajzból</p>
-      <p className="landing-lead">
-        Órai összefoglalók, a vizsgakövetelmények több mint 3000 fogalma és évszáma magyarázattal,
-        pörgős kvízjáték és esszéírás mintaesszékkel – és egy saját történelmi hős, aki a tanulásodból él.
-        Minden, ami az érettségihez kell, egy helyen, telefonon is.
-      </p>
+    <div className="lf">
+      <div className="lf-grid">
+        <section className="lf-intro" aria-labelledby="lf-title">
+          <h1 id="lf-title" className="lf-title">Ismerd meg a múltat!</h1>
+          <p className="lf-sub">Érettségi felkészülés történelemből és földrajzból.</p>
+          <ul className="lf-feats">
+            <li><IconBooks /><span>Tananyagok</span></li>
+            <li><IconTarget /><span>Gyakorlás</span></li>
+            <li><IconTasks /><span>Érettségi feladatok</span></li>
+          </ul>
+          <figure className="lf-hero">
+            <img src="./landing-hero.webp" alt="Ókori templom, középkori vár és a budapesti Országház egy régi világtérkép fölött" width="936" height="430" />
+          </figure>
+        </section>
 
-      <form className="landing-card" onSubmit={submit}>
-        <h2>Diák belépés</h2>
-        {back && <div className="notice small">Lépj be, és utána egyből a játékba viszünk. 🎮</div>}
-        <label className="field-label" htmlFor="code">Osztálykód</label>
-        <input
-          id="code" className="input code-input" value={code} autoComplete="off" autoCapitalize="characters"
-          onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="pl. KT7FQ2" maxLength={16}
-        />
-        <label className="field-label" htmlFor="nick">Becenév</label>
-        <input
-          id="nick" className="input" value={nick} autoComplete="nickname" maxLength={30}
-          onChange={(e) => setNick(e.target.value)} placeholder="ne a teljes neved" autoFocus={Boolean(linkCode)}
-        />
-        <label className="field-label" htmlFor="pin">PIN-kód (4 számjegy)</label>
-        <input
-          id="pin" className="input code-input" value={pin} inputMode="numeric" autoComplete="off" type="password"
-          onChange={(e) => setPin(e.target.value.replace(/[^0-9]/g, '').slice(0, 4))} placeholder="••••" maxLength={4}
-        />
-        {err && <div className="notice error">{err}</div>}
-        <button className="btn btn-primary btn-lg full mt" disabled={busy}>{busy ? 'Belépés…' : 'Belépés'}</button>
-        <div className="mt-s center"><InstallButton className="btn btn-sm" /></div>
-        <p className="muted small mt-s">Az osztálykódot a tanárodtól kapod. Első belépéskor te választod a PIN-t: ezzel és a beceneveddel térhetsz vissza, és ez védi a hősödet. Jegyezd meg!</p>
-      </form>
+        <form className="lf-card" onSubmit={submit} aria-labelledby="lf-login">
+          <img src="./logo.png" alt={`${APP} logó`} className="lf-logo" width="160" height="160" />
+          <h2 id="lf-login" className="lf-card-title">Diák belépés</h2>
+          <p className="lf-card-sub">Lépj be az osztályodba!</p>
+          {back && <div className="notice small">Lépj be, és utána egyből a játékba viszünk. 🎮</div>}
+          <label className="lf-label" htmlFor="code">Osztálykód</label>
+          <input
+            id="code" className="lf-input lf-code" value={code} autoComplete="off" autoCapitalize="characters"
+            onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="pl. KT7FQ2" maxLength={16}
+          />
+          <label className="lf-label" htmlFor="nick">Becenév</label>
+          <input
+            id="nick" className="lf-input" value={nick} autoComplete="nickname" maxLength={30}
+            onChange={(e) => setNick(e.target.value)} placeholder="Beceneved (ne a teljes neved)" autoFocus={Boolean(linkCode)}
+          />
+          <label className="lf-label" htmlFor="pin">PIN-kód (4 számjegy)</label>
+          <input
+            id="pin" className="lf-input lf-code" value={pin} inputMode="numeric" autoComplete="off" type="password"
+            onChange={(e) => setPin(e.target.value.replace(/[^0-9]/g, '').slice(0, 4))} placeholder="••••" maxLength={4}
+          />
+          {err && <div className="notice error" role="alert">{err}</div>}
+          <button className="lf-btn" disabled={busy}>{busy ? 'Belépés…' : <>Belépés <Arrow /></>}</button>
+          <div className="lf-card-foot">
+            <InstallButton className="btn btn-sm" />
+            <details className="lf-help">
+              <summary>Hogyan lépek be?</summary>
+              <p>Az osztálykódot a tanárodtól kapod. Első belépéskor te választod a PIN-t: ezzel és a beceneveddel térhetsz vissza, és ez védi a hősödet. Jegyezd meg!</p>
+            </details>
+          </div>
+        </form>
+      </div>
+      <SeasonGreeting />
     </div>
   );
 }

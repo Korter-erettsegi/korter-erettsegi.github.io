@@ -276,6 +276,7 @@ function Header() {
           )}
           {inside && <Link to="/pontszamito" className="kt-iconbtn ah-hide-s" title="Érettségi pontszámító" aria-label="Érettségi pontszámító"><MenuIcon name="szamologep" /></Link>}
           <ThemeSwitcher />
+          {!inside && !loc.pathname.startsWith('/tanar') && <Link to="/tanar" className="ah-teacher-link">Tanári belépés</Link>}
           {realTeacher && !preview && <Link to="/tanar" className="ah-pill ah-hide-s" title="Tanári felület"><MenuIcon name="tanari" size={22} /><span>Tanári felület</span></Link>}
           {realTeacher && !preview && <button type="button" className="kt-iconbtn ah-hide-s" onClick={() => setPv(true)} title="Diáknézet – így látják a diákok" aria-label="Diáknézet"><MenuIcon name="diaknezet" /></button>}
           {pv && <PreviewPicker onClose={() => setPv(false)} />}
