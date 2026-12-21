@@ -9,13 +9,14 @@ import Kereso from '../Kereso.jsx';
 import { MenuIcon, SubjectSwitcher, LearningCard as LearningCardLite } from '../ui/kit.jsx';
 
 // saját ikon a funkciókártyákhoz (ahol van megfelelő)
-const ICON = { '/tanulas': 'leckek', '/tananyagok': 'tankonyvek', '/kovetelmenyek': 'fogalomtar', '/vazlat': 'vazlatok', '/diasorok': 'diasorok', '/forrasok': 'forrasgyujtemeny', '/abratar': 'haladas', '/modellek': 'foldrajz', '/foldgomb': 'foldgomb', '/szobeli': 'iskola', '/erettsegi-feladatok': 'gyakorlok', '/erettsegi-feladatok/topografia': 'tortenelem', '/topografia': 'foldrajz', '/feladatok': 'vazlatok', '/esszemuhely': 'forrasgyujtemeny' };
+const ICON = { '/tanulas': 'leckek', '/tananyagok': 'tankonyvek', '/kovetelmenyek': 'fogalomtar', '/erettsegi-fogalmak': 'fogalomtar', '/vazlat': 'vazlatok', '/diasorok': 'diasorok', '/forrasok': 'forrasgyujtemeny', '/abratar': 'haladas', '/modellek': 'foldrajz', '/foldgomb': 'foldgomb', '/szobeli': 'iskola', '/erettsegi-feladatok': 'gyakorlok', '/erettsegi-feladatok/topografia': 'tortenelem', '/topografia': 'foldrajz', '/feladatok': 'vazlatok', '/esszemuhely': 'forrasgyujtemeny' };
 
 // minden funkció egy helyen: [ajtó, útvonal, ikon, cím, leírás, tantárgy (ha csak az egyiknél), funkciókapcsoló, kiemelt]
 export const FEATURES = [
   ['tanulok', '/tanulas', '🕰️', 'Leckék időrendben', 'A tananyag fejezetenként: vázlat, gondolattérkép, Cornell-jegyzet, kártyák.', null, null, true],
   ['tanulok', '/tananyagok', '📚', 'Tankönyvek, tananyagok', 'A feltöltött tankönyvek és anyagok leckénként.'],
   ['tanulok', '/kovetelmenyek', '💡', 'Fogalomtár', 'Az érettségi fogalmai, évszámai, személyei, helyei magyarázattal.'],
+  ['tanulok', '/erettsegi-fogalmak', '🧠', 'Érettségi fogalmak', 'Mennyit tudsz a követelményekből? Ami halványul, azt ismételd át.'],
   ['tanulok', '/vazlat', '📋', 'Vázlatok', 'Rövid, nyomtatható vázlatok témakörönként.'],
   ['tanulok', '/diasorok', '🎞️', 'Diasorok', 'A tanórák diái.'],
   ['tanulok', '/folyamatok', '🕰️', 'Nagy ívek', 'Államformák, társadalom, gazdaság és mindennapi élet az ókortól napjainkig, egyetemes és magyar sávval.', 'tortenelem'],

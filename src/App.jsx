@@ -25,6 +25,7 @@ const CornellMaker = lazy(() => import('./pages/CornellMaker.jsx'));
 const CornellView = lazy(() => import('./pages/CornellMaker.jsx').then((m) => ({ default: m.CornellView })));
 const Hero = lazy(() => import('./pages/Hero.jsx'));
 const Lexikon = lazy(() => import('./pages/Lexikon.jsx'));
+const ErettsegiFogalmak = lazy(() => import('./pages/ErettsegiFogalmak.jsx'));
 const Porgeto = lazy(() => import('./pages/Porgeto.jsx'));
 const Idoutazo = lazy(() => import('./pages/Idoutazo.jsx'));
 const KiVagyokEn = lazy(() => import('./pages/KiVagyokEn.jsx'));
@@ -434,6 +435,7 @@ function AppRoutes() {
       <Route path="/jatek" element={<Hub door="jatek" />} />
       <Route path="/tananyagok/:id" element={<MaterialDetail />} />
       <Route path="/kovetelmenyek" element={<Lexikon />} />
+      <Route path="/erettsegi-fogalmak" element={<ErettsegiFogalmak />} />
       <Route path="/porgeto" element={<Porgeto />} />
       <Route path="/idoutazo" element={<Idoutazo />} />
       <Route path="/kivagyoken" element={<KiVagyokEn />} />
