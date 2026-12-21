@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { useAsync } from '../useAsync.js';
+import StudentPraise from './StudentPraise.jsx';
 
 // Másodperc → „1 ó 25 p” / „12 p”
 export function fmtTime(sec) {
@@ -39,6 +40,8 @@ export default function Progress() {
   const { isTeacher } = useAuth();
   const [cls, setCls] = useState('');
   const [sort, setSort] = useState(['level', -1]);
+  const [pick, setPick] = useState(null); // a kiválasztott diák (üzenet + ajándék)
+  const [tick, setTick] = useState(0);
 
   const classes = useAsync(async () => {
     if (!isTeacher) return [];
@@ -53,7 +56,7 @@ export default function Progress() {
     if (error) throw new Error(/does not exist|Could not find/i.test(error.message)
       ? 'Futtasd le a supabase/06_aktivitas.sql fájlt a Supabase SQL Editorban.' : error.message);
     return data || [];
-  }, [cls]);
+  }, [cls, tick]);
 
   const sorted = useMemo(() => {
     const col = COLS.find(([k]) => k === sort[0]);
@@ -132,8 +135,8 @@ export default function Progress() {
           </thead>
           <tbody>
             {sorted.map((r) => (
-              <tr key={r.id} className={r.dead ? 'muted' : ''}>
-                <td><b>{r.nickname}</b>{r.hero_name && <div className="muted small">{r.dead ? '💀 ' : ''}{r.hero_name}</div>}</td>
+              <tr key={r.id} className={`student-row${r.dead ? ' muted' : ''}`} onClick={() => setPick(r)} title="Kattints: üzenet és ajándék küldése">
+                <td><b>{r.nickname}</b> <span className="praise-hint" aria-hidden>🎁</span>{r.hero_name && <div className="muted small">{r.dead ? '💀 ' : ''}{r.hero_name}</div>}</td>
                 <td>{r.level != null ? <span className="lvl">{r.level}.</span> : <span className="muted small">nincs hős</span>}</td>
                 <td>{r.xp ?? '–'}</td>
                 <td>{r.coins != null ? `🪙 ${r.coins}` : '–'}</td>
@@ -154,7 +157,9 @@ export default function Progress() {
       <p className="muted small">
         A tanulási időt a KorTér mostantól méri: percenként számol, amíg a diák előtt nyitva van az oldal (a háttérben hagyott lap nem számít).
         A korábbi napokra ezért még nincs adat. Az oszlopfejlécre kattintva rendezheted a táblázatot.
+        Egy diák sorára kattintva üzenetet és ajándék aranyat küldhetsz neki.
       </p>
+      {pick && <StudentPraise student={pick} onClose={() => setPick(null)} onSent={() => setTick((t) => t + 1)} />}
       {cls && <Activity cls={cls} />}
       {cls && <Learning cls={cls} />}
     </div>

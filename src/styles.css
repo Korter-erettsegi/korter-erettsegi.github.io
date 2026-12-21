@@ -3023,3 +3023,23 @@ strong.req { font-weight: 800; font-style: italic; color: #111 !important; }
   .lm-card b { font-size: 1.15rem; }
   .lm-grid { grid-template-columns: 1fr 1fr; }
 }
+/* Tanári táblázat: kattintható diáksor, üzenet + ajándék panel */
+.progress-table .student-row { cursor: pointer; }
+.progress-table .student-row:hover td { background: color-mix(in srgb, var(--gold, #e0b33c) 10%, transparent); }
+.progress-table .praise-hint { font-size: .85em; opacity: 0; transition: opacity .15s; }
+.progress-table .student-row:hover .praise-hint, .progress-table .student-row:focus-within .praise-hint { opacity: 1; }
+.praise-modal { width: min(600px, 100%); }
+.praise-modal .chip.on { outline: 2px solid var(--gold, #e0b33c); }
+.praise-gifts { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin-top: 6px; }
+.praise-gift { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; border-radius: 10px; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); background: transparent; color: inherit; cursor: pointer; text-align: left; }
+.praise-gift span { font-size: .8em; opacity: .75; }
+.praise-gift.on { border-color: var(--gold, #e0b33c); background: color-mix(in srgb, var(--gold, #e0b33c) 16%, transparent); }
+
+/* Esszéíró: terjedelemjelző */
+.wordmeter { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.wordmeter-bar { position: relative; display: inline-block; width: 120px; height: 6px; border-radius: 4px; background: color-mix(in srgb, currentColor 15%, transparent); overflow: hidden; }
+.wordmeter-bar > i:first-child { position: absolute; inset: 0 auto 0 0; background: #c9a23a; border-radius: 4px; }
+.wordmeter-lo { position: absolute; top: 0; bottom: 0; width: 2px; background: currentColor; opacity: .5; }
+.wordmeter.ok { color: #2f8a4a; } .wordmeter.ok .wordmeter-bar > i:first-child { background: #3fa55c; }
+.wordmeter.low { color: #b07a12; }
+.wordmeter.high { color: #c2373f; } .wordmeter.high .wordmeter-bar > i:first-child { background: #d9454e; }

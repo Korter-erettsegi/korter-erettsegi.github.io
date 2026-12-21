@@ -28,6 +28,12 @@ export const CATEGORIES = [
   ['topográfia', 'Topográfia', 'Topográfia'],
 ];
 export const ESSAY_KINDS = { rovid: 'Rövid esszé', hosszu: 'Hosszú esszé', komplex: 'Komplex esszé' };
+// A 2024-es vizsgaleírás terjedelmi előírásai (szó), szintenként és esszétípusonként
+export const ESSAY_LIMITS = {
+  kozep: { rovid: [100, 130], hosszu: [210, 260] },
+  emelt: { rovid: [110, 130], hosszu: [240, 290], komplex: [290, 340] },
+};
+export const essayLimit = (level, kind) => ESSAY_LIMITS[level]?.[kind] || ESSAY_LIMITS.emelt[kind] || null;
 
 // Témakörök sorrendje a forrásadatok sorrendjében
 export function uniqueInOrder(arr) {
