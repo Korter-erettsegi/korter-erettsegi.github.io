@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
 import { useAuth } from './App.jsx';
 import { lessonsFromMaterials } from './altemak.js';
-import { isDemikMat } from './subject.jsx';
+import { isDemikMat, DEMIK_MID } from './subject.jsx';
 
 let cache = null;
 let pending = null;
@@ -56,5 +56,9 @@ export function useDone() {
 
 // az utoljára megnyitott lecke (a lecke oldala menti)
 export function readLast() {
-  try { return JSON.parse(localStorage.getItem('kortar-folytasd') || 'null'); } catch { return null; }
+  try {
+    const l = JSON.parse(localStorage.getItem('kortar-folytasd') || 'null');
+    // a DEMIK-leckék számozása (pl. 6.2) nem a tankönyvé, ezért nem köthető követelmény-altémához
+    return l?.to?.includes(DEMIK_MID) ? { ...l, num: '', demik: true } : l;
+  } catch { return null; }
 }

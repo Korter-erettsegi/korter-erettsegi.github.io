@@ -15,10 +15,12 @@ let indexP = null;
 async function buildIndex({ token, teacher, oral, emelt, demik }) {
   const out = [];
   const add = (g, t, x, to, s) => out.push({ g, t, x, to, s, n: normalize(`${t} ${x || ''}`) });
+  // a DEMIK-tananyag nem tantárgyhoz kötött: akkor is kereshető, ha az osztály a történelmet nem látja
+  const subjOfMat = (m) => (m.m === DEMIK_MID ? null : m.s);
   const jobs = [
     supabase?.rpc('search_lessons').then(({ data }) => (data || []).filter((m) => (emelt || m.m !== EMELT_MID) && (demik || m.m !== DEMIK_MID)).forEach((m) => (m.ch || []).forEach((c) => {
-      if (c.sub?.length) c.sub.forEach((lab, k) => add('lecke', lab, c.t, `/tanulas/${m.m}/${c.i}?al=${k}`, m.s));
-      else add('lecke', c.t, m.l === 'alt' ? '5–8. évfolyam' : '', `/tanulas/${m.m}/${c.i}`, m.s);
+      if (c.sub?.length) c.sub.forEach((lab, k) => add('lecke', lab, c.t, `/tanulas/${m.m}/${c.i}?al=${k}`, subjOfMat(m)));
+      else add('lecke', c.t, m.l === 'alt' ? '5–8. évfolyam' : '', `/tanulas/${m.m}/${c.i}`, subjOfMat(m));
     }))),
     loadLexikaAll().then((lex) => lex.forEach((i) => add(i.c === 'évszám' ? 'evszam' : i.c === 'személy' ? 'szemely' : i.c === 'topográfia' ? 'hely' : 'fogalom', i.t, i.x, `/kovetelmenyek?q=${encodeURIComponent(i.t)}&s=${i.s}&c=${encodeURIComponent(i.c)}${i.l === 'alt' ? '&l=alt' : ''}`, i.s))),
     ...[['fgy', 'közép'], ['fgy-e', 'emelt']].map(([dir, lv]) => fetch(abs(`${dir}/tasks.json`)).then((r) => (r.ok ? r.json() : [])).then((ts) => {
@@ -42,7 +44,8 @@ async function buildIndex({ token, teacher, oral, emelt, demik }) {
 
 export const GROUPS = { lecke: '📚 Leckék', szobeli: '🎓 Szóbeli tételek', fogalom: '💡 Fogalmak', evszam: '📅 Évszámok', szemely: '👤 Személyek', hely: '📍 Helyek, topográfia', feladat: '✍️ Érettségi feladatok' };
 
-export default function Kereso({ autoFocus = false, compact = false }) {
+// elore: ennek a tananyagnak a leckéi kerülnek a találatok elejére (Tanulok → Mesterséges intelligencia fül)
+export default function Kereso({ autoFocus = false, compact = false, elore = '' }) {
   const { isTeacher, student } = useAuth();
   const has = useFeatures();
   const ok = useAllowed();
@@ -66,15 +69,15 @@ export default function Kereso({ autoFocus = false, compact = false }) {
     const words = nq.split(/\s+/).filter(Boolean);
     const hits = idx.filter((r) => (!r.s || ok.includes(r.s)) && words.every((w) => r.n.includes(w)));
     // a címben (elején) talált előrébb
-    const score = (r) => { const t = normalize(r.t); return (t.startsWith(words[0]) ? 0 : t.includes(words[0]) ? 1 : 2); };
+    const score = (r) => { const t = normalize(r.t); return (elore && r.to.includes(elore) ? -10 : 0) + (t.startsWith(words[0]) ? 0 : t.includes(words[0]) ? 1 : 2); };
     const by = {};
     hits.sort((a, b) => score(a) - score(b)).forEach((r) => { (by[r.g] ||= []).push(r); });
     return Object.keys(GROUPS).filter((g) => by[g]).map((g) => [g, by[g]]);
-  }, [q, idx, ok]);
+  }, [q, idx, ok, elore]);
   const first = res[0]?.[1]?.[0];
   return (
     <div className={`kereso${compact ? ' compact' : ''}`} ref={box}>
-      <input type="search" value={q} autoFocus={autoFocus} placeholder="🔍 Mit keresel? (pl. Anjou, monszun, 1848, korfa)"
+      <input type="search" value={q} autoFocus={autoFocus} placeholder={elore ? '🔍 Mit keresel? (pl. prompt, PRISMA, szerzői jog)' : '🔍 Mit keresel? (pl. Anjou, monszun, 1848, korfa)'}
         onFocus={() => { load(); setOpen(true); }} onChange={(e) => { setQ(e.target.value); setOpen(true); load(); }}
         onKeyDown={(e) => { if (e.key === 'Enter' && first) { setOpen(false); nav(first.to); } if (e.key === 'Escape') setOpen(false); }}
         aria-label="Keresés a KorTérben" />

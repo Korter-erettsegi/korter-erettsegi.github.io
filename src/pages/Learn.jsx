@@ -1,7 +1,10 @@
 // Tanulok: oldalcím · tantárgyválasztó és kereső · „Itt tartottál” · Tananyagok · Témakörök
 import { useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../App.jsx';
-import { useSubject } from '../subject.jsx';
+import { useSubject, DEMIK_MID } from '../subject.jsx';
+import { useDemikAccess } from '../features.js';
+import LearnMi from './LearnMi.jsx';
 import Kereso from '../Kereso.jsx';
 import { topicsOf, subtopicById, REFORMKOR } from '../graphics.js';
 import { subtopicsOfLesson, lessonsOfSub, progressOf } from '../altemak.js';
@@ -11,7 +14,18 @@ import { MenuIcon, SubjectSwitcher, ContinueLearningCard, LearningCard, TopicCar
 // melyik leckefülre vigyen a kártya (a lecke választása után)
 const toLessons = (ful) => () => { try { sessionStorage.setItem('kortar-next-ful', ful); } catch { /* nincs */ } };
 
+// a harmadik fül (Mesterséges intelligencia) a címben és a böngészőben is megmarad, mint a tantárgy választása
+const MI_KEY = 'kortar-tanulok-mi';
+const savedMi = () => { try { return localStorage.getItem(MI_KEY) === '1'; } catch { return false; } };
+
 export default function Learn() {
+  const miOk = useDemikAccess();
+  const [sp, setSp] = useSearchParams();
+  const mi = miOk && (sp.has('t') ? sp.get('t') === 'mi' : savedMi());
+  const setMi = (on) => {
+    try { localStorage.setItem(MI_KEY, on ? '1' : '0'); } catch { /* nincs tárhely */ }
+    setSp((p) => { const n = new URLSearchParams(p); if (on) n.set('t', 'mi'); else n.delete('t'); return n; }, { replace: true });
+  };
   const { isTeacher } = useAuth();
   const [subj] = useSubject();
   const geo = subj === 'foldrajz';
@@ -22,7 +36,7 @@ export default function Learn() {
   // „Itt tartottál”: az utoljára megnyitott lecke, a hozzá tartozó altéma és a valós haladás
   const last = useMemo(() => {
     const l = readLast();
-    if (!l?.to) return null;
+    if (!l?.to || l.demik) return null; // a DEMIK-lecke a saját fülén folytatható
     const subId = l.level !== 'alt' ? subtopicsOfLesson(l.num, l.title)[0] : null;
     const sub = subtopicById(subId);
     const graphic = sub ? { type: 'tema', id: sub.id === 'T04_3' ? REFORMKOR : sub.key } : null;
@@ -52,9 +66,9 @@ export default function Learn() {
   return (
     <div className="kt-page">
       <div className="kt-title"><MenuIcon name="tanulok" size={40} /><h1>Tanulok</h1></div>
-      <SubjectSwitcher><div className="kt-search"><Kereso compact /></div></SubjectSwitcher>
+      <SubjectSwitcher extra={miOk ? { label: 'Mesterséges intelligencia', icon: 'fogalomtar', on: mi, set: setMi } : null}><div className="kt-search"><Kereso compact elore={mi ? DEMIK_MID : ''} /></div></SubjectSwitcher>
 
-      <div key={subj} className="kt-fade">
+      {mi ? <div key="mi" className="kt-fade"><LearnMi /></div> : <div key={subj} className="kt-fade">
         <ContinueLearningCard last={last} progress={lastProgress} startTo={`/temakor/${topics[0]?.key || 'T01'}`} />
 
         <h2 className="kt-section-t">Tananyagok</h2>
@@ -80,7 +94,7 @@ export default function Learn() {
         <div className="kt-tgrid">
           {topics.map((t) => <TopicCard key={t.key} topic={t} to={`/temakor/${t.key}`} progress={topicProgress(t)} />)}
         </div>
-      </div>
+      </div>}
       {isTeacher && <p className="small muted mt">Tanárként minden funkciót látsz; a diákok az osztályuknak bekapcsolt részeket látják. A haladás a diákok saját adataiból számolódik.</p>}
     </div>
   );

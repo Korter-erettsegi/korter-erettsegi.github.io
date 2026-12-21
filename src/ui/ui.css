@@ -83,7 +83,13 @@ a { color: inherit; }
 .kt-title h1 { margin: 0; font-size: clamp(1.7rem, 3.4vw, 2.3rem); }
 .kt-title .kt-ic { width: 40px; height: 40px; }
 .kt-subjbar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 0 0 22px; border-bottom: 1px solid var(--border); }
-.kt-subjtabs { display: flex; gap: 4px; }
+.kt-subjtabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.mi-pick-t { margin: 18px 0 2px; }
+.mi-pick { border-bottom: 1px solid var(--border); }
+.mi-ch { margin: 0 0 26px; }
+.mi-ch h3 { margin: 0 0 4px; font-size: 1.12rem; }
+.mi-ch > p { margin: 0 0 10px; }
+.mi-prog { max-width: 360px; margin: 0 0 10px; }
 .kt-subjtabs button { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; background: none; color: var(--muted); font: 600 1rem var(--sans); cursor: pointer; transition: color .18s ease, border-color .18s ease; }
 .kt-subjtabs button:hover { color: var(--fg); }
 .kt-subjtabs button.on { color: var(--gold); border-bottom-color: var(--gold); }

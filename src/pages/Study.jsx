@@ -473,7 +473,7 @@ function StudyChapterInner() {
   return (
     <div className="container page study-page">
       <EraDesk era={era}>
-      <p className="row space wrap"><Link to="/tanulas">← Idővonal</Link>{full.pdfLinks?.length
+      <p className="row space wrap">{mid === DEMIK_MID ? <Link to="/tanulok?t=mi">← Fejezetek és leckék</Link> : <Link to="/tanulas">← Idővonal</Link>}{full.pdfLinks?.length
         ? <span className="small">{full.pdfLinks.map((l) => <a key={l.url} href={l.url} target="_blank" rel="noreferrer" style={{ marginLeft: 12 }}>📄 PDF: {l.label}</a>)}</span>
         : mat && !full.loading && full.secs?.length > 0 && <Link to={`/tananyagok/${mid}`} className="small">{sub0?.imgs ? '📚 A tankönyv összes leckéje' : '📄 Az eredeti PDF megnyitása'}</Link>}</p>
       {subT ? (

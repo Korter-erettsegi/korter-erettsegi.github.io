@@ -42,19 +42,21 @@ export function ProgressBar({ value, label = 'Haladás', className = '' }) {
 }
 
 // Tantárgyváltó fülek (Történelem / Földrajz), arany alsó vonallal, újratöltés nélkül
-export function SubjectSwitcher({ className = '', children }) {
+// extra: további, nem tantárgyi fül az oldalon belül ({ label, icon, on, set(bool) })
+export function SubjectSwitcher({ className = '', extra = null, children }) {
   const [s, set] = useSubject();
   const ok = useAllowed();
   const tabs = [['tortenelem', 'Történelem', 'tortenelem'], ['foldrajz', 'Földrajz', 'foldrajz']].filter(([k]) => ok.includes(k));
   return (
     <div className={`kt-subjbar ${className}`}>
-      {tabs.length > 1 && (
+      {tabs.length + (extra ? 1 : 0) > 1 && (
         <div className="kt-subjtabs" role="tablist" aria-label="Tantárgy">
           {tabs.map(([k, t, ic]) => (
-            <button key={k} type="button" role="tab" aria-selected={s === k} className={s === k ? 'on' : ''} onClick={() => set(k)}>
+            <button key={k} type="button" role="tab" aria-selected={s === k && !extra?.on} className={s === k && !extra?.on ? 'on' : ''} onClick={() => { set(k); extra?.set(false); }}>
               <MenuIcon name={ic} size={22} />{t}
             </button>
           ))}
+          {extra && <button type="button" role="tab" aria-selected={extra.on} className={extra.on ? 'on' : ''} onClick={() => extra.set(true)}><MenuIcon name={extra.icon} size={22} />{extra.label}</button>}
         </div>
       )}
       {children}
