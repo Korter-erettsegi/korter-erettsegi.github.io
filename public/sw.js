@@ -1,6 +1,6 @@
 // KorTér service worker – csak a telepíthetőséghez és a szobaképek gyorsításához.
 // Az oldalt és a programfájlokat NEM tárolja: azok mindig a hálózatról jönnek, így frissítés után sem ragad be régi változat.
-const CACHE = 'korter-kepek-v3';
+const CACHE = 'korter-kepek-v4';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
