@@ -76,6 +76,11 @@ soronként áthelyezhetők.
 3. A következő közzététel után a diákoknál és tanároknál előforduló hibák megjelennek a Sentryben.
    Nevet, becenevet, belépési tokent, IP-címet nem küld; DSN nélkül ki van kapcsolva.
 
+### 1h. Érettségi fogalmak – a „tudom” jelzések mentése
+**SQL Editor**-ban futtasd le a `supabase/67_fogalom_memoria.sql` fájlt. Ettől kezdve az Érettségi fogalmak
+oldalon a diákok jelölései minden eszközükön megmaradnak, és a tanár osztályonként látja őket.
+Amíg nem futtatod le, a jelölések csak a diák saját böngészőjében mentődnek.
+
 ### 2. Kulcsok
 A `src/config.js` fájlban: `SUPABASE_URL` és `SUPABASE_ANON_KEY` (Project Settings → API Keys,
 *publishable / anon* kulcs). Ezek nyilvánosak. A *secret / service_role* kulcs soha ne kerüljön ide.
