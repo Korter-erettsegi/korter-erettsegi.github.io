@@ -83,28 +83,17 @@ grant execute on function public.lexmem_my(uuid), public.lexmem_mark(uuid, text,
 grant execute on function public.lexmem_class(uuid) to authenticated;
 
 -- Jutalom: halványuló vagy lejárt elem sikeres ismétléséért 1 arany ('ismetles'), ugyanazzal a lassítással,
--- mint a Fogalomtárnál (10 perc alatt legfeljebb 15 jutalmazott elem). Csak ha a hős-rendszer (26) már fut.
-do $do$ begin
-  if to_regprocedure('public._hero_grant(public.avatars, int, text, text, text, text, int)') is null then return; end if;
-  execute $f$
-create or replace function public.hero_earn(p_token uuid, p_kind text, p_ref text, p_units int default null)
-returns json language plpgsql security definer set search_path = public as $$
-declare a public.avatars%rowtype; u int; cat text; recent int;
+-- mint a Fogalomtárnál (10 perc alatt legfeljebb 15 jutalmazott elem). A meglévő hero_earn-t csak kiegészíti
+-- (a korábbi bővítések – kidont, birodalom stb. – megmaradnak). Csak ha a hős-rendszer már fut.
+do $do$
+declare d text;
 begin
-  a := public._load_avatar(p_token);
-  u := case p_kind
-    when 'tanulas_fejezet' then 5 when 'tanulas_lepes' then 1 when 'vazlat' then least(10, greatest(3, coalesce(p_units, 5)))
-    when 'szobeli' then least(8, greatest(2, coalesce(p_units, 3))) when 'felfedezes' then 1 when 'forras' then least(10, greatest(1, coalesce(p_units, 3)))
-    when 'plakat' then 3 when 'diasor' then 2 when 'fogalom' then 1 when 'ismetles' then 1
-    else null end;
-  if u is null then raise exception 'Ismeretlen tevékenység.'; end if;
-  if p_kind in ('felfedezes', 'fogalom', 'ismetles') then
-    select count(*) into recent from public.hero_ledger
-      where member_id = a.member_id and source in ('felfedezes', 'fogalom', 'ismetles') and created_at > now() - interval '10 minutes';
-    if recent >= 15 then return json_build_object('coins', 0, 'slow', true, 'avatar', public._save_avatar(a)); end if;
+  if to_regproc('public.hero_earn') is null then return; end if;
+  d := pg_get_functiondef('public.hero_earn'::regproc);
+  if position('''ismetles''' in d) = 0 then
+    d := replace(d, 'when ''fogalom'' then 1', 'when ''fogalom'' then 1 when ''ismetles'' then 1');
+    d := replace(d, 'if p_kind in (''felfedezes'', ''fogalom'') then', 'if p_kind in (''felfedezes'', ''fogalom'', ''ismetles'') then');
+    d := replace(d, 'source in (''felfedezes'', ''fogalom'')', 'source in (''felfedezes'', ''fogalom'', ''ismetles'')');
+    execute d;
   end if;
-  cat := case when p_kind in ('vazlat', 'szobeli', 'forras') then 'forras' else 'ismeret' end;
-  return public._hero_grant(a, u, p_kind, cat, left(coalesce(p_ref, p_kind), 120), null);
-end $$;
-$f$;
 end $do$;
