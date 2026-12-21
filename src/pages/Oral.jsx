@@ -11,6 +11,7 @@ import EraDesk, { eraFor } from '../EraDesk.jsx';
 import { useReader, hasPartB, partIdx, partOf, buildMp3, mp3Name } from '../oralAudio.js';
 import FullscreenBox from '../FullscreenBox.jsx';
 import { TopicMap, TopicOutline, TopicCornell, TopicCheck, FullBatch } from './OralFull.jsx';
+import { useEmeltAccess } from '../features.js';
 
 const load = (k, d) => { try { return localStorage.getItem(k) || d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, v); } catch { /* nincs tárhely */ } };
@@ -52,6 +53,7 @@ const themeOf = (t) => (t.theme && !/^(földrajz|történelem)$/i.test(t.theme.t
 // ---------- tétellista ----------
 function TopicList({ all, isTeacher, onChange }) {
   const nav = useNavigate();
+  const emeltOk = useEmeltAccess();
   const ok = useAllowed();
   const have = SUBJ.filter(([k]) => ok.includes(k));
   const [subj, setSubj] = useSubject();
@@ -86,6 +88,13 @@ function TopicList({ all, isTeacher, onChange }) {
           </div>
         </div>
       </section>
+      {emeltOk && cur === 'tortenelem' && (
+        <section className="panel" style={{ padding: 16, marginTop: 14 }}>
+          <h2 style={{ marginTop: 0 }}>🎓 Emelt szóbeli 2027</h2>
+          <p>A hivatalos 2027-es emelt tematika 30 témaköre kidolgozva, 15 perces feleletre méretezve, Cornell-jegyzetekkel és gyakorló időzítővel.</p>
+          <Link className="btn btn-primary" to="/szobeli-emelt">Emelt témakörök megnyitása</Link>
+        </section>
+      )}
 
       {!topics.length && (
         <div className="empty">

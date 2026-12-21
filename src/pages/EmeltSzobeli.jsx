@@ -1,12 +1,17 @@
 // Emelt szintű szóbeli érettségi, 2027: a hivatalos 30 témakör hat egységben.
 // A témakörök az „Emelt szóbeli 2027” tananyag leckéi: kidolgozás, Cornell-jegyzet, tankönyvi oldalak és atlasztérképek.
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../supabase.js';
 import { useAsync } from '../useAsync.js';
 import { leckeExtras, withExtras } from '../leckeExtra.js';
 import { useEmeltAccess } from '../features.js';
+import { loadDone } from '../emeltDone.js';
+import './emelt-szobeli.css';
 
 export const EMELT_MID = '110f7d2d-ced5-4158-94e4-4d0280dbddfe';
+
+// a témakör 15 perces feleletének címe (EmeltTetel.jsx)
+const tetelId = (num) => `emelt-2027-${String(num).padStart(2, '0')}`;
 
 export default function EmeltSzobeli() {
   const ok = useEmeltAccess();
@@ -15,6 +20,8 @@ export default function EmeltSzobeli() {
 }
 
 function EmeltList() {
+  const nav = useNavigate();
+  const done = loadDone();
   const dig = useAsync(async () => {
     const { data, error } = await supabase.from('material_digests').select('data').eq('material_id', EMELT_MID).maybeSingle();
     if (error) throw new Error(error.message);
@@ -30,6 +37,10 @@ function EmeltList() {
         mellette Cornell-jegyzet, a témához illő tankönyvi oldalak és atlasztérképek. Az emelt szintű szóbeli feleletre
         kb. 15 perc jut, a témakört a vizsgán egy forrás alapján kell kifejteni.
       </p>
+      <div className="row gap wrap center-v">
+        <button type="button" className="btn btn-primary" onClick={() => nav(`/szobeli-emelt/${tetelId(1 + Math.floor(Math.random() * 30))}?mod=vizsga`)}>🎲 Tételhúzás – vizsgaszimuláció</button>
+        <span className="small muted">{done.length}/30 témakört jelöltél megtanultnak</span>
+      </div>
       {dig.loading && <p className="muted">Betöltés…</p>}
       {dig.error && <div className="notice error">{dig.error.message}</div>}
       {!dig.loading && !chs.length && !dig.error && <p className="muted">A témakörök még nincsenek feltöltve.</p>}
@@ -38,11 +49,18 @@ function EmeltList() {
           <h2>{c.title}</h2>
           <div className="emelt-grid">
             {(c.subs || []).map((s, k) => (
-              <Link key={s.num} to={`/tanulas/${EMELT_MID}/${c.idx}?al=${k}`} className="emelt-card">
+              <div key={s.num} className="emelt-cell">
+              <Link to={`/tanulas/${EMELT_MID}/${c.idx}?al=${k}`} className="emelt-card">
                 <span className="emelt-num">{s.num}.</span>
                 <span className="emelt-t">{s.title}</span>
                 <span className="small muted">{s.scope === 'magyar' ? 'Magyar' : 'Egyetemes'} történelem · {s.from < 0 ? `Kr. e. ${-s.from}` : s.from}–{s.to}</span>
               </Link>
+              <div className="emelt-cell-row">
+                <Link className="btn btn-sm" to={`/szobeli-emelt/${tetelId(s.num)}`}>⏱️ 15 perces felelet</Link>
+                <Link className="btn btn-sm" to={`/szobeli-emelt/${tetelId(s.num)}?mod=vizsga`}>Vizsgamód</Link>
+                {done.includes(tetelId(s.num)) && <span className="small">✓ Megtanultam</span>}
+              </div>
+              </div>
             ))}
           </div>
         </section>

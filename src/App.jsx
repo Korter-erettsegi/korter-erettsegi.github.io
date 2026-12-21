@@ -61,6 +61,8 @@ const Mentor = lazy(() => import('./Mentor.jsx'));
 const Progress = lazy(() => import('./pages/Progress.jsx'));
 const QuickProgress = lazy(() => import('./pages/Progress.jsx').then((m) => ({ default: m.QuickProgress })));
 const EmeltSzobeli = lazy(() => import('./pages/EmeltSzobeli.jsx'));
+const EmeltTetel = lazy(() => import('./pages/EmeltTetel.jsx'));
+const Korszakok = lazy(() => import('./pages/Korszakok.jsx'));
 const SourceList = lazy(() => import('./pages/Sources.jsx').then((m) => ({ default: m.SourceList })));
 const SourceView = lazy(() => import('./pages/Sources.jsx').then((m) => ({ default: m.SourceView })));
 const SourceEditor = lazy(() => import('./pages/Sources.jsx').then((m) => ({ default: m.SourceEditor })));
@@ -177,6 +179,7 @@ function AuthProvider({ children }) {
 // Profil és további beállítások (lenyíló menü; mobilon alulról felnyíló lap)
 function ProfileMenu({ onClose, sheet }) {
   const { isTeacher, student, logoutStudent, preview } = useAuth();
+  const has = useFeatures();
   const oral = useOralMenu();
   const ref = useRef(null);
   useEffect(() => {
@@ -199,6 +202,7 @@ function ProfileMenu({ onClose, sheet }) {
       {student && !isTeacher && <div className="ah-menu-row"><HeroBadge /></div>}
       <div className="ah-menu-row"><span className="small muted">Tantárgy</span><SubjectSwitch /></div>
       {oral && <Link role="menuitem" to="/szobeli" className="ah-menu-oral" onClick={() => { oral.go(); onClose(); }}><MenuIcon name="diasorok" /><span>Szóbeli témakörök<small>{oral.which}</small></span></Link>}
+      {has('korszakok') && <Link role="menuitem" to="/korszakok" onClick={onClose}><MenuIcon name="tanulok" />Korszakok</Link>}
       <Link role="menuitem" to="/haladasom" onClick={onClose}><MenuIcon name="haladas" />Haladásom</Link>
       <Link role="menuitem" to="/pontszamito" onClick={onClose}><MenuIcon name="szamologep" />Érettségi pontszámító</Link>
       <Link role="menuitem" to="/uzenofal" onClick={onClose}><MenuIcon name="uzenofal" />Üzenőfal</Link>
@@ -238,6 +242,7 @@ function Header() {
   const unread = useChatUnread();
   const oral = useOralMenu();
   const items = [...MAIN, ...(oral ? [['/szobeli', 'diasorok', <span key="o" className="ah-oral">Szóbeli témakörök<small>{oral.which}</small></span>, oral.go]] : []),
+    ...(has('korszakok') ? [['/korszakok', 'tanulok', 'Korszakok']] : []),
     ...(isTeacher && !preview ? [['/tanar/eredmenyek', 'haladas', 'Eredmények'], ['/tanar/haladas', 'haladas', 'Diákjaim haladása']] : [['/haladasom', 'haladas', 'Haladásom']])];
   const onOral = /^\/szobeli(\/|$)/.test(loc.pathname);
   const activeOf = (to) => (to === '/' ? loc.pathname === '/' : (loc.pathname === to || loc.pathname.startsWith(`${to}/`) || (doorOf(loc.pathname) === to && !(oral && onOral))));
@@ -534,6 +539,8 @@ function AppRoutes() {
       <Route path="/tanar/eredmenyek" element={<Progress />} />
       <Route path="/tanar/haladas" element={<QuickProgress />} />
       <Route path="/szobeli-emelt" element={<EmeltSzobeli />} />
+      <Route path="/szobeli-emelt/:id" element={<EmeltTetel />} />
+      <Route path="/korszakok" element={<Korszakok />} />
       <Route path="/vazlat" element={<Planner />} />
       <Route path="/topografia" element={<Topografia />} />
       <Route path="/erettsegi-feladatok" element={<Feladatgyujtemeny />} />

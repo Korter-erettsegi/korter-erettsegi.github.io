@@ -16,6 +16,7 @@ const COLS = [
   ['szobeli_tortenelem', '🎓 Érettségizik történelemből', 'szóbeli modul + érettségi tételek fül'],
   ['szobeli_foldrajz', '🎓 Érettségizik földrajzból', 'szóbeli modul + érettségi tételek fül'],
   ['chat', '✉️ Üzenőfal', 'osztálycsevegés + tanári üzenetek'],
+  ['korszakok', '🏛️ Korszakok', 'korszak-összefoglalók és összehasonlítás'],
 ];
 
 export default function ClassAdmin() {
@@ -38,8 +39,9 @@ export default function ClassAdmin() {
   }, [reload]);
 
   const has = (f, cid) => rows.has(`${f}:${cid}`);
-  // a tantárgy alapból látszik (rejtéskor „nincs_…” sor kerül be); a szóbeli alapból rejtett
-  const isOn = (k, cid) => (k.startsWith('szobeli_') ? has(k, cid) : !has(`nincs_${k}`, cid));
+  // a tantárgy alapból látszik (rejtéskor „nincs_…” sor kerül be); a szóbeli és a Korszakok alapból rejtett
+  const hiddenDefault = (k) => k.startsWith('szobeli_') || k === 'korszakok';
+  const isOn = (k, cid) => (hiddenDefault(k) ? has(k, cid) : !has(`nincs_${k}`, cid));
 
   const setFeature = async (f, cid, want) => {
     if (has(f, cid) === want) return;
@@ -52,13 +54,15 @@ export default function ClassAdmin() {
 
   const toggle = async (k, cid) => {
     const on = isOn(k, cid);
-    if (k !== 'chat' && !k.startsWith('szobeli_')) {
+    if (k !== 'chat' && !hiddenDefault(k)) {
       const other = k === 'tortenelem' ? 'foldrajz' : 'tortenelem';
       if (on && !isOn(other, cid)) { toast('Legalább az egyik tantárgynak látszania kell.', 'bad'); return; }
     }
     setBusy(`${k}:${cid}`);
     try {
-      if (k.startsWith('szobeli_')) {
+      if (k === 'korszakok') {
+        await setFeature(k, cid, !on);
+      } else if (k.startsWith('szobeli_')) {
         await setFeature(k, cid, !on);
         // a „Szóbeli” menüpont akkor látszik, ha bármelyik szóbeli tételsor nyitva van
         const any = (k === 'szobeli_tortenelem' ? !on : isOn('szobeli_tortenelem', cid)) || (k === 'szobeli_foldrajz' ? !on : isOn('szobeli_foldrajz', cid));
@@ -66,6 +70,16 @@ export default function ClassAdmin() {
       } else {
         await setFeature(`nincs_${k}`, cid, on);
       }
+    } catch (e) { toast(e.message, 'bad'); }
+    setBusy('');
+  };
+
+  const setAll = async (k) => {
+    const allOn = (classes || []).length > 0 && (classes || []).every((c) => isOn(k, c.id));
+    setBusy(`all:${k}`);
+    try {
+      for (const c of classes || []) await setFeature(k, c.id, !allOn);
+      toast(allOn ? 'Mostantól egyetlen osztály sem látja.' : 'Mostantól minden osztály látja.', 'ok');
     } catch (e) { toast(e.message, 'bad'); }
     setBusy('');
   };
@@ -92,6 +106,12 @@ export default function ClassAdmin() {
                 </button>
               );
             })}
+          </div>
+          <div className="row gap wrap center-v small mt">
+            <span className="muted">Gyors beállítás minden osztályra:</span>
+            <button type="button" className="btn btn-sm" disabled={busy === 'all:korszakok'} onClick={() => setAll('korszakok')}>
+              Korszakok: {(classes || []).every((c) => isOn('korszakok', c.id)) ? 'mindenkinél rejtve legyen' : 'mindenki lássa'}
+            </button>
           </div>
         </section>
       )}

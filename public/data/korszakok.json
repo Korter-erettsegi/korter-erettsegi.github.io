@@ -1,0 +1,1359 @@
+{
+ "aspects": [
+  {
+   "id": "allam",
+   "label": "Államforma és politikai rendszer"
+  },
+  {
+   "id": "tarsadalom",
+   "label": "Társadalmi szerkezet"
+  },
+  {
+   "id": "gazdasag",
+   "label": "Gazdaság"
+  },
+  {
+   "id": "vallas",
+   "label": "Vallás és kultúra"
+  },
+  {
+   "id": "technika",
+   "label": "Technika és hadviselés"
+  },
+  {
+   "id": "magyarorszag",
+   "label": "Magyarország helyzete"
+  }
+ ],
+ "eras": [
+  {
+   "id": "okor",
+   "num": 1,
+   "name": "Az ókor",
+   "period": "Kr. e. 3000 körül – Kr. sz. 476",
+   "bounds": "Az első államok és az írásbeliség megjelenésétől a Nyugatrómai Birodalom bukásáig (476) tart. Érettségin főleg Hellász és Róma világa a hangsúlyos.",
+   "summary": "Az ókorban születnek meg az első szervezett államok, városok és írásrendszerek. A Földközi-tenger térségében előbb a görög poliszok, majd a Római Birodalom formálja a politikát: Athénban a polgárok közössége kormányoz, Rómában a köztársaságot császárság váltja fel. A társadalom alapja a szabad polgár és a rabszolga ellentéte, a gazdaság földművelésre és kereskedelemre épül. A korszak végén a kereszténység államvallássá válik, a birodalom kettészakad, nyugati fele 476-ban összeomlik.",
+   "traits": {
+    "politika": "Poliszok és birodalmak: Athénban közvetlen demokrácia a polgárok körében, Rómában köztársaság, majd császárság erős központi hatalommal.",
+    "tarsadalom": "Szabad polgárok és rabszolgák, a polgárjog csak a szabad férfiak egy részét illeti meg, a nők politikai jogok nélkül élnek.",
+    "gazdasag": "Földművelés és tengeri kereskedelem, a birodalom egységes pénzt, utakat és jogrendet ad a provinciáknak.",
+    "kultura": "Többistenhit, majd a kereszténység terjedése, filozófia, történetírás, jog és építészet maradandó alkotásai."
+   },
+   "concepts": [
+    "polisz",
+    "demokrácia",
+    "köztársaság",
+    "császárság",
+    "provinciák",
+    "rabszolgaság",
+    "monoteizmus",
+    "kereszténység"
+   ],
+   "dates": [
+    [
+     "Kr. e. 776",
+     "az első olümpiai játékok"
+    ],
+    [
+     "Kr. e. 490–479",
+     "görög–perzsa háborúk"
+    ],
+    [
+     "Kr. e. 431–404",
+     "peloponnészoszi háború"
+    ],
+    [
+     "Kr. e. 44",
+     "Julius Caesar meggyilkolása"
+    ],
+    [
+     "Kr. e. 27",
+     "Augustus császárságának kezdete"
+    ],
+    [
+     "313",
+     "a milánói ediktum: a kereszténység engedélyezése"
+    ],
+    [
+     "395",
+     "a Római Birodalom kettészakadása"
+    ],
+    [
+     "476",
+     "a Nyugatrómai Birodalom bukása"
+    ]
+   ],
+   "compare": {
+    "allam": "Városállamok (poliszok) és nagy birodalmak. Athénban a polgárok népgyűlése dönt, Rómában a köztársaságot császári egyeduralom váltja fel.",
+    "tarsadalom": "A szabad polgár és a rabszolga ellentéte határozza meg, a polgárjog szűk köré, a társadalmi mobilitás korlátozott.",
+    "gazdasag": "Földművelés és tengeri kereskedelem, a birodalmi egység utakat, pénzt és piacot biztosít a provinciáknak.",
+    "vallas": "Előbb többistenhit és államkultusz, a korszak végén a kereszténység válik államvallássá.",
+    "technika": "Bronz-, majd vaseszközök, phalanx és légiók, a hadviselés gyalogságra és hajóhadra épül.",
+    "magyarorszag": "A Kárpát-medence peremvidék: Pannonia római provincia, a belső területeken szkíta, kelta, majd hun és germán népek élnek."
+   },
+   "topics": [
+    {
+     "code": "1.1",
+     "title": "Az athéni államszervezet és működése a demokrácia virágkorában",
+     "lessons": [
+      {
+       "num": "1.1.1",
+       "title": "Az athéni demokrácia intézményei és működése",
+       "url": "/tanulas/bb1e1571-0544-49b9-a0d5-9bd14348a82f/0?al=0"
+      },
+      {
+       "num": "1.1.2",
+       "title": "A hódító háborúk társadalmi és politikai következményei a köztársaság korában",
+       "url": "/tanulas/bb1e1571-0544-49b9-a0d5-9bd14348a82f/2?al=0"
+      }
+     ]
+    },
+    {
+     "code": "1.2",
+     "title": "A görög és a római építészet",
+     "lessons": [
+      {
+       "num": "1.2.1",
+       "title": "A klasszikus kor és a hellenizmus kimagasló kulturális emlékei",
+       "url": "/tanulas/bb1e1571-0544-49b9-a0d5-9bd14348a82f/1?al=0"
+      },
+      {
+       "num": "1.2.2",
+       "title": "A római építészet jelentős alkotásai",
+       "url": "/tanulas/bb1e1571-0544-49b9-a0d5-9bd14348a82f/3?al=2"
+      },
+      {
+       "num": "1.2.3",
+       "title": "A római városépítés jellegzetességei és emlékei Pannóniában",
+       "url": "/tanulas/bb1e1571-0544-49b9-a0d5-9bd14348a82f/3?al=3"
+      }
+     ]
+    },
+    {
+     "code": "1.3",
+     "title": "A zsidó monoteizmus, a kereszténység kialakulása, tanai, elterjedése",
+     "lessons": [
+      {
+       "num": "1.3.1",
+       "title": "Az egyes civilizációk vallási és kulturális jellemzői",
+       "url": "/tanulas/bb1e1571-0544-49b9-a0d5-9bd14348a82f/2?al=0"
+      },
+      {
+       "num": "1.3.2",
+       "title": "A görög hitvilág néhány jellemző vonása",
+       "url": "/tanulas/bb1e1571-0544-49b9-a0d5-9bd14348a82f/3?al=0"
+      },
+      {
+       "num": "1.3.3",
+       "title": "A kereszténység főbb tanításai",
+       "url": "/tanulas/bb1e1571-0544-49b9-a0d5-9bd14348a82f/4?al=0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kozepkor",
+   "num": 2,
+   "name": "A középkor",
+   "period": "476 – 1492 körül",
+   "bounds": "A Nyugatrómai Birodalom bukásától Amerika felfedezéséig tart. Nyugat-Európában a hűbériség, keleten Bizánc és az iszlám világa határozza meg.",
+   "summary": "A birodalom szétesése után Nyugat-Európa kisebb királyságokra és hűbéri birtokokra tagolódik: a földbirtok és a katonai szolgálat köti össze a társadalmat. Az egyház a korszak legerősebb intézménye: tanít, földet birtokol és a mindennapokat is szabályozza. A 11. századtól városok és kereskedelem erősödik, a keresztes hadjáratok összekötik Európát a Kelettel. Magyarország 1000 körül keresztény királysággá válik, az Árpád-ház, majd az Anjouk és Hunyadi Mátyás alatt jelentős közép-európai hatalom.",
+   "traits": {
+    "politika": "Hűbériség: a király hatalma a földbirtokos nemességgel oszlik meg, a rendi gyűlések később korlátozzák.",
+    "tarsadalom": "Rendi társadalom: papság, nemesség és a dolgozók (parasztok, városi polgárok), a születés dönt a helyről.",
+    "gazdasag": "Önellátó földművelés és uradalmi gazdálkodás, a városokban céhes ipar és vásárok.",
+    "kultura": "A kereszténység hatja át a kultúrát: kolostorok, egyetemek, gótikus templomok, a tudás nyelve a latin."
+   },
+   "concepts": [
+    "hűbériség",
+    "jobbágyság",
+    "rendi társadalom",
+    "céhek",
+    "keresztes hadjáratok",
+    "Aranybulla",
+    "tatárjárás",
+    "reneszánsz"
+   ],
+   "dates": [
+    [
+     "622",
+     "Mohamed hidzsrája, az iszlám időszámítás kezdete"
+    ],
+    [
+     "800",
+     "Nagy Károly császárrá koronázása"
+    ],
+    [
+     "895–896",
+     "honfoglalás"
+    ],
+    [
+     "1000–1001",
+     "Szent István koronázása"
+    ],
+    [
+     "1054",
+     "az egyházszakadás"
+    ],
+    [
+     "1222",
+     "Aranybulla"
+    ],
+    [
+     "1241–1242",
+     "tatárjárás"
+    ],
+    [
+     "1456",
+     "nándorfehérvári győzelem"
+    ],
+    [
+     "1492",
+     "Amerika felfedezése"
+    ]
+   ],
+   "compare": {
+    "allam": "Hűbéri monarchiák: a király hatalma a földbirtokos nemességgel osztott, az egyház önálló hatalmi tényező.",
+    "tarsadalom": "Születésen alapuló rendek: papság, nemesség, jobbágyparasztság és városi polgárság.",
+    "gazdasag": "Uradalmi önellátás és földművelés, a városi céhes ipar és a vásárok lassan bővítik a piacot.",
+    "vallas": "A katolikus egyház uralja a szellemi életet, keleten az ortodoxia és az iszlám a meghatározó.",
+    "technika": "Lovagi hadviselés, várak, később puskapor és ágyúk, a könyvnyomtatás a korszak végén jelenik meg.",
+    "magyarorszag": "Keresztény királyság az Árpád-ház, az Anjouk és Hunyadi Mátyás alatt, a tatárjárás és az oszmán nyomás próbára teszi."
+   },
+   "topics": [
+    {
+     "code": "2.1",
+     "title": "Mohamed tanításai és a Korán, az arab hódítás és feltartóztatása Európában",
+     "lessons": [
+      {
+       "num": "2.1.1",
+       "title": "Az iszlám vallás kialakulása és főbb tanításai",
+       "url": "/tanulas/3c299fd1-e6dc-4825-b9e9-2c94f1befdcc/0?al=0"
+      },
+      {
+       "num": "2.1.2",
+       "title": "A világvallások civilizációformáló szerepe",
+       "url": "/tanulas/3c299fd1-e6dc-4825-b9e9-2c94f1befdcc/0?al=1"
+      }
+     ]
+    },
+    {
+     "code": "2.2",
+     "title": "Az uradalom, a földbirtokosok és jobbágyok kötelességei és jogai, a középkori város és lakói, a város kiváltságai, a céhek, a helyi és távolsági kereskedelem",
+     "lessons": [
+      {
+       "num": "2.2.1",
+       "title": "A Nyugatrómai Birodalom bukása és a népvándorlás",
+       "url": "/tanulas/3c299fd1-e6dc-4825-b9e9-2c94f1befdcc/1?al=0"
+      },
+      {
+       "num": "2.2.2",
+       "title": "A középkori uradalom jellemző vonásai",
+       "url": "/tanulas/3c299fd1-e6dc-4825-b9e9-2c94f1befdcc/0?al=0"
+      },
+      {
+       "num": "2.2.3",
+       "title": "A mezőgazdasági technika fejlődésének néhány jellemző mozzanata a X-XI. században",
+       "url": "/tanulas/3c299fd1-e6dc-4825-b9e9-2c94f1befdcc/0?al=1"
+      },
+      {
+       "num": "2.2.4",
+       "title": "Egy középkori város jellemzői",
+       "url": "/tanulas/3c299fd1-e6dc-4825-b9e9-2c94f1befdcc/3?al=0"
+      },
+      {
+       "num": "2.2.5",
+       "title": "A középkori kereskedelem sajátosságai",
+       "url": "/tanulas/3c299fd1-e6dc-4825-b9e9-2c94f1befdcc/3?al=1"
+      },
+      {
+       "num": "2.2.6",
+       "title": "A magyar városfejlődés korai szakasza",
+       "url": "/tanulas/55729d7d-b862-4b90-a4de-e5c6d09e6e8b/3?al=1"
+      }
+     ]
+    },
+    {
+     "code": "2.3",
+     "title": "Az egyházi hierarchia, az egyházi intézményrendszer, a szerzetesség, román, gótikus és reneszánsz építészet",
+     "lessons": [
+      {
+       "num": "2.3.1",
+       "title": "Az egyház politikai szerepe a nyugati kereszténységben",
+       "url": "/tanulas/3c299fd1-e6dc-4825-b9e9-2c94f1befdcc/2?al=0"
+      },
+      {
+       "num": "2.3.2",
+       "title": "Az egyház szerepe a középkori művelődésben és a mindennapokban",
+       "url": "/tanulas/3c299fd1-e6dc-4825-b9e9-2c94f1befdcc/2?al=1"
+      },
+      {
+       "num": "2.3.3",
+       "title": "A romanika és a gótika főbb stílusjegyei",
+       "url": "/tanulas/3c299fd1-e6dc-4825-b9e9-2c94f1befdcc/4?al=1"
+      },
+      {
+       "num": "2.3.4",
+       "title": "A lovagi kultúra és értékrend",
+       "url": "/tanulas/3c299fd1-e6dc-4825-b9e9-2c94f1befdcc/4?al=2"
+      },
+      {
+       "num": "2.3.5",
+       "title": "A humanizmus és a reneszánsz főbb jellemzői",
+       "url": "/tanulas/3c299fd1-e6dc-4825-b9e9-2c94f1befdcc/5?al=0"
+      },
+      {
+       "num": "2.3.6",
+       "title": "Jelentős Árpád- és Anjou-kori művészeti emlékek felismerése",
+       "url": "/tanulas/55729d7d-b862-4b90-a4de-e5c6d09e6e8b/5?al=0"
+      }
+     ]
+    },
+    {
+     "code": "2.4",
+     "title": "A honfoglalás okai és menete, a kalandozások/támadó hadjáratok",
+     "lessons": [
+      {
+       "num": "2.4.1",
+       "title": "A magyar nép vándorlása",
+       "url": "/tanulas/3c299fd1-e6dc-4825-b9e9-2c94f1befdcc/3?al=0"
+      },
+      {
+       "num": "2.4.2",
+       "title": "A honfoglalás",
+       "url": "/tanulas/3c299fd1-e6dc-4825-b9e9-2c94f1befdcc/3?al=1"
+      },
+      {
+       "num": "2.4.3",
+       "title": "A honfoglaló magyarság társadalma és életmódja",
+       "url": "/tanulas/55729d7d-b862-4b90-a4de-e5c6d09e6e8b/1?al=1"
+      }
+     ]
+    },
+    {
+     "code": "2.5",
+     "title": "Géza és I. (Szent) István államszervező tevékenysége, IV. Béla uralkodása: tatárjárás és újjáépítés, az Aranybulla legfontosabb elemei",
+     "lessons": [
+      {
+       "num": "2.5.1",
+       "title": "Géza fejedelemsége és Szent István államszervező tevékenysége",
+       "url": "/tanulas/3c299fd1-e6dc-4825-b9e9-2c94f1befdcc/4?al=0"
+      },
+      {
+       "num": "2.5.2",
+       "title": "Az Aranybulla",
+       "url": "/tanulas/3c299fd1-e6dc-4825-b9e9-2c94f1befdcc/4?al=1"
+      },
+      {
+       "num": "2.5.3",
+       "title": "A tatárjárás és az ország újjáépítése IV. Béla idején",
+       "url": "/tanulas/3c299fd1-e6dc-4825-b9e9-2c94f1befdcc/4?al=2"
+      }
+     ]
+    },
+    {
+     "code": "2.6",
+     "title": "A királyi hatalom újbóli megszilárdítása Anjou I. Károly idején, a visegrádi királytalálkozó, Luxemburgi Zsigmond, Hunyadi János és Hunyadi Mátyás törökellenes harcai, Hunyadi Mátyás központosított királyi hatalma",
+     "lessons": [
+      {
+       "num": "2.6.1",
+       "title": "Károly Róbert gazdasági reformjai",
+       "url": "/tanulas/3c299fd1-e6dc-4825-b9e9-2c94f1befdcc/5?al=0"
+      },
+      {
+       "num": "2.6.2",
+       "title": "Hunyadi János harcai a török ellen",
+       "url": "/tanulas/55729d7d-b862-4b90-a4de-e5c6d09e6e8b/4?al=0"
+      },
+      {
+       "num": "2.6.3",
+       "title": "Mátyás király uralkodói portréja, intézkedései",
+       "url": "/tanulas/55729d7d-b862-4b90-a4de-e5c6d09e6e8b/4?al=1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "koraujkor",
+   "num": 3,
+   "name": "A kora újkor",
+   "period": "1492 – 1789 körül",
+   "bounds": "A nagy földrajzi felfedezésektől a francia forradalomig tart: a világ kitágul, a reformáció megosztja Európát, az abszolutizmus megerősödik.",
+   "summary": "A felfedezések új földrészeket kapcsolnak be a kereskedelembe, a gyarmatok és a nemesfém átformálja Európa gazdaságát. Luther fellépése után a reformáció és az ellenreformáció vallási táborokra osztja a kontinenst. A királyok központosított, abszolutista államot építenek, miközben Angliában a parlament korlátozza az uralkodót. Magyarország három részre szakad: a királyi rész Habsburg uralom alá kerül, középen az oszmán hódoltság, keleten az erdélyi fejedelemség őrzi a magyar államiságot.",
+   "traits": {
+    "politika": "Abszolutizmus és központosított állam, Angliában alkotmányos monarchia alakul ki.",
+    "tarsadalom": "A rendi szerkezet megmarad, de a polgárság gazdaságilag erősödik, a jobbágyság Kelet-Európában súlyosabbá válik.",
+    "gazdasag": "Világkereskedelem és gyarmati rendszer, merkantilizmus, manufaktúrák, tőke felhalmozása.",
+    "kultura": "Reformáció és ellenreformáció, humanizmus és reneszánsz, a tudományos gondolkodás új alapokra helyeződik."
+   },
+   "concepts": [
+    "reformáció",
+    "ellenreformáció",
+    "abszolutizmus",
+    "merkantilizmus",
+    "gyarmatosítás",
+    "hódoltság",
+    "rendiség",
+    "felvilágosodás"
+   ],
+   "dates": [
+    [
+     "1492",
+     "Kolumbusz eléri Amerikát"
+    ],
+    [
+     "1517",
+     "Luther 95 tétele"
+    ],
+    [
+     "1526",
+     "mohácsi csata"
+    ],
+    [
+     "1541",
+     "Buda eleste, a hódoltság kezdete"
+    ],
+    [
+     "1686",
+     "Buda visszafoglalása"
+    ],
+    [
+     "1703–1711",
+     "Rákóczi-szabadságharc"
+    ],
+    [
+     "1789",
+     "a francia forradalom kitörése"
+    ]
+   ],
+   "compare": {
+    "allam": "Központosított abszolutista monarchiák, Angliában a parlamenttel megosztott hatalom, alkotmányos monarchia.",
+    "tarsadalom": "Rendi társadalom erősödő polgársággal, a jobbágyterhek Kelet-Európában növekednek.",
+    "gazdasag": "Gyarmati világkereskedelem, merkantilizmus és manufaktúrák, a tőke a kereskedelemben halmozódik fel.",
+    "vallas": "A reformáció megosztja a kereszténységet, a vallásháborúk után a felvilágosodás bírálja az egyházi tekintélyt.",
+    "technika": "Lőfegyverek, tüzérség és vitorlás hadihajók, könyvnyomtatás terjeszti az eszméket.",
+    "magyarorszag": "Három részre szakadt ország: Habsburg királyi rész, oszmán hódoltság és Erdély, a felszabadító háborúk után Habsburg uralom."
+   },
+   "topics": [
+    {
+     "code": "3.1",
+     "title": "A portugál és spanyol felfedezések, a korai kapitalizmus",
+     "lessons": [
+      {
+       "num": "3.1.1",
+       "title": "A nagy földrajzi felfedezések legfontosabb állomásai",
+       "url": "/tanulas/55729d7d-b862-4b90-a4de-e5c6d09e6e8b/0?al=0"
+      },
+      {
+       "num": "3.1.2",
+       "title": "Az Európán kívüli civilizációk hatása Európára és a gyarmatosítás",
+       "url": "/tanulas/5358891e-8279-4de8-805d-71e058f2e5e8/0?al=1"
+      }
+     ]
+    },
+    {
+     "code": "3.2",
+     "title": "A reformáció, a protestáns egyházak megszerveződése és elterjedése, az ellenreformáció, a katolikus megújulás és a barokk",
+     "lessons": [
+      {
+       "num": "3.2.1",
+       "title": "A reformáció főbb irányzatai",
+       "url": "/tanulas/55729d7d-b862-4b90-a4de-e5c6d09e6e8b/1?al=0"
+      },
+      {
+       "num": "3.2.2",
+       "title": "A katolikus megújulás, az ellenreformáció kibontakozása",
+       "url": "/tanulas/55729d7d-b862-4b90-a4de-e5c6d09e6e8b/1?al=1"
+      },
+      {
+       "num": "3.2.3",
+       "title": "A barokk stílus jellemzői",
+       "url": "/tanulas/55729d7d-b862-4b90-a4de-e5c6d09e6e8b/1?al=2"
+      },
+      {
+       "num": "3.2.4",
+       "title": "A hazai reformáció és a barokk kulturális hatásai",
+       "url": "/tanulas/4739994b-8853-4262-aef2-09eedea6df58/4?al=0"
+      }
+     ]
+    },
+    {
+     "code": "3.3",
+     "title": "A mohácsi csata és közvetlen előzményei, a kettős királyválasztás, az ország három részre szakadása, a várháborúk (1541–1568)",
+     "lessons": [
+      {
+       "num": "3.3.1",
+       "title": "Az Oszmán Birodalom katonai rendszerének jellemző vonásai",
+       "url": "/tanulas/55729d7d-b862-4b90-a4de-e5c6d09e6e8b/2?al=0"
+      },
+      {
+       "num": "3.3.2",
+       "title": "Az oszmán hódítás irányai, legfontosabb állomásai a XIV-XVI. században",
+       "url": "/tanulas/55729d7d-b862-4b90-a4de-e5c6d09e6e8b/2?al=1"
+      },
+      {
+       "num": "3.3.3",
+       "title": "A mohácsi vész és az ország részekre szakadása",
+       "url": "/tanulas/4739994b-8853-4262-aef2-09eedea6df58/0?al=0"
+      },
+      {
+       "num": "3.3.4",
+       "title": "Végvári küzdelmek",
+       "url": "/tanulas/c75e1c99-7a0d-47fb-b712-cd84c50014c2/4?al=1"
+      }
+     ]
+    },
+    {
+     "code": "3.4",
+     "title": "Erdély sajátos etnikai és vallási helyzete",
+     "lessons": [
+      {
+       "num": "3.4.1",
+       "title": "Erdély sajátos etnikai és vallási helyzete",
+       "url": "/tanulas/55729d7d-b862-4b90-a4de-e5c6d09e6e8b/3?al=0"
+      }
+     ]
+    },
+    {
+     "code": "3.5",
+     "title": "A Rákóczi-szabadságharc okai, céljai, fordulópontjai és a szatmári béke, Magyarország újranépesülése és újranépesítése",
+     "lessons": [
+      {
+       "num": "3.5.1",
+       "title": "A Rákóczi-szabadságharc fordulópontjai és a szatmári béke",
+       "url": "/tanulas/55729d7d-b862-4b90-a4de-e5c6d09e6e8b/4?al=0"
+      },
+      {
+       "num": "3.5.2",
+       "title": "Demográfiai változások, a nemzetiségi arányok alakulása",
+       "url": "/tanulas/55729d7d-b862-4b90-a4de-e5c6d09e6e8b/4?al=1"
+      }
+     ]
+    },
+    {
+     "code": "3.6",
+     "title": "A brit alkotmányos monarchia és az amerikai köztársaság működése, a felvilágosodás államelméletei, az Emberi és polgári jogok nyilatkozata, Mária Terézia és II. József reformjai",
+     "lessons": [
+      {
+       "num": "3.6.1",
+       "title": "A francia abszolutizmus XIV. Lajos korában",
+       "url": "/tanulas/55729d7d-b862-4b90-a4de-e5c6d09e6e8b/5?al=0"
+      },
+      {
+       "num": "3.6.2",
+       "title": "Az angol alkotmányos monarchia működése",
+       "url": "/tanulas/5358891e-8279-4de8-805d-71e058f2e5e8/2?al=1"
+      },
+      {
+       "num": "3.6.3",
+       "title": "A felvilágosodás jelentősebb gondolatai és főbb képviselői",
+       "url": "/tanulas/5358891e-8279-4de8-805d-71e058f2e5e8/3?al=0"
+      },
+      {
+       "num": "3.6.4",
+       "title": "Mária Terézia és II. József reformjai",
+       "url": "/tanulas/4739994b-8853-4262-aef2-09eedea6df58/3?al=1"
+      },
+      {
+       "num": "3.6.5",
+       "title": "Az Emberi és Polgári Jogok Nyilatkozatának alapkérdései",
+       "url": "/tanulas/df58b809-b365-4a86-96f1-a0133156b17d/0?al=0"
+      },
+      {
+       "num": "3.6.6",
+       "title": "Az alkotmányos monarchia válsága és bukása",
+       "url": "/tanulas/df58b809-b365-4a86-96f1-a0133156b17d/0?al=1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ujkor",
+   "num": 4,
+   "name": "Az újkor",
+   "period": "1789 – 1914",
+   "bounds": "A francia forradalomtól az első világháború kitöréséig tart: forradalmak, ipari átalakulás és nemzetállamok kora.",
+   "summary": "A francia forradalom eszméi – szabadság, egyenlőség, nemzet – átformálják Európát. Az ipari forradalom gépekkel, gyárakkal és vasúttal alakítja át a gazdaságot és a társadalmat: megjelenik a munkásság és a szocialista mozgalom. A 19. században nemzetállamok születnek, Olaszország és Németország egységesül, a nagyhatalmak gyarmatbirodalmakat építenek. Magyarországon reformkor, szabadságharc és kiegyezés után a dualizmus kora hoz gyors gazdasági fejlődést.",
+   "traits": {
+    "politika": "Alkotmányos monarchiák és köztársaságok, a választójog fokozatosan szélesedik, pártok szerveződnek.",
+    "tarsadalom": "Polgári társadalom: a rendi kiváltságok megszűnnek, a vagyon és a képzettség számít, megjelenik az ipari munkásság.",
+    "gazdasag": "Ipari forradalom: gyáripar, vasút, világpiac és tőkés vállalkozások, a gyarmatok nyersanyagot és piacot adnak.",
+    "kultura": "Nacionalizmus és liberalizmus, majd szocializmus, a tudomány és a sajtó tömegessé válik."
+   },
+   "concepts": [
+    "liberalizmus",
+    "nacionalizmus",
+    "ipari forradalom",
+    "szocializmus",
+    "kiegyezés",
+    "dualismus",
+    "imperializmus",
+    "választójog"
+   ],
+   "dates": [
+    [
+     "1789",
+     "a francia forradalom"
+    ],
+    [
+     "1848–1849",
+     "forradalmak és szabadságharc Magyarországon"
+    ],
+    [
+     "1861",
+     "Olaszország egységesülése"
+    ],
+    [
+     "1867",
+     "kiegyezés, az Osztrák–Magyar Monarchia létrejötte"
+    ],
+    [
+     "1871",
+     "a Német Birodalom kikiáltása"
+    ],
+    [
+     "1914",
+     "az első világháború kitörése"
+    ]
+   ],
+   "compare": {
+    "allam": "Alkotmányos államok választott parlamenttel, a hatalmat pártok versenye és a közvélemény is befolyásolja.",
+    "tarsadalom": "Polgári társadalom jogegyenlőséggel, a munkásság szerveződik, a szocialista mozgalom erősödik.",
+    "gazdasag": "Gépi nagyipar és világpiac, a tőke és a gyarmati verseny meghatározza a nagyhatalmi politikát.",
+    "vallas": "A vallás szerepe csökken a közéletben, a nacionalizmus és a tudomány ad új közösségi eszméket.",
+    "technika": "Gőzgép, vasút, távíró és ismétlőfegyverek, a hadviselés ipari méretűvé válik.",
+    "magyarorszag": "Reformkor és szabadságharc, majd a kiegyezés után a Monarchia társországa: gyors iparosodás és városiasodás."
+   },
+   "topics": [
+    {
+     "code": "4.1",
+     "title": "Új eszmék: liberalizmus, nacionalizmus, konzervativizmus",
+     "lessons": [
+      {
+       "num": "4.1.1",
+       "title": "A napóleoni háborúk és a Szent Szövetség Európája",
+       "url": "/tanulas/5358891e-8279-4de8-805d-71e058f2e5e8/0?al=0"
+      },
+      {
+       "num": "4.1.2",
+       "title": "A korszak főbb eszmeáramlatainak jellemzői",
+       "url": "/tanulas/5358891e-8279-4de8-805d-71e058f2e5e8/0?al=1"
+      },
+      {
+       "num": "4.1.3",
+       "title": "A legfontosabb állam- és alkotmányjogi fogalmak",
+       "url": "/tanulas/df58b809-b365-4a86-96f1-a0133156b17d/2?al=1"
+      }
+     ]
+    },
+    {
+     "code": "4.2",
+     "title": "Az ipari forradalom első hulláma: textilipar, közlekedés, gyáripar",
+     "lessons": [
+      {
+       "num": "4.2.1",
+       "title": "Az ipari forradalom legjelentősebb területei (könnyűipar, nehézipar, közlekedés) és néhány találmánya",
+       "url": "/tanulas/5358891e-8279-4de8-805d-71e058f2e5e8/1?al=0"
+      },
+      {
+       "num": "4.2.2",
+       "title": "Az ipari fordalom teremtette ellentmondások",
+       "url": "/tanulas/5358891e-8279-4de8-805d-71e058f2e5e8/1?al=1"
+      }
+     ]
+    },
+    {
+     "code": "4.3",
+     "title": "A reformkor fő kérdései, Széchenyi és Kossuth programja és vitája",
+     "lessons": [
+      {
+       "num": "4.3.1",
+       "title": "A reformkor fő kérdései",
+       "url": "/tanulas/5358891e-8279-4de8-805d-71e058f2e5e8/2?al=0"
+      },
+      {
+       "num": "4.3.2",
+       "title": "Széchenyi és Kossuth reformprogramja",
+       "url": "/tanulas/5358891e-8279-4de8-805d-71e058f2e5e8/2?al=1"
+      },
+      {
+       "num": "4.3.3",
+       "title": "A korszak kulturális életének főbb jellemzői",
+       "url": "/tanulas/9928bd40-696b-442d-b06a-37073e9448c6/1?al=0"
+      }
+     ]
+    },
+    {
+     "code": "4.4",
+     "title": "A pesti forradalom és az áprilisi törvények, a szabadságharc főbb eseményei, a Függetlenségi nyilatkozat, a szabadságharc leverése",
+     "lessons": [
+      {
+       "num": "4.4.1",
+       "title": "A pesti forradalom eseményei",
+       "url": "/tanulas/5358891e-8279-4de8-805d-71e058f2e5e8/3?al=0"
+      },
+      {
+       "num": "4.4.2",
+       "title": "Az áprilisi törvények",
+       "url": "/tanulas/9928bd40-696b-442d-b06a-37073e9448c6/2?al=1"
+      },
+      {
+       "num": "4.4.3",
+       "title": "A főbb hadjáratok, a katonai erőviszonyok alakulása, a vereség okai",
+       "url": "/tanulas/9928bd40-696b-442d-b06a-37073e9448c6/3?al=0"
+      },
+      {
+       "num": "4.4.4",
+       "title": "A Függetlenségi Nyilatkozat",
+       "url": "/tanulas/9928bd40-696b-442d-b06a-37073e9448c6/3?al=1"
+      }
+     ]
+    },
+    {
+     "code": "4.5",
+     "title": "Az ipari forradalom második hulláma a világban és Magyarországon, gazdasági kiegyezés és állami gazdaságpolitika a dualista Magyarországon",
+     "lessons": [
+      {
+       "num": "4.5.1",
+       "title": "A második ipari forradalom alapvető vonásai",
+       "url": "/tanulas/df58b809-b365-4a86-96f1-a0133156b17d/5?al=0"
+      },
+      {
+       "num": "4.5.2",
+       "title": "A technikai fejlődés hatása a környezetre és az életmódra",
+       "url": "/tanulas/df58b809-b365-4a86-96f1-a0133156b17d/5?al=1"
+      },
+      {
+       "num": "4.5.3",
+       "title": "Kibontakozó ipar, fejlődő mezőgazdaság, közlekedés. A magyar tudomány és művészet néhány kiemelkedő személyisége",
+       "url": "/tanulas/9928bd40-696b-442d-b06a-37073e9448c6/5?al=0"
+      },
+      {
+       "num": "4.5.4",
+       "title": "Budapest világvárossá fejlődése",
+       "url": "/tanulas/9928bd40-696b-442d-b06a-37073e9448c6/5?al=1"
+      }
+     ]
+    },
+    {
+     "code": "4.6",
+     "title": "A szocializmus eszméje (marxizmus) és a munkásmozgalom",
+     "lessons": [
+      {
+       "num": "4.6.1",
+       "title": "A szocializmus eszméje (marxizmus) és a munkásmozgalom"
+      }
+     ]
+    },
+    {
+     "code": "4.7",
+     "title": "A polgári nemzetállam jellemzői, alkotmányosság és jogegyenlőség Németország, az Amerikai Egyesült Államok és Magyarország példáján",
+     "lessons": [
+      {
+       "num": "4.7.1",
+       "title": "Az USA kialakulása és nagyhatalommá válása",
+       "url": "/tanulas/df58b809-b365-4a86-96f1-a0133156b17d/4?al=0"
+      },
+      {
+       "num": "4.7.2",
+       "title": "Németország nagyhatalommá válása",
+       "url": "/tanulas/df58b809-b365-4a86-96f1-a0133156b17d/4?al=1"
+      },
+      {
+       "num": "4.7.3",
+       "title": "A balkáni konfliktusok okai",
+       "url": "/tanulas/df58b809-b365-4a86-96f1-a0133156b17d/4?al=2"
+      }
+     ]
+    },
+    {
+     "code": "4.8",
+     "title": "A kiegyezés okai, a közös ügyek, a magyar államszervezet",
+     "lessons": [
+      {
+       "num": "4.8.1",
+       "title": "A kiegyezés megszületésének okai",
+       "url": "/tanulas/9928bd40-696b-442d-b06a-37073e9448c6/4?al=0"
+      },
+      {
+       "num": "4.8.2",
+       "title": "A kiegyezés tartalma és értékelése",
+       "url": "/tanulas/9928bd40-696b-442d-b06a-37073e9448c6/4?al=1"
+      },
+      {
+       "num": "4.8.3",
+       "title": "Az átalakuló társadalom sajátosságai. Az életmód változásai a századfordulón",
+       "url": "/tanulas/9928bd40-696b-442d-b06a-37073e9448c6/5?al=2"
+      }
+     ]
+    },
+    {
+     "code": "4.9",
+     "title": "Etnikai viszonyok, zsidó emancipáció, cigányok/romák Magyarországon a dualizmus korában",
+     "lessons": [
+      {
+       "num": "4.9.1",
+       "title": "Nemzetiségek a dualizmus korában",
+       "url": "/tanulas/9928bd40-696b-442d-b06a-37073e9448c6/5?al=3"
+      },
+      {
+       "num": "4.9.2",
+       "title": "A cigányság helye a magyar társadalomban",
+       "url": "/tanulas/9928bd40-696b-442d-b06a-37073e9448c6/5?al=4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vilaghaboruk",
+   "num": 5,
+   "name": "A világháborúk kora",
+   "period": "1914 – 1945",
+   "bounds": "Az első világháború kitörésétől a második világháború végéig tart: totális háborúk, diktatúrák és népirtás kora.",
+   "summary": "Az első világháború széttöri a régi birodalmakat, a párizsi békék új térképet rajzolnak Európában. A gazdasági világválság és a revíziós indulatok diktatúrákat segítenek hatalomra: Németországban a náci, Olaszországban a fasiszta, a Szovjetunióban a kommunista rendszer épül ki. A második világháború minden korábbinál pusztítóbb: a holokausztban hatmillió zsidót gyilkolnak meg. Magyarország Trianonban elveszíti területének kétharmadát, a revíziós politika a tengelyhatalmak oldalára sodorja, 1944–45-ben hadszíntérré válik.",
+   "traits": {
+    "politika": "Demokráciák és diktatúrák szembenállása, a totális állam a társadalom minden területét ellenőrzi.",
+    "tarsadalom": "Tömegtársadalom: a háború és a válság milliókat mozgósít, a propaganda és a terror eszközzé válik.",
+    "gazdasag": "Hadigazdálkodás és állami beavatkozás, a világválság után az állam szabályozza a gazdaságot.",
+    "kultura": "Ideológiák versenye: fasizmus, kommunizmus és demokrácia, a média tömegbefolyásolásra szolgál."
+   },
+   "concepts": [
+    "totális háború",
+    "diktatúra",
+    "fascizmus",
+    "kommunizmus",
+    "holokauszt",
+    "trianoni béke",
+    "revízió",
+    "világválság"
+   ],
+   "dates": [
+    [
+     "1914–1918",
+     "első világháború"
+    ],
+    [
+     "1920",
+     "trianoni békediktátum"
+    ],
+    [
+     "1929",
+     "a gazdasági világválság kezdete"
+    ],
+    [
+     "1933",
+     "Hitler hatalomra jutása"
+    ],
+    [
+     "1939–1945",
+     "második világháború"
+    ],
+    [
+     "1944",
+     "Magyarország német megszállása, a holokauszt magyarországi szakasza"
+    ],
+    [
+     "1945",
+     "a második világháború vége, az ENSZ megalakulása"
+    ]
+   ],
+   "compare": {
+    "allam": "Demokráciák mellett totális diktatúrák: a pártállam a társadalom egészét a hatalom szolgálatába állítja.",
+    "tarsadalom": "Tömegtársadalom mozgósított milliókkal, a kisebbségek üldözése és a népirtás a korszak bűne.",
+    "gazdasag": "Hadigazdálkodás és erős állami beavatkozás, a válság után minden rendszer állami szabályozással él.",
+    "vallas": "Az ideológiák lépnek a vallás helyére a közéletben, az egyházakat a diktatúrák elnyomják vagy felhasználják.",
+    "technika": "Tankok, repülőgépek, radar és végül atomfegyver, a háború a hátországot is pusztítja.",
+    "magyarorszag": "Trianon után területi revízióra törekszik, a tengely oldalán lép háborúba, 1944–45-ben hadszíntér és megszállt ország."
+   },
+   "topics": [
+    {
+     "code": "5.1",
+     "title": "Az első világháború jellemzői, hadviselő felek – Magyarország részvétele a háborúban",
+     "lessons": [
+      {
+       "num": "5.1.1",
+       "title": "Szövetségi rendszerek, frontok, az új típusú hadviselés jellemzői",
+       "url": "/tanulas/4739994b-8853-4262-aef2-09eedea6df58/0?al=0"
+      }
+     ]
+    },
+    {
+     "code": "5.2",
+     "title": "A forradalmi átalakulás kísérlete, tanácsköztársaság, ellenforradalom Magyarországon 1918–1920-ban",
+     "lessons": [
+      {
+       "num": "5.2.1",
+       "title": "Az Osztrák-Magyar Monarchia felbomlása",
+       "url": "/tanulas/4739994b-8853-4262-aef2-09eedea6df58/1?al=0"
+      }
+     ]
+    },
+    {
+     "code": "5.3",
+     "title": "A trianoni békediktátum születése, tartalma és következményei",
+     "lessons": [
+      {
+       "num": "5.3.1",
+       "title": "A Párizs környéki békék területi, etnikai és gazdasági vonatkozásai",
+       "url": "/tanulas/bc2c4659-bc56-4160-8380-9e0a11d9f3ab/0?al=1"
+      },
+      {
+       "num": "5.3.2",
+       "title": "Trianon gazdasági, társadalmi és etnikai következményei",
+       "url": "/tanulas/216b6b1a-bb9e-430f-9914-6d99ffb748b2/0?al=1"
+      }
+     ]
+    },
+    {
+     "code": "5.4",
+     "title": "A nemzetiszocialista Németország, a kommunista Szovjetunió",
+     "lessons": [
+      {
+       "num": "5.4.1",
+       "title": "Tekintélyuralmi rendszerek Közép-Európában és az olasz fasizmus",
+       "url": "/tanulas/4739994b-8853-4262-aef2-09eedea6df58/3?al=0"
+      },
+      {
+       "num": "5.4.2",
+       "title": "A világválság jelenségei, gazdasági és társadalmi következményei",
+       "url": "/tanulas/4739994b-8853-4262-aef2-09eedea6df58/3?al=1"
+      },
+      {
+       "num": "5.4.3",
+       "title": "A náci Németország legfőbb jellemzői",
+       "url": "/tanulas/bc2c4659-bc56-4160-8380-9e0a11d9f3ab/4?al=0"
+      },
+      {
+       "num": "5.4.4",
+       "title": "A náci ideológia és propaganda",
+       "url": "/tanulas/bc2c4659-bc56-4160-8380-9e0a11d9f3ab/4?al=1"
+      },
+      {
+       "num": "5.4.5",
+       "title": "A bolsevik hatalomátvétel körülményei",
+       "url": "/tanulas/bc2c4659-bc56-4160-8380-9e0a11d9f3ab/5?al=0"
+      },
+      {
+       "num": "5.4.6",
+       "title": "A sztálini diktatúra legfőbb jellemzői",
+       "url": "/tanulas/bc2c4659-bc56-4160-8380-9e0a11d9f3ab/5?al=1"
+      }
+     ]
+    },
+    {
+     "code": "5.5",
+     "title": "Politikai és gazdasági konszolidáció Magyarországon az 1920-as években",
+     "lessons": [
+      {
+       "num": "5.5.1",
+       "title": "Az ellenforradalmi rendszer konszolidációjának legfontosabb lépései",
+       "url": "/tanulas/4739994b-8853-4262-aef2-09eedea6df58/4?al=0"
+      },
+      {
+       "num": "5.5.2",
+       "title": "A magyar külpolitika céljai és kapcsolatai a két világháború között",
+       "url": "/tanulas/216b6b1a-bb9e-430f-9914-6d99ffb748b2/3?al=0"
+      }
+     ]
+    },
+    {
+     "code": "5.6",
+     "title": "Oktatás és kultúrpolitika Magyarországon",
+     "lessons": [
+      {
+       "num": "5.6.1",
+       "title": "A modern életforma jellegzetességei",
+       "url": "/tanulas/bc2c4659-bc56-4160-8380-9e0a11d9f3ab/1?al=0"
+      },
+      {
+       "num": "5.6.2",
+       "title": "A nők szerepének változása",
+       "url": "/tanulas/bc2c4659-bc56-4160-8380-9e0a11d9f3ab/1?al=1"
+      },
+      {
+       "num": "5.6.3",
+       "title": "Társadalmi rétegződés és életmód a húszas-harmincas években",
+       "url": "/tanulas/216b6b1a-bb9e-430f-9914-6d99ffb748b2/2?al=0"
+      }
+     ]
+    },
+    {
+     "code": "5.7",
+     "title": "A második világháború kitörése, hadviselő felek, a világháború jellemzői",
+     "lessons": [
+      {
+       "num": "5.7.1",
+       "title": "A világháború előzményei, katonai és politikai fordulópontjai",
+       "url": "/tanulas/bc2c4659-bc56-4160-8380-9e0a11d9f3ab/6?al=0"
+      }
+     ]
+    },
+    {
+     "code": "5.8",
+     "title": "A területi revízió lépései, az ország hadba sodródásának folyamata",
+     "lessons": [
+      {
+       "num": "5.8.1",
+       "title": "Magyarország háborúba lépése és részvétele a Szovjetunió elleni harcokban",
+       "url": "/tanulas/216b6b1a-bb9e-430f-9914-6d99ffb748b2/4?al=0"
+      }
+     ]
+    },
+    {
+     "code": "5.9",
+     "title": "A zsidóság jogfosztásának folyamata és a holokauszt Európában és Magyarországon",
+     "lessons": [
+      {
+       "num": "5.9.1",
+       "title": "A holocaust",
+       "url": "/tanulas/bc2c4659-bc56-4160-8380-9e0a11d9f3ab/6?al=1"
+      },
+      {
+       "num": "5.9.2",
+       "title": "A holocaust Magyarországon",
+       "url": "/tanulas/216b6b1a-bb9e-430f-9914-6d99ffb748b2/5?al=1"
+      }
+     ]
+    },
+    {
+     "code": "5.10",
+     "title": "Német megszállás, nyilas diktatúra – a hadszíntérré vált ország, deportálások a Szovjetunióba",
+     "lessons": [
+      {
+       "num": "5.10.1",
+       "title": "Magyarország német megszállása és a nyilas hatalomátvétel",
+       "url": "/tanulas/216b6b1a-bb9e-430f-9914-6d99ffb748b2/5?al=0"
+      },
+      {
+       "num": "5.10.2",
+       "title": "A szovjet felszabadítás és megszállás",
+       "url": "/tanulas/a0b3d019-d854-4e0f-a4fd-bcafcae7d35c/0?al=0"
+      },
+      {
+       "num": "5.10.3",
+       "title": "Az ország háborús emberáldozata és anyagi vesztesége",
+       "url": "/tanulas/a0b3d019-d854-4e0f-a4fd-bcafcae7d35c/0?al=1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hideghaboru",
+   "num": 6,
+   "name": "A hidegháború kora",
+   "period": "1945 – 1991",
+   "bounds": "A második világháború végétől a Szovjetunió felbomlásáig tart: a két szuperhatalom szembenállása formálja a világot.",
+   "summary": "1945 után Európa kettészakad: nyugaton az Egyesült Államok vezette szövetség és piacgazdaság, keleten a Szovjetunió befolyása és tervgazdaság épül ki. A két tábor nem vív nyílt háborút egymással, de fegyverkezési versenyben, válságokban és helyi háborúkban méri össze erejét, az atomfegyver a kölcsönös elrettentés alapja. A gyarmatbirodalmak felbomlanak, új államok születnek. Magyarország szovjet befolyás alá kerül: 1956 forradalmát leverik, a Kádár-rendszer évtizedei után 1989-ben rendszerváltás történik.",
+   "traits": {
+    "politika": "Kétpólusú világ: NATO és Varsói Szerződés, keleten egypártrendszerek, nyugaton parlamentáris demokráciák.",
+    "tarsadalom": "Nyugaton jóléti állam és fogyasztói társadalom, keleten állami ellátás politikai elnyomással.",
+    "gazdasag": "Piacgazdaság és tervgazdaság versenye, a technológiai fejlődés a fegyverkezést is szolgálja.",
+    "kultura": "Ideológiai szembenállás és kulturális verseny, a média és az űrkutatás a presztízs eszköze."
+   },
+   "concepts": [
+    "hidegháború",
+    "vasfüggöny",
+    "NATO",
+    "Varsói Szerződés",
+    "tervgazdaság",
+    "dekolonizáció",
+    "1956-os forradalom",
+    "rendszerváltás"
+   ],
+   "dates": [
+    [
+     "1945",
+     "az ENSZ megalakulása"
+    ],
+    [
+     "1949",
+     "a NATO létrejötte"
+    ],
+    [
+     "1955",
+     "a Varsói Szerződés megkötése"
+    ],
+    [
+     "1956",
+     "forradalom és szabadságharc Magyarországon"
+    ],
+    [
+     "1962",
+     "kubai rakétaválság"
+    ],
+    [
+     "1989",
+     "rendszerváltások Kelet-Európában"
+    ],
+    [
+     "1991",
+     "a Szovjetunió felbomlása"
+    ]
+   ],
+   "compare": {
+    "allam": "Két szövetségi rendszer: nyugaton demokráciák, keleten egypárti diktatúrák szovjet vezetéssel.",
+    "tarsadalom": "Nyugaton jóléti, fogyasztói társadalom, keleten állami gondoskodás szabadságjogok nélkül.",
+    "gazdasag": "Piacgazdaság és központi tervgazdaság versenye, a keleti tábor lemarad a technológiai versenyben.",
+    "vallas": "Keleten az állam ateista propagandát folytat és korlátozza az egyházakat, nyugaton vallásszabadság érvényesül.",
+    "technika": "Atomfegyverek, rakéták és űrkutatás, a hadviselés a kölcsönös elrettentésre épül.",
+    "magyarorszag": "Szovjet befolyás alatt: 1956 forradalma után Kádár-rendszer, 1989-ben békés rendszerváltás."
+   },
+   "topics": [
+    {
+     "code": "6.1",
+     "title": "A szovjet-amerikai szembenállás, a két Németország létrejötte, a két világrend jellemzői",
+     "lessons": [
+      {
+       "num": "6.1.1",
+       "title": "Az ENSZ létrejötte és működése",
+       "url": "/tanulas/df58b809-b365-4a86-96f1-a0133156b17d/0?al=0"
+      },
+      {
+       "num": "6.1.2",
+       "title": "Nemzetközi konfliktusok a hidegháború idején",
+       "url": "/tanulas/df58b809-b365-4a86-96f1-a0133156b17d/0?al=1"
+      },
+      {
+       "num": "6.1.3",
+       "title": "A szovjet blokk kialakulása és jellemzői",
+       "url": "/tanulas/bc2c4659-bc56-4160-8380-9e0a11d9f3ab/8?al=0"
+      }
+     ]
+    },
+    {
+     "code": "6.2",
+     "title": "Németország újraegyesítése, a Szovjetunió felbomlása, a kommunista diktatúrák bukása Közép-Európában",
+     "lessons": [
+      {
+       "num": "6.2.1",
+       "title": "Rendszerváltás Közép-Kelet-Európában",
+       "url": "/tanulas/bc2c4659-bc56-4160-8380-9e0a11d9f3ab/8?al=1"
+      }
+     ]
+    },
+    {
+     "code": "6.3",
+     "title": "A Rákosi-diktatúra: a pártállam, a terror, egyházüldözés, koncepciós perek, államosítás és kollektivizálás, erőltetett iparosítás, propaganda és mindennapok",
+     "lessons": [
+      {
+       "num": "6.3.1",
+       "title": "Az 50-es évek jellemzői, a rendszer működése a Rákosi-korszakban. Életmód és mindennapok",
+       "url": "/tanulas/df58b809-b365-4a86-96f1-a0133156b17d/2?al=0"
+      }
+     ]
+    },
+    {
+     "code": "6.4",
+     "title": "Az 1956-os forradalom okai és céljai, a kormánypolitika változásai, a szabadságharc és leverése, a megtorlás",
+     "lessons": [
+      {
+       "num": "6.4.1",
+       "title": "Az 1956-os forradalom kitörésének okai és főbb eseményei",
+       "url": "/tanulas/df58b809-b365-4a86-96f1-a0133156b17d/3?al=0"
+      },
+      {
+       "num": "6.4.2",
+       "title": "A megtorlás megnyilvánulási formái és áldozatai",
+       "url": "/tanulas/df58b809-b365-4a86-96f1-a0133156b17d/3?al=1"
+      }
+     ]
+    },
+    {
+     "code": "6.5",
+     "title": "A kádári diktatúra: a pártállam, a téeszesítés, a tervgazdaság, a kultúrpolitika, az elnyomás változó formái – a kádári alku",
+     "lessons": [
+      {
+       "num": "6.5.1",
+       "title": "A rendszer jellemzői a Kádár-korszakban. Életmód és mindennapok",
+       "url": "/tanulas/df58b809-b365-4a86-96f1-a0133156b17d/4?al=0"
+      }
+     ]
+    },
+    {
+     "code": "6.6",
+     "title": "A rendszerváltoztatás (1989–1991), a piacgazdaságra való áttérés, gazdasági szerkezetváltás, privatizáció",
+     "lessons": [
+      {
+       "num": "6.6.1",
+       "title": "A rendszerváltás tartalma és következményei",
+       "url": "/tanulas/df58b809-b365-4a86-96f1-a0133156b17d/5?al=0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jelenkor",
+   "num": 7,
+   "name": "A jelenkor",
+   "period": "1991 – napjaink",
+   "bounds": "A Szovjetunió felbomlásától napjainkig tart: globalizáció, európai integráció és az információs társadalom kora.",
+   "summary": "A hidegháború vége után az Egyesült Államok marad az egyetlen szuperhatalom, de a világ többközpontúvá válik: Kína felemelkedése, az Európai Unió bővülése és a globális problémák – klímaváltozás, migráció, járványok – új kihívásokat hoznak. Az internet és a digitális technika átalakítja a gazdaságot, a médiát és a mindennapokat. Magyarország 2004-ben az Európai Unió tagja lesz, a határon túli magyar közösségek ügye és a nemzetpolitika a közélet állandó témája.",
+   "traits": {
+    "politika": "Demokráciák és autoriter rendszerek egymás mellett, nemzetközi szervezetek és szövetségek szerepe nő.",
+    "tarsadalom": "Információs társadalom: a tudás és a kapcsolatok értéke nő, a társadalmak öregszenek.",
+    "gazdasag": "Globalizált piac, szolgáltató és digitális gazdaság, a tőke és a termelés országhatárokon át szerveződik.",
+    "kultura": "Tömegmédia és közösségi felületek, a kulturális sokszínűség és a nemzeti identitás egyszerre erősödik."
+   },
+   "concepts": [
+    "globalizáció",
+    "Európai Unió",
+    "információs társadalom",
+    "nemzetpolitika",
+    "határon túli magyarság",
+    "klímaváltozás",
+    "migráció"
+   ],
+   "dates": [
+    [
+     "1991",
+     "a Szovjetunió felbomlása"
+    ],
+    [
+     "1999",
+     "Magyarország NATO-csatlakozása"
+    ],
+    [
+     "2001",
+     "terrortámadások az Egyesült Államokban"
+    ],
+    [
+     "2004",
+     "Magyarország EU-csatlakozása"
+    ],
+    [
+     "2008",
+     "globális pénzügyi válság"
+    ],
+    [
+     "2022",
+     "Oroszország háborúja Ukrajna ellen"
+    ]
+   ],
+   "compare": {
+    "allam": "Demokráciák, autoriter rendszerek és nemzetközi szervezetek együttese, az EU szupranacionális integrációt épít.",
+    "tarsadalom": "Információs társadalom digitális kapcsolattartással, az öregedés és a migráció új feszültségeket hoz.",
+    "gazdasag": "Globalizált, digitális gazdaság, a szolgáltatások és a technológiai cégek súlya meghatározó.",
+    "vallas": "Vallásszabadság és sokszínűség, a közéletben az identitáskérdések erősödnek, a szélsőségesség kihívás marad.",
+    "technika": "Internet, okostelefon, mesterséges intelligencia, a hadviselésben drónok és kibertámadások jelennek meg.",
+    "magyarorszag": "NATO- és EU-tagállam, a határon túli magyar közösségek támogatása és a nemzetpolitika kiemelt ügy."
+   },
+   "topics": [
+    {
+     "code": "7.1",
+     "title": "Az Európai Unió főbb szervei és működésük, demográfiai változások, a népmozgások irányai a világban és Magyarországon 1945-től napjainkig",
+     "lessons": [
+      {
+       "num": "7.1.1",
+       "title": "A közép-európai régió sajátos problémái",
+       "url": "/tanulas/9928bd40-696b-442d-b06a-37073e9448c6/0?al=0"
+      },
+      {
+       "num": "7.1.2",
+       "title": "Az Európai Unió legfontosabb intézményei",
+       "url": "/tanulas/9928bd40-696b-442d-b06a-37073e9448c6/0?al=1"
+      },
+      {
+       "num": "7.1.3",
+       "title": "A fejlődő országok főbb problémái",
+       "url": "/tanulas/74affe1a-b83b-4ef7-b3d2-ac156923284a/2?al=0"
+      },
+      {
+       "num": "7.1.4",
+       "title": "A technikai civilizáció és a gazdasági növekedés hatása a természeti környezetre",
+       "url": "/tanulas/74affe1a-b83b-4ef7-b3d2-ac156923284a/3?al=0"
+      },
+      {
+       "num": "7.1.5",
+       "title": "A tömegkultúra új jelenségei",
+       "url": "/tanulas/74affe1a-b83b-4ef7-b3d2-ac156923284a/4?al=0"
+      },
+      {
+       "num": "7.1.6",
+       "title": "Demográfiai változások Magyarországon az elmúlt fél évszázadban",
+       "url": "/tanulas/26b86063-41af-4b01-8053-dc2a8702a9eb/4?al=0"
+      }
+     ]
+    },
+    {
+     "code": "7.2",
+     "title": "Az Alaptörvény, a hatalmi ágak és intézményeik, az önkormányzatok és a választási rendszer",
+     "lessons": [
+      {
+       "num": "7.2.1",
+       "title": "Az emberi jogok ismerete és a jogegyenlőség elvének bemutatása",
+       "url": "/tanulas/9928bd40-696b-442d-b06a-37073e9448c6/1?al=0"
+      },
+      {
+       "num": "7.2.2",
+       "title": "Az állampolgári jogok és kötelességek",
+       "url": "/tanulas/26b86063-41af-4b01-8053-dc2a8702a9eb/0?al=1"
+      },
+      {
+       "num": "7.2.3",
+       "title": "A választási rendszer",
+       "url": "/tanulas/26b86063-41af-4b01-8053-dc2a8702a9eb/3?al=0"
+      },
+      {
+       "num": "7.2.4",
+       "title": "A helyi önkormányzatok feladatai, szervezetei és működésük",
+       "url": "/tanulas/26b86063-41af-4b01-8053-dc2a8702a9eb/3?al=1"
+      }
+     ]
+    },
+    {
+     "code": "7.3",
+     "title": "A határon túli magyarok helyzete napjainkban, a magyarországi nemzetiségek és a cigányság helyzete napjainkban",
+     "lessons": [
+      {
+       "num": "7.3.1",
+       "title": "A magyarság helyzetének főbb jellemzői a szomszédos országokban",
+       "url": "/tanulas/9928bd40-696b-442d-b06a-37073e9448c6/2?al=0"
+      },
+      {
+       "num": "7.3.2",
+       "title": "Nemzetiségek a mai magyar társadalomban",
+       "url": "/tanulas/9928bd40-696b-442d-b06a-37073e9448c6/2?al=1"
+      },
+      {
+       "num": "7.3.3",
+       "title": "A hazai romák helyzete. A diszkrimináció fogalma",
+       "url": "/tanulas/26b86063-41af-4b01-8053-dc2a8702a9eb/2?al=0"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "a": "okor",
+   "b": "kozepkor",
+   "label": "Ókor ↔ Középkor",
+   "note": "Érettségin gyakori: hogyan változott az állam és a társadalom a birodalom bukása után?"
+  },
+  {
+   "a": "kozepkor",
+   "b": "koraujkor",
+   "label": "Középkor ↔ Kora újkor",
+   "note": "A hűbériségtől a központosított államig, a vallási egységtől a reformációig."
+  },
+  {
+   "a": "ujkor",
+   "b": "jelenkor",
+   "label": "Újkor ↔ Jelenkor",
+   "note": "Az ipari társadalomtól az információs társadalomig: állam, gazdaság és technika változása."
+  },
+  {
+   "a": "vilaghaboruk",
+   "b": "hideghaboru",
+   "label": "Világháborúk kora ↔ Hidegháború",
+   "note": "A totális háborúktól a kétpólusú szembenállásig."
+  }
+ ]
+}

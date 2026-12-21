@@ -1,0 +1,52 @@
+/* Emelt szóbeli: a témakör részletes nézete és a 15 perces időzítő (a lista stílusa: styles.css) */
+.emelt-detail .panel { margin-top: 16px; }
+.emelt-detail-head h1 { font-size: 1.55rem; line-height: 1.3; }
+.emelt-terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 22px; }
+.emelt-terms dt { font-weight: 700; }
+.emelt-terms dd { margin: 2px 0 8px; }
+.emelt-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; }
+@media (max-width: 720px) { .emelt-facts { grid-template-columns: 1fr; } }
+.emelt-source { margin-bottom: 14px; }
+.emelt-q { margin: 8px 0; }
+.emelt-q summary { cursor: pointer; font-weight: 600; }
+.emelt-nav { margin-top: 20px; }
+@media print {
+  .emelt-detail .no-print { display: none !important; }
+  .emelt-detail { max-width: none; }
+  .emelt-detail .panel { break-inside: avoid; border: none; box-shadow: none; }
+}
+
+/* 15 perces felelet: időzítő és időkeretek */
+.emelt-timer-row { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+.emelt-clock {
+  font-size: 3rem; font-weight: 800; line-height: 1; min-width: 150px;
+  font-variant-numeric: tabular-nums; color: var(--on-gold);
+  background: var(--gold); border-radius: 14px; padding: 14px 18px; text-align: center;
+}
+.emelt-clock.utolso-perc { outline: 3px solid var(--bad); }
+.emelt-clock.vege { background: var(--bad-bg); color: var(--bad); }
+.emelt-timer-info { flex: 1 1 260px; }
+.emelt-phase { margin: 2px 0 10px; }
+.emelt-progress {
+  height: 10px; border-radius: 999px; background: var(--soft);
+  overflow: hidden; margin-bottom: 12px;
+}
+.emelt-progress-fill { height: 100%; background: var(--gold); transition: width 1s linear; }
+.emelt-ido-table { width: 100%; border-collapse: collapse; }
+@media (max-width: 600px) { .emelt-ido-table { display: block; overflow-x: auto; } }
+.emelt-ido-table th, .emelt-ido-table td {
+  border: 1px solid var(--border); padding: 7px 10px; text-align: left; vertical-align: top;
+}
+.emelt-ido-table th { background: var(--accent); color: var(--accent-fg); }
+.emelt-perc-badge {
+  display: inline-block; margin-left: 10px; font-size: .75rem; font-weight: 700;
+  padding: 2px 9px; border-radius: 999px; background: var(--accent); color: var(--accent-fg); vertical-align: middle;
+}
+.emelt-szakasz-ido { border-left: 3px solid var(--gold); padding-left: 12px; margin-bottom: 6px; }
+@media print {
+  .emelt-timer { display: none !important; }
+}
+/* a lista kiegészítése: felelet és vizsgamód a leckekártya alatt */
+.emelt-cell { display: flex; flex-direction: column; gap: 6px; }
+.emelt-cell .emelt-card { flex: 1; }
+.emelt-cell-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
