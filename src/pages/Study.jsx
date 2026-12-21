@@ -489,7 +489,10 @@ function StudyChapterInner() {
       {dig && (
         <div className="study-chapnav">
           {(dig.chapters || []).flatMap((c) => (c.subs?.length
-            ? c.subs.map((s2, k2) => <Link key={`${c.idx}-${k2}`} to={`/tanulas/${mid}/${c.idx}?al=${k2}`} className={`study-chip${c.idx === i && k2 === al ? ' active' : ''}`} title={s2.label}>{s2.label}</Link>)
+            // sok lecke (pl. az Emelt szóbeli 30 témaköre): a többi egység csak egy gombbal, a sajátja leckénként
+            ? (c.idx !== i && (dig.chapters || []).reduce((n, x) => n + (x.subs?.length || 0), 0) > 18
+              ? [<Link key={c.idx} to={`/tanulas/${mid}/${c.idx}?al=0`} className="study-chip study-chip-unit" title={c.title}>{c.title} ▸</Link>]
+              : c.subs.map((s2, k2) => <Link key={`${c.idx}-${k2}`} to={`/tanulas/${mid}/${c.idx}?al=${k2}`} className={`study-chip${c.idx === i && k2 === al ? ' active' : ''}`} title={s2.label}>{s2.label}</Link>))
             : [<Link key={c.idx} to={`/tanulas/${mid}/${c.idx}`} className={`study-chip${c.idx === i ? ' active' : ''}`}>{c.idx + 1}. {c.title}</Link>]))}
         </div>
       )}

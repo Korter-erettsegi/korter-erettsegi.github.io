@@ -3138,3 +3138,4 @@ strong.req { font-weight: 800; font-style: italic; color: #111 !important; }
 .study-chapnav .study-chip.active { max-width: 100%; }
 .study-page > p.row a { overflow-wrap: anywhere; }
 .study-page { overflow-x: clip; }
+.study-chip-unit { font-weight: 600; opacity: .85; }
