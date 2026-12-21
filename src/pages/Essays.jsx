@@ -5,6 +5,39 @@ import { useAsync } from '../useAsync.js';
 
 const LEVEL_SHORT = { kozep: 'Közép', emelt: 'Emelt' };
 
+// Korszakokon átívelő (emelt szintű komplex) esszék rendszerezve: tématerület, vizsgaidőszak, átfogott időszak
+function CrossPeriod({ list }) {
+  const byTema = new Map();
+  list.forEach((e) => { if (!byTema.has(e.tema)) byTema.set(e.tema, []); byTema.get(e.tema).push(e); });
+  return (
+    <section className="cross-period">
+      <h2>Korszakokon átívelő esszék – az eddigi érettségi témák rendszerezve</h2>
+      <p className="small muted">
+        Emelt szinten a harmadik, komplex esszé lehet összehasonlító vagy korszakokon átívelő. Az utóbbi egy jelenség hosszabb távú
+        változását kéri számon, ezért a térbeli és időbeli tájékozódásnál a kronologikus szerkesztés (T3) is pontot ér. Az alábbi
+        témák a 2024 óta megtartott vizsgákon szerepeltek; a feladatszövegek és a mintaesszék saját megfogalmazásúak, az eredeti
+        feladatlapok az Oktatási Hivatal oldalán érhetők el.
+      </p>
+      <div className="table-wrap">
+        <table className="cross-table">
+          <thead><tr><th>Tématerület</th><th>Esszé</th><th>Időszak</th><th>Kör</th><th>Érettségin</th></tr></thead>
+          <tbody>
+            {[...byTema.entries()].map(([tema, es]) => es.map((e, i) => (
+              <tr key={e.id}>
+                {i === 0 && <td rowSpan={es.length}><b>{tema}</b></td>}
+                <td><Link to={`/esszemuhely/${e.id}`}>{e.title}</Link></td>
+                <td>{e.period}</td>
+                <td>{e.scope}</td>
+                <td>{e.vizsga}</td>
+              </tr>
+            )))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
 export default function Essays() {
   const ess = useAsync(loadEsszek, []);
   const [level, setLevel] = useState('kozep');
@@ -19,7 +52,7 @@ export default function Essays() {
     return all.filter(
       (e) =>
         (!level || e.level === level) &&
-        (!kind || e.kind === kind) &&
+        (!kind || (kind === 'atfogo' ? e.atfogo : e.kind === kind)) &&
         (!topic || e.tk === topic) &&
         (!nq || normalize(`${e.title} ${e.tema} ${e.req}`).includes(nq))
     );
@@ -50,8 +83,8 @@ export default function Essays() {
           ))}
         </div>
         <div className="seg">
-          {[['', 'Minden típus'], ...Object.entries(ESSAY_KINDS)].map(([k, v]) => (
-            <button key={k} className={kind === k ? 'on' : ''} onClick={() => setKind(k)}>{v}</button>
+          {[['', 'Minden típus'], ...Object.entries(ESSAY_KINDS), ['atfogo', 'Korszakokon átívelő']].map(([k, v]) => (
+            <button key={k} className={kind === k ? 'on' : ''} onClick={() => { setKind(k); if (k === 'atfogo') setLevel('emelt'); }}>{v}</button>
           ))}
         </div>
       </div>
@@ -66,6 +99,8 @@ export default function Essays() {
       {ess.loading && <p className="muted">Betöltés…</p>}
       {ess.error && <div className="notice error">{ess.error.message}</div>}
       {ess.data && <p className="muted small">{items.length} feladat</p>}
+
+      {kind === 'atfogo' && <CrossPeriod list={items} />}
 
       {groups.map(([tk, list]) => (
         <section key={tk} className="group">

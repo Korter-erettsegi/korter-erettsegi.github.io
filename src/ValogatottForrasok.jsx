@@ -108,7 +108,7 @@ function FactForm({ id, onInsert }) {
   );
 }
 
-export function EssaySources({ essay, onInsert }) {
+export function EssaySources({ essay, onInsert, hideKeys }) {
   const d = usePicked('esszek', essay.id);
   if (!d) return <p className="muted">Források betöltése…</p>;
   if (d.error) return <p className="muted">A forrásokat most nem sikerült betölteni. Frissítsd az oldalt, vagy próbáld újra később.</p>;
@@ -120,7 +120,7 @@ export function EssaySources({ essay, onInsert }) {
       {d.list.map((s, i) => (
         <PickedSource key={s.id} s={s} n={`F${i + 1}`}>
           {onInsert && <FactForm id={s.id} onInsert={onInsert} />}
-          {s.key && <details className="vf-key"><summary>Ellenőrzöm a javítókulccsal</summary><KeyText k={s.key} /></details>}
+          {s.key && !hideKeys && <details className="vf-key"><summary>Ellenőrzöm a javítókulccsal</summary><KeyText k={s.key} /></details>}
         </PickedSource>
       ))}
     </section>
@@ -141,4 +141,10 @@ export function EssaySourceKeys({ essay }) {
       <ul className="key-list">{rows.map(({ s, label }) => <li key={s.id}><span className="badge">{label}</span> <span className="muted small">{s.title}</span><KeyText k={s.key} /></li>)}</ul>
     </>
   );
+}
+
+// az esszé forrásainak javítókulcsa F-sorrendben ([tény, megállapítás] vagy null) – az Esszéműhely magyarázataihoz
+export function useEssaySourceKeys(essay) {
+  const d = usePicked('esszek', essay.id);
+  return { ready: !!d, keys: (d?.list || []).map((s) => s.key), titles: (d?.list || []).map((s) => s.title) };
 }
