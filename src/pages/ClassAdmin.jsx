@@ -17,6 +17,7 @@ const COLS = [
   ['szobeli_foldrajz', '🎓 Érettségizik földrajzból', 'szóbeli modul + érettségi tételek fül'],
   ['chat', '✉️ Üzenőfal', 'osztálycsevegés + tanári üzenetek'],
   ['korszakok', '🏛️ Korszakok', 'korszak-összefoglalók és összehasonlítás'],
+  ['demik_mi_kutatas', '🤖 Mesterséges intelligencia a kutatásban', 'DEMIK kurzus Cornell-jegyzetei, 34 lecke'],
 ];
 
 export default function ClassAdmin() {
@@ -39,8 +40,9 @@ export default function ClassAdmin() {
   }, [reload]);
 
   const has = (f, cid) => rows.has(`${f}:${cid}`);
-  // a tantárgy alapból látszik (rejtéskor „nincs_…” sor kerül be); a szóbeli és a Korszakok alapból rejtett
-  const hiddenDefault = (k) => k.startsWith('szobeli_') || k === 'korszakok';
+  // a tantárgy alapból látszik (rejtéskor „nincs_…” sor kerül be); a szóbeli, a Korszakok és a DEMIK alapból rejtett
+  const plain = (k) => k === 'korszakok' || k === 'demik_mi_kutatas'; // egyszerű kapcsoló: a kulcs sora = látja
+  const hiddenDefault = (k) => k.startsWith('szobeli_') || plain(k);
   const isOn = (k, cid) => (hiddenDefault(k) ? has(k, cid) : !has(`nincs_${k}`, cid));
 
   const setFeature = async (f, cid, want) => {
@@ -60,7 +62,7 @@ export default function ClassAdmin() {
     }
     setBusy(`${k}:${cid}`);
     try {
-      if (k === 'korszakok') {
+      if (plain(k)) {
         await setFeature(k, cid, !on);
       } else if (k.startsWith('szobeli_')) {
         await setFeature(k, cid, !on);
@@ -109,9 +111,11 @@ export default function ClassAdmin() {
           </div>
           <div className="row gap wrap center-v small mt">
             <span className="muted">Gyors beállítás minden osztályra:</span>
-            <button type="button" className="btn btn-sm" disabled={busy === 'all:korszakok'} onClick={() => setAll('korszakok')}>
-              Korszakok: {(classes || []).every((c) => isOn('korszakok', c.id)) ? 'mindenkinél rejtve legyen' : 'mindenki lássa'}
-            </button>
+            {[['korszakok', 'Korszakok'], ['demik_mi_kutatas', 'Mesterséges intelligencia a kutatásban']].map(([k, label]) => (
+              <button key={k} type="button" className="btn btn-sm" disabled={busy === `all:${k}`} onClick={() => setAll(k)}>
+                {label}: {(classes || []).every((c) => isOn(k, c.id)) ? 'mindenkinél rejtve legyen' : 'mindenki lássa'}
+              </button>
+            ))}
           </div>
         </section>
       )}

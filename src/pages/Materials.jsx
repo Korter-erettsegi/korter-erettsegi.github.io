@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { useSubject, SubjectTabs, subjOf, isExamMat, isEmeltMat } from '../subject.jsx';
-import { useExamAccess, useEmeltAccess } from '../features.js';
+import { useSubject, SubjectTabs, subjOf, isExamMat, isEmeltMat, isDemikMat } from '../subject.jsx';
+import { useExamAccess, useEmeltAccess, useDemikAccess } from '../features.js';
 import { supabase, hasBackend, fileUrl } from '../supabase.js';
 import { useAsync } from '../useAsync.js';
 import {
@@ -45,6 +45,7 @@ export default function Materials() {
   const [subject] = useSubject();
   const examOk = useExamAccess();
   const emeltOk = useEmeltAccess();
+  const demikOk = useDemikAccess();
   const canExam = examOk(subject);
   const [q, setQ] = useState('');
 
@@ -65,7 +66,7 @@ export default function Materials() {
   const tabs = canExam && examCount > 0;
   const exam = tabs && params.get('resz') === 'tetelek';
   const setExam = (on) => { const p = new URLSearchParams(params); if (on) p.set('resz', 'tetelek'); else p.delete('resz'); p.delete('mappa'); setParams(p, { replace: true }); };
-  const base = useMemo(() => (list.data || []).filter((m) => subjOf(m) === subject && isExamMat(m) === exam && (emeltOk || !isEmeltMat(m))), [list.data, subject, exam, emeltOk]);
+  const base = useMemo(() => (list.data || []).filter((m) => subjOf(m) === subject && isExamMat(m) === exam && (emeltOk || !isEmeltMat(m)) && (demikOk || !isDemikMat(m))), [list.data, subject, exam, emeltOk, demikOk]);
 
   // Mappák az anyagokból, darabszámmal; az alapmappák akkor is látszanak, ha üresek
   const folders = useMemo(() => {

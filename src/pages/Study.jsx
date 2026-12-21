@@ -4,8 +4,8 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { LessonSources } from '../ValogatottForrasok.jsx';
 import TopicSources from '../TopicSources.jsx';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { useSubject, SubjectTabs, setSubject, isExamMat, isEmeltMat, EMELT_MID } from '../subject.jsx';
-import { useExamAccess, useEmeltAccess } from '../features.js';
+import { useSubject, SubjectTabs, setSubject, isExamMat, isEmeltMat, EMELT_MID, isDemikMat, DEMIK_MID } from '../subject.jsx';
+import { useExamAccess, useEmeltAccess, useDemikAccess } from '../features.js';
 import { supabase, fileUrl } from '../supabase.js';
 import { normalize } from '../data.js';
 import { useAuth } from '../App.jsx';
@@ -59,6 +59,7 @@ export function StudyHome() {
   const [subj] = useSubject();
   const examOk = useExamAccess();
   const emeltOk = useEmeltAccess();
+  const demikOk = useDemikAccess();
   useEffect(() => { const t = sp.get('t'); if (t) setSubject(t); }, []);
   // szint: érettségi vagy általános iskola (5–8. évfolyam)
   const [alt, setAltRaw] = useState(() => sp.get('szint') === 'alt' || (() => { try { return localStorage.getItem('kortar-szint') === 'alt'; } catch { return false; } })());
@@ -77,7 +78,7 @@ export function StudyHome() {
   // a még fel nem dolgozott tananyagokat egymás után feldolgoztatjuk
   // csak a kiválasztott tantárgy anyagai; a feldolgozhatatlanokat (pl. túl nagy PDF) kihagyjuk, és nem próbáljuk újra minden látogatáskor
   const [failed, setFailed] = useState(() => { try { return JSON.parse(localStorage.getItem('kortar-study-failed') || '{}'); } catch { return {}; } });
-  const missing = (mats || []).filter((m) => (!isExamMat(m) || examOk(m.subject)) && (!isEmeltMat(m) || emeltOk) && !m.digest && (m.subject === 'foldrajz') === (subj === 'foldrajz') && !failed[m.id]);
+  const missing = (mats || []).filter((m) => (!isExamMat(m) || examOk(m.subject)) && (!isEmeltMat(m) || emeltOk) && (!isDemikMat(m) || demikOk) && !m.digest && (m.subject === 'foldrajz') === (subj === 'foldrajz') && !failed[m.id]);
   const running = useRef(false);
   const runQueue = async (list) => {
     running.current = true;
@@ -106,7 +107,7 @@ export function StudyHome() {
   const isGeo = (m) => m.subject === 'foldrajz';
   const isAlt = (m) => m.level === 'alt';
   // földrajz (érettségi): csak a tankönyvi leckékre bontott 9–10–11. évfolyamos tananyag
-  const subjMats = (mats || []).filter((m) => (subj === 'foldrajz') === isGeo(m) && isAlt(m) === alt && (!isExamMat(m) || examOk(m.subject)) && (!isEmeltMat(m) || emeltOk) && (subj !== 'foldrajz' || alt || m.digest?.geo) && (subj !== 'tortenelem' || !alt || m.digest?.geo));
+  const subjMats = (mats || []).filter((m) => (subj === 'foldrajz') === isGeo(m) && isAlt(m) === alt && (!isExamMat(m) || examOk(m.subject)) && (!isEmeltMat(m) || emeltOk) && (!isDemikMat(m) || demikOk) && (subj !== 'foldrajz' || alt || m.digest?.geo) && (subj !== 'tortenelem' || !alt || m.digest?.geo));
   const altCount = (mats || []).filter(isAlt).length;
   // a tankönyvi fejezetek alfejezetenként (x.y.z) jelennek meg az idővonalon, mindegyik a saját PDF-jével
   const chapters = useMemo(() => subjMats.flatMap((m) => (m.digest?.chapters || []).flatMap((c) => (c.subs?.length
@@ -299,8 +300,10 @@ const EXTRA_TABS = [['tankonyv', 'Tankönyv oldalai'], ['evszamok', 'Évszámok'
 
 export function StudyChapter() {
   const emeltOk = useEmeltAccess();
+  const demikOk = useDemikAccess();
   const { mid } = useParams();
   if (!emeltOk && mid === EMELT_MID) return <div className="container page"><h1>Emelt szóbeli témakörök</h1><p className="muted">Ezt a tananyagot a tanárod még nem osztotta meg veled.</p><p><Link to="/tanulas">← Vissza a Tanuláshoz</Link></p></div>;
+  if (!demikOk && mid === DEMIK_MID) return <div className="container page"><h1>Mesterséges intelligencia a kutatásban</h1><p className="muted">Ez a tananyag jelenleg nincs megnyitva az osztályodnak. A tanárod a Tanári felület → Osztályok részben tudja bekapcsolni.</p><p><Link to="/tanulas">← Vissza a Tanuláshoz</Link></p></div>;
   return <StudyChapterInner />;
 }
 
@@ -438,7 +441,7 @@ function StudyChapterInner() {
   const sub0 = al != null ? dig?.chapters?.[i]?.subs?.[al] : null;
   const meta = sub0 ? { ...dig.chapters[i], title: sub0.label, from: sub0.from, to: sub0.to, scope: sub0.scope } : dig?.chapters?.[i];
   // a követelményrendszer altémája (fejléc, morzsamenü) – csak az érettségi szintű tankönyvi leckéknél
-  const subT = mat && mat.level !== 'alt' && sub0 ? subtopicById(subtopicsOfLesson(sub0.num, sub0.label)[0]) : null;
+  const subT = mat && mat.level !== 'alt' && !isDemikMat(mat) && sub0 ? subtopicById(subtopicsOfLesson(sub0.num, sub0.label)[0]) : null;
   const topT = subT ? topicByKey(subT.key) : null;
   const era = meta || mat ? eraFor({ from: meta?.from, to: meta?.to, scope: meta?.scope, subject: mat?.subject, text: `${meta?.title || ''} ${mat?.title || ''} ${mat?.topic || ''}` }) : null;
   // „Folytasd” a kezdőlapon: az utoljára megnyitott lecke

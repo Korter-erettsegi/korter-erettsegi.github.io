@@ -7,6 +7,8 @@ import { supabase, fileUrl } from '../supabase.js';
 import { useAsync } from '../useAsync.js';
 import { SUBJECTS, LEVELS, folderOf, folderIcon } from '../data.js';
 import { useAuth } from '../App.jsx';
+import { useDemikAccess } from '../features.js';
+import { isDemikMat } from '../subject.jsx';
 import { useVisitReward } from '../hero.jsx';
 import EraDesk, { eraFor } from '../EraDesk.jsx';
 import { MaterialFigures } from '../FigureGallery.jsx';
@@ -60,6 +62,7 @@ export default function MaterialDetail() {
   const { id } = useParams();
   useVisitReward('felfedezes', id ? `anyag:${id}` : null, 'a tananyag olvasásáért 📚', 45000);
   const { isTeacher } = useAuth();
+  const demikOk = useDemikAccess();
   const res = useAsync(async () => {
     if (!supabase) return null;
     const [{ data: m, error }, { data: files, error: e2 }] = await Promise.all([
@@ -77,7 +80,8 @@ export default function MaterialDetail() {
   if (res.loading) return <div className="container page"><p className="muted">Betöltés…</p></div>;
   if (res.error) return <div className="container page"><div className="notice error">Hiba: {res.error.message}</div></div>;
   const m = res.data;
-  if (!m) return (
+  // osztályonként kapcsolható tananyag: kikapcsolva közvetlen linkről sem nyílik meg
+  if (!m || (isDemikMat(m) && !demikOk)) return (
     <div className="container page">
       <h1>Nem található tananyag</h1>
       <p><Link to="/tananyagok">Vissza a tananyagokhoz</Link></p>

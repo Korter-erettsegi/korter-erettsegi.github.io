@@ -29,6 +29,13 @@ export function useEmeltAccess() {
   return has(EMELT_FEATURE) || Boolean(student?.memberId && has(`${EMELT_FEATURE}:${student.memberId}`));
 }
 
+// Mesterséges intelligencia a kutatásban (DEMIK): a tanár az Osztályok oldalon kapcsolja be osztályonként
+export const DEMIK_FEATURE = 'demik_mi_kutatas';
+export function useDemikAccess() {
+  const has = useFeatures();
+  return has(DEMIK_FEATURE);
+}
+
 export function useExamAccess() {
   const has = useFeatures();
   return (subject) => has(`szobeli_${subject === 'foldrajz' ? 'foldrajz' : 'tortenelem'}`);

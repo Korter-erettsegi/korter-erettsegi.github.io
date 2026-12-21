@@ -47,6 +47,10 @@ export const isExamMat = (m) => /^szóbeli érettségi/i.test(String(m?.folder |
 export const EMELT_MID = '110f7d2d-ced5-4158-94e4-4d0280dbddfe';
 export const isEmeltMat = (m) => m?.id === EMELT_MID || m?.material_id === EMELT_MID || /^emelt szóbeli/i.test(String(m?.title || ''));
 
+// a „Mesterséges intelligencia a kutatásban” (DEMIK) tananyag: osztályonként kapcsolható, alapból rejtett (useDemikAccess)
+export const DEMIK_MID = 'c69e2411-d97b-4d2c-9b00-af673ccfbd46';
+export const isDemikMat = (m) => m?.id === DEMIK_MID || m?.material_id === DEMIK_MID;
+
 // egy anyag melyik tantárgyhoz tartozik (a hiányzó tantárgy történelemnek számít)
 export const subjOf = (x) => ((x?.subject || x?.s) === 'foldrajz' ? 'foldrajz' : 'tortenelem');
 

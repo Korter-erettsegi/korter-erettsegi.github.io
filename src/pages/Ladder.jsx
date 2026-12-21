@@ -9,7 +9,7 @@ import { askAI, mdToHtml } from '../ai.js';
 import { toast, useHero } from '../hero.jsx';
 import Skyline from '../Skyline.jsx';
 import { UNIVERSAL } from '../studyEras.js';
-import { useSubject, SubjectTabs, subjOf } from '../subject.jsx';
+import { useSubject, SubjectTabs, subjOf, isDemikMat } from '../subject.jsx';
 import { geoTitle } from './Study.jsx';
 import { loadLexikaAll, uniqueInOrder } from '../data.js';
 
@@ -55,7 +55,7 @@ export default function Ladder() {
       };
       const num = (x) => parseInt((x.title.match(/(\d+)/) || [])[1], 10) || 99;
       // feldolgozott tananyagok + a fájllal feltöltött, még fel nem dolgozott anyagok (pl. szóbeli tételek); a diasorok és útmutatók nem
-      setMats((m || []).filter((x) => dm[x.id] || ((x.material_files?.[0]?.count || 0) > 0 && !/^Diasorok/.test(x.folder || '') && !/útmutató|utmutato|foldrajz 2024|vazlatok$/i.test(x.title)))
+      setMats((m || []).filter((x) => !isDemikMat(x)).filter((x) => dm[x.id] || ((x.material_files?.[0]?.count || 0) > 0 && !/^Diasorok/.test(x.folder || '') && !/útmutató|utmutato|foldrajz 2024|vazlatok$/i.test(x.title)))
         .map((x) => ({ ...x, digest: dm[x.id] || null, label: (x.level === 'alt' ? '🎒 ' : '') + label(x), oral: /szóbeli/i.test(x.folder || ''), num: num(x) }))
         .sort((a, b) => Number(a.oral) - Number(b.oral) || a.num - b.num || a.title.localeCompare(b.title, 'hu')));
     })();

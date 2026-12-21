@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
 import { useAuth } from './App.jsx';
 import { lessonsFromMaterials } from './altemak.js';
+import { isDemikMat } from './subject.jsx';
 
 let cache = null;
 let pending = null;
@@ -18,7 +19,8 @@ async function load() {
       ]);
       const dmap = Object.fromEntries((digs || []).map((d) => [d.material_id, d.data]));
       // az Emelt szóbeli 2027 tételsor nem tankönyvi lecke: csak a Tanulás fülön, megosztás után látszik
-      const list = (mats || []).filter((m) => dmap[m.id] && !/^szóbeli/i.test(m.folder || '') && !/^emelt szóbeli/i.test(m.title || '') && m.folder !== 'Illusztrált tanulólapok' && m.folder !== 'Archív')
+      // a DEMIK-tananyag sem az (a 6.2, 8.3 számozása egybeesne a tankönyvével)
+      const list = (mats || []).filter((m) => dmap[m.id] && !isDemikMat(m) && !/^szóbeli/i.test(m.folder || '') && !/^emelt szóbeli/i.test(m.title || '') && m.folder !== 'Illusztrált tanulólapok' && m.folder !== 'Archív')
         .map((m) => ({ ...m, digest: dmap[m.id] }));
       cache = lessonsFromMaterials(list);
       return cache;
