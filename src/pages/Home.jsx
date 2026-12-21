@@ -6,7 +6,7 @@ import { useAuth } from '../App.jsx';
 import Room from '../Room.jsx';
 import Kereso from '../Kereso.jsx';
 import { MenuIcon } from '../ui/kit.jsx';
-import { ClassProgress } from './Progress.jsx';
+import EmeltCard from '../EmeltCard.jsx';
 
 // a belépés utáni első képernyő teteje: kérdés + kereső egy sorban, alatta „Itt tartottál” sáv a folytatáshoz
 function StartPanel({ name }) {
@@ -31,7 +31,7 @@ function StartPanel({ name }) {
 }
 
 export default function Home() {
-  const { student, isTeacher } = useAuth();
+  const { student } = useAuth();
   const [challenges, setChallenges] = useState([]);
   useEffect(() => {
     if (!student || !supabase) return;
@@ -39,8 +39,8 @@ export default function Home() {
   }, [student?.token]);
   return (
     <div className="container page room-page">
-      {isTeacher && <section className="home-progress"><ClassProgress compact /></section>}
       <StartPanel name={student?.nickname} />
+      <EmeltCard />
       {challenges.length > 0 && (
         <div className="arena-challenges">
           {challenges.map((c) => (

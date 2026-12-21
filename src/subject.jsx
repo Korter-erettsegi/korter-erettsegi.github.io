@@ -43,6 +43,10 @@ export function useSubject() {
 // érettségi tétel-e az anyag (a „Szóbeli érettségi – …” mappák anyagai)
 export const isExamMat = (m) => /^szóbeli érettségi/i.test(String(m?.folder || '').trim());
 
+// az „Emelt szóbeli 2027” tananyag: csak az látja, akinek a tanár megosztotta (useEmeltAccess)
+export const EMELT_MID = '110f7d2d-ced5-4158-94e4-4d0280dbddfe';
+export const isEmeltMat = (m) => m?.id === EMELT_MID || m?.material_id === EMELT_MID || /^emelt szóbeli/i.test(String(m?.title || ''));
+
 // egy anyag melyik tantárgyhoz tartozik (a hiányzó tantárgy történelemnek számít)
 export const subjOf = (x) => ((x?.subject || x?.s) === 'foldrajz' ? 'foldrajz' : 'tortenelem');
 

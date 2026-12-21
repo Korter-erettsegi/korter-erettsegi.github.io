@@ -183,6 +183,15 @@ export function ClassProgress({ compact = false, children }) {
   );
 }
 
+// „Haladás” fül: a diákok haladásának gyors áttekintése (osztályonként), a részletek az Eredményeknél
+export function QuickProgress() {
+  return (
+    <div className="container page">
+      <section className="home-progress"><ClassProgress compact /></section>
+    </div>
+  );
+}
+
 export default function Progress() {
   return (
     <div className="container page">

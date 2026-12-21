@@ -59,6 +59,8 @@ const QuizTake = lazy(() => import('./pages/QuizTake.jsx'));
 const GamePlay = lazy(() => import('./pages/GamePlay.jsx'));
 const Mentor = lazy(() => import('./Mentor.jsx'));
 const Progress = lazy(() => import('./pages/Progress.jsx'));
+const QuickProgress = lazy(() => import('./pages/Progress.jsx').then((m) => ({ default: m.QuickProgress })));
+const EmeltSzobeli = lazy(() => import('./pages/EmeltSzobeli.jsx'));
 const SourceList = lazy(() => import('./pages/Sources.jsx').then((m) => ({ default: m.SourceList })));
 const SourceView = lazy(() => import('./pages/Sources.jsx').then((m) => ({ default: m.SourceView })));
 const SourceEditor = lazy(() => import('./pages/Sources.jsx').then((m) => ({ default: m.SourceEditor })));
@@ -235,7 +237,8 @@ function Header() {
   useEffect(() => { setMenu(false); }, [loc.pathname]);
   const unread = useChatUnread();
   const oral = useOralMenu();
-  const items = [...MAIN, ...(oral ? [['/szobeli', 'diasorok', <span key="o" className="ah-oral">Szóbeli témakörök<small>{oral.which}</small></span>, oral.go]] : []), isTeacher && !preview ? ['/tanar/eredmenyek', 'haladas', 'Eredmények'] : ['/haladasom', 'haladas', 'Haladásom']];
+  const items = [...MAIN, ...(oral ? [['/szobeli', 'diasorok', <span key="o" className="ah-oral">Szóbeli témakörök<small>{oral.which}</small></span>, oral.go]] : []),
+    ...(isTeacher && !preview ? [['/tanar/eredmenyek', 'haladas', 'Eredmények'], ['/tanar/haladas', 'haladas', 'Diákjaim haladása']] : [['/haladasom', 'haladas', 'Haladásom']])];
   const onOral = /^\/szobeli(\/|$)/.test(loc.pathname);
   const activeOf = (to) => (to === '/' ? loc.pathname === '/' : (loc.pathname === to || loc.pathname.startsWith(`${to}/`) || (doorOf(loc.pathname) === to && !(oral && onOral))));
   const [navRef, bar] = useSlidingIndicator([loc.pathname, inside, fit]);
@@ -529,6 +532,8 @@ function AppRoutes() {
       <Route path="/tanar/osztalyok" element={<ClassAdmin />} />
       <Route path="/tanar/diakok" element={<Progress />} />
       <Route path="/tanar/eredmenyek" element={<Progress />} />
+      <Route path="/tanar/haladas" element={<QuickProgress />} />
+      <Route path="/szobeli-emelt" element={<EmeltSzobeli />} />
       <Route path="/vazlat" element={<Planner />} />
       <Route path="/topografia" element={<Topografia />} />
       <Route path="/erettsegi-feladatok" element={<Feladatgyujtemeny />} />

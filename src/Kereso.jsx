@@ -5,17 +5,18 @@ import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from './supabase.js';
 import { loadLexikaAll, normalize } from './data.js';
 import { useAuth } from './App.jsx';
-import { useFeatures } from './features.js';
+import { useFeatures, useEmeltAccess } from './features.js';
 import { useAllowed } from './subject.jsx';
+import { EMELT_MID } from './subject.jsx';
 
 const abs = (p) => new URL(p, document.baseURI).href;
 let indexP = null;
 
-async function buildIndex({ token, teacher, oral }) {
+async function buildIndex({ token, teacher, oral, emelt }) {
   const out = [];
   const add = (g, t, x, to, s) => out.push({ g, t, x, to, s, n: normalize(`${t} ${x || ''}`) });
   const jobs = [
-    supabase?.rpc('search_lessons').then(({ data }) => (data || []).forEach((m) => (m.ch || []).forEach((c) => {
+    supabase?.rpc('search_lessons').then(({ data }) => (data || []).filter((m) => emelt || m.m !== EMELT_MID).forEach((m) => (m.ch || []).forEach((c) => {
       if (c.sub?.length) c.sub.forEach((lab, k) => add('lecke', lab, c.t, `/tanulas/${m.m}/${c.i}?al=${k}`, m.s));
       else add('lecke', c.t, m.l === 'alt' ? '5–8. évfolyam' : '', `/tanulas/${m.m}/${c.i}`, m.s);
     }))),
@@ -51,9 +52,10 @@ export default function Kereso({ autoFocus = false, compact = false }) {
   const box = useRef(null);
   const nav = useNavigate();
   const oral = has('szobeli');
+  const emelt = useEmeltAccess();
   const load = () => {
     if (idx) return;
-    if (!indexP) indexP = buildIndex({ token: student?.token, teacher: isTeacher, oral });
+    if (!indexP) indexP = buildIndex({ token: student?.token, teacher: isTeacher, oral, emelt });
     indexP.then(setIdx);
   };
   useEffect(() => { const c = (e) => { if (box.current && !box.current.contains(e.target)) setOpen(false); }; document.addEventListener('pointerdown', c); return () => document.removeEventListener('pointerdown', c); }, []);

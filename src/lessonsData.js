@@ -17,7 +17,8 @@ async function load() {
         supabase.from('material_digests').select('material_id,data'),
       ]);
       const dmap = Object.fromEntries((digs || []).map((d) => [d.material_id, d.data]));
-      const list = (mats || []).filter((m) => dmap[m.id] && !/^szóbeli/i.test(m.folder || '') && m.folder !== 'Illusztrált tanulólapok' && m.folder !== 'Archív')
+      // az Emelt szóbeli 2027 tételsor nem tankönyvi lecke: csak a Tanulás fülön, megosztás után látszik
+      const list = (mats || []).filter((m) => dmap[m.id] && !/^szóbeli/i.test(m.folder || '') && !/^emelt szóbeli/i.test(m.title || '') && m.folder !== 'Illusztrált tanulólapok' && m.folder !== 'Archív')
         .map((m) => ({ ...m, digest: dmap[m.id] }));
       cache = lessonsFromMaterials(list);
       return cache;
