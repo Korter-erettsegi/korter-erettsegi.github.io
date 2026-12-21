@@ -189,6 +189,51 @@ def build(mid, idx, corn, label, subj):
         'mindmap': {'center': label, 'branches': branches, 'links': []},
     }
 
+# Időszalag a jegyzetből (az Emelt szóbeli témakörei hosszú korszakokat fognak át, ezért a követelménylexikon
+# néhány évszáma nem elég): korszak = a témakör időhatárai, szakasz = a jegyzet egy sora a benne szereplő évekkel,
+# esemény = évszámmal kezdődő vagy évszámot tartalmazó jegyzetpont (évenként egy, legfeljebb 14).
+YEAR_RX = re.compile(r'(Kr\.\s*e\.\s*)?(?<![\d,.])(\d{3,4})(?:\s*[–-]\s*(\d{2,4}))?(?!\d|\.\s*(?:század|sz\b|évezred)|\s*(?:ezer|millió|fő|%|szavaz|képvisel|aranyforint|forint|km|tonna|tagú|darab|főben)|\s*[–-]\s*\d)')
+def note_years(t):
+    out = []
+    for m in YEAR_RX.finditer(t):
+        y = int(m.group(2))
+        if m.group(1): y = -y
+        elif y < 300 or y > 2030: continue
+        out.append(y)
+    return out
+
+def clean_label(t, n=90):
+    t = re.sub(r'^[^:]{0,25}:\s*(?=(?:Kr\.\s*e\.\s*)?\d)', '', t)
+    t = re.sub(r'^\s*(?:Kr\.\s*e\.\s*)?\d{3,4}(?:\s*[–-]\s*\d{2,4})?\s*(?:körül)?\s*[:.,]?\s*', '', t).strip()
+    t = re.sub(r'^[)\]\s,.:;–-]*(?:-?t[óő]l\b)?[\s:.,;)]*', '', t)
+    t = t[0].upper() + t[1:] if t else t
+    return t if len(t) <= n else t[:n].rsplit(' ', 1)[0] + '…'
+
+def periods_from_notes(corn, label, y0, y1):
+    per = []
+    if y0 is not None and y1 is not None and y1 > y0:
+        per.append({'label': label, 'from': y0, 'to': y1, 'kind': 'korszak', 'x': ''})
+    seen, ev = set(), []
+    lo, hi = (y0 - 150, y1 + 60) if y0 is not None and y1 is not None else (-5000, 3000)
+    ny = lambda t: [y for y in note_years(t) if lo <= y <= hi]  # a témán kívüli számok (pl. „500 ajánlás”) nem évszámok
+    for r in corn.get('rows') or []:
+        ys = [y for n in r.get('notes', []) for y in ny(n)]
+        if len(ys) >= 2 and max(ys) - min(ys) >= 3:
+            per.append({'label': r['cue'], 'from': min(ys), 'to': max(ys), 'kind': 'szakasz', 'x': ''})
+        for n in r.get('notes', []):
+            # egy jegyzetpontban több évszám is lehet („1487 …, 1492 …”): évszámmal kezdődő tagmondatonként egy esemény
+            for seg in re.split(r'(?<!Kr\. e)(?<!\bkb)[,.]\s+(?=(?:Kr\.\s*e\.\s*)?\d{3,4}\b)', n):
+                ys2 = ny(seg)
+                if not ys2 or ys2[0] in seen: continue
+                lab = clean_label(seg)
+                if len(lab) < 8: lab = clean_label(re.sub(r'\s*\([^)]*\)', '', n)) or n[:90]  # „(1890)” típusú tagmondat: a teljes pont
+                seen.add(ys2[0]); ev.append({'label': lab, 'from': ys2[0], 'to': ys2[0], 'kind': 'esemeny', 'x': n})
+    ev.sort(key=lambda e: e['from'])
+    if len(ev) > 14:
+        step = len(ev) / 14
+        ev = [ev[int(i * step)] for i in range(14)]
+    return sorted(per + ev, key=lambda p: (p['from'], -p['to']))
+
 def main():
     digs = json.load(open(os.path.join(os.path.dirname(__file__), 'leckek.json'), encoding='utf-8'))
     keys = [k for k in json.load(open(os.path.join(PUB, 'cornell', 'index.json'), encoding='utf-8')) if k in digs]
@@ -199,6 +244,10 @@ def main():
         meta = digs.get(k, {})
         subj = 'foldrajz' if mid in GEO_MATS else 'tortenelem'
         ch = build(mid, int(idx), corn, meta.get('label') or (corn.get('rows') or [{}])[0].get('cue', 'Lecke'), subj)
+        if 'from' in meta:  # saját időhatárral felvett lecke (Emelt szóbeli): időszalag a jegyzetből
+            ch['periods'] = periods_from_notes(corn, ch['title'], meta.get('from'), meta.get('to'))
+            ch['from'], ch['to'] = meta.get('from'), meta.get('to')
+            ch['dates'] = [d for k, d in enumerate(ch['dates']) if d['year'] not in {x['year'] for x in ch['dates'][:k]}]
         os.makedirs(os.path.join(OUT, mid), exist_ok=True)
         json.dump(ch, open(os.path.join(OUT, mid, f'{idx}.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         n += 1; stats['quiz'] += len(ch['quiz']); stats['concepts'] += len(ch['concepts'])
