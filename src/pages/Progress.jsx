@@ -36,10 +36,14 @@ const COLS = [
   ['last_seen', 'Utoljára', (r) => new Date(r.last_seen || 0).getTime()],
 ];
 
-export default function Progress() {
+// a rövid nézet (kezdőlap) oszlopai
+const SHORT = ['nickname', 'level', 'quiz_pct', 'today_seconds', 'week_seconds', 'last_seen'];
+
+// Osztályválasztó + összesítő + diáktáblázat. A kezdőlapon rövid (compact), az Eredmények oldalon teljes.
+export function ClassProgress({ compact = false, children }) {
   const { isTeacher } = useAuth();
-  const [cls, setCls] = useState('');
-  const [sort, setSort] = useState(['level', -1]);
+  const [cls, setCls] = useState(() => { try { return localStorage.getItem('kortar-tanar-osztaly') || ''; } catch { return ''; } });
+  const [sort, setSort] = useState(compact ? ['last_seen', -1] : ['level', -1]);
   const [pick, setPick] = useState(null); // a kiválasztott diák (üzenet + ajándék)
   const [tick, setTick] = useState(0);
 
@@ -48,7 +52,11 @@ export default function Progress() {
     const { data } = await supabase.from('classes').select('id,name').order('name');
     return data || [];
   }, [isTeacher]);
-  useEffect(() => { if (!cls && classes.data?.length) setCls(classes.data[0].id); }, [classes.data]);
+  useEffect(() => {
+    const list = classes.data || [];
+    if (list.length && !list.some((c) => c.id === cls)) setCls(list[0].id);
+  }, [classes.data]);
+  useEffect(() => { if (cls) { try { localStorage.setItem('kortar-tanar-osztaly', cls); } catch { /* nincs tárhely */ } } }, [cls]);
 
   const rows = useAsync(async () => {
     if (!cls) return [];
@@ -94,24 +102,44 @@ export default function Progress() {
     a.click();
   };
 
-  if (!isTeacher) return <div className="container page"><p>Csak tanári belépéssel. <Link to="/tanar">Belépés</Link></p></div>;
+  if (!isTeacher) return compact ? null : <div className="container page"><p>Csak tanári belépéssel. <Link to="/tanar">Belépés</Link></p></div>;
+
+  const CELL = {
+    nickname: (r) => <td key="n"><b>{r.nickname}</b> <span className="praise-hint" aria-hidden>🎁</span>{r.hero_name && <div className="muted small">{r.dead ? '💀 ' : ''}{r.hero_name}</div>}</td>,
+    level: (r) => <td key="l">{r.level != null ? <span className="lvl">{r.level}.</span> : <span className="muted small">nincs hős</span>}</td>,
+    xp: (r) => <td key="x">{r.xp ?? '–'}</td>,
+    coins: (r) => <td key="c">{r.coins != null ? `🪙 ${r.coins}` : '–'}</td>,
+    total_correct: (r) => <td key="t">{r.total_correct ?? '–'}</td>,
+    streak: (r) => <td key="s">{r.streak ? `🔥 ${r.streak}` : '–'}</td>,
+    quiz_pct: (r) => <td key="q">{r.quiz_count ? <><b>{r.quiz_pct}%</b> <span className="muted small">({r.quiz_count})</span></> : '–'}</td>,
+    games: (r) => <td key="g">{r.games ? <>{r.games}× <span className="muted small">max {r.best_game}</span></> : '–'}</td>,
+    today_seconds: (r) => <td key="d">{fmtTime(r.today_seconds)}</td>,
+    week_seconds: (r) => <td key="w">{fmtTime(r.week_seconds)}</td>,
+    active_seconds: (r) => <td key="a">{fmtTime(r.active_seconds)}</td>,
+    last_seen: (r) => <td key="ls" className="small">{ago(r.last_seen)}<div className="muted">{r.visits} belépés</div></td>,
+  };
+  const cols = compact ? COLS.filter(([k]) => SHORT.includes(k)) : COLS;
+  const shown = compact ? sorted.slice(0, 12) : sorted;
+  const clsName = classes.data?.find((c) => c.id === cls)?.name;
 
   return (
-    <div className="container page">
-      <p><Link to="/tanar">← Tanári felület</Link></p>
+    <>
       <div className="row space center-v wrap gap">
-        <h1>Diákok eredményei</h1>
+        {compact ? <h2 className="m0">📊 Diákjaim haladása{clsName ? ` – ${clsName}` : ''}</h2> : <h1>Diákok eredményei</h1>}
         <div className="row gap wrap">
           <div className="seg">
             {(classes.data || []).map((c) => (
               <button key={c.id} className={cls === c.id ? 'on' : ''} onClick={() => setCls(c.id)}>{c.name}</button>
             ))}
           </div>
-          <button className="btn" onClick={exportCsv} disabled={!sorted.length}>⬇ Excel (CSV)</button>
+          {compact
+            ? <Link className="btn" to="/tanar/eredmenyek">Részletes eredmények →</Link>
+            : <button className="btn" onClick={exportCsv} disabled={!sorted.length}>⬇ Excel (CSV)</button>}
         </div>
       </div>
 
       {rows.error && <div className="notice error">{rows.error.message}</div>}
+      {classes.data && !classes.data.length && <p className="muted">Még nincs osztályod. <Link to="/tanar">Osztály létrehozása →</Link></p>}
 
       <div className="stat-row">
         <div className="stat"><b>{sum.n}</b><span>diák</span></div>
@@ -126,7 +154,7 @@ export default function Progress() {
         <table className="table progress-table">
           <thead>
             <tr>
-              {COLS.map(([k, label]) => (
+              {cols.map(([k, label]) => (
                 <th key={k} className="sortable" onClick={() => setSort([k, sort[0] === k ? -sort[1] : k === 'nickname' ? 1 : -1])}>
                   {label}{sort[0] === k ? (sort[1] > 0 ? ' ▲' : ' ▼') : ''}
                 </th>
@@ -134,34 +162,32 @@ export default function Progress() {
             </tr>
           </thead>
           <tbody>
-            {sorted.map((r) => (
+            {shown.map((r) => (
               <tr key={r.id} className={`student-row${r.dead ? ' muted' : ''}`} onClick={() => setPick(r)} title="Kattints: üzenet és ajándék küldése">
-                <td><b>{r.nickname}</b> <span className="praise-hint" aria-hidden>🎁</span>{r.hero_name && <div className="muted small">{r.dead ? '💀 ' : ''}{r.hero_name}</div>}</td>
-                <td>{r.level != null ? <span className="lvl">{r.level}.</span> : <span className="muted small">nincs hős</span>}</td>
-                <td>{r.xp ?? '–'}</td>
-                <td>{r.coins != null ? `🪙 ${r.coins}` : '–'}</td>
-                <td>{r.total_correct ?? '–'}</td>
-                <td>{r.streak ? `🔥 ${r.streak}` : '–'}</td>
-                <td>{r.quiz_count ? <><b>{r.quiz_pct}%</b> <span className="muted small">({r.quiz_count})</span></> : '–'}</td>
-                <td>{r.games ? <>{r.games}× <span className="muted small">max {r.best_game}</span></> : '–'}</td>
-                <td>{fmtTime(r.today_seconds)}</td>
-                <td>{fmtTime(r.week_seconds)}</td>
-                <td>{fmtTime(r.active_seconds)}</td>
-                <td className="small">{ago(r.last_seen)}<div className="muted">{r.visits} belépés</div></td>
+                {cols.map(([k]) => CELL[k](r))}
               </tr>
             ))}
-            {rows.data && !sorted.length && <tr><td colSpan={COLS.length} className="muted">Ebben az osztályban még nincs diák.</td></tr>}
+            {rows.data && !sorted.length && cls && <tr><td colSpan={cols.length} className="muted">Ebben az osztályban még nincs diák.</td></tr>}
           </tbody>
         </table>
       </div>
-      <p className="muted small">
-        A tanulási időt a KorTér mostantól méri: percenként számol, amíg a diák előtt nyitva van az oldal (a háttérben hagyott lap nem számít).
-        A korábbi napokra ezért még nincs adat. Az oszlopfejlécre kattintva rendezheted a táblázatot.
-        Egy diák sorára kattintva üzenetet és ajándék aranyat küldhetsz neki.
-      </p>
+      {compact
+        ? <p className="muted small">{sorted.length > shown.length ? `A legutóbb aktív ${shown.length} diák látszik (összesen ${sorted.length}). ` : ''}Egy diák sorára kattintva üzenetet és ajándék aranyat küldhetsz neki. Minden oszlop és a tevékenységnapló a Részletes eredményeknél.</p>
+        : <p className="muted small">
+          A tanulási időt az alkalmazás percenként méri, amíg a diák előtt nyitva van az oldal (a háttérben hagyott lap nem számít).
+          Az oszlopfejlécre kattintva rendezheted a táblázatot. Egy diák sorára kattintva üzenetet és ajándék aranyat küldhetsz neki.
+        </p>}
       {pick && <StudentPraise student={pick} onClose={() => setPick(null)} onSent={() => setTick((t) => t + 1)} />}
-      {cls && <Activity cls={cls} />}
-      {cls && <Learning cls={cls} />}
+      {children && cls && children(cls)}
+    </>
+  );
+}
+
+export default function Progress() {
+  return (
+    <div className="container page">
+      <p><Link to="/tanar">← Tanári felület</Link></p>
+      <ClassProgress>{(cls) => <><Activity cls={cls} /><Learning cls={cls} /></>}</ClassProgress>
     </div>
   );
 }
