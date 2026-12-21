@@ -17,6 +17,7 @@ import EraDesk, { eraFor } from '../EraDesk.jsx';
 import Cornell from './Cornell.jsx';
 import FullText, { TkPages } from './FullText.jsx';
 import AtlasMaps from '../AtlasMaps.jsx';
+import { leckeExtras, withExtras } from '../leckeExtra.js';
 import { Timeline, periodsOf, mindmapOf } from './NoteVisuals.jsx';
 import MindMap from './MindMap.jsx';
 import FullscreenBox from '../FullscreenBox.jsx';
@@ -333,7 +334,7 @@ export function StudyChapter() {
       try {
         const { data: m } = await supabase.from('materials').select('id,title,subject,topic,body,folder,level').eq('id', mid).single();
         if (!off) setMat(m);
-        const d = await askAI({ action: 'digest', material_id: mid });
+        const d = withExtras(await askAI({ action: 'digest', material_id: mid }), mid, await leckeExtras());
         // illusztrált tanulólap témája: a tanuló a hozzá tartozó tankönyvi fejezetből tanul (pl. Anjou-kor → 3.4)
         const own = d.chapters?.[i]?.pdf;
         if (m?.folder === 'Illusztrált tanulólapok' && Array.isArray(own) && own[0]?.idx != null) {
@@ -343,6 +344,7 @@ export function StudyChapter() {
         if (!off) setDig(d);
         // a fejezet pontos szövege a PDF-ből (MI nélkül); a Mentor is ebből dolgozik, hogy semmi ne maradjon ki
         let secs = [];
+        let bodyPart = '';
         try {
           const sub = al != null ? d.chapters?.[i]?.subs?.[al] : null;
           if (sub?.json) {
@@ -385,14 +387,22 @@ export function StudyChapter() {
             else if (chPdf) pdfLinks.push({ label: d.chapters?.[i]?.title || 'Fejezet', url: fileUrl(chPdf) });
             else if (ownPdf) pdfLinks.push({ label: d.chapters?.[i]?.title || m?.title || 'Tananyag', url: `${fileUrl(ownPdf.path)}#page=${secs[0]?.page || 1}` });
           }
+          // a témához rendelt tankönyvi (Perger) alfejezetek PDF-jei
+          for (const p of sub?.pdfs || []) pdfLinks.push({ label: p.label, url: fileUrl(p.pdf) });
           if (!off) setFull({ secs, from, pdfLinks });
           // nincs szöveges PDF (pl. illusztrált tanulólap): a fejezethez tartozó kép jelenjen meg
           // nincs PDF, de a tananyag szövegként van feltöltve (pl. általános iskolai anyagok): a fejezet része ebből
           if (!secs.length && m?.body && m.body.length > 200) {
             const parts = m.body.split(/\n(?=#{1,3} )/);
             const want = normalize(String(d.chapters?.[i]?.title || '').replace(/^\s*[\d.]+\s*/, '')).slice(0, 25);
-            const part = parts.find((x) => normalize(x.split('\n')[0]).includes(want));
-            if (!off) setFull({ secs, body: part || (d.chapters?.length === 1 ? m.body : '') });
+            let part = parts.find((x) => normalize(x.split('\n')[0]).includes(want));
+            // alfejezet (pl. az emelt szóbeli egy témaköre: „## 16. …”): csak a saját része, a következő azonos szintű címig
+            if (sub?.num) {
+              const own = m.body.split(/\n(?=#{1,2} )/).find((x) => x.startsWith(`## ${sub.num}. `));
+              if (own) part = own;
+            }
+            bodyPart = part || '';
+            if (!off) setFull({ secs, pdfLinks, body: part || (d.chapters?.length === 1 ? m.body : '') });
           }
           if ((!secs.length || from?.length) && !(m?.body && m.body.length > 200)) {
             const { data: fl } = await supabase.from('material_files').select('path,name,mime,sort').eq('material_id', mid).order('sort');
@@ -409,7 +419,7 @@ export function StudyChapter() {
             }
           }
         } catch (e) { if (!off) setFull({ error: `A PDF szövegét nem sikerült kinyerni: ${e.message}` }); }
-        const fulltext = secsText(secs);
+        const fulltext = secsText(secs) || bodyPart;
         const c = await askAI({ action: 'chapter', material_id: mid, idx: key, fulltext });
         if (!off) setCh(c);
       } catch (e) { if (!off) setErr(e.message); }

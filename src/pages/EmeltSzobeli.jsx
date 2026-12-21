@@ -1,0 +1,45 @@
+// Emelt szintű szóbeli érettségi, 2027: a hivatalos 30 témakör hat egységben.
+// A témakörök az „Emelt szóbeli 2027” tananyag leckéi: kidolgozás, Cornell-jegyzet, tankönyvi oldalak és atlasztérképek.
+import { Link } from 'react-router-dom';
+import { supabase } from '../supabase.js';
+import { useAsync } from '../useAsync.js';
+import { leckeExtras, withExtras } from '../leckeExtra.js';
+
+export const EMELT_MID = '110f7d2d-ced5-4158-94e4-4d0280dbddfe';
+
+export default function EmeltSzobeli() {
+  const dig = useAsync(async () => {
+    const { data, error } = await supabase.from('material_digests').select('data').eq('material_id', EMELT_MID).maybeSingle();
+    if (error) throw new Error(error.message);
+    return withExtras(data?.data || null, EMELT_MID, await leckeExtras());
+  }, []);
+  const chs = dig.data?.chapters || [];
+  return (
+    <div className="container page emelt-page">
+      <p className="emp-kicker">Történelem · emelt szint</p>
+      <h1>Emelt szóbeli témakörök 2027</h1>
+      <p className="muted">
+        A hivatalos 2027-es tematika 30 témaköre hat egységben. Mindegyik egy lecke: a teljes kidolgozás a „Tananyag” fülön,
+        mellette Cornell-jegyzet, a témához illő tankönyvi oldalak és atlasztérképek. Az emelt szintű szóbeli feleletre
+        kb. 15 perc jut, a témakört a vizsgán egy forrás alapján kell kifejteni.
+      </p>
+      {dig.loading && <p className="muted">Betöltés…</p>}
+      {dig.error && <div className="notice error">{dig.error.message}</div>}
+      {!dig.loading && !chs.length && !dig.error && <p className="muted">A témakörök még nincsenek feltöltve.</p>}
+      {chs.map((c) => (
+        <section key={c.idx} className="emelt-unit">
+          <h2>{c.title}</h2>
+          <div className="emelt-grid">
+            {(c.subs || []).map((s, k) => (
+              <Link key={s.num} to={`/tanulas/${EMELT_MID}/${c.idx}?al=${k}`} className="emelt-card">
+                <span className="emelt-num">{s.num}.</span>
+                <span className="emelt-t">{s.title}</span>
+                <span className="small muted">{s.scope === 'magyar' ? 'Magyar' : 'Egyetemes'} történelem · {s.from < 0 ? `Kr. e. ${-s.from}` : s.from}–{s.to}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}

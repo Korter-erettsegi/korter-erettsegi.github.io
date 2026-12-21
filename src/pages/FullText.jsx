@@ -32,9 +32,9 @@ export default function FullText({ secs, from, images, body, loading, error, pdf
   const [zoomAt, setZoomAt] = useState(null);
   const [view, setView] = useState('pontok'); // pontok | szoveg | pdf | tk
   const [tkOnly, setTkOnly] = useState(false);
-  if (tk?.length && (tkOnly || !secs?.length) && !loading) return (
+  if (tk?.length && (tkOnly || (!secs?.length && !body)) && !loading) return (
     <div className="fulltext">
-      {secs?.length > 0 && <button className="btn btn-sm no-print" onClick={() => setTkOnly(false)}>← Vissza a tananyag szövegéhez</button>}
+      {(secs?.length > 0 || body) && <button className="btn btn-sm no-print" onClick={() => setTkOnly(false)}>← Vissza a tananyag szövegéhez</button>}
       <TkPages tk={tk} />
     </div>
   );
@@ -46,7 +46,13 @@ export default function FullText({ secs, from, images, body, loading, error, pdf
       <div className="zoomable">{images.map((im) => <img key={im.url} src={im.url} alt={im.name} style={{ width: '100%', height: 'auto', borderRadius: 8, display: 'block', margin: '8px 0', cursor: 'zoom-in' }} />)}</div>
     </div>
   );
-  if (!secs?.length && body) return <div className="fulltext"><p className="small muted">A fejezet <b>teljes szövege</b>, ahogy a tananyagba fel lett töltve.</p><div dangerouslySetInnerHTML={{ __html: mdToHtml(body) }} /></div>;
+  if (!secs?.length && body) return (
+    <div className="fulltext">
+      <p className="small muted row space wrap gap"><span>A fejezet <b>teljes szövege</b>, ahogy a tananyagba fel lett töltve.</span>
+        {tk?.length > 0 && <button className="btn btn-sm no-print" onClick={() => setTkOnly(true)}>📗 Tankönyvi oldalak ({[...new Set(tk.map((l) => `${l.b}.`))].join(', ')} évf.)</button>}</p>
+      <div dangerouslySetInnerHTML={{ __html: mdToHtml(body) }} />
+    </div>
+  );
   if (!secs?.length) return <p className="muted">Ehhez a fejezethez nincs szöveges PDF (a tananyag Word-fájl, kép vagy beszkennelt oldal). Ilyenkor a Vázlat fül a Mentor feldolgozását mutatja.</p>;
   return (
     <div className="fulltext">
