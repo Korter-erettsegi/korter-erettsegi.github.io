@@ -186,7 +186,7 @@ function TeacherView() {
   const rows = useAsync(async () => {
     if (!cls || !supabase) return null;
     const { data, error } = await supabase.rpc('lexmem_class', { p_class: cls });
-    if (error) throw new Error(/function|does not exist/i.test(error.message) ? 'Ehhez le kell futtatni a supabase/67_fogalom_memoria.sql fájlt.' : error.message);
+    if (error) throw new Error(/function|does not exist/i.test(error.message) ? 'Ehhez le kell futtatni a supabase mappában lévő …_fogalom_memoria.sql fájlt a Supabase SQL Editorban.' : error.message);
     return data || [];
   }, [cls]);
   const now = Date.now();
@@ -197,7 +197,7 @@ function TeacherView() {
     rows.data.forEach((r) => {
       if (!byId.has(r.item)) return;
       const st = stateOf({ box: r.box, last: Date.parse(r.last_at) }, now).status;
-      const p = people.get(r.member_id) || { nickname: r.nickname, known: 0, fading: 0, due: 0 };
+      const p = people.get(r.member_id) || { id: r.member_id, nickname: r.nickname, known: 0, fading: 0, due: 0 };
       p.known++; if (st === 'halvanyul') p.fading++; if (st === 'lejart') p.due++;
       people.set(r.member_id, p);
       if (st !== 'friss') fade.set(r.item, (fade.get(r.item) || 0) + 1);
@@ -224,7 +224,7 @@ function TeacherView() {
       {view && (view.people.length ? <>
         <div className="table-wrap"><table className="table lm-table">
           <thead><tr><th>Diák</th><th>Tudja</th><th>Halványul</th><th>Lejárt</th></tr></thead>
-          <tbody>{view.people.map((p) => <tr key={p.nickname}><td>{p.nickname}</td><td>{p.known}</td><td>{p.fading}</td><td>{p.due}</td></tr>)}</tbody>
+          <tbody>{view.people.map((p) => <tr key={p.id}><td>{p.nickname}</td><td>{p.known}</td><td>{p.fading}</td><td>{p.due}</td></tr>)}</tbody>
         </table></div>
         <h2 className="kt-section-t">Leginkább halványuló elemek</h2>
         {view.top.length ? <ol className="lm-top">{view.top.map(({ item, n }) => <li key={item.id}><b>{item.t}</b> <span className="muted small">({item.c}, {item.tk})</span> – {n} diáknál</li>)}</ol>

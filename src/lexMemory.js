@@ -55,3 +55,16 @@ export function reviewQueue(items, mem, now, limit = 20) {
   const old = (a, b) => mem[a.id].last - mem[b.id].last;
   return [...due.sort(old), ...fading.sort(old)].slice(0, limit);
 }
+
+// Szerver és böngésző összefésülése. A szerver az irányadó; a helyben, szinkron nélkül tett jelölések
+// (p: 1) akkor maradnak, ha újabbak, és feltöltendők. A helyben törölt elemek (del) kimaradnak.
+export function mergeMemory(local, srv, del = []) {
+  const mem = {}; const upload = [];
+  const gone = new Set(del);
+  for (const [id, r] of Object.entries(srv)) if (!gone.has(id)) mem[id] = { box: r.box, last: r.last };
+  for (const [id, r] of Object.entries(local)) {
+    if (!r.p || gone.has(id)) continue;
+    if (!srv[id] || srv[id].last < r.last) { mem[id] = { box: r.box, last: r.last }; upload.push({ item: id, box: r.box, last: r.last }); }
+  }
+  return { mem, upload };
+}

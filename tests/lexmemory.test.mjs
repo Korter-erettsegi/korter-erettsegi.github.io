@@ -48,3 +48,17 @@ test('reviewQueue: 20 elem, legrégebbi elöl', () => {
   assert.equal(q.length, 20);
   assert.equal(q[0].id, 'x24');
 });
+
+test('mergeMemory: szerver az irányadó, a függő helyi jelölések megmaradnak és feltöltődnek', async () => {
+  const { mergeMemory } = await import('../src/lexMemory.js');
+  const local = {
+    a: { box: 1, last: 50 },            // szinkronizált, máshol törölték → eltűnik
+    b: { box: 2, last: 90, p: 1 },      // helyben újabb → marad, feltöltendő
+    c: { box: 0, last: 10, p: 1 },      // szerveren újabb → szerveré
+    d: { box: 0, last: 5, p: 1 },       // csak helyben → marad, feltöltendő
+  };
+  const srv = { b: { box: 1, last: 60 }, c: { box: 3, last: 80 }, e: { box: 0, last: 70 } };
+  const { mem, upload } = mergeMemory(local, srv, ['e']);
+  assert.deepEqual(mem, { b: { box: 2, last: 90 }, c: { box: 3, last: 80 }, d: { box: 0, last: 5 } });
+  assert.deepEqual(upload.map((r) => r.item).sort(), ['b', 'd']);
+});
