@@ -8,7 +8,7 @@ export async function askAI(body) {
   if (!supabase) throw new Error('A tárhely nincs beállítva.');
   // előre elkészített leckeanyag (tools/lecke/build.py, most az Emelt szóbeli 2027 leckéi): MI nélkül, azonnal
   if (body?.action === 'chapter' && body.material_id && body.idx != null && !body.force) {
-    const ready = await fetch(new URL(`data/lecke/${body.material_id}/${body.idx}.json`, document.baseURI)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const ready = await fetch(new URL(`data/lecke/${body.material_id}/${body.idx}.json`, document.baseURI), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     if (ready) return ready;
   }
   const st = getStudent();

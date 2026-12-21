@@ -93,7 +93,7 @@ export async function lessonItems(spec) {
   const key = al != null && al !== '' ? 1000 + Number(idx) * 50 + Number(al) : Number(idx);
   // előbb az előre elkészített leckeanyag (public/data/lecke), utána a Mentor feldolgozása
   let c = null;
-  try { const r = await fetch(new URL(`data/lecke/${mid}/${key}.json`, document.baseURI)); if (r.ok) c = await r.json(); } catch { /* nincs kész anyag */ }
+  try { const r = await fetch(new URL(`data/lecke/${mid}/${key}.json`, document.baseURI), { cache: 'no-cache' }); if (r.ok) c = await r.json(); } catch { /* nincs kész anyag */ }
   if (!c) { const { data } = await supabase.from('material_chapters').select('data').eq('material_id', mid).eq('idx', key).maybeSingle(); c = data?.data; }
   if (!c) return null;
   const tk = c.title || 'Lecke';
