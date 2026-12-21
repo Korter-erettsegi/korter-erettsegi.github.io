@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { loadEsszek, ESSAY_KINDS, LEVELS, normalize, wordCount } from '../data.js';
+import { loadEsszek, ESSAY_KINDS, LEVELS, normalize, wordCount, essayLimit } from '../data.js';
 import { useAsync } from '../useAsync.js';
 import EraDesk, { eraFor } from '../EraDesk.jsx';
 import { useHero } from '../hero.jsx';
@@ -136,7 +136,7 @@ function Sample({ e }) {
           </p>
         ))}
       </div>
-      <div className="muted small">{wordCount(e.essay.map((s) => s.text).join(' '))} szó</div>
+      <div className="muted small">{wordCount(e.essay.map((s) => s.text).join(' '))} szó{(() => { const l = essayLimit(e.level, e.kind); return l ? ` (előírás: ${l[0]}–${l[1]} szó)` : ''; })()}</div>
     </div>
   );
 }
@@ -146,16 +146,32 @@ function HeroClaim({ e, wc }) {
   const key = `kortar-essay-claim-${e.id}`;
   const [claimed, setClaimed] = useState(() => { try { return !!localStorage.getItem(key); } catch { return false; } });
   if (!hero?.avatar) return null;
-  const need = e.kind === 'rovid' ? 120 : 250;
+  const need = essayLimit(e.level, e.kind)?.[0] ?? (e.kind === 'rovid' ? 100 : 210);
   if (claimed) return <div className="tip">✔ Ezért az esszéért már megkaptad az aranyat. Mutasd meg a tanárodnak is!</div>;
   return (
     <div className="claim">
       <span>{wc < need ? `Még ${need - wc} szó, és a hősöd jutalmat kap ✍️` : 'Kész az esszéd? A hősöd jutalmat kap érte!'}</span>
-      <button className="btn btn-primary btn-sm" disabled={wc < need} onClick={async () => {
+      <button className="btn btn-primary btn-sm" disabled={wc < need} title={`Legalább ${need} szó kell (a vizsgán előírt minimum).`} onClick={async () => {
         const r = await hero.reward(e.kind === 'rovid' ? 5 : 10, 'essze', 'forras');
         if (r) { try { localStorage.setItem(key, '1'); } catch { /* nincs tárhely */ } setClaimed(true); }
       }}>Kész vagyok 🪙</button>
     </div>
+  );
+}
+
+// Terjedelemjelző: a vizsgaleírás szerinti min–max szószám, kb. 8 szó = 1 sor a vizsgalapon
+function WordMeter({ e, wc }) {
+  const lim = essayLimit(e.level, e.kind);
+  if (!lim) return <span>{wc} szó</span>;
+  const [lo, hi] = lim;
+  const st = wc === 0 ? '' : wc < lo ? 'low' : wc > hi ? 'high' : 'ok';
+  const msg = wc === 0 ? '' : wc < lo ? `még legalább ${lo - wc} szó` : wc > hi ? `${wc - hi} szóval túl hosszú` : 'megfelelő terjedelem ✓';
+  const pct = Math.min(100, Math.round((wc / hi) * 100));
+  return (
+    <span className={`wordmeter ${st}`} title={`Előírt terjedelem: ${lo}–${hi} szó (kb. ${Math.round(lo / 8)}–${Math.round(hi / 8)} sor)`}>
+      <b>{wc}</b> / {lo}–{hi} szó{msg && <> · {msg}</>}
+      <i className="wordmeter-bar"><i style={{ width: `${pct}%` }} /><i className="wordmeter-lo" style={{ left: `${Math.round((lo / hi) * 100)}%` }} /></i>
+    </span>
   );
 }
 
@@ -179,7 +195,7 @@ function Writer({ e, text, setText, showGloss, setShowGloss }) {
             onChange={(ev) => setText(ev.target.value)}
           />
           <div className="row space muted small">
-            <span>{wc} szó</span>
+            <WordMeter e={e} wc={wc} />
             <span className="row gap">
               <button className="btn btn-sm" onClick={() => navigator.clipboard?.writeText(text)}>Másolás</button>
               <button className="btn btn-sm" onClick={() => { if (confirm('Biztosan törlöd a szöveget?')) setText(''); }}>Törlés</button>
