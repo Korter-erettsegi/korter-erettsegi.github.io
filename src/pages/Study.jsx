@@ -4,8 +4,8 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { LessonSources } from '../ValogatottForrasok.jsx';
 import TopicSources from '../TopicSources.jsx';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { useSubject, SubjectTabs, setSubject, isExamMat } from '../subject.jsx';
-import { useExamAccess } from '../features.js';
+import { useSubject, SubjectTabs, setSubject, isExamMat, isEmeltMat, EMELT_MID } from '../subject.jsx';
+import { useExamAccess, useEmeltAccess } from '../features.js';
 import { supabase, fileUrl } from '../supabase.js';
 import { normalize } from '../data.js';
 import { useAuth } from '../App.jsx';
@@ -58,6 +58,7 @@ export function StudyHome() {
   const go = useNavigate();
   const [subj] = useSubject();
   const examOk = useExamAccess();
+  const emeltOk = useEmeltAccess();
   useEffect(() => { const t = sp.get('t'); if (t) setSubject(t); }, []);
   // szint: érettségi vagy általános iskola (5–8. évfolyam)
   const [alt, setAltRaw] = useState(() => sp.get('szint') === 'alt' || (() => { try { return localStorage.getItem('kortar-szint') === 'alt'; } catch { return false; } })());
@@ -76,7 +77,7 @@ export function StudyHome() {
   // a még fel nem dolgozott tananyagokat egymás után feldolgoztatjuk
   // csak a kiválasztott tantárgy anyagai; a feldolgozhatatlanokat (pl. túl nagy PDF) kihagyjuk, és nem próbáljuk újra minden látogatáskor
   const [failed, setFailed] = useState(() => { try { return JSON.parse(localStorage.getItem('kortar-study-failed') || '{}'); } catch { return {}; } });
-  const missing = (mats || []).filter((m) => (!isExamMat(m) || examOk(m.subject)) && !m.digest && (m.subject === 'foldrajz') === (subj === 'foldrajz') && !failed[m.id]);
+  const missing = (mats || []).filter((m) => (!isExamMat(m) || examOk(m.subject)) && (!isEmeltMat(m) || emeltOk) && !m.digest && (m.subject === 'foldrajz') === (subj === 'foldrajz') && !failed[m.id]);
   const running = useRef(false);
   const runQueue = async (list) => {
     running.current = true;
@@ -105,7 +106,7 @@ export function StudyHome() {
   const isGeo = (m) => m.subject === 'foldrajz';
   const isAlt = (m) => m.level === 'alt';
   // földrajz (érettségi): csak a tankönyvi leckékre bontott 9–10–11. évfolyamos tananyag
-  const subjMats = (mats || []).filter((m) => (subj === 'foldrajz') === isGeo(m) && isAlt(m) === alt && (!isExamMat(m) || examOk(m.subject)) && (subj !== 'foldrajz' || alt || m.digest?.geo) && (subj !== 'tortenelem' || !alt || m.digest?.geo));
+  const subjMats = (mats || []).filter((m) => (subj === 'foldrajz') === isGeo(m) && isAlt(m) === alt && (!isExamMat(m) || examOk(m.subject)) && (!isEmeltMat(m) || emeltOk) && (subj !== 'foldrajz' || alt || m.digest?.geo) && (subj !== 'tortenelem' || !alt || m.digest?.geo));
   const altCount = (mats || []).filter(isAlt).length;
   // a tankönyvi fejezetek alfejezetenként (x.y.z) jelennek meg az idővonalon, mindegyik a saját PDF-jével
   const chapters = useMemo(() => subjMats.flatMap((m) => (m.digest?.chapters || []).flatMap((c) => (c.subs?.length
@@ -297,6 +298,13 @@ const LESSON_TABS = [['teljes', 'Tananyag'], ['vazlat', 'Vázlat'], ['cornell', 
 const EXTRA_TABS = [['tankonyv', 'Tankönyv oldalai'], ['evszamok', 'Évszámok'], ['szemelyek', 'Személyek és helyek'], ['ok', 'Ok és okozat'], ['forrasok', 'Források'], ['kerdezz', 'Kérdezz a Mentortól'], ['video', 'Videók']];
 
 export function StudyChapter() {
+  const emeltOk = useEmeltAccess();
+  const { mid } = useParams();
+  if (!emeltOk && mid === EMELT_MID) return <div className="container page"><h1>Emelt szóbeli témakörök</h1><p className="muted">Ezt a tananyagot a tanárod még nem osztotta meg veled.</p><p><Link to="/tanulas">← Vissza a Tanuláshoz</Link></p></div>;
+  return <StudyChapterInner />;
+}
+
+function StudyChapterInner() {
   const { mid, idx } = useParams();
   const go = useNavigate();
   const i = Number(idx) || 0;

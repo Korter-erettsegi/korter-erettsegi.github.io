@@ -1,0 +1,212 @@
+{
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1000": {
+  "label": "1. Mezőgazdasági és ipari termelés, kereskedelem a középkorban és a kora újkori Európában",
+  "num": "1",
+  "req": "2.2",
+  "reqTitle": "Mezőgazdasági és ipari termelés, kereskedelem a középkorban és a kora újkori Európában",
+  "temakor": "I. Gazdaság, gazdaságpolitika, anyagi kultúra"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1001": {
+  "label": "2. Magyarország gazdasága a 14–15. században (Anjou-kor, Hunyadi Mátyás)",
+  "num": "2",
+  "req": "2.6",
+  "reqTitle": "Magyarország gazdasága a 14–15. században (Anjou-kor, Hunyadi Mátyás)",
+  "temakor": "I. Gazdaság, gazdaságpolitika, anyagi kultúra"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1002": {
+  "label": "3. A világgazdasági válság és kezelése (USA, Németország)",
+  "num": "3",
+  "req": "5.4",
+  "reqTitle": "A világgazdasági válság és kezelése (USA, Németország)",
+  "temakor": "I. Gazdaság, gazdaságpolitika, anyagi kultúra"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1003": {
+  "label": "4. Magyarország gazdasága 1867-től a 20. század végéig (gazdasági változások a dualizmus korában, a trianoni béke gazdasági hatásai, gazdasági konszolidáció az 1920-as években és a gazdasági válság, a Rákosi- és a Kádár-korszak gazdasága, gazdasági rendszerváltoztatás)",
+  "num": "4",
+  "req": "4.8",
+  "reqTitle": "Magyarország gazdasága 1867-től a 20. század végéig (gazdasági változások a dualizmus korában, a trianoni béke gazdasági hatásai, gazdasági konszolidáció az 1920-as években és a gazdasági válság, a Rákosi- és a Kádár-korszak gazdasága, gazdasági rendszerváltoztatás)",
+  "temakor": "I. Gazdaság, gazdaságpolitika, anyagi kultúra"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1050": {
+  "label": "5. Az Erdélyi Fejedelemség a 16–17. században",
+  "num": "5",
+  "req": "3.3",
+  "reqTitle": "Az Erdélyi Fejedelemség a 16–17. században",
+  "temakor": "II. Népesség, település, életmód"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1051": {
+  "label": "6. Demográfiai és etnikai változások Magyarországon a 18. századtól az 1920-as évekig",
+  "num": "6",
+  "req": "3.5",
+  "reqTitle": "Demográfiai és etnikai változások Magyarországon a 18. századtól az 1920-as évekig",
+  "temakor": "II. Népesség, település, életmód"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1052": {
+  "label": "7. Az ipari forradalmak társadalmi háttere és hatásai",
+  "num": "7",
+  "req": "4.2",
+  "reqTitle": "Az ipari forradalmak társadalmi háttere és hatásai",
+  "temakor": "II. Népesség, település, életmód"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1053": {
+  "label": "8. Az életmód és a mindennapok a szocialista Magyarországon",
+  "num": "8",
+  "req": "6.3",
+  "reqTitle": "Az életmód és a mindennapok a szocialista Magyarországon",
+  "temakor": "II. Népesség, település, életmód"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1054": {
+  "label": "9. Demográfiai változások, a népmozgások irányai a világban és Magyarországon 1945-től napjainkig",
+  "num": "9",
+  "req": "7.1",
+  "reqTitle": "Demográfiai változások, a népmozgások irányai a világban és Magyarországon 1945-től napjainkig",
+  "temakor": "II. Népesség, település, életmód"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1100": {
+  "label": "10. A középkori társadalom és állam Nyugat-Európában",
+  "num": "10",
+  "req": "2.2",
+  "reqTitle": "A középkori társadalom és állam Nyugat-Európában",
+  "temakor": "III. Egyén, közösség, társadalom"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1101": {
+  "label": "11. A magyarság és Magyarország története a 14. század elejéig",
+  "num": "11",
+  "req": "2.4",
+  "reqTitle": "A magyarság és Magyarország története a 14. század elejéig",
+  "temakor": "III. Egyén, közösség, társadalom"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1102": {
+  "label": "12. Rendi fejlődés Magyarországon",
+  "num": "12",
+  "req": "2.5",
+  "reqTitle": "Rendi fejlődés Magyarországon",
+  "temakor": "III. Egyén, közösség, társadalom"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1103": {
+  "label": "13. A középkor és a kora újkor kultúrája Európában és Magyarországon",
+  "num": "13",
+  "req": "2.3",
+  "reqTitle": "A középkor és a kora újkor kultúrája Európában és Magyarországon",
+  "temakor": "III. Egyén, közösség, társadalom"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1104": {
+  "label": "14. Rendi és abszolutista törekvések Magyarországon, a magyar rendek és a Habsburg udvar konfliktusai és együttműködése a 17–18. században",
+  "num": "14",
+  "req": "3.4",
+  "reqTitle": "Rendi és abszolutista törekvések Magyarországon, a magyar rendek és a Habsburg udvar konfliktusai és együttműködése a 17–18. században",
+  "temakor": "III. Egyén, közösség, társadalom"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1150": {
+  "label": "15. A modern demokráciák 17–18. századi gyökerei (angol alkotmányos monarchia, az Egyesült Államok alkotmánya)",
+  "num": "15",
+  "req": "3.6",
+  "reqTitle": "A modern demokráciák 17–18. századi gyökerei (angol alkotmányos monarchia, az Egyesült Államok alkotmánya)",
+  "temakor": "IV. Politikai berendezkedések a modern korban"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1151": {
+  "label": "16. A reformkor, az 1848–49-es forradalom és szabadságharc (a reformkor fő kérdései, Széchenyi és Kossuth programja és vitája, a rendi országgyűlés és a megyerendszer, a pesti forradalom és az áprilisi törvények, a szabadságharc politikai eseményei)",
+  "num": "16",
+  "req": "4.3",
+  "reqTitle": "A reformkor, az 1848–49-es forradalom és szabadságharc (a reformkor fő kérdései, Széchenyi és Kossuth programja és vitája, a rendi országgyűlés és a megyerendszer, a pesti forradalom és az áprilisi törvények, a szabadságharc politikai eseményei)",
+  "temakor": "IV. Politikai berendezkedések a modern korban"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1152": {
+  "label": "17. A polgári nemzetállam jellemzői, alkotmányosság és jogegyenlőség (Németország, az Egyesült Államok, Magyarország)",
+  "num": "17",
+  "req": "4.7",
+  "reqTitle": "A polgári nemzetállam jellemzői, alkotmányosság és jogegyenlőség (Németország, az Egyesült Államok, Magyarország)",
+  "temakor": "IV. Politikai berendezkedések a modern korban"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1153": {
+  "label": "18. Az Európai Unió (kialakulása és működése) és Magyarország az Európai Unióban",
+  "num": "18",
+  "req": "7.1",
+  "reqTitle": "Az Európai Unió (kialakulása és működése) és Magyarország az Európai Unióban",
+  "temakor": "IV. Politikai berendezkedések a modern korban"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1154": {
+  "label": "19. Az országgyűlési választási rendszer a mai Magyarországon",
+  "num": "19",
+  "req": "7.2",
+  "reqTitle": "Az országgyűlési választási rendszer a mai Magyarországon",
+  "temakor": "IV. Politikai berendezkedések a modern korban"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1200": {
+  "label": "20. Ókori államberendezkedések (Athén, Róma – Julius Caesar egyeduralmi kísérlete, Augustus principátusa)",
+  "num": "20",
+  "req": "1.1",
+  "reqTitle": "Ókori államberendezkedések (Athén, Róma – Julius Caesar egyeduralmi kísérlete, Augustus principátusa)",
+  "temakor": "V. Politikai intézmények, eszmék, ideológiák"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1201": {
+  "label": "21. A monoteista vallások (a zsidó vallás, a kereszténység kialakulása, tanai, elterjedése, az iszlám vallás és az arab hódítás)",
+  "num": "21",
+  "req": "1.3",
+  "reqTitle": "A monoteista vallások (a zsidó vallás, a kereszténység kialakulása, tanai, elterjedése, az iszlám vallás és az arab hódítás)",
+  "temakor": "V. Politikai intézmények, eszmék, ideológiák"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1202": {
+  "label": "22. A reformáció és az ellenreformáció / katolikus megújulás Európában és Magyarországon",
+  "num": "22",
+  "req": "3.2",
+  "reqTitle": "A reformáció és az ellenreformáció / katolikus megújulás Európában és Magyarországon",
+  "temakor": "V. Politikai intézmények, eszmék, ideológiák"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1203": {
+  "label": "23. A francia forradalom és következményei (Emberi és polgári jogok nyilatkozata, jakobinus diktatúra, napóleoni háborúk és a bécsi kongresszus)",
+  "num": "23",
+  "req": "3.6",
+  "reqTitle": "A francia forradalom és következményei (Emberi és polgári jogok nyilatkozata, jakobinus diktatúra, napóleoni háborúk és a bécsi kongresszus)",
+  "temakor": "V. Politikai intézmények, eszmék, ideológiák"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1204": {
+  "label": "24. A felvilágosodás és a 19. század eszméi",
+  "num": "24",
+  "req": "3.6",
+  "reqTitle": "A felvilágosodás és a 19. század eszméi",
+  "temakor": "V. Politikai intézmények, eszmék, ideológiák"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1205": {
+  "label": "25. A két világháború közötti diktatúrák és ideológiájuk (a kommunista Szovjetunió, az olasz fasizmus, a nemzetiszocialista Németország)",
+  "num": "25",
+  "req": "5.4",
+  "reqTitle": "A két világháború közötti diktatúrák és ideológiájuk (a kommunista Szovjetunió, az olasz fasizmus, a nemzetiszocialista Németország)",
+  "temakor": "V. Politikai intézmények, eszmék, ideológiák"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1250": {
+  "label": "26. Magyar–török küzdelmek a 15–17. században",
+  "num": "26",
+  "req": "2.6",
+  "reqTitle": "Magyar–török küzdelmek a 15–17. században",
+  "temakor": "VI. Nemzetközi konfliktusok és együttműködés"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1251": {
+  "label": "27. Magyarország az első és a második világháborúban",
+  "num": "27",
+  "req": "5.1",
+  "reqTitle": "Magyarország az első és a második világháborúban",
+  "temakor": "VI. Nemzetközi konfliktusok és együttműködés"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1252": {
+  "label": "28. A zsidóság jogfosztásának folyamata és a holokauszt Európában és Magyarországon",
+  "num": "28",
+  "req": "4.9",
+  "reqTitle": "A zsidóság jogfosztásának folyamata és a holokauszt Európában és Magyarországon",
+  "temakor": "VI. Nemzetközi konfliktusok és együttműködés"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1253": {
+  "label": "29. A kétpólusú világrend",
+  "num": "29",
+  "req": "6.1",
+  "reqTitle": "A kétpólusú világrend",
+  "temakor": "VI. Nemzetközi konfliktusok és együttműködés"
+ },
+ "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1254": {
+  "label": "30. Az 1956-os forradalom és szabadságharc",
+  "num": "30",
+  "req": "6.3",
+  "reqTitle": "Az 1956-os forradalom és szabadságharc",
+  "temakor": "VI. Nemzetközi konfliktusok és együttműködés"
+ }
+}

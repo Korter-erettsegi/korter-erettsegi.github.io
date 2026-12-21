@@ -4,10 +4,17 @@ import { Link } from 'react-router-dom';
 import { supabase } from '../supabase.js';
 import { useAsync } from '../useAsync.js';
 import { leckeExtras, withExtras } from '../leckeExtra.js';
+import { useEmeltAccess } from '../features.js';
 
 export const EMELT_MID = '110f7d2d-ced5-4158-94e4-4d0280dbddfe';
 
 export default function EmeltSzobeli() {
+  const ok = useEmeltAccess();
+  if (!ok) return <div className="container page"><h1>Emelt szóbeli témakörök 2027</h1><p className="muted">Ezt a tananyagot a tanárod még nem osztotta meg veled.</p></div>;
+  return <EmeltList />;
+}
+
+function EmeltList() {
   const dig = useAsync(async () => {
     const { data, error } = await supabase.from('material_digests').select('data').eq('material_id', EMELT_MID).maybeSingle();
     if (error) throw new Error(error.message);

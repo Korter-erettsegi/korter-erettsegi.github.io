@@ -1,0 +1,106 @@
+// Kezdőlap: az Emelt szóbeli 2027 témakörei. Csak az látja, akinek a tanár megosztotta;
+// a tanár a „Kik láthatják?” gombbal osztályonként vagy diákonként választ.
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { supabase } from './supabase.js';
+import { useAuth } from './App.jsx';
+import { useEmeltAccess, EMELT_FEATURE } from './features.js';
+import { toast } from './hero.jsx';
+
+function SharePicker({ onClose }) {
+  const [classes, setClasses] = useState([]);
+  const [cls, setCls] = useState('');
+  const [students, setStudents] = useState(null);
+  const [on, setOn] = useState(new Set()); // a megosztás kulcsai ebben az osztályban
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    supabase.from('classes').select('id,name').order('name').then(({ data }) => {
+      setClasses(data || []);
+      if (data?.length) setCls((c) => c || data[0].id);
+    });
+  }, []);
+  useEffect(() => {
+    if (!cls) return;
+    let off = false;
+    setStudents(null);
+    (async () => {
+      const [{ data: st, error }, { data: f }] = await Promise.all([
+        supabase.rpc('teacher_progress', { p_class: cls }),
+        supabase.from('feature_classes').select('feature').eq('class_id', cls).like('feature', `${EMELT_FEATURE}%`),
+      ]);
+      if (off) return;
+      if (error) toast(error.message, 'bad');
+      setStudents([...(st || [])].sort((a, b) => String(a.nickname).localeCompare(String(b.nickname), 'hu')));
+      setOn(new Set((f || []).map((x) => x.feature)));
+    })();
+    return () => { off = true; };
+  }, [cls]);
+  useEffect(() => {
+    const k = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, [onClose]);
+
+  const set = async (feature, want) => {
+    setBusy(true);
+    const { error } = want
+      ? await supabase.from('feature_classes').insert({ feature, class_id: cls })
+      : await supabase.from('feature_classes').delete().eq('feature', feature).eq('class_id', cls);
+    setBusy(false);
+    if (error) { toast(error.message, 'bad'); return false; }
+    setOn((s) => { const n = new Set(s); if (want) n.add(feature); else n.delete(feature); return n; });
+    return true;
+  };
+  const whole = on.has(EMELT_FEATURE);
+  const key = (id) => `${EMELT_FEATURE}:${id}`;
+  const setAll = async (want) => {
+    for (const s of students || []) { if (on.has(key(s.id)) !== want) { if (!(await set(key(s.id), want))) return; } }
+  };
+  const n = (students || []).filter((s) => whole || on.has(key(s.id))).length;
+
+  return (
+    <div className="modal-back" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="modal emelt-share" role="dialog" aria-modal="true" aria-label="Ki láthatja az Emelt szóbeli témaköröket?">
+        <div className="row space center-v"><h2 className="m0">Ki láthatja?</h2><button className="btn btn-sm" onClick={onClose}>✕</button></div>
+        <p className="small muted">Akit kipipálsz, annak a kezdőlapján és a Tanulás fülön megjelenik a 30 emelt szóbeli témakör, és a leckékből játszhat is. A többiek nem látják.</p>
+        <div className="seg wrap">{classes.map((c) => <button key={c.id} className={cls === c.id ? 'on' : ''} onClick={() => setCls(c.id)}>{c.name}</button>)}</div>
+        {students === null ? <p className="muted">Betöltés…</p> : (
+          <>
+            <label className="check emelt-whole"><input type="checkbox" checked={whole} disabled={busy} onChange={(e) => set(EMELT_FEATURE, e.target.checked)} /> <b>Az egész osztály</b> (az új diákok is)</label>
+            {!whole && (
+              <>
+                <div className="row gap wrap"><button className="btn btn-sm" disabled={busy} onClick={() => setAll(true)}>Mindenkit kijelöl</button><button className="btn btn-sm" disabled={busy} onClick={() => setAll(false)}>Senkit</button></div>
+                <ul className="emelt-students">
+                  {students.map((s) => (
+                    <li key={s.id}><label className="check"><input type="checkbox" checked={on.has(key(s.id))} disabled={busy} onChange={(e) => set(key(s.id), e.target.checked)} /> {s.nickname}</label></li>
+                  ))}
+                  {!students.length && <li className="muted">Ebben az osztályban még nincs diák.</li>}
+                </ul>
+              </>
+            )}
+            <p className="small"><b>{n}</b> / {students.length} diák látja ebben az osztályban.</p>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default function EmeltCard({ to = '/szobeli-emelt' }) {
+  const { isTeacher } = useAuth();
+  const ok = useEmeltAccess();
+  const [pick, setPick] = useState(false);
+  if (!ok) return null;
+  return (
+    <div className="emelt-home">
+      <Link to={to} className="emelt-home-link">
+        <span className="emelt-home-ic" aria-hidden>🎓</span>
+        <span><b>Emelt szóbeli témakörök 2027</b><span className="small">A hivatalos 30 témakör leckeként: kidolgozás, Cornell-jegyzet, kártyák, kvíz és játékok.</span></span>
+        <em>Megnyitom →</em>
+      </Link>
+      {isTeacher && <button className="btn btn-sm" onClick={() => setPick(true)}>👥 Kik láthatják?</button>}
+      {pick && <SharePicker onClose={() => setPick(false)} />}
+    </div>
+  );
+}

@@ -20,6 +20,15 @@ export function useFeatures() {
 
 // Látja-e az érettségi tételeket ebből a tantárgyból: a tanár mindig, a diák akkor, ha az osztályánál
 // be van kapcsolva, hogy ebből a tantárgyból érettségizik (ugyanez nyitja a szóbeli modult is).
+// Emelt szóbeli 2027: a tanár egész osztálynak ('szobeli_emelt') vagy diákonként ('szobeli_emelt:<diák azonosító>') osztja meg.
+// A diákonkénti megosztás is a feature_classes táblában van (a diák osztályához), így nem kell új tábla.
+export const EMELT_FEATURE = 'szobeli_emelt';
+export function useEmeltAccess() {
+  const has = useFeatures();
+  const { student } = useAuth();
+  return has(EMELT_FEATURE) || Boolean(student?.memberId && has(`${EMELT_FEATURE}:${student.memberId}`));
+}
+
 export function useExamAccess() {
   const has = useFeatures();
   return (subject) => has(`szobeli_${subject === 'foldrajz' ? 'foldrajz' : 'tortenelem'}`);

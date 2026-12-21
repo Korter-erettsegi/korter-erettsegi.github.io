@@ -6,6 +6,11 @@ import { getStudent } from './student.js';
 // A szerveroldali MI-függvény hívása. A tanár bejelentkezése magától utazik, a diáknál a token.
 export async function askAI(body) {
   if (!supabase) throw new Error('A tárhely nincs beállítva.');
+  // előre elkészített leckeanyag (tools/lecke/build.py, most az Emelt szóbeli 2027 leckéi): MI nélkül, azonnal
+  if (body?.action === 'chapter' && body.material_id && body.idx != null && !body.force) {
+    const ready = await fetch(new URL(`data/lecke/${body.material_id}/${body.idx}.json`, document.baseURI)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    if (ready) return ready;
+  }
   const st = getStudent();
   const { data, error } = await supabase.functions.invoke('kortar-ai', {
     body: { ...body, ...(st ? { token: st.token } : {}), ...(isPreview() ? { as_student: true } : {}) },

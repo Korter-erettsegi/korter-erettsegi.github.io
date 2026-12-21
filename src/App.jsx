@@ -237,9 +237,7 @@ function Header() {
   useEffect(() => { setMenu(false); }, [loc.pathname]);
   const unread = useChatUnread();
   const oral = useOralMenu();
-  const emelt = isTeacher || oral?.subs.includes('tortenelem');
   const items = [...MAIN, ...(oral ? [['/szobeli', 'diasorok', <span key="o" className="ah-oral">Szóbeli témakörök<small>{oral.which}</small></span>, oral.go]] : []),
-    ...(emelt ? [['/szobeli-emelt', 'diasorok', <span key="e" className="ah-oral">Emelt szóbeli<small>30 témakör · 2027</small></span>]] : []),
     ...(isTeacher && !preview ? [['/tanar/haladas', 'haladas', 'Haladás'], ['/tanar/eredmenyek', 'haladas', 'Eredmények']] : [['/haladasom', 'haladas', 'Haladásom']])];
   const onOral = /^\/szobeli(\/|$)/.test(loc.pathname);
   const activeOf = (to) => (to === '/' ? loc.pathname === '/' : (loc.pathname === to || loc.pathname.startsWith(`${to}/`) || (doorOf(loc.pathname) === to && !(oral && onOral))));
