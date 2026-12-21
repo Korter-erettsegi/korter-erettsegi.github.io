@@ -2,7 +2,7 @@
 // Térképek az atlaszból (maps), tankönyvi leckék (tk), a Perger-tankönyv alfejezeteinek PDF-jei (pdfs), javított körzet (scope).
 let cache = null;
 export function leckeExtras() {
-  if (!cache) cache = fetch(new URL('data/lecke-extra.json', document.baseURI)).then((r) => (r.ok ? r.json() : {})).catch(() => { cache = null; return {}; });
+  if (!cache) cache = fetch(new URL('data/lecke-extra.json', document.baseURI), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => { cache = null; return {}; });
   return cache;
 }
 // a digest alfejezeteit kiegészíti (az eredeti adatot nem módosítja)
