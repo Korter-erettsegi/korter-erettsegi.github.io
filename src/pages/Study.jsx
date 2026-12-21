@@ -42,7 +42,8 @@ async function loadAll() {
   // a szóbeli érettségi tételek NEM tananyagok: azok a Szóbeli fülön vannak;
   // az illusztrált tanulólapok sem külön témák: a tankönyvi fejezetben jelennek meg, amelyhez kapcsolva vannak
   // csak a fájllal (PDF, Word, kép) rendelkező, vagy már fejezetekre bontott (pl. általános iskolai) tananyagok
-  const list = (mats || []).filter((m) => ((m.material_files || []).length > 0 || dmap[m.id]) && m.folder !== 'Archív' && !isExamMat(m) && m.folder !== 'Illusztrált tanulólapok')
+  // a DEMIK-tananyag nem történelem: a Tanulok → Mesterséges intelligencia fülön van, az idővonalon nem
+  const list = (mats || []).filter((m) => !isDemikMat(m) && ((m.material_files || []).length > 0 || dmap[m.id]) && m.folder !== 'Archív' && !isExamMat(m) && m.folder !== 'Illusztrált tanulólapok')
     .sort((a, b) => (parseInt(a.title, 10) || 99) - (parseInt(b.title, 10) || 99) || a.title.localeCompare(b.title, 'hu'));
   return list.map((m, i) => ({ ...m, color: MAT_COLORS[i % MAT_COLORS.length], digest: dmap[m.id] || null }));
 }
@@ -59,7 +60,6 @@ export function StudyHome() {
   const [subj] = useSubject();
   const examOk = useExamAccess();
   const emeltOk = useEmeltAccess();
-  const demikOk = useDemikAccess();
   useEffect(() => { const t = sp.get('t'); if (t) setSubject(t); }, []);
   // szint: érettségi vagy általános iskola (5–8. évfolyam)
   const [alt, setAltRaw] = useState(() => sp.get('szint') === 'alt' || (() => { try { return localStorage.getItem('kortar-szint') === 'alt'; } catch { return false; } })());
@@ -78,7 +78,7 @@ export function StudyHome() {
   // a még fel nem dolgozott tananyagokat egymás után feldolgoztatjuk
   // csak a kiválasztott tantárgy anyagai; a feldolgozhatatlanokat (pl. túl nagy PDF) kihagyjuk, és nem próbáljuk újra minden látogatáskor
   const [failed, setFailed] = useState(() => { try { return JSON.parse(localStorage.getItem('kortar-study-failed') || '{}'); } catch { return {}; } });
-  const missing = (mats || []).filter((m) => (!isExamMat(m) || examOk(m.subject)) && (!isEmeltMat(m) || emeltOk) && (!isDemikMat(m) || demikOk) && !m.digest && (m.subject === 'foldrajz') === (subj === 'foldrajz') && !failed[m.id]);
+  const missing = (mats || []).filter((m) => (!isExamMat(m) || examOk(m.subject)) && (!isEmeltMat(m) || emeltOk) && !m.digest && (m.subject === 'foldrajz') === (subj === 'foldrajz') && !failed[m.id]);
   const running = useRef(false);
   const runQueue = async (list) => {
     running.current = true;
@@ -107,7 +107,7 @@ export function StudyHome() {
   const isGeo = (m) => m.subject === 'foldrajz';
   const isAlt = (m) => m.level === 'alt';
   // földrajz (érettségi): csak a tankönyvi leckékre bontott 9–10–11. évfolyamos tananyag
-  const subjMats = (mats || []).filter((m) => (subj === 'foldrajz') === isGeo(m) && isAlt(m) === alt && (!isExamMat(m) || examOk(m.subject)) && (!isEmeltMat(m) || emeltOk) && (!isDemikMat(m) || demikOk) && (subj !== 'foldrajz' || alt || m.digest?.geo) && (subj !== 'tortenelem' || !alt || m.digest?.geo));
+  const subjMats = (mats || []).filter((m) => (subj === 'foldrajz') === isGeo(m) && isAlt(m) === alt && (!isExamMat(m) || examOk(m.subject)) && (!isEmeltMat(m) || emeltOk) && (subj !== 'foldrajz' || alt || m.digest?.geo) && (subj !== 'tortenelem' || !alt || m.digest?.geo));
   const altCount = (mats || []).filter(isAlt).length;
   // a tankönyvi fejezetek alfejezetenként (x.y.z) jelennek meg az idővonalon, mindegyik a saját PDF-jével
   const chapters = useMemo(() => subjMats.flatMap((m) => (m.digest?.chapters || []).flatMap((c) => (c.subs?.length
