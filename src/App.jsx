@@ -238,7 +238,7 @@ function Header() {
   const unread = useChatUnread();
   const oral = useOralMenu();
   const items = [...MAIN, ...(oral ? [['/szobeli', 'diasorok', <span key="o" className="ah-oral">Szóbeli témakörök<small>{oral.which}</small></span>, oral.go]] : []),
-    ...(isTeacher && !preview ? [['/tanar/haladas', 'haladas', 'Haladás'], ['/tanar/eredmenyek', 'haladas', 'Eredmények']] : [['/haladasom', 'haladas', 'Haladásom']])];
+    ...(isTeacher && !preview ? [['/tanar/eredmenyek', 'haladas', 'Eredmények'], ['/tanar/haladas', 'haladas', 'Diákjaim haladása']] : [['/haladasom', 'haladas', 'Haladásom']])];
   const onOral = /^\/szobeli(\/|$)/.test(loc.pathname);
   const activeOf = (to) => (to === '/' ? loc.pathname === '/' : (loc.pathname === to || loc.pathname.startsWith(`${to}/`) || (doorOf(loc.pathname) === to && !(oral && onOral))));
   const [navRef, bar] = useSlidingIndicator([loc.pathname, inside, fit]);
