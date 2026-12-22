@@ -30,7 +30,7 @@
    "id": "okor",
    "num": 1,
    "name": "Az ókor",
-   "period": "Kr. e. 3000 körül – Kr. sz. 476",
+   "period": "Kr. e. 3000 körül – Kr. u. 476",
    "bounds": "Az első államok és az írásbeliség megjelenésétől a Nyugatrómai Birodalom bukásáig (476) tart. Érettségin főleg Hellász és Róma világa a hangsúlyos.",
    "summary": "Az ókorban születnek meg az első szervezett államok, városok és írásrendszerek. A Földközi-tenger térségében előbb a görög poliszok, majd a Római Birodalom formálja a politikát: Athénban a polgárok közössége kormányoz, Rómában a köztársaságot császárság váltja fel. A társadalom alapja a szabad polgár és a rabszolga ellentéte, a gazdaság földművelésre és kereskedelemre épül. A korszak végén a kereszténység államvallássá válik, a birodalom kettészakad, nyugati fele 476-ban összeomlik.",
    "traits": {
@@ -150,7 +150,37 @@
       }
      ]
     }
-   ]
+   ],
+   "defs": {
+    "polisz": {
+     "x": "Az ókori görögök önálló, saját törvényekkel és vezetéssel rendelkező közössége, amely egy központi településből és környező területéből állt. Ilyen volt például Athén és Spárta.",
+     "cim": "városállam (polisz)"
+    },
+    "demokrácia": {
+     "x": "A nép uralmát jelentő államforma, amelyben a döntés joga a szabad, felnőtt férfi polgárokat illeti. Athénban Kleiszthenész reformjaival indult, Periklész korában teljesedett ki."
+    },
+    "köztársaság": {
+     "x": "Olyan államforma, amelyben a hatalmat nem örökletes uralkodó, hanem meghatározott időre választott tisztségviselők gyakorolják. Rómában a hagyomány szerint Kr. e. 510-től az évente választott tisztségviselők, a senatus és a népgyűlések irányították az államot."
+    },
+    "császárság": {
+     "x": "A Római Birodalom egyeduralkodója Augustustól kezdve, aki a hadsereg főparancsnoka és a legfőbb törvényhozó is volt. Hatalma formálisan a köztársasági tisztségekre épült, később nyílt egyeduralommá vált.",
+     "cim": "császár"
+    },
+    "provinciák": {
+     "x": "A Római Birodalom Itálián kívüli meghódított területe, amelyet a Rómából küldött helytartó kormányzott. Lakói adót fizettek, a terület a birodalom gazdagodásának fontos forrása volt.",
+     "cim": "provincia"
+    },
+    "rabszolgaság": {
+     "x": "Jogokkal nem rendelkező, tulajdonnak tekintett ember, akit adni-venni lehetett. A görög és a római gazdaságban fontos munkaerő volt, hadifogságból vagy adósság miatt kerülhetett ebbe a helyzetbe.",
+     "cim": "rabszolga"
+    },
+    "monoteizmus": {
+     "x": "Az a meggyőződés, hogy csak egyetlen, mindenható Isten van. Az ókori keleti népek közül először a zsidóság képviselte, később a kereszténység és az iszlám is átvette."
+    },
+    "kereszténység": {
+     "x": "A zsidó vallásból kinőtt egyistenhívő világvallás, amely Jézus Krisztus tanításán alapul. A Római Birodalomban eleinte üldözték, 313-ban engedélyezték, a 4. század végén államvallássá vált."
+    }
+   }
   },
   {
    "id": "kozepkor",
@@ -373,7 +403,36 @@
       }
      ]
     }
-   ]
+   ],
+   "defs": {
+    "hűbériség": {
+     "x": "A földadományozáson alapuló kölcsönös szolgálati és védelmi viszony a hűbérúr és vazallusa között. A vazallus katonai támogatással és hűséggel tartozott, az úr birtokot és oltalmat adott."
+    },
+    "jobbágyság": {
+     "x": "A középkori földbirtokostól függő paraszt, aki használta a tőle kapott telket, de földje után szolgáltatásokkal tartozott. Személyében szabad volt, de költözési szabadsága gyakran korlátozott volt.",
+     "cim": "jobbágy"
+    },
+    "rendi társadalom": {
+     "x": "A középkori társadalom jogilag elkülönülő, öröklődő jogokkal és kötelezettségekkel rendelkező csoportja, például a papság, a nemesség vagy a városi polgárság. Tagjait közös kiváltságok kötötték össze.",
+     "cim": "rend"
+    },
+    "céhek": {
+     "x": "Az azonos mesterséget űző városi kézművesek érdekvédelmi és szakmai szervezete. Szabályozta a termelést, az árakat, a minőséget, a tanulók és segédek képzését, és kizárta a versenyt.",
+     "cim": "céh"
+    },
+    "keresztes hadjáratok": {
+     "x": "A 11. század végétől a 13. századig tartó, pápai felhívásra indított nyugati katonai vállalkozássorozat a Szentföld, különösen Jeruzsálem felszabadítására a muszlimoktól. Politikai, vallási és gazdasági motívumok is mozgatták, és megélénkítették a Kelettel folytatott kereskedelmet."
+    },
+    "Aranybulla": {
+     "x": "II. András 1222-ben kiadott, aranypecsétes oklevele, amely a szerviensek jogait biztosította, például az adómentességet és a törvényes eljárás nélküli elfogás tilalmát. Az ellenállási záradék is ebben szerepelt, később a nemesi jogok alapjának tekintették."
+    },
+    "tatárjárás": {
+     "x": "A mongol seregek 1241–1242-es támadása a Magyar Királyság ellen. IV. Béla serege Muhinál vereséget szenvedett, az ország súlyos ember- és anyagi veszteségei után a király várépítésekkel és betelepítésekkel szervezte újjá az országot."
+    },
+    "reneszánsz": {
+     "x": "A 14–15. századi Itáliában kibontakozó kulturális irányzat, amely az antik görög és római példák újjáélesztésére törekedett. Az embert és a földi életet állította a középpontba, és hatott a művészetre, a tudományra és az irodalomra."
+    }
+   }
   },
   {
    "id": "koraujkor",
@@ -568,7 +627,33 @@
       }
      ]
     }
-   ]
+   ],
+   "defs": {
+    "reformáció": {
+     "x": "A 16. század elején induló vallási megújulási mozgalom, amely a katolikus egyház szokásait bírálta, és szakadáshoz vezetett. Kiindulópontja Luther Márton fellépése volt 1517-ben."
+    },
+    "ellenreformáció": {
+     "x": "A katolikus egyház és az uralkodók fellépése a protestantizmus visszaszorítására, gyakran politikai és erőszakos eszközökkel. Magyarországon Pázmány Péter nevéhez kötődik a legismertebb irányítása."
+    },
+    "abszolutizmus": {
+     "x": "Olyan államforma, amelyben az uralkodó korlátlan hatalommal rendelkezik, a rendi gyűlések szerepe pedig háttérbe szorul. Támaszai a hivatalnokapparátus, az állandó hadsereg és az egységes adórendszer (például XIV. Lajos Franciaországában)."
+    },
+    "merkantilizmus": {
+     "x": "A kora újkori gazdaságpolitika, amely az állam gazdagságát a nemesfém felhalmozásától várta, ezért a kivitelt ösztönözte, a behozatalt védővámokkal korlátozta, és támogatta a manufaktúrák létrejöttét."
+    },
+    "gyarmatosítás": {
+     "x": "Az a folyamat, amelyben európai hatalmak tengerentúli területeket hódítottak meg, és politikai, gazdasági függésben tartottak. A nagy földrajzi felfedezések után indult, a gyarmatok nyersanyagot, nemesfémet és piacot jelentettek az anyaországnak."
+    },
+    "hódoltság": {
+     "x": "Az oszmán hódítók által közvetlenül megszállt és kormányzott magyarországi terület, amely a Dunántúl déli részétől az Alföldig húzódott. Lakói adót fizettek a töröknek, és a terület nagy része elnéptelenedett vagy elmaradott lett."
+    },
+    "rendiség": {
+     "x": "Olyan politikai berendezkedés, amelyben a kiváltságos rendek a rendi gyűlésen részt vesznek a törvényhozásban és az adók megszavazásában. Az uralkodó és a rendek osztoznak a hatalmon."
+    },
+    "felvilágosodás": {
+     "x": "18. századi európai szellemi mozgalom, amely az emberi értelembe vetett hitből kiindulva bírálta a rendi előjogokat, az egyházi és az önkényuralmi hatalmat, és társadalmi-politikai reformokat követelt."
+    }
+   }
   },
   {
    "id": "ujkor",
@@ -589,7 +674,7 @@
     "ipari forradalom",
     "szocializmus",
     "kiegyezés",
-    "dualismus",
+    "dualizmus",
     "imperializmus",
     "választójog"
    ],
@@ -806,7 +891,34 @@
       }
      ]
     }
-   ]
+   ],
+   "defs": {
+    "liberalizmus": {
+     "x": "A 18–19. században kibontakozó eszmerendszer, amely az egyéni szabadságjogokat, a törvény előtti egyenlőséget, az alkotmányos kormányzást és a gazdasági szabadságot helyezi előtérbe."
+    },
+    "nacionalizmus": {
+     "x": "Olyan eszme és mozgalom, amely a nemzet összetartozását, önállóságát és érdekeit tekinti a legfontosabbnak, és a nemzeti önrendelkezést követeli."
+    },
+    "ipari forradalom": {
+     "x": "A 18. század második felében Angliában induló gyors változás, amelynek során a gépi termelés, a gőzgép és a gyárak elterjedése átalakította a gazdaságot és a társadalmat."
+    },
+    "szocializmus": {
+     "x": "A termelőeszközök közös tulajdonát, a magántulajdon korlátozását és a társadalmi egyenlőséget hirdető eszmerendszer. A 19. században a kapitalizmus igazságtalanságaira, a munkásság nyomorára adott válaszként született."
+    },
+    "kiegyezés": {
+     "x": "Az 1867-ben létrejött egyezség az uralkodó és a magyar politikai elit között, amely helyreállította Magyarország alkotmányos önállóságát, és létrehozta az Osztrák–Magyar Monarchiát."
+    },
+    "dualizmus": {
+     "x": "Az Osztrák–Magyar Monarchia 1867 és 1918 közötti kettős államberendezkedése. Két, belügyeiben önálló államfél élt együtt közös uralkodó és közös ügyek mellett."
+    },
+    "imperializmus": {
+     "x": "A nagyhatalmak terjeszkedő politikája a 19. század végén és a 20. század elején, amely gyarmatok, piacok és befolyási övezetek megszerzésére irányult. A gyarmati versengés hozzájárult az első világháborúhoz vezető ellentétekhez."
+    },
+    "választójog": {
+     "x": "Olyan választójog, amely vagyoni, rendi vagy más cenzus nélkül minden (kezdetben csak férfi) állampolgárt megillet. A 18. században a radikális felvilágosodás követelte, bevezetése csak fokozatosan történt meg.",
+     "cim": "általános választójog"
+    }
+   }
   },
   {
    "id": "vilaghaboruk",
@@ -824,7 +936,7 @@
    "concepts": [
     "totális háború",
     "diktatúra",
-    "fascizmus",
+    "fasizmus",
     "kommunizmus",
     "holokauszt",
     "trianoni béke",
@@ -1040,7 +1152,33 @@
       }
      ]
     }
-   ]
+   ],
+   "defs": {
+    "totális háború": {
+     "x": "Olyan hadviselési forma, amelyben a társadalom és a gazdaság minden erőforrását a harc szolgálatába állítják. A polgári lakosság és a hátország is célponttá válik, ahogy a bombázásokban és a tömeges kegyetlenkedésekben látszik."
+    },
+    "diktatúra": {
+     "x": "Egy személy vagy szűk csoport korlátlan hatalmán alapuló kormányzás, amely felszámolja a hatalmi ágak megosztását és korlátozza a szabadságjogokat. A két világháború között ilyen rendszer épült ki többek között a Szovjetunióban, Olaszországban és Németországban."
+    },
+    "fasizmus": {
+     "x": "Az első világháború után Olaszországban Mussolini által kialakított szélsőjobboldali, diktatórikus ideológia és mozgalom. A vezérelvet, az erőszakot, a nacionalizmust és az egyén alávetését hirdette a közösségnek."
+    },
+    "kommunizmus": {
+     "x": "Marx és Engels tanain alapuló eszme, amely osztály nélküli, magántulajdont nem ismerő társadalmat akar megteremteni forradalmi úton. Alapműve az 1848-ban megjelent kiáltvány, amely a világ proletárjait egyesülésre szólította."
+    },
+    "holokauszt": {
+     "x": "Az európai zsidóság náci Németország és kollaboránsai általi szervezett, tömeges megsemmisítése, amelynek mintegy hatmillió áldozata volt. A magyarországi zsidóság nagy részét 1944-ben hurcolták el és ölték meg."
+    },
+    "trianoni béke": {
+     "x": "Az első világháborút Magyarország számára lezáró békeszerződés, amelyet 1920. június 4-én írtak alá. Az ország – Horvátország nélkül számolva – elvesztette területének mintegy kétharmadát, és több mint hárommillió magyar került az új határokon túlra."
+    },
+    "revízió": {
+     "x": "A békeszerződések, Magyarország esetében a trianoni határok, felülvizsgálatára és megváltoztatására irányuló törekvés. A két világháború közötti magyar külpolitika alapvető célja volt."
+    },
+    "világválság": {
+     "x": "Az 1929-es New York-i tőzsdekrachhal induló, az egész világgazdaságra kiterjedő válság. Termelés-visszaeséssel, csődökkel és tömeges munkanélküliséggel járt, és sok országban a szélsőséges mozgalmakat erősítette."
+    }
+   }
   },
   {
    "id": "hideghaboru",
@@ -1185,7 +1323,35 @@
       }
      ]
     }
-   ]
+   ],
+   "defs": {
+    "hidegháború": {
+     "x": "A második világháború után kialakult feszült, közvetlen fegyveres összecsapást kerülő szembenállás az Egyesült Államok és a Szovjetunió, illetve szövetségi rendszereik között. Eszközei a fegyverkezési verseny, a propaganda, a gazdasági nyomásgyakorlás és a közvetett (helyi) háborúk voltak."
+    },
+    "vasfüggöny": {
+     "x": "A szovjet érdekszférába tartozó kelet-európai országokat a Nyugattól elválasztó, jelképes és egyben fizikailag is megerősített határvonal. Kifejezést Churchill 1946-os fultoni beszéde tette közismertté."
+    },
+    "NATO": {
+     "x": "1949-ben létrejött nyugati katonai szövetség, amelyet az Egyesült Államok, Kanada és több nyugat-európai állam alapított. Tagjai kölcsönös védelmi kötelezettséget vállaltak a szovjet fenyegetéssel szemben.",
+     "cim": "Észak-atlanti Szerződés Szervezete (NATO)"
+    },
+    "Varsói Szerződés": {
+     "x": "A Szovjetunió és kelet-európai szövetségesei által 1955-ben létrehozott katonai szövetség, a NATO keleti megfelelője. A szovjet katonai ellenőrzést szolgálta, tagállamai ellen irányuló mozgalmak leverésére is felhasználták, például 1968-ban Csehszlovákiában."
+    },
+    "tervgazdaság": {
+     "x": "Olyan gazdasági rendszer, amelyben a termelést, az árakat és az elosztást a központi hatalom előre meghatározott ötéves programok szerint irányítja. A Szovjetunióban az 1920-as évek végétől ez érvényesült, a nehézipar fejlesztését részesítették előnyben."
+    },
+    "dekolonizáció": {
+     "x": "A gyarmatok függetlenné válásának folyamata a második világháború után, főleg Ázsiában és Afrikában. Fontos állomása India és Pakisztán 1947-es függetlensége, valamint 1960, amikor tizenhét afrikai ország vált önállóvá."
+    },
+    "1956-os forradalom": {
+     "x": "Az 1956. október 23-án kitört magyar forradalom és szabadságharc a sztálinista diktatúra és a szovjet megszállás ellen. Nagy Imre kormánya többpártrendszert és semlegességet hirdetett, a felkelést a november 4-én indult szovjet támadás leverte."
+    },
+    "rendszerváltás": {
+     "x": "Az egypárti diktatúrából a többpárti parlamenti berendezkedésbe és a piacgazdaságba való békés, tárgyalásos átmenet 1989–1990-ben. Lezárása az 1990-es szabad országgyűlési választás és az új kormány megalakulása volt.",
+     "cim": "rendszerváltoztatás"
+    }
+   }
   },
   {
    "id": "jelenkor",
@@ -1327,7 +1493,31 @@
       }
      ]
     }
-   ]
+   ],
+   "defs": {
+    "globalizáció": {
+     "x": "A világgazdaság, a politika, a kultúra és a kommunikáció világméretű összekapcsolódásának és egymásrautaltságának folyamata. A szabadabb tőke-, áru- és információáramlás és a multinacionális cégek térnyerése jellemzi, előnyei és társadalmi-környezeti hátrányai egyaránt vannak."
+    },
+    "Európai Unió": {
+     "x": "A maastrichti szerződés alapján 1993-ban létrejött gazdasági és politikai szövetség, amelyben közös intézmények és jogrend működik. Magyarország 2004. május 1. óta tagja."
+    },
+    "információs társadalom": {
+     "x": "Olyan társadalom, amelyben az információ előállítása, feldolgozása és továbbítása a gazdaság és a mindennapi élet meghatározó tényezője. Kialakulását a számítógép, az internet és a mobil kommunikáció elterjedése tette lehetővé."
+    },
+    "nemzetpolitika": {
+     "x": "Az állam tevékenysége, amely a határon túl élő magyarság megmaradását, jogait és az anyaországgal való kapcsolatát támogatja. Eszközei például a kedvezménytörvény, az egyszerűsített honosítás és az oktatási, kulturális támogatások."
+    },
+    "határon túli magyarság": {
+     "x": "A Magyarországgal szomszédos államokban élő magyar közösségek, amelyek többsége a trianoni békeszerződés következtében került kisebbségi helyzetbe. Legnagyobb közösségük Erdélyben él, jelentős számban élnek Felvidéken, Vajdaságban és Kárpátalján is."
+    },
+    "klímaváltozás": {
+     "x": "A Föld éghajlatának tartós megváltozása, amelynek mai, gyors szakaszát főként az emberi eredetű üvegházhatású gázok kibocsátása okozza. Kezelése nemzetközi együttműködést igényel, ilyen a 2015-ös párizsi megállapodás."
+    },
+    "migráció": {
+     "x": "Az emberek nagy tömegeinek országok vagy földrészek közötti áttelepülése a 20–21. században, amelyet gazdasági okok, háborúk, politikai üldöztetés vagy környezeti változások váltanak ki. Egyszerre jelent kihívást és lehetőséget a kibocsátó és a fogadó országoknak.",
+     "cim": "modern kori migráció"
+    }
+   }
   }
  ],
  "presets": [
