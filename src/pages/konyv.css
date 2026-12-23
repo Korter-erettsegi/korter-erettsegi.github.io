@@ -80,3 +80,8 @@
   .konyv > .konyv-lap::after { content: '›'; right: 8px; }
 }
 @media print { .konyv > .konyv-lap::before, .konyv > .konyv-lap::after { content: none; } }
+
+/* nagyítóban a lap mása: nyilak nélkül, a saját szélességében */
+.pz .konyv > .konyv-lap { max-width: none; margin: 0; padding: 28px 22px; }
+.pz .konyv > .konyv-lap::before, .pz .konyv > .konyv-lap::after { content: none !important; }
+.konyv-valto { display: flex; flex-wrap: wrap; gap: 8px; }

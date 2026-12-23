@@ -91,8 +91,8 @@ export function ZoomHost() {
 
 // Szöveges tartalom (Cornell-jegyzet, vázlat, teljes képernyős panel) nagyítója: a megadott elem
 // másolatát mutatja, húzással mozgatható, csippentéssel, Ctrl+görgővel vagy gombokkal nagyítható.
-// gorgoNagyit: a görgő önmagában is nagyít (Cornell-jegyzet), a mozgatás húzással megy; onPrint: nyomtatás gomb.
-export function ContentZoom({ node, onClose, wrapClass = '', gorgoNagyit = false, onPrint }) {
+// gorgoNagyit: a görgő önmagában is nagyít (Cornell-jegyzet), a mozgatás húzással megy; onPrint: nyomtatás gomb; helyben: ott nyílik, ahol az olvasó éppen tart.
+export function ContentZoom({ node, onClose, wrapClass = '', gorgoNagyit = false, onPrint, helyben = false }) {
   const gyoker = useRef(null);
   const [hova] = useState(() => document.fullscreenElement || document.body); // megnyitáskor dől el: a saját teljes képernyője nem helyezheti át
   const teljes = () => { if (document.fullscreenElement === gyoker.current) document.exitFullscreen(); else gyoker.current?.requestFullscreen?.().catch(() => {}); };
@@ -112,21 +112,23 @@ export function ContentZoom({ node, onClose, wrapClass = '', gorgoNagyit = false
   useEffect(() => {
     if (!node || !inner.current) return;
     const c = node.cloneNode(true);
-    c.querySelectorAll('.pz, .fs-btn, .fs-zoom-btn, .no-zoom, .cornell-tools, .cornell-wrap > p.no-print, .cn2-rate, .cn2-legend, .cn2-filter').forEach((x) => x.remove());
+    c.querySelectorAll('.pz, .fs-btn, .fs-zoom-btn, .no-zoom, .cornell-tools, .cornell-wrap > p.no-print, .cn2-rate, .cn2-legend, .cn2-filter, .konyv-noprint, .cn2-top, .tt-level').forEach((x) => x.remove());
     c.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id'));
     const src = node.querySelectorAll('canvas'); const dst = c.querySelectorAll('canvas');
     dst.forEach((cv, i) => { try { const img = document.createElement('img'); img.src = src[i].toDataURL('image/png'); img.className = cv.className; img.style.cssText = cv.style.cssText; img.style.width = `${src[i].clientWidth}px`; cv.replaceWith(img); } catch { /* idegen vászon */ } });
     c.style.width = `${Math.min(node.scrollWidth || node.clientWidth, 1100)}px`;
     c.style.maxWidth = 'none';
     c.classList.remove('fs-on', 'fs-pseudo'); c.style.height = 'auto'; c.style.maxHeight = 'none'; c.style.overflow = 'visible'; c.style.position = 'static';
+    c.querySelectorAll('img').forEach((x) => { x.loading = 'eager'; });
     inner.current.replaceChildren(c);
     const r = box.current.getBoundingClientRect(); const w = c.getBoundingClientRect().width;
     const s0 = Math.min(1, (r.width - 16) / w);
-    setV({ s: s0, x: Math.max(8, (r.width - w * s0) / 2), y: 8 });
+    const fent = node.getBoundingClientRect().top;
+    setV({ s: s0, x: Math.max(8, (r.width - w * s0) / 2), y: helyben && fent < 0 ? Math.max(fent, r.height / 2 - c.offsetHeight) * s0 : 8 });
   }, [node]);
   const fit = () => {
     const r = box.current.getBoundingClientRect(); const w = inner.current.firstChild?.offsetWidth || r.width;
-    const s0 = Math.min(1, (r.width - 16) / w);
+    const s0 = Math.min(gorgoNagyit ? 2.2 : 1, (r.width - 16) / w); // a lap kitölti a képernyőt
     setV({ s: s0, x: Math.max(8, (r.width - w * s0) / 2), y: 8 });
   };
   const zoomAt = (f, cx, cy) => setV((o) => {

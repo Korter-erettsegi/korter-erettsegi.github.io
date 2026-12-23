@@ -14,7 +14,7 @@ import AtlasMaps from '../AtlasMaps.jsx';
 import { KonyvFeladatok, KonyvJegyzet, useJegyzet } from '../KonyvReszek.jsx';
 import { useEmeltAccess } from '../features.js';
 import { EMELT_MID } from './EmeltSzobeli.jsx';
-import PageZoom from '../PageZoom.jsx';
+import PageZoom, { ContentZoom } from '../PageZoom.jsx';
 import TananyagSzoveg from '../TananyagSzoveg.jsx';
 import './konyv.css';
 
@@ -71,7 +71,7 @@ function TankonyviAbrak({ imgs, cim }) {
   );
 }
 
-function Fejezet({ lap, mats, subj, kotet, nyitva, setNyitva }) {
+function Fejezet({ lap, mats, subj, kotet, nyitva, setNyitva, onNagyit }) {
   const { lesson, helyek } = lap;
   const [valasztott] = useExamLevel();
   const szint = kotet === 'emelt' ? 'emelt' : valasztott;
@@ -114,7 +114,7 @@ function Fejezet({ lap, mats, subj, kotet, nyitva, setNyitva }) {
       {(helyek.length ? helySorok(helyek) : ['További leckék']).map((h) => <p key={h} className="konyv-kicker">{h}</p>)}
       <h1>{cim}</h1>
       <p className="muted">{lesson.mat}, {lesson.label.slice(0, lesson.label.length - cim.length).trim()} lecke</p>
-      <p className="konyv-valto konyv-noprint"><button type="button" className="btn btn-primary" disabled={!full} onClick={() => setNyitva(true)}>Cornell-jegyzet megnyitása</button></p>
+      <p className="konyv-valto konyv-noprint"><button type="button" className="btn btn-primary" disabled={!full} onClick={() => setNyitva(true)}>Cornell-jegyzet megnyitása</button> <button type="button" className="btn" disabled={!full} onClick={onNagyit}>Lecke nagyítása, teljes képernyő</button></p>
       {adat?.hiba && <p className="error">A fejezet nem töltődött be: {adat.hiba}</p>}
       {(!adat || adat.tolt) && <p className="muted" role="status"><span className="spinner" /> A fejezet szövegének betöltése…</p>}
       {full && (szoveg
@@ -140,6 +140,7 @@ export default function Konyv() {
   const subj = kotet === 'emelt' ? 'tortenelem' : valasztottTargy;
   const [data, setData] = useState(null);
   const [err, setErr] = useState('');
+  const [nagyito, setNagyito] = useState(false); // a teljes lap nagyítója
   const [jegyzetNyitva, setJegyzetNyitva] = useState(false); // a Cornell-jegyzet teljes képernyőn
   const touch = useRef(null);
   const lapRef = useRef(null);
@@ -250,12 +251,14 @@ export default function Konyv() {
             {tovabbi.length > 0 && <div className="konyv-toc-tema"><h2>További leckék</h2><ul>{tovabbi.map(Sor)}</ul></div>}
           </section>
         )}
-        {cur.kind === 'chapter' && <Fejezet key={cur.lesson.key} lap={cur} mats={data.mats} subj={subj} kotet={kotet} nyitva={jegyzetNyitva} setNyitva={setJegyzetNyitva} />}
+        {cur.kind === 'chapter' && <Fejezet key={cur.lesson.key} lap={cur} mats={data.mats} subj={subj} kotet={kotet} nyitva={jegyzetNyitva} setNyitva={setJegyzetNyitva} onNagyit={() => setNagyito(true)} />}
         <p className="konyv-oldalszam">{page + 1} / {lapok.length}</p>
       </article>
+      {nagyito && <ContentZoom node={lapRef.current} wrapClass="konyv" gorgoNagyit helyben onClose={() => setNagyito(false)} onPrint={() => { setNagyito(false); setTimeout(nyomtat, 50); }} />}
       <div className="konyv-gombok konyv-noprint">
         <button type="button" className="btn" disabled={page === 0} onClick={() => go(page - 1)}>← Előző</button>
         <button type="button" className="btn" disabled={page === 1} onClick={() => go(1)}>Tartalom</button>
+        <button type="button" className="btn" onClick={() => setNagyito(true)}>Nagyítás</button>
         <button type="button" className="btn" onClick={nyomtat}>Nyomtatás</button>
         <button type="button" className="btn btn-primary" disabled={page >= lapok.length - 1} onClick={() => go(page + 1)}>Következő →</button>
       </div>
