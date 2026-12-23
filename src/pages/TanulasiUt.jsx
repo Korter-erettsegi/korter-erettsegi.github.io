@@ -1,7 +1,7 @@
 // Tanulási út: szintfelmérés, heti terv, hibákra épülő ismétlés, érettségi szimuláció, napi kvíz és széria.
 // A kérdések a meglévő érettségi lexikából készülnek, a válaszok a fogalommemóriába is bekerülnek.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { loadLexika, levelMatch } from '../data.js';
 import { useAsync } from '../useAsync.js';
 import { useSubject } from '../subject.jsx';
@@ -165,6 +165,10 @@ export default function TanulasiUt() {
   const lex = useAsync(loadLexika, []);
   const { mem, answer } = useLexMemory();
   const [streak, touchStreak] = useStreak();
+  // a belépőoldal „Próba →” kártyájáról: a szimuláció gombja kap fókuszt (az óra csak kattintásra indul)
+  const [params] = useSearchParams();
+  const simRef = useRef(null);
+  useEffect(() => { if (params.get('resz') === 'szimulacio') { simRef.current?.scrollIntoView({ block: 'center' }); simRef.current?.focus(); } }, []); // eslint-disable-line
   const [mode, setMode] = useState(null); // felmeres, napi, ismetles, szimulacio
   const [questions, setQuestions] = useState([]);
   const [results, setResults] = useState(null);
@@ -242,7 +246,7 @@ export default function TanulasiUt() {
             <button type="button" className="btn btn-primary" onClick={() => start('felmeres')}>🎯 Szintfelmérés, 12 kérdés</button>
             <button type="button" className="btn" onClick={() => start('napi')}>☀️ Napi kvíz, 5 kérdés</button>
             <button type="button" className="btn" disabled={!wrong.length} onClick={() => start('ismetles')}>🔁 Hibák ismétlése{wrong.length ? `, ${wrong.length} elem` : ', most nincs hibád'}</button>
-            <button type="button" className="btn" onClick={() => start('szimulacio')}>⏱ Érettségi szimuláció, 20 kérdés, 30 perc</button>
+            <button ref={simRef} type="button" className="btn" onClick={() => start('szimulacio')}>⏱ Érettségi szimuláció, 20 kérdés, 30 perc</button>
           </div>
 
           <h2>Heti terv</h2>

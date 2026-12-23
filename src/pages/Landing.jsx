@@ -1,6 +1,6 @@
 import InstallButton from '../Install.jsx';
 import { useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { joinClass } from '../student.js';
 import { useAuth } from '../App.jsx';
 import { SeasonGreeting } from '../seasons.jsx';
@@ -31,6 +31,13 @@ const Arrow = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true" className="lf-arrow"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 
+// előnézeti kártyák: belépés után a kiválasztott részre visznek
+const PREVIEW = [
+  ['/tanulasi-ut', 'Tanulási út', 'Szintfelmérő, heti terv, napi kvíz', 'Indulás →', 'a Tanulási útra'],
+  ['/tanulas', 'Leckék időrendben', 'Egyetemes és magyar sáv', 'Megnézem →', 'a leckékhez'],
+  ['/tanulasi-ut?resz=szimulacio', 'Érettségi szimuláció', 'Időzítve, pontszámmal', 'Próba →', 'az érettségi szimulációhoz'],
+];
+
 export default function Landing() {
   const { setStudent } = useAuth();
   const [params] = useSearchParams();
@@ -42,6 +49,13 @@ export default function Landing() {
   const [pin, setPin] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
+
+  const backTo = PREVIEW.find(([to]) => to === back)?.[4];
+  const previewUrl = (to) => `/?${new URLSearchParams({ ...(linkCode ? { kod: linkCode } : {}), vissza: to })}`;
+  const toLogin = () => {
+    document.querySelector('.lf-card')?.scrollIntoView({ block: 'start' });
+    document.getElementById(code.trim() ? 'nick' : 'code')?.focus({ preventScroll: true });
+  };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -81,7 +95,7 @@ export default function Landing() {
           <img src="./logo.png" alt={`${APP} logó`} className="lf-logo" width="160" height="160" />
           <h2 id="lf-login" className="lf-card-title">Diák belépés</h2>
           <p className="lf-card-sub">Lépj be az osztályodba!</p>
-          {back && <div className="notice small">Lépj be, és utána egyből a játékba viszünk. 🎮</div>}
+          {back && <div className="notice small">{backTo ? `Lépj be, és utána egyből ${backTo} viszünk.` : 'Lépj be, és utána egyből a játékba viszünk. 🎮'}</div>}
           <label className="lf-label" htmlFor="code">Osztálykód</label>
           <input
             id="code" className="lf-input lf-code" value={code} autoComplete="off" autoCapitalize="characters"
@@ -124,9 +138,9 @@ export default function Landing() {
             <li>Játékok és hős, aki a tanulásodból erősödik</li>
           </ul>
           <div className="lf-preview" aria-label="Előnézet a felületről">
-            <div className="lf-preview-card"><b>Tanulási út</b><span>Szintfelmérő, heti terv, napi kvíz</span><em>Indulás →</em></div>
-            <div className="lf-preview-card"><b>Leckék időrendben</b><span>Egyetemes és magyar sáv</span><em>Megnézem →</em></div>
-            <div className="lf-preview-card"><b>Érettségi szimuláció</b><span>Időzítve, pontszámmal</span><em>Próba →</em></div>
+            {PREVIEW.map(([to, title, desc, go]) => (
+              <Link key={title} to={previewUrl(to)} className="lf-preview-card" onClick={toLogin}><b>{title}</b><span>{desc}</span><em>{go}</em></Link>
+            ))}
           </div>
         </section>
       <SeasonGreeting />
