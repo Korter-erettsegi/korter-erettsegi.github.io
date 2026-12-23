@@ -6,6 +6,7 @@ import { supabase } from './supabase.js';
 import { useAuth } from './App.jsx';
 import { useEmeltAccess, EMELT_FEATURE } from './features.js';
 import { toast } from './hero.jsx';
+import { MenuIcon } from './ui/kit.jsx';
 
 function SharePicker({ onClose }) {
   const [classes, setClasses] = useState([]);
@@ -93,13 +94,14 @@ export default function EmeltCard({ to = '/szobeli-emelt' }) {
   const [pick, setPick] = useState(false);
   if (!ok) return null;
   return (
-    <div className="emelt-home">
-      <Link to={to} className="emelt-home-link">
-        <span className="emelt-home-ic" aria-hidden>🎓</span>
-        <span><b>Emelt szóbeli témakörök 2027</b><span className="small">A hivatalos 30 témakör leckeként: kidolgozás, Cornell-jegyzet, kártyák, kvíz és játékok.</span></span>
-        <em>Megnyitom →</em>
+    <div className="start-emelt">
+      <Link to={to} className="start-konyv">
+        <MenuIcon name="iskola" size={56} />
+        <span className="start-konyv-t"><b>Emelt szóbeli, 30 témakör</b><span>A 2027-es hivatalos témakörök kidolgozva, Cornell-jegyzettel, térképpel és feladatokkal.</span></span>
+        <span className="start-konyv-go">Megnyitom →</span>
       </Link>
-      {isTeacher && <button className="btn btn-sm" onClick={() => setPick(true)}>👥 Kik láthatják?</button>}
+      <p className="start-emelt-sor"><Link to="/konyv?kotet=emelt">Lapozható emelt könyvként</Link>
+        {isTeacher && <button className="btn btn-sm" onClick={() => setPick(true)}>Kik láthatják?</button>}</p>
       {pick && <SharePicker onClose={() => setPick(false)} />}
     </div>
   );

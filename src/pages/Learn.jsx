@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../App.jsx';
 import { useSubject, DEMIK_MID } from '../subject.jsx';
-import { useDemikAccess } from '../features.js';
+import { useDemikAccess, useEmeltAccess } from '../features.js';
 import LearnMi from './LearnMi.jsx';
 import Kereso from '../Kereso.jsx';
 import { topicsOf, subtopicById, REFORMKOR } from '../graphics.js';
@@ -20,6 +20,7 @@ const savedMi = () => { try { return localStorage.getItem(MI_KEY) === '1'; } cat
 
 export default function Learn() {
   const miOk = useDemikAccess();
+  const emeltOk = useEmeltAccess();
   const [sp, setSp] = useSearchParams();
   const mi = miOk && (sp.has('t') ? sp.get('t') === 'mi' : savedMi());
   const setMi = (on) => {
@@ -79,6 +80,8 @@ export default function Learn() {
             desc="Szintfelmérés, heti terv, hibák ismétlése, próbaérettségi és napi kvíz." />
           <LearningCard to="/konyv" icon="tankonyvek" title="Könyv"
             desc="Lapozható könyv a leckékből, atlaszoldalakkal és gyakorló feladatokkal, nyomtatható." />
+          {!geo && emeltOk && <LearningCard featured to="/szobeli-emelt" icon="iskola" title="Emelt szóbeli, 30 témakör"
+            desc="A 2027-es hivatalos témakörök kidolgozva, Cornell-jegyzettel, könyvként is." />}
           {!geo && <LearningCard to="/folyamatok" icon="leckek" title="Nagy ívek"
             desc="Államformák, hatalmi ágak, társadalom, gazdaság és mindennapi élet az ókortól napjainkig, egymás alatt egyetemes és magyar sávval." />}
           {!geo && <LearningCard to="/fogalomfejto" icon="fogalomtar" title="Fogalomfejtő"

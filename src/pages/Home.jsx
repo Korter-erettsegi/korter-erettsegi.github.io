@@ -23,6 +23,7 @@ function StartPanel({ name }) {
         <span className="start-konyv-t"><b>KorTér könyv</b><span>Lapozható tankönyv történelemből és földrajzból, atlaszoldalakkal és gyakorló feladatokkal.</span></span>
         <span className="start-konyv-go">Kinyitom →</span>
       </Link>
+      <EmeltCard />
       <div className="start-continue">
         <MenuIcon name="tanulok" size={36} />
         <span className="start-sep" />
@@ -49,7 +50,6 @@ export default function Home() {
   return (
     <div className="container page room-page">
       <StartPanel name={student?.nickname} />
-      <EmeltCard />
       {challenges.length > 0 && (
         <div className="arena-challenges">
           {challenges.map((c) => (

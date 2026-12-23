@@ -96,12 +96,15 @@ export function ContentZoom({ node, onClose, wrapClass = '', gorgoNagyit = false
   const gyoker = useRef(null);
   const [hova] = useState(() => document.fullscreenElement || document.body); // megnyitáskor dől el: a saját teljes képernyője nem helyezheti át
   const teljes = () => { if (document.fullscreenElement === gyoker.current) document.exitFullscreen(); else gyoker.current?.requestFullscreen?.().catch(() => {}); };
-  // a tartalom egy darabja mindig a képernyőn marad, nem lehet végleg kihúzni
+  // a nézet mindig tartalmat mutat: a nagyobb lap széle legfeljebb egy keskeny margóig húzható be, a kisebb a képernyőn belül marad
   const tart = (o) => {
-    const r = box.current?.getBoundingClientRect(); const c = inner.current?.firstChild; if (!r || !c) return o;
-    const w = c.offsetWidth * o.s; const h = c.offsetHeight * o.s;
-    return { ...o, x: Math.min(r.width - 80, Math.max(80 - w, o.x)), y: Math.min(r.height - 80, Math.max(80 - h, o.y)) };
+    const r = box.current?.getBoundingClientRect(); const c = inner.current?.firstChild; if (!r?.width || !c?.offsetWidth) return o;
+    const hatar = (meret, ablak, p) => (meret <= ablak ? Math.min(ablak - meret, Math.max(0, p)) : Math.min(M, Math.max(ablak - meret - M, p)));
+    const M = 24;
+    return { ...o, x: hatar(c.offsetWidth * o.s, r.width, o.x), y: hatar(c.offsetHeight * o.s, r.height, o.y) };
   };
+  // a képernyő szélességét kitöltő nagyítás
+  const illeszt = () => { const r = box.current.getBoundingClientRect(); const w = inner.current.firstChild?.offsetWidth || r.width; return Math.min(gorgoNagyit ? 2.2 : 1, Math.max(0.1, (r.width - 16) / w)); };
   const [v, setV] = useState({ s: 1, x: 0, y: 0 });
   const box = useRef(null);
   const inner = useRef(null);
@@ -116,24 +119,23 @@ export function ContentZoom({ node, onClose, wrapClass = '', gorgoNagyit = false
     c.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id'));
     const src = node.querySelectorAll('canvas'); const dst = c.querySelectorAll('canvas');
     dst.forEach((cv, i) => { try { const img = document.createElement('img'); img.src = src[i].toDataURL('image/png'); img.className = cv.className; img.style.cssText = cv.style.cssText; img.style.width = `${src[i].clientWidth}px`; cv.replaceWith(img); } catch { /* idegen vászon */ } });
-    c.style.width = `${Math.min(node.scrollWidth || node.clientWidth, 1100)}px`;
+    // ha az eredeti éppen nincs a képernyőn, a szélessége 0 volna, és üres lap jelenne meg
+    c.style.width = `${Math.min(node.scrollWidth || node.clientWidth || box.current.clientWidth - 16 || 800, 1100)}px`;
     c.style.maxWidth = 'none';
     c.classList.remove('fs-on', 'fs-pseudo'); c.style.height = 'auto'; c.style.maxHeight = 'none'; c.style.overflow = 'visible'; c.style.position = 'static';
     c.querySelectorAll('img').forEach((x) => { x.loading = 'eager'; });
     inner.current.replaceChildren(c);
-    const r = box.current.getBoundingClientRect(); const w = c.getBoundingClientRect().width;
-    const s0 = Math.min(1, (r.width - 16) / w);
+    const r = box.current.getBoundingClientRect(); const s0 = illeszt();
     const fent = node.getBoundingClientRect().top;
-    setV({ s: s0, x: Math.max(8, (r.width - w * s0) / 2), y: helyben && fent < 0 ? Math.max(fent, r.height / 2 - c.offsetHeight) * s0 : 8 });
+    setV(tart({ s: s0, x: (r.width - c.offsetWidth * s0) / 2, y: helyben && fent < 0 ? fent * s0 : 8 }));
   }, [node]);
   const fit = () => {
-    const r = box.current.getBoundingClientRect(); const w = inner.current.firstChild?.offsetWidth || r.width;
-    const s0 = Math.min(gorgoNagyit ? 2.2 : 1, (r.width - 16) / w); // a lap kitölti a képernyőt
-    setV({ s: s0, x: Math.max(8, (r.width - w * s0) / 2), y: 8 });
+    const r = box.current.getBoundingClientRect(); const s0 = illeszt();
+    setV((o) => tart({ s: s0, x: (r.width - (inner.current.firstChild?.offsetWidth || r.width) * s0) / 2, y: (o.y / o.s) * s0 }));
   };
   const zoomAt = (f, cx, cy) => setV((o) => {
     const r = box.current.getBoundingClientRect();
-    const s = Math.min(6, Math.max(0.25, o.s * f)); const q = s / o.s;
+    const s = Math.min(6, Math.max(Math.min(0.5, illeszt()), o.s * f)); const q = s / o.s;
     const px = (cx ?? r.left + r.width / 2) - r.left; const py = (cy ?? r.top + r.height / 2) - r.top;
     return tart({ s, x: px - (px - o.x) * q, y: py - (py - o.y) * q });
   });
@@ -155,12 +157,15 @@ export function ContentZoom({ node, onClose, wrapClass = '', gorgoNagyit = false
       else setV((o) => tart({ ...o, x: o.x - (e.shiftKey ? 0 : e.deltaX), y: o.y - (e.deltaY || (e.shiftKey ? e.deltaX : 0)) }));
     };
     el.addEventListener('wheel', wheel, { passive: false });
+    // teljes képernyőre váltáskor és elforgatáskor is a képen marad a tartalom
+    const meret = new ResizeObserver(() => setV((o) => tart(o))); meret.observe(el);
     const ov = document.body.style.overflow; document.body.style.overflow = 'hidden';
-    return () => { window.removeEventListener('keydown', key, true); el.removeEventListener('wheel', wheel); document.body.style.overflow = ov; };
+    return () => { window.removeEventListener('keydown', key, true); el.removeEventListener('wheel', wheel); meret.disconnect(); document.body.style.overflow = ov; };
   }, []);
   const down = (e) => { ptrs.current.set(e.pointerId, { x: e.clientX, y: e.clientY }); last.current = null; moved.current = 0; };
   const move = (e) => {
     const P = ptrs.current; if (!P.has(e.pointerId)) return;
+    if (e.pointerType === 'mouse' && !e.buttons) { P.delete(e.pointerId); return; } // az ablakon kívül engedték el a gombot
     const prev = P.get(e.pointerId); P.set(e.pointerId, { x: e.clientX, y: e.clientY });
     moved.current += Math.abs(e.clientX - prev.x) + Math.abs(e.clientY - prev.y);
     if (moved.current > 4 && !box.current.hasPointerCapture(e.pointerId)) { try { box.current.setPointerCapture(e.pointerId); } catch { /* nincs */ } }
@@ -184,7 +189,7 @@ export function ContentZoom({ node, onClose, wrapClass = '', gorgoNagyit = false
         {onPrint && <button className="btn btn-sm" onClick={onPrint}>🖨️ Nyomtatás</button>}
         <button className="btn btn-sm btn-primary" onClick={onClose}>✕ Bezárás</button>
       </div>
-      <div className="pz-stage pz-cstage" ref={box} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
+      <div className="pz-stage pz-cstage" ref={box} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onDragStart={(e) => e.preventDefault()}
         onDoubleClick={(e) => zoomAt(v.s >= 1.6 ? 0.5 : 2, e.clientX, e.clientY)}>
         <div className={`pz-inner ${wrapClass}`} ref={inner} style={{ transform: `translate(${v.x}px, ${v.y}px) scale(${v.s})` }} />
       </div>
