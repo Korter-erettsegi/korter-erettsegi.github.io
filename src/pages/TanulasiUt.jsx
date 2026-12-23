@@ -1,0 +1,261 @@
+// Tanulási út: szintfelmérés, heti terv, hibákra épülő ismétlés, érettségi szimuláció, napi kvíz és széria.
+// A kérdések a meglévő érettségi lexikából készülnek, a válaszok a fogalommemóriába is bekerülnek.
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { loadLexika, levelMatch } from '../data.js';
+import { useAsync } from '../useAsync.js';
+import { useSubject } from '../subject.jsx';
+import { useLexMemory } from '../useLexMemory.js';
+import { reviewQueue, summarize } from '../lexMemory.js';
+import './tanulasi-ut.css';
+
+const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? d; } catch { return d; } };
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* nincs tárhely */ } };
+const todayKey = () => new Date().toISOString().slice(0, 10);
+const shuffle = (a) => { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+
+// napi széria: minden nap, amikor a diák legalább egy kérdésre válaszol, nő eggyel
+function useStreak() {
+  const [streak, setStreak] = useState(() => read('kortar-streak', { last: '', count: 0 }));
+  const touch = () => {
+    const t = todayKey();
+    setStreak((s) => {
+      if (s.last === t) return s;
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      const next = { last: t, count: s.last === yesterday ? s.count + 1 : 1 };
+      write('kortar-streak', next);
+      return next;
+    });
+  };
+  return [streak, touch];
+}
+
+// kérdés készítése egy lexikaelemből, három rossz válasz ugyanabból a kategóriából
+function makeQuestion(item, pool) {
+  const wrong = shuffle(pool.filter((i) => i.id !== item.id && i.c === item.c && i.x)).slice(0, 3);
+  if (wrong.length < 3 || !item.x) return null;
+  const options = shuffle([item, ...wrong]).map((i) => ({ id: i.id, text: i.x }));
+  return { item, options, correctId: item.id };
+}
+function makeSet(items, n, prefer) {
+  const pool = items.filter((i) => i.x && i.t);
+  const first = prefer?.length ? shuffle(prefer.filter((i) => i.x)) : [];
+  const rest = shuffle(pool.filter((i) => !first.some((f) => f.id === i.id)));
+  const out = [];
+  for (const item of [...first, ...rest]) {
+    if (out.length >= n) break;
+    const q = makeQuestion(item, pool);
+    if (q) out.push(q);
+  }
+  return out;
+}
+
+// közös kvízfelület Előző és Következő gombbal, billentyűzettel is irányítható
+function Quiz({ questions, onAnswer, onDone, timed }) {
+  const [i, setI] = useState(0);
+  const [picked, setPicked] = useState({});
+  const [left, setLeft] = useState(timed ? timed * 60 : null);
+  const doneRef = useRef(false);
+  const q = questions[i];
+
+  useEffect(() => {
+    if (!timed) return undefined;
+    const t = setInterval(() => setLeft((s) => Math.max(0, s - 1)), 1000);
+    return () => clearInterval(t);
+  }, [timed]);
+  useEffect(() => { if (left === 0 && !doneRef.current) finish(); }, [left]); // eslint-disable-line
+
+  const finish = () => {
+    if (doneRef.current) return;
+    doneRef.current = true;
+    const results = questions.map((qq) => ({ q: qq, ok: picked[qq.item.id] === qq.correctId }));
+    onDone(results);
+  };
+  const pick = (id) => {
+    if (picked[q.item.id] && !timed) return;
+    setPicked((p) => ({ ...p, [q.item.id]: id }));
+    if (!timed) onAnswer?.(q.item, id === q.correctId);
+  };
+  useEffect(() => {
+    const key = (e) => {
+      if (e.target.matches?.('input, textarea, select')) return;
+      if (e.key >= '1' && e.key <= '4') pick(q.options[Number(e.key) - 1].id);
+      if (e.key === 'ArrowRight' && i < questions.length - 1) setI(i + 1);
+      if (e.key === 'ArrowLeft' && i > 0) setI(i - 1);
+    };
+    document.addEventListener('keydown', key);
+    return () => document.removeEventListener('keydown', key);
+  });
+
+  if (!q) return null;
+  const chosen = picked[q.item.id];
+  const mm = left != null ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : null;
+  return (
+    <div className="tu-quiz">
+      <div className="tu-quiz-head">
+        <span>{i + 1} / {questions.length} kérdés</span>
+        <span className="muted small">{q.item.c} · {q.item.tk}</span>
+        {mm && <b className={left < 60 ? 'tu-time-low' : ''}>⏱ {mm}</b>}
+      </div>
+      <div className="tu-bar"><i style={{ width: `${((i + 1) / questions.length) * 100}%` }} /></div>
+      <h3>Mit jelent: {q.item.t}?</h3>
+      <div className="tu-options" role="radiogroup" aria-label="Válaszlehetőségek">
+        {q.options.map((o, idx) => {
+          const state = chosen ? (o.id === q.correctId ? 'ok' : o.id === chosen ? 'bad' : '') : '';
+          return (
+            <button key={o.id} type="button" role="radio" aria-checked={chosen === o.id}
+              className={`tu-option ${timed && chosen === o.id ? 'picked' : ''} ${timed ? '' : state}`}
+              onClick={() => pick(o.id)}>
+              <b>{idx + 1}.</b> {o.text}
+            </button>
+          );
+        })}
+      </div>
+      {!timed && chosen && (
+        <p className={chosen === q.correctId ? 'tu-good' : 'tu-bad'}>
+          {chosen === q.correctId ? 'Helyes válasz, ügyes vagy.' : `Nem ez a helyes. A jó válasz: ${q.item.x}`}
+        </p>
+      )}
+      <div className="tu-nav">
+        <button type="button" className="btn" disabled={i === 0} onClick={() => setI(i - 1)}>← Előző</button>
+        {i < questions.length - 1
+          ? <button type="button" className="btn btn-primary" onClick={() => setI(i + 1)}>Következő →</button>
+          : <button type="button" className="btn btn-primary" onClick={finish}>Befejezés és eredmény</button>}
+      </div>
+      <p className="muted small">Billentyűzettel is megy, az 1–4 számokkal válaszolsz, a nyilakkal lépsz.</p>
+    </div>
+  );
+}
+
+function Result({ results, title, onRestart }) {
+  const ok = results.filter((r) => r.ok).length;
+  const pct = Math.round((ok / Math.max(1, results.length)) * 100);
+  const grade = pct >= 80 ? 5 : pct >= 60 ? 4 : pct >= 40 ? 3 : pct >= 25 ? 2 : 1;
+  const weak = [...new Set(results.filter((r) => !r.ok).map((r) => r.q.item.tk))];
+  return (
+    <div className="tu-result">
+      <h3>{title}: {ok} / {results.length} helyes, {pct} százalék</h3>
+      <p>Ez nagyjából {grade}-ös szintnek felel meg. {pct >= 80 ? 'Erős alap, jöhet a nehezebb gyakorlás.' : pct >= 40 ? 'Jó úton jársz, a hibák ismétlése sokat segít.' : 'Semmi baj, a heti terv lépésről lépésre felépíti.'}</p>
+      {weak.length > 0 && <p>Erősítendő témakörök: {weak.join(', ')}.</p>}
+      <ul className="tu-review">
+        {results.filter((r) => !r.ok).map((r) => <li key={r.q.item.id}><b>{r.q.item.t}</b>, {r.q.item.x}</li>)}
+      </ul>
+      <button type="button" className="btn" onClick={onRestart}>Új kör</button>
+    </div>
+  );
+}
+
+export default function TanulasiUt() {
+  const [subject] = useSubject();
+  const lex = useAsync(loadLexika, []);
+  const { mem, answer } = useLexMemory();
+  const [streak, touchStreak] = useStreak();
+  const [mode, setMode] = useState(null); // felmeres, napi, ismetles, szimulacio
+  const [questions, setQuestions] = useState([]);
+  const [results, setResults] = useState(null);
+  const [level, setLevel] = useState(() => read('kortar-szint', null));
+  const weekKey = `kortar-heti:${new Date().toISOString().slice(0, 4)}-${Math.ceil((((Date.now() - new Date(new Date().getFullYear(), 0, 1)) / 86400000) + 1) / 7)}`;
+  const [weekDone, setWeekDone] = useState(() => read(weekKey, {}));
+
+  const items = useMemo(() => (lex.data || []).filter((i) => i.s === subject && levelMatch(i, 'kozos')), [lex.data, subject]);
+  const now = Date.now();
+  const stats = useMemo(() => summarize(items, mem, now), [items, mem]); // eslint-disable-line
+  const due = useMemo(() => reviewQueue(items, mem, now, 20), [items, mem]); // eslint-disable-line
+  const topics = useMemo(() => [...new Set(items.map((i) => i.tk).filter(Boolean))], [items]);
+  const weakTopics = level?.weak?.length ? level.weak : topics.slice(0, 3);
+
+  const start = (m) => {
+    setResults(null);
+    if (m === 'felmeres') setQuestions(makeSet(items, 12));
+    if (m === 'napi') setQuestions(makeSet(items, 5, due));
+    if (m === 'ismetles') setQuestions(makeSet(items, Math.min(15, Math.max(5, due.length)), due));
+    if (m === 'szimulacio') setQuestions(makeSet(items, 20));
+    setMode(m);
+  };
+  const onAnswer = (item, ok) => { answer(item.id, ok); touchStreak(); };
+  const onDone = (res) => {
+    touchStreak();
+    if (mode === 'szimulacio') res.forEach((r) => answer(r.q.item.id, r.ok));
+    if (mode === 'felmeres') {
+      const ok = res.filter((r) => r.ok).length;
+      const weak = [...new Set(res.filter((r) => !r.ok).map((r) => r.q.item.tk))];
+      const lv = { date: todayKey(), pct: Math.round((ok / res.length) * 100), weak };
+      write('kortar-szint', lv); setLevel(lv);
+    }
+    setResults(res);
+  };
+
+  const days = ['Hétfő', 'Kedd', 'Szerda', 'Csütörtök', 'Péntek', 'Szombat', 'Vasárnap'];
+  const plan = days.map((d, idx) => {
+    const topic = weakTopics[idx % Math.max(1, weakTopics.length)] || 'általános ismétlés';
+    const tasks = [
+      [`Ismételd át a hibáidat, téma: ${topic}`, '/erettsegi-fogalmak'],
+      [`Olvass el egy leckét, téma: ${topic}`, '/tanulas'],
+      ['Napi kvíz és fogalomismétlés', '/tanulasi-ut'],
+      [`Gyakorolj érettségi feladatot, téma: ${topic}`, '/erettsegi-feladatok'],
+      ['Esszé vagy forráselemzés gyakorlás', '/esszemuhely'],
+      ['Játékos gyakorlás, kvíz vagy térkép', '/jatek'],
+      ['Próbaérettségi szimuláció és pihenés', '/tanulasi-ut'],
+    ];
+    return { day: d, text: tasks[idx][0], to: tasks[idx][1] };
+  });
+
+  return (
+    <div className="container page tu-page">
+      <h1>🧭 Tanulási út</h1>
+      <p className="muted">Szintfelmérés, heti terv, hibákra épülő ismétlés és próbaérettségi egy helyen. Minden nap egy kicsi, így épül fel a tudás.</p>
+
+      <div className="tu-cards">
+        <div className="tu-card"><b>🔥 {streak.count} nap</b><span>napi széria</span></div>
+        <div className="tu-card"><b>{stats.known} / {stats.total}</b><span>ismert fogalom és adat</span></div>
+        <div className="tu-card"><b>{due.length}</b><span>ismétlésre váró elem</span></div>
+        <div className="tu-card"><b>{level ? `${level.pct} százalék` : 'még nincs'}</b><span>utolsó szintfelmérés{level ? `, ${level.date}` : ''}</span></div>
+      </div>
+
+      {!mode && (
+        <>
+          <div className="tu-actions">
+            <button type="button" className="btn btn-primary" onClick={() => start('felmeres')}>🎯 Szintfelmérés, 12 kérdés</button>
+            <button type="button" className="btn" onClick={() => start('napi')}>☀️ Napi kvíz, 5 kérdés</button>
+            <button type="button" className="btn" onClick={() => start('ismetles')}>🔁 Hibák ismétlése{due.length ? `, ${due.length} elem` : ''}</button>
+            <button type="button" className="btn" onClick={() => start('szimulacio')}>⏱ Érettségi szimuláció, 20 kérdés, 30 perc</button>
+          </div>
+
+          <h2>Heti terv</h2>
+          <p className="muted small">A terv a szintfelmérés gyenge témaköreire épül. Pipáld ki, amit megcsináltál.</p>
+          <ol className="tu-plan">
+            {plan.map((p, idx) => (
+              <li key={p.day} className={weekDone[idx] ? 'done' : ''}>
+                <label>
+                  <input type="checkbox" checked={Boolean(weekDone[idx])} onChange={(e) => {
+                    const next = { ...weekDone, [idx]: e.target.checked };
+                    setWeekDone(next); write(weekKey, next);
+                  }} />
+                  <b>{p.day}</b>
+                </label>
+                <span>{p.text}</span>
+                <Link to={p.to}>Megnyitás</Link>
+              </li>
+            ))}
+          </ol>
+          <p className="muted small">További gyakorlás: <Link to="/erettsegi-fogalmak">Érettségi fogalmak</Link>, <Link to="/haladasom">Haladásom</Link>, <Link to="/pontszamito">Pontszámító</Link>.</p>
+        </>
+      )}
+
+      {mode && !results && questions.length > 0 && (
+        <>
+          <button type="button" className="btn" onClick={() => setMode(null)}>← Vissza a tanulási úthoz</button>
+          <Quiz questions={questions} onAnswer={onAnswer} onDone={onDone} timed={mode === 'szimulacio' ? 30 : null} />
+        </>
+      )}
+      {mode && results && (
+        <>
+          <Result results={results} title={mode === 'szimulacio' ? 'Próbaérettségi eredménye' : mode === 'felmeres' ? 'Szintfelmérés eredménye' : 'Eredmény'}
+            onRestart={() => start(mode)} />
+          <p><button type="button" className="btn btn-primary" onClick={() => { setMode(null); setResults(null); }}>Vissza a heti tervhez</button></p>
+        </>
+      )}
+      {lex.loading && <p className="muted">Betöltés…</p>}
+    </div>
+  );
+}

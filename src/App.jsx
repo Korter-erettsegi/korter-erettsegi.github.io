@@ -76,6 +76,7 @@ const Learn = lazy(() => import('./pages/Learn.jsx'));
 const TopicPage = lazy(() => import('./pages/Topics.jsx').then((m) => ({ default: m.TopicPage })));
 const SubtopicPage = lazy(() => import('./pages/Topics.jsx').then((m) => ({ default: m.SubtopicPage })));
 const MyProgress = lazy(() => import('./pages/MyProgress.jsx'));
+const TanulasiUt = lazy(() => import('./pages/TanulasiUt.jsx'));
 const LearnToLearn = lazy(() => import('./pages/LearnToLearn.jsx'));
 const KiDont = lazy(() => import('./pages/KiDont.jsx'));
 const MissionList = lazy(() => import('./pages/Kuldetesek.jsx').then((m) => ({ default: m.MissionList })));
@@ -203,6 +204,7 @@ function ProfileMenu({ onClose, sheet }) {
       <div className="ah-menu-row"><span className="small muted">Tantárgy</span><SubjectSwitch /></div>
       {oral && <Link role="menuitem" to="/szobeli" className="ah-menu-oral" onClick={() => { oral.go(); onClose(); }}><MenuIcon name="diasorok" /><span>Szóbeli témakörök<small>{oral.which}</small></span></Link>}
       {has('korszakok') && <Link role="menuitem" to="/korszakok" onClick={onClose}><MenuIcon name="tanulok" />Korszakok</Link>}
+      <Link role="menuitem" to="/tanulasi-ut" onClick={onClose}><MenuIcon name="haladas" />Tanulási út</Link>
       <Link role="menuitem" to="/haladasom" onClick={onClose}><MenuIcon name="haladas" />Haladásom</Link>
       <Link role="menuitem" to="/pontszamito" onClick={onClose}><MenuIcon name="szamologep" />Érettségi pontszámító</Link>
       <Link role="menuitem" to="/uzenofal" onClick={onClose}><MenuIcon name="uzenofal" />Üzenőfal</Link>
@@ -421,6 +423,41 @@ function NotFound() {
   );
 }
 
+// Útvonaljelző és billentyűzetes irányítás (Alt+1..5 a főmenühöz)
+const CRUMB = { '/tanulok': 'Tanulok', '/gyakorlok': 'Gyakorlok', '/jatek': 'Játék', '/tanulasi-ut': 'Tanulási út', '/haladasom': 'Haladásom', '/tananyagok': 'Tananyagok', '/tanulas': 'Leckék', '/esszemuhely': 'Esszéműhely', '/szobeli': 'Szóbeli témakörök', '/korszakok': 'Korszakok', '/erettsegi-fogalmak': 'Érettségi fogalmak', '/erettsegi-feladatok': 'Érettségi feladatok', '/pontszamito': 'Pontszámító', '/uzenofal': 'Üzenőfal' };
+function Breadcrumb() {
+  const { isTeacher, student } = useAuth();
+  const loc = useLocation();
+  if (!(isTeacher || student) || loc.pathname === '/') return null;
+  const seg = '/' + (loc.pathname.split('/')[1] || '');
+  const label = CRUMB[seg];
+  if (!label) return null;
+  const door = doorOf(loc.pathname);
+  const doorLabel = { '/tanulok': 'Tanulok', '/gyakorlok': 'Gyakorlok', '/jatek': 'Játék' }[door];
+  return (
+    <nav className="breadcrumb no-print" aria-label="Útvonaljelző">
+      <Link to="/">Kezdőlap</Link>
+      {doorLabel && door !== seg && <><span aria-hidden>›</span><Link to={door}>{doorLabel}</Link></>}
+      <span aria-hidden>›</span><span aria-current="page">{label}</span>
+    </nav>
+  );
+}
+function KeyboardNav() {
+  const { isTeacher, student } = useAuth();
+  useEffect(() => {
+    if (!(isTeacher || student)) return undefined;
+    const targets = ['/', '/tanulok', '/gyakorlok', '/jatek', '/tanulasi-ut'];
+    const key = (e) => {
+      if (!e.altKey || e.target.matches?.('input, textarea, select')) return;
+      const n = Number(e.key);
+      if (n >= 1 && n <= targets.length) { e.preventDefault(); window.location.hash = targets[n - 1]; }
+    };
+    document.addEventListener('keydown', key);
+    return () => document.removeEventListener('keydown', key);
+  }, [isTeacher, student]);
+  return null;
+}
+
 function AppRoutes() {
   const { isTeacher, student, ready } = useAuth();
   const loc = useLocation();
@@ -511,6 +548,7 @@ function AppRoutes() {
       <Route path="/temakor/:key" element={<TopicPage />} />
       <Route path="/temakor/:key/:sub" element={<SubtopicPage />} />
       <Route path="/haladasom" element={<MyProgress />} />
+      <Route path="/tanulasi-ut" element={<TanulasiUt />} />
       <Route path="/tanulj-tanulni" element={<LearnToLearn />} />
       <Route path="/pontszamito" element={<ScoreCalc />} />
       <Route path="/tanulas/:mid/:idx" element={<StudyChapter />} />
@@ -575,6 +613,8 @@ export default function App() {
       <ZoomHost />
       <ActivityLog />
       <Header />
+      <Breadcrumb />
+      <KeyboardNav />
       <VisszaJatek />
       <main>
         <Suspense fallback={<div className="container page"><p className="muted">Betöltés…</p></div>}>

@@ -25,6 +25,7 @@ export const FEATURES = [
   ['tanulok', '/abratar', '📊', 'Ábratár', 'Diagramok, ábrák értelmezése.', 'foldrajz'],
   ['tanulok', '/modellek', '🧪', 'Labor', 'Modellek, terepasztal, animációk.', 'foldrajz'],
   ['tanulok', '/foldgomb', '🌍', 'Földgömb', 'Történelmi és földrajzi térképek a földgömbön.'],
+  ['gyakorlok', '/tanulasi-ut', '🧭', 'Tanulási út', 'Szintfelmérés, heti terv, hibák ismétlése, próbaérettségi és napi széria.', null, null, true],
   ['gyakorlok', '/szobeli', '🎓', 'Szóbeli tételek', 'Tételkártya, 12 perces felelet felolvasva, Cornell-jegyzet, „Mondd el!”.', null, 'szobeli', true],
   ['gyakorlok', '/erettsegi-feladatok', '✍️', 'Érettségi feladatok', 'Az OH közép- és emelt szintű feladatai témakörönként, megoldással.', 'tortenelem', null, true],
   ['gyakorlok', '/erettsegi-feladatok/topografia', '📍', 'Topográfia (történelem)', 'Hol van? Mi ez a hely? – térképes gyakorlás.', 'tortenelem'],

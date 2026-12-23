@@ -36,6 +36,17 @@ export default function BackButton() {
     return () => clearTimeout(t);
   }, [here]);
 
+  const [nearFooter, setNearFooter] = useState(false);
+  useEffect(() => {
+    const check = () => {
+      const f = document.querySelector('.footer');
+      setNearFooter(Boolean(f && f.getBoundingClientRect().top < window.innerHeight - 40));
+    };
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => { window.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
+  }, [here]);
   const prev = stack.length > 1 ? stack[stack.length - 2] : null;
   if (!prev || loc.pathname === '/') return null;
   const back = () => {
@@ -43,7 +54,7 @@ export default function BackButton() {
     nav(prev.path);
   };
   return (
-    <button className="back-btn no-print" onClick={back} title={`Vissza ide: ${prev.title || prev.path}`}>
+    <button className={`back-btn no-print${nearFooter ? ' near-footer' : ''}`} onClick={back} title={`Vissza ide: ${prev.title || prev.path}`}>
       ← Vissza{prev.title ? <span>: {prev.title}</span> : null}
     </button>
   );
