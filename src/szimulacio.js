@@ -7,6 +7,13 @@
 // Feladatok: az érettségi lexika szint szerint jelölt elemei, saját forráselemző és számítási feladatok, az Esszéműhely esszéi.
 import { FOLD_TOPO, FOLD_VEGYES, NEM_EGYUTT, TORI_FORRAS } from './szimulacioFeladattar.js';
 
+// Szintszabály: középszinten csak középszintű lexika, fogalom és esszékérdés szerepelhet, emelt szinten minden.
+// lexika és esszé: l / level = 'kozep' | 'emelt', saját feladat: szint = 'mind' | 'emelt'
+export const szintOk = (x, szint) => {
+  const jel = x.szint || x.level || x.l;
+  return szint === 'emelt' ? jel !== 'alt' : jel === 'kozep' || jel === 'mind';
+};
+
 export const VIZSGA = {
   tortenelem: {
     kozep: { max: 100, reszek: [{ cim: 'I. és II. rész', perc: 180 }], esszek: { rovid: { pont: 17, szo: [100, 130] }, hosszu: { pont: 33, szo: [210, 260] } } },
@@ -53,12 +60,19 @@ export function fajta(i) {
   return a >= 0 ? a : FAJTAK.findIndex((f) => f.test(l));
 }
 
+// a feladat szövegébe írt terjedelem (pl. „100–130 szó”) kimarad, mert a szinttől függ, és a felület kiírja
+const TERJEDELEM = /[^.!?]*\d+\s*–\s*\d+\s*(szó|szav)[^.!?]*[.!?]/gu;
+
 export function osszeallit(subject, szint, lexika, esszek = [], rnd = Math.random) {
   const kever = (a) => { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
   const egyik = (a) => a[Math.floor(rnd() * a.length)];
   const egesz = (a, b) => a + Math.floor(rnd() * (b - a + 1));
   const volt = new Set();
-  const alap = lexika.filter((i) => i.s === subject && i.x && i.t && (szint === 'emelt' ? i.l !== 'alt' : i.l === 'kozep'));
+  const alap = lexika.filter((i) => i.s === subject && i.x && i.t && szintOk(i, szint));
+  const toriForras = TORI_FORRAS.filter((x) => szintOk(x, szint));
+  const foldVegyes = FOLD_VEGYES.filter((x) => szintOk(x, szint));
+  const foldTopo = FOLD_TOPO.filter((x) => szintOk(x, szint));
+  const esszeTar = esszek.filter((e) => szintOk(e, szint));
   const kerdes = (szoveg, jo, rossz, extra) => ({ kerdes: szoveg, jo, opts: kever([jo, ...rossz]), ...extra });
 
   // n alkérdés egy témakör és kategória elemeiből, ismétlés nélkül
@@ -99,10 +113,10 @@ if (szint === 'emelt') {
     const tks = [...new Set(alap.map((i) => i.tk))].sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
     const tilos = (a, b) => NEM_EGYUTT.some((p) => p.includes(a) && p.includes(b));
     const forrasos = (korszak) => {
-      const f = egyik(TORI_FORRAS.filter((x) => x.korszak === korszak));
+      const f = egyik(toriForras.filter((x) => x.korszak === korszak));
       const rossz = (mezo) => {
         const ki = [];
-        for (const r of kever(TORI_FORRAS.filter((x) => x.tema !== f.tema && !tilos(x.tema, f.tema))).sort((a, b) => Math.max(1, Math.abs(a.korszak - korszak)) - Math.max(1, Math.abs(b.korszak - korszak)))) {
+        for (const r of kever(toriForras.filter((x) => x.tema !== f.tema && !tilos(x.tema, f.tema))).sort((a, b) => Math.max(1, Math.abs(a.korszak - korszak)) - Math.max(1, Math.abs(b.korszak - korszak)))) {
           if (ki.length < 3 && r[mezo] !== f[mezo] && !ki.includes(r[mezo])) ki.push(r[mezo]);
         }
         return ki;
@@ -126,10 +140,10 @@ if (szint === 'emelt') {
         return { k, t: lexFeladat(tks[k - 1], ['fogalom', 'személy', 'évszám', 'topográfia'], db[i], 'Vegyes ismeretek') };
       }),
     ].sort((a, b) => a.k - b.k).map((x) => x.t);
-    const val = (fajta, period) => egyik(esszek.filter((e) => e.level === szint && e.kind === fajta && e.period === period));
-    const kell = (e) => ({ id: e.id, title: e.title, task: e.task, period: e.period, T: e.T, E: e.E });
+    const val = (fajta, period) => egyik(esszeTar.filter((e) => e.kind === fajta && e.period === period));
+    const kell = (e) => ({ id: e.id, title: e.title, task: e.task.replace(TERJEDELEM, '').trim(), period: e.period, T: e.T, E: e.E });
     const essz = { rovid: [val('rovid', '1849-ig'), val('rovid', '1849 után')], hosszu: [val('hosszu', '1849-ig'), val('hosszu', '1849 után')] };
-    if (szint === 'emelt') essz.komplex = kever(esszek.filter((e) => e.kind === 'komplex')).slice(0, 2);
+    if (szint === 'emelt') essz.komplex = kever(esszeTar.filter((e) => e.kind === 'komplex')).slice(0, 2);
     return { subject, szint, topo: [], tasks: vege(tasks), esszek: Object.fromEntries(Object.entries(essz).map(([k, l]) => [k, l.filter(Boolean).map(kell)])) };
   }
 
@@ -137,7 +151,7 @@ if (szint === 'emelt') {
   const topoTk = [...new Set(alap.filter((i) => i.c === 'topográfia').map((i) => i.tk))];
   const fogTk = [...new Set(alap.filter((i) => i.c === 'fogalom').map((i) => i.tk))];
   // topográfia, 20 pont: földrészenként körbejárva, két alapkérdéssel
-  const sajat = kever(FOLD_TOPO).slice(0, 2).map((q) => kerdes(q.kerdes, q.valaszok[0], q.valaszok.slice(1)));
+  const sajat = kever(foldTopo).slice(0, 2).map((q) => kerdes(q.kerdes, q.valaszok[0], q.valaszok.slice(1)));
   const topoAl = [];
   const sor = kever(topoTk);
   for (let i = 0; topoAl.length < 18 && i < 200; i++) topoAl.push(...lexFeladat(sor[i % sor.length], 'topográfia', 1, '').al);
@@ -160,7 +174,7 @@ if (szint === 'emelt') {
     () => { const f = egesz(12, 64); return szamos(`Milyen magasan delel a Nap március 21-én az északi szélesség ${f}. fokán?`, 90 - f, [f, 90 - f + 23.5, 90 - f - 23.5], '°'); },
   ];
   const szamitas = () => ({ cim: 'Számítási feladat', tema: 'Térképi, csillagászati és társadalmi adatok', al: kever(SZAMITAS).slice(0, 5).map((f) => f()) });
-  const vegyes = () => ({ cim: 'Vegyes földrajzi kérdések', tema: 'Több témakör', al: kever(FOLD_VEGYES).slice(0, 5).map((q) => kerdes(q.kerdes, q.valaszok[0], q.valaszok.slice(1))) });
+  const vegyes = () => ({ cim: 'Vegyes földrajzi kérdések', tema: 'Több témakör', al: kever(foldVegyes).slice(0, 5).map((q) => kerdes(q.kerdes, q.valaszok[0], q.valaszok.slice(1))) });
   const regio = (tk) => lexFeladat(tk, 'topográfia', 5, 'Regionális földrajz');
   const fogalmi = (tk) => lexFeladat(tk, 'fogalom', 5, 'Fogalmak és folyamatok');
   const regiok = () => { const m = topoTk.filter((t) => /Európa|Magyarország/.test(t)); return [...m, egyik(topoTk.filter((t) => !m.includes(t)))].map(regio); };

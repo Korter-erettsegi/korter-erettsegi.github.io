@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { loadEsszek, loadLexika } from '../data.js';
 import { useAsync } from '../useAsync.js';
 import { useAuth } from '../App.jsx';
+import { EssaySourceKeys, EssaySources } from '../ValogatottForrasok.jsx';
 import { ESSZE_NEV, VIZSGA, esszeTiltott, jegy, osszeallit, pontoz } from '../szimulacio.js';
 
 const LEIRAS = {
@@ -193,6 +194,7 @@ export default function ErettsegiSzimulacio({ subject, onClose, onFinish }) {
                 {e && (
                   <>
                     <p>{e.task}</p>
+                    <EssaySources essay={e} hideKeys vizsga />
                     <textarea rows={10} readOnly={kesz} aria-label={`${ESSZE_NEV[fajta]} szövege`} value={all.szoveg[fajta] || ''} placeholder="Ide írd az esszédet"
                       onChange={(ev) => { const s1 = ev.target.value; mod((s) => ({ szoveg: { ...s.szoveg, [fajta]: s1 } })); }} />
                     <p className="muted small">{db} szó, az előírás {k.szo[0]}–{k.szo[1]}.</p>
@@ -204,11 +206,12 @@ export default function ErettsegiSzimulacio({ subject, onClose, onFinish }) {
                           {e.E.map((t) => <li key={t.label}>{t.fact} {t.statement}</li>)}
                           <li>Önálló, logikus felépítésű szöveg, helyes szakkifejezésekkel, a megadott terjedelemben.</li>
                         </ul>
+                        <EssaySourceKeys essay={e} />
                         <label>Ennyi pontot adok, legfeljebb {k.pont}:{' '}
                           <input type="number" min="0" max={k.pont} value={all.onpont[fajta] ?? ''}
                             onChange={(ev) => { const n = ev.target.value === '' ? '' : Math.min(k.pont, Math.max(0, Math.round(Number(ev.target.value)))); mod((s) => ({ onpont: { ...s.onpont, [fajta]: n } })); }} />
                         </label>
-                        <p><Link to={`/esszemuhely/${e.id}`}>Források és mintamegoldás az Esszéműhelyben</Link></p>
+                        <p><Link to={`/esszemuhely/${e.id}`}>Mintamegoldás az Esszéműhelyben</Link></p>
                       </div>
                     )}
                   </>

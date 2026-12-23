@@ -108,7 +108,7 @@ function FactForm({ id, onInsert }) {
   );
 }
 
-export function EssaySources({ essay, onInsert, hideKeys }) {
+export function EssaySources({ essay, onInsert, hideKeys, vizsga }) {
   const d = usePicked('esszek', essay.id);
   if (!d) return <p className="muted">Források betöltése…</p>;
   if (d.error) return <p className="muted">A forrásokat most nem sikerült betölteni. Frissítsd az oldalt, vagy próbáld újra később.</p>;
@@ -116,7 +116,7 @@ export function EssaySources({ essay, onInsert, hideKeys }) {
   return (
     <section className="vf-wrap">
       <h3>📜 Történelmi források ({d.list.length})</h3>
-      <p className="small muted">Korabeli szövegek, törvények, visszaemlékezések és történészi írások. Forrásonként rögzíts egy tényt, és fűzz hozzá egy megállapítást. A mintaesszé is ezekre épül, ugyanezekkel az F jelekkel.</p>
+      <p className="small muted">{vizsga ? 'Írás közben is megnyithatod őket. Forrásonként rögzíts egy tényt, és fűzz hozzá egy megállapítást.' : 'Korabeli szövegek, törvények, visszaemlékezések és történészi írások. Forrásonként rögzíts egy tényt, és fűzz hozzá egy megállapítást. A mintaesszé is ezekre épül, ugyanezekkel az F jelekkel.'}</p>
       {d.list.map((s, i) => (
         <PickedSource key={s.id} s={s} n={`F${i + 1}`}>
           {onInsert && <FactForm id={s.id} onInsert={onInsert} />}

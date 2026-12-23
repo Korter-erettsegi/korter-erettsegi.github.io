@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { FOLD_TOPO, FOLD_VEGYES, TORI_FORRAS } from '../src/szimulacioFeladattar.js';
 import { VIZSGA, elarulja, esszeTiltott, jegy, osszeallit, pontoz } from '../src/szimulacio.js';
 
 const load = (f) => JSON.parse(readFileSync(new URL(`../public/data/${f}.json`, import.meta.url)));
@@ -55,7 +56,7 @@ test('a kérdés nem árulja el a választ', () => {
 test('az esszék: minden fajtából kettő, a rövid és a hosszú eltérő korszakból', () => {
   for (const r of sorok.filter((x) => x.subject === 'tortenelem')) {
     assert.deepEqual(Object.keys(r.esszek), Object.keys(VIZSGA.tortenelem[r.szint].esszek));
-    for (const l of Object.values(r.esszek)) { assert.equal(l.length, 2); assert.ok(l.every((e) => e.task && e.T.length && e.E.length)); }
+    for (const l of Object.values(r.esszek)) { assert.equal(l.length, 2); assert.ok(l.every((e) => e.task.length > 40 && !/\d+–\d+ szó/.test(e.task) && e.T.length && e.E.length)); }
     const v = { rovid: r.esszek.rovid[0].id };
     assert.ok(esszeTiltott(r.esszek, v, 'hosszu', r.esszek.hosszu[0])); assert.ok(!esszeTiltott(r.esszek, v, 'hosszu', r.esszek.hosszu[1]));
   }
@@ -68,4 +69,24 @@ test('pontozás és jegy', () => {
     assert.equal(p.ossz, p.max); assert.equal(p.pct, 100); assert.equal(pontoz(r, {}).ossz, 0);
   }
   assert.equal(jegy(60, 'emelt'), 5); assert.equal(jegy(60, 'kozep'), 4); assert.equal(jegy(24, 'kozep'), 1);
+});
+
+test('szintszabály: középszintű sorban nincs emelt jelölésű elem és esszé', () => {
+  const level = Object.fromEntries(esszek.map((e) => [e.id, e.level]));
+  const csakEmelt = [...FOLD_TOPO, ...FOLD_VEGYES].filter((x) => x.szint === 'emelt').map((x) => x.kerdes);
+  assert.ok([...TORI_FORRAS, ...FOLD_VEGYES, ...FOLD_TOPO].every((x) => ['mind', 'emelt'].includes(x.szint)));
+  let emeltEssze = 0; let kozepEssze = 0;
+  for (const r of sorok) {
+    const e = Object.values(r.esszek).flat().map((x) => level[x.id]);
+    if (r.szint === 'kozep') {
+      assert.ok(e.every((x) => x === 'kozep')); assert.ok(!r.esszek.komplex);
+      assert.ok(osszes(r).every((a) => !csakEmelt.includes(a.kerdes)));
+    } else { emeltEssze += e.filter((x) => x === 'emelt').length; kozepEssze += e.filter((x) => x === 'kozep').length; }
+  }
+  assert.ok(emeltEssze > 0 && kozepEssze > 0);
+});
+
+test('minden esszéhez tartozik forrás', () => {
+  const m = load('forrasok').esszek;
+  for (const e of esszek) assert.ok(m[e.id]?.length >= 2, e.id);
 });
