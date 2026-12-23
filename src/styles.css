@@ -2961,14 +2961,10 @@ body.fabs-hide :is(.back-btn, .room-dock:not(:has(.room-dock-panel))) { transfor
 @keyframes inst-bob { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(10px); opacity: .55; } }
 @keyframes inst-bob-up { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(-10px); opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { .inst-pointer { animation: none; } }
-/* érettségi követelmény a jegyzetben: fekete, félkövér, dőlt (a jegyzetlap mindig papírszínű) */
-strong.req { font-weight: 800; font-style: italic; color: #111 !important; }
+/* az érettségi követelmények kategóriás színei: pages/tananyag-tagolas.css */
 .cn2-sheet b { font-style: normal; }
 .cn2-reqlegend { align-items: center; justify-content: space-between; }
-.cn2-reqlegend strong.req { color: #111 !important; }
-[data-theme='dark'] .cn2-reqlegend strong.req { color: #fff !important; }
 .cn2-mysum { margin: 8px 0 0; padding: 8px 10px; border-left: 3px solid #d79a2b; background: #fbf6e8; color: #2b2116; border-radius: 6px; }
-@media print { strong.req { color: #000 !important; } }
 
 /* Válogatott történelmi források (lecke „Források” füle, Esszéműhely) */
 .vf-wrap { margin-top: 18px; }

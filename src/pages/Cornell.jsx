@@ -8,7 +8,8 @@ import { sentences } from '../pdfText.js';
 import { Timeline, periodsOf, mindmapOf } from './NoteVisuals.jsx';
 import { artFor } from '../cornellArt.js';
 import MindMap from './MindMap.jsx';
-import { useReqMatcher, highlightHtml } from '../reqHighlight.js';
+import { useReqMatcher, highlightHtml, useExamLevel } from '../reqHighlight.js';
+import { ReqLegend } from '../TananyagSzoveg.jsx';
 
 const strip = (s) => String(s || '').replace(/\*\*|__|`/g, '').replace(/\s+/g, ' ').trim();
 const firstSentence = (s) => { const t = strip(s); const m = t.match(/^(.{20,220}?[.!?])(\s|$)/); return m ? m[1] : t.slice(0, 220); };
@@ -129,7 +130,8 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject }) {
   const [mine, setMine] = useState(() => { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; } });
   const [sr, setSr] = useState(() => { try { return JSON.parse(localStorage.getItem(srKey) || '{}'); } catch { return {}; } });
   const [ui, setUi] = useState('jegyzet'); // jegyzet (csak olvasható) | szerk (Szerkesztés) | tanul (Tanulok) | ellenoriz (Ellenőrzöm magam)
-  const reqRe = useReqMatcher(subject, meta?.from, meta?.to);
+  const [examLevel, setExamLevel] = useExamLevel();
+  const reqRe = useReqMatcher(subject, meta?.from, meta?.to, examLevel);
   const [show, setShow] = useState({}); // Tanulok módban felfedett sorok
   const [ans, setAns] = useState({}); // Ellenőrzöm magam: a diák válaszai
   const [cmp, setCmp] = useState({}); // összehasonlított sorok
@@ -147,7 +149,7 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject }) {
   const lastCell = useRef(null);
   const [zoom, setZoomOpen] = useState(false);
   const edit = ui === 'szerk';
-  // olvasáskor az érettségi követelmények (név, fogalom, évszám, topográfia) fekete félkövér dőlttel
+  // olvasáskor az érettségi követelmények kategóriánként eltérő színnel, a választott szinten
   const shown = (html) => (edit ? html : highlightHtml(html, reqRe));
   useEffect(() => { setShow({}); setCmp({}); }, [ui]);
 
@@ -284,7 +286,7 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject }) {
           </span>
         </div>
         {edit ? <div className="cn2-legend no-print">{MARKS.map(([k, l, c]) => <span key={k}><i style={{ background: c }} />{l}</span>)}</div>
-          : <div className="cn2-legend cn2-reqlegend no-print"><span><strong className="req">Félkövér dőlt</strong> = érettségi követelmény (név, fogalom, évszám, helyszín)</span><button type="button" className="btn btn-sm" onClick={() => setUi('szerk')}>✏️ Módosítanám</button></div>}
+          : <div className="cn2-legend cn2-reqlegend no-print"><ReqLegend level={examLevel} setLevel={setExamLevel} /><button type="button" className="btn btn-sm" onClick={() => setUi('szerk')}>✏️ Módosítanám</button></div>}
         <input ref={pic} type="file" accept="image/*" hidden onChange={(e) => { addImage(e.target.files?.[0]); e.target.value = ''; }} />
         {only && <p className="cn2-filter no-print">{only === 'ismetles' ? `🔁 Ismétlés: ${due.length} esedékes kérdés` : `🚩 Hiányos ismeretek: ${weak.length} sor`} <button className="btn btn-sm" onClick={() => setOnly(null)}>Mindet mutasd</button></p>}
         {visible.map(([r, i]) => {

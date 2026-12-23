@@ -1,0 +1,101 @@
+import React, { useMemo } from 'react';
+import { REQ_CATS, buildCategoryMatchers, collectReqs, highlightHtml, useExamLevel, useReqItems } from './reqHighlight.js';
+import { bekezdesHtml, mondatok, soron, szakaszok, technikaiLeiras } from './tagolas.js';
+import './pages/tananyag-tagolas.css';
+
+// Tagolt tananyagszöveg középiskolásoknak.
+// Váz: bevezető az érettségi jelentőségéről, alcímek, félkövér kulcsmondat, rövid bekezdések,
+// a végén kulcsfogalmak, évszámok, topográfia és személyek listája.
+// Kiemelés csak érettségi követelményre jár, középszinten csak középszintű elemre.
+// fajta: 'erettsegi' | 'alt' (általános iskola: nincs szintválasztó, csak középszintű elem) | 'egyetem' (nincs érettségi kiemelés)
+
+export function ReqLegend({ level, setLevel }) {
+  return (
+    <div className="tt-legend" role="group" aria-label="Kiemelések jelmagyarázata">
+      {REQ_CATS.map(([cat, label, cls]) => <strong key={cat} className={`req ${cls}`}>{label}</strong>)}
+      {setLevel && (
+        <span className="tt-level" role="group" aria-label="Vizsgaszint">
+          <button type="button" className={level === 'kozep' ? 'on' : ''} aria-pressed={level === 'kozep'} onClick={() => setLevel('kozep')}>Középszint</button>
+          <button type="button" className={level === 'emelt' ? 'on' : ''} aria-pressed={level === 'emelt'} onClick={() => setLevel('emelt')}>Emelt szint</button>
+        </span>
+      )}
+    </div>
+  );
+}
+
+const shortDef = (x) => {
+  const s = mondatok(x)[0] || '';
+  return s.length > 180 ? `${s.slice(0, 177)}…` : s;
+};
+
+function Blokk({ b, html }) {
+  const H = (s) => ({ dangerouslySetInnerHTML: { __html: html(s) } });
+  if (b.t === 'p') return <p className="tt-para" {...H(bekezdesHtml(b.mondatok))} />;
+  if (b.t === 'idezet') return <blockquote className="tt-idezet" {...H(soron(b.szoveg))} />;
+  if (b.t === 'tabla') return (
+    <div className="tt-tabla" tabIndex={0} role="region" aria-label="Táblázat">
+      <table>
+        <thead><tr>{b.fej.map((c, i) => <th key={i} {...H(soron(c))} />)}</tr></thead>
+        <tbody>{b.sorok.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} {...H(soron(c))} />)}</tr>)}</tbody>
+      </table>
+    </div>
+  );
+  if (b.t === 'ol') return <ol className="tt-list">{b.elemek.map((e, i) => <li key={i} value={b.szamok[i]} {...H(soron(e))} />)}</ol>;
+  return <ul className={b.t === 'sorok' ? 'tt-list tt-sorok' : 'tt-list'}>{b.elemek.map((e, i) => <li key={i} {...H(soron(e))} />)}</ul>;
+}
+
+const TETEL = 14; // ennyi elem látszik kategóriánként, a többi lenyitható
+
+export default function TananyagSzoveg({ body, summary, subject, from, to, fajta = 'erettsegi' }) {
+  const [valasztott, setLevel] = useExamLevel();
+  const level = fajta === 'alt' ? 'kozep' : valasztott;
+  const lista = useReqItems(subject, from, to, level);
+  const items = useMemo(() => (fajta === 'egyetem' ? [] : lista), [fajta, lista]);
+  const matchers = useMemo(() => buildCategoryMatchers(items), [items]);
+  const secs = useMemo(() => szakaszok(body), [body]);
+  const found = useMemo(() => collectReqs(`${summary || ''}\n${body || ''}`.replace(/\*/g, ''), items, matchers), [summary, body, items, matchers]);
+  const html = (s) => highlightHtml(s, matchers);
+  const hasLists = REQ_CATS.some(([cat]) => found[cat]?.length);
+  const jelentoseg = summary && fajta === 'erettsegi' && !technikaiLeiras(summary);
+  const Elem = (r, cls) => <li key={r.id || r.t}><strong className={`req ${cls}`}>{r.t}</strong>{shortDef(r.x) && <span> {shortDef(r.x)}</span>}</li>;
+
+  // a hosszú tananyagot csak a szint vagy a szöveg változásakor kell újra összeállítani
+  const torzs = useMemo(() => secs.map((sec, i) => {
+    const Cim = sec.szint <= 2 ? 'h2' : sec.szint === 3 ? 'h3' : 'h4';
+    return (
+      <section key={i} className="tt-sec">
+        {sec.cim && <Cim className="tt-title" dangerouslySetInnerHTML={{ __html: soron(sec.cim) }} />}
+        {sec.blokkok.map((b, j) => <Blokk key={j} b={b} html={html} />)}
+      </section>
+    );
+  }), [secs, matchers]);
+
+  return (
+    <article className="tt-wrap">
+      {jelentoseg ? (
+        <section className="tt-intro">
+          <h2>Miért fontos érettségin</h2>
+          <p dangerouslySetInnerHTML={{ __html: html(soron(summary)) }} />
+        </section>
+      ) : summary && <p className="lead">{summary}</p>}
+      {fajta !== 'egyetem' && <ReqLegend level={level} setLevel={fajta === 'alt' ? null : setLevel} />}
+      {torzs}
+      {hasLists && (
+        <section className="tt-end">
+          <h2>Amit tudnod kell</h2>
+          <div className="tt-grid">
+            {REQ_CATS.map(([cat, label, cls]) => found[cat]?.length ? (
+              <div key={cat} className="tt-card">
+                <h3><strong className={`req ${cls}`}>{label}</strong></h3>
+                <ul>{found[cat].slice(0, TETEL).map((r) => Elem(r, cls))}</ul>
+                {found[cat].length > TETEL && (
+                  <details><summary>További {found[cat].length - TETEL}</summary><ul>{found[cat].slice(TETEL).map((r) => Elem(r, cls))}</ul></details>
+                )}
+              </div>
+            ) : null)}
+          </div>
+        </section>
+      )}
+    </article>
+  );
+}

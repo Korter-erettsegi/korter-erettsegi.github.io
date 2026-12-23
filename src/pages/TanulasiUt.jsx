@@ -10,6 +10,7 @@ import { reviewQueue, summarize } from '../lexMemory.js';
 import { useAuth } from '../App.jsx';
 import { SUBJECTS, legacyLevelFor, levelKey, markMistake, mistakeItems, mistakesKey } from '../tanulasiUt.js';
 import { szintOk } from '../szimulacio.js';
+import { useVizsgaszint } from '../vizsgaszint.js';
 import { SZINTFELMERO } from '../szintfelmeroKerdesek.js';
 import './tanulasi-ut.css';
 
@@ -204,8 +205,7 @@ export default function TanulasiUt() {
   const [mode, setMode] = useState(null); // felmeres, napi, ismetles, szimulacio
   const [questions, setQuestions] = useState([]);
   const [results, setResults] = useState(null);
-  const [examLevel, setExamLevel] = useState(() => (read('kortar-tanulasi-szint', 'kozep') === 'emelt' ? 'emelt' : 'kozep')); // a diák választja, a böngésző megjegyzi
-  const szintValt = (sz) => { setExamLevel(sz); write('kortar-tanulasi-szint', sz); };
+  const [examLevel, szintValt] = useVizsgaszint(); // a diák választja, a tananyag és a jegyzet is ezt követi
   const [levels, setLevels] = useState(() => Object.fromEntries(SUBJECTS.flatMap((s) => ['kozep', 'emelt'].map((sz) => [`${s}:${sz}`, read(levelKey(s, sz), null)])).concat(SUBJECTS.map((s) => [s, read(levelKey(s), null)]))));
   const [mistakes, markWrong] = useMistakes();
   const weekKey = `kortar-heti:${new Date().toISOString().slice(0, 4)}-${Math.ceil((((Date.now() - new Date(new Date().getFullYear(), 0, 1)) / 86400000) + 1) / 7)}`;

@@ -7,6 +7,7 @@ import { useAsync } from '../useAsync.js';
 import { useAuth } from '../App.jsx';
 import { EssaySourceKeys, EssaySources } from '../ValogatottForrasok.jsx';
 import { ESSZE_NEV, VIZSGA, esszeTiltott, jegy, osszeallit, pontoz } from '../szimulacio.js';
+import { olvasSzint } from '../vizsgaszint.js';
 
 const LEIRAS = {
   tortenelem: {
@@ -26,7 +27,7 @@ export default function ErettsegiSzimulacio({ subject, onClose, onFinish }) {
   const { student } = useAuth();
   const key = `kortar-szimulacio:${student?.memberId || 'local'}:${subject}`;
   const adat = useAsync(() => Promise.all([loadLexika(), loadEsszek()]), []);
-  const [szint, setSzint] = useState('kozep');
+  const [szint, setSzint] = useState(olvasSzint) /* kiindulásként a diák választott szintje */;
   const [mentett, setMentett] = useState(() => read(key));
   const [all, setAll] = useState(null); // { sor, resz, left, valaszok, essze, szoveg, onpont, kesz }
   const allRef = useRef(null);

@@ -1,7 +1,9 @@
-// Érettségi követelmények kiemelése a jegyzetben: a követelménylista (public/data/lexika.json) elemei –
-// fogalom, személy, évszám, topográfia – fekete, félkövér, dőlt betűvel jelennek meg. Csak ezek dőltek.
+// Érettségi követelmények kiemelése a tananyagban és a jegyzetben, kategóriánként eltérő színnel.
+// Fogalom indigó vastagon, évszám borostyán, topográfia zsályazöld, személy szilva színű.
+// Középszinten csak középszintű elemek emelhetők ki, emelt szinten minden szerepelhet.
 import { useEffect, useMemo, useState } from 'react';
 import { requirements } from './kovetelmeny.js';
+import { useVizsgaszint } from './vizsgaszint.js';
 
 let lexCache = null;
 let lexPending = null;
@@ -64,25 +66,79 @@ export function buildMatcher(items) {
   return new RegExp(`(?<![\\p{L}\\d])${SKIP}(?:${groups.join('|')})(?![\\p{L}\\d])`, 'gu');
 }
 
-// HTML-szövegben a találatok köré <strong class="req"> kerül (a meglévő jelölések, képek érintetlenek)
-export function highlightHtml(html, re) {
-  if (!re || !html) return html;
+// kategóriák és megjelenésük, a jelmagyarázat is ezt használja
+export const REQ_CATS = [
+  ['fogalom', 'Fogalom', 'req-fogalom'],
+  ['évszám', 'Évszám', 'req-evszam'],
+  ['topográfia', 'Topográfia', 'req-topografia'],
+  ['személy', 'Személy', 'req-szemely'],
+];
+
+// kategóriánkénti kereső kifejezések a követelményelemekből
+export function buildCategoryMatchers(items) {
+  return REQ_CATS.map(([cat, , cls]) => ({ cat, cls, re: buildMatcher((items || []).filter((r) => r.c === cat)) })).filter((m) => m.re);
+}
+
+// mondatvég: a „Kr. e.”, a „II. Rákóczi” és a „1848. március” pontja nem az
+const MONDATVEG = /(?<!(?:^|[\s(])(?:Kr|e|u|pl|kb|sz|ill|dr|\p{Lu}|[IVXLCDM]+|\d+))[.!?…]["”)]*(?=\s+["„(]?[\p{Lu}\d]|\s*$)/u;
+
+// egy szövegrész kiemelendő találatai; all: { mondat, szinek } a bekezdés eddigi állása, a függvény frissíti.
+// Szabály: mondatonként legfeljebb két kiemelés, bekezdésenként legfeljebb két szín.
+export function talalatok(t, list, all) {
+  const out = [];
+  const kov = list.map(() => undefined); // keresőnként a következő találat, csak akkor keres újra, ha már elhagytuk
+  let pos = 0;
+  while (pos < t.length) {
+    let best = null;
+    list.forEach((m, k) => {
+      if (kov[k] === undefined || (kov[k] && kov[k].index < pos)) { m.re.lastIndex = pos; kov[k] = m.re.exec(t); }
+      const hit = kov[k];
+      if (hit && (!best || hit.index < best.hit.index || (hit.index === best.hit.index && hit[0].length > best.hit[0].length))) best = { m, hit };
+    });
+    if (!best) break;
+    const { m, hit } = best;
+    if (MONDATVEG.test(t.slice(pos, hit.index))) all.mondat = 0;
+    if (all.mondat < 2 && (all.szinek.has(m.cat) || all.szinek.size < 2)) {
+      out.push({ i: hit.index, t: hit[0], cat: m.cat, cls: m.cls });
+      all.szinek.add(m.cat);
+      all.mondat += 1;
+    }
+    pos = hit.index + Math.max(1, hit[0].length);
+  }
+  if (MONDATVEG.test(t.slice(pos))) all.mondat = 0;
+  return out;
+}
+
+const BLOKK = ['P', 'LI', 'TD', 'TH', 'BLOCKQUOTE'];
+// HTML-szövegben a találatok köré kategóriás <strong> kerül, a meglévő jelölések és képek érintetlenek
+export function highlightHtml(html, list) {
+  if (!list?.length || !html) return html;
   const doc = new DOMParser().parseFromString(`<div>${html}</div>`, 'text/html');
   const root = doc.body.firstChild;
+  const allas = new Map();
+  const paraOf = (node) => {
+    let n = node.parentNode;
+    while (n && n !== root && !BLOKK.includes(n.tagName)) n = n.parentNode;
+    return n || root;
+  };
   const walk = (node) => {
     for (const c of [...node.childNodes]) {
-      if (c.nodeType === 1) { if (!['STRONG', 'IMG', 'SCRIPT', 'STYLE'].includes(c.tagName) && !c.classList?.contains('req')) walk(c); continue; }
+      if (c.nodeType === 1) { if (!['STRONG', 'IMG', 'SCRIPT', 'STYLE', 'A', 'CODE'].includes(c.tagName) && !c.classList?.contains('req')) walk(c); continue; }
       if (c.nodeType !== 3 || !c.nodeValue.trim()) continue;
-      const t = c.nodeValue; re.lastIndex = 0;
-      let m; let last = 0; const frag = doc.createDocumentFragment(); let any = false;
-      while ((m = re.exec(t))) {
-        any = true;
-        if (m.index > last) frag.appendChild(doc.createTextNode(t.slice(last, m.index)));
-        const st = doc.createElement('strong'); st.className = 'req'; st.textContent = m[0]; frag.appendChild(st);
-        last = m.index + m[0].length;
-        if (m[0].length === 0) re.lastIndex += 1;
+      const para = paraOf(c);
+      if (!allas.has(para)) allas.set(para, { mondat: 0, szinek: new Set() });
+      const t = c.nodeValue;
+      const hits = talalatok(t, list, allas.get(para));
+      if (!hits.length) continue;
+      const frag = doc.createDocumentFragment();
+      let last = 0;
+      for (const h of hits) {
+        if (h.i > last) frag.appendChild(doc.createTextNode(t.slice(last, h.i)));
+        const st = doc.createElement('strong');
+        st.className = `req ${h.cls}`; st.textContent = h.t;
+        frag.appendChild(st);
+        last = h.i + h.t.length;
       }
-      if (!any) continue;
       if (last < t.length) frag.appendChild(doc.createTextNode(t.slice(last)));
       c.replaceWith(frag);
     }
@@ -91,15 +147,39 @@ export function highlightHtml(html, re) {
   return root.innerHTML;
 }
 
-// a témához (tantárgy + időszak) tartozó követelmények kereső kifejezése; null, amíg tölt
-export function useReqMatcher(subject, from, to) {
+// a választott vizsgaszint, közös a Tanulási úttal
+export const useExamLevel = useVizsgaszint;
+
+// a témához tartozó követelményelemek a választott szinten
+export function useReqItems(subject, from, to, level = 'kozep') {
   const [lex, setLex] = useState(lexCache);
   useEffect(() => { if (!lexCache) loadLex().then(setLex); }, []);
   return useMemo(() => {
-    if (!lex) return null;
-    const list = requirements(lex, { from: from ?? null, to: to ?? null, level: 'emelt', subject: subject === 'foldrajz' ? 'foldrajz' : 'tortenelem' });
-    return buildMatcher(list);
-  }, [lex, subject, from, to]);
+    if (!lex) return [];
+    return requirements(lex, { ...(subject === 'foldrajz' ? {} : { from: from ?? null, to: to ?? null }), level, subject: subject === 'foldrajz' ? 'foldrajz' : 'tortenelem' });
+  }, [lex, subject, from, to, level]);
+}
+
+// a témához tartozó követelmények kategóriás keresője a választott szinten
+export function useReqMatcher(subject, from, to, level = 'kozep') {
+  const items = useReqItems(subject, from, to, level);
+  return useMemo(() => buildCategoryMatchers(items), [items]);
+}
+
+// a szövegben előforduló követelményelemek kategóriánként, a lecke végi listákhoz.
+// Ugyanaz a kereső dönt, mint a kiemelésnél, ezért a „bánya” nem hozza be a „bán” fogalmat.
+export function collectReqs(text, items, matchers = buildCategoryMatchers(items)) {
+  const out = { fogalom: [], 'évszám': [], 'topográfia': [], 'személy': [] };
+  for (const m of matchers) {
+    const szavak = [...new Set(String(text || '').match(m.re) || [])].join('\n');
+    if (!szavak) continue;
+    const seen = new Set();
+    for (const r of items || []) {
+      if (r.c !== m.cat || seen.has(r.t)) continue;
+      if (buildMatcher([r])?.test(szavak)) { seen.add(r.t); out[r.c].push(r); }
+    }
+  }
+  return out;
 }
 
 // a lecke követelményei közül azok, amelyek a forrásszövegben előfordulnak (a jegyzetkészítőnek)

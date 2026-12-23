@@ -1,8 +1,6 @@
 import { AttachedCornell } from './CornellMaker.jsx';
 import { Link, useParams } from 'react-router-dom';
 import FullscreenBox from '../FullscreenBox.jsx';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
 import { supabase, fileUrl } from '../supabase.js';
 import { useAsync } from '../useAsync.js';
 import { SUBJECTS, LEVELS, folderOf, folderIcon } from '../data.js';
@@ -12,6 +10,7 @@ import { isDemikMat } from '../subject.jsx';
 import { useVisitReward } from '../hero.jsx';
 import EraDesk, { eraFor } from '../EraDesk.jsx';
 import { MaterialFigures } from '../FigureGallery.jsx';
+import TananyagSzoveg from '../TananyagSzoveg.jsx';
 
 export function fileKind(f) {
   const m = f.mime || '';
@@ -107,12 +106,9 @@ export default function MaterialDetail() {
           <Link className="btn btn-sm" to={`/tanar/forras/uj?anyag=${m.id}`}>📝 Kérdéssor ebből</Link>
         </p>
       )}
-      {m.summary && <p className="lead">{m.summary}</p>}
-      {m.body && (
-        <article className="prose">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.body}</ReactMarkdown>
-        </article>
-      )}
+      {m.body
+        ? <TananyagSzoveg body={m.body} summary={m.summary} subject={m.subject} from={m.dg?.from} to={m.dg?.to} fajta={isDemikMat(m) ? 'egyetem' : m.level === 'alt' ? 'alt' : 'erettsegi'} />
+        : m.summary && <p className="lead">{m.summary}</p>}
       <AttachedCornell materialId={m.id} />
       {m.dg?.chapters?.some((c) => c.subs?.length) && (
         <section className="md-lessons">
