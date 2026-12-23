@@ -47,6 +47,17 @@ def helyek(L, o):
             k, a, b = legj[1]; w = [x[1] for x in sz[k][a:b + 1]]
             for z in range(a, b + 1): foglalt.add((k, z))
             ki[i] = (min(x[0] for x in w), statistics.median(x[1] for x in w), max(x[2] for x in w), statistics.median(x[3] for x in w))
+    # színes hátterű kiemelt sorkezdet („A savas csapadék.”): a felismerő csak a sor második felét látja
+    for i, t in kesz:
+        if ki[i] or len(t) < 24: continue
+        for k, s in enumerate(sz):
+            sz_ = [z for z in range(len(s)) if (k, z) not in foglalt]
+            if not sz_ or len(sz_) != len(s): continue
+            o_ = ossz[k]
+            if len(o_) >= 10 and len(o_) < len(t) and difflib.SequenceMatcher(None, o_, t[-len(o_):], autojunk=False).ratio() > .88:
+                w = [x[1] for x in s]; ki[i] = (min(x[0] for x in w), statistics.median(x[1] for x in w), max(x[2] for x in w), statistics.median(x[3] for x in w))
+                for z in sz_: foglalt.add((k, z))
+                break
     # azonos szövegű sorok (pl. a lecke címe és az azonos alcím): a nagyobb betűs a magasabb helyre
     cs = collections.defaultdict(list)
     for i, t in kesz:
@@ -66,14 +77,18 @@ def rendez(L, o):
     torzs = max((m for m in hosszu if sum(1 for x in hosszu if abs(x - m) < .4) >= 6), default=statistics.median(hosszu) if hosszu else 11)
     # hasábhatár: ahol a leghosszabb függőleges üres sáv van a törzssorok között, az oldal közepe táján
     T = [h[i] for i in jo if len(L[i]['t']) > 20]
+    # a hasábokat a törzsszöveg mutatja; a táblázatok és feladatok más beosztásúak lehetnek
+    Tt = [h[i] for i in jo if len(L[i]['t']) > 20 and torzs * .9 < L[i]['size'] < torzs * 1.1 and not re.match(r'\d{1,2}\.\s', L[i]['t'])]
     if len(T) < 8: return None, len(jo)
-    legj = (1e9, W / 2)
-    for x in range(int(W * .3), int(W * .7), max(4, W // 200)):
-        at = sum(1 for r in T if r[0] < x - 4 and r[2] > x + 4)
-        legj = min(legj, (at + abs(x - W / 2) / W, x))
-    hat = legj[1]; at = sum(1 for r in T if r[0] < hat - 4 and r[2] > hat + 4)
-    b = sum(1 for r in T if r[2] <= hat + 4); j = sum(1 for r in T if r[0] >= hat - 4)
-    if at > .35 * len(T) or min(b, j) < 4: return None, len(jo)  # egyhasábos oldal: marad
+    for T_ in ([Tt] if len(Tt) >= 10 else []) + [T]:
+        legj = (1e9, W / 2)
+        for x in range(int(W * .3), int(W * .7), max(4, W // 200)):
+            at = sum(1 for r in T_ if r[0] < x - 4 and r[2] > x + 4)
+            legj = min(legj, (at + abs(x - W / 2) / W, x))
+        hat = legj[1]; at = sum(1 for r in T_ if r[0] < hat - 4 and r[2] > hat + 4)
+        b = sum(1 for r in T_ if r[2] <= hat + 4); j = sum(1 for r in T_ if r[0] >= hat - 4)
+        if at <= .35 * len(T_) and min(b, j) >= 4: break
+    else: return None, len(jo)  # egyhasábos oldal: marad
     # számozott ábracímek a folytatásukkal: külön gyűjtjük, a szöveg folyását nem szakíthatják meg
     abra = []
     for i in sorted(jo, key=lambda i: h[i][1]):
@@ -94,9 +109,10 @@ def rendez(L, o):
             jobb = [h[k][3] for k in jo if kulcs[k][:2] == (kulcs[i][0], 2) and L[k]['size'] > torzs * .9]
             if jobb and h[i][1] > max(jobb) and any(kulcs[k][0] > kulcs[i][0] and abs(L[k]['size'] - L[i]['size']) < .3 for k in jo) and not any(kulcs[k][0] == kulcs[i][0] and h[k][1] > h[i][1] and L[k]['size'] > torzs * .9 for k in jo): kulcs[i] = (kulcs[i][0], 3, h[i][1])
     # a helyükön nem talált sorok az eredeti előzőjükkel mennek
-    elozo = None; toldal = {}
+    elozo = None; toldal = {}; elotte = {}
     for i in range(len(L)):
         if i in kulcs: elozo = i
+        elif i not in abra and i + 1 in kulcs and elozo is not None and len(L[i]['t']) > 25 and VEG.search(L[elozo]['t']) and re.match(r'[a-záéíóöőúüű]', L[i + 1]['t']) and not VEG.search(L[i]['t']): elotte[i + 1] = i  # a következő sorban folytatódik
         elif i not in abra: toldal.setdefault(elozo, []).append(i)
     # ábrák feliratai és térképek nevei: kis betűs, rövid sorok, kérdés és felszólítás nélkül; a lecke végére kerülnek
     rend = list(toldal.get(None, [])); csop = []; felir = list(abra)
@@ -112,7 +128,7 @@ def rendez(L, o):
         csop = []
     ut = None
     for i in sorted(kulcs, key=kulcs.get):
-        for z in [i, *toldal.get(i, [])]:
+        for z in [*([elotte[i]] if i in elotte else []), i, *toldal.get(i, [])]:
             kicsi = L[z]['size'] <= torzs * .9
             tavol = ut in kulcs and z in kulcs and (kulcs[z][1] != kulcs[ut][1] and kulcs[z][1] and kulcs[ut][1] or h[z][1] - h[ut][3] > 1.6 * (h[z][3] - h[z][1]) ) or ut is not None and abs(L[z]['size'] - L[ut]['size']) > .4
             if not kicsi or tavol: zar()
@@ -156,6 +172,8 @@ def rendez(L, o):
             g = l.pop('_k') / alap; be = l.pop('_be')
             l['gap'] = 1 if g < 1.3 else round(max(1.8, g), 2)
             if l['gap'] == 1 and .012 * W < be < .05 * W and re.match(r'[A-ZÁÉÍÓÖŐÚÜŰ„]', l['t']): l['gap'] = 1.8  # behúzás: új bekezdés
+    for x, y in zip(uj, uj[1:]):
+        if re.fullmatch(r'\d{1,2}\.', x['t']): y['gap'] = max(y['gap'], 1.8)  # a lecke sorszáma külön áll
     return (uj, [dict(L[i]) for i in felir]), len(jo)
 
 def szotar(o):
@@ -192,7 +210,8 @@ def egybe(t, sz, par):
     return ' '.join(out)
 
 VEG = re.compile(r'[.!?:;…][”"»)]*$')
-torott = lambda L: sum(1 for a, b in zip(L, L[1:]) if abs(a['size'] - b['size']) < .6 and len(a['t']) > 20 and ((re.match(r'[a-záéíóöőúüű](?!\))', b['t']) and VEG.search(a['t'])) or (re.match(r'[A-ZÁÉÍÓÖŐÚÜŰ]', b['t']) and a['t'].endswith('-'))))
+arva = lambda L: sum(1 for a, b in zip(L, L[1:]) if a['size'] - b['size'] > .6 and len(b['t']) > 25 and re.match(r'[a-záéíóöőúüű](?!\))', b['t']) and not re.match(r'\d{1,2}\.\s', a['t']) and not re.match(r'[^|]*\||[a-záéíóöőúüű .-]{3,35}: ', b['t']))  # cím után mondat közepével induló szöveg
+torott = lambda L: arva(L) + sum(1 for a, b in zip(L, L[1:]) if abs(a['size'] - b['size']) < .6 and len(a['t']) > 20 and not re.match(r'[^|]*\||[a-záéíóöőúüű .-]{3,35}: ', b['t']) and ((re.match(r'[a-záéíóöőúüű](?!\))', b['t']) and VEG.search(a['t'])) or (re.match(r'[A-ZÁÉÍÓÖŐÚÜŰ]', b['t']) and a['t'].endswith('-'))))
 if __name__ == '__main__':
     be = ki_ = lap = n = szo = 0; naplo = []
     for s in open(LISTA, encoding='utf-8').read().split('\n'):

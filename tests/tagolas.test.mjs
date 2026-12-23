@@ -107,4 +107,6 @@ test('elválasztás összeillesztése: a kettőzött kétjegyű betű visszaáll
   assert.equal(elvalasztott('ösz-', 'szeszerelése'), 'összeszerelése');
   assert.equal(elvalasztott('meny-', 'nyi'), 'mennyi');
   assert.equal(elvalasztott('vizs-', 'gálat'), 'vizsgálat');
+  assert.equal(elvalasztott('nyugat-', 'európai'), 'nyugat-európai');
+  assert.equal(elvalasztott('Dél-', 'Korea'), 'Dél-Korea');
 });

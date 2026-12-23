@@ -159,11 +159,12 @@ const lezart = (s) => /[.!?:;…][”"»)\]]*$/.test(s);
 const kisbetu = (s) => /^\p{Ll}/u.test(s);
 // elválasztott szó két fele egyben; a kettőzött kétjegyű betű visszaáll („ösz-” + „szeszerelés” → „összeszerelés”)
 export const elvalasztott = (a, b) => {
+  if (/^\p{Lu}/u.test(b) || (/(?:nyugat|kelet|észak|dél|közép)-$/i.test(a) && /^(?:európai|ázsiai|afrikai|amerikai|magyarországi|koreai|keleti|nyugati)/.test(b))) return a + b; // Dél-Korea, nyugat-európai
   const e = a.slice(0, -1);
   const m = e.match(/(?:[öiaoe]sz|[aeioö]ny)$/i);
   return m && b.startsWith(e.slice(-2)) ? `${e.slice(0, -1)}${b}` : e + b;
 };
-const osszefuz = (a, b) => (/\p{L}-$/u.test(a) && kisbetu(b) && !/^(?:és|vagy|illetve|meg|s)\s/u.test(b) ? elvalasztott(a, b) : `${a} ${b}`);
+const osszefuz = (a, b) => (/\p{L}-$/u.test(a) && kisbetu(b) && !/^(?:és|vagy|illetve|meg|s)\s/u.test(b) || /\p{L}-$/u.test(a) && /^\p{Lu}\p{Ll}/u.test(b) && /(?:[Dd]él|[Éé]szak|[Nn]yugat|[Kk]elet|[Kk]özép|Bosznia|Szaúd|[Uu]kr|Belső|Kis|Nagy|Új)-$/u.test(a) ? elvalasztott(a, b) : `${a} ${b}`);
 const JEL = /^[•●▪■◆►▸➢]\s*/;
 
 export function rendez(secs) {

@@ -150,7 +150,7 @@ function structure(lines, lecke = false) {
     if (newPara) {
       flush();
       para = { t: bullet && !/^(?:\d|[a-z][.)])/.test(l.t) ? l.t.replace(BULLET, '') : l.t, bullet, b: [...(l.b || [])], i: [...(l.i || [])] };
-    } else if (/[A-Za-zÁ-ű]-$/.test(para.t) && /^[a-záéíóöőúüű]/.test(l.t)) {
+    } else if ((/[A-Za-zÁ-ű]-$/.test(para.t) && /^[a-záéíóöőúüű]/.test(l.t)) || (/(?:[Dd]él|[Éé]szak|[Nn]yugat|[Kk]elet|[Kk]özép|Bosznia|Szaúd|Belső|Kis|Nagy|Új)-$/.test(para.t) && /^[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]/.test(l.t))) {
       para.t = elvalasztott(para.t, l.t); // elválasztott szó összeillesztése
       para.b.push(...(l.b || [])); para.i.push(...(l.i || []));
     } else {
