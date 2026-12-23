@@ -121,7 +121,7 @@ function TaskList({ list, lv, setLv }) {
   );
 }
 
-const sourceLine = (lv) => (lv === 'e'
+export const sourceLine = (lv) => (lv === 'e'
   ? 'Forrás: Érettségire felkészítő feladatgyűjtemény – Történelem, emelt szint, 11–12. évfolyam (OH-TOR1112E) és hivatalos megoldásai (OH-TOR1112E-M), Oktatási Hivatal. Az automatikus ellenőrzés a hivatalos megoldókulcs alapján készült; vitás esetben a kulcs képe a mérvadó.'
   : 'Forrás: Érettségire felkészítő feladatgyűjtemény – Történelem, középszint, 9–12. évfolyam (OH-TOR912FGY), Oktatási Hivatal. A megoldásokat a KorTér készítette, nem hivatalos javítókulcs.');
 

@@ -1,6 +1,6 @@
 /* KorTér digitális könyv, lapozható oldal telefonon és gépen, nyomtatásban A4 */
 .konyv-lap { max-width: 50rem; margin: 0 auto; background: var(--card, #fffdf7); color: var(--fg); border: 1px solid var(--border, #e5e0d5); border-radius: 18px; padding: 28px 22px 18px; box-shadow: 0 10px 30px rgba(60, 45, 20, .12); outline: none; overflow-wrap: anywhere; }
-.konyv-lap > section > h1 { margin-top: 6px; }
+.konyv-lap section > h1 { margin-top: 6px; }
 .konyv-borito { text-align: center; padding: 48px 10px; display: grid; gap: 12px; justify-items: center; }
 .konyv-borito h1 { font-size: 3rem; margin: 10px 0; }
 .konyv-kicker { text-transform: uppercase; letter-spacing: .06em; font-size: .82rem; font-weight: 700; color: var(--muted, #6b6252); }
@@ -32,6 +32,31 @@
   .konyv-borito h1 { font-size: 2.3rem; }
   .konyv-gombok .btn { flex: 1 1 40%; }
 }
+/* a fejezet mellé nyitott Cornell-jegyzet: gépen két hasáb, telefonon a jegyzet van felül */
+.konyv-jegyzet { margin: 30px 0; }
+.konyv-jegyzet > h2, .kfs > h2 { font-size: 1.3rem; margin: 0 0 10px; }
+.konyv-jegyzet .cn2-top { padding: 0; }
+@media (min-width: 1100px) {
+  .konyv-ketlap > .konyv-lap { max-width: min(96vw, 100rem); }
+  .konyv-ketlap .konyv-nyitott { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .konyv-ketlap .konyv-oldal { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; }
+}
+/* telefonon a jegyzet a fejezet szövegének helyére kerül, a gombbal lehet váltani */
+@media screen and (max-width: 1099px) { .konyv-ketlap .konyv-szoveg > :not(h1, .konyv-kicker, .konyv-valto) { display: none; } }
+@media (max-width: 480px) { .konyv-jegyzet .cn2-modes { display: grid; grid-template-columns: 1fr 1fr; } }
+.konyv-oldal .konyv-jegyzet { margin-top: 0; }
+/* gyakorló feladatok */
+.kfs { margin: 30px 0 10px; }
+.kf { margin: 18px 0 26px; }
+.kf h4 { margin: 0 0 8px; font-size: 1.02rem; }
+.kf-szint { font-weight: 400; color: var(--muted, #6b6252); }
+.kf > img, .kf-meg img { display: block; width: 100%; height: auto; margin: 0 0 6px; background: #fff; border: 1px solid var(--border, #ccc); }
+.kf-meg { margin: 6px 0; }
+.kf-meg > summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+.kf-valasz p { margin: 2px 0; white-space: pre-line; }
+.kf-par { display: grid; grid-template-columns: minmax(0, 34%) minmax(0, 1fr); gap: 8px 20px; }
+.kf-par li { margin: 6px 0; }
+@media (max-width: 640px) { .kf-par { grid-template-columns: 1fr; } }
 /* névvel ellátott lap: a többi oldal (jegyzet, vázlat) nyomtatását nem módosítja */
 @page konyv { size: A4; margin: 18mm 16mm; @bottom-center { content: counter(page); } }
 @media print {
@@ -42,6 +67,17 @@
   .konyv-abrak:not([open]), .konyv-fordulo { display: none; }
   .konyv-lap { --fg: #111; --muted: #444; --card: #fff; --border: #bbb; --soft: #f4f4f4; color: #111; background: none; box-shadow: none; border: 0; max-width: none; padding: 0; }
   .konyv-oldalszam { display: none; }
+  .konyv .no-print { display: none !important; }
+  .konyv-ketlap .konyv-nyitott { display: block !important; }
+  .konyv-oldal { position: static !important; max-height: none !important; overflow: visible !important; border: 0; }
+  .cornell-row { break-inside: avoid; }
+  .konyv .cn2-bar, .konyv .cn2-bar * { background: none; color: #000; }
+  .konyv .tt-grid { display: block; }
+  .konyv .tt-card { margin-bottom: 4mm; }
+  .konyv .tt-card ul { columns: 2; column-gap: 8mm; }
+  body.printing-cornell .konyv-szoveg > *:not(.konyv-jegyzet) { display: none !important; }
+  .kf > img { max-height: 235mm; width: auto; margin-inline: auto; }
+  .kf-meg:not([open]) { display: none; } /* a megoldás csak akkor kerül papírra, ha le van nyitva */
   .konyv :is(img, .tt-card li, tr, .atlas-card) { max-width: 100%; break-inside: avoid; }
   .konyv :is(h1, h2, h3, h4) { break-after: avoid; }
   .konyv .atlas-grid { display: block; }

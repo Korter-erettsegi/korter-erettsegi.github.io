@@ -39,6 +39,7 @@ function EmeltList() {
       </p>
       <div className="row gap wrap center-v">
         <button type="button" className="btn btn-primary" onClick={() => nav(`/szobeli-emelt/${tetelId(1 + Math.floor(Math.random() * 30))}?mod=vizsga`)}>🎲 Tételhúzás – vizsgaszimuláció</button>
+        <Link className="btn" to="/konyv?kotet=emelt">Emelt könyv Cornell-jegyzetekkel, nyomtatható</Link>
         <span className="small muted">{done.length}/30 témakört jelöltél megtanultnak</span>
       </div>
       {dig.loading && <p className="muted">Betöltés…</p>}

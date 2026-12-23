@@ -27,8 +27,8 @@ export function pick(all, meta) {
     out.push({ t, lv, score: ovr + kw * 0.6 - (essay ? 0.3 : 0) });
   });
   out.sort((x, y) => y.score - x.score);
-  const best = out.length ? out[0].score : 0;
-  const take = (lv) => out.filter((x) => x.lv === lv && x.score >= best * 0.5).slice(0, 4);
+  // szintenként mérve, hogy az erősen illő emelt feladat ne szorítsa ki az összes középszintűt
+  const take = (lv) => { const l = out.filter((x) => x.lv === lv); return l.filter((x) => x.score >= l[0].score * 0.5).slice(0, 4); };
   return [...take('k'), ...take('e')]
     .sort((x, y) => (x.lv === y.lv ? x.t.num - y.t.num : x.lv === 'k' ? -1 : 1));
 }

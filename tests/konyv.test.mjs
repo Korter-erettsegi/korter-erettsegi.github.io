@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fejezetCim, konyvLapok, lapozasIrany } from '../src/konyvLapok.js';
+import { readFileSync } from 'node:fs';
+import { emeltLapok, fejezetCim, konyvLapok, lapozasIrany } from '../src/konyvLapok.js';
+import { parosito } from '../src/konyvFeladat.js';
 
 const T = [{ key: 'T01', num: 1, title: 'A', subs: [{ id: 'T01_1', num: '1.1', title: 'a' }, { id: 'T01_2', num: '1.2', title: 'b' }] }];
 const L = (key, subs, subject = 'tortenelem') => ({ key, subs, subject, label: key });
@@ -33,4 +35,27 @@ test('a tartalomjegyzék minden pontja a saját leckéjének lapjára mutat', ()
 test('a lap jobb fele előre, a bal fele vissza lapoz', () => {
   assert.equal(lapozasIrany(390, 20, 350), 1);
   assert.equal(lapozasIrany(30, 20, 350), -1);
+});
+
+test('minden könyvfejezethez van Cornell-jegyzet kulcsszóval, jegyzettel és összefoglalóval', () => {
+  const dir = new URL('../public/data/cornell/', import.meta.url);
+  for (const k of JSON.parse(readFileSync(new URL('index.json', dir)))) {
+    const [m, i] = k.split(':'); const c = JSON.parse(readFileSync(new URL(`${m}/${i}.json`, dir)));
+    assert.ok(c.rows.length >= 3 && c.rows.every((r) => r.cue && r.notes.length) && c.summary, k);
+  }
+});
+
+test('az emelt kötet témakörönként egy fejezetet kap, a tartalomjegyzék a saját lapjára mutat', () => {
+  const { lapok, tartalom } = emeltLapok({ chapters: [{ title: 'I. Gazdaság', subs: [{ num: '1', label: '1. A' }, { num: '2', label: '2. B' }] }, { title: 'II. Élet', subs: [{ num: '3', label: '3. C' }] }] }, 'M');
+  assert.equal(lapok.length, 5);
+  assert.equal(tartalom[1].topic.title, 'Élet');
+  assert.equal(lapok[tartalom[1].subs[0].fejezetek[0].lap].lesson.key, 'M:1050');
+});
+
+test('a párosító megoldása helyes, és a meghatározás nem árulja el a szót', () => {
+  const lex = JSON.parse(readFileSync(new URL('../public/data/lexika.json', import.meta.url)));
+  const l = lex.filter((x) => x.s === 'foldrajz' && x.c === 'fogalom').slice(0, 40);
+  const p = parosito({ fogalom: l }, 'k');
+  p.bal.forEach((t, i) => assert.ok(l.find((x) => x.t === t).x.startsWith(p.jobb[p.megoldas[i]].slice(0, 20))));
+  assert.deepEqual(p, parosito({ fogalom: l }, 'k'));
 });

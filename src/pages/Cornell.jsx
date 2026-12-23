@@ -9,7 +9,7 @@ import { Timeline, periodsOf, mindmapOf } from './NoteVisuals.jsx';
 import { artFor } from '../cornellArt.js';
 import MindMap from './MindMap.jsx';
 import { useReqMatcher, highlightHtml, useExamLevel } from '../reqHighlight.js';
-import { csakEmelt, szintuPontok } from '../readyCornell.js';
+import { csakEmelt, szintuKerdesek, szintuPontok } from '../readyCornell.js';
 import { ReqLegend } from '../TananyagSzoveg.jsx';
 
 const strip = (s) => String(s || '').replace(/\*\*|__|`/g, '').replace(/\s+/g, ' ').trim();
@@ -122,7 +122,7 @@ const shrinkImage = (file) => new Promise((ok, bad) => {
 const keyWords = (t) => [...new Set(String(t).toLowerCase().split(/[^a-záéíóöőúüű0-9]+/).filter((w) => w.length >= 5 || /^\d{3,4}$/.test(w)).map((w) => w.slice(0, 6)))];
 const overlap = (ans, note) => { const K = keyWords(note); if (!K.length) return 0; const A = new Set(keyWords(ans)); return Math.round((K.filter((k) => A.has(k)).length / K.length) * 100); };
 
-export default function Cornell({ ch, meta, secs, title, storeKey, subject }) {
+export default function Cornell({ ch, meta, secs, title, storeKey, subject, szint }) {
   const art = useMemo(() => artFor({ title, ch, meta, subject }), [title, ch, meta, subject]);
   const base = useMemo(() => buildCornell(ch, meta, secs), [ch, meta, secs]);
   // az előre elkészített (v3) jegyzethez új tároló tartozik: a régi, gépen tárolt változat nem takarja el
@@ -131,7 +131,8 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject }) {
   const [mine, setMine] = useState(() => { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; } });
   const [sr, setSr] = useState(() => { try { return JSON.parse(localStorage.getItem(srKey) || '{}'); } catch { return {}; } });
   const [ui, setUi] = useState('jegyzet'); // jegyzet (csak olvasható) | szerk (Szerkesztés) | tanul (Tanulok) | ellenoriz (Ellenőrzöm magam)
-  const [examLevel, setExamLevel] = useExamLevel();
+  const [valasztott, setExamLevel] = useExamLevel();
+  const examLevel = szint || valasztott; // szint: az emelt kötetben mindig emelt
   const reqRe = useReqMatcher(subject, meta?.from, meta?.to, examLevel);
   const [show, setShow] = useState({}); // Tanulok módban felfedett sorok
   const [ans, setAns] = useState({}); // Ellenőrzöm magam: a diák válaszai
@@ -291,7 +292,7 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject }) {
           </span>
         </div>
         {edit ? <div className="cn2-legend no-print">{MARKS.map(([k, l, c]) => <span key={k}><i style={{ background: c }} />{l}</span>)}</div>
-          : <div className="cn2-legend cn2-reqlegend no-print"><ReqLegend level={examLevel} setLevel={setExamLevel} /><button type="button" className="btn btn-sm" onClick={() => setUi('szerk')}>✏️ Módosítanám</button></div>}
+          : <div className="cn2-legend cn2-reqlegend no-print"><ReqLegend level={examLevel} setLevel={szint ? null : setExamLevel} /><button type="button" className="btn btn-sm" onClick={() => setUi('szerk')}>✏️ Módosítanám</button></div>}
         <input ref={pic} type="file" accept="image/*" hidden onChange={(e) => { addImage(e.target.files?.[0]); e.target.value = ''; }} />
         {only && <p className="cn2-filter no-print">{only === 'ismetles' ? `🔁 Ismétlés: ${due.length} esedékes kérdés` : `🚩 Hiányos ismeretek: ${weak.length} sor`} <button className="btn btn-sm" onClick={() => setOnly(null)}>Mindet mutasd</button></p>}
         {visible.map(([r, i]) => {
@@ -301,7 +302,7 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject }) {
             <div key={i} className={`cornell-row cn2-row${st ? ` rate-${st}` : ''}`}>
               <div className="cornell-cue">
                 {edit ? <input className="cn2-in cn2-cue" value={r.cue} onChange={(e) => updRow(i, { cue: e.target.value })} aria-label="Kulcsszó" /> : <b>{r.cue}</b>}
-                {edit ? <textarea className="cn2-in" value={r.q} onChange={(e) => updRow(i, { q: e.target.value })} rows={r.q ? 2 : 1} placeholder="Kérdés (nem kötelező)…" aria-label="Kérdés" /> : r.q && r.q.split('\n').filter(Boolean).map((q, k) => <span key={k} className="cornell-q">❓ {q}</span>)}
+                {edit ? <textarea className="cn2-in" value={r.q} onChange={(e) => updRow(i, { q: e.target.value })} rows={r.q ? 2 : 1} placeholder="Kérdés (nem kötelező)…" aria-label="Kérdés" /> : r.q && szintuKerdesek(r.q.split('\n').filter(Boolean), examLevel).map((q, k) => <span key={k} className="cornell-q">❓ {q}</span>)}
                 <span className="cn2-rate no-print" role="group" aria-label="Mennyire tudod?">
                   {RATE.map(([k, ic, l]) => <button key={k} type="button" title={l} className={st === k ? 'on' : ''} onClick={() => rate(i, k)}>{ic}</button>)}
                 </span>

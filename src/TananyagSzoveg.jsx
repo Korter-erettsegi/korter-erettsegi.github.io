@@ -48,9 +48,9 @@ function Blokk({ b, html }) {
 const TETEL = 14; // ennyi elem látszik kategóriánként, a többi lenyitható
 
 // body: nyers szöveg, vagy kesz: { secs, text } már tagolt szakaszok (PDF-ből kinyert lecke)
-export default function TananyagSzoveg({ body, kesz, summary, subject, from, to, fajta = 'erettsegi', emelt }) {
+export default function TananyagSzoveg({ body, kesz, summary, subject, from, to, fajta = 'erettsegi', emelt, szint }) {
   const [valasztott, setLevel] = useExamLevel();
-  const level = fajta === 'alt' ? 'kozep' : valasztott;
+  const level = szint || (fajta === 'alt' ? 'kozep' : valasztott); // szint: az emelt kötet mindig emelt szintű
   const lista = useReqItems(subject, from, to, level);
   const items = useMemo(() => (fajta === 'egyetem' ? [] : lista), [fajta, lista]);
   const matchers = useMemo(() => buildCategoryMatchers(items), [items]);
@@ -83,7 +83,7 @@ export default function TananyagSzoveg({ body, kesz, summary, subject, from, to,
           <p dangerouslySetInnerHTML={{ __html: html(soron(summary)) }} />
         </section>
       ) : summary && <p className="lead">{summary}</p>}
-      {fajta !== 'egyetem' && <ReqLegend level={level} setLevel={fajta === 'alt' ? null : setLevel} />}
+      {fajta !== 'egyetem' && <ReqLegend level={level} setLevel={fajta === 'alt' || szint ? null : setLevel} />}
       {torzs}
       {emeltek?.map((e) => (
         <section key={e.cim} className="tt-sec tt-emelt">

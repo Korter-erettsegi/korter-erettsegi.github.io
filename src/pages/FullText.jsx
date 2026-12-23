@@ -58,7 +58,7 @@ export default function FullText({ secs, from, images, body, loading, error, pdf
   return (
     <div className="fulltext">
       <div className="row space wrap no-print">
-        <p className="small muted" style={{ margin: 0 }}>{view === 'pdf' ? <>A <b>tankönyv PDF-je</b> pontosan ezzel az alfejezettel.</> : <>{from?.length ? <>A témához tartozó <b>tananyag-PDF</b>: {from.join('; ')}. </> : null}A fejezet <b>teljes szövege a PDF-ből</b>, szó szerint – csak rendszerezve. Semmi nem marad ki belőle. A tankönyv kiemelései (<b>félkövér</b>, <i>dőlt</i>) megmaradnak.</>}</p>
+        <p className="small muted" style={{ margin: 0 }}>{view === 'pdf' ? <>A <b>tankönyv PDF-je</b> pontosan ezzel az alfejezettel.</> : <>{from?.length ? <>A témához tartozó <b>tananyag-PDF</b>: {from.join('; ')}. </> : null}A fejezet <b>teljes szövege a PDF-ből</b>, szó szerint – csak rendszerezve. Semmi nem marad ki belőle. Félkövér csak az érettségi követelmény, az évszám dőlt is.</>}</p>
         <div className="seg" role="group" aria-label="Nézet">
           <button className={view === 'tagolt' ? 'on' : ''} onClick={() => setView('tagolt')}>¶ Tagolt szöveg</button>
           <button className={view === 'pontok' ? 'on' : ''} onClick={() => setView('pontok')}>• Pontokba szedve</button>

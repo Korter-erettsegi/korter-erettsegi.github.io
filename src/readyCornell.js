@@ -11,7 +11,8 @@ export function readyIndex() {
 
 // középszinten az „Emelt szint:” kezdetű jegyzetpontok nem látszanak; az így kiürülő sor is kimarad
 const emeltPont = (n) => /^Emelt szint/i.test(n);
-export const szintuPontok = (r, level) => (level === 'emelt' ? r.notes : r.notes.filter((n) => !emeltPont(n)));
+export const szintuPontok = (r, level) => (level === 'emelt' ? r.notes : r.notes.filter((n) => !emeltPont(n)).map((n) => n.replace(/\s*Emelt szint:.*$/i, '')));
+export const szintuKerdesek = (q, level) => (level === 'emelt' ? q : q.filter((x) => !/emelt szint/i.test(x)));
 export const csakEmelt = (r) => r.html == null && r.notes?.length > 0 && r.notes.every(emeltPont);
 
 export async function readyCornell(mid, idx) {

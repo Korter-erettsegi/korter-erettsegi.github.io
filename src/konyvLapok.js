@@ -21,7 +21,7 @@ export function konyvLapok(topics, lessons, subj) {
 // a fejezet helye a követelményekben, témakörönként egy sor (egy lecke több témakörhöz is tartozhat)
 export function helySorok(helyek) {
   const t = new Map();
-  for (const { topic, sub } of helyek) { if (!t.has(topic)) t.set(topic, []); t.get(topic).push(`${sub.num}. ${sub.title}`); }
+  for (const { topic, sub } of helyek) { if (!t.has(topic)) t.set(topic, []); if (sub) t.get(topic).push(`${sub.num}. ${sub.title}`); }
   return [...t].map(([topic, subs]) => [`${topic.num}. ${topic.title}`, ...subs].join(' · '));
 }
 
@@ -29,3 +29,19 @@ export function helySorok(helyek) {
 export const lapozasIrany = (x, bal, szelesseg) => (x >= bal + szelesseg / 2 ? 1 : -1);
 
 export const fejezetCim = (label) => String(label || '').replace(/^\s*[\dIVX]+(?:[.\d–-]|[IVX](?=[.\d]))*\.?\s+(?=\S)/, '').trim() || String(label || '');
+
+// Az emelt kötet: az emelt szóbeli témakörök egységenként, minden témakör egy fejezet.
+export function emeltLapok(digest, mid) {
+  const lapok = [{ kind: 'cover' }, { kind: 'toc' }];
+  const tartalom = (digest?.chapters || []).map((c, ci) => {
+    const [, num, title] = String(c.title || '').match(/^([IVX]+)\.\s*(.*)$/) || [null, String(ci + 1), c.title || ''];
+    const topic = { key: `E${ci + 1}`, num, title };
+    return { topic, subs: [{ sub: null, fejezetek: (c.subs || []).map((s, k) => {
+      const idx = 1000 + ci * 50 + k;
+      const lesson = { key: `${mid}:${idx}`, mid, idx, num: s.num, label: s.label, subject: 'tortenelem', to: `/tanulas/${mid}/${ci}?al=${k}`, mat: 'Emelt szóbeli témakörök', subs: [] };
+      lapok.push({ kind: 'chapter', topic, lesson, helyek: [{ topic, sub: null }] });
+      return { lesson, lap: lapok.length - 1 };
+    }) }] };
+  });
+  return { lapok, tartalom, tovabbi: [] };
+}

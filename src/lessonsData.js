@@ -37,6 +37,19 @@ export async function loadKonyv() {
   return { lessons, mats: anyagok };
 }
 
+// az emelt kötet anyaga (Emelt szóbeli 2027), csak annak, akivel a tanár megosztotta
+let emelt = null;
+export async function loadEmeltKonyv(mid) {
+  if (emelt) return emelt;
+  const [{ data: m, error }, { data: d }] = await Promise.all([
+    supabase.from('materials').select('id,title,subject,level,folder,status,body').eq('id', mid).maybeSingle(),
+    supabase.from('material_digests').select('data').eq('material_id', mid).maybeSingle(),
+  ]);
+  if (!m || !d?.data) throw new Error(error?.message || 'Az emelt kötet anyaga most nem érhető el.');
+  emelt = { ...m, digest: d.data };
+  return emelt;
+}
+
 export function useLessons() {
   const [st, set] = useState({ data: cache, error: null });
   useEffect(() => {

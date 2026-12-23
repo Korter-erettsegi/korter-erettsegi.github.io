@@ -15,7 +15,7 @@ const ICON = { '/tanulasi-ut': 'iranytu', '/tanulas': 'leckek', '/tananyagok': '
 export const FEATURES = [
   ['tanulok', '/tanulas', '🕰️', 'Leckék időrendben', 'A tananyag fejezetenként: vázlat, gondolattérkép, Cornell-jegyzet, kártyák.', null, null, true],
   ['tanulok', '/tananyagok', '📚', 'Tankönyvek, tananyagok', 'A feltöltött tankönyvek és anyagok leckénként.'],
-  ['tanulok', '/konyv', '📖', 'Könyv', 'Lapozható könyv a leckékből, atlaszoldalakkal és gyakorló feladatokkal, nyomtatható.'],
+  ['tanulok', '/konyv', '📖', 'Könyv', 'Lapozható könyv Cornell-jegyzettel, atlaszoldalakkal és érettségi feladatokkal, nyomtatható.'],
   ['tanulok', '/kovetelmenyek', '💡', 'Fogalomtár', 'Az érettségi fogalmai, évszámai, személyei, helyei magyarázattal.'],
   ['tanulok', '/erettsegi-fogalmak', '🧠', 'Érettségi fogalmak', 'Mennyit tudsz a követelményekből? Ami halványul, azt ismételd át.'],
   ['tanulok', '/vazlat', '📋', 'Vázlatok', 'Rövid, nyomtatható vázlatok témakörönként.'],
