@@ -1,0 +1,71 @@
+/* KorTér kezdőlap: elefántcsont felület, erdőzöld (történelem), petrolkék (földrajz), antik arany.
+   A ui.css után töltődik. A panoráma külön kép, a szöveg mögött mindig tömör felület van. */
+:root {
+  --ny-felulet: #F7F1E5; --ny-ink: #101E32; --ny-halk: #4F483E; --ny-erdo: #123E32; --ny-petrol: #0E455B; --ny-arany: #B88B34; --ny-szel: #CFBF99;
+  --ny-link: #123E32; --ny-arnyek: 0 4px 18px rgb(75 54 18 / .08);
+}
+[data-theme='dark'] {
+  --ny-felulet: #172721; --ny-ink: #FFF5E3; --ny-halk: #DFD7C7; --ny-erdo: #1C5C48; --ny-petrol: #1B5A76; --ny-arany: #D8B15F; --ny-szel: #61583F;
+  --ny-link: #E8C873; --ny-arnyek: 0 4px 18px rgb(0 0 0 / .3);
+}
+.ny-gomb { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 22px; border-radius: 12px; background: var(--ny-erdo); color: #fff; font-weight: 700; font-size: 1.05rem; line-height: 1.2; text-decoration: none; transition: filter .18s ease; }
+.ny-gomb:hover { color: #fff; filter: brightness(1.18); }
+.ny-foldrajz .ny-gomb { background: var(--ny-petrol); }
+.start-panel a:focus-visible, .tt-home:focus-visible { outline: 3px solid var(--ny-arany); outline-offset: 3px; }
+
+/* ---------- a két tantárgy ---------- */
+.ny-targyak { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+.ny-targyak.egy { grid-template-columns: minmax(0, 1fr); }
+.ny-targy { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; gap: 18px; min-height: 272px; padding: 26px 24px; border: 1px solid var(--ny-arany); border-radius: 20px; background: var(--ny-felulet); color: var(--ny-ink); box-shadow: var(--ny-arnyek); }
+.ny-pano { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+.ny-targy::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--ny-felulet) 0%, var(--ny-felulet) 62%, color-mix(in srgb, var(--ny-felulet) 0%, transparent) 94%); }
+.ny-ikon { flex: none; width: 116px; height: 116px; object-fit: contain; }
+.ny-szoveg { flex: 0 1 250px; min-width: 0; }
+.ny-szoveg h2 { margin: 0 0 8px; font-size: clamp(1.7rem, 2.8vw, 2.2rem); line-height: 1.12; color: var(--ny-ink); }
+.ny-szoveg p { margin: 0 0 18px; max-width: 23ch; line-height: 1.45; color: var(--ny-ink); }
+
+/* ---------- Hol tartottam? ---------- */
+.ny-folytat { display: flex; align-items: center; gap: 20px; padding: 14px 20px; margin-bottom: 18px; border: 1px solid var(--ny-arany); border-radius: 20px; background: var(--ny-felulet); color: var(--ny-ink); box-shadow: var(--ny-arnyek); }
+.ny-folytat > img { flex: none; width: 84px; height: 84px; object-fit: contain; }
+.ny-folytat-t { flex: 1 1 260px; min-width: 0; }
+.ny-folytat h2 { margin: 0 0 2px; font-size: 1.45rem; color: var(--ny-ink); }
+.ny-folytat p { margin: 0; color: var(--ny-halk); } .ny-folytat p b { color: var(--ny-ink); }
+.ny-halad { flex: 1 1 240px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: end; font-size: .95rem; line-height: 1.3; }
+.ny-halad .kt-prog { grid-column: 1 / -1; height: 10px; background: color-mix(in srgb, var(--ny-szel) 60%, transparent); }
+.ny-halad .kt-prog i { background: var(--ny-erdo); }
+[data-theme='dark'] .ny-halad .kt-prog i { background: var(--ny-arany); }
+.ny-folytat .ny-gomb { flex: none; }
+
+/* ---------- három gyors belépő ---------- */
+.ny-gyors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.ny-kis { display: flex; align-items: center; gap: 14px; min-width: 0; min-height: 104px; padding: 14px 16px; border: 1px solid var(--ny-szel); border-radius: 16px; background: var(--ny-felulet); color: var(--ny-ink); text-decoration: none; box-shadow: var(--ny-arnyek); transition: border-color .18s ease; }
+.ny-kis:hover { border-color: var(--ny-arany); }
+.ny-kis img { flex: none; width: 72px; height: 72px; object-fit: contain; }
+.ny-kis > span { min-width: 0; } .ny-kis b { display: block; font: 700 1.2rem/1.2 var(--serif); margin-bottom: 3px; }
+.ny-kis span span { display: block; font-size: .92rem; line-height: 1.4; color: var(--ny-halk); }
+
+/* ---------- a megmaradó modulok ugyanebben a stílusban ---------- */
+.start-konyv { border: 1px solid var(--ny-arany); border-radius: 20px; background: var(--ny-felulet); color: var(--ny-ink); box-shadow: var(--ny-arnyek); }
+.start-konyv:hover { transform: none; box-shadow: var(--shadow-hi); }
+.start-konyv-go, .start-go, .start-go:hover { border-radius: 12px; background: var(--ny-erdo); font-size: 1.05rem; }
+.start-emelt-sor a { display: inline-flex; align-items: center; min-height: 44px; }
+.start-continue { border: 1px solid var(--ny-szel); border-radius: 16px; background: var(--ny-felulet); color: var(--ny-ink); }
+.start-where b, [data-theme='dark'] .start-where b { color: var(--ny-ink); }
+.tt-home { border: 1px solid var(--ny-arany); box-shadow: var(--ny-arnyek); }
+
+@media (max-width: 1100px) and (min-width: 861px) { .ny-targy { padding: 22px 18px; gap: 14px; } .ny-ikon { width: 88px; height: 88px; } }
+@media (max-width: 860px) {
+  .ny-targyak { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .ny-targy { min-height: 220px; }
+  .ny-gyors { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .ny-kis { min-height: 92px; padding: 10px 14px; }
+  .ny-folytat { flex-wrap: wrap; } .ny-folytat .ny-gomb { flex: 1 1 100%; }
+  .ny-halad { flex-basis: 100%; }
+}
+@media (max-width: 480px) {
+  .ny-targy { gap: 12px; padding: 18px 14px; min-height: 200px; } .ny-ikon { width: 84px; height: 84px; }
+  .ny-targy::before { background: linear-gradient(90deg, var(--ny-felulet) 0%, var(--ny-felulet) 80%, color-mix(in srgb, var(--ny-felulet) 10%, transparent) 100%); }
+  .ny-szoveg p { max-width: 19ch; }
+  .ny-folytat { gap: 12px; padding: 14px; } .ny-folytat > img { width: 64px; height: 64px; } .ny-folytat-t { flex-basis: 180px; }
+}
+@media (prefers-reduced-motion: reduce) { .ny-gomb, .ny-kis, .tt-home img.bg { transition: none; } .tt-home:hover img.bg { transform: none; } }

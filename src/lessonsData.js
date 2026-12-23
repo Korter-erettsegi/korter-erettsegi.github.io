@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
 import { useAuth } from './App.jsx';
-import { lessonsFromMaterials } from './altemak.js';
+import { lessonsFromMaterials, lessonsOfSub, progressOf, subtopicForLesson } from './altemak.js';
 import { isDemikMat, DEMIK_MID } from './subject.jsx';
 
 let cache = null;
@@ -73,6 +73,12 @@ export function useDone() {
     return () => { alive = false; };
   }, [student?.token, preview]);
   return done;
+}
+
+// a mentett lecke altémája és annak valós haladása (null, ha nincs hozzá diákadat vagy követelmény-altéma)
+export function lastProgress(last, lessons, done) {
+  const sub = last?.to && !last.demik && last.level !== 'alt' ? subtopicForLesson(last.num, last.title) : null;
+  return { sub, progress: sub && lessons ? progressOf(lessonsOfSub(lessons, sub.id), done) : null };
 }
 
 // az utoljára megnyitott lecke (a lecke oldala menti)

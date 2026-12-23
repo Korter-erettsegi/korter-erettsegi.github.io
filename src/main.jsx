@@ -4,6 +4,7 @@ import { HashRouter } from 'react-router-dom';
 import App from './App.jsx';
 import './styles.css';
 import './ui/ui.css';
+import './nyitooldal.css';
 import './fabAutoHide.js';
 import { initSentry } from './sentry.js';
 
