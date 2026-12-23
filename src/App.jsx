@@ -78,6 +78,7 @@ const TopicPage = lazy(() => import('./pages/Topics.jsx').then((m) => ({ default
 const SubtopicPage = lazy(() => import('./pages/Topics.jsx').then((m) => ({ default: m.SubtopicPage })));
 const MyProgress = lazy(() => import('./pages/MyProgress.jsx'));
 const TanulasiUt = lazy(() => import('./pages/TanulasiUt.jsx'));
+const Konyv = lazy(() => import('./pages/Konyv.jsx'));
 const LearnToLearn = lazy(() => import('./pages/LearnToLearn.jsx'));
 const KiDont = lazy(() => import('./pages/KiDont.jsx'));
 const MissionList = lazy(() => import('./pages/Kuldetesek.jsx').then((m) => ({ default: m.MissionList })));
@@ -431,7 +432,7 @@ function NotFound() {
 }
 
 // Útvonaljelző és billentyűzetes irányítás (Alt+1..5 a főmenühöz)
-const CRUMB = { '/tanulok': 'Tanulok', '/gyakorlok': 'Gyakorlok', '/jatek': 'Játék', '/tanulasi-ut': 'Tanulási út', '/haladasom': 'Haladásom', '/tananyagok': 'Tananyagok', '/tanulas': 'Leckék', '/esszemuhely': 'Esszéműhely', '/szobeli': 'Szóbeli témakörök', '/korszakok': 'Korszakok', '/erettsegi-fogalmak': 'Érettségi fogalmak', '/erettsegi-feladatok': 'Érettségi feladatok', '/pontszamito': 'Pontszámító', '/uzenofal': 'Üzenőfal' };
+const CRUMB = { '/tanulok': 'Tanulok', '/gyakorlok': 'Gyakorlok', '/jatek': 'Játék', '/tanulasi-ut': 'Tanulási út', '/haladasom': 'Haladásom', '/tananyagok': 'Tananyagok', '/konyv': 'Könyv', '/tanulas': 'Leckék', '/esszemuhely': 'Esszéműhely', '/szobeli': 'Szóbeli témakörök', '/korszakok': 'Korszakok', '/erettsegi-fogalmak': 'Érettségi fogalmak', '/erettsegi-feladatok': 'Érettségi feladatok', '/pontszamito': 'Pontszámító', '/uzenofal': 'Üzenőfal' };
 function Breadcrumb() {
   const { isTeacher, student } = useAuth();
   const loc = useLocation();
@@ -557,6 +558,7 @@ function AppRoutes() {
       <Route path="/temakor/:key/:sub" element={<SubtopicPage />} />
       <Route path="/haladasom" element={<MyProgress />} />
       <Route path="/tanulasi-ut" element={<TanulasiUt />} />
+      <Route path="/konyv" element={<Konyv />} />
       <Route path="/sugo" element={<Sugo />} />
       <Route path="/tanulj-tanulni" element={<LearnToLearn />} />
       <Route path="/pontszamito" element={<ScoreCalc />} />

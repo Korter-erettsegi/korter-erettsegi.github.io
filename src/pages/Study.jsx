@@ -6,8 +6,7 @@ import TopicSources from '../TopicSources.jsx';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useSubject, SubjectTabs, setSubject, isExamMat, isEmeltMat, EMELT_MID, isDemikMat, DEMIK_MID } from '../subject.jsx';
 import { useExamAccess, useEmeltAccess, useDemikAccess } from '../features.js';
-import { supabase, fileUrl } from '../supabase.js';
-import { normalize } from '../data.js';
+import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { useAsync } from '../useAsync.js';
 import { askAI, mdToHtml } from '../ai.js';
@@ -21,10 +20,10 @@ import { leckeExtras, withExtras } from '../leckeExtra.js';
 import { Timeline, periodsOf, mindmapOf } from './NoteVisuals.jsx';
 import MindMap from './MindMap.jsx';
 import FullscreenBox from '../FullscreenBox.jsx';
-import { materialStructure, chapterSections, subSections, structureFromLines } from '../pdfText.js';
 import Skyline from '../Skyline.jsx';
 import { MaterialFigures } from '../FigureGallery.jsx';
 import { pageRange } from '../figures.js';
+import { leckeSzoveg, secsText } from '../leckeSzoveg.js';
 import { UNIVERSAL, HUNGARIAN, tpos, TICKS, yearLabel } from '../studyEras.js';
 import { subtopicsOfLesson } from '../altemak.js';
 import { subtopicById, topicByKey } from '../graphics.js';
@@ -266,7 +265,6 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'
 const geoNum = (m) => parseInt((m.title.match(/(\d+)/) || [])[1], 10) || 99;
 export const geoTitle = (m) => { const n = geoNum(m); return /gyujtemeny|gyűjtemény/i.test(m.title) && GEO_TEMAKOR[n - 1] ? `${ROMAN[n - 1]}. ${GEO_TEMAKOR[n - 1]}` : m.title; };
 // ---------- Egy fejezet feldolgozása ----------
-const secsText = (secs) => secs.map((x) => `${x.h ? `## ${x.h}\n` : ''}${x.paras.map((p) => (p.bullet ? `- ${p.t}` : p.t)).join('\n')}`).join('\n\n').slice(0, 45000);
 
 const TABS = [['teljes', '📖 Teljes tananyag'], ['tankonyv', '📗 Tankönyv'], ['vazlat', '📋 Vázlat'], ['terkep', '🧠 Gondolattérkép'], ['lepesek', '🪜 Lépésről lépésre'], ['fogalmak', '💡 Fogalmak'], ['evszamok', '📅 Évszámok'], ['szemelyek', '👤 Személyek és helyek'], ['ok', '🔗 Ok és okozat'], ['cornell', '📓 Cornell-jegyzet'], ['forrasok', '📜 Források'], ['kerdezz', '🦉 Kérdezz'], ['video', '🎬 Videók'], ['dontes', '🏛️ Döntések, fogalmak']];
 const LeckeDontes = lazy(() => import('./LeckeDontes.jsx'));
@@ -354,84 +352,9 @@ function StudyChapterInner() {
           return;
         }
         if (!off) setDig(d);
-        // a fejezet pontos szövege a PDF-ből (MI nélkül); a Mentor is ebből dolgozik, hogy semmi ne maradjon ki
-        let secs = [];
-        let bodyPart = '';
-        try {
-          const sub = al != null ? d.chapters?.[i]?.subs?.[al] : null;
-          if (sub?.json) {
-            // földrajz-lecke: a tankönyv előre kinyert, kiemelt szövege
-            const js = await fetch(new URL(sub.json, document.baseURI)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-            secs = js ? structureFromLines(js.lines).secs : [];
-          } else {
-            const st = await materialStructure(mid);
-            secs = chapterSections(st, d.chapters || [], i);
-            if (sub) secs = subSections(secs, d.chapters[i].subs, al);
-          }
-          let from = null;
-          const pdfLinks = [];
-          // képes tanulólap (nincs saját PDF): a fejezethez kapcsolt tananyag-PDF pontos szövege
-          const links = d.chapters?.[i]?.pdf;
-          if (!secs.length && Array.isArray(links) && links.length) {
-            from = [];
-            for (const ln of links) {
-              const st2 = await materialStructure(ln.m);
-              if (!st2) continue;
-              const [{ data: dg2 }, { data: m2 }, { data: f2 }] = await Promise.all([
-                supabase.from('material_digests').select('data').eq('material_id', ln.m).maybeSingle(),
-                supabase.from('materials').select('title').eq('id', ln.m).maybeSingle(),
-                supabase.from('material_files').select('path,name,mime').eq('material_id', ln.m).order('sort'),
-              ]);
-              const pdf2 = (f2 || []).find((f) => /pdf/i.test(f.mime || '') || /\.pdf$/i.test(f.name || ''));
-              const chs = dg2?.data?.chapters || [];
-              const part = ln.idx != null ? chapterSections(st2, chs, ln.idx) : st2.secs.filter((x) => x.page >= ln.from && x.page <= (ln.to ?? ln.from));
-              if (part.length && pdf2) pdfLinks.push({ label: chs[ln.idx]?.title || m2?.title || 'Tananyag', url: `${fileUrl(pdf2.path)}#page=${part[0].page || 1}` });
-              if (part.length) { secs = secs.concat(part); from.push(`${m2?.title || 'Tananyag'}${ln.idx != null && chs[ln.idx] ? ` – ${chs[ln.idx].title}` : ''}`); }
-            }
-          }
-          if (secs.length && !from) {
-            // saját tankönyvi PDF: a fejléc linkje a PDF-et nyitja meg a fejezet első oldalán
-            const { data: ownF } = await supabase.from('material_files').select('path,name,mime').eq('material_id', mid).order('sort');
-            const ownPdf = (ownF || []).find((f) => /pdf/i.test(f.mime || '') || /\.pdf$/i.test(f.name || ''));
-            // ha a fejezet külön PDF-ként is fel van töltve, az nyílik meg (csak a fejezet oldalai, nem az egész könyvfejezet)
-            const chPdf = d.chapters?.[i]?.chapterPdf;
-            if (sub?.pdf) pdfLinks.push({ label: sub.label, url: fileUrl(sub.pdf) });
-            else if (chPdf) pdfLinks.push({ label: d.chapters?.[i]?.title || 'Fejezet', url: fileUrl(chPdf) });
-            else if (ownPdf) pdfLinks.push({ label: d.chapters?.[i]?.title || m?.title || 'Tananyag', url: `${fileUrl(ownPdf.path)}#page=${secs[0]?.page || 1}` });
-          }
-          // a témához rendelt tankönyvi (Perger) alfejezetek PDF-jei
-          for (const p of sub?.pdfs || []) pdfLinks.push({ label: p.label, url: fileUrl(p.pdf) });
-          if (!off) setFull({ secs, from, pdfLinks });
-          // nincs szöveges PDF (pl. illusztrált tanulólap): a fejezethez tartozó kép jelenjen meg
-          // nincs PDF, de a tananyag szövegként van feltöltve (pl. általános iskolai anyagok): a fejezet része ebből
-          if (!secs.length && m?.body && m.body.length > 200) {
-            const parts = m.body.split(/\n(?=#{1,3} )/);
-            const want = normalize(String(d.chapters?.[i]?.title || '').replace(/^\s*[\d.]+\s*/, '')).slice(0, 25);
-            let part = parts.find((x) => normalize(x.split('\n')[0]).includes(want));
-            // alfejezet (pl. az emelt szóbeli egy témaköre: „## 16. …”): csak a saját része, a következő azonos szintű címig
-            if (sub?.num) {
-              const own = m.body.split(/\n(?=#{1,2} )/).find((x) => x.startsWith(`## ${sub.num}. `));
-              if (own) part = own;
-            }
-            bodyPart = part || '';
-            if (!off) setFull({ secs, pdfLinks, body: part || (d.chapters?.length === 1 ? m.body : '') });
-          }
-          if ((!secs.length || from?.length) && !(m?.body && m.body.length > 200)) {
-            const { data: fl } = await supabase.from('material_files').select('path,name,mime,sort').eq('material_id', mid).order('sort');
-            const imgs = (fl || []).filter((f) => /^image\//.test(f.mime || '') || /\.(jpe?g|png|webp|gif)$/i.test(f.name || ''));
-            if (imgs.length) {
-              const words = (t) => normalize(String(t || '').replace(/\.[a-z0-9]+$/i, '')).replace(/[^a-z0-9]+/g, ' ').split(' ').filter((w) => w.length > 3);
-              const want = new Set(words(d.chapters?.[i]?.title));
-              const score = (f) => words(f.name.replace(/_/g, ' ')).filter((w) => want.has(w)).length;
-              let best = imgs.map((f) => [score(f), f]).sort((a, b) => b[0] - a[0]).filter(([n]) => n > 0 && n >= ([...want].length > 2 ? 2 : 1));
-              let pick = best.length ? [best[0][1]] : [];
-              if (!pick.length) { const pr = pageRange(d.chapters?.[i]?.pages); if (pr && imgs.length >= (d.chapters || []).length && imgs[pr[0] - 1]) pick = [imgs[pr[0] - 1]]; }
-              if (!pick.length && imgs.length <= 3) pick = imgs;
-              if (!off) setFull({ secs, from, pdfLinks, images: pick.map((f) => ({ url: fileUrl(f.path), name: f.name })) });
-            }
-          }
-        } catch (e) { if (!off) setFull({ error: `A PDF szövegét nem sikerült kinyerni: ${e.message}` }); }
-        const fulltext = secsText(secs) || bodyPart;
+        // a fejezet pontos szövege (PDF, előre kinyert lecke vagy a tananyag szövege); a Mentor is ebből dolgozik
+        const { full: f, fulltext } = await leckeSzoveg({ mid, i, al, d, m });
+        if (!off) setFull(f);
         const c = await askAI({ action: 'chapter', material_id: mid, idx: key, fulltext });
         if (!off) setCh(c);
       } catch (e) { if (!off) setErr(e.message); }

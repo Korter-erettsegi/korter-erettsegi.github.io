@@ -7,6 +7,7 @@ import { lessonsFromMaterials } from './altemak.js';
 import { isDemikMat, DEMIK_MID } from './subject.jsx';
 
 let cache = null;
+let anyagok = [];
 let pending = null;
 async function load() {
   if (cache) return cache;
@@ -22,11 +23,18 @@ async function load() {
       // a DEMIK-tananyag sem az (a 6.2, 8.3 számozása egybeesne a tankönyvével)
       const list = (mats || []).filter((m) => dmap[m.id] && !isDemikMat(m) && !/^szóbeli/i.test(m.folder || '') && !/^emelt szóbeli/i.test(m.title || '') && m.folder !== 'Illusztrált tanulólapok' && m.folder !== 'Archív')
         .map((m) => ({ ...m, digest: dmap[m.id] }));
+      anyagok = list;
       cache = lessonsFromMaterials(list);
       return cache;
     })().catch((e) => { pending = null; throw e; });
   }
   return pending;
+}
+
+// a leckékhez tartozó tananyagok a kivonatukkal (a digitális könyvhöz), ugyanazzal a szűréssel
+export async function loadKonyv() {
+  const lessons = await load();
+  return { lessons, mats: anyagok };
 }
 
 export function useLessons() {

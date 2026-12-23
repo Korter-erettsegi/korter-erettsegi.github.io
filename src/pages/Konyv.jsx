@@ -1,0 +1,212 @@
+// KorTér digitális könyv: lapozható fejezetek a leckékből, atlaszoldalakkal és gyakorló feladatokkal.
+// A fejezet szövegét ugyanaz a betöltő adja, mint a leckeoldalon (leckeSzoveg.js), a kiemelés a TananyagSzoveg rendszere.
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { SubjectTabs, useSubject } from '../subject.jsx';
+import { topicsOf } from '../graphics.js';
+import { loadKonyv } from '../lessonsData.js';
+import { leckeExtras, withExtras } from '../leckeExtra.js';
+import { keszSzakaszok, leckeSzoveg } from '../leckeSzoveg.js';
+import { fejezetCim, konyvLapok } from '../konyvLapok.js';
+import { useExamLevel } from '../reqHighlight.js';
+import AtlasMaps from '../AtlasMaps.jsx';
+import FgyPractice from '../FgyPractice.jsx';
+import PageZoom from '../PageZoom.jsx';
+import TananyagSzoveg from '../TananyagSzoveg.jsx';
+import './konyv.css';
+
+const abs = (u) => new URL(u, document.baseURI).href;
+
+// a földrajzkönyv oldalai az ábrákkal: csak lenyitáskor töltődnek
+function TankonyviAbrak({ imgs, cim }) {
+  const [nyitva, setNyitva] = useState(false);
+  const [nagy, setNagy] = useState(null);
+  if (!imgs?.length) return null;
+  return (
+    <details className="konyv-abrak" onToggle={(e) => setNyitva(e.currentTarget.open)}>
+      <summary>A fejezet ábrái a tankönyv oldalain ({imgs.length} oldal)</summary>
+      {nyitva && <div className="atlas-grid">{imgs.map((u, k) => (
+        <button key={u} type="button" className="atlas-card" onClick={() => setNagy(k)}>
+          <img src={abs(u)} alt={`${cim}, ${k + 1}. tankönyvi oldal`} loading="lazy" />
+        </button>
+      ))}</div>}
+      {nagy != null && <PageZoom srcs={imgs.map(abs)} start={nagy} onClose={() => setNagy(null)} />}
+    </details>
+  );
+}
+
+function Fejezet({ lap, mats, subj }) {
+  const { lesson, topic, sub } = lap;
+  const [szint] = useExamLevel();
+  const [adat, setAdat] = useState(null);
+  const i = Math.floor((lesson.idx - 1000) / 50);
+  const al = (lesson.idx - 1000) % 50;
+  useEffect(() => {
+    let on = true;
+    setAdat(null);
+    (async () => {
+      const m = mats.find((x) => x.id === lesson.mid);
+      const d = withExtras(m.digest, m.id, await leckeExtras());
+      if (!on) return;
+      const chapter = d.chapters?.[i]; const s = chapter?.subs?.[al];
+      const alap = { chapter, s, m };
+      setAdat({ ...alap, tolt: true });
+      const { full } = await leckeSzoveg({ mid: m.id, i, al, d, m });
+      if (on) setAdat({ ...alap, full });
+    })().catch((e) => on && setAdat({ hiba: e.message }));
+    return () => { on = false; };
+  }, [lesson.key]);
+  const full = adat?.full;
+  const kesz = useMemo(() => {
+    const k = keszSzakaszok(full?.secs);
+    // a lap címe már kiírja a lecke címét, a szöveg elején nem ismétlődik
+    if (k?.secs[0]?.cim && fejezetCim(k.secs[0].cim).toLowerCase() === fejezetCim(lesson.label).toLowerCase()) k.secs[0] = { ...k.secs[0], cim: null };
+    return k;
+  }, [full]);
+  const s = adat?.s;
+  const cim = fejezetCim(lesson.label);
+  const osszefoglalo = s?.summary || adat?.chapter?.summary;
+  const szoveg = kesz || full?.body;
+  return (
+    <section>
+      <p className="konyv-kicker">{topic ? `${topic.num}. ${topic.title} · ${sub.num}. ${sub.title}` : 'További leckék'}</p>
+      <h1>{cim}</h1>
+      <p className="muted">{lesson.mat}, {lesson.label.slice(0, lesson.label.length - cim.length).trim()} lecke</p>
+      {adat?.hiba && <p className="error">A fejezet nem töltődött be: {adat.hiba}</p>}
+      {(!adat || adat.tolt) && <p className="muted" role="status"><span className="spinner" /> A fejezet szövegének betöltése…</p>}
+      {full && (szoveg
+        ? <TananyagSzoveg kesz={kesz} body={full.body} summary={osszefoglalo} subject={subj} from={s?.from} to={s?.to} />
+        : <><p className="notice">Ennek a fejezetnek a teljes szövege most nem tölthető be, itt az összefoglalója olvasható.</p>
+          <TananyagSzoveg body={osszefoglalo || ''} subject={subj} from={s?.from} to={s?.to} /></>)}
+      {full && <>
+        <AtlasMaps maps={s?.maps} />
+        <TankonyviAbrak key={lesson.key} imgs={s?.imgs} cim={cim} />
+        {subj === 'tortenelem' && s && <FgyPractice meta={{ title: s.label, from: s.from, to: s.to, scope: s.scope }} szint={szint} />}
+        {subj === 'foldrajz' && (
+          <section className="fgy-practice konyv-noprint">
+            <h3>📝 Gyakorlás ehhez a fejezethez</h3>
+            <ul>
+              <li><Link to={`${lesson.to}&ful=lepesek`}>Gyakorló kérdések a leckéhez</Link></li>
+              <li><Link to={`${lesson.to}&ful=fogalmak`}>Tanulókártyák a fogalmakhoz</Link></li>
+              <li><Link to="/topografia">Topográfiai gyakorlás térképen</Link></li>
+            </ul>
+          </section>
+        )}
+        <p className="small konyv-noprint"><Link to={lesson.to}>A lecke megnyitása jegyzettel és gyakorlással →</Link></p>
+      </>}
+    </section>
+  );
+}
+
+export default function Konyv() {
+  const [subj] = useSubject();
+  const [sp, setSp] = useSearchParams();
+  const [data, setData] = useState(null);
+  const [err, setErr] = useState('');
+  const touch = useRef(null);
+  const lapRef = useRef(null);
+
+  useEffect(() => {
+    let on = true;
+    loadKonyv().then((d) => on && setData(d), (e) => on && setErr(e.message || 'A könyv nem töltődött be.'));
+    return () => { on = false; };
+  }, []);
+
+  const { lapok, tartalom, tovabbi } = useMemo(() => konyvLapok(topicsOf(subj), data?.lessons, subj), [data, subj]);
+  const page = Math.min(Math.max(Math.trunc(Number(sp.get('oldal'))) - 1 || 0, 0), lapok.length - 1);
+  const go = (n) => {
+    const uj = Math.min(Math.max(n, 0), lapok.length - 1);
+    if (uj === page) return;
+    setSp((p) => { const q = new URLSearchParams(p); q.set('oldal', String(uj + 1)); return q; }, { replace: true });
+    window.scrollTo({ top: 0 });
+    lapRef.current?.focus({ preventScroll: true });
+  };
+  // tantárgyváltáskor a másik könyv a borítójával nyílik
+  const elozo = useRef(subj);
+  useEffect(() => { if (elozo.current !== subj) { elozo.current = subj; go(0); } }, [subj]);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      // beviteli mezőben, nagyított képnél és gyorsbillentyűnél a nyíl nem lapoz
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest?.('input, textarea, select, .tt-tabla, [role=tab]') || document.querySelector('.pz, [role=dialog]')) return;
+      if (e.key === 'ArrowRight') go(page + 1);
+      if (e.key === 'ArrowLeft') go(page - 1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  // nyomtatásban a lecke végi listák minden eleme látszik, utána visszacsukódnak
+  useEffect(() => {
+    let nyitott = [];
+    const elott = () => { nyitott = [...document.querySelectorAll('.konyv .tt-card details:not([open])')]; nyitott.forEach((d) => { d.open = true; }); };
+    const utan = () => { nyitott.forEach((d) => { d.open = false; }); nyitott = []; };
+    window.addEventListener('beforeprint', elott); window.addEventListener('afterprint', utan);
+    return () => { window.removeEventListener('beforeprint', elott); window.removeEventListener('afterprint', utan); };
+  }, []);
+
+  const nyomtat = async () => {
+    // a még le nem töltött térképek se maradjanak üresen a papíron
+    const kepek = [...(lapRef.current?.querySelectorAll('img') || [])];
+    kepek.forEach((k) => { k.loading = 'eager'; });
+    await Promise.race([Promise.allSettled(kepek.map((k) => k.decode())), new Promise((r) => { setTimeout(r, 8000); })]);
+    window.print();
+  };
+
+  if (err) return <div className="container page"><p className="error">{err}</p></div>;
+  if (!data) return <div className="container page"><p className="muted" role="status">A könyv betöltése…</p></div>;
+
+  const cur = lapok[page];
+  const Sor = ({ lesson, lap }) => (
+    <li key={lesson.key}><button type="button" className="konyv-toc-link" onClick={() => go(lap)}><span>{fejezetCim(lesson.label)}</span><span className="konyv-toc-szam" aria-label={`${lap + 1}. oldal`}>{lap + 1}</span></button></li>
+  );
+
+  return (
+    <div className="kt-page konyv"
+      onTouchStart={(e) => { touch.current = e.touches.length === 1 && !e.target.closest('.tt-tabla, .pz') ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }}
+      onTouchEnd={(e) => {
+        const t = touch.current; touch.current = null;
+        if (!t || !window.getSelection()?.isCollapsed) return;
+        const dx = e.changedTouches[0].clientX - t.x; const dy = e.changedTouches[0].clientY - t.y;
+        if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) go(page + (dx < 0 ? 1 : -1)); // görgetés közben nem lapoz
+      }}>
+      <article className="konyv-lap" ref={lapRef} tabIndex={-1} aria-label={`${page + 1}. oldal`}>
+        {cur.kind === 'cover' && (
+          <section className="konyv-borito">
+            <p className="konyv-kicker">Érettségi felkészítő könyv, gyakorlással</p>
+            <h1>KorTér</h1>
+            <p className="konyv-alcim">{subj === 'foldrajz' ? 'Földrajz érettségire, lépésről lépésre' : 'Történelem érettségire, lépésről lépésre'}</p>
+            <p>{lapok.length - 2} fejezet a leckékből, atlaszoldalakkal és gyakorló feladatokkal. Lapozz a gombokkal, a nyílbillentyűkkel vagy húzással.</p>
+            <div className="konyv-noprint"><SubjectTabs /></div>
+            <button type="button" className="btn btn-primary konyv-noprint" onClick={() => go(1)}>Tartalomjegyzék</button>
+          </section>
+        )}
+        {cur.kind === 'toc' && (
+          <section>
+            <h1>Tartalomjegyzék</h1>
+            {tartalom.map(({ topic, subs }) => (
+              <div key={topic.key} className="konyv-toc-tema">
+                <h2>{topic.num}. {topic.title}</h2>
+                {subs.map(({ sub, fejezetek }) => (
+                  <div key={sub.id}>
+                    <h3>{sub.num}. {sub.title}</h3>
+                    {fejezetek.length ? <ul>{fejezetek.map(Sor)}</ul> : <p className="small muted">Még nincs fejezet.</p>}
+                  </div>
+                ))}
+              </div>
+            ))}
+            {tovabbi.length > 0 && <div className="konyv-toc-tema"><h2>További leckék</h2><ul>{tovabbi.map(Sor)}</ul></div>}
+          </section>
+        )}
+        {cur.kind === 'chapter' && <Fejezet key={cur.lesson.key} lap={cur} mats={data.mats} subj={subj} />}
+        <p className="konyv-oldalszam">{page + 1} / {lapok.length}</p>
+      </article>
+      <div className="konyv-gombok konyv-noprint">
+        <button type="button" className="btn" disabled={page === 0} onClick={() => go(page - 1)}>← Előző</button>
+        <button type="button" className="btn" disabled={page === 1} onClick={() => go(1)}>Tartalom</button>
+        <button type="button" className="btn" onClick={nyomtat}>Nyomtatás</button>
+        <button type="button" className="btn btn-primary" disabled={page >= lapok.length - 1} onClick={() => go(page + 1)}>Következő →</button>
+      </div>
+    </div>
+  );
+}

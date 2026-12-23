@@ -1,0 +1,40 @@
+/* KorTér digitális könyv, lapozható oldal telefonon és gépen, nyomtatásban A4 */
+.konyv-lap { max-width: 50rem; margin: 0 auto; background: var(--card, #fffdf7); color: var(--fg); border: 1px solid var(--border, #e5e0d5); border-radius: 18px; padding: 28px 22px 18px; box-shadow: 0 10px 30px rgba(60, 45, 20, .12); outline: none; overflow-wrap: anywhere; }
+.konyv-lap > section > h1 { margin-top: 6px; }
+.konyv-borito { text-align: center; padding: 48px 10px; display: grid; gap: 12px; justify-items: center; }
+.konyv-borito h1 { font-size: 3rem; margin: 10px 0; }
+.konyv-kicker { text-transform: uppercase; letter-spacing: .06em; font-size: .82rem; font-weight: 700; color: var(--muted, #6b6252); }
+.konyv-alcim { font-size: 1.25rem; font-weight: 700; }
+.konyv-toc-tema { margin: 22px 0; }
+.konyv-toc-tema h3 { font-size: 1rem; margin: 14px 0 2px; }
+.konyv-toc-tema ul { list-style: none; padding: 0; margin: 0; }
+.konyv-toc-link { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; background: none; border: 0; border-bottom: 1px dotted var(--border, #ccc); color: inherit; font: inherit; text-align: left; cursor: pointer; padding: 8px 4px; min-height: 44px; }
+.konyv-toc-link:hover { text-decoration: underline; }
+.konyv-toc-szam { font-variant-numeric: tabular-nums; color: var(--muted, #6b6252); overflow-wrap: normal; }
+.konyv-oldalszam { text-align: center; color: var(--muted, #6b6252); margin: 26px 0 0; font-size: .92rem; }
+.konyv-abrak { margin: 18px 0; }
+.konyv-abrak summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
+.konyv .atlas-grid img { max-width: 100%; height: auto; }
+.konyv-gombok { max-width: 50rem; margin: 14px auto 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.konyv-gombok .btn { min-height: 44px; }
+@media (max-width: 640px) {
+  .konyv-lap { padding: 20px 14px 14px; border-radius: 14px; }
+  .konyv-borito h1 { font-size: 2.3rem; }
+  .konyv-gombok .btn { flex: 1 1 40%; }
+}
+/* névvel ellátott lap: a többi oldal (jegyzet, vázlat) nyomtatását nem módosítja */
+@page konyv { size: A4; margin: 18mm 16mm; @bottom-center { content: counter(page); } }
+@media print {
+  .konyv-lap { page: konyv; }
+  body:has(.konyv) :is(.konyv-noprint, header, footer, nav, .tt-level) { display: none !important; }
+  body:has(.konyv) :is(#root, main) > *:not(:has(.konyv)):not(.konyv):not(main) { display: none !important; }
+  body:has(.konyv), html:has(.konyv) { background: #fff !important; color-scheme: light; }
+  .konyv-abrak:not([open]) { display: none; }
+  .konyv-lap { --fg: #111; --muted: #444; --card: #fff; --border: #bbb; --soft: #f4f4f4; color: #111; background: none; box-shadow: none; border: 0; max-width: none; padding: 0; }
+  .konyv-oldalszam { display: none; }
+  .konyv :is(img, .tt-card li, tr, .atlas-card) { max-width: 100%; break-inside: avoid; }
+  .konyv :is(h1, h2, h3, h4) { break-after: avoid; }
+  .konyv .atlas-grid { display: block; }
+  .konyv .atlas-card { display: block; width: 100%; margin-bottom: 6mm; background: #fff; color: #111; }
+  .konyv .atlas-card img { width: auto; height: auto; max-height: 215mm; aspect-ratio: auto; object-fit: contain; margin: 0 auto; }
+}

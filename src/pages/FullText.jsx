@@ -2,12 +2,9 @@
 // az érettségi követelmények kiemelésével a választott szinten.
 import PageZoom from '../PageZoom.jsx';
 import { useMemo, useState } from 'react';
-import { markup } from '../pdfText.js';
-import { pdfSzakaszok } from '../tagolas.js';
+import { keszSzakaszok } from '../leckeSzoveg.js';
 import TananyagSzoveg from '../TananyagSzoveg.jsx';
 import PdfPages from '../PdfPages.jsx';
-
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 // a hozzá tartozó OH-tankönyvi lecke(k) oldalai (Történelem 9–12. tankönyv)
 export function TkPages({ tk }) {
@@ -33,7 +30,7 @@ export function TkPages({ tk }) {
 export default function FullText({ secs, from, images, body, loading, error, pdfUrl, pageImgs, tk, subject, era, fajta }) {
   const [zoomAt, setZoomAt] = useState(null);
   const [view, setView] = useState('tagolt'); // tagolt | pontok | pdf
-  const kesz = useMemo(() => (secs?.length ? { secs: pdfSzakaszok(secs, (x, p) => markup(esc(x), p), view), text: secs.flatMap((s) => [s.h || '', ...(s.paras || []).map((p) => p.t)]).join('\n') } : null), [secs, view]);
+  const kesz = useMemo(() => keszSzakaszok(secs, view), [secs, view]);
   const lap = { subject, from: era?.from, to: era?.to, fajta };
   const [tkOnly, setTkOnly] = useState(false);
   if (tk?.length && (tkOnly || (!secs?.length && !body)) && !loading) return (
