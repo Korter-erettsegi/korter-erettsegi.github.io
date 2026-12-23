@@ -36,3 +36,10 @@
 /* szintfelmérő szintválasztója, közép és emelt külön */
 .tu-level { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
 .tu-level .btn { min-height: 48px; }
+
+/* forrásrészlet és térképleírás a szintfelmérőben */
+.tu-forras { margin: 0 0 14px; padding: 12px 16px; border-left: 4px solid var(--accent, #2e7d5b); border-radius: 0 12px 12px 0; background: rgba(127, 127, 127, .14); }
+.tu-forras figcaption { font-weight: 700; font-size: .85rem; margin-bottom: 4px; }
+.tu-forras blockquote { margin: 0; padding: 0; border: 0; line-height: 1.55; }
+.tu-forras cite { display: block; margin-top: 6px; font-size: .85rem; opacity: .8; }
+.tu-review summary { cursor: pointer; font-size: .9rem; min-height: 32px; display: flex; align-items: center; }

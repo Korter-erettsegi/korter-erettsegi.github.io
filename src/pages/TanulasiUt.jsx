@@ -79,9 +79,19 @@ function makeFelmeres(subject, szint) {
       prompt: qq.kerdes,
       helyesSzoveg: qq.valaszok[qq.helyes],
       magyarazat: qq.magyarazat,
+      forras: qq.forras,
     };
   });
 }
+
+// forrásrészlet vagy térképleírás a szintfelmérő kérdéséhez
+const Forras = ({ f }) => (
+  <figure className="tu-forras">
+    <figcaption>{f.cim}</figcaption>
+    <blockquote>{f.szoveg}</blockquote>
+    {f.hely && <cite>{f.hely}</cite>}
+  </figure>
+);
 
 // közös kvízfelület Előző és Következő gombbal, billentyűzettel is irányítható
 function Quiz({ questions, onAnswer, onDone, timed }) {
@@ -131,6 +141,7 @@ function Quiz({ questions, onAnswer, onDone, timed }) {
         {mm && <b className={left < 60 ? 'tu-time-low' : ''}>⏱ {mm}</b>}
       </div>
       <div className="tu-bar"><i style={{ width: `${((i + 1) / questions.length) * 100}%` }} /></div>
+      {q.forras && <Forras f={q.forras} />}
       <h3>{q.prompt || `Mit jelent: ${q.item.t}?`}</h3>
       <div className="tu-options" role="radiogroup" aria-label="Válaszlehetőségek">
         {q.options.map((o, idx) => {
@@ -146,7 +157,7 @@ function Quiz({ questions, onAnswer, onDone, timed }) {
       </div>
       {!timed && chosen && (
         <p className={chosen === q.correctId ? 'tu-good' : 'tu-bad'}>
-          {chosen === q.correctId ? `Helyes válasz, ügyes vagy. ${q.magyarazat || ''}` : `Nem ez a helyes. A jó válasz: ${q.helyesSzoveg || q.item.x} ${q.magyarazat || ''}`}
+          {chosen === q.correctId ? `Helyes válasz, ügyes vagy. ${q.magyarazat || ''}` : `Nem ez a helyes. A jó válasz: ${q.helyesSzoveg || q.item.x}${q.magyarazat ? `. ${q.magyarazat}` : ''}`}
         </p>
       )}
       <div className="tu-nav">
@@ -171,7 +182,7 @@ function Result({ results, title, onRestart }) {
       <p>Ez nagyjából {grade}-ös szintnek felel meg. {pct >= 80 ? 'Erős alap, jöhet a nehezebb gyakorlás.' : pct >= 40 ? 'Jó úton jársz, a hibák ismétlése sokat segít.' : 'Semmi baj, a heti terv lépésről lépésre felépíti.'}</p>
       {weak.length > 0 && <p>Erősítendő témakörök: {weak.join(', ')}.</p>}
       <ul className="tu-review">
-        {results.filter((r) => !r.ok).map((r) => <li key={r.q.item.id}><b>{r.q.prompt || r.q.item.t}</b>{r.q.prompt ? ' ' : ', '}{r.q.item.x}</li>)}
+        {results.filter((r) => !r.ok).map((r) => <li key={r.q.item.id}><b>{r.q.prompt || r.q.item.t}</b>{r.q.prompt ? ' ' : ', '}{r.q.item.x}{r.q.forras && <details><summary>{r.q.forras.cim}</summary><Forras f={r.q.forras} /></details>}</li>)}
       </ul>
       <button type="button" className="btn" onClick={onRestart}>Új kör</button>
     </div>
