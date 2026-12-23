@@ -103,6 +103,9 @@ def rendez(L, o):
         r = h[i]; at_ = L[i]['size'] > torzs * .78 and r[0] < hat - .03 * W and r[2] > hat + .03 * W
         if at_: sav += 1; kulcs[i] = (sav, 0, r[1]); sav += 1
         else: kulcs[i] = (sav, 1 if (r[0] + r[2]) / 2 < hat else 2, r[1])
+    # az oldal tetején futó lecketím mindkét hasáb elé tartozik
+    for i in jo:
+        if L[i]['size'] > torzs * 1.6 and h[i][1] < .13 * H: kulcs[i] = (-1, 0, h[i][1])
     # a két hasáb alatt, a következő teljes szélességű sor előtt álló kisebb betűs sor (a keretes rész címe) a hasábok után jön
     for i in jo:
         if kulcs[i][1] == 1 and L[i]['size'] <= torzs * .9:
@@ -140,7 +143,7 @@ def rendez(L, o):
     feladat = set(); ut = None
     for n, i in enumerate(rend):
         kov = rend[n + 1] if n + 1 < len(rend) else None
-        if L[i]['size'] <= torzs * .9: feladat.add(i)
+        if L[i]['size'] <= torzs * .9 or (L[i]['size'] < torzs * 1.1 and L[i]['t'].strip() in ('Fogalmak', 'Összefoglaló kérdések, feladatok')): feladat.add(i)
         elif L[i]['size'] < torzs * 1.1 and re.match(r'\d{1,2}\.\s', L[i]['t']) and (kov is not None and L[kov]['size'] <= torzs * .9 or ut in feladat): feladat.add(i)
         ut = i
     vege = lambda i: bool(VEG.search(L[i]['t'])); kis = lambda i: bool(re.match(r'[a-záéíóöőúüű]', L[i]['t']))
@@ -154,6 +157,9 @@ def rendez(L, o):
             if L[i]['size'] >= torzs * 1.15 or (not any(re.match(r'\d{1,2}\.\s', L[k]['t']) for k in var) and (ut is None or (vege(ut) or not kis(i)) and not L[ut]['t'].endswith('-')) and (vege(var[-1]) or kovf is None or not kis(kovf))): sor2 += var; var = []
         sor2.append(i); ut = i
     rend = sor2 + var; jo = jo_
+    # a „Fogalmak” felirat a fogalomsor elé
+    fo = [i for i in rend if L[i]['t'].strip() == 'Fogalmak']; so = [i for i in rend if L[i]['t'].count(' | ') >= 2]
+    if len(fo) == 1 and so: rend.remove(fo[0]); rend.insert(rend.index(so[0]), fo[0])
     uj = []
     for n, i in enumerate(rend):
         l = dict(L[i]); l['_f'] = i in feladat
@@ -174,6 +180,7 @@ def rendez(L, o):
             if l['gap'] == 1 and .012 * W < be < .05 * W and re.match(r'[A-ZÁÉÍÓÖŐÚÜŰ„]', l['t']): l['gap'] = 1.8  # behúzás: új bekezdés
     for x, y in zip(uj, uj[1:]):
         if re.fullmatch(r'\d{1,2}\.', x['t']): y['gap'] = max(y['gap'], 1.8)  # a lecke sorszáma külön áll
+        if y['t'].strip() in ('Fogalmak', 'Összefoglaló kérdések, feladatok') or x['t'].strip() == 'Fogalmak' or y['t'].count(' | ') >= 2 and '|' not in x['t']: y['gap'] = max(y['gap'], 1.8)
     return (uj, [dict(L[i]) for i in felir]), len(jo)
 
 def szotar(o):
