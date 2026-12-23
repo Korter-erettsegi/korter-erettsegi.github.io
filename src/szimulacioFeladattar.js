@@ -48,7 +48,7 @@ export const FOLD_VEGYES = [
   {szint: 'mind', kerdes: "Mi a vízgyűjtő terület?", valaszok: ["Az a terület, ahonnan a víz egy folyóba gyűlik","A folyó torkolata","A tengerpart sávja","A talajvíz rétege"]},
   {szint: 'mind', kerdes: "Mit mutat a természetes szaporodás?", valaszok: ["A születések és halálozások különbségét","A bevándorlók számát","A népsűrűséget","A városlakók arányát"]},
   {szint: 'mind', kerdes: "Melyik tényező segíti leginkább a nagyvárosok növekedését?", valaszok: ["Munkahelyek és szolgáltatások koncentrációja","Mezőgazdasági földterület bősége","Alacsony népsűrűség","Távolság a közlekedési utaktól"]},
-  {szint: 'mind', kerdes: "Melyik ágazatba tartozik a szoftverfejlesztés?", valaszok: ["Szolgáltatások, tercier szektor","Mezőgazdaság","Bányászat","Építőipar"]},
+  {szint: 'mind', kerdes: "Melyik gazdasági szektorba tartozik a szoftverfejlesztés?", valaszok: ["Kvaterner szektor","Primer szektor","Szekunder szektor","Tercier szektor"]},
   {szint: 'mind', kerdes: "Melyik táj található a Duna és a Tisza között?", valaszok: ["Duna–Tisza köze","Kisalföld","Mezőföld","Dráva menti síkság"]},
   {szint: 'mind', kerdes: "Melyik folyó torkollik a Fekete-tengerbe?", valaszok: ["Duna","Rajna","Elba","Visztula"]},
   {szint: 'mind', kerdes: "Melyik gáz tartozik az üvegházhatású gázok közé?", valaszok: ["Szén-dioxid","Oxigén","Nitrogén","Argon"]},

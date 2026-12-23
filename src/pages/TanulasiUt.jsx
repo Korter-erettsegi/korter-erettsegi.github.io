@@ -9,6 +9,7 @@ import { useLexMemory } from '../useLexMemory.js';
 import { reviewQueue, summarize } from '../lexMemory.js';
 import { useAuth } from '../App.jsx';
 import { SUBJECTS, legacyLevelFor, levelKey, markMistake, mistakeItems, mistakesKey } from '../tanulasiUt.js';
+import { szintOk } from '../szimulacio.js';
 import { SZINTFELMERO } from '../szintfelmeroKerdesek.js';
 import './tanulasi-ut.css';
 
@@ -203,7 +204,8 @@ export default function TanulasiUt() {
   const [mode, setMode] = useState(null); // felmeres, napi, ismetles, szimulacio
   const [questions, setQuestions] = useState([]);
   const [results, setResults] = useState(null);
-  const [examLevel, setExamLevel] = useState('kozep'); // kozep vagy emelt, a diák választja
+  const [examLevel, setExamLevel] = useState(() => (read('kortar-tanulasi-szint', 'kozep') === 'emelt' ? 'emelt' : 'kozep')); // a diák választja, a böngésző megjegyzi
+  const szintValt = (sz) => { setExamLevel(sz); write('kortar-tanulasi-szint', sz); };
   const [levels, setLevels] = useState(() => Object.fromEntries(SUBJECTS.flatMap((s) => ['kozep', 'emelt'].map((sz) => [`${s}:${sz}`, read(levelKey(s, sz), null)])).concat(SUBJECTS.map((s) => [s, read(levelKey(s), null)]))));
   const [mistakes, markWrong] = useMistakes();
   const weekKey = `kortar-heti:${new Date().toISOString().slice(0, 4)}-${Math.ceil((((Date.now() - new Date(new Date().getFullYear(), 0, 1)) / 86400000) + 1) / 7)}`;
@@ -226,7 +228,11 @@ export default function TanulasiUt() {
     setResults(null);
     if (m === 'ismetles' && !wrong.length) { setMode(null); return; }
     if (m === 'felmeres') setQuestions(makeFelmeres(subject, examLevel));
-    if (m === 'napi') setQuestions(makeSet(items, 5, due));
+    if (m === 'napi') {
+      // középszinten csak középszintű fogalom, a rossz válaszok között is, emelt szinten minden
+      const szintu = items.filter((i) => szintOk(i, examLevel));
+      setQuestions(makeSet(szintu, 5, reviewQueue(szintu, mem, Date.now(), 20)));
+    }
     if (m === 'ismetles') setQuestions(wrong.slice(0, 15).map((i) => makeQuestion(i, items.filter((x) => x.t))).filter(Boolean));
     setMode(m);
   };
@@ -274,13 +280,13 @@ export default function TanulasiUt() {
       {!mode && (
         <>
           <div className="tu-actions">
-            <div className="tu-level" role="group" aria-label="Szintfelmérő szintje">
-              <span>Szintfelmérő szintje:</span>
-              <button type="button" className={`btn ${examLevel === 'kozep' ? 'btn-primary' : ''}`} aria-pressed={examLevel === 'kozep'} onClick={() => setExamLevel('kozep')}>Középszint</button>
-              <button type="button" className={`btn ${examLevel === 'emelt' ? 'btn-primary' : ''}`} aria-pressed={examLevel === 'emelt'} onClick={() => setExamLevel('emelt')}>Emelt szint</button>
+            <div className="tu-level" role="group" aria-label="Érettségi szint">
+              <span>Szint a szintfelméréshez és a napi kvízhez:</span>
+              <button type="button" className={`btn ${examLevel === 'kozep' ? 'btn-primary' : ''}`} aria-pressed={examLevel === 'kozep'} onClick={() => szintValt('kozep')}>Középszint</button>
+              <button type="button" className={`btn ${examLevel === 'emelt' ? 'btn-primary' : ''}`} aria-pressed={examLevel === 'emelt'} onClick={() => szintValt('emelt')}>Emelt szint</button>
             </div>
             <button type="button" className="btn btn-primary" onClick={() => start('felmeres')}>🎯 Szintfelmérés, {examLevel === 'emelt' ? 'emelt szint' : 'középszint'}, 24 kérdés</button>
-            <button type="button" className="btn" onClick={() => start('napi')}>☀️ Napi kvíz, 5 kérdés</button>
+            <button type="button" className="btn" onClick={() => start('napi')}>☀️ Napi kvíz, {examLevel === 'emelt' ? 'emelt szint' : 'középszint'}, 5 kérdés</button>
             <button type="button" className="btn" disabled={!wrong.length} onClick={() => start('ismetles')}>🔁 Hibák ismétlése{wrong.length ? `, ${wrong.length} elem` : ', most nincs hibád'}</button>
             <button ref={simRef} type="button" className="btn" onClick={() => start('szimulacio')}>⏱ Érettségi szimuláció, valódi időkerettel</button>
           </div>
