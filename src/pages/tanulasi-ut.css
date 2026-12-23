@@ -4,23 +4,60 @@
 .tu-card b { font-size: 1.25rem; }
 .tu-card span { opacity: .75; font-size: .9rem; }
 .tu-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 24px; }
-.tu-actions .btn { min-height: 48px; }
-.tu-plan { list-style: none; padding: 0; display: grid; gap: 8px; }
-.tu-plan li { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border: 1px solid var(--border, #ddd); border-radius: 12px; padding: 10px 14px; min-height: 52px; }
-.tu-plan li.done { opacity: .6; }
-.tu-plan li.done span { text-decoration: line-through; }
-.tu-plan label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
-.tu-plan input[type="checkbox"] { width: 22px; height: 22px; }
-.tu-plan span { flex: 1; min-width: 180px; }
+.tu-actions .btn { min-height: 48px; white-space: normal; max-width: 100%; }
+.tu-plan { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 10px; }
+.tu-plan > li { border: 1px solid var(--border, #ddd); border-radius: 12px; padding: 12px 14px; }
+.tu-plan > li.ma { border: 2px solid var(--primary, #805019); }
+.tu-plan h3 { margin: 0 0 6px; font-size: 1.02rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; }
+.tu-plan h3 small { font-weight: 400; opacity: .8; font-size: .9rem; }
+.tu-plan ul { list-style: none; margin: 0; padding: 0; }
+.tu-plan ul li { padding: 4px 0; display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.tu-plan label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.tu-plan ul li.done span { text-decoration: line-through; opacity: .65; }
+.tu-plan input[type="checkbox"] { width: 22px; height: 22px; flex: none; }
+.tu-link { background: none; border: 0; padding: 6px 0; font: inherit; color: var(--link, inherit); text-decoration: underline; cursor: pointer; text-align: left; }
+
+/* részletes elemzés */
+.tu-elemzes, .tu-heti { margin-top: 24px; }
+.tu-temak, .tu-gyenge, .tu-plan, .tu-linkek { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+.tu-elemzes h3 { margin-top: 26px; }
+.tu-sav { flex: 1; min-width: 60px; height: 10px; border-radius: 99px; background: rgba(127, 127, 127, .25); overflow: hidden; display: block; }
+.tu-sav i { display: block; height: 100%; background: var(--primary, #805019); }
+.tu-temak { display: grid; gap: 8px; }
+.tu-tema { border: 1px solid var(--border, #ddd); border-radius: 12px; padding: 0 14px; }
+.tu-tema > summary { display: grid; grid-template-columns: minmax(0, 2fr) minmax(60px, 1fr) 48px 76px; align-items: center; gap: 12px; min-height: 48px; padding: 6px 0; cursor: pointer; }
+.tu-tema-nev { font-weight: 600; }
+.tu-tema-nev::before { content: '▸ '; }
+.tu-tema[open] .tu-tema-nev::before { content: '▾ '; }
+.tu-tema-pont { text-align: right; white-space: nowrap; }
+.tu-allapot.gy { font-weight: 700; }
+.tu-tema h4 { margin: 10px 0 4px; }
+.tu-javitott { margin-left: 8px; font-size: .85rem; border: 1px solid currentColor; border-radius: 99px; padding: 1px 8px; white-space: nowrap; }
+.tu-tipusok { list-style: none; padding: 0; display: grid; gap: 10px; }
+.tu-tipusok li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(60px, 1fr) 48px; align-items: center; gap: 12px; }
+.tu-tipusok li > :last-child { text-align: right; }
+.tu-gyenge { padding: 0; list-style: none; counter-reset: gy; display: grid; gap: 12px; }
+.tu-gyenge > li { counter-increment: gy; border: 1px solid var(--border, #ddd); border-radius: 12px; padding: 12px 16px; }
+.tu-gyenge h4 { margin: 0; font-size: 1.05rem; }
+.tu-gyenge h4::before { content: counter(gy) '. '; }
+.tu-gyenge p { margin: 6px 0; }
+.tu-linkek { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 2px; }
+.tu-linkek a, .tu-linkek .tu-link { display: inline-block; padding: 7px 0; min-height: 30px; }
+.tu-utolso { border: 1px solid var(--border, #ddd); border-radius: 12px; padding: 0 16px; margin-bottom: 20px; }
+.tu-utolso > summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+@media (max-width: 640px) {
+  .tu-tema > summary { grid-template-columns: minmax(0, 1fr) 48px 76px; gap: 6px 10px; }
+  .tu-tema > summary .tu-sav { grid-column: 1 / -1; grid-row: 2; }
+}
 .tu-quiz { margin-top: 16px; }
 .tu-quiz-head { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
 .tu-time-low { color: #c0392b; }
 .tu-bar { height: 8px; border-radius: 99px; background: rgba(127, 127, 127, .25); margin: 10px 0 16px; overflow: hidden; }
-.tu-bar i { display: block; height: 100%; background: var(--accent, #2e7d5b); transition: width .25s ease; }
+.tu-bar i { display: block; height: 100%; background: var(--primary, #805019); transition: width .25s ease; }
 .tu-options { display: grid; gap: 10px; margin: 14px 0; }
 .tu-option { text-align: left; padding: 14px 16px; min-height: 52px; border-radius: 12px; border: 2px solid var(--border, #ccc); background: transparent; color: inherit; font: inherit; cursor: pointer; }
-.tu-option:hover, .tu-option:focus-visible { border-color: var(--accent, #2e7d5b); outline: none; }
-.tu-option.picked { border-color: var(--accent, #2e7d5b); font-weight: 600; }
+.tu-option:hover, .tu-option:focus-visible { border-color: var(--primary, #805019); outline: none; }
+.tu-option.picked { border-color: var(--primary, #805019); font-weight: 600; }
 .tu-option.ok { border-color: #2e7d5b; background: rgba(46, 125, 91, .14); }
 .tu-option.bad { border-color: #c0392b; background: rgba(192, 57, 43, .12); }
 .tu-good { color: #2e7d5b; font-weight: 600; }
@@ -38,7 +75,7 @@
 .tu-level .btn { min-height: 48px; }
 
 /* forrásrészlet és térképleírás a szintfelmérőben */
-.tu-forras { margin: 0 0 14px; padding: 12px 16px; border-left: 4px solid var(--accent, #2e7d5b); border-radius: 0 12px 12px 0; background: rgba(127, 127, 127, .14); }
+.tu-forras { margin: 0 0 14px; padding: 12px 16px; border-left: 4px solid var(--primary, #805019); border-radius: 0 12px 12px 0; background: rgba(127, 127, 127, .14); }
 .tu-forras figcaption { font-weight: 700; font-size: .85rem; margin-bottom: 4px; }
 .tu-forras blockquote { margin: 0; padding: 0; border: 0; line-height: 1.55; }
 .tu-forras cite { display: block; margin-top: 6px; font-size: .85rem; opacity: .8; }
@@ -58,3 +95,5 @@
 .tu-essay-choice input { width: 20px; height: 20px; flex: none; margin-top: 2px; }
 .tu-sim-end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 20px 0; }
 @media (min-width: 800px) { .tu-sim-sub .tu-options { grid-template-columns: 1fr 1fr; } }
+
+.tu-tobbi > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
