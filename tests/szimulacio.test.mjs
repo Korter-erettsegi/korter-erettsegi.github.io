@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { FOLD_TOPO, FOLD_VEGYES, TORI_FORRAS } from '../src/szimulacioFeladattar.js';
-import { VIZSGA, elarulja, esszeTiltott, jegy, osszeallit, pontoz } from '../src/szimulacio.js';
+import { VIZSGA, elarulja, esszeTiltott, jegy, osszeallit, pontoz, terjedelemNelkul } from '../src/szimulacio.js';
 
 const load = (f) => JSON.parse(readFileSync(new URL(`../public/data/${f}.json`, import.meta.url)));
 const lex = load('lexika'); const esszek = load('esszek');
@@ -89,4 +89,13 @@ test('szintszabály: középszintű sorban nincs emelt jelölésű elem és essz
 test('minden esszéhez tartozik forrás', () => {
   const m = load('forrasok').esszek;
   for (const e of esszek) assert.ok(m[e.id]?.length >= 2, e.id);
+});
+
+test('a terjedelem kimarad, de a feladat szövege megmarad', () => {
+  for (const e of esszek) {
+    const t = terjedelemNelkul(e.task);
+    assert.ok(!/\d+\s*–\s*\d+\s*szó/.test(t), t);
+    assert.ok(t.length > 60 && /[.!?)]$/.test(t) && e.task.startsWith(t.slice(0, 15)), `${e.id}: ${t}`);
+    assert.ok(e.task.length - t.length < 70, `${e.id}: ${t}`);
+  }
 });

@@ -61,7 +61,13 @@ export function fajta(i) {
 }
 
 // a feladat szövegébe írt terjedelem (pl. „100–130 szó”) kimarad, mert a szinttől függ, és a felület kiírja
-const TERJEDELEM = /[^.!?]*\d+\s*–\s*\d+\s*(szó|szav)[^.!?]*[.!?]/gu;
+const SZO = '\\d+\\s*–\\s*\\d+\\s*(?:szóban|szóból|szó(?: terjedelemben)?)';
+export const terjedelemNelkul = (t) => t
+  .replace(new RegExp(`\\s*(?:Fogalmazását|Válaszát|Írását|Gondolatait|Esszéje|Fejtse ki gondolatait) ${SZO}[^.!?]*[.!?]`, 'gu'), '')
+  .replace(new RegExp(`, esszéjét ${SZO} megírva`, 'gu'), '')
+  .replace(new RegExp(`\\s*\\(${SZO}\\)`, 'gu'), '')
+  .replace(new RegExp(`,? ${SZO}`, 'gu'), '')
+  .trim();
 
 export function osszeallit(subject, szint, lexika, esszek = [], rnd = Math.random) {
   const kever = (a) => { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
@@ -141,7 +147,7 @@ if (szint === 'emelt') {
       }),
     ].sort((a, b) => a.k - b.k).map((x) => x.t);
     const val = (fajta, period) => egyik(esszeTar.filter((e) => e.kind === fajta && e.period === period));
-    const kell = (e) => ({ id: e.id, title: e.title, task: e.task.replace(TERJEDELEM, '').trim(), period: e.period, T: e.T, E: e.E });
+    const kell = (e) => ({ id: e.id, title: e.title, task: terjedelemNelkul(e.task), period: e.period, T: e.T, E: e.E });
     const essz = { rovid: [val('rovid', '1849-ig'), val('rovid', '1849 után')], hosszu: [val('hosszu', '1849-ig'), val('hosszu', '1849 után')] };
     if (szint === 'emelt') essz.komplex = kever(esszeTar.filter((e) => e.kind === 'komplex')).slice(0, 2);
     return { subject, szint, topo: [], tasks: vege(tasks), esszek: Object.fromEntries(Object.entries(essz).map(([k, l]) => [k, l.filter(Boolean).map(kell)])) };
