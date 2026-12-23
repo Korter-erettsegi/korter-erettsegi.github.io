@@ -216,7 +216,11 @@ export default function TanulasiUt() {
   const stats = useMemo(() => summarize(items, mem, now), [items, mem]); // eslint-disable-line
   const due = useMemo(() => reviewQueue(items, mem, now, 20), [items, mem]); // eslint-disable-line
   const topics = useMemo(() => [...new Set(items.map((i) => i.tk).filter(Boolean))], [items]);
-  const wrong = useMemo(() => mistakeItems(items, mistakes), [items, mistakes]);
+  // a választott szint fogalmai: középszinten csak középszintű, emelt szinten minden
+  const szintu = useMemo(() => items.filter((i) => szintOk(i, examLevel)), [items, examLevel]);
+  const szintNev = examLevel === 'emelt' ? 'emelt szint' : 'középszint';
+  // a másik szint hibái is megmaradnak a listán, csak itt nem látszanak
+  const wrong = useMemo(() => mistakeItems(szintu, mistakes), [szintu, mistakes]);
   // tantárgyanként külön eredmény; a korábbi közös eredmény a saját tantárgyánál marad meg
   const level = levels[`${subject}:${examLevel}`] || levels[`${subject}:kozep`] || levels[subject] || legacyLevelFor(read('kortar-szint', null), topics);
   const weakTopics = level?.weak?.length ? level.weak : topics.slice(0, 3);
@@ -229,11 +233,9 @@ export default function TanulasiUt() {
     if (m === 'ismetles' && !wrong.length) { setMode(null); return; }
     if (m === 'felmeres') setQuestions(makeFelmeres(subject, examLevel));
     if (m === 'napi') {
-      // középszinten csak középszintű fogalom, a rossz válaszok között is, emelt szinten minden
-      const szintu = items.filter((i) => szintOk(i, examLevel));
       setQuestions(makeSet(szintu, 5, reviewQueue(szintu, mem, Date.now(), 20)));
     }
-    if (m === 'ismetles') setQuestions(wrong.slice(0, 15).map((i) => makeQuestion(i, items.filter((x) => x.t))).filter(Boolean));
+    if (m === 'ismetles') setQuestions(wrong.slice(0, 15).map((i) => makeQuestion(i, szintu.filter((x) => x.t))).filter(Boolean));
     setMode(m);
   };
   const onAnswer = (item, ok) => { if (!String(item.id).startsWith('szintfelmero-')) { answer(item.id, ok); markWrong(item.id, ok); } touchStreak(); };
@@ -272,7 +274,7 @@ export default function TanulasiUt() {
       <div className="tu-cards">
         <div className="tu-card"><b>🔥 {streak.count} nap</b><span>napi széria</span></div>
         <div className="tu-card"><b>{stats.known} / {stats.total}</b><span>ismert fogalom és adat</span></div>
-        <div className="tu-card"><b>{wrong.length}</b><span>javítandó hiba</span></div>
+        <div className="tu-card"><b>{wrong.length}</b><span>javítandó hiba, {szintNev}</span></div>
         <div className="tu-card"><b>{due.length}</b><span>ismétlésre váró elem</span></div>
         <div className="tu-card"><b>{level ? `${level.pct} százalék` : 'még nincs'}</b><span>utolsó szintfelmérés{level?.szint ? `, ${level.szint === 'emelt' ? 'emelt szint' : 'középszint'}` : ''}{level ? `, ${level.date}` : ''}</span></div>
       </div>
@@ -281,13 +283,13 @@ export default function TanulasiUt() {
         <>
           <div className="tu-actions">
             <div className="tu-level" role="group" aria-label="Érettségi szint">
-              <span>Szint a szintfelméréshez és a napi kvízhez:</span>
+              <span>Szint a szintfelméréshez, a napi kvízhez és a hibák ismétléséhez:</span>
               <button type="button" className={`btn ${examLevel === 'kozep' ? 'btn-primary' : ''}`} aria-pressed={examLevel === 'kozep'} onClick={() => szintValt('kozep')}>Középszint</button>
               <button type="button" className={`btn ${examLevel === 'emelt' ? 'btn-primary' : ''}`} aria-pressed={examLevel === 'emelt'} onClick={() => szintValt('emelt')}>Emelt szint</button>
             </div>
             <button type="button" className="btn btn-primary" onClick={() => start('felmeres')}>🎯 Szintfelmérés, {examLevel === 'emelt' ? 'emelt szint' : 'középszint'}, 24 kérdés</button>
             <button type="button" className="btn" onClick={() => start('napi')}>☀️ Napi kvíz, {examLevel === 'emelt' ? 'emelt szint' : 'középszint'}, 5 kérdés</button>
-            <button type="button" className="btn" disabled={!wrong.length} onClick={() => start('ismetles')}>🔁 Hibák ismétlése{wrong.length ? `, ${wrong.length} elem` : ', most nincs hibád'}</button>
+            <button type="button" className="btn" disabled={!wrong.length} onClick={() => start('ismetles')}>🔁 Hibák ismétlése, {szintNev}{wrong.length ? `, ${wrong.length} elem` : ', most nincs hibád'}</button>
             <button ref={simRef} type="button" className="btn" onClick={() => start('szimulacio')}>⏱ Érettségi szimuláció, valódi időkerettel</button>
           </div>
 
