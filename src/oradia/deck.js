@@ -73,7 +73,7 @@ export function diak(A, opt = {}, csere = {}) {
   const ev = meta.from != null ? (meta.from < 0 ? `Kr. e. ${-meta.from}${meta.to != null && meta.to !== meta.from ? (meta.to < 0 ? `–${-meta.to}` : ` – Kr. u. ${meta.to}`) : ''}` : `${meta.from}${meta.to && meta.to !== meta.from ? `–${meta.to}` : ''}`) : '';
   const bw = bk ? 7.0 : 11.8; const bp = meret(A.cim, bw, 2.5, 46, 28, CIM);
   uj('borito', A.cim, [...(bk ? [I(bk, 8.1, 0, W - 8.1, H, { fit: 'cover' }), R(8.0, 0, 0.1, H, c.arany)] : [R(W - 0.5, 0, 0.5, H, c.arany)]),
-    T((A.mat.title || '').replace(/^\d+\.\s*/, '').replace(/\s*\(OH-[^)]*\)/, '').toUpperCase(), 0.75, 0.8, bw, 0.6, 13, { color: c.arany, bold: true, sp: 2, valign: 'top' }),
+    T((A.mat.title || '').replace(/^T\d{2}( és T\d{2})? · /, '').replace(/^\d+\.\s*/, '').replace(/\s*\(OH-[^)]*\)/, '').toUpperCase(), 0.75, 0.8, bw, 0.6, 13, { color: c.arany, bold: true, sp: 2, valign: 'top' }),
     T(A.cim, 0.75, 1.7, bw, 2.8, bp, { font: CIM, bold: true, color: 'FFFFFF', valign: 'bottom' }), R(0.75, 4.75, 1.6, 0.06, c.arany),
     ...(ev ? [T(ev, 0.75, 4.95, bw, 0.6, 24, { color: c.arany, font: CIM })] : []),
     ...(bk ? [T(`Kép: ${rovid(bk.cim, 120)}`, 0.75, 6.65, bw, 0.4, 11, { color: 'B9C2D2' })] : [])],

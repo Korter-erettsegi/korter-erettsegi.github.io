@@ -4,6 +4,7 @@ import { useSubject, SubjectTabs, subjOf, isExamMat, isEmeltMat, isDemikMat } fr
 import { useExamAccess, useEmeltAccess, useDemikAccess } from '../features.js';
 import { supabase, hasBackend, fileUrl } from '../supabase.js';
 import { useAsync } from '../useAsync.js';
+import { cimSorszam, javitottCim } from '../cimJavitas.js';
 import {
   SUBJECTS, LEVELS, FOLDERS, normalize, folderIcon, folderOf, sortFolders, withFolderFallback,
 } from '../data.js';
@@ -27,9 +28,10 @@ export function MaterialCard({ m, to }) {
       <div className="badges">
         <span className={`badge subj-${m.subject}`}>{SUBJECTS[m.subject]}</span>
         {m.level && m.level !== 'kozos' && <span className="badge">{LEVELS[m.level]}</span>}
+        {isDemikMat(m) && <span className="badge">Egyetemi anyag, DEMIK</span>}
         {m.status === 'draft' && <span className="badge badge-warn">Piszkozat</span>}
       </div>
-      <h3>{m.title}</h3>
+      <h3>{javitottCim(m.title)}</h3>
       {m.topic && <div className="muted small">{m.topic}</div>}
       {m.summary && <p className="clamp">{m.summary}</p>}
       <div className="muted small">Frissítve: {new Date(m.updated_at).toLocaleDateString('hu-HU')}</div>
@@ -86,7 +88,7 @@ export default function Materials() {
     const nq = normalize(q);
     const nat = (a, b) => (a || '').localeCompare(b || '', 'hu', { numeric: true });
     return [...base]
-      .sort((a, b) => nat(a.subject, b.subject) || nat(a.topic, b.topic) || nat(a.title, b.title))
+      .sort((a, b) => nat(a.subject, b.subject) || nat(a.topic, b.topic) || cimSorszam(a.title) - cimSorszam(b.title) || nat(a.title, b.title))
       .filter(
         (m) =>
           (!folder || folderOf(m) === folder) &&

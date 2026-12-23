@@ -1,5 +1,6 @@
 // Óradiasor – az anyag összegyűjtése egy leckéhez: kész jegyzet, feldolgozott fejezet, tankönyvi képek kérdéssel,
 // atlasztérképek, kézzel válogatott források (megoldókulccsal), lexikon-illusztrációk. Nincs MI-hívás, semmit nem ír.
+import { cimSorszam } from '../cimJavitas.js';
 import { supabase } from '../supabase.js';
 import { publicUrl } from '../upload.js';
 import { readyCornell } from '../readyCornell.js';
@@ -20,7 +21,7 @@ export async function leckeLista(subject) {
   const { data: dig } = await supabase.from('material_digests').select('material_id,data').in('material_id', ids);
   const by = new Map((dig || []).map((d) => [d.material_id, d.data]));
   return (mats || []).map((m) => ({ ...m, leckek: (by.get(m.id)?.chapters || []).flatMap((c, i) => (c.subs || []).map((s, k) => ({ key: 1000 + i * 50 + k, fejezet: c.title, meta: { ...s, from: s.from ?? c.from, to: s.to ?? c.to } }))) }))
-    .filter((m) => m.leckek.length).sort((a, b) => a.title.localeCompare(b.title, 'hu', { numeric: true }));
+    .filter((m) => m.leckek.length).sort((a, b) => cimSorszam(a.title) - cimSorszam(b.title) || a.title.localeCompare(b.title, 'hu', { numeric: true }));
 }
 
 export async function leckeAnyag({ mat, lecke, level = 'emelt' }) {

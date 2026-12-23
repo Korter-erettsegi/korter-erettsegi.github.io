@@ -65,6 +65,30 @@ function EmeltList() {
           </div>
         </section>
       ))}
+      <section className="emelt-unit">
+        <h2>VII. Szabad témakör</h2>
+        <div className="emelt-grid">
+          <div className="emelt-cell">
+            <div className="emelt-card">
+              <span className="emelt-num">31.</span>
+              <span className="emelt-t">Szabad témakör, az iskola által kijelölt téma</span>
+              <span className="small muted">A szabad témakört az iskola jelöli ki a hivatalos tematika alapján, a kidolgozást a tanárod adja meg.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="emelt-unit">
+        <h2>Topográfia</h2>
+        <div className="emelt-grid">
+          <div className="emelt-cell">
+            <Link to="/erettsegi-feladatok/topografia" className="emelt-card">
+              <span className="emelt-num">🗺️</span>
+              <span className="emelt-t">Topográfiai ismeretek gyakorlása</span>
+              <span className="small muted">A szóbeli felelethez tartozó helynevek és térképi tájékozódás önálló egységben gyakorolható.</span>
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -28,6 +28,7 @@ import { pageRange } from '../figures.js';
 import { UNIVERSAL, HUNGARIAN, tpos, TICKS, yearLabel } from '../studyEras.js';
 import { subtopicsOfLesson } from '../altemak.js';
 import { subtopicById, topicByKey } from '../graphics.js';
+import { cimSorszam } from '../cimJavitas.js';
 import { TopicBanner } from '../ui/kit.jsx';
 import { TimeBands, LessonGrid, GeoBoard } from './TimelineViews.jsx';
 
@@ -44,7 +45,7 @@ async function loadAll() {
   // csak a fájllal (PDF, Word, kép) rendelkező, vagy már fejezetekre bontott (pl. általános iskolai) tananyagok
   // a DEMIK-tananyag nem történelem: a Tanulok → Mesterséges intelligencia fülön van, az idővonalon nem
   const list = (mats || []).filter((m) => !isDemikMat(m) && ((m.material_files || []).length > 0 || dmap[m.id]) && m.folder !== 'Archív' && !isExamMat(m) && m.folder !== 'Illusztrált tanulólapok')
-    .sort((a, b) => (parseInt(a.title, 10) || 99) - (parseInt(b.title, 10) || 99) || a.title.localeCompare(b.title, 'hu'));
+    .sort((a, b) => cimSorszam(a.title) - cimSorszam(b.title) || a.title.localeCompare(b.title, 'hu'));
   return list.map((m, i) => ({ ...m, color: MAT_COLORS[i % MAT_COLORS.length], digest: dmap[m.id] || null }));
 }
 
