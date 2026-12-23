@@ -1,16 +1,15 @@
-/* Tagolt tananyagszöveg és kategóriás érettségi kiemelések, telefonra is */
+/* Tagolt tananyagszöveg és érettségi kiemelések, telefonra is */
 .tt-wrap { max-width: 44rem; margin: 0 auto; line-height: 1.65; }
-.tt-intro { border: 1px solid var(--border, #ddd); border-left: 5px solid #1e3a8a; border-radius: 14px; padding: 14px 16px; margin: 14px 0; background: var(--card, #fff); }
+.tt-intro { border: 1px solid var(--border, #ddd); border-radius: 14px; padding: 14px 16px; margin: 14px 0; background: var(--card, #fff); }
 .tt-intro h2 { margin: 0 0 6px; font-size: 1.05rem; }
 .tt-intro p { margin: 0; }
 .tt-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 12px 0 4px; font-size: .92rem; }
 .tt-level { margin-left: auto; display: inline-flex; border: 1px solid var(--border, #ccc); border-radius: 999px; overflow: hidden; }
 .tt-level button { border: 0; background: transparent; color: inherit; padding: 8px 14px; min-height: 40px; cursor: pointer; font: inherit; }
-.tt-level button.on { background: #1e3a8a; color: #fff; font-weight: 700; }
+.tt-level button.on { background: #222; color: #fff; font-weight: 700; }
 .tt-sec { margin: 22px 0; }
 .tt-title { font-size: 1.3rem; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--border, #e5e0d5); }
 .tt-para { margin: 0 0 12px; font-size: 1.05rem; }
-.tt-key { font-weight: 800; }
 .tt-list { margin: 0 0 12px; padding-left: 1.3rem; }
 .tt-list li { margin: 6px 0; }
 .tt-sorok { list-style: none; padding-left: 12px; border-left: 3px solid var(--border, #ddd); }
@@ -30,17 +29,16 @@ h4.tt-title { font-size: 1.05rem; border-bottom: 0; padding-bottom: 0; }
 .tt-card ul { margin: 0; padding-left: 1.1rem; }
 .tt-card li { margin: 7px 0; }
 
-/* kategóriás kiemelés, világos módban mélyebb, sötét módban pasztellesebb tónus */
-strong.req { font-weight: 700; font-style: normal; background: none; }
-strong.req-fogalom { color: var(--req-fogalom); }
-strong.req-evszam { color: var(--req-evszam); font-style: italic; font-weight: 800; }
-strong.req-topografia { color: var(--req-topografia); }
-strong.req-szemely { color: var(--req-szemely); }
-:root { --req-fogalom: #1e3a8a; --req-evszam: #111; --req-topografia: #2f6425; --req-szemely: #7f1d32; }
-[data-theme='dark'] { --req-fogalom: #a9c1f2; --req-evszam: #fff; --req-topografia: #a9d39c; --req-szemely: #eda6b2; }
-/* a tananyag lapja, a jegyzet és a tanulókártya sötét módban is világos papír, ott a mélyebb tónus kell */
-[data-theme='dark'] :is(.eradesk-sheet, .cn2-row, .cn2-sum, .cn2-card) { --req-fogalom: #1e3a8a; --req-evszam: #111; --req-topografia: #2f6425; --req-szemely: #7f1d32; }
-[data-theme='dark'] .cn2-reqlegend { --req-fogalom: #a9c1f2; --req-evszam: #fff; --req-topografia: #a9d39c; --req-szemely: #eda6b2; }
+/* színek nélkül: csak a követelményelem fekete vastag, az évszám fekete vastag dőlt; sötét háttéren világos */
+strong.req { font-weight: 700; font-style: normal; background: none; color: var(--req); }
+strong.req-evszam { font-style: italic; font-weight: 800; }
+:is(.tt-para, .tt-list, .tt-idezet, .tt-tabla td) :is(b, strong:not(.req)) { font-weight: inherit; } /* a tankönyv saját kiemelése nem keveredik a követelményekkel */
+:root { --req: #000; }
+[data-theme='dark'] { --req: #fff; }
+/* a tananyag lapja, a jegyzet és a tanulókártya sötét módban is világos papír */
+[data-theme='dark'] :is(.eradesk-sheet, .cn2-row, .cn2-sum, .cn2-card) { --req: #000; }
+[data-theme='dark'] .cn2-reqlegend { --req: #fff; }
+.tt-emelt { border-top: 2px solid var(--border, #ddd); padding-top: 14px; }
 .cn2-reqlegend .tt-legend { margin: 0; flex: 1; }
 @media print {
   strong.req { color: #000 !important; }

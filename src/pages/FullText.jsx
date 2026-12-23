@@ -27,11 +27,11 @@ export function TkPages({ tk }) {
   );
 }
 
-export default function FullText({ secs, from, images, body, loading, error, pdfUrl, pageImgs, tk, subject, era, fajta }) {
+export default function FullText({ secs, from, images, body, loading, error, pdfUrl, pageImgs, tk, subject, era, fajta, emelt }) {
   const [zoomAt, setZoomAt] = useState(null);
   const [view, setView] = useState('tagolt'); // tagolt | pontok | pdf
   const kesz = useMemo(() => keszSzakaszok(secs, view), [secs, view]);
-  const lap = { subject, from: era?.from, to: era?.to, fajta };
+  const lap = { subject, from: era?.from, to: era?.to, fajta, emelt };
   const [tkOnly, setTkOnly] = useState(false);
   if (tk?.length && (tkOnly || (!secs?.length && !body)) && !loading) return (
     <div className="fulltext">

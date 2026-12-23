@@ -4,7 +4,7 @@ import { bekezdesHtml, mondatok, soron, szakaszok, technikaiLeiras } from './tag
 import './pages/tananyag-tagolas.css';
 
 // Tagolt tananyagszöveg középiskolásoknak.
-// Váz: bevezető az érettségi jelentőségéről, alcímek, félkövér kulcsmondat, rövid bekezdések,
+// Váz: bevezető az érettségi jelentőségéről, alcímek, rövid bekezdések,
 // a végén kulcsfogalmak, évszámok, topográfia és személyek listája.
 // Kiemelés csak érettségi követelményre jár, középszinten csak középszintű elemre.
 // fajta: 'erettsegi' | 'alt' (általános iskola: nincs szintválasztó, csak középszintű elem) | 'egyetem' (nincs érettségi kiemelés)
@@ -12,7 +12,7 @@ import './pages/tananyag-tagolas.css';
 export function ReqLegend({ level, setLevel }) {
   return (
     <div className="tt-legend" role="group" aria-label="Kiemelések jelmagyarázata">
-      {REQ_CATS.map(([cat, label, cls]) => <strong key={cat} className={`req ${cls}`}>{label}</strong>)}
+      <strong className="req">Érettségi követelmény</strong><strong className="req req-evszam">Évszám</strong>
       {setLevel && (
         <span className="tt-level" role="group" aria-label="Vizsgaszint">
           <button type="button" className={level === 'kozep' ? 'on' : ''} aria-pressed={level === 'kozep'} onClick={() => setLevel('kozep')}>Középszint</button>
@@ -48,14 +48,17 @@ function Blokk({ b, html }) {
 const TETEL = 14; // ennyi elem látszik kategóriánként, a többi lenyitható
 
 // body: nyers szöveg, vagy kesz: { secs, text } már tagolt szakaszok (PDF-ből kinyert lecke)
-export default function TananyagSzoveg({ body, kesz, summary, subject, from, to, fajta = 'erettsegi' }) {
+export default function TananyagSzoveg({ body, kesz, summary, subject, from, to, fajta = 'erettsegi', emelt }) {
   const [valasztott, setLevel] = useExamLevel();
   const level = fajta === 'alt' ? 'kozep' : valasztott;
   const lista = useReqItems(subject, from, to, level);
   const items = useMemo(() => (fajta === 'egyetem' ? [] : lista), [fajta, lista]);
   const matchers = useMemo(() => buildCategoryMatchers(items), [items]);
   const secs = useMemo(() => kesz?.secs || szakaszok(body), [body, kesz]);
-  const found = useMemo(() => collectReqs(`${summary || ''}\n${kesz?.text || body || ''}`.replace(/\*/g, ''), items, matchers), [summary, body, kesz, items, matchers]);
+  // kézzel írt emelt szintű kiegészítés (lecke-extra.json), csak emelt szinten látszik
+  const emeltek = level === 'emelt' && emelt?.length ? emelt : null;
+  const emeltSzoveg = emeltek ? emeltek.map((e) => e.szoveg).join('\n') : '';
+  const found = useMemo(() => collectReqs(`${summary || ''}\n${kesz?.text || body || ''}\n${emeltSzoveg}`.replace(/\*/g, ''), items, matchers), [summary, body, kesz, emeltSzoveg, items, matchers]);
   const html = (s) => highlightHtml(s, matchers);
   const hasLists = REQ_CATS.some(([cat]) => found[cat]?.length);
   const jelentoseg = summary && fajta === 'erettsegi' && !technikaiLeiras(summary);
@@ -82,6 +85,12 @@ export default function TananyagSzoveg({ body, kesz, summary, subject, from, to,
       ) : summary && <p className="lead">{summary}</p>}
       {fajta !== 'egyetem' && <ReqLegend level={level} setLevel={fajta === 'alt' ? null : setLevel} />}
       {torzs}
+      {emeltek?.map((e) => (
+        <section key={e.cim} className="tt-sec tt-emelt">
+          <h2 className="tt-title">{e.cim}</h2>
+          {szakaszok(e.szoveg).flatMap((s) => s.blokkok).map((b, j) => <Blokk key={j} b={b} html={html} />)}
+        </section>
+      ))}
       {hasLists && (
         <section className="tt-end">
           <h2>Amit tudnod kell</h2>

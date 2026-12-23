@@ -9,6 +9,11 @@ export function readyIndex() {
   return index;
 }
 
+// középszinten az „Emelt szint:” kezdetű jegyzetpontok nem látszanak; az így kiürülő sor is kimarad
+const emeltPont = (n) => /^Emelt szint/i.test(n);
+export const szintuPontok = (r, level) => (level === 'emelt' ? r.notes : r.notes.filter((n) => !emeltPont(n)));
+export const csakEmelt = (r) => r.html == null && r.notes?.length > 0 && r.notes.every(emeltPont);
+
 export async function readyCornell(mid, idx) {
   try {
     if (!(await readyIndex()).has(`${mid}:${idx}`)) return null;

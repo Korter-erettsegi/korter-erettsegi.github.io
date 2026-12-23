@@ -9,6 +9,7 @@ import { Timeline, periodsOf, mindmapOf } from './NoteVisuals.jsx';
 import { artFor } from '../cornellArt.js';
 import MindMap from './MindMap.jsx';
 import { useReqMatcher, highlightHtml, useExamLevel } from '../reqHighlight.js';
+import { csakEmelt, szintuPontok } from '../readyCornell.js';
 import { ReqLegend } from '../TananyagSzoveg.jsx';
 
 const strip = (s) => String(s || '').replace(/\*\*|__|`/g, '').replace(/\s+/g, ' ').trim();
@@ -149,7 +150,7 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject }) {
   const lastCell = useRef(null);
   const [zoom, setZoomOpen] = useState(false);
   const edit = ui === 'szerk';
-  // olvasáskor az érettségi követelmények kategóriánként eltérő színnel, a választott szinten
+  // olvasáskor az érettségi követelmények kiemelve, a választott szinten
   const shown = (html) => (edit ? html : highlightHtml(html, reqRe));
   useEffect(() => { setShow({}); setCmp({}); }, [ui]);
 
@@ -158,13 +159,16 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject }) {
   const rate = (i, r) => { const [box, due] = nextDue(r, sr[i]?.box); const n = { ...sr, [i]: { r, box, due } }; setSr(n); try { localStorage.setItem(srKey, JSON.stringify(n)); } catch { /* nincs */ } };
 
   // füzetbe: rövid változat – soronként legfeljebb 4 pont, a meghatározások első tagmondata
-  const notesOf = (r) => (mode === 'rovid' ? r.notes.slice(0, 4).map((n) => n.split(/[;.](\s|$)/)[0]) : r.notes);
+  // középszinten az emelt szintű pontok nem látszanak; szerkesztéskor minden megmarad
+  const pontok = (r) => (edit ? r.notes : szintuPontok(r, examLevel));
+  const rejtett = (r) => !edit && examLevel !== 'emelt' && csakEmelt(r);
+  const notesOf = (r) => (mode === 'rovid' ? pontok(r).slice(0, 4).map((n) => n.split(/[;.](\s|$)/)[0]) : pontok(r));
   const htmlOf = (r) => (r.html != null ? r.html : `<ul>${notesOf(r).map((n) => `<li>${md(n)}</li>`).join('')}</ul>`);
   const plainNotes = (r) => (r.html != null ? textOf(r.html).trim() : notesOf(r).join(' ').replace(/\*\*/g, ''));
 
   const plain = () => {
     const L = [`CORNELL-JEGYZET – ${title}`, ''];
-    for (const r of data.rows) {
+    for (const r of data.rows.filter((x) => !rejtett(x))) {
       L.push(`▌ ${r.cue}${r.q ? `  (${r.q.replace(/\n/g, ' · ')})` : ''}`);
       if (r.html != null) L.push(`   ${textOf(r.html).trim()}`); else for (const n of notesOf(r)) L.push(`   • ${n.replace(/\*\*/g, '')}`);
       L.push('');
@@ -217,6 +221,7 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject }) {
   const makeQuestions = () => {
     const out = [];
     data.rows.forEach((r, i) => {
+      if (rejtett(r)) return;
       const d = document.createElement('div'); d.innerHTML = htmlOf(r);
       d.querySelectorAll('li, p').forEach((li) => {
         const hot = li.querySelector('mark, b, strong');
@@ -231,7 +236,7 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject }) {
   const now = Date.now();
   const due = data.rows.map((_, i) => i).filter((i) => sr[i] && sr[i].due <= now);
   const weak = data.rows.map((_, i) => i).filter((i) => ['gyakorolni', 'bizonytalan'].includes(sr[i]?.r));
-  const visible = data.rows.map((r, i) => [r, i]).filter(([, i]) => (only === 'ismetles' ? due.includes(i) : only === 'hianyos' ? weak.includes(i) : true));
+  const visible = data.rows.map((r, i) => [r, i]).filter(([r, i]) => !rejtett(r) && (only === 'ismetles' ? due.includes(i) : only === 'hianyos' ? weak.includes(i) : true));
 
   return (
     <div className="cornell-wrap cn2">
@@ -339,7 +344,7 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject }) {
       </div>
       <MindMap map={mindmapOf(ch, meta)} storeKey={storeKey} />
       </div>
-      {cards && <Cards rows={data.rows} htmlOf={(r) => shown(htmlOf(r))} sr={sr} rate={rate} onClose={() => setCards(false)} />}
+      {cards && <Cards rows={data.rows.filter((r) => !rejtett(r))} htmlOf={(r) => shown(htmlOf(r))} sr={sr} rate={rate} onClose={() => setCards(false)} />}
     </div>
   );
 }

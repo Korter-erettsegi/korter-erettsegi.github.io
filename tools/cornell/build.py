@@ -33,5 +33,7 @@ for key, c in notes.items():
     mid, idx = key.split(':')
     os.makedirs(f'{OUT}/{mid}', exist_ok=True)
     json.dump(c, open(f'{OUT}/{mid}/{idx}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-json.dump(sorted(notes), open(f'{OUT}/index.json', 'w', encoding='utf-8'))
+# a más forrásból készült, már meglévő jegyzetek (pl. DEMIK) is a jegyzékben maradnak
+keys = set(notes) | {f"{os.path.basename(os.path.dirname(p))}:{os.path.basename(p)[:-5]}" for p in glob.glob(f'{OUT}/*/*.json')}
+json.dump(sorted(keys), open(f'{OUT}/index.json', 'w', encoding='utf-8'))
 for key, c in notes.items(): print(key[-4:], len(c['rows']), 'sor,', sum(len(r['notes']) for r in c['rows']), 'pont')

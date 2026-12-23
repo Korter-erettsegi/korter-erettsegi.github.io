@@ -1,5 +1,5 @@
-// Érettségi követelmények kiemelése a tananyagban és a jegyzetben, kategóriánként eltérő színnel.
-// Fogalom sötétkék, topográfia zöld, személy bordó vastagon, évszám fekete vastag dőlttel, háttér nélkül.
+// Érettségi követelmények kiemelése a tananyagban és a jegyzetben, színek nélkül.
+// Fogalom, topográfia, személy fekete vastag, évszám fekete vastag dőlt.
 // Évszámból mindegyik kiemelődik (src/evszam.js), a többiből csak a követelménylista elemei.
 // Középszinten csak középszintű elemek emelhetők ki, emelt szinten minden szerepelhet.
 import { useEffect, useMemo, useState } from 'react';
@@ -88,8 +88,8 @@ export function buildCategoryMatchers(items) {
 // mondatvég: a „Kr. e.”, a „II. Rákóczi” és a „1848. március” pontja nem az
 const MONDATVEG = /(?<!(?:^|[\s(])(?:Kr|e|u|pl|kb|sz|ill|dr|\p{Lu}|[IVXLCDM]+|\d+))[.!?…]["”)]*(?=\s+["„(]?[\p{Lu}\d]|\s*$)/u;
 
-// egy szövegrész kiemelendő találatai; all: { mondat, szinek } a bekezdés eddigi állása, a függvény frissíti.
-// Szabály: mondatonként legfeljebb két színes kiemelés, bekezdésenként legfeljebb két szín. Az évszám mindig látszik, ebbe nem számít bele.
+// egy szövegrész kiemelendő találatai; all: { mondat } a bekezdés eddigi állása, a függvény frissíti.
+// Szabály: mondatonként legfeljebb két kiemelés. Az évszám mindig látszik, ebbe nem számít bele.
 export function talalatok(t, list, all) {
   const out = [];
   const kov = list.map(() => undefined); // keresőnként a következő találat, csak akkor keres újra, ha már elhagytuk
@@ -105,9 +105,8 @@ export function talalatok(t, list, all) {
     const { m, hit } = best;
     if (MONDATVEG.test(t.slice(pos, hit.index))) all.mondat = 0;
     if (m.mind) out.push({ i: hit.index, t: hit[0], cat: m.cat, cls: m.cls });
-    else if (all.mondat < 2 && (all.szinek.has(m.cat) || all.szinek.size < 2)) {
+    else if (all.mondat < 2) {
       out.push({ i: hit.index, t: hit[0], cat: m.cat, cls: m.cls });
-      all.szinek.add(m.cat);
       all.mondat += 1;
     }
     pos = hit.index + Math.max(1, hit[0].length);
@@ -133,7 +132,7 @@ export function highlightHtml(html, list) {
       if (c.nodeType === 1) { if (!['STRONG', 'IMG', 'SCRIPT', 'STYLE', 'A', 'CODE'].includes(c.tagName) && !c.classList?.contains('req')) walk(c); continue; }
       if (c.nodeType !== 3 || !c.nodeValue.trim()) continue;
       const para = paraOf(c);
-      if (!allas.has(para)) allas.set(para, { mondat: 0, szinek: new Set() });
+      if (!allas.has(para)) allas.set(para, { mondat: 0 });
       const t = c.nodeValue;
       const hits = talalatok(t, list, allas.get(para));
       if (!hits.length) continue;

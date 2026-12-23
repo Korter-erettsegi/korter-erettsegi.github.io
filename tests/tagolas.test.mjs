@@ -51,14 +51,13 @@ test('a listába sem kerül be hasonló szóból hamis elem', () => {
   assert.ok(!collectReqs('A bánya mélyén dolgoztak.', lista('emelt')).fogalom.some((r) => /^bán/.test(r.t)));
 });
 
-test('mondatonként legfeljebb két kiemelés, bekezdésenként legfeljebb két szín', () => {
+test('mondatonként legfeljebb két kiemelés, az évszám ezen felül', () => {
   const m = buildCategoryMatchers(lista('kozep'));
-  const all = { mondat: 0, szinek: new Set() };
+  const all = { mondat: 0 };
   const t = 'A honfoglalás 895 után a Kárpát-medencében zajlott, Árpád vezette a honfoglalást. A honfoglalás 895 óta ismert.';
   const h = talalatok(t, m, all);
   const szines = h.filter((x) => x.cat !== 'évszám');
   assert.equal(szines.filter((x) => x.i < t.indexOf('. A')).length, 2);
-  assert.ok(new Set(szines.map((x) => x.cat)).size <= 2);
   assert.equal(h.length - szines.length, 2);
 });
 
@@ -77,7 +76,7 @@ test('mennyiség nem évszám', () => {
 
 test('minden évszám kiemelődik, a színes kiemelések korlátja mellett is', () => {
   const m = buildCategoryMatchers(lista('kozep'));
-  const h = talalatok('Az 1222, 1351, 1514 és 1526 évek a honfoglalás, a jobbágy és az Aranybulla korához képest.', m, { mondat: 0, szinek: new Set() });
+  const h = talalatok('Az 1222, 1351, 1514 és 1526 évek a honfoglalás, a jobbágy és az Aranybulla korához képest.', m, { mondat: 0 });
   assert.equal(h.filter((x) => x.cat === 'évszám').length, 4);
   assert.ok(h.filter((x) => x.cat !== 'évszám').length <= 2);
 });

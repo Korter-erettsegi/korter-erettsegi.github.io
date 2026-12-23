@@ -108,9 +108,9 @@ function Fejezet({ lap, mats, subj }) {
       {adat?.hiba && <p className="error">A fejezet nem töltődött be: {adat.hiba}</p>}
       {(!adat || adat.tolt) && <p className="muted" role="status"><span className="spinner" /> A fejezet szövegének betöltése…</p>}
       {full && (szoveg
-        ? <TananyagSzoveg kesz={kesz} body={full.body} summary={osszefoglalo} subject={subj} from={s?.from} to={s?.to} />
+        ? <TananyagSzoveg kesz={kesz} body={full.body} summary={osszefoglalo} subject={subj} from={s?.from} to={s?.to} emelt={s?.emelt} />
         : <><p className="notice">Ennek a fejezetnek a teljes szövege most nem tölthető be, itt az összefoglalója olvasható.</p>
-          <TananyagSzoveg body={osszefoglalo || ''} subject={subj} from={s?.from} to={s?.to} /></>)}
+          <TananyagSzoveg body={osszefoglalo || ''} subject={subj} from={s?.from} to={s?.to} emelt={s?.emelt} /></>)}
       {full && <>
         <AtlasMaps maps={s?.maps} />
         <TankonyviAbrak key={lesson.key} imgs={s?.imgs} cim={cim} />

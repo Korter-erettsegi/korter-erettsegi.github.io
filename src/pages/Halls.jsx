@@ -448,7 +448,7 @@ export function HallsCheck() {
         <li>Még tanárilag ellenőrizetlen hozzárendelés (reviewed: false): {R.unreviewed}</li>
         <li>Kézi javítás (overlay.json): {R.overlayCount}</li>
       </ul>
-      <p className="small muted">Az adatbázis „lexikon” táblája a 3198 érettségi rekordot tartalmazza azonos azonosítókkal; az 5–8. évfolyamos (a…) rekordok csak a lexika-alt.json-ban vannak.</p>
+      <p className="small muted">Az adatbázis „lexikon” táblája a 3233 érettségi rekordot tartalmazza azonos azonosítókkal; az 5–8. évfolyamos (a…) rekordok csak a lexika-alt.json-ban vannak.</p>
       <section className="hl-sec">
         <h2>Osztály haladása</h2>
         <select className="input" value={cls} onChange={(e) => setCls(e.target.value)}><option value="">Válassz osztályt…</option>{classes.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
