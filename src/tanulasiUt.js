@@ -4,7 +4,8 @@
 export const SUBJECTS = ['tortenelem', 'foldrajz'];
 export const mistakesKey = (owner) => `kortar-hibak:${owner || 'local'}`;
 // a „kortar-szint” kulcs a Leckék oldalé (általános iskolai / érettségi szint), ezért itt más név kell
-export const levelKey = (subject) => `kortar-szintfelmeres:${subject}`;
+// a szintfelmérés eredménye tantárgyanként és szintenként külön tárolódik, közép és emelt külön
+export const levelKey = (subject, szint) => (szint ? `kortar-szintfelmeres:${subject}:${szint}` : `kortar-szintfelmeres:${subject}`);
 
 export function markMistake(list, id, ok, now) {
   const next = { ...list };

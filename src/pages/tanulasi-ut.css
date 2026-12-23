@@ -32,3 +32,7 @@
   .tu-actions .btn { flex: 1 1 100%; }
   .tu-nav .btn { flex: 1; min-width: 0; }
 }
+
+/* szintfelmérő szintválasztója, közép és emelt külön */
+.tu-level { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.tu-level .btn { min-height: 48px; }

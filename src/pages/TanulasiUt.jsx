@@ -9,6 +9,7 @@ import { useLexMemory } from '../useLexMemory.js';
 import { reviewQueue, summarize } from '../lexMemory.js';
 import { useAuth } from '../App.jsx';
 import { SUBJECTS, legacyLevelFor, levelKey, markMistake, mistakeItems, mistakesKey } from '../tanulasiUt.js';
+import { SZINTFELMERO } from '../szintfelmeroKerdesek.js';
 import './tanulasi-ut.css';
 
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? d; } catch { return d; } };
@@ -65,6 +66,23 @@ function useMistakes() {
   return [list, mark];
 }
 
+
+// szintfelmérő kérdéssor a kész kérdéssorból, tantárgy és szint szerint, közép és emelt külön
+function makeFelmeres(subject, szint) {
+  const bank = SZINTFELMERO[subject]?.[szint] || [];
+  return shuffle(bank).map((qq, idx) => {
+    const options = shuffle(qq.valaszok.map((text, i) => ({ id: `${subject}-${szint}-${idx}-${i}`, text, helyes: i === qq.helyes })));
+    return {
+      item: { id: `szintfelmero-${subject}-${szint}-${idx}`, t: qq.tk, x: qq.valaszok[qq.helyes], c: qq.tipus, tk: qq.tk },
+      options,
+      correctId: options.find((o) => o.helyes).id,
+      prompt: qq.kerdes,
+      helyesSzoveg: qq.valaszok[qq.helyes],
+      magyarazat: qq.magyarazat,
+    };
+  });
+}
+
 // közös kvízfelület Előző és Következő gombbal, billentyűzettel is irányítható
 function Quiz({ questions, onAnswer, onDone, timed }) {
   const [i, setI] = useState(0);
@@ -113,7 +131,7 @@ function Quiz({ questions, onAnswer, onDone, timed }) {
         {mm && <b className={left < 60 ? 'tu-time-low' : ''}>⏱ {mm}</b>}
       </div>
       <div className="tu-bar"><i style={{ width: `${((i + 1) / questions.length) * 100}%` }} /></div>
-      <h3>Mit jelent: {q.item.t}?</h3>
+      <h3>{q.prompt || `Mit jelent: ${q.item.t}?`}</h3>
       <div className="tu-options" role="radiogroup" aria-label="Válaszlehetőségek">
         {q.options.map((o, idx) => {
           const state = chosen ? (o.id === q.correctId ? 'ok' : o.id === chosen ? 'bad' : '') : '';
@@ -128,7 +146,7 @@ function Quiz({ questions, onAnswer, onDone, timed }) {
       </div>
       {!timed && chosen && (
         <p className={chosen === q.correctId ? 'tu-good' : 'tu-bad'}>
-          {chosen === q.correctId ? 'Helyes válasz, ügyes vagy.' : `Nem ez a helyes. A jó válasz: ${q.item.x}`}
+          {chosen === q.correctId ? `Helyes válasz, ügyes vagy. ${q.magyarazat || ''}` : `Nem ez a helyes. A jó válasz: ${q.helyesSzoveg || q.item.x} ${q.magyarazat || ''}`}
         </p>
       )}
       <div className="tu-nav">
@@ -153,7 +171,7 @@ function Result({ results, title, onRestart }) {
       <p>Ez nagyjából {grade}-ös szintnek felel meg. {pct >= 80 ? 'Erős alap, jöhet a nehezebb gyakorlás.' : pct >= 40 ? 'Jó úton jársz, a hibák ismétlése sokat segít.' : 'Semmi baj, a heti terv lépésről lépésre felépíti.'}</p>
       {weak.length > 0 && <p>Erősítendő témakörök: {weak.join(', ')}.</p>}
       <ul className="tu-review">
-        {results.filter((r) => !r.ok).map((r) => <li key={r.q.item.id}><b>{r.q.item.t}</b>, {r.q.item.x}</li>)}
+        {results.filter((r) => !r.ok).map((r) => <li key={r.q.item.id}><b>{r.q.prompt || r.q.item.t}</b>{r.q.prompt ? ' ' : ', '}{r.q.item.x}</li>)}
       </ul>
       <button type="button" className="btn" onClick={onRestart}>Új kör</button>
     </div>
@@ -172,7 +190,8 @@ export default function TanulasiUt() {
   const [mode, setMode] = useState(null); // felmeres, napi, ismetles, szimulacio
   const [questions, setQuestions] = useState([]);
   const [results, setResults] = useState(null);
-  const [levels, setLevels] = useState(() => Object.fromEntries(SUBJECTS.map((s) => [s, read(levelKey(s), null)])));
+  const [examLevel, setExamLevel] = useState('kozep'); // kozep vagy emelt, a diák választja
+  const [levels, setLevels] = useState(() => Object.fromEntries(SUBJECTS.flatMap((s) => ['kozep', 'emelt'].map((sz) => [`${s}:${sz}`, read(levelKey(s, sz), null)])).concat(SUBJECTS.map((s) => [s, read(levelKey(s), null)]))));
   const [mistakes, markWrong] = useMistakes();
   const weekKey = `kortar-heti:${new Date().toISOString().slice(0, 4)}-${Math.ceil((((Date.now() - new Date(new Date().getFullYear(), 0, 1)) / 86400000) + 1) / 7)}`;
   const [weekDone, setWeekDone] = useState(() => read(weekKey, {}));
@@ -184,7 +203,7 @@ export default function TanulasiUt() {
   const topics = useMemo(() => [...new Set(items.map((i) => i.tk).filter(Boolean))], [items]);
   const wrong = useMemo(() => mistakeItems(items, mistakes), [items, mistakes]);
   // tantárgyanként külön eredmény; a korábbi közös eredmény a saját tantárgyánál marad meg
-  const level = levels[subject] || legacyLevelFor(read('kortar-szint', null), topics);
+  const level = levels[`${subject}:${examLevel}`] || levels[`${subject}:kozep`] || levels[subject] || legacyLevelFor(read('kortar-szint', null), topics);
   const weakTopics = level?.weak?.length ? level.weak : topics.slice(0, 3);
 
   // tantárgyváltáskor a megkezdett kvíz bezárul, mert a kérdései a másik tantárgyból valók
@@ -193,13 +212,13 @@ export default function TanulasiUt() {
   const start = (m) => {
     setResults(null);
     if (m === 'ismetles' && !wrong.length) { setMode(null); return; }
-    if (m === 'felmeres') setQuestions(makeSet(items, 12));
+    if (m === 'felmeres') setQuestions(makeFelmeres(subject, examLevel));
     if (m === 'napi') setQuestions(makeSet(items, 5, due));
     if (m === 'ismetles') setQuestions(wrong.slice(0, 15).map((i) => makeQuestion(i, items.filter((x) => x.t))).filter(Boolean));
     if (m === 'szimulacio') setQuestions(makeSet(items, 20));
     setMode(m);
   };
-  const onAnswer = (item, ok) => { answer(item.id, ok); markWrong(item.id, ok); touchStreak(); };
+  const onAnswer = (item, ok) => { if (!String(item.id).startsWith('szintfelmero-')) { answer(item.id, ok); markWrong(item.id, ok); } touchStreak(); };
   const onDone = (res) => {
     touchStreak();
     if (mode === 'szimulacio') res.forEach((r) => { answer(r.q.item.id, r.ok); if (r.answered) markWrong(r.q.item.id, r.ok); });
@@ -207,7 +226,8 @@ export default function TanulasiUt() {
       const ok = res.filter((r) => r.ok).length;
       const weak = [...new Set(res.filter((r) => !r.ok).map((r) => r.q.item.tk))];
       const lv = { date: todayKey(), pct: Math.round((ok / res.length) * 100), weak };
-      write(levelKey(subject), lv); setLevels((l) => ({ ...l, [subject]: lv }));
+      const lv2 = { ...lv, szint: examLevel };
+      write(levelKey(subject, examLevel), lv2); setLevels((l) => ({ ...l, [`${subject}:${examLevel}`]: lv2 }));
     }
     setResults(res);
   };
@@ -237,13 +257,18 @@ export default function TanulasiUt() {
         <div className="tu-card"><b>{stats.known} / {stats.total}</b><span>ismert fogalom és adat</span></div>
         <div className="tu-card"><b>{wrong.length}</b><span>javítandó hiba</span></div>
         <div className="tu-card"><b>{due.length}</b><span>ismétlésre váró elem</span></div>
-        <div className="tu-card"><b>{level ? `${level.pct} százalék` : 'még nincs'}</b><span>utolsó szintfelmérés{level ? `, ${level.date}` : ''}</span></div>
+        <div className="tu-card"><b>{level ? `${level.pct} százalék` : 'még nincs'}</b><span>utolsó szintfelmérés{level?.szint ? `, ${level.szint === 'emelt' ? 'emelt szint' : 'középszint'}` : ''}{level ? `, ${level.date}` : ''}</span></div>
       </div>
 
       {!mode && (
         <>
           <div className="tu-actions">
-            <button type="button" className="btn btn-primary" onClick={() => start('felmeres')}>🎯 Szintfelmérés, 12 kérdés</button>
+            <div className="tu-level" role="group" aria-label="Szintfelmérő szintje">
+              <span>Szintfelmérő szintje:</span>
+              <button type="button" className={`btn ${examLevel === 'kozep' ? 'btn-primary' : ''}`} aria-pressed={examLevel === 'kozep'} onClick={() => setExamLevel('kozep')}>Középszint</button>
+              <button type="button" className={`btn ${examLevel === 'emelt' ? 'btn-primary' : ''}`} aria-pressed={examLevel === 'emelt'} onClick={() => setExamLevel('emelt')}>Emelt szint</button>
+            </div>
+            <button type="button" className="btn btn-primary" onClick={() => start('felmeres')}>🎯 Szintfelmérés, {examLevel === 'emelt' ? 'emelt szint' : 'középszint'}, 24 kérdés</button>
             <button type="button" className="btn" onClick={() => start('napi')}>☀️ Napi kvíz, 5 kérdés</button>
             <button type="button" className="btn" disabled={!wrong.length} onClick={() => start('ismetles')}>🔁 Hibák ismétlése{wrong.length ? `, ${wrong.length} elem` : ', most nincs hibád'}</button>
             <button ref={simRef} type="button" className="btn" onClick={() => start('szimulacio')}>⏱ Érettségi szimuláció, 20 kérdés, 30 perc</button>
@@ -278,7 +303,7 @@ export default function TanulasiUt() {
       )}
       {mode && results && (
         <>
-          <Result results={results} title={mode === 'szimulacio' ? 'Próbaérettségi eredménye' : mode === 'felmeres' ? 'Szintfelmérés eredménye' : 'Eredmény'}
+          <Result results={results} title={mode === 'szimulacio' ? 'Próbaérettségi eredménye' : mode === 'felmeres' ? `Szintfelmérés eredménye, ${examLevel === 'emelt' ? 'emelt szint' : 'középszint'}` : 'Eredmény'}
             onRestart={() => start(mode)} />
           <p><button type="button" className="btn btn-primary" onClick={() => { setMode(null); setResults(null); }}>Vissza a heti tervhez</button></p>
         </>
