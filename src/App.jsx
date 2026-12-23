@@ -78,6 +78,7 @@ const TopicPage = lazy(() => import('./pages/Topics.jsx').then((m) => ({ default
 const SubtopicPage = lazy(() => import('./pages/Topics.jsx').then((m) => ({ default: m.SubtopicPage })));
 const MyProgress = lazy(() => import('./pages/MyProgress.jsx'));
 const TanulasiUt = lazy(() => import('./pages/TanulasiUt.jsx'));
+const ErettsegiStat = lazy(() => import('./pages/ErettsegiStat.jsx'));
 const Konyv = lazy(() => import('./pages/Konyv.jsx'));
 const LearnToLearn = lazy(() => import('./pages/LearnToLearn.jsx'));
 const KiDont = lazy(() => import('./pages/KiDont.jsx'));
@@ -211,6 +212,7 @@ function ProfileMenu({ onClose, sheet }) {
       <Link role="menuitem" to="/pontszamito" onClick={onClose}><MenuIcon name="szamologep" />Érettségi pontszámító</Link>
       <Link role="menuitem" to="/uzenofal" onClick={onClose}><MenuIcon name="uzenofal" />Üzenőfal</Link>
       {isTeacher && <Link role="menuitem" to="/tanar/osztalyok" onClick={onClose}><MenuIcon name="iskola" />Osztályok</Link>}
+      {isTeacher && <Link role="menuitem" to="/tanar/statisztika" onClick={onClose}><MenuIcon name="haladas" />Érettségi statisztika</Link>}
       {isTeacher && <Link role="menuitem" to="/tanar" onClick={onClose}><MenuIcon name="beallitasok" />Tanári beállítások</Link>}
       <Link role="menuitem" to="/visszajelzes" onClick={onClose}><MenuIcon name="uzenofal" />{isTeacher ? 'Visszajelzések' : 'Értékelés, javaslat'}</Link>
       <InstallButton className="ah-menu-install" />
@@ -247,7 +249,7 @@ function Header() {
   const oral = useOralMenu();
   const items = [...MAIN, ...(oral ? [['/szobeli', 'diasorok', <span key="o" className="ah-oral">Szóbeli témakörök<small>{oral.which}</small></span>, oral.go]] : []),
     ...(has('korszakok') ? [['/korszakok', 'tanulok', 'Korszakok']] : []),
-    ...(isTeacher && !preview ? [['/tanar/eredmenyek', 'haladas', 'Eredmények'], ['/tanar/haladas', 'haladas', 'Diákjaim haladása']] : [['/haladasom', 'haladas', 'Haladásom']])];
+    ...(isTeacher && !preview ? [['/tanar/eredmenyek', 'haladas', 'Eredmények'], ['/tanar/haladas', 'haladas', 'Diákjaim haladása'], ['/tanar/statisztika', 'szamologep', 'Érettségi statisztika']] : [['/haladasom', 'haladas', 'Haladásom']])];
   const onOral = /^\/szobeli(\/|$)/.test(loc.pathname);
   const activeOf = (to) => (to === '/' ? loc.pathname === '/' : (loc.pathname === to || loc.pathname.startsWith(`${to}/`) || (doorOf(loc.pathname) === to && !(oral && onOral))));
   const [navRef, bar] = useSlidingIndicator([loc.pathname, inside, fit]);
@@ -585,6 +587,7 @@ function AppRoutes() {
       <Route path="/diasorok" element={<Decks />} />
       <Route path="/tanar/osztalyok" element={<ClassAdmin />} />
       <Route path="/tanar/diakok" element={<Progress />} />
+      <Route path="/tanar/statisztika" element={<ErettsegiStat />} />
       <Route path="/tanar/eredmenyek" element={<Progress />} />
       <Route path="/tanar/haladas" element={<QuickProgress />} />
       <Route path="/szobeli-emelt" element={<EmeltSzobeli />} />

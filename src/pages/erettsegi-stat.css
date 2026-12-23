@@ -1,0 +1,35 @@
+/* Érettségi statisztika: egyszínű diagramok, a tavasz sötét, az ősz világosabb */
+.es { --es-t: #222; --es-o: #8d8779; --es-r: 34, 34, 34; }
+[data-theme='dark'] .es { --es-t: #f0f0f0; --es-o: #9a9a9a; --es-r: 240, 240, 240; }
+.es .panel { margin: 16px 0; }
+.es-fulek { flex-wrap: wrap; margin: 12px 0; }
+.es-szurok { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.es-valaszto > span { display: block; font-size: .85rem; margin-bottom: 4px; }
+.es-savok { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 10px; }
+.es-savok li { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 12px; align-items: center; }
+.es-palyak { display: grid; gap: 2px; border-left: 1px solid var(--border, #ccc); }
+.es-palya { display: flex; align-items: center; gap: 8px; min-height: 18px; }
+.es-palya b { font-weight: 500; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.es-palya:hover .es-sav, .es-palya:focus-visible .es-sav { opacity: .75; }
+.es-sav { display: inline-block; height: 14px; min-width: 2px; border-radius: 0 4px 4px 0; }
+.es-sav.s-tavasz { background: var(--es-t); }
+.es-sav.s-osz { background: var(--es-o); }
+.es-jel { display: flex; gap: 18px; margin: 6px 0; }
+.es-jel span { display: inline-flex; align-items: center; gap: 6px; }
+.es-jel .es-sav { width: 18px; border-radius: 3px; }
+.es-racs, .es-tabla { overflow-x: auto; }
+.es table { border-collapse: separate; border-spacing: 2px; font-size: .88rem; }
+.es-racs th[scope=row] { text-align: left; font-weight: 400; min-width: 13rem; position: sticky; left: 0; background: var(--card, #fff); }
+.es-racs td { min-width: 26px; height: 26px; text-align: center; background: rgba(var(--es-r), .05); border-radius: 3px; }
+.es-racs td.c1 { background: rgba(var(--es-r), .3); }
+.es-racs td.c2 { background: rgba(var(--es-r), .68); color: var(--card, #fff); }
+.es-racs td.c3 { background: rgb(var(--es-r)); color: var(--card, #fff); }
+.es-racs td.es-ossz { background: none; font-weight: 700; }
+.es-racs abbr { text-decoration: none; font-weight: 500; }
+.es-tabla table { width: 100%; border-spacing: 0; }
+.es-tabla :is(th, td) { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border, #ddd); vertical-align: middle; }
+.es-tabla th[scope=row] { font-weight: 500; }
+.es-tabla td:nth-child(2) { min-width: 12rem; }
+.es-lista li { margin: 4px 0; }
+.es details summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+@media (max-width: 640px) { .es-savok li { grid-template-columns: 1fr; gap: 3px; } }
