@@ -71,7 +71,7 @@ function TankonyviAbrak({ imgs, cim }) {
   );
 }
 
-function Fejezet({ lap, mats, subj, kotet, mellett, setMellett }) {
+function Fejezet({ lap, mats, subj, kotet, nyitva, setNyitva }) {
   const { lesson, helyek } = lap;
   const [valasztott] = useExamLevel();
   const szint = kotet === 'emelt' ? 'emelt' : valasztott;
@@ -108,14 +108,13 @@ function Fejezet({ lap, mats, subj, kotet, mellett, setMellett }) {
   const cim = fejezetCim(lesson.label);
   const osszefoglalo = s?.summary || adat?.chapter?.summary;
   const szoveg = kesz || full?.body;
-  const jegyzetLap = <KonyvJegyzet jegyzet={jegyzet} lesson={lesson} cim={cim} meta={s ? { ...adat.chapter, title: s.label, summary: s.summary, from: s.from, to: s.to, scope: s.scope } : adat?.chapter} subject={subj} szint={kotet === 'emelt' ? 'emelt' : undefined} />;
+  const jegyzetLap = <KonyvJegyzet jegyzet={jegyzet} lesson={lesson} cim={cim} meta={s ? { ...adat.chapter, title: s.label, summary: s.summary, from: s.from, to: s.to, scope: s.scope } : adat?.chapter} subject={subj} szint={kotet === 'emelt' ? 'emelt' : undefined} nyitva={nyitva} setNyitva={setNyitva} />;
   return (
-    <div className="konyv-nyitott">
     <section className="konyv-szoveg">
       {(helyek.length ? helySorok(helyek) : ['További leckék']).map((h) => <p key={h} className="konyv-kicker">{h}</p>)}
       <h1>{cim}</h1>
       <p className="muted">{lesson.mat}, {lesson.label.slice(0, lesson.label.length - cim.length).trim()} lecke</p>
-      <p className="konyv-valto konyv-noprint"><button type="button" className="btn btn-primary" aria-pressed={mellett} onClick={() => setMellett(!mellett)}>{mellett ? 'Vissza a fejezethez, jegyzet bezárása' : 'Cornell-jegyzet megnyitása a fejezet mellett'}</button></p>
+      <p className="konyv-valto konyv-noprint"><button type="button" className="btn btn-primary" disabled={!full} onClick={() => setNyitva(true)}>Cornell-jegyzet megnyitása</button></p>
       {adat?.hiba && <p className="error">A fejezet nem töltődött be: {adat.hiba}</p>}
       {(!adat || adat.tolt) && <p className="muted" role="status"><span className="spinner" /> A fejezet szövegének betöltése…</p>}
       {full && (szoveg
@@ -123,15 +122,13 @@ function Fejezet({ lap, mats, subj, kotet, mellett, setMellett }) {
         : <><p className="notice">Ennek a fejezetnek a teljes szövege most nem tölthető be, itt az összefoglalója olvasható.</p>
           <TananyagSzoveg body={osszefoglalo || ''} subject={subj} from={s?.from} to={s?.to} emelt={s?.emelt} szint={kotet === 'emelt' ? 'emelt' : undefined} /></>)}
       {full && <>
-        {!mellett && jegyzetLap}
+        {jegyzetLap}
         <AtlasMaps maps={s?.maps} />
         <TankonyviAbrak key={lesson.key} imgs={s?.imgs} cim={cim} />
         {s && <KonyvFeladatok lesson={lesson} meta={{ title: s.label, from: s.from, to: s.to, scope: s.scope }} subject={subj} szint={szint} szoveg={anyag} temak={temak} />}
         <p className="small konyv-noprint"><Link to={lesson.to}>A lecke megnyitása jegyzettel és gyakorlással →</Link></p>
       </>}
     </section>
-    {mellett && <aside className="konyv-oldal">{full && jegyzetLap}</aside>}
-    </div>
   );
 }
 
@@ -143,7 +140,7 @@ export default function Konyv() {
   const subj = kotet === 'emelt' ? 'tortenelem' : valasztottTargy;
   const [data, setData] = useState(null);
   const [err, setErr] = useState('');
-  const [mellett, setMellett] = useState(false); // a jegyzet nyitva marad lapozás közben is
+  const [jegyzetNyitva, setJegyzetNyitva] = useState(false); // a Cornell-jegyzet teljes képernyőn
   const touch = useRef(null);
   const lapRef = useRef(null);
   const burokRef = useRef(null);
@@ -210,7 +207,7 @@ export default function Konyv() {
   const Cim = ({ lap, children }) => (lap == null ? children : <button type="button" className="konyv-toc-cim" onClick={() => go(lap, true)}>{children}</button>);
 
   return (
-    <div className={`kt-page konyv${mellett && cur.kind === 'chapter' ? ' konyv-ketlap' : ''}`} ref={burokRef}
+    <div className="kt-page konyv" ref={burokRef}
       onClick={(e) => {
         // a lap jobb felére kattintva előre, a bal felére vissza; szövegkijelölés és gomb, hivatkozás közben nem
         if (e.defaultPrevented || !e.currentTarget.contains(e.target) || e.target.closest(SAJAT) || !window.getSelection()?.isCollapsed) return;
@@ -253,7 +250,7 @@ export default function Konyv() {
             {tovabbi.length > 0 && <div className="konyv-toc-tema"><h2>További leckék</h2><ul>{tovabbi.map(Sor)}</ul></div>}
           </section>
         )}
-        {cur.kind === 'chapter' && <Fejezet key={cur.lesson.key} lap={cur} mats={data.mats} subj={subj} kotet={kotet} mellett={mellett} setMellett={setMellett} />}
+        {cur.kind === 'chapter' && <Fejezet key={cur.lesson.key} lap={cur} mats={data.mats} subj={subj} kotet={kotet} nyitva={jegyzetNyitva} setNyitva={setJegyzetNyitva} />}
         <p className="konyv-oldalszam">{page + 1} / {lapok.length}</p>
       </article>
       <div className="konyv-gombok konyv-noprint">

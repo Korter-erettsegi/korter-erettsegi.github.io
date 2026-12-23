@@ -91,7 +91,17 @@ export function ZoomHost() {
 
 // Szöveges tartalom (Cornell-jegyzet, vázlat, teljes képernyős panel) nagyítója: a megadott elem
 // másolatát mutatja, húzással mozgatható, csippentéssel, Ctrl+görgővel vagy gombokkal nagyítható.
-export function ContentZoom({ node, onClose, wrapClass = '' }) {
+// gorgoNagyit: a görgő önmagában is nagyít (Cornell-jegyzet), a mozgatás húzással megy; onPrint: nyomtatás gomb.
+export function ContentZoom({ node, onClose, wrapClass = '', gorgoNagyit = false, onPrint }) {
+  const gyoker = useRef(null);
+  const [hova] = useState(() => document.fullscreenElement || document.body); // megnyitáskor dől el: a saját teljes képernyője nem helyezheti át
+  const teljes = () => { if (document.fullscreenElement === gyoker.current) document.exitFullscreen(); else gyoker.current?.requestFullscreen?.().catch(() => {}); };
+  // a tartalom egy darabja mindig a képernyőn marad, nem lehet végleg kihúzni
+  const tart = (o) => {
+    const r = box.current?.getBoundingClientRect(); const c = inner.current?.firstChild; if (!r || !c) return o;
+    const w = c.offsetWidth * o.s; const h = c.offsetHeight * o.s;
+    return { ...o, x: Math.min(r.width - 80, Math.max(80 - w, o.x)), y: Math.min(r.height - 80, Math.max(80 - h, o.y)) };
+  };
   const [v, setV] = useState({ s: 1, x: 0, y: 0 });
   const box = useRef(null);
   const inner = useRef(null);
@@ -102,7 +112,7 @@ export function ContentZoom({ node, onClose, wrapClass = '' }) {
   useEffect(() => {
     if (!node || !inner.current) return;
     const c = node.cloneNode(true);
-    c.querySelectorAll('.pz, .fs-btn, .fs-zoom-btn, .no-zoom, .cornell-tools, .cornell-wrap > p.no-print').forEach((x) => x.remove());
+    c.querySelectorAll('.pz, .fs-btn, .fs-zoom-btn, .no-zoom, .cornell-tools, .cornell-wrap > p.no-print, .cn2-rate, .cn2-legend, .cn2-filter').forEach((x) => x.remove());
     c.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id'));
     const src = node.querySelectorAll('canvas'); const dst = c.querySelectorAll('canvas');
     dst.forEach((cv, i) => { try { const img = document.createElement('img'); img.src = src[i].toDataURL('image/png'); img.className = cv.className; img.style.cssText = cv.style.cssText; img.style.width = `${src[i].clientWidth}px`; cv.replaceWith(img); } catch { /* idegen vászon */ } });
@@ -123,22 +133,24 @@ export function ContentZoom({ node, onClose, wrapClass = '' }) {
     const r = box.current.getBoundingClientRect();
     const s = Math.min(6, Math.max(0.25, o.s * f)); const q = s / o.s;
     const px = (cx ?? r.left + r.width / 2) - r.left; const py = (cy ?? r.top + r.height / 2) - r.top;
-    return { s, x: px - (px - o.x) * q, y: py - (py - o.y) * q };
+    return tart({ s, x: px - (px - o.x) * q, y: py - (py - o.y) * q });
   });
   useEffect(() => {
     const key = (e) => {
       if (e.key === 'Escape') { e.stopPropagation(); onClose(); }
       if (e.key === '+' || e.key === '=') zoomAt(1.25);
       if (e.key === '-') zoomAt(0.8);
-      if (e.key === 'ArrowDown' || e.key === 'PageDown') setV((o) => ({ ...o, y: o.y - (e.key === 'PageDown' ? 400 : 60) }));
-      if (e.key === 'ArrowUp' || e.key === 'PageUp') setV((o) => ({ ...o, y: o.y + (e.key === 'PageUp' ? 400 : 60) }));
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') setV((o) => tart({ ...o, y: o.y - (e.key === 'PageDown' ? 400 : 60) }));
+      if (e.key === 'ArrowUp' || e.key === 'PageUp') setV((o) => tart({ ...o, y: o.y + (e.key === 'PageUp' ? 400 : 60) }));
+      if (e.key === 'ArrowRight') setV((o) => tart({ ...o, x: o.x - 60 }));
+      if (e.key === 'ArrowLeft') setV((o) => tart({ ...o, x: o.x + 60 }));
     };
     window.addEventListener('keydown', key, true);
     const el = box.current;
     const wheel = (e) => {
       e.preventDefault();
-      if (e.ctrlKey || e.metaKey) zoomAt(e.deltaY < 0 ? 1.12 : 0.89, e.clientX, e.clientY);
-      else setV((o) => ({ ...o, x: o.x - e.deltaX, y: o.y - e.deltaY }));
+      if (e.ctrlKey || e.metaKey || (gorgoNagyit && !e.shiftKey)) { if (e.deltaY) zoomAt(e.deltaY < 0 ? 1.12 : 0.89, e.clientX, e.clientY); }
+      else setV((o) => tart({ ...o, x: o.x - (e.shiftKey ? 0 : e.deltaX), y: o.y - (e.deltaY || (e.shiftKey ? e.deltaX : 0)) }));
     };
     el.addEventListener('wheel', wheel, { passive: false });
     const ov = document.body.style.overflow; document.body.style.overflow = 'hidden';
@@ -155,25 +167,27 @@ export function ContentZoom({ node, onClose, wrapClass = '' }) {
       if (last.current) zoomAt(d / last.current, (a.x + b.x) / 2, (a.y + b.y) / 2);
       last.current = d;
     } else if (P.size === 1 && moved.current > 4) {
-      setV((o) => ({ ...o, x: o.x + e.clientX - prev.x, y: o.y + e.clientY - prev.y }));
+      setV((o) => tart({ ...o, x: o.x + e.clientX - prev.x, y: o.y + e.clientY - prev.y }));
     }
   };
   const up = (e) => { ptrs.current.delete(e.pointerId); last.current = null; };
   return createPortal(
-    <div className="pz pz-content" role="dialog" aria-label="Nagyító">
+    <div className="pz pz-content" role="dialog" aria-label="Nagyító" ref={gyoker}>
       <div className="pz-bar">
         <button className="btn btn-sm" onClick={() => zoomAt(0.8)} aria-label="Kicsinyítés">－</button>
         <span>{Math.round(v.s * 100)}%</span>
         <button className="btn btn-sm" onClick={() => zoomAt(1.25)} aria-label="Nagyítás">＋</button>
         <button className="btn btn-sm" onClick={fit}>↺ Teljes szélesség</button>
+        {document.fullscreenEnabled && <button className="btn btn-sm" onClick={teljes}>⛶ Teljes képernyő</button>}
+        {onPrint && <button className="btn btn-sm" onClick={onPrint}>🖨️ Nyomtatás</button>}
         <button className="btn btn-sm btn-primary" onClick={onClose}>✕ Bezárás</button>
       </div>
       <div className="pz-stage pz-cstage" ref={box} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
         onDoubleClick={(e) => zoomAt(v.s >= 1.6 ? 0.5 : 2, e.clientX, e.clientY)}>
         <div className={`pz-inner ${wrapClass}`} ref={inner} style={{ transform: `translate(${v.x}px, ${v.y}px) scale(${v.s})` }} />
       </div>
-      <p className="pz-help">Húzd a mozgatáshoz · két ujjal, Ctrl+görgővel vagy a ＋/－ gombbal nagyíts · görgő: fel-le · dupla kattintás: ráközelítés</p>
+      <p className="pz-help">{gorgoNagyit ? 'Húzd egérrel a mozgatáshoz · görgővel, két ujjal vagy a ＋/－ gombbal nagyíts · dupla kattintás: ráközelítés' : 'Húzd a mozgatáshoz · két ujjal, Ctrl+görgővel vagy a ＋/－ gombbal nagyíts · görgő: fel-le · dupla kattintás: ráközelítés'}</p>
     </div>,
-    document.fullscreenElement || document.body,
+    hova,
   );
 }

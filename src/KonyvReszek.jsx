@@ -18,11 +18,11 @@ export function useJegyzet(lesson) {
 }
 
 // Ugyanaz a jegyzet, mint a lecke Cornell-jegyzet fülén: a saját módosítás és az ismétlés állapota is közös.
-export function KonyvJegyzet({ jegyzet, lesson, cim, meta, subject, szint }) {
+export function KonyvJegyzet({ jegyzet, lesson, cim, meta, subject, szint, nyitva, setNyitva }) {
   const ch = useMemo(() => (jegyzet ? { title: cim, cornell: jegyzet, cornellV: 3 } : null), [jegyzet, cim]);
   if (jegyzet === undefined) return <p className="muted" role="status">A Cornell-jegyzet betöltése…</p>;
   if (!ch) return <p className="notice">Ehhez a fejezethez a Cornell-jegyzet most nem tölthető be.</p>;
-  return <section className="konyv-jegyzet" aria-label="Cornell-jegyzet"><h2 className="konyv-noprint">Cornell-jegyzet</h2><Cornell key={lesson.key} ch={ch} meta={meta} title={cim} storeKey={lesson.key} subject={subject} szint={szint} /></section>;
+  return <section className="konyv-jegyzet" aria-label="Cornell-jegyzet"><h2 className="konyv-noprint">Cornell-jegyzet</h2><Cornell key={lesson.key} ch={ch} meta={meta} title={cim} storeKey={lesson.key} subject={subject} szint={szint} nyitva={nyitva} setNyitva={setNyitva} /></section>;
 }
 
 const Megoldas = ({ children, onOpen }) => <details className="kf-meg" onToggle={(e) => e.currentTarget.open && onOpen?.()}><summary>Megoldás</summary>{children}</details>;

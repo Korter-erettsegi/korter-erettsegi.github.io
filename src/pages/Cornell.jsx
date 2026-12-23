@@ -2,6 +2,7 @@
 // Bal oszlop: kulcsszavak és kérdések (a felidézéshez), jobb oszlop: jegyzet, alul: összefoglalás.
 // A diák átírhatja (a gépén megmarad), kinyomtathatja, vagy füzetbe másolható szövegként viheti.
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ContentZoom } from '../PageZoom.jsx';
 import { toast } from '../hero.jsx';
 import { sentences } from '../pdfText.js';
@@ -122,7 +123,13 @@ const shrinkImage = (file) => new Promise((ok, bad) => {
 const keyWords = (t) => [...new Set(String(t).toLowerCase().split(/[^a-záéíóöőúüű0-9]+/).filter((w) => w.length >= 5 || /^\d{3,4}$/.test(w)).map((w) => w.slice(0, 6)))];
 const overlap = (ans, note) => { const K = keyWords(note); if (!K.length) return 0; const A = new Set(keyWords(ans)); return Math.round((K.filter((k) => A.has(k)).length / K.length) * 100); };
 
-export default function Cornell({ ch, meta, secs, title, storeKey, subject, szint }) {
+// A jegyzet alapból teljes képernyőn nyílik, bezárva az oldalba simul. nyitva + setNyitva: a szülő vezérli (könyv); teljes={false}: az oldalon marad.
+export default function Cornell({ ch, meta, secs, title, storeKey, subject, szint, teljes = true, nyitva, setNyitva }) {
+  const [sajat, setSajat] = useState(teljes);
+  const nagy = setNyitva ? nyitva : sajat;
+  const setNagy = setNyitva || setSajat;
+  const doboz = useRef(null);
+  const [hova, setHova] = useState(null);
   const art = useMemo(() => artFor({ title, ch, meta, subject }), [title, ch, meta, subject]);
   const base = useMemo(() => buildCornell(ch, meta, secs), [ch, meta, secs]);
   // az előre elkészített (v3) jegyzethez új tároló tartozik: a régi, gépen tárolt változat nem takarja el
@@ -239,15 +246,30 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject, szin
   const weak = data.rows.map((_, i) => i).filter((i) => ['gyakorolni', 'bizonytalan'].includes(sr[i]?.r));
   const visible = data.rows.map((r, i) => [r, i]).filter(([r, i]) => !rejtett(r) && (only === 'ismetles' ? due.includes(i) : only === 'hianyos' ? weak.includes(i) : true));
 
-  return (
-    <div className="cornell-wrap cn2">
+  useEffect(() => {
+    if (!nagy) return undefined;
+    setHova(document.fullscreenElement || document.body);
+    const regi = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    const elozo = document.activeElement;
+    const t = setTimeout(() => doboz.current?.focus({ preventScroll: true }), 0);
+    const esc = (e) => { if (e.key === 'Escape' && !document.querySelector('.pz, .cn2-cards-back')) setNagy(false); };
+    const elott = () => document.body.classList.add('printing-cornell'); const utan = () => document.body.classList.remove('printing-cornell');
+    window.addEventListener('keydown', esc); window.addEventListener('beforeprint', elott); window.addEventListener('afterprint', utan);
+    return () => { clearTimeout(t); document.body.style.overflow = regi; window.removeEventListener('keydown', esc); window.removeEventListener('beforeprint', elott); window.removeEventListener('afterprint', utan); elozo?.focus?.({ preventScroll: true }); };
+  }, [nagy]);
+
+  const lap = (
+    <div className={`cornell-wrap cn2${nagy ? ' cn2-teljes' : ''}`} ref={doboz} {...(nagy ? { role: 'dialog', 'aria-modal': true, 'aria-label': `Cornell-jegyzet: ${title}`, tabIndex: -1 } : {})}>
       <div className="cn2-top no-print">
         <div className="cn2-modes" role="tablist" aria-label="Üzemmód">
           {[['jegyzet', '📓 Jegyzet'], ['tanul', '📖 Tanulok'], ['ellenoriz', '🙈 Ellenőrzöm magam'], ['szerk', '✏️ Szerkesztés']].map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={ui === k} className={ui === k ? 'on' : ''} onClick={() => setUi(k)}>{l}</button>)}
         </div>
+        <button type="button" className="btn btn-primary cn2-nagy" onClick={() => setNagy(!nagy)}>{nagy ? '✕ Bezárás' : 'Teljes képernyő'}</button>
         <span className="cn2-saved" title="Automatikus mentés erre a gépre">☁️ {savedAt ? `Mentve ${savedAt.toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit' })}` : mine ? 'Mentve' : 'Automatikus mentés'}</span>
       </div>
       <div className="cornell-tools no-print">
+        <button className="btn btn-sm btn-primary" onClick={() => setZoomOpen(true)} title="Nagyító: mozgasd és nagyítsd ki a jegyzet bármely részét">🔍 Nagyítás, mozgatás</button>
+        <button className="btn btn-sm" onClick={print} title="Nyomtatás vagy mentés PDF-be (a nyomtatási ablakban: Mentés PDF-ként)">🖨️ Nyomtatás / PDF</button>
         <div className="seg" role="group" aria-label="Változat">
           <button className={mode === 'teljes' ? 'on' : ''} onClick={() => setMode('teljes')}>Teljes</button>
           <button className={mode === 'rovid' ? 'on' : ''} onClick={() => setMode('rovid')}>✍️ Füzetbe (rövid)</button>
@@ -257,17 +279,15 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject, szin
         <button className="btn btn-sm" onClick={() => setCards(true)}>🃏 Tanulókártyák</button>
         <button className={`btn btn-sm${only === 'ismetles' ? ' btn-primary' : ''}`} onClick={() => { setOnly(only === 'ismetles' ? null : 'ismetles'); setUi('tanul'); }} title="Időzített ismétlés: a nehezebben felidézhető kérdések">🔁 Ismétlés ({due.length})</button>
         <button className={`btn btn-sm${only === 'hianyos' ? ' btn-primary' : ''}`} onClick={() => setOnly(only === 'hianyos' ? null : 'hianyos')} title="A 🟡 és 🔴 jelölésű sorok">🚩 Hiányos ({weak.length})</button>
-        <button className="btn btn-sm" onClick={print} title="Nyomtatás vagy mentés PDF-be (a nyomtatási ablakban: Mentés PDF-ként)">🖨️ Nyomtatás / PDF</button>
         <button className="btn btn-sm" onClick={copy}>📋 Másolás</button>
         <span className="cn-zoom" role="group" aria-label="Betűméret">
           <button className="btn btn-sm" onClick={() => setZoom(fz - 0.1)} aria-label="Kisebb betű" disabled={fz <= 0.8}>A−</button>
           <span className="small">{Math.round(fz * 100)}%</span>
           <button className="btn btn-sm" onClick={() => setZoom(fz + 0.1)} aria-label="Nagyobb betű" disabled={fz >= 2.2}>A＋</button>
         </span>
-        <button className="btn btn-sm" onClick={() => setZoomOpen(true)} title="Nagyító: mozgasd és nagyítsd ki a jegyzet bármely részét">🔍 Nagyító</button>
         {mine && <button className="btn btn-sm" onClick={reset}>↺ Eredeti</button>}
       </div>
-      {zoom && <ContentZoom node={sheet.current} onClose={() => setZoomOpen(false)} />}
+      {zoom && <ContentZoom node={sheet.current} gorgoNagyit onClose={() => setZoomOpen(false)} onPrint={() => { setZoomOpen(false); print(); }} />}
       {qs && (
         <div className="cn2-qs no-print">
           <div className="row space center-v"><b>🦉 Kérdések a jegyzetedből ({qs.length})</b><button className="btn btn-sm" onClick={() => setQs(null)}>✕</button></div>
@@ -276,7 +296,7 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject, szin
           )}
         </div>
       )}
-      <div className="cornell-print" ref={sheet}>
+      <div className="cornell-print" ref={sheet} onDoubleClick={(e) => { if (ui === 'jegyzet' && !e.target.closest('button, a, .mm, svg, canvas')) { window.getSelection()?.removeAllRanges(); setZoomOpen(true); } }}>
       <Timeline periods={periodsOf(ch, meta)} />
       <div className="cornell cn2-sheet" style={fz !== 1 ? { fontSize: `${fz}em` } : undefined}>
         <div className="cornell-head"><b>{title}</b><span>Név: ………………… · Dátum: ………………</span></div>
@@ -348,6 +368,7 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject, szin
       {cards && <Cards rows={data.rows.filter((r) => !rejtett(r))} htmlOf={(r) => shown(htmlOf(r))} sr={sr} rate={rate} onClose={() => setCards(false)} />}
     </div>
   );
+  return nagy && hova ? createPortal(lap, hova) : lap;
 }
 
 // tanulókártyák: elöl a kulcsszó és a kérdés, hátul a jegyzet; a nehezebbek előre kerülnek

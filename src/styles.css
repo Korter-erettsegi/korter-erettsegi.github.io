@@ -2110,7 +2110,13 @@ html:has(.room-backdrop) { background: var(--bg); }
 @media print {
   body.printing-cornell * { visibility: hidden; }
   body.printing-cornell .cornell-print, body.printing-cornell .cornell-print * { visibility: visible; }
-  body.printing-cornell .cornell-print { position: absolute; left: 0; top: 0; width: 100%; font-size: 11pt; }
+  /* csak a jegyzet és az őt tartalmazó dobozok maradnak, így nem nyomtatódik üres lap */
+  body.printing-cornell :not(.cornell-print, .cornell-print *, :has(.cornell-print), head, head *) { display: none !important; }
+  body.printing-cornell :has(.cornell-print) { position: static !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; max-width: none !important; min-height: 0 !important; height: auto !important; overflow: visible !important; transform: none !important; }
+  body.printing-cornell { padding: 0 !important; margin: 0 !important; height: auto !important; min-height: 0 !important; }
+  html body.printing-cornell nav.mobile-nav { display: none !important; }
+  body.printing-cornell .cornell-print { break-after: avoid; position: static; width: 100%; font-size: 11pt; }
+  .cn2-bar, .cn2-bar * { background: none !important; color: #000 !important; }
   body.printing-cornell .cornell { border-width: 1px; }
   .cornell-row { break-inside: avoid; }
 }
@@ -2468,7 +2474,7 @@ html:has(.room-backdrop) { background: var(--bg); }
 .tk-lesson { margin: 10px 0 22px; } .tk-lesson h3 { font-size: 1.05rem; margin: 6px 0 10px; }
 /* szöveges tartalom nagyítója */
 .pz-cstage { display: block; position: relative; background: #e9e1cf; }
-.pz-inner { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; color: #2b2116; }
+.pz-inner { position: absolute; left: 0; top: 0; transform-origin: 0 0; color: #2b2116; }
 .pz-inner > * { background: #fffdf6; padding: 12px; border-radius: 8px; box-shadow: 0 2px 12px rgb(0 0 0 / .25); }
 .fs-zoom-btn { position: absolute; top: 8px; right: 128px; z-index: 6; box-shadow: var(--shadow); }
 .fs-on .fs-zoom-btn { position: fixed; top: 10px; right: 132px; }
@@ -3154,3 +3160,11 @@ body.fabs-hide :is(.back-btn, .room-dock:not(:has(.room-dock-panel))) { transfor
 .start-konyv-go { flex: none; background: #805019; color: #fff; padding: 11px 22px; border-radius: 10px; font-weight: 700; font-size: 1.1rem; }
 @media (max-width: 640px) { .start-konyv { flex-wrap: wrap; gap: 10px 14px; padding: 14px; } .start-konyv-t b { font-size: 1.35rem; } .start-konyv-go { width: 100%; text-align: center; } }
 @media (prefers-reduced-motion: reduce) { .start-konyv { transition: none; } .start-konyv:hover { transform: none; } }
+
+/* Cornell-jegyzet teljes képernyőn: az ablak teljes szélessége a jegyzeté */
+.cn2-teljes { position: fixed; inset: 0; z-index: 3500; overflow: auto; overscroll-behavior: contain; background: #fffdf6; color: #2b2116; padding: 14px clamp(12px, 2.5vw, 40px) 40px; outline: none; }
+.cn2-teljes .cn2-top { position: sticky; top: -14px; z-index: 5; background: #fffdf6; padding: 10px 0; }
+.cn2-teljes .cn2-nagy { margin-left: auto; order: 9; }
+.cn2-teljes .cn2-sheet { max-width: none; width: 100%; }
+@media (min-width: 900px) { .cn2-teljes .cn2-row, .cn2-teljes .cn2-bar { grid-template-columns: minmax(220px, 26%) 1fr !important; } .cn2-teljes .cn2-cell { font-size: 1.08em; } }
+@media print { .cn2-teljes { position: static; overflow: visible; padding: 0; background: none; } }

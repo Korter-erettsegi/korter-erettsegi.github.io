@@ -32,19 +32,10 @@
   .konyv-borito h1 { font-size: 2.3rem; }
   .konyv-gombok .btn { flex: 1 1 40%; }
 }
-/* a fejezet mellé nyitott Cornell-jegyzet: gépen két hasáb, telefonon a jegyzet van felül */
 .konyv-jegyzet { margin: 30px 0; }
 .konyv-jegyzet > h2, .kfs > h2 { font-size: 1.3rem; margin: 0 0 10px; }
 .konyv-jegyzet .cn2-top { padding: 0; }
-@media (min-width: 1100px) {
-  .konyv-ketlap > .konyv-lap { max-width: min(96vw, 100rem); }
-  .konyv-ketlap .konyv-nyitott { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
-  .konyv-ketlap .konyv-oldal { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; }
-}
-/* telefonon a jegyzet a fejezet szövegének helyére kerül, a gombbal lehet váltani */
-@media screen and (max-width: 1099px) { .konyv-ketlap .konyv-szoveg > :not(h1, .konyv-kicker, .konyv-valto) { display: none; } }
-@media (max-width: 480px) { .konyv-jegyzet .cn2-modes { display: grid; grid-template-columns: 1fr 1fr; } }
-.konyv-oldal .konyv-jegyzet { margin-top: 0; }
+@media (max-width: 480px) { .cn2-modes { display: grid !important; grid-template-columns: 1fr 1fr; } }
 /* gyakorló feladatok */
 .kfs { margin: 30px 0 10px; }
 .kf { margin: 18px 0 26px; }
@@ -68,8 +59,6 @@
   .konyv-lap { --fg: #111; --muted: #444; --card: #fff; --border: #bbb; --soft: #f4f4f4; color: #111; background: none; box-shadow: none; border: 0; max-width: none; padding: 0; }
   .konyv-oldalszam { display: none; }
   .konyv .no-print { display: none !important; }
-  .konyv-ketlap .konyv-nyitott { display: block !important; }
-  .konyv-oldal { position: static !important; max-height: none !important; overflow: visible !important; border: 0; }
   .cornell-row { break-inside: avoid; }
   .konyv .cn2-bar, .konyv .cn2-bar * { background: none; color: #000; }
   .konyv .tt-grid { display: block; }
