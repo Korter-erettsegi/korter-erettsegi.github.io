@@ -1,0 +1,6 @@
+.sugo { max-width: 820px; }
+.sugo section { margin: 28px 0; }
+.sugo-item { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 12px; padding: 12px 16px; margin: 10px 0; }
+.sugo-item summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.sugo-item p { margin: 8px 0 4px; }
+.sugo section[id] { scroll-margin-top: 90px; }

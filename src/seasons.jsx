@@ -45,8 +45,8 @@ export function currentSeason(d = new Date()) {
   const between = (m1, d1, m2, d2) => (m * 100 + day) >= (m1 * 100 + d1) && (m * 100 + day) <= (m2 * 100 + d2);
   if (m === 12 || (m === 1 && day <= 6)) {
     return (m === 12 && day >= 27) || m === 1
-      ? { key: 'ujev', Icon: Fenyo, text: 'Boldog új évet és eredményes felkészülést!' }
-      : { key: 'karacsony', Icon: Fenyo, text: 'Boldog karácsonyt és eredményes felkészülést!' };
+      ? { key: 'ujev', Icon: Toll, text: 'Eredményes felkészülést kívánunk!' }
+      : { key: 'karacsony', Icon: Toll, text: 'Eredményes felkészülést kívánunk!' };
   }
   if (between(3, 10, 3, 15)) return { key: 'marc15', Icon: Kokarda, text: 'Március 15. – emlékezzünk 1848 hőseire!' };
   if (between(10, 18, 10, 23)) return { key: 'okt23', Icon: Kokarda, text: 'Október 23. – emlékezzünk 1956 hőseire!' };

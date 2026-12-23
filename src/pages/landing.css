@@ -165,3 +165,14 @@
   .lf-intro, .lf-card, .lf-season, .lf-logo { animation: none; }
   .lf-hero img, .lf-btn, .lf-arrow { transition: none; }
 }
+
+.lf-mit { max-width: 980px; margin: 28px auto 8px; padding: 0 16px; }
+.lf-mit h2 { text-align: center; }
+.lf-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+.lf-nums > div { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 14px; padding: 14px; text-align: center; }
+.lf-nums b { display: block; font-size: 1.35rem; }
+.lf-mit-list { max-width: 640px; margin: 0 auto; line-height: 1.9; }
+.lf-preview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+.lf-preview-card { border-radius: 16px; padding: 18px; background: color-mix(in srgb, currentColor 7%, transparent); display: flex; flex-direction: column; gap: 6px; min-height: 120px; }
+.lf-preview-card em { margin-top: auto; font-style: normal; font-weight: 700; }
+@media (max-width: 640px) { .lf-nums, .lf-preview { grid-template-columns: 1fr; } }

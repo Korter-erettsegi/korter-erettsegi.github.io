@@ -150,6 +150,23 @@ export function ClassProgress({ compact = false, children }) {
         <div className="stat"><b>{sum.quizAvg != null ? `${sum.quizAvg}%` : '–'}</b><span>tesztek átlaga</span></div>
       </div>
 
+      {sum.n > 0 && (() => {
+        const r = rows.data || [];
+        const inactive = r.filter((x) => !x.week_seconds);
+        const weak = r.filter((x) => x.quiz_count && Number(x.quiz_pct) < 50);
+        const topStreak = r.reduce((m, x) => Math.max(m, x.streak || 0), 0);
+        return (
+          <div className="notice" role="note" aria-label="Osztályszintű visszajelzés">
+            <b>Osztályszintű visszajelzés.</b>{' '}
+            {sum.activeWeek} diák tanult e héten a {sum.n} közül.{' '}
+            {inactive.length ? `${inactive.length} diák nem volt aktív e héten, érdemes őket megszólítani.` : 'Mindenki aktív volt e héten.'}{' '}
+            {sum.quizAvg != null ? `A tesztek átlaga ${sum.quizAvg} százalék.` : 'Még nincs tesztadat.'}{' '}
+            {weak.length ? `${weak.length} diáknál 50 százalék alatt van a tesztátlag, náluk az ismétlés segíthet.` : ''}{' '}
+            {topStreak ? `A leghosszabb napi sorozat ${topStreak} nap.` : ''}
+          </div>
+        );
+      })()}
+
       <div className="table-wrap">
         <table className="table progress-table">
           <thead>

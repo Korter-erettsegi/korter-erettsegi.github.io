@@ -18,14 +18,18 @@ function StartPanel({ name }) {
         <div>{name && <p className="start-hi">Szia, {name}!</p>}<h1 className="start-q">Mit szeretnél ma csinálni?</h1></div>
         <Kereso compact />
       </div>
-      {last?.to && (
-        <div className="start-continue">
-          <MenuIcon name="tanulok" size={36} />
-          <span className="start-sep" />
-          <span className="start-where">Itt tartottál · <b>{last.title}</b></span>
-          <Link to={last.to} className="start-go">Folytatás →</Link>
-        </div>
-      )}
+      <div className="start-continue">
+        <MenuIcon name="tanulok" size={36} />
+        <span className="start-sep" />
+        <span className="start-where">{last?.to ? <>Itt tartottál · <b>{last.title}</b></> : <>Folytatom · <b>a Tanulási úton</b></>}</span>
+        <Link to={last?.to || '/tanulasi-ut'} className="start-go">Folytatás →</Link>
+      </div>
+      <div className="start-continue">
+        <span aria-hidden="true" style={{ fontSize: '1.6rem' }}>☀️</span>
+        <span className="start-sep" />
+        <span className="start-where">Napi feladat · <b>napi kvíz, 5 kérdés</b></span>
+        <Link to="/tanulasi-ut" className="start-go">Indítom →</Link>
+      </div>
     </section>
   );
 }

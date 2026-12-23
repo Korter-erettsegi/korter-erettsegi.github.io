@@ -108,6 +108,27 @@ export default function Landing() {
           </div>
         </form>
       </div>
+
+        <section className="lf-mit" aria-labelledby="lf-mit-title">
+          <h2 id="lf-mit-title">Mit kapsz a KorTérben?</h2>
+          <div className="lf-nums">
+            <div><b>2</b><span>tantárgy, történelem és földrajz</span></div>
+            <div><b>Közép és emelt</b><span>szint az érettségihez</span></div>
+            <div><b>Ingyenes</b><span>az iskola diákjainak</span></div>
+          </div>
+          <ul className="lf-mit-list">
+            <li>Leckék időrendben, Cornell-jegyzetekkel és fogalomtárral</li>
+            <li>Esszéműhely, forráselemzés és szóbeli tételek gyakorlással</li>
+            <li>Térképek, topográfia és atlaszoldalak</li>
+            <li>Tanulási út szintfelmérővel, heti tervvel és napi kvízzel</li>
+            <li>Játékok és hős, aki a tanulásodból erősödik</li>
+          </ul>
+          <div className="lf-preview" aria-label="Előnézet a felületről">
+            <div className="lf-preview-card"><b>Tanulási út</b><span>Szintfelmérő, heti terv, napi kvíz</span><em>Indulás →</em></div>
+            <div className="lf-preview-card"><b>Leckék időrendben</b><span>Egyetemes és magyar sáv</span><em>Megnézem →</em></div>
+            <div className="lf-preview-card"><b>Érettségi szimuláció</b><span>Időzítve, pontszámmal</span><em>Próba →</em></div>
+          </div>
+        </section>
       <SeasonGreeting />
     </div>
   );

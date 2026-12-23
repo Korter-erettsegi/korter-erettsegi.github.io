@@ -41,6 +41,7 @@ const Visszajelzes = lazy(() => import('./pages/Visszajelzes.jsx'));
 import Essays from './pages/Essays.jsx';
 const EssayDetail = lazy(() => import('./pages/EssayDetail.jsx'));
 const Teacher = lazy(() => import('./pages/Teacher.jsx'));
+const Sugo = lazy(() => import('./pages/Sugo.jsx'));
 const ClassAdmin = lazy(() => import('./pages/ClassAdmin.jsx'));
 const MaterialEditor = lazy(() => import('./pages/MaterialEditor.jsx'));
 const QuizList = lazy(() => import('./pages/Quizzes.jsx').then((m) => ({ default: m.QuizList })));
@@ -384,6 +385,9 @@ function Footer() {
         {(isTeacher || student) && <Link to="/visszajelzes">⭐ {isTeacher ? 'Visszajelzések' : 'Értékelés, javaslat'}</Link>}
         <span>KorTér · érettségi felkészítő történelemből és földrajzból</span>
         <span>A lexikon és az esszék magyarázatai MI segítségével készültek, tanári ellenőrzésük folyamatos.</span>
+        <Link to="/sugo">Súgó és kapcsolat</Link>
+        <Link to="/sugo#adatkezeles">Adatkezelési tájékoztató</Link>
+        <Link to="/sugo#aszf">Használati feltételek</Link>
         <a href="https://www.oktatas.hu/kozneveles/erettsegi/feladatsorok" target="_blank" rel="noreferrer">
           Hivatalos érettségi feladatsorok (Oktatási Hivatal)
         </a>
@@ -469,6 +473,7 @@ function AppRoutes() {
     return (
       <Routes>
         <Route path="/" element={<Landing />} />
+        <Route path="/sugo" element={<Sugo />} />
         <Route path="/tanar/*" element={ready ? <Teacher /> : null} />
         <Route path="*" element={ready ? <Navigate to={`/?vissza=${encodeURIComponent(loc.pathname + loc.search)}`} replace /> : null} />
       </Routes>
@@ -552,6 +557,7 @@ function AppRoutes() {
       <Route path="/temakor/:key/:sub" element={<SubtopicPage />} />
       <Route path="/haladasom" element={<MyProgress />} />
       <Route path="/tanulasi-ut" element={<TanulasiUt />} />
+      <Route path="/sugo" element={<Sugo />} />
       <Route path="/tanulj-tanulni" element={<LearnToLearn />} />
       <Route path="/pontszamito" element={<ScoreCalc />} />
       <Route path="/tanulas/:mid/:idx" element={<StudyChapter />} />
