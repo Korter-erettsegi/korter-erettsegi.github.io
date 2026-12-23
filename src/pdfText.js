@@ -258,6 +258,3 @@ export function sentences(t) {
     .replace(/\b([IVXLC]{1,6})\.(?=\s+[A-ZÁÉÍÓÖŐÚÜŰa-záéíóöőúüű])/g, '$1§');
   return prot.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÖŐÚÜŰ0-9„"(])/).map((s) => s.replace(/§/g, '.').trim()).filter(Boolean);
 }
-
-// évszámok és időszakok kiemelése (megjelenítéshez)
-export const hiYears = (html) => html.replace(/(\bKr\. ?[eu]\. ?\d{1,4}\b|\b\d{3,4}(?:\s?[–-]\s?\d{2,4})?\.?(?=[\s,;:)]|$)(?:\s?(?:január|február|március|április|május|június|július|augusztus|szeptember|október|november|december)\s?\d{0,2}\.?)?)/g, '<mark class="yr">$1</mark>');

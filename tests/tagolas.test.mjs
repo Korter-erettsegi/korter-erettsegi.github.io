@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { bekezdesHtml, mondatok, rovidBekezdesek, soron, szakaszok, technikaiLeiras } from '../src/tagolas.js';
+import { evszamok } from '../src/evszam.js';
+import { bekezdesHtml, pdfSzakaszok, mondatok, rovidBekezdesek, soron, szakaszok, technikaiLeiras } from '../src/tagolas.js';
 import { buildCategoryMatchers, collectReqs, talalatok } from '../src/reqHighlight.js';
 import { requirements } from '../src/kovetelmeny.js';
 
@@ -55,7 +56,36 @@ test('mondatonként legfeljebb két kiemelés, bekezdésenként legfeljebb két 
   const all = { mondat: 0, szinek: new Set() };
   const t = 'A honfoglalás 895 után a Kárpát-medencében zajlott, Árpád vezette a honfoglalást. A honfoglalás 895 óta ismert.';
   const h = talalatok(t, m, all);
-  assert.equal(h.filter((x) => x.i < t.indexOf('. A')).length, 2);
-  assert.ok(new Set(h.map((x) => x.cat)).size <= 2);
-  assert.equal(h.length, 4);
+  const szines = h.filter((x) => x.cat !== 'évszám');
+  assert.equal(szines.filter((x) => x.i < t.indexOf('. A')).length, 2);
+  assert.ok(new Set(szines.map((x) => x.cat)).size <= 2);
+  assert.equal(h.length - szines.length, 2);
+});
+
+test('minden évszámalakot felismer', () => {
+  const j = (t) => evszamok(t);
+  assert.deepEqual(j('Az 1848-ban kitört, 1848–49-es harc, majd 1867 és 1914–1918.'), ['1848', '1848–49', '1867', '1914–1918']);
+  assert.deepEqual(j('Kr. e. 753, Kr. e. 264–146, Kr. e. 27 – Kr. u. 14, Kr. u. 70-ben, i. e. 480'), ['Kr. e. 753', 'Kr. e. 264–146', 'Kr. e. 27 – Kr. u. 14', 'Kr. u. 70', 'i. e. 480']);
+  assert.deepEqual(j('A Kr. e. 5. században és Kr. e. 3000 körül'), ['Kr. e. 5. században', 'Kr. e. 3000']);
+  assert.deepEqual(j('1848. március 15-én, 1000/1001 telén, 896-ban, Géza (972–997)'), ['1848. március 15', '1000/1001', '896', '972–997']);
+});
+
+test('mennyiség nem évszám', () => {
+  for (const t of ['1014 m magas', 'mintegy 1600 gyermek', '350 000 fő', '1200–1600 km', '199 képviselő', '2000 mm csapadék', '1500 °C', '1200 fős sereg', '1 500 000 ember', 'Natura 2000 terület', '1050 forint']) assert.deepEqual(evszamok(t), [], t);
+  assert.deepEqual(evszamok('500-ban mérték', { szigoru: true }), []);
+});
+
+test('minden évszám kiemelődik, a színes kiemelések korlátja mellett is', () => {
+  const m = buildCategoryMatchers(lista('kozep'));
+  const h = talalatok('Az 1222, 1351, 1514 és 1526 évek a honfoglalás, a jobbágy és az Aranybulla korához képest.', m, { mondat: 0, szinek: new Set() });
+  assert.equal(h.filter((x) => x.cat === 'évszám').length, 4);
+  assert.ok(h.filter((x) => x.cat !== 'évszám').length <= 2);
+});
+
+test('a PDF-lecke szövege hiánytalan a tagolt és a pontokba szedett nézetben is', () => {
+  const secs = [{ h: 'Cím', level: 2, paras: [{ t: 'Első mondat. Második mondat. Harmadik mondat. Negyedik mondat.' }, { t: 'pont', bullet: true }] }];
+  for (const n of ['tagolt', 'pontok']) {
+    const s = pdfSzakaszok(secs, (x) => x, n)[0];
+    assert.equal(s.blokkok.flatMap((b) => b.html).join(' ').replace(/<[^>]+>/g, ''), 'Első mondat. Második mondat. Harmadik mondat. Negyedik mondat. pont');
+  }
 });

@@ -114,10 +114,29 @@ export function soron(s) {
 }
 
 // egy bekezdés: az első mondat a kulcsmondat. Egymondatos bekezdésben nincs mit kiemelni, különben minden vastag lenne.
-export function bekezdesHtml(mond) {
-  if (mond.length < 2) return soron(mond[0]);
-  return `<b class="tt-key">${soron(mond[0])}</b> ${soron(mond.slice(1).join(' '))}`;
+export function bekezdesHtml(mond, jelol = soron) {
+  if (mond.length < 2) return jelol(mond[0]);
+  return `<b class="tt-key">${jelol(mond[0])}</b> ${jelol(mond.slice(1).join(' '))}`;
 }
 
 // a leírás csak technikai adat (diaszám, fájl), nem tartalmi összefoglaló
 export const technikaiLeiras = (s) => /^(PowerPoint-diasor|Szóbeli érettségi tétel)/.test(String(s || '').trim());
+
+// a PDF-ből kinyert lecke (structure() szakaszai) ugyanabba a szerkezetbe; jelol(szoveg, bekezdes) írja vissza a tankönyv félkövér/dőlt szavait.
+// nezet: 'tagolt' (rövid bekezdések kulcsmondattal) | 'pontok' (mondatonként egy pont)
+export function pdfSzakaszok(secs, jelol, nezet = 'tagolt') {
+  return (secs || []).map((s) => {
+    const blokkok = [];
+    const pont = (html) => {
+      const b = blokkok[blokkok.length - 1];
+      if (b?.t === 'ul') b.html.push(html); else blokkok.push({ t: 'ul', html: [html] });
+    };
+    for (const p of s.paras || []) {
+      const j = (x) => jelol(x, p);
+      if (p.bullet) pont(j(p.t));
+      else if (nezet === 'pontok') mondatok(p.t).forEach((m) => pont(j(m)));
+      else rovidBekezdesek(p.t).forEach((m) => blokkok.push({ t: 'p', html: bekezdesHtml(m, j) }));
+    }
+    return { szint: s.level === 1 ? 2 : 3, cim: s.h || null, blokkok };
+  });
+}

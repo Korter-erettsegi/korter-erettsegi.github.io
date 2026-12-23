@@ -1,8 +1,10 @@
-// „📖 Teljes tananyag”: a fejezet szövege pontosan a PDF-ből, rendszerezve (címek, bekezdések, mondatonként pontokba szedve).
+// „📖 Teljes tananyag”: a fejezet szövege pontosan a PDF-ből, tagolva (címek, rövid bekezdések vagy mondatonként pontok),
+// az érettségi követelmények kiemelésével a választott szinten.
 import PageZoom from '../PageZoom.jsx';
-import { useState } from 'react';
-import { hiYears, sentences, markup } from '../pdfText.js';
-import { mdToHtml } from '../ai.js';
+import { useMemo, useState } from 'react';
+import { markup } from '../pdfText.js';
+import { pdfSzakaszok } from '../tagolas.js';
+import TananyagSzoveg from '../TananyagSzoveg.jsx';
 import PdfPages from '../PdfPages.jsx';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -28,9 +30,11 @@ export function TkPages({ tk }) {
   );
 }
 
-export default function FullText({ secs, from, images, body, loading, error, pdfUrl, pageImgs, tk }) {
+export default function FullText({ secs, from, images, body, loading, error, pdfUrl, pageImgs, tk, subject, era, fajta }) {
   const [zoomAt, setZoomAt] = useState(null);
-  const [view, setView] = useState('pontok'); // pontok | szoveg | pdf | tk
+  const [view, setView] = useState('tagolt'); // tagolt | pontok | pdf
+  const kesz = useMemo(() => (secs?.length ? { secs: pdfSzakaszok(secs, (x, p) => markup(esc(x), p), view), text: secs.flatMap((s) => [s.h || '', ...(s.paras || []).map((p) => p.t)]).join('\n') } : null), [secs, view]);
+  const lap = { subject, from: era?.from, to: era?.to, fajta };
   const [tkOnly, setTkOnly] = useState(false);
   if (tk?.length && (tkOnly || (!secs?.length && !body)) && !loading) return (
     <div className="fulltext">
@@ -50,36 +54,22 @@ export default function FullText({ secs, from, images, body, loading, error, pdf
     <div className="fulltext">
       <p className="small muted row space wrap gap"><span>A fejezet <b>teljes szövege</b>, ahogy a tananyagba fel lett töltve.</span>
         {tk?.length > 0 && <button className="btn btn-sm no-print" onClick={() => setTkOnly(true)}>📗 Tankönyvi oldalak ({[...new Set(tk.map((l) => `${l.b}.`))].join(', ')} évf.)</button>}</p>
-      <div dangerouslySetInnerHTML={{ __html: mdToHtml(body) }} />
+      <TananyagSzoveg body={body} {...lap} />
     </div>
   );
   if (!secs?.length) return <p className="muted">Ehhez a fejezethez nincs szöveges PDF (a tananyag Word-fájl, kép vagy beszkennelt oldal). Ilyenkor a Vázlat fül a Mentor feldolgozását mutatja.</p>;
   return (
     <div className="fulltext">
       <div className="row space wrap no-print">
-        <p className="small muted" style={{ margin: 0 }}>{view === 'pdf' ? <>A <b>tankönyv PDF-je</b> pontosan ezzel az alfejezettel.</> : <>{from?.length ? <>A témához tartozó <b>tananyag-PDF</b>: {from.join('; ')}. </> : null}A fejezet <b>teljes szövege a PDF-ből</b>, szó szerint – csak rendszerezve. Semmi nem marad ki belőle. A tankönyv kiemelései (<b>félkövér</b>, <i>dőlt</i>) és az évszámok megmaradnak.</>}</p>
+        <p className="small muted" style={{ margin: 0 }}>{view === 'pdf' ? <>A <b>tankönyv PDF-je</b> pontosan ezzel az alfejezettel.</> : <>{from?.length ? <>A témához tartozó <b>tananyag-PDF</b>: {from.join('; ')}. </> : null}A fejezet <b>teljes szövege a PDF-ből</b>, szó szerint – csak rendszerezve. Semmi nem marad ki belőle. A tankönyv kiemelései (<b>félkövér</b>, <i>dőlt</i>) megmaradnak.</>}</p>
         <div className="seg" role="group" aria-label="Nézet">
+          <button className={view === 'tagolt' ? 'on' : ''} onClick={() => setView('tagolt')}>¶ Tagolt szöveg</button>
           <button className={view === 'pontok' ? 'on' : ''} onClick={() => setView('pontok')}>• Pontokba szedve</button>
-          <button className={view === 'szoveg' ? 'on' : ''} onClick={() => setView('szoveg')}>¶ Folyó szöveg</button>
           {(pdfUrl || pageImgs?.length) && <button className={view === 'pdf' ? 'on' : ''} onClick={() => setView('pdf')}>📄 {pageImgs?.length ? 'Tankönyvi oldalak' : tk?.length ? 'Tananyag PDF' : 'Tankönyvi PDF'}</button>}
           {tk?.length > 0 && <button onClick={() => setTkOnly(true)}>📗 Tankönyv ({[...new Set(tk.map((l) => `${l.b}.`))].join(', ')} évf.)</button>}
         </div>
       </div>
-      {view === 'pdf' && pageImgs?.length ? <div className="pdfp-pages"><p className="small muted no-print" style={{ margin: 0 }}>🔍 Koppints egy oldalra a nagyításhoz – nagyítva húzással mozgathatod.</p>{pageImgs.map((u, k) => <img key={u} className="pdfp-page pz-open" src={new URL(u, document.baseURI).href} alt={`${k + 1}. oldal`} loading="lazy" style={{ width: '100%', maxWidth: 1000 }} onClick={() => setZoomAt(k)} />)}{zoomAt != null && <PageZoom srcs={pageImgs.map((u) => new URL(u, document.baseURI).href)} start={zoomAt} onClose={() => setZoomAt(null)} />}</div> : view === 'pdf' && pdfUrl ? <PdfPages url={pdfUrl} /> : secs.map((s, k) => (
-        <section key={k} className={`ft-sec lvl${s.level || 2}`}>
-          {s.h && <h3>{s.h}</h3>}
-          {view === 'pontok' ? (
-            <ul>
-              {s.paras.flatMap((p, j) => (p.bullet ? [[`${j}`, p.t, p]] : sentences(p.t).map((x, m) => [`${j}-${m}`, x, p])))
-                .map(([id, x, p]) => <li key={id} dangerouslySetInnerHTML={{ __html: hiYears(markup(esc(x), p)) }} />)}
-            </ul>
-          ) : (
-            s.paras.map((p, j) => (p.bullet
-              ? <p key={j} className="ft-bullet" dangerouslySetInnerHTML={{ __html: `➢ ${hiYears(markup(esc(p.t), p))}` }} />
-              : <p key={j} dangerouslySetInnerHTML={{ __html: hiYears(markup(esc(p.t), p)) }} />))
-          )}
-        </section>
-      ))}
+      {view === 'pdf' && pageImgs?.length ? <div className="pdfp-pages"><p className="small muted no-print" style={{ margin: 0 }}>🔍 Koppints egy oldalra a nagyításhoz – nagyítva húzással mozgathatod.</p>{pageImgs.map((u, k) => <img key={u} className="pdfp-page pz-open" src={new URL(u, document.baseURI).href} alt={`${k + 1}. oldal`} loading="lazy" style={{ width: '100%', maxWidth: 1000 }} onClick={() => setZoomAt(k)} />)}{zoomAt != null && <PageZoom srcs={pageImgs.map((u) => new URL(u, document.baseURI).href)} start={zoomAt} onClose={() => setZoomAt(null)} />}</div> : view === 'pdf' && pdfUrl ? <PdfPages url={pdfUrl} /> : <TananyagSzoveg kesz={kesz} {...lap} />}
     </div>
   );
 }

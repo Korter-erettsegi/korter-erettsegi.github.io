@@ -526,7 +526,7 @@ function StudyChapterInner() {
             {!ch && tab !== 'teljes' && tab !== 'dontes' && tab !== 'tankonyv' && !(tab === 'cornell' && ready) && !(tab === 'forrasok' && mat?.subject === 'tortenelem') && <div className="study-loading"><span className="spinner" /> A Mentor még dolgozik ezen a részen – addig olvasd a „Tananyag” fület!</div>}
             {tab === 'dontes' && <Suspense fallback={<span className="spinner" />}><LeckeDontes mid={mid} idx={key} notes={ready} meta={meta} /></Suspense>}
             {tab === 'tankonyv' && <TkPages tk={sub0?.tk} />}
-            {tab === 'teljes' && <FullText key={`${mid}-${i}-${al}`} tk={sub0?.tk} pageImgs={sub0?.imgs} pdfUrl={full.pdfLinks?.find((l) => !l.url.includes('#page='))?.url} secs={full.secs} from={full.from} images={full.images} body={full.body} loading={full.loading} error={full.error} />}
+            {tab === 'teljes' && <FullText key={`${mid}-${i}-${al}`} tk={sub0?.tk} pageImgs={sub0?.imgs} pdfUrl={full.pdfLinks?.find((l) => !l.url.includes('#page='))?.url} secs={full.secs} from={full.from} images={full.images} body={full.body} loading={full.loading} error={full.error} subject={mat?.subject} era={meta} fajta={isDemikMat(mat) ? 'egyetem' : mat?.level === 'alt' ? 'alt' : 'erettsegi'} />}
             {ch && tab === 'vazlat' && <Timeline periods={periodsOf(ch, meta)} />}
             {ch && tab === 'vazlat' && (
               <div className="study-outline">

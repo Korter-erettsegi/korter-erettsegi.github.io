@@ -2122,7 +2122,6 @@ html:has(.room-backdrop) { background: var(--bg); }
 .fulltext ul li { margin: 2px 0; }
 .fulltext p { line-height: 1.65; margin: 6px 0; }
 .fulltext .ft-bullet { padding-left: 14px; }
-mark.yr { background: rgb(240 190 70 / .35); color: inherit; padding: 0 2px; border-radius: 3px; font-weight: 600; }
 
 /* időszalag */
 .tl2 { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px 6px; margin: 6px 0 14px; background: var(--card); overflow-x: auto; }

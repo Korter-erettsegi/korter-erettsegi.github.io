@@ -1,8 +1,10 @@
 // Érettségi követelmények kiemelése a tananyagban és a jegyzetben, kategóriánként eltérő színnel.
-// Fogalom indigó vastagon, évszám borostyán, topográfia zsályazöld, személy szilva színű.
+// Fogalom sötétkék, topográfia zöld, személy bordó vastagon, évszám fekete vastag dőlttel, háttér nélkül.
+// Évszámból mindegyik kiemelődik (src/evszam.js), a többiből csak a követelménylista elemei.
 // Középszinten csak középszintű elemek emelhetők ki, emelt szinten minden szerepelhet.
 import { useEffect, useMemo, useState } from 'react';
 import { requirements } from './kovetelmeny.js';
+import { evszamKereso } from './evszam.js';
 import { useVizsgaszint } from './vizsgaszint.js';
 
 let lexCache = null;
@@ -76,14 +78,18 @@ export const REQ_CATS = [
 
 // kategóriánkénti kereső kifejezések a követelményelemekből
 export function buildCategoryMatchers(items) {
-  return REQ_CATS.map(([cat, , cls]) => ({ cat, cls, re: buildMatcher((items || []).filter((r) => r.c === cat)) })).filter((m) => m.re);
+  const of = (cat) => (items || []).filter((r) => r.c === cat);
+  const evek = of('évszám');
+  return REQ_CATS.map(([cat, , cls]) => (cat === 'évszám'
+    ? { cat, cls, mind: true, re: evszamKereso({ szigoru: items?.[0]?.s === 'foldrajz', ismert: evek.map((r) => r.t) }), lista: buildMatcher(evek) }
+    : { cat, cls, re: buildMatcher(of(cat)) })).filter((m) => m.re);
 }
 
 // mondatvég: a „Kr. e.”, a „II. Rákóczi” és a „1848. március” pontja nem az
 const MONDATVEG = /(?<!(?:^|[\s(])(?:Kr|e|u|pl|kb|sz|ill|dr|\p{Lu}|[IVXLCDM]+|\d+))[.!?…]["”)]*(?=\s+["„(]?[\p{Lu}\d]|\s*$)/u;
 
 // egy szövegrész kiemelendő találatai; all: { mondat, szinek } a bekezdés eddigi állása, a függvény frissíti.
-// Szabály: mondatonként legfeljebb két kiemelés, bekezdésenként legfeljebb két szín.
+// Szabály: mondatonként legfeljebb két színes kiemelés, bekezdésenként legfeljebb két szín. Az évszám mindig látszik, ebbe nem számít bele.
 export function talalatok(t, list, all) {
   const out = [];
   const kov = list.map(() => undefined); // keresőnként a következő találat, csak akkor keres újra, ha már elhagytuk
@@ -98,7 +104,8 @@ export function talalatok(t, list, all) {
     if (!best) break;
     const { m, hit } = best;
     if (MONDATVEG.test(t.slice(pos, hit.index))) all.mondat = 0;
-    if (all.mondat < 2 && (all.szinek.has(m.cat) || all.szinek.size < 2)) {
+    if (m.mind) out.push({ i: hit.index, t: hit[0], cat: m.cat, cls: m.cls });
+    else if (all.mondat < 2 && (all.szinek.has(m.cat) || all.szinek.size < 2)) {
       out.push({ i: hit.index, t: hit[0], cat: m.cat, cls: m.cls });
       all.szinek.add(m.cat);
       all.mondat += 1;
@@ -171,7 +178,8 @@ export function useReqMatcher(subject, from, to, level = 'kozep') {
 export function collectReqs(text, items, matchers = buildCategoryMatchers(items)) {
   const out = { fogalom: [], 'évszám': [], 'topográfia': [], 'személy': [] };
   for (const m of matchers) {
-    const szavak = [...new Set(String(text || '').match(m.re) || [])].join('\n');
+    const re = m.mind ? m.lista : m.re; // a listába csak a követelmények évszámai kerülnek
+    const szavak = re ? [...new Set(String(text || '').match(re) || [])].join('\n') : '';
     if (!szavak) continue;
     const seen = new Set();
     for (const r of items || []) {

@@ -30,7 +30,8 @@ const shortDef = (x) => {
 
 function Blokk({ b, html }) {
   const H = (s) => ({ dangerouslySetInnerHTML: { __html: html(s) } });
-  if (b.t === 'p') return <p className="tt-para" {...H(bekezdesHtml(b.mondatok))} />;
+  if (b.t === 'p') return <p className="tt-para" {...H(b.html || bekezdesHtml(b.mondatok))} />;
+  if (b.t === 'ul' && b.html) return <ul className="tt-list">{b.html.map((e, i) => <li key={i} {...H(e)} />)}</ul>;
   if (b.t === 'idezet') return <blockquote className="tt-idezet" {...H(soron(b.szoveg))} />;
   if (b.t === 'tabla') return (
     <div className="tt-tabla" tabIndex={0} role="region" aria-label="Táblázat">
@@ -46,14 +47,15 @@ function Blokk({ b, html }) {
 
 const TETEL = 14; // ennyi elem látszik kategóriánként, a többi lenyitható
 
-export default function TananyagSzoveg({ body, summary, subject, from, to, fajta = 'erettsegi' }) {
+// body: nyers szöveg, vagy kesz: { secs, text } már tagolt szakaszok (PDF-ből kinyert lecke)
+export default function TananyagSzoveg({ body, kesz, summary, subject, from, to, fajta = 'erettsegi' }) {
   const [valasztott, setLevel] = useExamLevel();
   const level = fajta === 'alt' ? 'kozep' : valasztott;
   const lista = useReqItems(subject, from, to, level);
   const items = useMemo(() => (fajta === 'egyetem' ? [] : lista), [fajta, lista]);
   const matchers = useMemo(() => buildCategoryMatchers(items), [items]);
-  const secs = useMemo(() => szakaszok(body), [body]);
-  const found = useMemo(() => collectReqs(`${summary || ''}\n${body || ''}`.replace(/\*/g, ''), items, matchers), [summary, body, items, matchers]);
+  const secs = useMemo(() => kesz?.secs || szakaszok(body), [body, kesz]);
+  const found = useMemo(() => collectReqs(`${summary || ''}\n${kesz?.text || body || ''}`.replace(/\*/g, ''), items, matchers), [summary, body, kesz, items, matchers]);
   const html = (s) => highlightHtml(s, matchers);
   const hasLists = REQ_CATS.some(([cat]) => found[cat]?.length);
   const jelentoseg = summary && fajta === 'erettsegi' && !technikaiLeiras(summary);
