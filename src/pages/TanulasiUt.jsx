@@ -7,6 +7,8 @@ import { useAsync } from '../useAsync.js';
 import { useSubject } from '../subject.jsx';
 import { useLexMemory } from '../useLexMemory.js';
 import { reviewQueue, summarize } from '../lexMemory.js';
+import { useAuth } from '../App.jsx';
+import { SUBJECTS, legacyLevelFor, levelKey, markMistake, mistakeItems, mistakesKey } from '../tanulasiUt.js';
 import './tanulasi-ut.css';
 
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? d; } catch { return d; } };
@@ -50,6 +52,19 @@ function makeSet(items, n, prefer) {
   return out;
 }
 
+// a rosszul megválaszolt fogalmak: diákonként, a böngészőben tárolva
+function useMistakes() {
+  const { student } = useAuth();
+  const key = mistakesKey(student?.memberId);
+  const [list, setList] = useState(() => read(key, {}));
+  useEffect(() => { setList(read(key, {})); }, [key]);
+  const mark = (id, ok) => {
+    const next = markMistake(read(key, {}), id, ok, Date.now());
+    write(key, next); setList(next);
+  };
+  return [list, mark];
+}
+
 // közös kvízfelület Előző és Következő gombbal, billentyűzettel is irányítható
 function Quiz({ questions, onAnswer, onDone, timed }) {
   const [i, setI] = useState(0);
@@ -68,7 +83,7 @@ function Quiz({ questions, onAnswer, onDone, timed }) {
   const finish = () => {
     if (doneRef.current) return;
     doneRef.current = true;
-    const results = questions.map((qq) => ({ q: qq, ok: picked[qq.item.id] === qq.correctId }));
+    const results = questions.map((qq) => ({ q: qq, answered: Boolean(picked[qq.item.id]), ok: picked[qq.item.id] === qq.correctId }));
     onDone(results);
   };
   const pick = (id) => {
@@ -153,7 +168,8 @@ export default function TanulasiUt() {
   const [mode, setMode] = useState(null); // felmeres, napi, ismetles, szimulacio
   const [questions, setQuestions] = useState([]);
   const [results, setResults] = useState(null);
-  const [level, setLevel] = useState(() => read('kortar-szint', null));
+  const [levels, setLevels] = useState(() => Object.fromEntries(SUBJECTS.map((s) => [s, read(levelKey(s), null)])));
+  const [mistakes, markWrong] = useMistakes();
   const weekKey = `kortar-heti:${new Date().toISOString().slice(0, 4)}-${Math.ceil((((Date.now() - new Date(new Date().getFullYear(), 0, 1)) / 86400000) + 1) / 7)}`;
   const [weekDone, setWeekDone] = useState(() => read(weekKey, {}));
 
@@ -162,25 +178,32 @@ export default function TanulasiUt() {
   const stats = useMemo(() => summarize(items, mem, now), [items, mem]); // eslint-disable-line
   const due = useMemo(() => reviewQueue(items, mem, now, 20), [items, mem]); // eslint-disable-line
   const topics = useMemo(() => [...new Set(items.map((i) => i.tk).filter(Boolean))], [items]);
+  const wrong = useMemo(() => mistakeItems(items, mistakes), [items, mistakes]);
+  // tantárgyanként külön eredmény; a korábbi közös eredmény a saját tantárgyánál marad meg
+  const level = levels[subject] || legacyLevelFor(read('kortar-szint', null), topics);
   const weakTopics = level?.weak?.length ? level.weak : topics.slice(0, 3);
+
+  // tantárgyváltáskor a megkezdett kvíz bezárul, mert a kérdései a másik tantárgyból valók
+  useEffect(() => { setMode(null); setResults(null); setQuestions([]); }, [subject]);
 
   const start = (m) => {
     setResults(null);
+    if (m === 'ismetles' && !wrong.length) { setMode(null); return; }
     if (m === 'felmeres') setQuestions(makeSet(items, 12));
     if (m === 'napi') setQuestions(makeSet(items, 5, due));
-    if (m === 'ismetles') setQuestions(makeSet(items, Math.min(15, Math.max(5, due.length)), due));
+    if (m === 'ismetles') setQuestions(wrong.slice(0, 15).map((i) => makeQuestion(i, items.filter((x) => x.t))).filter(Boolean));
     if (m === 'szimulacio') setQuestions(makeSet(items, 20));
     setMode(m);
   };
-  const onAnswer = (item, ok) => { answer(item.id, ok); touchStreak(); };
+  const onAnswer = (item, ok) => { answer(item.id, ok); markWrong(item.id, ok); touchStreak(); };
   const onDone = (res) => {
     touchStreak();
-    if (mode === 'szimulacio') res.forEach((r) => answer(r.q.item.id, r.ok));
+    if (mode === 'szimulacio') res.forEach((r) => { answer(r.q.item.id, r.ok); if (r.answered) markWrong(r.q.item.id, r.ok); });
     if (mode === 'felmeres') {
       const ok = res.filter((r) => r.ok).length;
       const weak = [...new Set(res.filter((r) => !r.ok).map((r) => r.q.item.tk))];
       const lv = { date: todayKey(), pct: Math.round((ok / res.length) * 100), weak };
-      write('kortar-szint', lv); setLevel(lv);
+      write(levelKey(subject), lv); setLevels((l) => ({ ...l, [subject]: lv }));
     }
     setResults(res);
   };
@@ -208,6 +231,7 @@ export default function TanulasiUt() {
       <div className="tu-cards">
         <div className="tu-card"><b>🔥 {streak.count} nap</b><span>napi széria</span></div>
         <div className="tu-card"><b>{stats.known} / {stats.total}</b><span>ismert fogalom és adat</span></div>
+        <div className="tu-card"><b>{wrong.length}</b><span>javítandó hiba</span></div>
         <div className="tu-card"><b>{due.length}</b><span>ismétlésre váró elem</span></div>
         <div className="tu-card"><b>{level ? `${level.pct} százalék` : 'még nincs'}</b><span>utolsó szintfelmérés{level ? `, ${level.date}` : ''}</span></div>
       </div>
@@ -217,7 +241,7 @@ export default function TanulasiUt() {
           <div className="tu-actions">
             <button type="button" className="btn btn-primary" onClick={() => start('felmeres')}>🎯 Szintfelmérés, 12 kérdés</button>
             <button type="button" className="btn" onClick={() => start('napi')}>☀️ Napi kvíz, 5 kérdés</button>
-            <button type="button" className="btn" onClick={() => start('ismetles')}>🔁 Hibák ismétlése{due.length ? `, ${due.length} elem` : ''}</button>
+            <button type="button" className="btn" disabled={!wrong.length} onClick={() => start('ismetles')}>🔁 Hibák ismétlése{wrong.length ? `, ${wrong.length} elem` : ', most nincs hibád'}</button>
             <button type="button" className="btn" onClick={() => start('szimulacio')}>⏱ Érettségi szimuláció, 20 kérdés, 30 perc</button>
           </div>
 
