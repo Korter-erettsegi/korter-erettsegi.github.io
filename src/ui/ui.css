@@ -57,9 +57,10 @@ a { color: inherit; }
 /* ---------- MobileNavigation ---------- */
 .mobile-nav { display: none; }
 @media (max-width: 900px) {
-  .mobile-nav { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; background: var(--nav); border-top: 1px solid var(--border); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
+  .mobile-nav { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; background: var(--nav); border-top: 1px solid var(--border); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
   .mobile-nav a, .mobile-nav > button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; padding: 4px 2px; border: 0; background: none; color: var(--muted); text-decoration: none; font: 500 .7rem var(--sans); cursor: pointer; }
-  .mobile-nav a b, .mobile-nav > button b { font-weight: 600; }
+  .mobile-nav > a, .mobile-nav > button { flex: 1 1 auto; } /* hat elem egy sorban: a hosszabb felirat több helyet kap */
+  .mobile-nav a b, .mobile-nav > button b { font-weight: 600; white-space: nowrap; }
   .mobile-nav .active { color: var(--fg); }
   .mobile-nav .active::after { content: ''; position: absolute; top: 0; left: 28%; right: 28%; height: 3px; border-radius: 0 0 3px 3px; background: var(--gold); }
   .ah-menu.sheet { position: fixed; left: 8px; right: 8px; top: auto; bottom: calc(66px + env(safe-area-inset-bottom)); width: auto; }

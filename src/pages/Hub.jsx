@@ -9,7 +9,7 @@ import Kereso from '../Kereso.jsx';
 import { MenuIcon, SubjectSwitcher, LearningCard as LearningCardLite } from '../ui/kit.jsx';
 
 // saját ikon a funkciókártyákhoz (ahol van megfelelő)
-const ICON = { '/tanulas': 'leckek', '/tananyagok': 'tankonyvek', '/kovetelmenyek': 'fogalomtar', '/erettsegi-fogalmak': 'fogalomtar', '/vazlat': 'vazlatok', '/diasorok': 'diasorok', '/forrasok': 'forrasgyujtemeny', '/abratar': 'haladas', '/modellek': 'foldrajz', '/foldgomb': 'foldgomb', '/szobeli': 'iskola', '/erettsegi-feladatok': 'gyakorlok', '/erettsegi-feladatok/topografia': 'tortenelem', '/topografia': 'foldrajz', '/feladatok': 'vazlatok', '/esszemuhely': 'forrasgyujtemeny' };
+const ICON = { '/tanulasi-ut': 'iranytu', '/tanulas': 'leckek', '/tananyagok': 'tankonyvek', '/kovetelmenyek': 'fogalomtar', '/erettsegi-fogalmak': 'fogalomtar', '/vazlat': 'vazlatok', '/diasorok': 'diasorok', '/forrasok': 'forrasgyujtemeny', '/abratar': 'haladas', '/modellek': 'foldrajz', '/foldgomb': 'foldgomb', '/szobeli': 'iskola', '/erettsegi-feladatok': 'gyakorlok', '/erettsegi-feladatok/topografia': 'tortenelem', '/topografia': 'foldrajz', '/feladatok': 'vazlatok', '/esszemuhely': 'forrasgyujtemeny' };
 
 // minden funkció egy helyen: [ajtó, útvonal, ikon, cím, leírás, tantárgy (ha csak az egyiknél), funkciókapcsoló, kiemelt]
 export const FEATURES = [

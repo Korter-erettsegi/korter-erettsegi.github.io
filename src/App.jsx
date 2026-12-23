@@ -204,7 +204,7 @@ function ProfileMenu({ onClose, sheet }) {
       <div className="ah-menu-row"><span className="small muted">Tantárgy</span><SubjectSwitch /></div>
       {oral && <Link role="menuitem" to="/szobeli" className="ah-menu-oral" onClick={() => { oral.go(); onClose(); }}><MenuIcon name="diasorok" /><span>Szóbeli témakörök<small>{oral.which}</small></span></Link>}
       {has('korszakok') && <Link role="menuitem" to="/korszakok" onClick={onClose}><MenuIcon name="tanulok" />Korszakok</Link>}
-      <Link role="menuitem" to="/tanulasi-ut" onClick={onClose}><MenuIcon name="haladas" />Tanulási út</Link>
+      <Link role="menuitem" to="/tanulasi-ut" onClick={onClose}><MenuIcon name="iranytu" />Tanulási út</Link>
       <Link role="menuitem" to="/haladasom" onClick={onClose}><MenuIcon name="haladas" />Haladásom</Link>
       <Link role="menuitem" to="/pontszamito" onClick={onClose}><MenuIcon name="szamologep" />Érettségi pontszámító</Link>
       <Link role="menuitem" to="/uzenofal" onClick={onClose}><MenuIcon name="uzenofal" />Üzenőfal</Link>
@@ -347,7 +347,9 @@ function doorOf(path) {
   return '';
 }
 
-// MobileNavigation: telefonon alul a főmenü (Kezdőlap · Tanulok · Gyakorlok · Játék · Profil)
+// MobileNavigation: telefonon alul a főmenü (Kezdőlap · Tanulok · Tanulási út · Gyakorlok · Játék · Profil)
+const UT = '/tanulasi-ut';
+const BOTTOM = [MAIN[0], MAIN[1], [UT, 'iranytu', 'Tanulási út'], MAIN[2], MAIN[3]];
 function BottomBar() {
   const { isTeacher, student } = useAuth();
   const loc = useLocation();
@@ -356,8 +358,9 @@ function BottomBar() {
   if (!(isTeacher || student)) return null;
   return (
     <nav className="mobile-nav" aria-label="Fő menü">
-      {MAIN.map(([to, ic, label]) => {
-        const on = to === '/' ? loc.pathname === '/' : (loc.pathname.startsWith(to) || doorOf(loc.pathname) === to);
+      {BOTTOM.map(([to, ic, label]) => {
+        // a Tanulási útnak saját menüpontja van, ezért ott a Gyakorlok nem világít
+        const on = to === '/' ? loc.pathname === '/' : (loc.pathname.startsWith(to) || (loc.pathname !== UT && doorOf(loc.pathname) === to));
         return (
           <NavLink key={to} to={to} end={to === '/'} className={on ? 'active' : ''} aria-current={on ? 'page' : undefined}>
             <MenuIcon name={ic} size={24} /><b>{label}</b>
