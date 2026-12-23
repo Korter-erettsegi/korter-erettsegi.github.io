@@ -43,3 +43,18 @@
 .tu-forras blockquote { margin: 0; padding: 0; border: 0; line-height: 1.55; }
 .tu-forras cite { display: block; margin-top: 6px; font-size: .85rem; opacity: .8; }
 .tu-review summary { cursor: pointer; font-size: .9rem; min-height: 32px; display: flex; align-items: center; }
+
+/* érettségi szimuláció */
+.tu-sim { scroll-margin-top: 80px; }
+.tu-sim-head { position: sticky; top: var(--nav-h, 70px); z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 10px 14px; margin: 0 0 14px; border: 1px solid var(--border, #ddd); border-radius: 12px; background: var(--card, var(--bg, #fff)); }
+.tu-sim-head .btn { margin-left: auto; }
+.tu-sim-task { border: 1px solid var(--border, #ddd); border-radius: 12px; padding: 14px; margin: 14px 0; }
+.tu-sim-task h4 { margin: 0 0 4px; }
+.tu-sim-sub { padding: 10px 0; }
+.tu-sim-sub + .tu-sim-sub { border-top: 1px solid var(--border, #ddd); }
+.tu-sim textarea { width: 100%; box-sizing: border-box; padding: 12px; border-radius: 10px; font: inherit; }
+.tu-sim input[type="number"] { width: 90px; padding: 8px; font: inherit; }
+.tu-essay-choice { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; margin: 8px 0; cursor: pointer; }
+.tu-essay-choice input { width: 20px; height: 20px; flex: none; margin-top: 2px; }
+.tu-sim-end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 20px 0; }
+@media (min-width: 800px) { .tu-sim-sub .tu-options { grid-template-columns: 1fr 1fr; } }

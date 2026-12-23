@@ -1,6 +1,6 @@
 // Tanulási út: szintfelmérés, heti terv, hibákra épülő ismétlés, érettségi szimuláció, napi kvíz és széria.
 // A kérdések a meglévő érettségi lexikából készülnek, a válaszok a fogalommemóriába is bekerülnek.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { loadLexika, levelMatch } from '../data.js';
 import { useAsync } from '../useAsync.js';
@@ -11,6 +11,8 @@ import { useAuth } from '../App.jsx';
 import { SUBJECTS, legacyLevelFor, levelKey, markMistake, mistakeItems, mistakesKey } from '../tanulasiUt.js';
 import { SZINTFELMERO } from '../szintfelmeroKerdesek.js';
 import './tanulasi-ut.css';
+
+const ErettsegiSzimulacio = lazy(() => import('./ErettsegiSzimulacio.jsx'));
 
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? d; } catch { return d; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* nincs tárhely */ } };
@@ -226,13 +228,11 @@ export default function TanulasiUt() {
     if (m === 'felmeres') setQuestions(makeFelmeres(subject, examLevel));
     if (m === 'napi') setQuestions(makeSet(items, 5, due));
     if (m === 'ismetles') setQuestions(wrong.slice(0, 15).map((i) => makeQuestion(i, items.filter((x) => x.t))).filter(Boolean));
-    if (m === 'szimulacio') setQuestions(makeSet(items, 20));
     setMode(m);
   };
   const onAnswer = (item, ok) => { if (!String(item.id).startsWith('szintfelmero-')) { answer(item.id, ok); markWrong(item.id, ok); } touchStreak(); };
   const onDone = (res) => {
     touchStreak();
-    if (mode === 'szimulacio') res.forEach((r) => { answer(r.q.item.id, r.ok); if (r.answered) markWrong(r.q.item.id, r.ok); });
     if (mode === 'felmeres') {
       const ok = res.filter((r) => r.ok).length;
       const weak = [...new Set(res.filter((r) => !r.ok).map((r) => r.q.item.tk))];
@@ -282,7 +282,7 @@ export default function TanulasiUt() {
             <button type="button" className="btn btn-primary" onClick={() => start('felmeres')}>🎯 Szintfelmérés, {examLevel === 'emelt' ? 'emelt szint' : 'középszint'}, 24 kérdés</button>
             <button type="button" className="btn" onClick={() => start('napi')}>☀️ Napi kvíz, 5 kérdés</button>
             <button type="button" className="btn" disabled={!wrong.length} onClick={() => start('ismetles')}>🔁 Hibák ismétlése{wrong.length ? `, ${wrong.length} elem` : ', most nincs hibád'}</button>
-            <button ref={simRef} type="button" className="btn" onClick={() => start('szimulacio')}>⏱ Érettségi szimuláció, 20 kérdés, 30 perc</button>
+            <button ref={simRef} type="button" className="btn" onClick={() => start('szimulacio')}>⏱ Érettségi szimuláció, valódi időkerettel</button>
           </div>
 
           <h2>Heti terv</h2>
@@ -306,15 +306,21 @@ export default function TanulasiUt() {
         </>
       )}
 
-      {mode && !results && questions.length > 0 && (
+      {mode === 'szimulacio' && (
+        <Suspense fallback={<p className="muted">Betöltés…</p>}>
+          <ErettsegiSzimulacio key={subject} subject={subject} onClose={() => setMode(null)}
+            onFinish={(l) => { touchStreak(); l.forEach((x) => markWrong(x.id, x.ok)); }} />
+        </Suspense>
+      )}
+      {mode && mode !== 'szimulacio' && !results && questions.length > 0 && (
         <>
           <button type="button" className="btn" onClick={() => setMode(null)}>← Vissza a tanulási úthoz</button>
-          <Quiz questions={questions} onAnswer={onAnswer} onDone={onDone} timed={mode === 'szimulacio' ? 30 : null} />
+          <Quiz questions={questions} onAnswer={onAnswer} onDone={onDone} timed={null} />
         </>
       )}
       {mode && results && (
         <>
-          <Result results={results} title={mode === 'szimulacio' ? 'Próbaérettségi eredménye' : mode === 'felmeres' ? `Szintfelmérés eredménye, ${examLevel === 'emelt' ? 'emelt szint' : 'középszint'}` : 'Eredmény'}
+          <Result results={results} title={mode === 'felmeres' ? `Szintfelmérés eredménye, ${examLevel === 'emelt' ? 'emelt szint' : 'középszint'}` : 'Eredmény'}
             onRestart={() => start(mode)} />
           <p><button type="button" className="btn btn-primary" onClick={() => { setMode(null); setResults(null); }}>Vissza a heti tervhez</button></p>
         </>
