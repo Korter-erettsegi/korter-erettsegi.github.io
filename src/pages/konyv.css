@@ -4,6 +4,7 @@
 .konyv-borito { text-align: center; padding: 48px 10px; display: grid; gap: 12px; justify-items: center; }
 .konyv-borito h1 { font-size: 3rem; margin: 10px 0; }
 .konyv-kicker { text-transform: uppercase; letter-spacing: .06em; font-size: .82rem; font-weight: 700; color: var(--muted, #6b6252); }
+.konyv-kicker + .konyv-kicker { margin-top: -6px; }
 .konyv-alcim { font-size: 1.25rem; font-weight: 700; }
 .konyv-toc-tema { margin: 22px 0; }
 .konyv-toc-tema h3 { font-size: 1rem; margin: 14px 0 2px; }
@@ -11,6 +12,15 @@
 .konyv-toc-link { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; background: none; border: 0; border-bottom: 1px dotted var(--border, #ccc); color: inherit; font: inherit; text-align: left; cursor: pointer; padding: 8px 4px; min-height: 44px; }
 .konyv-toc-link:hover { text-decoration: underline; }
 .konyv-toc-szam { font-variant-numeric: tabular-nums; color: var(--muted, #6b6252); overflow-wrap: normal; }
+.konyv-toc-cim { display: block; width: 100%; background: none; border: 0; padding: 8px 0; min-height: 44px; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.konyv-toc-cim:hover { text-decoration: underline; }
+/* a lap fordul: a másolat a képernyőhöz rögzített, csak a látható rész */
+.konyv { position: relative; }
+.konyv > .konyv-lap { position: relative; z-index: 2; backface-visibility: hidden; }
+.konyv-fordulo { position: fixed; overflow: hidden; pointer-events: none; transform-origin: 0 50%; border-radius: 18px; box-shadow: 0 10px 40px rgba(40, 28, 10, .35); }
+.konyv-fordulo.elore { z-index: 3; }
+.konyv-fordulo.vissza { z-index: 1; }
+.konyv-fordulo > .konyv-lap { max-width: none; height: auto; }
 .konyv-oldalszam { text-align: center; color: var(--muted, #6b6252); margin: 26px 0 0; font-size: .92rem; }
 .konyv-abrak { margin: 18px 0; }
 .konyv-abrak summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
@@ -29,7 +39,7 @@
   body:has(.konyv) :is(.konyv-noprint, header, footer, nav, .tt-level) { display: none !important; }
   body:has(.konyv) :is(#root, main) > *:not(:has(.konyv)):not(.konyv):not(main) { display: none !important; }
   body:has(.konyv), html:has(.konyv) { background: #fff !important; color-scheme: light; }
-  .konyv-abrak:not([open]) { display: none; }
+  .konyv-abrak:not([open]), .konyv-fordulo { display: none; }
   .konyv-lap { --fg: #111; --muted: #444; --card: #fff; --border: #bbb; --soft: #f4f4f4; color: #111; background: none; box-shadow: none; border: 0; max-width: none; padding: 0; }
   .konyv-oldalszam { display: none; }
   .konyv :is(img, .tt-card li, tr, .atlas-card) { max-width: 100%; break-inside: avoid; }
@@ -38,3 +48,10 @@
   .konyv .atlas-card { display: block; width: 100%; margin-bottom: 6mm; background: #fff; color: #111; }
   .konyv .atlas-card img { width: auto; height: auto; max-height: 215mm; aspect-ratio: auto; object-fit: contain; margin: 0 auto; }
 }
+/* egérrel a mutató jelzi, hogy a lap kattintható */
+@media (hover: hover) and (pointer: fine) and (min-width: 1000px) {
+  .konyv > .konyv-lap::before, .konyv > .konyv-lap::after { position: absolute; top: min(38vh, 45%); font-size: 2.4rem; line-height: 1; color: var(--muted, #6b6252); opacity: .45; pointer-events: none; }
+  .konyv > .konyv-lap::before { content: '‹'; left: 8px; }
+  .konyv > .konyv-lap::after { content: '›'; right: 8px; }
+}
+@media print { .konyv > .konyv-lap::before, .konyv > .konyv-lap::after { content: none; } }

@@ -7,13 +7,46 @@ import { topicsOf } from '../graphics.js';
 import { loadKonyv } from '../lessonsData.js';
 import { leckeExtras, withExtras } from '../leckeExtra.js';
 import { keszSzakaszok, leckeSzoveg } from '../leckeSzoveg.js';
-import { fejezetCim, konyvLapok } from '../konyvLapok.js';
+import { fejezetCim, helySorok, konyvLapok, lapozasIrany } from '../konyvLapok.js';
 import { useExamLevel } from '../reqHighlight.js';
 import AtlasMaps from '../AtlasMaps.jsx';
 import FgyPractice from '../FgyPractice.jsx';
 import PageZoom from '../PageZoom.jsx';
 import TananyagSzoveg from '../TananyagSzoveg.jsx';
 import './konyv.css';
+
+// ezekre kattintva a saját dolguk történik, nem lapozás
+const SAJAT = 'a, button, input, select, textarea, label, summary, .tt-tabla, .konyv-gombok, [role=dialog], [contenteditable]';
+const nyugodt = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+// Lapozó animáció: a régi lap látható részének másolata a gerinc (bal szél) körül fordul.
+// Előre: a régi lap átfordul, alatta ott az új. Vissza: az új lap fordul rá a régire.
+function lapFordul(burok, lap, irany) {
+  burok.querySelectorAll('.konyv-fordulo').forEach((x) => x.remove());
+  lap.getAnimations?.().forEach((a) => a.cancel());
+  if (nyugodt() || !lap.animate) return;
+  const r = lap.getBoundingClientRect();
+  const fent = Math.max(r.top, 0); const lent = Math.min(r.bottom, window.innerHeight);
+  if (lent - fent < 40) return;
+  const keret = document.createElement('div');
+  keret.className = `konyv-fordulo ${irany > 0 ? 'elore' : 'vissza'}`;
+  keret.setAttribute('aria-hidden', 'true'); keret.inert = true;
+  Object.assign(keret.style, { left: `${r.left}px`, top: `${fent}px`, width: `${r.width}px`, height: `${lent - fent}px` });
+  const masolat = lap.cloneNode(true);
+  masolat.removeAttribute('tabindex');
+  masolat.style.marginTop = `${r.top - fent}px`;
+  keret.appendChild(masolat);
+  burok.appendChild(keret);
+  const alap = { duration: 620, easing: 'cubic-bezier(.45,.05,.35,1)' };
+  const all = 'perspective(2200px) rotateY(0deg)'; const fordult = 'perspective(2200px) rotateY(-104deg)';
+  const mozgo = irany > 0 ? keret : lap;
+  lap.style.transformOrigin = `0 ${Math.round(window.innerHeight / 2)}px`;
+  const a = mozgo.animate(irany > 0
+    ? [{ transform: all, filter: 'brightness(1)' }, { transform: fordult, filter: 'brightness(.7)' }]
+    : [{ transform: fordult, filter: 'brightness(.7)' }, { transform: all, filter: 'brightness(1)' }], alap);
+  const vege = () => keret.remove();
+  a.onfinish = vege; a.oncancel = vege;
+}
 
 const abs = (u) => new URL(u, document.baseURI).href;
 
@@ -36,7 +69,7 @@ function TankonyviAbrak({ imgs, cim }) {
 }
 
 function Fejezet({ lap, mats, subj }) {
-  const { lesson, topic, sub } = lap;
+  const { lesson, helyek } = lap;
   const [szint] = useExamLevel();
   const [adat, setAdat] = useState(null);
   const i = Math.floor((lesson.idx - 1000) / 50);
@@ -69,7 +102,7 @@ function Fejezet({ lap, mats, subj }) {
   const szoveg = kesz || full?.body;
   return (
     <section>
-      <p className="konyv-kicker">{topic ? `${topic.num}. ${topic.title} · ${sub.num}. ${sub.title}` : 'További leckék'}</p>
+      {(helyek.length ? helySorok(helyek) : ['További leckék']).map((h) => <p key={h} className="konyv-kicker">{h}</p>)}
       <h1>{cim}</h1>
       <p className="muted">{lesson.mat}, {lesson.label.slice(0, lesson.label.length - cim.length).trim()} lecke</p>
       {adat?.hiba && <p className="error">A fejezet nem töltődött be: {adat.hiba}</p>}
@@ -105,6 +138,7 @@ export default function Konyv() {
   const [err, setErr] = useState('');
   const touch = useRef(null);
   const lapRef = useRef(null);
+  const burokRef = useRef(null);
 
   useEffect(() => {
     let on = true;
@@ -114,11 +148,13 @@ export default function Konyv() {
 
   const { lapok, tartalom, tovabbi } = useMemo(() => konyvLapok(topicsOf(subj), data?.lessons, subj), [data, subj]);
   const page = Math.min(Math.max(Math.trunc(Number(sp.get('oldal'))) - 1 || 0, 0), lapok.length - 1);
-  const go = (n) => {
+  // elozmeny: a tartalomjegyzékből nyitott fejezetről a böngésző Vissza gombja a tartalomjegyzékhez visz
+  const go = (n, elozmeny = false) => {
     const uj = Math.min(Math.max(n, 0), lapok.length - 1);
     if (uj === page) return;
-    setSp((p) => { const q = new URLSearchParams(p); q.set('oldal', String(uj + 1)); return q; }, { replace: true });
-    window.scrollTo({ top: 0 });
+    if (burokRef.current && lapRef.current) lapFordul(burokRef.current, lapRef.current, uj > page ? 1 : -1);
+    setSp((p) => { const q = new URLSearchParams(p); q.set('oldal', String(uj + 1)); return q; }, { replace: !elozmeny });
+    window.scrollTo({ top: 0, behavior: 'instant' });
     lapRef.current?.focus({ preventScroll: true });
   };
   // tantárgyváltáskor a másik könyv a borítójával nyílik
@@ -158,11 +194,20 @@ export default function Konyv() {
 
   const cur = lapok[page];
   const Sor = ({ lesson, lap }) => (
-    <li key={lesson.key}><button type="button" className="konyv-toc-link" onClick={() => go(lap)}><span>{fejezetCim(lesson.label)}</span><span className="konyv-toc-szam" aria-label={`${lap + 1}. oldal`}>{lap + 1}</span></button></li>
+    <li key={lesson.key}><button type="button" className="konyv-toc-link" onClick={() => go(lap, true)}><span>{fejezetCim(lesson.label)}</span><span className="konyv-toc-szam" aria-label={`${lap + 1}. oldal`}>{lap + 1}</span></button></li>
   );
 
+  // témakör és altéma címe: az első fejezetére visz
+  const Cim = ({ lap, children }) => (lap == null ? children : <button type="button" className="konyv-toc-cim" onClick={() => go(lap, true)}>{children}</button>);
+
   return (
-    <div className="kt-page konyv"
+    <div className="kt-page konyv" ref={burokRef}
+      onClick={(e) => {
+        // a lap jobb felére kattintva előre, a bal felére vissza; szövegkijelölés és gomb, hivatkozás közben nem
+        if (e.defaultPrevented || !e.currentTarget.contains(e.target) || e.target.closest(SAJAT) || !window.getSelection()?.isCollapsed) return;
+        const r = lapRef.current.getBoundingClientRect();
+        go(page + lapozasIrany(e.clientX, r.left, r.width));
+      }}
       onTouchStart={(e) => { touch.current = e.touches.length === 1 && !e.target.closest('.tt-tabla, .pz') ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }}
       onTouchEnd={(e) => {
         const t = touch.current; touch.current = null;
@@ -176,7 +221,7 @@ export default function Konyv() {
             <p className="konyv-kicker">Érettségi felkészítő könyv, gyakorlással</p>
             <h1>KorTér</h1>
             <p className="konyv-alcim">{subj === 'foldrajz' ? 'Földrajz érettségire, lépésről lépésre' : 'Történelem érettségire, lépésről lépésre'}</p>
-            <p>{lapok.length - 2} fejezet a leckékből, atlaszoldalakkal és gyakorló feladatokkal. Lapozz a gombokkal, a nyílbillentyűkkel vagy húzással.</p>
+            <p>{lapok.length - 2} fejezet a leckékből, atlaszoldalakkal és gyakorló feladatokkal. Kattints a lap jobb oldalára az előre, a bal oldalára a visszalapozáshoz. A nyílbillentyűk, a húzás és az alsó gombok is lapoznak.</p>
             <div className="konyv-noprint"><SubjectTabs /></div>
             <button type="button" className="btn btn-primary konyv-noprint" onClick={() => go(1)}>Tartalomjegyzék</button>
           </section>
@@ -186,10 +231,10 @@ export default function Konyv() {
             <h1>Tartalomjegyzék</h1>
             {tartalom.map(({ topic, subs }) => (
               <div key={topic.key} className="konyv-toc-tema">
-                <h2>{topic.num}. {topic.title}</h2>
+                <h2><Cim lap={subs.find((x) => x.fejezetek.length)?.fejezetek[0].lap}>{topic.num}. {topic.title}</Cim></h2>
                 {subs.map(({ sub, fejezetek }) => (
                   <div key={sub.id}>
-                    <h3>{sub.num}. {sub.title}</h3>
+                    <h3><Cim lap={fejezetek[0]?.lap}>{sub.num}. {sub.title}</Cim></h3>
                     {fejezetek.length ? <ul>{fejezetek.map(Sor)}</ul> : <p className="small muted">Még nincs fejezet.</p>}
                   </div>
                 ))}

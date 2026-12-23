@@ -18,6 +18,11 @@ function StartPanel({ name }) {
         <div>{name && <p className="start-hi">Szia, {name}!</p>}<h1 className="start-q">Mit szeretnél ma csinálni?</h1></div>
         <Kereso compact />
       </div>
+      <Link to="/konyv" className="start-konyv">
+        <MenuIcon name="tankonyvek" size={56} />
+        <span className="start-konyv-t"><b>KorTér könyv</b><span>Lapozható tankönyv történelemből és földrajzból, atlaszoldalakkal és gyakorló feladatokkal.</span></span>
+        <span className="start-konyv-go">Kinyitom →</span>
+      </Link>
       <div className="start-continue">
         <MenuIcon name="tanulok" size={36} />
         <span className="start-sep" />

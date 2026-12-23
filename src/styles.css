@@ -3144,3 +3144,13 @@ body.fabs-hide :is(.back-btn, .room-dock:not(:has(.room-dock-panel))) { transfor
 .back-btn { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
 .back-btn.near-footer { opacity: 0; pointer-events: none; }
 @media (max-width: 640px) { .back-btn { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
+
+/* kezdőlap: a KorTér könyv kiemelt kártyája a „Mit szeretnél ma csinálni?” alatt */
+.start-konyv { display: flex; align-items: center; gap: 18px; padding: 16px 18px 16px 22px; margin-bottom: 14px; border-radius: 16px; border: 2px solid #c9a04a; background: linear-gradient(100deg, #fff8e6, #f6e6c2); color: #2b2116; text-decoration: none; box-shadow: 0 6px 20px rgb(60 40 10 / .16); transition: transform .15s, box-shadow .15s; }
+.start-konyv:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgb(60 40 10 / .24); }
+.start-konyv > img, .start-konyv > svg { flex: none; }
+.start-konyv-t { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.start-konyv-t b { font: 700 1.6rem/1.15 var(--serif, Georgia, serif); }
+.start-konyv-go { flex: none; background: #805019; color: #fff; padding: 11px 22px; border-radius: 10px; font-weight: 700; font-size: 1.1rem; }
+@media (max-width: 640px) { .start-konyv { flex-wrap: wrap; gap: 10px 14px; padding: 14px; } .start-konyv-t b { font-size: 1.35rem; } .start-konyv-go { width: 100%; text-align: center; } }
+@media (prefers-reduced-motion: reduce) { .start-konyv { transition: none; } .start-konyv:hover { transform: none; } }
