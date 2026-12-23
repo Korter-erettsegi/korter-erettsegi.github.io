@@ -28,10 +28,13 @@ const shortDef = (x) => {
   return s.length > 180 ? `${s.slice(0, 177)}…` : s;
 };
 
+// „1. …”, „b) …”: a saját jelölése elé nem kell pont
+const SZAMOS = /^(?:<[^>]+>)*(?:\d{1,2}[.)]|[a-z][.)])\s/;
 function Blokk({ b, html }) {
   const H = (s) => ({ dangerouslySetInnerHTML: { __html: html(s) } });
   if (b.t === 'p') return <p className="tt-para" {...H(b.html || bekezdesHtml(b.mondatok))} />;
-  if (b.t === 'ul' && b.html) return <ul className="tt-list">{b.html.map((e, i) => <li key={i} {...H(e)} />)}</ul>;
+  if (b.t === 'ul' && b.html) return <ul className="tt-list">{b.html.map((e, i) => <li key={i} className={SZAMOS.test(e) ? 'tt-szamos' : undefined} {...H(e)} />)}</ul>;
+  if (b.t === 'feliratok') return <ul className="tt-feliratok">{b.html.map((e, i) => <li key={i} {...H(e)} />)}</ul>;
   if (b.t === 'idezet') return <blockquote className="tt-idezet" {...H(soron(b.szoveg))} />;
   if (b.t === 'tabla') return (
     <div className="tt-tabla" tabIndex={0} role="region" aria-label="Táblázat">
@@ -69,7 +72,7 @@ export default function TananyagSzoveg({ body, kesz, summary, subject, from, to,
     const Cim = sec.szint <= 2 ? 'h2' : sec.szint === 3 ? 'h3' : 'h4';
     return (
       <section key={i} className="tt-sec">
-        {sec.cim && <Cim className="tt-title" dangerouslySetInnerHTML={{ __html: soron(sec.cim) }} />}
+        {sec.felirat ? <p className="tt-felirat" dangerouslySetInnerHTML={{ __html: soron(sec.cim) }} /> : sec.cim && <Cim className="tt-title" dangerouslySetInnerHTML={{ __html: soron(sec.cim) }} />}
         {sec.blokkok.map((b, j) => <Blokk key={j} b={b} html={html} />)}
       </section>
     );

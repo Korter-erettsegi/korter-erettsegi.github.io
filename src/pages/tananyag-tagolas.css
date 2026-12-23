@@ -12,6 +12,8 @@
 .tt-para { margin: 0 0 12px; font-size: 1.05rem; }
 .tt-list { margin: 0 0 12px; padding-left: 1.3rem; }
 .tt-list li { margin: 6px 0; }
+.tt-list li.tt-szamos { list-style: none; }
+.tt-list li:not(.tt-szamos) + li.tt-szamos { margin-top: 14px; }
 .tt-sorok { list-style: none; padding-left: 12px; border-left: 3px solid var(--border, #ddd); }
 h3.tt-title { font-size: 1.15rem; border-bottom: 0; padding-bottom: 0; }
 h4.tt-title { font-size: 1.05rem; border-bottom: 0; padding-bottom: 0; }
@@ -51,3 +53,14 @@ strong.req-evszam { font-style: italic; font-weight: 800; }
 }
 .eradesk-sheet > h1 { overflow-wrap: anywhere; } /* a hosszú fájlnév-címek ne lógjanak ki telefonon */
 .fulltext .tt-para { margin: 0 0 12px; } /* a leckében is ugyanaz a bekezdésköz */
+
+/* sorkizárt szöveg elválasztással minden leckeszövegben, jegyzetben és vázlatban */
+.tt-para, .tt-list:not(.tt-sorok) > li, .tt-idezet, .tt-intro p, .tt-card li, .tt-wrap > .lead,
+.cn2-cell :is(li, p), .cn2-sumtxt, .cn2-mysum, .study-outline li, .study-steptext :is(p, li), .lecke-szoveg :is(p, li) {
+  text-align: justify; text-align-last: left; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 7 3 3; overflow-wrap: break-word;
+}
+.tt-para a, .tt-list a { hyphens: none; overflow-wrap: anywhere; }
+/* ábrák feliratai: halkabban, egymás mellett, hogy ne szakítsák meg a szöveget */
+.tt-felirat { margin: 0 0 10px; font-size: .92rem; font-style: italic; color: var(--muted, #555); }
+.tt-feliratok { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 14px; padding: 8px 12px; border-left: 3px solid var(--border, #ddd); font-size: .92rem; color: var(--muted, #555); }
+.tt-sec:has(> .tt-felirat:only-child) { margin: 8px 0; }

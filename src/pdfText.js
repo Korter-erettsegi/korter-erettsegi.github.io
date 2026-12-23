@@ -1,6 +1,7 @@
 // A tananyag-PDF szövegének PONTOS kinyerése és rendszerezése (mesterséges intelligencia nélkül).
 // A PDF-ből minden mondat visszajön; a program csak a szerkezetet állítja helyre:
 // címek (nagyobb betű vagy számozott cím), bekezdések, felsorolások, majd a fejezet kivágása a cím alapján.
+import { elvalasztott } from './tagolas.js';
 import { supabase, fileUrl } from './supabase.js';
 import { normalize } from './data.js';
 import { pageRange } from './figures.js';
@@ -110,9 +111,15 @@ const BULLET = /^(?:[•●▪■◆►▸➢]\s*|[–\-*]\s+|\d{1,2}[.)]\s+|[a-
 const endsSentence = (t) => /[.!?:;”"»)]$/.test(t);
 
 // sorokból szerkezet: [{ h, level, paras: [ { t, bullet } ] }]
-function structure(lines) {
+function structure(lines, lecke = false) {
   const sizes = lines.map((l) => l.size).sort((a, b) => a - b);
-  const body = sizes[Math.floor(sizes.length * 0.5)] || 10;
+  let body = sizes[Math.floor(sizes.length * 0.5)] || 10;
+  if (lecke) {
+    // előre kinyert lecke: ha sok az apró betűs feladat és felirat, a medián kisebb a törzsszövegnél, és a sorai címnek látszanának
+    const hosszu = lines.filter((l) => l.t.length > 25).map((l) => l.size);
+    const db = (m) => hosszu.filter((x) => Math.abs(x - m) < 0.4).length;
+    body = Math.max(body, ...hosszu.filter((m) => db(m) >= Math.max(6, hosszu.length * 0.1)));
+  }
   const isHeading = (l) => {
     const t = l.t;
     if (t.length > 120 || t.length < 3) return false;
@@ -142,9 +149,9 @@ function structure(lines) {
     const newPara = !para || bullet || l.gap > 1.75 || (endsSentence(para.t) && l.gap > 1.45);
     if (newPara) {
       flush();
-      para = { t: bullet ? l.t.replace(BULLET, '') : l.t, bullet, b: [...(l.b || [])], i: [...(l.i || [])] };
+      para = { t: bullet && !/^(?:\d|[a-z][.)])/.test(l.t) ? l.t.replace(BULLET, '') : l.t, bullet, b: [...(l.b || [])], i: [...(l.i || [])] };
     } else if (/[A-Za-zÁ-ű]-$/.test(para.t) && /^[a-záéíóöőúüű]/.test(l.t)) {
-      para.t = para.t.slice(0, -1) + l.t; // elválasztott szó összeillesztése
+      para.t = elvalasztott(para.t, l.t); // elválasztott szó összeillesztése
       para.b.push(...(l.b || [])); para.i.push(...(l.i || []));
     } else {
       para.t += ` ${l.t}`;
@@ -228,7 +235,7 @@ export function subSections(chSecs, subs, k) {
 
 // előre kinyert sorokból (pl. a földrajz-tankönyvek leckéi) ugyanaz a szerkezet, mint a PDF-ből
 export function structureFromLines(lines) {
-  const secs = structure(dropRunning(lines || []));
+  const secs = structure(dropRunning(lines || []), true);
   return { secs, chars: secs.reduce((n, x) => n + x.paras.reduce((m, p) => m + p.t.length, 0), 0) };
 }
 

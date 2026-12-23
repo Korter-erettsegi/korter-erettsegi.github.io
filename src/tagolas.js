@@ -131,12 +131,97 @@ export function pdfSzakaszok(secs, jelol, nezet = 'tagolt') {
       const b = blokkok[blokkok.length - 1];
       if (b?.t === 'ul') b.html.push(html); else blokkok.push({ t: 'ul', html: [html] });
     };
-    for (const p of s.paras || []) {
+    const lista = s.paras || [];
+    for (let n = 0; n < lista.length; n += 1) {
+      const p = lista[n];
       const j = (x) => jelol(x, p);
+      if (tored(p) && lista[n + 1] && tored(lista[n + 1])) {
+        const html = [];
+        while (n < lista.length && tored(lista[n])) { const q = lista[n]; html.push(jelol(q.t, q)); n += 1; }
+        n -= 1;
+        blokkok.push({ t: 'feliratok', html });
+        continue;
+      }
       if (p.bullet) pont(j(p.t));
       else if (nezet === 'pontok') mondatok(p.t).forEach((m) => pont(j(m)));
       else rovidBekezdesek(p.t).forEach((m) => blokkok.push({ t: 'p', html: bekezdesHtml(m, j) }));
     }
-    return { szint: s.level === 1 ? 2 : 3, cim: s.h || null, blokkok };
+    return { szint: s.level === 1 ? 2 : 3, cim: s.h || null, blokkok, ...((!blokkok.length || s.size < 10) && /^\d{1,2}\.\d{1,2}\.\s/.test(s.h || '') ? { felirat: true } : {}) }; // önálló „6.4. …” sor: ábra címe
   });
 }
+
+// ---- a PDF-ből kinyert szakaszok rendbetétele a megjelenítéshez ----
+// A tankönyv hasábjai, lapszéli kérdései és élőfejei miatt a nyers sorrendben kettétört mondatok, címnek látszó
+// feladatszövegek, magányos sorszámok és megismételt címek maradnak. Szöveg nem vész el, csak a helyére kerül.
+const tisztit = (s) => String(s || '').replace(/[\u0000-\u0008\u000b-\u001f\u00ad]/g, ' ').replace(/\s+/g, ' ').trim();
+const cimKulcs = (s) => tisztit(s).toLowerCase().replace(/^[\dIVXivx]+(?:[.–-][\dIVXivx]+)*\.?\s+/, '').replace(/[^\p{L}\d]+/gu, '');
+const lezart = (s) => /[.!?:;…][”"»)\]]*$/.test(s);
+const kisbetu = (s) => /^\p{Ll}/u.test(s);
+// elválasztott szó két fele egyben; a kettőzött kétjegyű betű visszaáll („ösz-” + „szeszerelés” → „összeszerelés”)
+export const elvalasztott = (a, b) => {
+  const e = a.slice(0, -1);
+  const m = e.match(/(?:[öiaoe]sz|[aeioö]ny)$/i);
+  return m && b.startsWith(e.slice(-2)) ? `${e.slice(0, -1)}${b}` : e + b;
+};
+const osszefuz = (a, b) => (/\p{L}-$/u.test(a) && kisbetu(b) && !/^(?:és|vagy|illetve|meg|s)\s/u.test(b) ? elvalasztott(a, b) : `${a} ${b}`);
+const JEL = /^[•●▪■◆►▸➢]\s*/;
+
+export function rendez(secs) {
+  const out = [];
+  let cur = null;
+  const latott = new Set();
+  const uj = (h, level, page, size) => { cur = { h, level, page, size, paras: [] }; out.push(cur); };
+  const utolso = () => cur?.paras[cur.paras.length - 1];
+  const betesz = (p) => {
+    const t = tisztit(p.t);
+    if (!t) return;
+    if (!cur) uj('', 2, p.page);
+    // egymás utáni rövid feliratok nem szakítják meg a félbehagyott mondatot
+    let n = cur.paras.length - 1; while (n > 0 && kisbetu(t) && tored(cur.paras[n]) && cur.paras.length - n < 8) n -= 1;
+    const e = kisbetu(t) && !p.bullet && cur.paras[n] && !lezart(cur.paras[n].t) && cur.paras[n].t.length >= 45 ? cur.paras[n] : utolso();
+    // a hasáb- vagy oldaltörésnél félbevágott mondat folytatása
+    if (e && !p.bullet && !lezart(e.t) && kisbetu(t) && (/-$/.test(e.t) || e.t.length >= 45)) {
+      e.t = osszefuz(e.t, t); e.b = [...(e.b || []), ...(p.b || [])]; e.i = [...(e.i || []), ...(p.i || [])];
+      return;
+    }
+    // a cím után álló sorszám („1.”) a címhez tartozik
+    if (!cur.paras.length && cur.h && /^\d{1,2}\.$/.test(t)) { if (!/^\d/.test(cur.h)) cur.h = `${t} ${cur.h}`; return; }
+    cur.paras.push({ ...p, t });
+  };
+  // „1. … ? 2. … ?” egy sorban: külön pontok
+  const pontok = (t) => t.replace(JEL, '').split(/\s+(?=(?:\d{1,2}\.\s+\p{Lu}|➢\s*))/u).map((x) => x.replace(JEL, '')).filter(Boolean);
+
+  for (const s of secs || []) {
+    const h = tisztit(s.h);
+    const elso = tisztit(s.paras?.[0]?.t);
+    // címnek szedett kérdés vagy feladat: nem cím, hanem pont
+    const feladat = h && (JEL.test(h) || /-$/.test(h) || (/^\d{1,2}\.\s/.test(h) && (/[?!]/.test(h) || h.length > 70 || kisbetu(elso) || (s.size && s.size < 12.5))) || h.length > 90 || (h.length > 40 && kisbetu(elso)));
+    let paras = s.paras || [];
+    if (feladat) {
+      const reszek = pontok(h);
+      if (paras.length && !paras[0].bullet && (kisbetu(elso) || (s.size && s.size < 12.5)) && !lezart(h)) {
+        const v = reszek.length - 1; reszek[v] = osszefuz(reszek[v], elso);
+        const [p0] = paras; paras = paras.slice(1);
+        reszek.forEach((t, i) => betesz({ t, bullet: true, b: i === v ? p0.b : [], i: i === v ? p0.i : [] }));
+      } else reszek.forEach((t) => betesz({ t, bullet: true, b: [], i: [] }));
+    } else if (h) {
+      const k = cimKulcs(h);
+      const e = utolso();
+      if (k && latott.has(k)) { /* az oldal tetején megismételt cím: a szöveg folytatódik alatta */ } else {
+        // a cím elé került sorszám („4.”) a címhez tartozik
+        let cim = h;
+        if (e && /^\d{1,3}[.)]$/.test(e.t)) { cur.paras.pop(); if (!/^\d/.test(cim)) cim = `${e.t.replace(')', '.')} ${cim}`; }
+        // kettétört cím („A transznacionális vállalatok” / „kialakulása”)
+        if (cur && cur.h && !cur.paras.length && kisbetu(cim) && !/[?!.]$/.test(cur.h)) { latott.delete(cimKulcs(cur.h)); cur.h = osszefuz(cur.h, cim); latott.add(cimKulcs(cur.h)); paras.forEach(betesz); continue; }
+        if (cur && !cur.h && !cur.paras.length) out.pop();
+        uj(cim, s.level, s.page, s.size);
+        if (k) latott.add(k);
+      }
+    }
+    paras.forEach(betesz);
+  }
+  return out;
+}
+
+// egymás alatti rövid, mondatvég nélküli töredékek (ábra- és képfeliratok) egy tömbben
+export const tored = (p) => !p.bullet && p.t.length < 60 && !lezart(p.t);

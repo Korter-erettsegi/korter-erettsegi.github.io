@@ -4,16 +4,19 @@ import { supabase, fileUrl } from './supabase.js';
 import { normalize } from './data.js';
 import { materialStructure, chapterSections, subSections, structureFromLines, markup } from './pdfText.js';
 import { pageRange } from './figures.js';
-import { pdfSzakaszok } from './tagolas.js';
+import { pdfSzakaszok, rendez } from './tagolas.js';
 
 export const secsText = (secs) => secs.map((x) => `${x.h ? `## ${x.h}\n` : ''}${x.paras.map((p) => (p.bullet ? `- ${p.t}` : p.t)).join('\n')}`).join('\n\n').slice(0, 45000);
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 // a kinyert szakaszok a tagolt megjelenítőnek (TananyagSzoveg kesz=…)
-export const keszSzakaszok = (secs, nezet = 'tagolt') => (secs?.length ? {
+export const keszSzakaszok = (nyers, nezet = 'tagolt') => {
+  const secs = rendez(nyers);
+  return secs.length ? {
   secs: pdfSzakaszok(secs, (x, p) => markup(esc(x), p), nezet),
   text: secs.flatMap((s) => [s.h || '', ...(s.paras || []).map((p) => p.t)]).join('\n'),
-} : null);
+  } : null;
+};
 
 // d: a tananyag kivonata (kiegészítésekkel), m: a tananyag sora, i: fejezet, al: alfejezet (vagy null)
 export async function leckeSzoveg({ mid, i, al, d, m }) {

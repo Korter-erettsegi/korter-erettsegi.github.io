@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { evszamok } from '../src/evszam.js';
-import { bekezdesHtml, pdfSzakaszok, mondatok, rovidBekezdesek, soron, szakaszok, technikaiLeiras } from '../src/tagolas.js';
+import { elvalasztott, bekezdesHtml, pdfSzakaszok, mondatok, rovidBekezdesek, soron, szakaszok, technikaiLeiras, rendez } from '../src/tagolas.js';
 import { buildCategoryMatchers, collectReqs, talalatok } from '../src/reqHighlight.js';
 import { requirements } from '../src/kovetelmeny.js';
 
@@ -87,4 +87,24 @@ test('a PDF-lecke szövege hiánytalan a tagolt és a pontokba szedett nézetben
     const s = pdfSzakaszok(secs, (x) => x, n)[0];
     assert.equal(s.blokkok.flatMap((b) => b.html).join(' ').replace(/<[^>]+>/g, ''), 'Első mondat. Második mondat. Harmadik mondat. Negyedik mondat. pont');
   }
+});
+
+test('a PDF rendezése: tört mondat összeforr, ismételt cím eltűnik, kérdés nem cím, szó nem vész el', () => {
+  const p = (t, bullet = false) => ({ t, bullet, b: [], i: [] });
+  const r = rendez([
+    { h: '', level: 2, paras: [p('7.')] },
+    { h: 'Az édesvizek', level: 1, paras: [p('A vízgazdálkodás a rendelkezésre álló készletek és az igények minő-')] },
+    { h: 'Az édesvizek', level: 1, paras: [p('ségének összehangolása.')] },
+    { h: '➢ Keresd meg a képen a', level: 2, paras: [p('gótikus támpilléreket!')] },
+    { h: '1. Mi az artézi víz? 2. Mi a talajvíz?', level: 2, paras: [] },
+  ]);
+  assert.deepEqual(r.map((s) => s.h), ['7. Az édesvizek']);
+  assert.deepEqual(r[0].paras.map((x) => x.t), ['A vízgazdálkodás a rendelkezésre álló készletek és az igények minőségének összehangolása.', 'Keresd meg a képen a gótikus támpilléreket!', '1. Mi az artézi víz?', '2. Mi a talajvíz?']);
+  assert.ok(r[0].paras.slice(1).every((x) => x.bullet));
+});
+
+test('elválasztás összeillesztése: a kettőzött kétjegyű betű visszaáll', () => {
+  assert.equal(elvalasztott('ösz-', 'szeszerelése'), 'összeszerelése');
+  assert.equal(elvalasztott('meny-', 'nyi'), 'mennyi');
+  assert.equal(elvalasztott('vizs-', 'gálat'), 'vizsgálat');
 });
