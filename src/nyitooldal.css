@@ -69,3 +69,18 @@
   .ny-folytat { gap: 12px; padding: 14px; } .ny-folytat > img { width: 64px; height: 64px; } .ny-folytat-t { flex-basis: 180px; }
 }
 @media (prefers-reduced-motion: reduce) { .ny-gomb, .ny-kis, .tt-home img.bg { transition: none; } .tt-home:hover img.bg { transform: none; } }
+
+/* ---------- lebegő gombok: ne takarják a kártyák gombjait ----------
+   Ahol a margó kisebb a feliratos gombnál, kerek ikongombok lesznek; a nevüket az aria-label adja. */
+@media (max-width: 1450px) {
+  .mentor-fab, .dock-fab { width: 48px; height: 48px; padding: 0 !important; justify-content: center; border-radius: 50%; }
+  .mentor-fab b, .dock-fab b { display: none; }
+}
+@media (min-width: 901px) and (max-width: 1450px) { .mentor-fab, .dock-fab { right: 10px; } .dock-fab { bottom: 78px; } }
+@media (min-width: 901px) and (max-width: 1270px) { .room-page { padding-left: 70px; padding-right: 70px; } }
+@media (max-width: 900px) {
+  .mentor-fab, .dock-fab { transform: none; right: 10px !important; }
+  .dock-fab { bottom: calc(134px + env(safe-area-inset-bottom)) !important; } /* a Mentor fölött, nem alatta */
+}
+
+.kereso input::placeholder { color: var(--muted); opacity: 1; }
