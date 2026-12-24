@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import PageZoom from './PageZoom.jsx';
 import { useAuth } from './App.jsx';
 import { supabase } from './supabase.js';
+import { useExamLevel } from './reqHighlight.js';
 import { LICENC_URL, fotoUrl, fotoLap, jelzet, leckeFotoi, reviewId } from './fortepan.js';
 
 let adatok = null;
@@ -20,8 +21,10 @@ async function statuszok() {
   return new Map((data || []).map((r) => [r.id, r.status]));
 }
 
-export default function KorabeliFotok({ lessonKey }) {
+export default function KorabeliFotok({ lessonKey, szint: kapottSzint }) {
   const { isTeacher } = useAuth();
+  const [valasztott] = useExamLevel();
+  const szint = kapottSzint || valasztott;
   const [adat, setAdat] = useState(null);
   const [st, setSt] = useState(new Map());
   const [nagy, setNagy] = useState(null);
@@ -36,7 +39,7 @@ export default function KorabeliFotok({ lessonKey }) {
     return () => { on = false; };
   }, [lessonKey]);
 
-  const fotok = leckeFotoi(adat, lessonKey, st, isTeacher);
+  const fotok = leckeFotoi(adat, lessonKey, st, isTeacher, szint);
   if (!fotok.length) return null;
   const jelol = async (id, status) => {
     setHiba('');
@@ -62,7 +65,7 @@ export default function KorabeliFotok({ lessonKey }) {
               <p>{f.kerdes}</p>
               <details><summary>Mintaválasz</summary><p>{f.valasz}</p></details>
               {isTeacher && (
-                <p className="row gap wrap">
+                <p className="row gap wrap">{f.szint === 'emelt' && <span className="small">Csak emelt szinten látszik.</span>}
                   {f.statusz === 'jovahagyva'
                     ? <><span className="small">Jóváhagyva</span><button type="button" className="btn btn-sm" onClick={() => jelol(f.id, '')}>Elrejtés a diákok elől</button></>
                     : <button type="button" className="btn btn-sm btn-primary" onClick={() => jelol(f.id, 'jovahagyva')}>Jóváhagyás</button>}

@@ -104,6 +104,135 @@
    "adomanyozo": "Magyar Rendőr",
    "kerdes": "Mi a kapcsolat a kép előterében álló üzem és a mögötte lévő lakótelep között? Mi történhet egy ilyen várossal, ha a bánya bezár?",
    "valasz": "A lakóházak a bányászoknak épültek, a város egyetlen iparágra támaszkodott. A bánya bezárása munkanélküliséget és elvándorlást okoz, ezért gazdasági szerkezetváltásra van szükség."
+  },
+  "163977": {
+   "ev": 1916,
+   "hely": "Pontos helyszín nélkül",
+   "leiras": "Katonák távcsővel egy homokzsákokkal megerősített lövészárokban.",
+   "adomanyozo": "Kieselbach Gyula",
+   "kerdes": "Mit csinálnak a katonák, és mi védi őket? Mire következtetsz a képből az első világháborús harcmodorról?",
+   "valasz": "Az ellenséget figyelik, homokzsákfal és árok védi őket. A kép az állóháborúra utal: a frontvonal hónapokig alig mozdult, a jól kiépített állásokat csak óriási veszteséggel lehetett megtámadni."
+  },
+  "236828": {
+   "ev": 1916,
+   "hely": "Pontos helyszín nélkül",
+   "leiras": "Lövészárok falának megerősítése cölöpökkel és vesszőfonással.",
+   "adomanyozo": "Csicsery-Rónay István",
+   "kerdes": "Miért erősítették meg ilyen gondosan az árok falát? Mit árul el ez arról, meddig számítottak a harcok elhúzódására?",
+   "valasz": "A fonás megakadályozta, hogy a föld beomoljon. A tartós építkezés azt mutatja, hogy hosszú állóháborúra rendezkedtek be, nem gyors győzelemre."
+  },
+  "32173": {
+   "ev": 1940,
+   "hely": "Budapest, Szabadság tér",
+   "leiras": "Ünnepség az irredenta emlékhelynél és az Országzászlónál.",
+   "adomanyozo": "Pálinkás Zsolt",
+   "kerdes": "Melyik békeszerződésre emlékeztetett ez a hely? Mit mutat a tömeg és a zászlós ünnepség a Horthy-korszak közgondolkodásáról?",
+   "valasz": "A trianoni békére (1920). Az emlékhely az elcsatolt területek visszaszerzésének, vagyis a revíziónak a gondolatát hirdette; ez a korszak külpolitikájának fő célja volt, és széles társadalmi támogatást élvezett."
+  },
+  "311819": {
+   "ev": 1942,
+   "hely": "Pontos helyszín nélkül",
+   "leiras": "Magyar huszárok a vasútállomáson, útban a Don-kanyarhoz.",
+   "adomanyozo": "Martin Ferenc",
+   "kerdes": "Milyen fegyvernemhez tartoznak a katonák? Hasonlítsd össze a felszerelésüket a másik, harckocsit ábrázoló képpel!",
+   "valasz": "Lovasok, huszárok. A magyar hadsereg gépesítése hiányos volt: a korszerű harckocsi mellett még lovas alakulatok is mentek a frontra, kevés nehézfegyverrel."
+  },
+  "311873": {
+   "ev": 1942,
+   "hely": "Oroszország, Don-kanyar",
+   "leiras": "Az 1. tábori páncéloshadosztály német gyártmányú harckocsija.",
+   "adomanyozo": "Martin Ferenc",
+   "kerdes": "A harckocsi német gyártmányú. Mire következtetsz ebből Magyarország és Németország háborús kapcsolatára?",
+   "valasz": "Magyarország a németek szövetségeseként, német követelésre küldte ki a 2. hadsereget, és a fegyverzet egy részét is tőlük kapta. Kevés ilyen harckocsi jutott, 1943 januárjában a hadsereg súlyos vereséget szenvedett."
+  },
+  "24709": {
+   "ev": 1945,
+   "hely": "Budapest, Duna-part",
+   "leiras": "A lerombolt Lánchíd és a romos királyi palota Pestről nézve.",
+   "adomanyozo": "Kurutz Márton",
+   "kerdes": "Milyen pusztítás nyomait látod? Kik robbantották fel a hidakat, és mi volt a céljuk?",
+   "valasz": "A híd pályája a Dunába szakadt, a palota kiégett, a rakparton törmelék hever. A visszavonuló német csapatok robbantották fel a hidakat, hogy lassítsák a szovjet hadsereg előrenyomulását."
+  },
+  "72841": {
+   "ev": 1944,
+   "hely": "Budapest",
+   "leiras": "Sárga csillaggal megjelölt ház kapuja, amelyet zsidónak minősített emberek kényszerlakhelyéül jelöltek ki.",
+   "adomanyozo": "Lissák Tivadar",
+   "kerdes": "Mit jelentett a kapura tett csillag? A jogfosztás melyik lépését mutatja a kép?",
+   "valasz": "A zsidónak minősített lakosokat kijelölt, megjelölt házakba kényszerítették. Ez az elkülönítés lépése volt: megelőzte a vagyon elvétele és a sárga csillag kötelező viselése, vidéken pedig a gettósítást a deportálás követte."
+  },
+  "72695": {
+   "ev": 1944,
+   "hely": "Budapest",
+   "leiras": "Hirdetmény a zsidó tulajdonban lévő rádiókészülékek beszolgáltatásáról (április 21.).",
+   "adomanyozo": "Lissák Tivadar",
+   "kerdes": "Ki adta ki a hirdetményt? Miért volt a rádió elvétele a jogfosztás súlyos lépése?",
+   "valasz": "A magyar kereskedelem- és közlekedésügyi miniszter, tehát a magyar állam is részt vett a jogfosztásban. A rádió elvétele a tulajdon elrablása volt, és elvágta az embereket a hírektől, így kiszolgáltatottabbá váltak."
+  },
+  "79018": {
+   "ev": 1955,
+   "hely": "Budapest, Felvonulási tér",
+   "leiras": "Ünnepi felvonulás a Sztálin-szobor előtt; a vezetők a talapzatról integetnek.",
+   "adomanyozo": "Berkó Pál",
+   "kerdes": "Hol állnak a vezetők, és mekkorának látszanak a szoborhoz képest? Mit üzen ez az elrendezés?",
+   "valasz": "A hatalmas szobor lábánál, a tömeg fölött állnak. Az elrendezés a személyi kultuszt és a Szovjetunióhoz való igazodást fejezte ki. A szobrot 1956. október 23-án döntötték le."
+  },
+  "2495": {
+   "ev": 1956,
+   "hely": "Sztálinváros (ma Dunaújváros)",
+   "leiras": "A Vasmű út az új lakóházakkal.",
+   "adomanyozo": "UVATERV",
+   "kerdes": "Milyen az épületek stílusa? Miért épült teljesen új város a vasmű mellé?",
+   "valasz": "Oszlopos, díszes, szabályos: a szocialista realizmus jellemzői. A város az ötéves terv erőltetett nehézipari fejlesztésének jelképe volt, a „vas és acél országa” jelszó jegyében a vasmű munkásainak épült."
+  },
+  "77270": {
+   "ev": 1989,
+   "hely": "Budapest, Hősök tere",
+   "leiras": "Tömeg az 1956-os hősök újratemetésén, június 16-án.",
+   "adomanyozo": "tm",
+   "kerdes": "Kiket temettek újra ezen a napon? Miért lett az esemény a rendszerváltás jelképe?",
+   "valasz": "Nagy Imrét és mártírtársait. A százezres, szabadon gyászoló tömeg nyilvánosan elutasította a megtorlást, amelyre a Kádár-rendszer épült, így az esemény a rendszer végét jelezte.",
+   "szint": "emelt"
+  },
+  "60939": {
+   "ev": 1961,
+   "hely": "Tiszalök",
+   "leiras": "A tiszalöki vízlépcső és vízerőmű a Tiszán.",
+   "adomanyozo": "Lencse Zoltán",
+   "kerdes": "Miért kellett a folyót felduzzasztani ahhoz, hogy áramot termeljen? Miért kicsi a magyarországi vízerőművek teljesítménye?",
+   "valasz": "A Tisza esése kicsi, ezért a duzzasztás hozza létre a turbinákhoz szükséges szintkülönbséget. Magyarország nagyrészt síkság, így kevés vízenergia hasznosítható gazdaságosan."
+  },
+  "15844": {
+   "ev": 1974,
+   "hely": "Balatonszéplak",
+   "leiras": "A Balaton déli partja a levegőből, stranddal, stéggel és szállodával.",
+   "adomanyozo": "Urbán Tamás",
+   "kerdes": "Figyeld meg, milyen messze állnak a fürdőzők a parttól! Mire következtetsz a tó mélységéről, és miért előnyös ez a turizmusnak?",
+   "valasz": "A víz a parttól távol is sekély. Ezért gyorsan felmelegszik, és a gyerekes családoknak is biztonságosabb. A part beépítése viszont terheli a tó élővilágát és vízminőségét."
+  },
+  "15857": {
+   "ev": 1970,
+   "hely": "Martonvásár",
+   "leiras": "Az M7-es autópálya építése.",
+   "adomanyozo": "Urbán Tamás",
+   "kerdes": "Melyik két fontos célpontot köti össze az M7-es? Milyen gazdasági és környezeti hatása lehet egy autópálya megépítésének?",
+   "valasz": "Budapestet a Balatonnal. Gyorsítja a közlekedést, élénkíti a turizmust és vonzza a vállalatokat, ugyanakkor termőföldet foglal, zajjal jár és feldarabolja az élőhelyeket."
+  },
+  "53329": {
+   "ev": 1977,
+   "hely": "Miskolc-Diósgyőr",
+   "leiras": "A Lenin Kohászati Művek, elöl az épülő acélmű.",
+   "adomanyozo": "Balázs Lajos",
+   "kerdes": "Milyen nyersanyagok és energiahordozók kellenek az acélgyártáshoz? Mi történt a hasonló nehézipari üzemekkel 1989 után?",
+   "valasz": "Vasérc és koksz (szén), valamint sok energia. A veszteséges nehézipar a rendszerváltás után összeomlott, tömegek váltak munkanélkülivé, ezért gazdasági szerkezetváltásra volt szükség."
+  },
+  "26450": {
+   "ev": 1930,
+   "hely": "Pontos helyszín nélkül",
+   "leiras": "Kézi kaszás aratás; a levágott gabonát a marokszedő gyűjti.",
+   "adomanyozo": "Nagy László",
+   "kerdes": "Milyen eszközzel és hogyan megosztva dolgoznak? Hasonlítsd össze a mai gabonatermesztéssel: miben más a munkaerő és a gépek szerepe?",
+   "valasz": "A férfi kaszál, a nő kévébe gyűjti a gabonát. Ez kézi, munkaerő-igényes termelés; ma egy kombájn néhány óra alatt elvégzi sok ember munkáját, ezért jóval kevesebben élnek a mezőgazdaságból."
   }
  },
  "leckek": {
@@ -125,6 +254,7 @@
    319495
   ],
   "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1053": [
+   79018,
    195428,
    112580,
    319495
@@ -135,7 +265,8 @@
    142490
   ],
   "a14e4215-6740-4b45-b69d-1f7ef9e92969:1004": [
-   207590
+   207590,
+   53329
   ],
   "a14e4215-6740-4b45-b69d-1f7ef9e92969:1003": [
    67197
@@ -144,7 +275,85 @@
    66068
   ],
   "92db1fb3-5a0c-4515-9509-e115fd3d59f6:1101": [
-   66068
+   66068,
+   53329
+  ],
+  "bc2c4659-bc56-4160-8380-9e0a11d9f3ab:1000": [
+   163977,
+   236828
+  ],
+  "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1251": [
+   163977,
+   32173,
+   311873,
+   24709
+  ],
+  "216b6b1a-bb9e-430f-9914-6d99ffb748b2:1001": [
+   32173
+  ],
+  "216b6b1a-bb9e-430f-9914-6d99ffb748b2:1150": [
+   32173
+  ],
+  "216b6b1a-bb9e-430f-9914-6d99ffb748b2:1100": [
+   26450
+  ],
+  "216b6b1a-bb9e-430f-9914-6d99ffb748b2:1200": [
+   311819,
+   311873
+  ],
+  "216b6b1a-bb9e-430f-9914-6d99ffb748b2:1250": [
+   24709
+  ],
+  "216b6b1a-bb9e-430f-9914-6d99ffb748b2:1251": [
+   72841,
+   72695
+  ],
+  "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1252": [
+   72841,
+   72695
+  ],
+  "a0b3d019-d854-4e0f-a4fd-bcafcae7d35c:1000": [
+   24709
+  ],
+  "a0b3d019-d854-4e0f-a4fd-bcafcae7d35c:1001": [
+   24709
+  ],
+  "a0b3d019-d854-4e0f-a4fd-bcafcae7d35c:1100": [
+   79018,
+   2495
+  ],
+  "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1003": [
+   2495
+  ],
+  "a0b3d019-d854-4e0f-a4fd-bcafcae7d35c:1250": [
+   77270
+  ],
+  "74affe1a-b83b-4ef7-b3d2-ac156923284a:1000": [
+   77270
+  ],
+  "a14e4215-6740-4b45-b69d-1f7ef9e92969:1002": [
+   60939
+  ],
+  "92db1fb3-5a0c-4515-9509-e115fd3d59f6:1105": [
+   15844
+  ],
+  "a14e4215-6740-4b45-b69d-1f7ef9e92969:1153": [
+   15844
+  ],
+  "92db1fb3-5a0c-4515-9509-e115fd3d59f6:1204": [
+   15857
+  ],
+  "a14e4215-6740-4b45-b69d-1f7ef9e92969:1151": [
+   15857
+  ],
+  "92db1fb3-5a0c-4515-9509-e115fd3d59f6:1104": [
+   53329
+  ],
+  "92db1fb3-5a0c-4515-9509-e115fd3d59f6:1202": [
+   26450
+  ],
+  "a14e4215-6740-4b45-b69d-1f7ef9e92969:1050": [
+   26450
   ]
  }
 }

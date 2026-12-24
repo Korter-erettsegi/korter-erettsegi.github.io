@@ -22,6 +22,11 @@ test('diák csak a jóváhagyott fotót látja, a tanár mindet', () => {
   assert.deepEqual(leckeFotoi(adat, kulcs, new Map([[reviewId(ids[1]), 'jovahagyva'], [reviewId(ids[0]), 'javitando']]), false).map((f) => f.id), [ids[1]]);
   assert.deepEqual(leckeFotoi(adat, 'nincs:1', new Map(), true), []);
 });
+test('az emelt szintű fotó középszinten nem látszik a diáknak', () => {
+  const k = Object.keys(adat.leckek).find((x) => adat.leckek[x].includes(77270)); const st = new Map([[reviewId(77270), 'jovahagyva']]);
+  const van = (szint) => leckeFotoi(adat, k, st, false, szint).some((f) => f.id === 77270);
+  assert.equal(van('kozep'), false); assert.equal(van('emelt'), true);
+});
 test('a forrásmegjelölés a Fortepan által kért alakú', () => {
   assert.equal(jelzet(adat.fotok[238051]), 'FORTEPAN / Bor Ambrus');
   assert.ok(fotoUrl(1).endsWith('/480/fortepan_1.jpg'));

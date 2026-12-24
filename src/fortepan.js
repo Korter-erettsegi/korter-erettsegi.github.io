@@ -7,9 +7,10 @@ export const fotoLap = (id) => `https://fortepan.hu/hu/photos/?id=${id}`;
 export const jelzet = (f) => `FORTEPAN / ${f.adomanyozo}`;
 export const reviewId = (id) => `fp:${id}`;
 
-export function leckeFotoi(adat, lessonKey, statusz, isTeacher) {
+// az emelt szintű követelményhez tartozó fotót középszinten a diák nem látja
+export function leckeFotoi(adat, lessonKey, statusz, isTeacher, szint = 'emelt') {
   return (adat?.leckek?.[lessonKey] || [])
     .filter((id) => adat.fotok[id])
     .map((id) => ({ id, ...adat.fotok[id], statusz: statusz.get(reviewId(id)) || '' }))
-    .filter((f) => isTeacher || f.statusz === 'jovahagyva');
+    .filter((f) => isTeacher || (f.statusz === 'jovahagyva' && (f.szint !== 'emelt' || szint === 'emelt')));
 }
