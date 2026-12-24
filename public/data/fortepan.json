@@ -1,0 +1,150 @@
+{
+ "licenc": "CC BY-SA 3.0",
+ "fotok": {
+  "238068": {
+   "ev": 1956,
+   "hely": "Budapest, Andrássy (akkor Sztálin) út",
+   "leiras": "Tüntetők az október 25-e délutáni „véres zászlós” tüntetésen.",
+   "adomanyozo": "Bor Ambrus",
+   "kerdes": "Milyen zászlókat visznek a felvonulók? Mire következtetsz ezekből, ha tudod, hogy a kép október 25-én délután készült?",
+   "valasz": "Nemzeti színű és sötét gyászzászló látszik. A tüntetők egyszerre álltak ki a forradalom mellett és gyászolták az áldozatokat: aznap a Kossuth téren a fegyvertelen tömegbe lőttek."
+  },
+  "238051": {
+   "ev": 1956,
+   "hely": "Budapest, Üllői út, a Kilián laktanyánál",
+   "leiras": "Kilőtt harckocsik; balra az átjáró a Corvin köz felé vezet.",
+   "adomanyozo": "Bor Ambrus",
+   "kerdes": "Milyen harcmodorra utal, hogy páncélosok a belváros szűk utcáinál semmisültek meg? Miért volt ez a hely a harcok egyik központja?",
+   "valasz": "Városi rajtaütésekre: a felkelők a kapualjakból és közökből támadtak, gyakran Molotov-koktéllal. A Corvin köz jól védhető volt, és egy fontos útkereszteződést ellenőrzött."
+  },
+  "238077": {
+   "ev": 1956,
+   "hely": "Budapest",
+   "leiras": "Őrizetlen pénzgyűjtő láda az utcán; a Magyar Írók Szövetsége helyezte ki.",
+   "adomanyozo": "Bor Ambrus",
+   "kerdes": "Mi a szokatlan a képen? Mit akartak üzenni a láda kihelyezői a forradalomról?",
+   "valasz": "A nyitott, pénzzel teli ládát senki sem őrzi. Azt mutatja, hogy a forradalom résztvevői tisztának, erkölcsösnek tartották a mozgalmukat, és összefogtak az áldozatok családjáért."
+  },
+  "239212": {
+   "ev": 1956,
+   "hely": "Budapest, budai Vár",
+   "leiras": "A Magyar Országos Levéltár épülete a november 6-i találat után napokig égett.",
+   "adomanyozo": "Bereczkyné Máthé Judit",
+   "kerdes": "A forradalom melyik szakaszához kapcsolod a képet? Milyen veszteséget okozhat egy ország számára egy levéltár pusztulása?",
+   "valasz": "A november 4-én indult szovjet támadás utáni harcokhoz. Pótolhatatlan iratok, vagyis a múlt megismerésének forrásai vesztek el."
+  },
+  "195428": {
+   "ev": 1974,
+   "hely": "Budapest, Budafok, Leányka utca",
+   "leiras": "Épülő lakótelep, az úton többek között Trabant és Moszkvics.",
+   "adomanyozo": "Bojár Sándor",
+   "kerdes": "Sorolj fel három részletet, amely a Kádár-korszak életszínvonal-politikájára utal! Mi mutatja, hogy az építkezés még tart?",
+   "valasz": "Panelházak, személyautók, új, széles út. A daruk és a félkész épület jelzik, hogy az építkezés még folyik. Az 1960–70-es években mintegy félmillió panellakás épült."
+  },
+  "112580": {
+   "ev": 1974,
+   "hely": "Budapest, József Attila lakótelep",
+   "leiras": "Az Ezüst Sirály étterem és eszpresszó pultja.",
+   "adomanyozo": "Bauer Sándor",
+   "kerdes": "Keress a pult fölött egy nyugati márkajelzést! Mire következtetsz abból, hogy egy lakótelepi eszpresszóban jelen lehetett?",
+   "valasz": "Pepsi-embléma látható. A rendszer engedett a fogyasztási igényeknek, és nyugati termékek is megjelentek. Ez a „kádári alku” része volt: szerény jólét a politikai távolmaradásért cserébe."
+  },
+  "319495": {
+   "ev": 1974,
+   "hely": "Tiszaújváros (akkor Leninváros)",
+   "leiras": "Kilátás a víztoronyból a városközpontra.",
+   "adomanyozo": "Szebeni András",
+   "kerdes": "Miből látszik, hogy a várost egységes terv szerint építették? Mit árul el a korabeli neve?",
+   "valasz": "Azonos típusú, sorba rendezett lakóházak, széles utak és nagy park alkotja. A Leninváros név a szocialista ideológiát fejezte ki; a rendszerváltás után kapott új nevet."
+  },
+  "195684": {
+   "ev": 1970,
+   "hely": "Csenger",
+   "leiras": "Katonák az elárasztott faluban, a tavaszi árvíz idején.",
+   "adomanyozo": "Bojár Sándor",
+   "kerdes": "Milyen kárt látsz a háttérben? Miért különösen veszélyeztetett árvízkor a Felső-Tisza és a Szamos vidéke?",
+   "valasz": "Egy ház fala leomlott. A folyók vízgyűjtője a Kárpátok hegyvidékén van, ahonnan hóolvadáskor vagy nagy esőzéskor gyorsan zúdul le a víz a síkságra."
+  },
+  "142488": {
+   "ev": 1970,
+   "hely": "Magyarország, pontos helyszín nélkül",
+   "leiras": "Homokzsákokkal körbevett buzgár (a gát mögött feltörő víz).",
+   "adomanyozo": "Péterffy István",
+   "kerdes": "A buzgárnál a víz a gát alatt átszivárogva tör fel. Miért raknak köré homokzsákokból gyűrűt, és miért nem egyszerűen betömik?",
+   "valasz": "A gyűrűben megemelkedő víz ellennyomást ad, ezért lassul az áramlás, és a víz nem mossa ki a talajt a gát alól. Ha betömnék, a víz mellette törne fel."
+  },
+  "142490": {
+   "ev": 1970,
+   "hely": "Szeged, Tisza-part",
+   "leiras": "Homokzsákok töltése a tavaszi árvíz idején.",
+   "adomanyozo": "Péterffy István",
+   "kerdes": "Megelőzést vagy védekezést látsz a képen? Indokold, és mondj egy-egy példát a másikra!",
+   "valasz": "Védekezést, mert az árvíz idején folyik a homokzsákolás. Megelőzés például a gátépítés, az árvízi tározó vagy az erdősítés."
+  },
+  "207590": {
+   "ev": 1967,
+   "hely": "Kincsesbánya",
+   "leiras": "Bányavasút a bauxitbánya rakodótelepénél.",
+   "adomanyozo": "FŐFOTÓ",
+   "kerdes": "Milyen színű a talaj a bánya körül? Mi okozhatja, és mire használják az itt bányászott ércet?",
+   "valasz": "Vörösesbarna, a bauxit vastartalma miatt. A bauxitból timföldet, abból elektrolízissel alumíniumot állítanak elő."
+  },
+  "67197": {
+   "ev": 1989,
+   "hely": "Paks",
+   "leiras": "A „paksi atomvonat”: az atomerőmű fűtőelemeit szállító szerelvény.",
+   "adomanyozo": "Magyar Rendőr",
+   "kerdes": "Miben különböznek a kocsik egy szokásos tehervonatétól? Mire következtetsz ebből a szállítmányra?",
+   "valasz": "Zárt, különleges, sok tengelyen futó konténerkocsik. A szállítmány nehéz és sugárveszélyes, ezért erős védelem és szigorú biztonsági előírások kellenek hozzá."
+  },
+  "66068": {
+   "ev": 1974,
+   "hely": "Komló",
+   "leiras": "Elöl a bánya altárója és szénosztályozója, mögötte lakóházak.",
+   "adomanyozo": "Magyar Rendőr",
+   "kerdes": "Mi a kapcsolat a kép előterében álló üzem és a mögötte lévő lakótelep között? Mi történhet egy ilyen várossal, ha a bánya bezár?",
+   "valasz": "A lakóházak a bányászoknak épültek, a város egyetlen iparágra támaszkodott. A bánya bezárása munkanélküliséget és elvándorlást okoz, ezért gazdasági szerkezetváltásra van szükség."
+  }
+ },
+ "leckek": {
+  "a0b3d019-d854-4e0f-a4fd-bcafcae7d35c:1150": [
+   238068,
+   238051,
+   238077,
+   239212
+  ],
+  "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1254": [
+   238068,
+   238051,
+   238077,
+   239212
+  ],
+  "a0b3d019-d854-4e0f-a4fd-bcafcae7d35c:1200": [
+   195428,
+   112580,
+   319495
+  ],
+  "110f7d2d-ced5-4158-94e4-4d0280dbddfe:1053": [
+   195428,
+   112580,
+   319495
+  ],
+  "a14e4215-6740-4b45-b69d-1f7ef9e92969:1353": [
+   195684,
+   142488,
+   142490
+  ],
+  "a14e4215-6740-4b45-b69d-1f7ef9e92969:1004": [
+   207590
+  ],
+  "a14e4215-6740-4b45-b69d-1f7ef9e92969:1003": [
+   67197
+  ],
+  "a14e4215-6740-4b45-b69d-1f7ef9e92969:1001": [
+   66068
+  ],
+  "92db1fb3-5a0c-4515-9509-e115fd3d59f6:1101": [
+   66068
+  ]
+ }
+}

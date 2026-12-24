@@ -16,6 +16,7 @@ import EraDesk, { eraFor } from '../EraDesk.jsx';
 import Cornell from './Cornell.jsx';
 import FullText, { TkPages } from './FullText.jsx';
 import AtlasMaps from '../AtlasMaps.jsx';
+import KorabeliFotok from '../KorabeliFotok.jsx';
 import { leckeExtras, withExtras } from '../leckeExtra.js';
 import { Timeline, periodsOf, mindmapOf } from './NoteVisuals.jsx';
 import MindMap from './MindMap.jsx';
@@ -495,6 +496,7 @@ function StudyChapterInner() {
               </div>
             )}
           </FullscreenBox>
+          <KorabeliFotok lessonKey={`${mid}:${key}`} />
           {mat?.subject === 'tortenelem' && mat?.level !== 'alt' && meta && <FgyPractice meta={meta} />}
           <div className="row gap wrap mt">
             <Link className="btn btn-primary" to={`/toronyostrom?anyag=${mid}&fejezet=${i}`}>🏰 Toronyroham ebből a fejezetből</Link>

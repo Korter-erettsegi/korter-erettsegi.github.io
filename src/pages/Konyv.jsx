@@ -11,6 +11,7 @@ import { keszSzakaszok, leckeSzoveg } from '../leckeSzoveg.js';
 import { emeltLapok, fejezetCim, helySorok, konyvLapok, lapozasIrany } from '../konyvLapok.js';
 import { useExamLevel } from '../reqHighlight.js';
 import AtlasMaps from '../AtlasMaps.jsx';
+import KorabeliFotok from '../KorabeliFotok.jsx';
 import { KonyvFeladatok, KonyvJegyzet, useJegyzet } from '../KonyvReszek.jsx';
 import { useEmeltAccess } from '../features.js';
 import { EMELT_MID } from './EmeltSzobeli.jsx';
@@ -124,6 +125,7 @@ function Fejezet({ lap, mats, subj, kotet, nyitva, setNyitva, onNagyit }) {
       {full && <>
         {jegyzetLap}
         <AtlasMaps maps={s?.maps} />
+        <KorabeliFotok lessonKey={`${lesson.mid}:${lesson.idx}`} />
         <TankonyviAbrak key={lesson.key} imgs={s?.imgs} cim={cim} />
         {s && <KonyvFeladatok lesson={lesson} meta={{ title: s.label, from: s.from, to: s.to, scope: s.scope }} subject={subj} szint={szint} szoveg={anyag} temak={temak} />}
         <p className="small konyv-noprint"><Link to={lesson.to}>A lecke megnyitása jegyzettel és gyakorlással →</Link></p>
