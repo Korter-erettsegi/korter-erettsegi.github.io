@@ -3181,3 +3181,5 @@ body.fabs-hide :is(.back-btn, .room-dock:not(:has(.room-dock-panel))) { transfor
 .kfoto-card img { display: block; width: 100%; height: 220px; object-fit: contain; }
 .kfoto-card figcaption { padding: 10px 12px; }
 .kfoto-card figcaption p { margin: 0 0 8px; }
+.sz-card-meta { color: var(--fg) !important; font-weight: 600; font-size: .85rem !important; }
+.sz-card-leckek a { font-weight: 600; }
