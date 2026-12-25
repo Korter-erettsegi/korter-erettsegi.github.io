@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../App.jsx';
 import { useSubject, DEMIK_MID } from '../subject.jsx';
-import { useDemikAccess, useEmeltAccess } from '../features.js';
+import { useDemikAccess, useEmeltAccess, useSavariaAccess } from '../features.js';
 import LearnMi from './LearnMi.jsx';
 import GombSor from '../ui/GombSor.jsx';
 import Kereso from '../Kereso.jsx';
@@ -22,6 +22,7 @@ const savedMi = () => { try { return localStorage.getItem(MI_KEY) === '1'; } cat
 export default function Learn() {
   const miOk = useDemikAccess();
   const emeltOk = useEmeltAccess();
+  const savariaOk = useSavariaAccess();
   const [sp, setSp] = useSearchParams();
   const mi = miOk && (sp.has('t') ? sp.get('t') === 'mi' : savedMi());
   const setMi = (on) => {
@@ -73,7 +74,7 @@ export default function Learn() {
     ...(!geo && emeltOk ? [['Emelt szint', [g('/szobeli-emelt', 'Emelt szóbeli, 30 témakör')]]] : []),
     ['Jegyzet, fogalom', [g('/tanulas', 'Cornell-jegyzetek', 'cornell'), g('/tanulas', 'Gondolattérképek', 'terkep'), g('/tanulas', 'Tanulókártyák', 'fogalmak'), g('/kovetelmenyek', 'Fogalomtár'), !geo && g('/fogalomfejto', 'Fogalomfejtő'), !geo && g('/folyamatok', 'Nagy ívek')]],
     ['Térkép, forrás', [g(geo ? '/foldtortenet' : '/foldgomb', 'Földgömb'), geo ? g('/abratar', 'Ábratár') : g('/forrasok', 'Forrásgyűjtemény'), geo && g('/modellek', 'Labor')]],
-    ['Felfedezés', [g('/csarnokok', 'Korszakok csarnokai'), g('/tanulj-tanulni', 'Tanulj tanulni'), !geo && g('/savaria', 'Savaria felkészülés')]],
+    ['Felfedezés', [g('/csarnokok', 'Korszakok csarnokai'), g('/tanulj-tanulni', 'Tanulj tanulni'), !geo && savariaOk && g('/savaria', 'Savaria felkészülés')]],
     ['Témakör', topics.map((t) => g(`/temakor/${t.key}`, t.title))],
   ];
 
@@ -94,7 +95,7 @@ export default function Learn() {
             desc="Szintfelmérés, heti terv, hibák ismétlése, próbaérettségi és napi kvíz." />
           <LearningCard to="/konyv" icon="tankonyvek" title="Könyv"
             desc="Lapozható könyv a leckékből, atlaszoldalakkal és gyakorló feladatokkal, nyomtatható." />
-          {!geo && <LearningCard featured to="/savaria" icon="iskola" title="Savaria felkészülés"
+          {!geo && savariaOk && <LearningCard featured to="/savaria" icon="iskola" title="Savaria felkészülés"
             desc="XXVIII. Savaria történelemverseny, január 7. Két kategória leckékkel, gyakorló feladatokkal és 120 perces próbával." />}
           {!geo && emeltOk && <LearningCard featured to="/szobeli-emelt" icon="iskola" title="Emelt szóbeli, 30 témakör"
             desc="A 2027-es hivatalos témakörök kidolgozva, Cornell-jegyzettel, könyvként is." />}

@@ -15,7 +15,7 @@ import { HeroProvider, HeroBadge, Toasts } from './hero.jsx';
 import Dock from './Dock.jsx';
 import RoomBackdrop from './RoomBackdrop.jsx';
 import BackButton from './BackButton.jsx';
-import { useFeatures, useExamAccess } from './features.js';
+import { useFeatures, useExamAccess, useSavariaAccess } from './features.js';
 import Landing from './pages/Landing.jsx';
 import { supabase, hasBackend } from './supabase.js';
 import Home from './pages/Home.jsx';
@@ -198,6 +198,7 @@ function ProfileMenu({ onClose, sheet }) {
   const { isTeacher, student, preview } = useAuth();
   const out = useLogout();
   const has = useFeatures();
+  const savaria = useSavariaAccess();
   const oral = useOralMenu();
   const ref = useRef(null);
   useEffect(() => {
@@ -222,7 +223,7 @@ function ProfileMenu({ onClose, sheet }) {
       {oral && <Link role="menuitem" to="/szobeli" className="ah-menu-oral" onClick={() => { oral.go(); onClose(); }}><MenuIcon name="diasorok" /><span>Szóbeli témakörök<small>{oral.which}</small></span></Link>}
       {has('korszakok') && <Link role="menuitem" to="/korszakok" onClick={onClose}><MenuIcon name="tanulok" />Korszakok</Link>}
       <Link role="menuitem" to="/tanulasi-ut" onClick={onClose}><MenuIcon name="iranytu" />Tanulási út</Link>
-      <Link role="menuitem" to="/savaria" onClick={onClose}><MenuIcon name="iskola" />Savaria felkészülés</Link>
+      {savaria && <Link role="menuitem" to="/savaria" onClick={onClose}><MenuIcon name="iskola" />Savaria felkészülés</Link>}
       <Link role="menuitem" to="/haladasom" onClick={onClose}><MenuIcon name="haladas" />Haladásom</Link>
       <Link role="menuitem" to="/pontszamito" onClick={onClose}><MenuIcon name="szamologep" />Érettségi pontszámító</Link>
       <Link role="menuitem" to="/uzenofal" onClick={onClose}><MenuIcon name="uzenofal" />Üzenőfal</Link>
@@ -263,8 +264,10 @@ function Header() {
   useEffect(() => { setMenu(false); }, [loc.pathname]);
   const unread = useChatUnread();
   const oral = useOralMenu();
+  const savaria = useSavariaAccess();
   const items = [...MAIN, ...(oral ? [['/szobeli', 'diasorok', <span key="o" className="ah-oral">Szóbeli témakörök<small>{oral.which}</small></span>, oral.go]] : []),
     ...(has('korszakok') ? [['/korszakok', 'tanulok', 'Korszakok']] : []),
+    ...(savaria ? [['/savaria', 'tortenelem', 'Savaria']] : []),
     ...(isTeacher && !preview ? [['/tanar/eredmenyek', 'vazlatok', 'Eredmények'], ['/tanar/haladas', 'iskola', 'Diákjaim haladása'], ['/tanar/statisztika', 'haladas', 'Érettségi statisztika']] : [['/haladasom', 'haladas', 'Haladásom']])];
   const onOral = /^\/szobeli(\/|$)/.test(loc.pathname);
   const activeOf = (to) => (to === '/' ? loc.pathname === '/' : (loc.pathname === to || loc.pathname.startsWith(`${to}/`) || (doorOf(loc.pathname) === to && !(oral && onOral))));
