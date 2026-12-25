@@ -184,6 +184,9 @@ function AuthProvider({ children }) {
 
 // Profil és további beállítások (lenyíló menü; mobilon alulról felnyíló lap)
 // kilépés: a diák a kódos belépésből, a tanár a fiókjából; diáknézetben vissza a tanári nézetbe
+// szűk fejlécben (ikon fölött, felirat alatta) a hosszú menüpontok rövid felirata
+const ROVID = { '/tanar/haladas': 'Haladás', '/tanar/statisztika': 'Statisztika', '/szobeli': 'Szóbeli', '/tanar/eredmenyek': 'Eredmények' };
+
 function useLogout() {
   const { isTeacher, student, logoutStudent, preview } = useAuth();
   if (student && !isTeacher) return { label: preview ? 'Vissza a tanári nézetbe' : 'Kilépés', run: logoutStudent };
@@ -262,12 +265,12 @@ function Header() {
   const oral = useOralMenu();
   const items = [...MAIN, ...(oral ? [['/szobeli', 'diasorok', <span key="o" className="ah-oral">Szóbeli témakörök<small>{oral.which}</small></span>, oral.go]] : []),
     ...(has('korszakok') ? [['/korszakok', 'tanulok', 'Korszakok']] : []),
-    ...(isTeacher && !preview ? [['/tanar/eredmenyek', 'haladas', 'Eredmények'], ['/tanar/haladas', 'haladas', 'Diákjaim haladása'], ['/tanar/statisztika', 'szamologep', 'Érettségi statisztika']] : [['/haladasom', 'haladas', 'Haladásom']])];
+    ...(isTeacher && !preview ? [['/tanar/eredmenyek', 'vazlatok', 'Eredmények'], ['/tanar/haladas', 'iskola', 'Diákjaim haladása'], ['/tanar/statisztika', 'haladas', 'Érettségi statisztika']] : [['/haladasom', 'haladas', 'Haladásom']])];
   const onOral = /^\/szobeli(\/|$)/.test(loc.pathname);
   const activeOf = (to) => (to === '/' ? loc.pathname === '/' : (loc.pathname === to || loc.pathname.startsWith(`${to}/`) || (doorOf(loc.pathname) === to && !(oral && onOral))));
   const [navRef, bar] = useSlidingIndicator([loc.pathname, inside, fit]);
   // ha a menü nem fér el (képernyőméret, nagyítás, tanári gombok), lépésenként tömörödik: 1) kisebb közök, alcím nélkül,
-  // 2) csak az aktív pont felirata, 3) csak ikonok – így sosem csúszik rá a jobb oldali ikonokra
+  // 2) ikon fölött kis felirat, 3) ugyanez rövid felirattal és szűkebben – a cím mindig látszik, és sosem csúszik rá a jobb oldali ikonokra
   const navEl = useRef(null);
   useLayoutEffect(() => {
     const el = navEl.current; if (!el) return;
@@ -290,7 +293,7 @@ function Header() {
           <nav className="ah-nav" aria-label="Fő menü" ref={(el) => { navEl.current = el; if (typeof navRef === 'function') navRef(el); else if (navRef) navRef.current = el; }}>
             {items.map(([to, ic, label, onClick]) => (
               <NavLink key={to} to={to} end={to === '/'} onClick={onClick} className={activeOf(to) ? 'active' : ''} aria-current={activeOf(to) ? 'page' : undefined} title={typeof label === 'string' ? label : `Szóbeli témakörök (${oral?.which})`}>
-                <MenuIcon name={ic} /><span className="ah-lbl">{label}</span>
+                <MenuIcon name={ic} /><span className="ah-lbl"><span className="ah-hosszu">{label}</span>{ROVID[to] && <span className="ah-rovid">{ROVID[to]}</span>}</span>
               </NavLink>
             ))}
             {bar && <i className="ah-bar" style={{ transform: `translateX(${bar.left}px)`, width: bar.width }} aria-hidden />}
