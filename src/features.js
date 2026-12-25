@@ -40,3 +40,11 @@ export function useExamAccess() {
   const has = useFeatures();
   return (subject) => has(`szobeli_${subject === 'foldrajz' ? 'foldrajz' : 'tortenelem'}`);
 }
+
+// Savaria felkészülés: a tanár egész osztálynak ('savaria') vagy diákonként ('savaria:<diák azonosító>') osztja meg
+export const SAVARIA_FEATURE = 'savaria';
+export function useSavariaAccess() {
+  const has = useFeatures();
+  const { student } = useAuth();
+  return has(SAVARIA_FEATURE) || Boolean(student?.memberId && has(`${SAVARIA_FEATURE}:${student.memberId}`));
+}

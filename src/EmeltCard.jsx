@@ -8,7 +8,8 @@ import { useEmeltAccess, EMELT_FEATURE } from './features.js';
 import { toast } from './hero.jsx';
 import { MenuIcon } from './ui/kit.jsx';
 
-function SharePicker({ onClose }) {
+// „Ki láthatja?” választó: osztályonként vagy diákonként kapcsol egy funkciót (feature_classes)
+export function SharePicker({ onClose, feature = EMELT_FEATURE, cim = 'Ki láthatja az Emelt szóbeli témaköröket?', leiras = 'Akit kipipálsz, annak a kezdőlapján és a Tanulás fülön megjelenik a 30 emelt szóbeli témakör, és a leckékből játszhat is. A többiek nem látják.' }) {
   const [classes, setClasses] = useState([]);
   const [cls, setCls] = useState('');
   const [students, setStudents] = useState(null);
@@ -28,7 +29,7 @@ function SharePicker({ onClose }) {
     (async () => {
       const [{ data: st, error }, { data: f }] = await Promise.all([
         supabase.rpc('teacher_progress', { p_class: cls }),
-        supabase.from('feature_classes').select('feature').eq('class_id', cls).like('feature', `${EMELT_FEATURE}%`),
+        supabase.from('feature_classes').select('feature').eq('class_id', cls).like('feature', `${feature}%`),
       ]);
       if (off) return;
       if (error) toast(error.message, 'bad');
@@ -53,8 +54,8 @@ function SharePicker({ onClose }) {
     setOn((s) => { const n = new Set(s); if (want) n.add(feature); else n.delete(feature); return n; });
     return true;
   };
-  const whole = on.has(EMELT_FEATURE);
-  const key = (id) => `${EMELT_FEATURE}:${id}`;
+  const whole = on.has(feature);
+  const key = (id) => `${feature}:${id}`;
   const setAll = async (want) => {
     for (const s of students || []) { if (on.has(key(s.id)) !== want) { if (!(await set(key(s.id), want))) return; } }
   };
@@ -62,13 +63,13 @@ function SharePicker({ onClose }) {
 
   return (
     <div className="modal-back" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="modal emelt-share" role="dialog" aria-modal="true" aria-label="Ki láthatja az Emelt szóbeli témaköröket?">
+      <div className="modal emelt-share" role="dialog" aria-modal="true" aria-label={cim}>
         <div className="row space center-v"><h2 className="m0">Ki láthatja?</h2><button className="btn btn-sm" onClick={onClose}>✕</button></div>
-        <p className="small muted">Akit kipipálsz, annak a kezdőlapján és a Tanulás fülön megjelenik a 30 emelt szóbeli témakör, és a leckékből játszhat is. A többiek nem látják.</p>
+        <p className="small muted">{leiras}</p>
         <div className="seg wrap">{classes.map((c) => <button key={c.id} className={cls === c.id ? 'on' : ''} onClick={() => setCls(c.id)}>{c.name}</button>)}</div>
         {students === null ? <p className="muted">Betöltés…</p> : (
           <>
-            <label className="check emelt-whole"><input type="checkbox" checked={whole} disabled={busy} onChange={(e) => set(EMELT_FEATURE, e.target.checked)} /> <b>Az egész osztály</b> (az új diákok is)</label>
+            <label className="check emelt-whole"><input type="checkbox" checked={whole} disabled={busy} onChange={(e) => set(feature, e.target.checked)} /> <b>Az egész osztály</b> (az új diákok is)</label>
             {!whole && (
               <>
                 <div className="row gap wrap"><button className="btn btn-sm" disabled={busy} onClick={() => setAll(true)}>Mindenkit kijelöl</button><button className="btn btn-sm" disabled={busy} onClick={() => setAll(false)}>Senkit</button></div>

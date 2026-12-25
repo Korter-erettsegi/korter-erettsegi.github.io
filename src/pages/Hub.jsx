@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../App.jsx';
-import { useFeatures } from '../features.js';
+import { useFeatures, useEmeltAccess } from '../features.js';
+import GombSor, { HUB_SOROK } from '../ui/GombSor.jsx';
 import { useAllowed, useSubject, SubjectTabs } from '../subject.jsx';
 import Kereso from '../Kereso.jsx';
 import { MenuIcon, SubjectSwitcher, LearningCard as LearningCardLite } from '../ui/kit.jsx';
@@ -114,6 +115,28 @@ function GameGrid({ list }) {
   );
 }
 
+// a gombsor olyan oldalai, amelyek nem kártyák a gyűjtőoldalon: [felirat, tantárgy (ha csak az egyiknél), csak emelt]
+const EXTRA = { '/tanulasi-ut': ['Tanulási út'], '/szobeli-emelt': ['Emelt szóbeli, 30 témakör', 'tortenelem', true] };
+
+// „Mit keresel?” gombsor a gyűjtőoldal tetején: a látható funkciók csoportokban, a maradék az „Egyéb” sorban
+function HubGombSor({ door, list }) {
+  const [subj] = useSubject();
+  const emelt = useEmeltAccess();
+  const cim = Object.fromEntries(list.map((f) => [f[1], f[3]]));
+  const ut = (to) => (to === '/foldgomb' && subj === 'foldrajz' ? '/foldtortenet' : to);
+  const gomb = (to) => {
+    if (cim[to]) return { to: ut(to), label: cim[to] };
+    const e = EXTRA[to];
+    if (!e || (e[1] && e[1] !== subj) || (e[2] && !emelt)) return null;
+    return { to, label: e[0] };
+  };
+  const sorok = (HUB_SOROK[door] || []).map(([c, utak]) => [c, utak.map(gomb)]);
+  const benne = new Set((HUB_SOROK[door] || []).flatMap(([, u]) => u));
+  const maradek = list.filter((f) => !benne.has(f[1])).map((f) => ({ to: ut(f[1]), label: f[3] }));
+  if (maradek.length) sorok.push(['Egyéb', maradek]);
+  return <GombSor cim={door === 'jatek' ? 'Mivel játszanál?' : 'Mit keresel?'} sorok={sorok} className="hub-gombsor" />;
+}
+
 const TITLES = {
   tanulok: ['Tanulok', 'tanulok'],
   gyakorlok: ['Gyakorlok', 'gyakorlok'],
@@ -129,6 +152,7 @@ export default function Hub({ door }) {
     <div className="kt-page hub">
       <div className="kt-title"><MenuIcon name={ic} size={40} /><h1>{t}</h1></div>
       {door !== 'jatek' && <SubjectSwitcher><div className="kt-search"><Kereso compact /></div></SubjectSwitcher>}
+      <HubGombSor door={door} list={list} />
       {door === 'jatek' ? <GameGrid list={list} /> : (
       <div className="kt-lgrid kt-fade" key={subj}>
         {list.map(([, to0, ic2, title, desc]) => { const to = to0 === '/foldgomb' && subj === 'foldrajz' ? '/foldtortenet' : to0; return (

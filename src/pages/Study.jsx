@@ -30,6 +30,7 @@ import { subtopicsOfLesson } from '../altemak.js';
 import { subtopicById, topicByKey } from '../graphics.js';
 import { cimSorszam } from '../cimJavitas.js';
 import { TopicBanner } from '../ui/kit.jsx';
+import GombSor from '../ui/GombSor.jsx';
 import { TimeBands, LessonGrid, GeoBoard } from './TimelineViews.jsx';
 
 const MAT_COLORS = ['#b5651d', '#2e86ab', '#7b4b94', '#2a9d8f', '#c8553d', '#5f7a2b', '#8d5a97', '#d17a22', '#3d5a80', '#9c6644', '#457b9d', '#6a4c93', '#588157'];
@@ -63,7 +64,7 @@ export function StudyHome() {
   const emeltOk = useEmeltAccess();
   useEffect(() => { const t = sp.get('t'); if (t) setSubject(t); }, []);
   // szint: érettségi vagy általános iskola (5–8. évfolyam)
-  const [alt, setAltRaw] = useState(() => sp.get('szint') === 'alt' || (() => { try { return localStorage.getItem('kortar-szint') === 'alt'; } catch { return false; } })());
+  const [alt, setAltRaw] = useState(() => sp.get('szint') === 'alt' || (sp.get('szint') !== 'erettsegi' && (() => { try { return localStorage.getItem('kortar-szint') === 'alt'; } catch { return false; } })()));
   const setAlt = (v) => { setAltRaw(v); setFilter(''); try { localStorage.setItem('kortar-szint', v ? 'alt' : 'erettsegi'); } catch { /* nincs tárhely */ } };
   useEffect(() => { setFilter(''); }, [subj]);
   const progress = useAsync(async () => {
@@ -432,6 +433,20 @@ function StudyChapterInner() {
       {(ch || ready || full.secs?.length) && (
         <>
           {ch && <KnowBox ch={ch} />}
+          <GombSor cim="Mit csinálnál ebben a fejezetben?" className="lecke-gombsor" sorok={(() => {
+            const sima = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+            const t = (k, label) => ({ label, active: tab === k, onClick: () => { setTab(k); requestAnimationFrame(() => document.querySelector('.study-panel')?.scrollIntoView({ block: 'start', behavior: sima })); } });
+            const lecke = `${mid}:${i}${al != null ? `:${al}` : ''}`;
+            const tori = mat?.subject === 'tortenelem';
+            return [
+              ['Olvasd el', [t('teljes', 'Tananyag'), t('vazlat', 'Vázlat'), t('terkep', 'Gondolattérkép'), sub0?.tk?.length && t('tankonyv', 'Tankönyv oldalai')]],
+              ['Tanuld meg', [t('cornell', 'Cornell-jegyzet'), t('fogalmak', 'Tanulókártyák'), t('evszamok', 'Évszámok'), t('szemelyek', 'Személyek és helyek')]],
+              ['Gyakorold', [t('lepesek', 'Gyakorlás'), t('ok', 'Ok és okozat'), tori && t('dontes', 'Döntések, fogalmak'),
+                tori && mat?.level !== 'alt' && { label: 'Érettségi feladatok', onClick: () => document.querySelector('.fgy-practice')?.scrollIntoView({ behavior: sima }) }]],
+              ['Játssz vele', ch ? [{ to: `/porgeto?lecke=${lecke}`, label: 'Korpörgető' }, { to: `/toronyostrom?anyag=${mid}&fejezet=${key}`, label: 'Toronyroham' }, { to: `/idoutazo?lecke=${lecke}`, label: 'Időzavar' }, { to: `/kivagyoken?lecke=${lecke}`, label: 'Álarc mögött' }] : []],
+              ['Kérdezz', [t('forrasok', 'Források'), t('kerdezz', 'Kérdezz a Mentortól'), t('video', 'Videók')]],
+            ];
+          })()} />
           <div className="study-tabs kt-lessontabs" role="tablist" aria-label="A lecke részei">
             {LESSON_TABS.filter(([k]) => k !== 'dontes' || mat?.subject === 'tortenelem').map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
             <button type="button" role="tab" aria-selected={EXTRA_TABS.some(([k]) => k === tab)} aria-expanded={more || EXTRA_TABS.some(([k]) => k === tab)} className={EXTRA_TABS.some(([k]) => k === tab) ? 'active' : ''} onClick={() => setMore(!more)}>Továbbiak ▾</button>
