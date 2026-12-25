@@ -182,8 +182,17 @@ function AuthProvider({ children }) {
 // ---------- Elrendezés ----------
 
 // Profil és további beállítások (lenyíló menü; mobilon alulról felnyíló lap)
-function ProfileMenu({ onClose, sheet }) {
+// kilépés: a diák a kódos belépésből, a tanár a fiókjából; diáknézetben vissza a tanári nézetbe
+function useLogout() {
   const { isTeacher, student, logoutStudent, preview } = useAuth();
+  if (student && !isTeacher) return { label: preview ? 'Vissza a tanári nézetbe' : 'Kilépés', run: logoutStudent };
+  if (isTeacher) return { label: 'Kilépés', run: async () => { await supabase?.auth.signOut(); window.location.hash = '#/'; } };
+  return null;
+}
+
+function ProfileMenu({ onClose, sheet }) {
+  const { isTeacher, student, preview } = useAuth();
+  const out = useLogout();
   const has = useFeatures();
   const oral = useOralMenu();
   const ref = useRef(null);
@@ -217,7 +226,7 @@ function ProfileMenu({ onClose, sheet }) {
       {isTeacher && <Link role="menuitem" to="/tanar" onClick={onClose}><MenuIcon name="beallitasok" />Tanári beállítások</Link>}
       <Link role="menuitem" to="/visszajelzes" onClick={onClose}><MenuIcon name="uzenofal" />{isTeacher ? 'Visszajelzések' : 'Értékelés, javaslat'}</Link>
       <InstallButton className="ah-menu-install" />
-      {student && !isTeacher && <button role="menuitem" type="button" className="ah-menu-out" onClick={() => { onClose(); logoutStudent(); }}>Kilépés</button>}
+      {out && <button role="menuitem" type="button" className="ah-menu-out" onClick={() => { onClose(); out.run(); }}>{out.label}</button>}
     </div>
   );
 }
@@ -236,6 +245,7 @@ const MAIN = [['/', 'kezdolap', 'Kezdőlap'], ['/tanulok', 'tanulok', 'Tanulok']
 
 function Header() {
   const { isTeacher, student, realTeacher, preview } = useAuth();
+  const logout = useLogout();
   const inside = isTeacher || student;
   const loc = useLocation();
   const has = useFeatures();
@@ -304,6 +314,7 @@ function Header() {
               {menu && <ProfileMenu onClose={() => setMenu(false)} />}
             </div>
           )}
+          {inside && logout && !preview && <button type="button" className="ah-teacher-link ah-kilepes ah-hide-s" onClick={logout.run}>{logout.label}</button>}
         </div>
       </div>
     </header>
