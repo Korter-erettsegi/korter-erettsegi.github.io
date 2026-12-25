@@ -4,6 +4,8 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { joinClass } from '../student.js';
 import { useAuth } from '../App.jsx';
 import { SeasonGreeting } from '../seasons.jsx';
+import Galeria, { FunkcioLista, belepes } from '../galeria/Galeria.jsx';
+import { FUNKCIOK } from '../galeria/funkciok.js';
 import './landing.css';
 
 const APP = 'KorTér';
@@ -51,11 +53,14 @@ export default function Landing() {
   const [err, setErr] = useState(null);
 
   const backTo = PREVIEW.find(([to]) => to === back)?.[4];
+  const backFunkcio = !backTo && FUNKCIOK.find((f) => f.ut === back)?.cim;
   const previewUrl = (to) => `/?${new URLSearchParams({ ...(linkCode ? { kod: linkCode } : {}), vissza: to })}`;
   const toLogin = () => {
     document.querySelector('.lf-card')?.scrollIntoView({ block: 'start' });
     document.getElementById(code.trim() ? 'nick' : 'code')?.focus({ preventScroll: true });
   };
+  // a galéria tablójáról: belépés után az adott funkció nyílik meg
+  const indul = (to) => { navigate(previewUrl(to), { replace: true }); setTimeout(belepes, 50); };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -76,11 +81,10 @@ export default function Landing() {
   };
 
   return (
-    <div className="lf">
-      <div className="lf-grid">
-        <section className="lf-intro" aria-labelledby="lf-title">
-          <h1 id="lf-title" className="lf-title">Ismerd meg a múltat!</h1>
-          <p className="lf-sub">Érettségi felkészülés történelemből és földrajzból.</p>
+    <div className="lf lf-galeriaval">
+      <Galeria onIndul={indul} cim="Ismerd meg a múltat!" alcim="Érettségi felkészülés történelemből és földrajzból." mitId="lf-mit-title" mitCim={`Mit kapsz a ${APP}ben?`} />
+      <div className="lf-grid" id="lf-belepes">
+        <section className="lf-intro" aria-label="Bemutatkozás">
           <ul className="lf-feats">
             <li><IconBooks /><span>Tananyagok</span></li>
             <li><IconTarget /><span>Gyakorlás</span></li>
@@ -95,7 +99,7 @@ export default function Landing() {
           <img src="./logo.png" alt={`${APP} logó`} className="lf-logo" width="160" height="160" />
           <h2 id="lf-login" className="lf-card-title">Diák belépés</h2>
           <p className="lf-card-sub">Lépj be az osztályodba!</p>
-          {back && <div className="notice small">{backTo ? `Lépj be, és utána egyből ${backTo} viszünk.` : 'Lépj be, és utána egyből a játékba viszünk. 🎮'}</div>}
+          {back && <div className="notice small">{backTo ? `Lépj be, és utána egyből ${backTo} viszünk.` : backFunkcio ? `Lépj be, és utána egyből megnyitjuk: ${backFunkcio}.` : 'Lépj be, és utána egyből a játékba viszünk. 🎮'}</div>}
           <label className="lf-label" htmlFor="code">Osztálykód</label>
           <input
             id="code" className="lf-input lf-code" value={code} autoComplete="off" autoCapitalize="characters"
@@ -143,6 +147,7 @@ export default function Landing() {
             ))}
           </div>
         </section>
+      <FunkcioLista onIndul={indul} />
       <SeasonGreeting />
     </div>
   );

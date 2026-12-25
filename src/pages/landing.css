@@ -182,3 +182,12 @@ a.lf-preview-card:focus-visible { outline: 3px solid #C9A042; outline-offset: 2p
 .lf-card { scroll-margin-top: 84px; }
 /* a nyitókép telefonon sem lehet szélesebb a képernyőnél */
 @media (max-width: 960px) { .lf-hero { min-height: 0; max-width: 100%; } }
+
+/* nyitó galéria: a tetején teljes szélességben, alatta a belépés és a bemutatkozás */
+.lf.lf-galeriaval { --lf-px: clamp(16px, 3vw, 44px); padding-top: 0; justify-content: flex-start; }
+.lf-galeriaval > .ga, .lf-galeriaval > .ga-lista { margin-inline: calc(-1 * var(--lf-px)); }
+.lf-galeriaval > .ga { margin-bottom: clamp(20px, 4vh, 44px); }
+.lf-galeriaval > .ga-lista { margin-top: clamp(24px, 4vh, 48px); margin-bottom: -18px; }
+.lf-galeriaval .lf-grid { scroll-margin-top: calc(var(--nav-h, 70px) + 12px); }
+@media (max-width: 960px) { .lf.lf-galeriaval { padding-top: 0; } }
+@media (max-width: 560px) { .lf.lf-galeriaval { --lf-px: 12px; padding-top: 0; } }
