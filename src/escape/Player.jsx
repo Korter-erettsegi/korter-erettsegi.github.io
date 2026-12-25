@@ -293,7 +293,7 @@ export default function Player({ room, onExit, onEdit }) {
                 </div>
               )}
               <label className="field-label">Játékidő</label>
-              <div className="seg">{[[25, '25 perc'], [35, '35 perc'], [0, 'Időkorlát nélkül']].map(([m, l]) => <button key={m} type="button" className={setup.minutes === m ? 'on' : ''} onClick={() => setSetup({ ...setup, minutes: m })}>{l}</button>)}</div>
+              <div className="seg">{[...[25, 35, ...(room.minutes && ![25, 35].includes(room.minutes) ? [room.minutes] : [])].sort((x, y) => x - y).map((m) => [m, `${m} perc`]), [0, 'Időkorlát nélkül']].map(([m, l]) => <button key={m} type="button" className={setup.minutes === m ? 'on' : ''} onClick={() => setSetup({ ...setup, minutes: m })}>{l}</button>)}</div>
               {saved && (
                 <div className="sz-saved">
                   <b>Félbehagyott játékod van.</b>

@@ -1,18 +1,24 @@
 // Szabadulószoba: történelmi szabadulószobák listája, játék (egyéni / csapat / osztály) és tanári szerkesztő.
-// Beépített minta: „Az utolsó levonat” (1848. március 15.). A tanár újakat készíthet, a tananyagból gyors szoba is generálható.
+// Beépített szobák: „Az utolsó levonat” (1848. március 15.) és hat haladó, kézzel tervezett szoba (escape/rooms-designed.js). A tanár újakat készíthet, a tananyagból gyors szoba is generálható.
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { supabase } from '../supabase.js';
 import { useAuth } from '../App.jsx';
 import { useGameScope } from '../games/ui.jsx';
 import Player from '../escape/Player.jsx';
 import { ROOM_1848 } from '../escape/rooms.js';
+import { ROOMS_DESIGNED } from '../escape/rooms-designed.js';
 import { generateRoom } from '../escape/generate.js';
 import { readSave } from '../escape/save.js';
 
 const Editor = lazy(() => import('../escape/Editor.jsx'));
 const GEN_KEY = 'kortar-szoba-gen';
 const fromRow = (d) => ({ ...d.data, id: d.id, dbId: d.id, title: d.title, published: d.published });
+// beépített szobák: az eredeti 1848-as és a hat kézzel tervezett (statikus, nem szerkeszthetők felül; a tanár másolatot menthet)
+export const BUILTIN_ROOMS = [ROOM_1848, ...ROOMS_DESIGNED];
+const BUILTIN_IDS = new Set(BUILTIN_ROOMS.map((r) => r.id));
+// lecke-hivatkozás: „anyag:sorszám” → /tanulas/anyag/fejezet?al=alfejezet
+const leckeUt = (ref) => { const [mid, n] = String(ref.id || '').split(':'); const k = Number(n) - 1000; return mid && k >= 0 ? `/tanulas/${mid}/${Math.floor(k / 50)}?al=${k % 50}` : null; };
 
 export default function Szabaduloszoba() {
   const { id, mode } = useParams();
@@ -21,6 +27,7 @@ export default function Szabaduloszoba() {
   const who = student?.memberId || 'vendeg';
   const [rooms, setRooms] = useState([]);
   const [room, setRoom] = useState(null);
+  const [nincs, setNincs] = useState(false);
   const scope = useGameScope();
 
   useEffect(() => {
@@ -29,8 +36,10 @@ export default function Szabaduloszoba() {
       .then(({ data }) => setRooms((data || []).map(fromRow)));
   }, []);
   useEffect(() => {
+    setNincs(false);
     if (!id) { setRoom(null); return; }
-    if (id === ROOM_1848.id) { setRoom(ROOM_1848); return; }
+    const builtIn = BUILTIN_ROOMS.find((r) => r.id === id);
+    if (builtIn) { setRoom(builtIn); return; }
     if (id === 'gen') { try { setRoom(JSON.parse(sessionStorage.getItem(GEN_KEY) || 'null')); } catch { setRoom(null); } return; }
     if (id === 'uj-masolat') {
       let r = null; try { r = JSON.parse(sessionStorage.getItem(GEN_KEY) || 'null'); } catch { /* nincs */ }
@@ -39,7 +48,7 @@ export default function Szabaduloszoba() {
     if (id === 'uj') { setRoom({ ...JSON.parse(JSON.stringify(ROOM_1848)), id: 'uj', title: 'Új szabadulószoba', published: false }); return; }
     const r = rooms.find((x) => x.id === id);
     if (r) setRoom(r);
-    else if (supabase) supabase.from('escape_rooms').select('id,title,data,published').eq('id', id).maybeSingle().then(({ data }) => setRoom(data ? fromRow(data) : null));
+    else if (supabase) supabase.from('escape_rooms').select('id,title,data,published').eq('id', id).maybeSingle().then(({ data }) => { setRoom(data ? fromRow(data) : null); if (!data) setNincs(true); }, () => setNincs(true));
   }, [id, rooms]);
 
   const quick = () => {
@@ -59,16 +68,17 @@ export default function Szabaduloszoba() {
     );
   }
   if (id && room) {
-    const editable = isTeacher && (room.dbId || room.id === ROOM_1848.id || room.generated);
+    const editable = isTeacher && (room.dbId || BUILTIN_IDS.has(room.id) || room.generated);
     return <Player key={room.id} room={room} onExit={() => nav('/szabaduloszoba')}
       onEdit={editable ? () => {
         if (room.dbId) nav(`/szabaduloszoba/${room.dbId}/szerkeszt`);
         else { sessionStorage.setItem(GEN_KEY, JSON.stringify({ ...room, id: 'gen' })); nav('/szabaduloszoba/uj-masolat/szerkeszt'); }
       } : null} />;
   }
+  if (id && nincs) return <div className="container page"><h1>🔐 Szabadulószoba</h1><p>Nincs ilyen szabadulószoba, vagy még nincs közzétéve.</p><button type="button" className="btn" onClick={() => nav('/szabaduloszoba')}>Vissza a szobákhoz</button></div>;
   if (id) return <div className="container page"><p className="muted">Betöltés…</p></div>;
 
-  const list = [ROOM_1848, ...rooms];
+  const list = [...BUILTIN_ROOMS, ...rooms.filter((r) => !BUILTIN_IDS.has(r.id))];
   return (
     <div className="container page sz-list-page">
       <h1>🔐 Szabadulószoba</h1>
@@ -80,7 +90,9 @@ export default function Szabaduloszoba() {
             <div className="sz-card-body">
               <small>{r.place || r.era}</small>
               <h3>{r.title}{isTeacher && r.dbId && !r.published ? ' · 📝 piszkozat' : ''}</h3>
+              {(r.difficulty || r.minutes) && <p className="sz-card-meta">{r.era && r.place ? `${r.era} · ` : ''}{r.difficulty || ''}{r.difficulty && r.minutes ? ' · ' : ''}{r.minutes ? `${r.minutes} perc` : ''}</p>}
               <p>{String(r.intro || '').slice(0, 150)}…</p>
+              {r.lessonRefs?.length > 0 && <p className="sz-card-leckek small">Kapcsolódó leckék: {r.lessonRefs.map((l, k) => { const u = leckeUt(l); return <span key={l.id}>{k ? ' · ' : ''}{u ? <Link to={u}>{l.title || l.num}</Link> : (l.title || l.num)}</span>; })}</p>}
               <div className="row gap wrap">
                 <button type="button" className="btn btn-primary btn-sm" onClick={() => nav(`/szabaduloszoba/${r.id}`)}>{readSave(r, who) ? '▶ Folytatás' : '🔓 Belépés'}</button>
                 {isTeacher && r.dbId && <button type="button" className="btn btn-sm" onClick={() => nav(`/szabaduloszoba/${r.id}/szerkeszt`)}>✏️ Szerkesztés</button>}
