@@ -64,6 +64,7 @@ const QuickProgress = lazy(() => import('./pages/Progress.jsx').then((m) => ({ d
 const EmeltSzobeli = lazy(() => import('./pages/EmeltSzobeli.jsx'));
 const EmeltTetel = lazy(() => import('./pages/EmeltTetel.jsx'));
 const Korszakok = lazy(() => import('./pages/Korszakok.jsx'));
+const Savaria = lazy(() => import('./pages/Savaria.jsx'));
 const SourceList = lazy(() => import('./pages/Sources.jsx').then((m) => ({ default: m.SourceList })));
 const SourceView = lazy(() => import('./pages/Sources.jsx').then((m) => ({ default: m.SourceView })));
 const SourceEditor = lazy(() => import('./pages/Sources.jsx').then((m) => ({ default: m.SourceEditor })));
@@ -218,6 +219,7 @@ function ProfileMenu({ onClose, sheet }) {
       {oral && <Link role="menuitem" to="/szobeli" className="ah-menu-oral" onClick={() => { oral.go(); onClose(); }}><MenuIcon name="diasorok" /><span>Szóbeli témakörök<small>{oral.which}</small></span></Link>}
       {has('korszakok') && <Link role="menuitem" to="/korszakok" onClick={onClose}><MenuIcon name="tanulok" />Korszakok</Link>}
       <Link role="menuitem" to="/tanulasi-ut" onClick={onClose}><MenuIcon name="iranytu" />Tanulási út</Link>
+      <Link role="menuitem" to="/savaria" onClick={onClose}><MenuIcon name="iskola" />Savaria felkészülés</Link>
       <Link role="menuitem" to="/haladasom" onClick={onClose}><MenuIcon name="haladas" />Haladásom</Link>
       <Link role="menuitem" to="/pontszamito" onClick={onClose}><MenuIcon name="szamologep" />Érettségi pontszámító</Link>
       <Link role="menuitem" to="/uzenofal" onClick={onClose}><MenuIcon name="uzenofal" />Üzenőfal</Link>
@@ -489,6 +491,8 @@ function AppRoutes() {
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/sugo" element={<Sugo />} />
+        <Route path="/savaria" element={<Savaria />} />
+        <Route path="/savaria/:kat" element={<Savaria />} />
         <Route path="/tanar/*" element={ready ? <Teacher /> : null} />
         <Route path="*" element={ready ? <Navigate to={`/?vissza=${encodeURIComponent(loc.pathname + loc.search)}`} replace /> : null} />
       </Routes>
@@ -606,6 +610,8 @@ function AppRoutes() {
       <Route path="/szobeli-emelt" element={<EmeltSzobeli />} />
       <Route path="/szobeli-emelt/:id" element={<EmeltTetel />} />
       <Route path="/korszakok" element={<Korszakok />} />
+      <Route path="/savaria" element={<Savaria />} />
+      <Route path="/savaria/:kat" element={<Savaria />} />
       <Route path="/vazlat" element={<Planner />} />
       <Route path="/topografia" element={<Topografia />} />
       <Route path="/erettsegi-feladatok" element={<Feladatgyujtemeny />} />

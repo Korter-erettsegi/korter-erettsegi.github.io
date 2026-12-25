@@ -80,6 +80,8 @@ export default function Learn() {
             desc="Szintfelmérés, heti terv, hibák ismétlése, próbaérettségi és napi kvíz." />
           <LearningCard to="/konyv" icon="tankonyvek" title="Könyv"
             desc="Lapozható könyv a leckékből, atlaszoldalakkal és gyakorló feladatokkal, nyomtatható." />
+          {!geo && <LearningCard featured to="/savaria" icon="iskola" title="Savaria felkészülés"
+            desc="XXVIII. Savaria történelemverseny, január 7. Két kategória leckékkel, gyakorló feladatokkal és 120 perces próbával." />}
           {!geo && emeltOk && <LearningCard featured to="/szobeli-emelt" icon="iskola" title="Emelt szóbeli, 30 témakör"
             desc="A 2027-es hivatalos témakörök kidolgozva, Cornell-jegyzettel, könyvként is." />}
           {!geo && <LearningCard to="/folyamatok" icon="leckek" title="Nagy ívek"
