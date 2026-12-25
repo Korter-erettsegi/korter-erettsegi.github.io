@@ -75,6 +75,10 @@ export function HallsHome() {
       </header>
       {err && <div className="notice error">{err}</div>}
       {due.length > 0 && <div className="notice"><b>Esedékes ismétlés: {due.length} tétel.</b> <Link to="/csarnokok/ismetles">Ismétlés most →</Link></div>}
+      <section className="hl-walk">
+        <div><h2>Időutazó séta</h2><p>Repülj végig a korszakokon: a képek teremmé nyílnak, a tárgyak kattinthatók.</p></div>
+        <div className="row gap wrap"><Link className="btn btn-primary" to="/csarnokok/seta/magyar">Magyar történelem</Link><Link className="btn btn-primary" to="/csarnokok/seta/egyetemes">Egyetemes történelem</Link></div>
+      </section>
       <div className="hl-doors">
         <Door to="/csarnokok/ag/magyar" img="02_arpad_kor_magyar.webp" title="Magyar történelem" desc="A magyar királyoktól a rendszerváltoztatásig." />
         <Door to="/csarnokok/ag/egyetemes" img="01_okor_egyetemes.webp" title="Egyetemes történelem" desc="Antik civilizációktól a globalizációig." />
