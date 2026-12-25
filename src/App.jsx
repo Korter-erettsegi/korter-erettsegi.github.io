@@ -106,6 +106,7 @@ const Memorial = lazy(() => import('./pages/Halls.jsx').then((m) => ({ default: 
 const GeoHalls = lazy(() => import('./pages/Halls.jsx').then((m) => ({ default: m.GeoHalls })));
 const HallsReview = lazy(() => import('./pages/Halls.jsx').then((m) => ({ default: m.HallsReview })));
 const HallsCheck = lazy(() => import('./pages/Halls.jsx').then((m) => ({ default: m.HallsCheck })));
+const HallsWalk = lazy(() => import('./pages/HallsWalk.jsx'));
 const LexKepek = lazy(() => import('./pages/LexKepek.jsx'));
 const HpHome = lazy(() => import('./pages/Hosproba.jsx').then((m) => ({ default: m.HosprobaHome })));
 const HpCampaign = lazy(() => import('./pages/Hosproba.jsx').then((m) => ({ default: m.HosprobaCampaign })));
@@ -543,6 +544,7 @@ function AppRoutes() {
       <Route path="/csarnokok/foldrajz/:sectionId" element={<GeoHalls />} />
       <Route path="/csarnokok/ismetles" element={<HallsReview />} />
       <Route path="/csarnokok/ellenorzes" element={<HallsCheck />} />
+      <Route path="/csarnokok/seta/:branch" element={<HallsWalk />} />
       <Route path="/csarnokok/kepek" element={<LexKepek />} />
       <Route path="/hosproba" element={<HpHome />} />
       <Route path="/hosproba/k/:cid" element={<HpCampaign />} />

@@ -62,3 +62,6 @@
 .hl-quests blockquote { margin: 6px 0; padding: 8px 12px; border-left: 3px solid #c9a05a; background: var(--card-hi, rgb(0 0 0 / .04)); border-radius: 8px; }
 .hl-cur .sz-match label { grid-template-columns: minmax(0, 1fr); padding-bottom: 8px; border-bottom: 1px solid var(--border); } .hl-cur .sz-match b { font-weight: 400; }
 .hl-katalogus { margin-top: 12px; } .hl-katalogus summary { cursor: pointer; font-weight: 700; }
+
+.hl-walk { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 16px; padding: 18px 20px; border: 1px solid #c9a05a; border-radius: 16px; background: var(--card); }
+.hl-walk h2 { margin: 0 0 4px; font-family: var(--serif, Georgia, serif); } .hl-walk p { margin: 0; color: var(--muted); }
