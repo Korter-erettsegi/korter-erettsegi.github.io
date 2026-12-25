@@ -6,11 +6,13 @@ import { Link, useSearchParams } from 'react-router-dom';
 import '@fontsource/cinzel/latin-600.css';
 import '@fontsource/cinzel/latin-ext-600.css';
 import { useFeatures } from '../features.js';
+import { getMode, useMode } from '../graphics.js';
 import './korszakok.css';
 
 // Korszakonként egy panoráma; `pos`: a kártyán látszó kivágás vízszintes helye.
 // Képcsere: elég itt átírni a fájlnevet (1520×320-as, jobbra komponált kép).
-const DIR = 'assets/korter/sotet/fejlec/';
+// világos témában a világos (elefántcsont alapú) változat, sötétben a sötét
+const DIR = () => `assets/korter/${getMode() === 'dark' ? 'sotet' : 'vilagos'}/fejlec/`;
 const ART = {
   okor: { src: 'T01_2', pos: 84 },
   kozepkor: { src: 'T02_2', pos: 72 },
@@ -20,7 +22,7 @@ const ART = {
   hideghaboru: { src: 'T06_1', pos: 92 },
   jelenkor: { src: 'T07_2', pos: 78 },
 };
-const art = (id) => new URL(`${DIR}${(ART[id] || ART.okor).src}.webp`, document.baseURI).href;
+const art = (id) => new URL(`${DIR()}${(ART[id] || ART.okor).src}.webp`, document.baseURI).href;
 
 const ICONS = {
   politika: <><path d="M4 18 24 7l20 11z" /><path d="M7 22h34M9 22v16M17 22v16M24 22v16M31 22v16M39 22v16M6 38h36M4 42h40" /></>,
@@ -172,6 +174,7 @@ function Compare({ data, a, b, setA, setB }) {
 }
 
 export default function Korszakok() {
+  useMode(); // témaváltáskor újrarajzol, hogy a képek a témához illő változatra váltsanak
   const [data, setData] = useState(null);
   const [err, setErr] = useState('');
   const [sp, setSp] = useSearchParams();

@@ -1,4 +1,4 @@
-/* Korszakok – interaktív történelmi atlasz. Világos és sötét témában is a sötét, arany arculat él. */
+/* Korszakok – interaktív történelmi atlasz. Sötét témában sötét-arany, világos témában elefántcsont-barna arculat. */
 .ka { --k-bg: #0D141C; --k-card: #1B2733; --k-gold: #C9A45C; --k-fg: #F3E9D7; --k-dim: #A9B4C0; --k-line: rgb(201 164 92 / .42);
   background: radial-gradient(1100px 480px at 78% 0, #15202b, transparent), var(--k-bg); color: var(--k-fg); font-family: 'Inter', system-ui, sans-serif; line-height: 1.55; min-height: 80vh; color-scheme: dark; }
 .ka-in { max-width: 1480px; margin: 0 auto; padding: 26px clamp(14px, 2.6vw, 36px) 56px; }
@@ -95,6 +95,22 @@ button.ka-year:hover { background: #22303d; }
 .ka-row h3 { grid-column: 1 / -1; text-align: center; font-size: 1rem; padding: 9px 12px; background: #223140; color: #e6c27c; }
 .ka-row p { padding: 14px 20px 16px; }
 .ka-row p + p { border-left: 1px solid var(--k-line); }
+
+/* világos téma: elefántcsont alap, sötétbarna-arany kiemelések, világos panorámák */
+[data-theme='light'] .ka { --k-bg: #f6efe1; --k-card: #fffaf0; --k-gold: #8f6620; --k-fg: #1f1a12; --k-dim: #5b5345; --k-line: rgb(143 102 32 / .34);
+  background: radial-gradient(1100px 480px at 78% 0, #fffaf0, transparent), var(--k-bg); color-scheme: light; }
+[data-theme='light'] .ka :is(button, a, select):focus-visible { outline-color: #8f6620; }
+[data-theme='light'] .ka-seg button[aria-pressed='true'], [data-theme='light'] .ka-chip.on, [data-theme='light'] .ka-cta { color: #fffaf0; }
+[data-theme='light'] .ka-era { border-color: rgb(143 102 32 / .28); }
+[data-theme='light'] .ka-era-t { background: linear-gradient(transparent, #fffaf0 44%); }
+[data-theme='light'] .ka-era.on { border-color: #8f6620; box-shadow: 0 0 0 1px #8f6620, 0 0 18px rgb(143 102 32 / .28); }
+[data-theme='light'] .ka-hero, [data-theme='light'] .ka-side { background: #fffaf0; }
+[data-theme='light'] .ka-side > div { background: linear-gradient(transparent, #fffaf0eb 55%); }
+[data-theme='light'] .ka-year { background: #fffaf0; }
+[data-theme='light'] button.ka-year:hover { background: #f1e5cc; }
+[data-theme='light'] .ka-chip:hover, [data-theme='light'] .ka-topics li > :is(a, div):hover, [data-theme='light'] .ka-topics a:hover { background: rgb(143 102 32 / .12); }
+[data-theme='light'] .ka-def b, [data-theme='light'] .ka-side span, [data-theme='light'] .ka-row p::before { color: #7a5518; }
+[data-theme='light'] .ka-row h3 { background: #efe2c6; color: #5e420f; }
 
 @media (max-width: 1180px) { .ka-traits { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 1080px) { .ka-eras { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 158px; overflow-x: auto; margin-inline: -14px; padding: 4px 14px 10px; } }
