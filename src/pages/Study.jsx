@@ -544,7 +544,7 @@ function Cards({ items }) {
       {items.map(([t, x], k) => (
         <button key={k} className={`study-card${open === k ? ' open' : ''}`} onClick={() => setOpen(open === k ? null : k)}>
           <b>{t}</b>
-          {open === k ? <span>{x}</span> : <span className="muted small">Kattints a magyarázatért</span>}
+          {open === k ? <span>{x}</span> : <><span className="muted small no-print">Kattints a magyarázatért</span><span className="ny-csak">{x}</span></>}
         </button>
       ))}
     </div>

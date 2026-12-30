@@ -9,6 +9,7 @@ import { sentences } from '../pdfText.js';
 import { Timeline, periodsOf, mindmapOf } from './NoteVisuals.jsx';
 import { artFor } from '../cornellArt.js';
 import MindMap from './MindMap.jsx';
+import { cornellNyomtat, ivCtrlP, kovetelmenyLista } from '../nyomtatas/cornellIv.js';
 import { useReqMatcher, highlightHtml, useExamLevel } from '../reqHighlight.js';
 import { csakEmelt, szintuKerdesek, szintuPontok } from '../readyCornell.js';
 import { ReqLegend } from '../TananyagSzoveg.jsx';
@@ -124,7 +125,7 @@ const keyWords = (t) => [...new Set(String(t).toLowerCase().split(/[^a-záéíó
 const overlap = (ans, note) => { const K = keyWords(note); if (!K.length) return 0; const A = new Set(keyWords(ans)); return Math.round((K.filter((k) => A.has(k)).length / K.length) * 100); };
 
 // A jegyzet alapból teljes képernyőn nyílik, bezárva az oldalba simul. nyitva + setNyitva: a szülő vezérli (könyv); teljes={false}: az oldalon marad.
-export default function Cornell({ ch, meta, secs, title, storeKey, subject, szint, teljes = true, nyitva, setNyitva }) {
+export default function Cornell({ ch, meta, secs, title, storeKey, subject, szint, teljes = true, nyitva, setNyitva, nyomtatRef }) {
   const [sajat, setSajat] = useState(teljes);
   const nagy = setNyitva ? nyitva : sajat;
   const setNagy = setNyitva || setSajat;
@@ -185,7 +186,20 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject, szin
     return L.join('\n');
   };
   const copy = async () => { try { await navigator.clipboard.writeText(plain()); toast('A jegyzet a vágólapon – beillesztheted bárhová.', 'ok'); } catch { toast('A másolás nem sikerült.', 'bad'); } };
-  const print = () => { document.body.classList.add('printing-cornell'); setTimeout(() => { window.print(); document.body.classList.remove('printing-cornell'); }, 50); };
+  // nyomtatás: a képernyőtől független, rendezett ív a jegyzet adataiból
+  const ev = (y) => (y < 0 ? `Kr. e. ${-y}` : String(y));
+  const ivAdat = () => ({
+    cim: title, alcim: examLevel === 'emelt' ? 'emelt szint' : 'középszint',
+    sorok: data.rows.filter((r) => !rejtett(r)).map((r) => ({ cue: r.cue, q: szintuKerdesek(String(r.q || '').split('\n').filter(Boolean), examLevel).join('\n'), html: highlightHtml(htmlOf(r), reqRe) })),
+    osszefoglalo: highlightHtml(esc(data.summary || ''), reqRe), sajat: data.mySum || '',
+    idorend: (ch?.periods || []).filter((p) => Number.isFinite(p.from)).map((p) => ({ mikor: p.mikor || (p.to == null || p.to === p.from ? ev(p.from) : `${ev(p.from)}–${ev(p.to)}`), mi: p.label })),
+    kovetelmenyek: kovetelmenyLista(sheet.current), abrak: sheet.current?.closest('.cn-print')?.querySelector('.cn-figs'),
+  });
+  const print = () => cornellNyomtat(ivAdat());
+  const ivRef = useRef(ivAdat); ivRef.current = ivAdat;
+  if (nyomtatRef) nyomtatRef.current = print;
+  // Ctrl+P a leckeoldal Cornell-fülén (a könyvben a teljes fejezet nyomtatódik)
+  useEffect(() => ivCtrlP(() => ivRef.current(), () => !!sheet.current?.closest('.study-panel, .cn-print')), []);
 
   const updRow = (i, patch) => save({ ...data, rows: data.rows.map((r, k) => (k === i ? { ...r, ...patch } : r)) });
   const cellSave = (i) => { const el = cells.current[i]; if (el) updRow(i, { html: el.innerHTML }); };
@@ -253,9 +267,9 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject, szin
     const elozo = document.activeElement;
     const t = setTimeout(() => doboz.current?.focus({ preventScroll: true }), 0);
     const esc = (e) => { if (e.key === 'Escape' && !document.querySelector('.pz, .cn2-cards-back')) setNagy(false); };
-    const elott = () => document.body.classList.add('printing-cornell'); const utan = () => document.body.classList.remove('printing-cornell');
-    window.addEventListener('keydown', esc); window.addEventListener('beforeprint', elott); window.addEventListener('afterprint', utan);
-    return () => { clearTimeout(t); document.body.style.overflow = regi; window.removeEventListener('keydown', esc); window.removeEventListener('beforeprint', elott); window.removeEventListener('afterprint', utan); elozo?.focus?.({ preventScroll: true }); };
+    const ctrlP = ivCtrlP(() => ivRef.current());
+    window.addEventListener('keydown', esc);
+    return () => { clearTimeout(t); document.body.style.overflow = regi; window.removeEventListener('keydown', esc); ctrlP(); elozo?.focus?.({ preventScroll: true }); };
   }, [nagy]);
 
   const lap = (

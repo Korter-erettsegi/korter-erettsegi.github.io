@@ -79,7 +79,7 @@ export default function TananyagSzoveg({ body, kesz, summary, subject, from, to,
   }), [secs, matchers]);
 
   return (
-    <article className="tt-wrap">
+    <article className="tt-wrap" data-idegen={kesz ? '' : undefined}>
       {jelentoseg ? (
         <section className="tt-intro">
           <h2>Miért fontos érettségin</h2>
