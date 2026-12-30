@@ -245,7 +245,6 @@ function Figures({ figs, rows, edit, onChange }) {
   );
 }
 
-const printNote = () => { document.body.classList.add('printing-cn'); setTimeout(() => { window.print(); document.body.classList.remove('printing-cn'); }, 60); };
 
 // ---------- a tanári készítő oldal ----------
 export default function CornellMaker() {
@@ -428,16 +427,17 @@ function NoteBody({ note, storeKey }) {
   const [busy, setBusy] = useState(false);
   const d = note.data || {};
   const ch = useMemo(() => ({ cornell: { rows: d.rows || [], summary: d.summary || '' }, concepts: d.concepts || [], dates: d.dates || [] }), [note]);
+  const nyomtatRef = useRef(null);
   const pptx = async () => { setBusy(true); try { await deckToPptx(note); } catch (e) { toast(`A PowerPoint nem készült el: ${e.message}`, 'bad'); } setBusy(false); };
   return (
     <>
       <div className="cn-actions no-print">
         <button className="btn" onClick={() => setProj(true)}>📽️ Kivetítés órán</button>
         <button className="btn" disabled={busy} onClick={pptx}>{busy ? 'Készül…' : '⬇ PowerPoint (.pptx)'}</button>
-        <button className="btn" onClick={printNote}>🖨️ Jegyzet + ábrák nyomtatása / PDF</button>
+        <button className="btn" onClick={() => nyomtatRef.current?.()}>🖨️ Jegyzet + ábrák nyomtatása / PDF</button>
       </div>
       <div className="cn-print">
-        <Cornell ch={ch} meta={null} title={note.title} storeKey={storeKey} />
+        <Cornell ch={ch} meta={null} title={note.title} storeKey={storeKey} nyomtatRef={nyomtatRef} />
         <Figures figs={(d.figs || []).filter((f) => f.on !== false)} rows={d.rows} />
       </div>
       {proj && <Projector note={{ ...note, data: { ...d, figs: (d.figs || []).filter((f) => f.on !== false) } }} onClose={() => setProj(false)} />}

@@ -3,12 +3,15 @@ import { createRoot } from 'react-dom/client';
 import { HashRouter } from 'react-router-dom';
 import App from './App.jsx';
 import './styles.css';
+import { lablecIndit } from './nyomtatas/lablec.js';
 import './ui/ui.css';
 import './nyitooldal.css';
 import './fabAutoHide.js';
 import { initSentry } from './sentry.js';
 import { getStudent } from './student.js';
 import { jegyLegfeljebb } from './fajlJegy.js';
+
+lablecIndit(); // TöriFlow-jelölés minden nyomtatott lapon
 
 initSentry();
 
