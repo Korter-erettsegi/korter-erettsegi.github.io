@@ -198,6 +198,8 @@ export default function Cornell({ ch, meta, secs, title, storeKey, subject, szin
   const print = () => cornellNyomtat(ivAdat());
   const ivRef = useRef(ivAdat); ivRef.current = ivAdat;
   if (nyomtatRef) nyomtatRef.current = print;
+  // Ctrl+P a leckeoldal Cornell-fülén (a könyvben a teljes fejezet nyomtatódik)
+  useEffect(() => ivCtrlP(() => ivRef.current(), () => !!sheet.current?.closest('.study-panel, .cn-print')), []);
 
   const updRow = (i, patch) => save({ ...data, rows: data.rows.map((r, k) => (k === i ? { ...r, ...patch } : r)) });
   const cellSave = (i) => { const el = cells.current[i]; if (el) updRow(i, { html: el.innerHTML }); };

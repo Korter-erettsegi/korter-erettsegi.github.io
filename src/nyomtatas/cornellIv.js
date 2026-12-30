@@ -60,8 +60,8 @@ export async function cornellNyomtat(d) {
 }
 
 // Ctrl+P-hez: a nyitott jegyzet a gomb nélkül is a rendezett íven nyomtatódik
-export function ivCtrlP(adat) {
-  const elott = () => { if (document.querySelector('body > .cny')) return; ivFel(adat()); lablecFel(); };
+export function ivCtrlP(adat, kell = () => true) {
+  const elott = () => { if (document.querySelector('body > .cny') || !kell()) return; ivFel(adat()); lablecFel(); };
   window.addEventListener('beforeprint', elott); window.addEventListener('afterprint', ivLe);
   return () => { window.removeEventListener('beforeprint', elott); window.removeEventListener('afterprint', ivLe); };
 }
