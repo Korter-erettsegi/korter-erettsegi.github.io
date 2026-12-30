@@ -3195,3 +3195,10 @@ body.fabs-hide :is(.back-btn, .room-dock:not(:has(.room-dock-panel))) { transfor
 .game-exit-inner .back-btn.back-sor { margin: 0 0 0 auto; min-width: 0; flex: 0 1 auto; }
 @media (max-width: 480px) { .game-exit-inner .back-btn.back-sor span { display: none; } }
 @media (max-width: 480px) { .ladder-steps li { padding: 3px 6px; gap: 5px; font-size: .84rem; } .ladder-steps li.safe b::after { content: ''; } }
+
+/* leckeoldal: az időszak a cím alatt, a tananyag többi leckéje az oldal végén */
+.lecke-ido { margin: 10px 0; font-weight: 600; color: inherit; }
+.lecke-tobbi { margin: 22px 0 6px; }
+.study-page .row > .btn { white-space: normal; max-width: 100%; text-align: left; }
+@media (max-width: 760px) { .study-page .study-chapnav { overflow-x: auto; } .study-page .study-chapnav .study-chip { flex: 0 0 auto; max-width: 74vw; min-height: 40px; display: inline-block; line-height: 28px; } }
+.study-page .lecke-gombsor .kh-v-gomb.aktiv { color: #fff !important; }
