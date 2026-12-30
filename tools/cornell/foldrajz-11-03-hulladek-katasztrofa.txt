@@ -1,0 +1,681 @@
+@ a14e4215-6740-4b45-b69d-1f7ef9e92969
+# 1300
+= Több fogyasztás, több hulladék
+? Mi a kapcsolat a fogyasztás és a hulladék mennyisége között?
+? Mely folyamatok növelik a világ hulladéktermelését?
+- A fogyasztói társadalom olyan berendezkedés, amelyben a gazdaság és az életmód a javak egyre nagyobb mértékű vásárlására épül. Ezt a tömegtermelés és a reklám ösztönzi.
+- Minél többet fogyaszt egy társadalom, annál több hulladékot termel. A fejlett országokban néhány évtized alatt megsokszorozódott az egy főre jutó mennyiség.
+- A túlfogyasztás a valódi szükségleteket meghaladó vásárlás és energiahasználat. Pazarláshoz és a természeti erőforrások gyors kimerüléséhez vezet.
+- A globális hulladékmennyiség növekedésének három fő oka a népességnövekedés, a gazdasági fejlődés és az urbanizáció.
+- Az urbanizáció azért növeli a hulladékot, mert a városlakók több csomagolt, boltban vett terméket használnak, és kevésbé tudják otthon hasznosítani a maradékot.
+- 2016-ban a világon évi mintegy 2 milliárd tonna települési hulladék keletkezett, fejenként naponta átlagosan bő 0,7 kg. Az előrejelzések az évszázad közepére jelentős növekedést várnak.
+- Általában minél gazdagabb egy ország, annál több az egy főre jutó hulladék: az USA-ban naponta 2 kg fölött van, Afrika és Dél-Ázsia szegény országaiban fél kg alatt is maradhat.
+= Hulladék vagy szemét?
+? Mi a különbség a hulladék és a szemét között?
+? Miért mondjuk, hogy a hulladék gazdasági veszteség?
+- Hulladék minden olyan tárgy vagy anyag, amelyet eldobunk, mert eredeti céljára már nem tudjuk használni. Anyaga vagy energiája azonban még hasznosítható.
+- Szemétnek azt nevezzük, amit már semmire nem tudunk vagy nem akarunk hasznosítani.
+- Példa: az erdőben eldobott konzervdoboz szemét, a szelektív gyűjtőbe tett doboz viszont hulladék, azaz nyersanyag.
+- A hulladékkezelés egyik fő célja, hogy a hulladékon belül csökkenjen a szemét aránya.
+- A kidobott termékkel elvész a bele fektetett nyersanyag, energia és munka is, ezért a hulladék gazdasági veszteség.
+= Rövid életű termékek és a gyors divat
+? Miért cseréljük ma gyakrabban a tárgyainkat?
+? Milyen környezeti és társadalmi ára van a fast fashionnek?
+- Néhány évtizede a ruhákat, cipőket, háztartási gépeket még megjavíttatták. Ma olcsóbb és kényelmesebb újat venni, ezért ritkul például a cipész, a szabó és a műszerész szakma.
+- Sok termék eleve rövid használatra készül, hogy a vásárló hamar újat vegyen helyette.
+- A fast fashion (gyors divat) olcsón, hatalmas mennyiségben, gyenge minőségben gyártott, gyorsan cserélődő ruhákat jelent. Becslések szerint évente 100–150 milliárd ruhadarab készül.
+- A gyártás főleg Dél-, Délkelet- és Kelet-Ázsiába települt, mert ott alacsony a bér és sok a munkaerő. Gyakori a túlmunka és a rossz munkakörülmény.
+- A ruhaipar sok vizet fogyaszt, festékes szennyvizet termel, és szén-dioxid-kibocsátása is jelentős. Az eldobott ruhák nagy része lerakóba kerül, gyakran a fejlődő országokban.
+- Megoldás a fenntartható divat (kevesebb, tartós, javítható, használt ruha) és a fair trade, amely tisztességes bért és munkafeltételeket követel a termelőknek.
+= Miből áll a hulladék?
+? Milyen anyagokból áll a világ települési hulladéka?
+? Mely ágazatokból származik az EU hulladékának zöme?
+- A világ települési hulladékának 2016-ban kb. 44%-a élelmiszer- és zöldhulladék, 17%-a papír, 12%-a műanyag volt; a többi üveg, fém, fa, textil és egyéb anyag.
+- Az Európai Unió teljes hulladékának legnagyobb része építési-bontási és bányászati eredetű. A háztartások aránya 10% alatti.
+- Évezredeken át szinte csak természetes úton lebomló hulladék keletkezett. A szemét gyors felhalmozódását a műanyagok tömeggyártása indította el, mert ezek lebomlása akár több száz évig tart.
+- A FAO becslése szerint a megtermelt élelmiszer nagyjából harmada a termelés és a fogyasztás között elvész vagy a szemétbe kerül. Magyarországon fejenként évi 60 kg körüli a háztartási élelmiszer-hulladék.
+- Az élelmiszer-pazarlás tudatos bevásárlással, megfelelő tárolással és a maradék felhasználásával mérsékelhető.
+= Szemét a vízben, az űrben és a szervezetünkben
+? Hogyan alakulnak ki az óceáni szemétszigetek?
+? Mi a mikroműanyag, és hogyan jut a szervezetbe?
+? Miért veszélyes az űrszemét?
+- Az óceánokba jutó szemét kb. 80%-a a szárazföldről, 20%-a hajókról származik. A folyók is sok műanyagot szállítanak a tengerbe.
+- A nagy csendes-óceáni szemétsziget Kalifornia és Hawaii között sodródik. A körkörös áramlási rendszer tereli össze kb. 1,6 millió km²-en, tömege mintegy 80 000 tonna.
+- A „sziget” nem szilárd felszín, hanem a vízben szétszórtan lebegő, kb. 1,8 billió műanyagdarab.
+- A mikroműanyag 5 mm-nél kisebb műanyagszemcse, amely a nagyobb darabok aprózódásával is keletkezik. Ivóvízzel és táplálékkal kerül a szervezetünkbe, a pontos mennyiséget és hatását még kutatják.
+- A Tiszán önkéntesek gyűjtik a PET-palackokat: a PET Kupa egyik akcióján 35 000 palackot szedtek össze a Felső-Tisza árterén, és a felét újrahasznosították.
+- Az űrszemét a Föld körül keringő, már haszontalan mesterséges tárgyak összessége. Nagy sebességgel ütközve műholdakat és a Nemzetközi Űrállomást is megrongálhatja.
+= Hulladékkereskedelem és e-hulladék
+? Hová kerül a fejlett országok elektronikai hulladéka?
+? Miért káros az e-hulladék égetése?
+- Elektronikai hulladék az eldobott telefon, számítógép, háztartási gép. Mennyisége 2014 és 2019 között több mint 21%-kal nőtt.
+- 2019-ben fejenként átlagosan 7,3 kg e-hulladék keletkezett, és ennek csak 17,4%-át gyűjtötték be és hasznosították újra igazoltan.
+- A maradék jelentős része, gyakran illegálisan, szegény országokba kerül, főleg Nyugat-Afrikába és Dél-Ázsiába.
+- Ghána fővárosában, Accrában vált hírhedtté egy hatalmas e-hulladék-telep. Az ott dolgozók, köztük gyerekek, égetéssel nyerték ki a fémeket.
+- Az égetéskor nehézfémek (pl. ólom) és dioxinok szabadulnak fel, amelyek a légutakat, az idegrendszert, a talajt és a vizeket károsítják.
+S A hulladék mennyisége együtt nő a fogyasztással, a népességgel, a gazdasági fejlettséggel és a városiasodással. A hulladék még hasznosítható, a szemét már nem. A rövid életű termékek és a gyors divat sok nyersanyagot pazarolnak, és környezeti terhüket nagyrészt a szegényebb országok viselik. A legnagyobb gond a lassan lebomló műanyag, amely szemétszigetek és mikroműanyag formájában az óceánokba és a táplálékunkba is eljut. A gazdag országok e-hulladékának jelentős része fejlődő országokban végzi, ahol szakszerűtlen égetése súlyosan mérgező.
+# 1301
+= Hulladékgazdálkodás
+? Mi a hulladékgazdálkodás feladata és célja?
+? Miért tekinthető erőforrásnak a hulladék?
+- A hulladékgazdálkodás a hulladék keletkezésének megelőzését, gyűjtését, szállítását, hasznosítását és ártalmatlanítását szervező rendszer.
+- Célja, hogy minél kevesebb nyersanyagot használjunk fel, és minél kisebb teher érje a talajt, a vizeket és a levegőt.
+- A hulladék erőforrás, mert anyagából új termék, elégetésével vagy erjesztésével pedig energia nyerhető.
+- Emelt szint: a környezetgazdálkodás tágabb fogalom: a természeti erőforrások ésszerű hasznosítását, a szennyezés megelőzését és a környezet védelmét tervező, szabályozó tevékenység.
+= A hulladékkezelési piramis
+? Sorold fel a piramis öt lépcsőjét a legjobbtól a legrosszabbig!
+? Miért a lerakás a leggyakoribb megoldás, ha ez a legkevésbé kívánatos?
+- Az Európai Unió ötlépcsős fontossági sorrendet fogadott el a hulladékkezelési módszerekre.
+- 1. megelőzés: ne keletkezzen hulladék, például saját táskával és kulaccsal.
+- 2. újrahasználat: a tárgyat ugyanarra vagy más célra tovább használjuk.
+- 3. újrahasznosítás: a hulladék anyagából új termék készül.
+- 4. energetikai hasznosítás: a hulladék elégetésével hőt és áramot termelnek.
+- 5. lerakás (deponálás): a legrosszabb megoldás, mert az anyag és az energia is kárba vész.
+- Világszerte mégis a lerakás a leggyakoribb, mert rövid távon olcsó és egyszerű. A megelőzéshez a fogyasztói szokásoknak és a gyártásnak is változnia kell.
+= Megelőzés és csomagolás
+? Miből származik a háztartási hulladék jelentős része?
+? Mikor hasznos és mikor felesleges a csomagolás?
+- A legjobb hulladék az, amelyik létre sem jön. A háztartási hulladék nagy része csomagolás, többnyire műanyag.
+- A műanyag csomagolás könnyű, olcsó, vízálló, higiénikus és jól zár, ezért véd a romlástól. Hátránya, hogy sokszor egyszer használatos, és nagyon lassan bomlik le.
+- Nélkülözhetetlen a csomagolás például a gyógyszernél, a steril orvosi eszközöknél vagy a romlandó élelmiszernél. Felesleges például az egyenként fóliázott zöldség és a többrétegű díszcsomagolás.
+- Kiváltható papírral, üveggel, textillel, saját dobozzal vagy kimért áruval, például csomagolásmentes boltban.
+= Szabályozás és vállalati vállalások
+? Milyen szabályok szorítják vissza az egyszer használatos műanyagokat?
+- Magyarországon 2021. július 1-jétől tilos forgalomba hozni egyes egyszer használatos műanyag termékeket, például szívószálat, evőeszközt, tányért, fültisztító pálcikát.
+- A tilalom uniós irányelvre épül. A kitiltott termékeket más, fenntarthatóbb anyagokból lehet elkészíteni.
+- Az EU célja, hogy 2035-re a települési hulladék legalább 65%-a újrahasznosuljon, és legfeljebb 10%-a kerüljön lerakóba.
+- Több nagyvállalat vállalta, hogy újrahasználható vagy újrahasznosítható csomagolásra tér át, és kevesebb új műanyagot használ. Ebben a vásárlói elvárás is szerepet játszik.
+= A körforgásos gazdaság
+? Miben más a körforgásos gazdaság, mint a hagyományos?
+? Miért éri meg a gyártónak is?
+- A körforgásos gazdaság olyan rendszer, amelyben a termékek és az anyagok a lehető legtovább használatban maradnak, így a hulladék a lehető legkevesebb.
+- A terméket eleve úgy tervezik, hogy tartós, javítható, szétszerelhető és használat után újra felhasználható legyen.
+- Alapos tervezést, új technológiákat és hosszú távú gondolkodást igényel.
+- A gyártónak is előnyös: az elhasznált termék újra nyersanyaggá válik, ezért kevesebb alapanyagot kell vásárolnia.
+= Mi segíti, és mi gátolja a körforgást?
+? Mondj példát a körforgásos gazdaságot támogató és gátló megoldásokra!
+- Segíti: a régi készülék visszavétele új vásárlásakor; a betétdíjas csomagolás; a tartósabb, bár drágább termék; a javíthatóság.
+- Segíti az is, ha a fogyasztó nem megveszi a tárgyat, csak a használatért fizet, például városi rollernél vagy autómegosztásnál.
+- Segíti, ha az egyik vállalat mellékterméke a másik alapanyaga lesz.
+- Gátolja: a rövid garancia; a nehezen újrahasznosítható csomagolás; ha az új telefon olcsóbb, mint a régi akkumulátorának cseréje.
+S A hulladék erőforrás, ezért a hulladékgazdálkodás célja a keletkezés megelőzése és a minél teljesebb hasznosítás. Az uniós piramis sorrendje: megelőzés, újrahasználat, újrahasznosítás, energetikai hasznosítás, lerakás. A világban mégis a lerakás a leggyakoribb, mert rövid távon ez a legolcsóbb. A háztartási hulladék nagy része csomagolás, amelyet tudatos vásárlással és szabályozással lehet csökkenteni. A körforgásos gazdaság már a tervezéskor gondoskodik arról, hogy a termék tartós, javítható és újra felhasználható legyen.
+# 1302
+= Újrahasználat
+? Mi az újrahasználat, és miért jobb az újrahasznosításnál?
+? Mondj példát az újrahasználatra!
+- Újrahasználatkor a terméket nem dobjuk ki, hanem eredeti formájában tovább használjuk ugyanarra vagy más célra.
+- Környezetkímélőbb az újrahasznosításnál, mert alig igényel energiát, vizet és szállítást, és nem kell feldolgozni az anyagot.
+- Ugyanarra a célra: babaruha és tanszer továbbadása, bútor felújítása, visszaváltott üveg újratöltése, bontott tégla beépítése.
+- Más célra: befőttesüvegből tároló, autógumiból virágtartó vagy hinta, régi törülközőből felmosórongy.
+- Segítik a használtruha-boltok, bolhapiacok, online adás-vételi oldalak és az újrahasználati központok.
+= Újrahasznosítás
+? Mi történik az anyaggal újrahasznosításkor?
+? Mely anyagok hasznosíthatók jól, és melyek nehezen?
+- Újrahasznosításkor a terméket feldolgozzák, és anyagából új termék készül. A hulladék tehát nyersanyagként működik.
+- Jól újrahasznosítható a papír, az üveg, az acél és az alumínium. A papír gyűjtésének hazánkban több évtizedes hagyománya van.
+- Az alumínium újraolvasztása az ércből való előállítás energiájának csak kb. 5%-át igényli.
+- A PET (polietilén-tereftalát) könnyű, átlátszó, ütésálló műanyag, főleg italos palackok készülnek belőle. A fejlett országokban viszonylag nagy arányban újrahasznosítják.
+- Sok műanyag keverék vagy többrétegű, ezért nem dolgozható fel így. A kávékapszulánál a fém vagy műanyag és a benne maradt zacc szétválasztása okoz gondot.
+= Szelektív hulladékgyűjtés
+? Miért előfeltétele a szelektív gyűjtés az újrahasznosításnak?
+? Melyik hulladékot hová kell vinni?
+- A szelektív hulladékgyűjtés a hulladék anyagfajták szerinti elkülönített gyűjtése. Otthon kezdődik, mert a kevert, szennyezett anyag már nehezen hasznosítható.
+- A papír, a műanyag és fém, valamint az üveg külön gyűjtőbe kerül. A gyűjtés rendje településenként eltérhet.
+- Hulladékudvarba való például az elektronikai hulladék, a festékmaradék, a gumiabroncs, a nagyobb lom és a síküveg. Az ablaküveg nem dobható az italosüveg-gyűjtőbe.
+- A használt sütőolaj nem önthető a lefolyóba: gyűjtőponton leadva biodízel készülhet belőle.
+- A lomtalanítás a háztartásban feleslegessé vált nagyobb tárgyakat gyűjti össze, így kevesebb kerül illegális lerakóba. Veszélyes hulladékot nem szabad a lomok közé tenni.
+= Betétdíjas rendszer
+? Mi a különbség az egyutas és a többutas csomagolás között?
+? Milyen előnyei vannak a betétdíjnak?
+- Betétdíjas rendszerben a vásárló a palack árával együtt kis összeget fizet, amelyet visszaváltáskor megkap.
+- Egyutas csomagolás: egyszer használják, visszaváltás után az anyagát újrahasznosítják. Többutas csomagolás: kimossák, és többször újratöltik.
+- Ahol Európában az egyutas italcsomagolás is betétdíjas, 85% fölötti visszagyűjtési arányt érnek el.
+- A rendszer akár 40%-kal csökkentheti az óceánokba jutó műanyag mennyiségét.
+- Magyarországon 2024-ben indult a kötelező visszaváltási rendszer a 0,1–3 literes műanyag, fém és üveg italcsomagolásokra.
+- A borospalack újratöltése az egyutas palackhoz képest akár 80%-kal kisebb környezeti terhelést okoz.
+= Új termék hulladékból
+? Milyen termékek készülhetnek újrahasznosított anyagból?
+- Sportcipő és futballmez is készül az óceánból és a partokról gyűjtött műanyagból, például elhagyott halászhálóból.
+- PET-palackból műszálas ruha, polárpulóver, szőnyeg vagy új palack állítható elő.
+- Papírhulladékból újrapapír, tojástartó és karton, üvegcserépből új üveg, építési törmelékből útalap készülhet.
+- A cégeket a környezettudatosság mellett az is ösztönzi, hogy a fejlett országokban egyre többen keresik a „zöld” termékeket.
+= Zöldre festés és tudatos vásárlás
+? Mit jelent a zöldre festés?
+? Hogyan ismerhető fel a valóban környezetbarát termék?
+- Zöldre festésnek (greenwashing) azt nevezzük, amikor a cég környezetbarátnak tüntet fel olyan terméket, amely valójában nem az.
+- Gyanús az általános jelző („öko”, „természetes”) bizonyíték nélkül. Megbízhatóbb a független tanúsítvány, például az EU ökocímkéje, a virág jel.
+- Emelt szint: a fogyasztóvédelem jogszabályokkal és hatóságokkal óvja a vásárlókat a megtévesztő reklámtól, így a hamis környezetvédelmi állításoktól is.
+S Az újrahasználat a tárgyat őrzi meg, az újrahasznosítás csak az anyagát, ezért az előbbi kíméli jobban a környezetet. Az újrahasznosítás feltétele a szelektív hulladékgyűjtés, amely otthon kezdődik, és a hulladékudvarok is segítik. A betétdíjas rendszer nagyon magas visszagyűjtési arányt ér el; a többutas palackot újratöltik, az egyutasnak az anyagát hasznosítják. Hulladékból ma már cipő, ruha, papír és építőanyag is készül. A tudatos vásárló felismeri a zöldre festést, és ellenőrzött jelöléseket keres.
+# 1303
+= Energia a hulladékból
+? Hogyan lesz a hulladékból energia?
+? Hol hasznosítják így a hulladékot Magyarországon?
+- Az anyagában már nem hasznosítható hulladék egy része elégethető, és az égés hőjéből távhő és elektromos áram állítható elő.
+- A Fővárosi Hulladékhasznosító Mű (Budapest, Rákospalota) az ország egyetlen kommunális hulladékot tüzelő erőműve. A fővárosi hulladék kb. 60%-át égeti el.
+- Más hőerőművek is használtak hulladékot a fő tüzelőanyaguk mellett, például a Mátrai Erőmű.
+- A cementgyárak is égetnek hulladékot, mert a cementgyártás nagyon energiaigényes, és így csökken a költségük.
+- Magyarországon a hulladéknak összesen mintegy 13%-át égetik el energiatermelés céljából.
+= Az égetés előnyei és hátrányai
+? Milyen érvek szólnak az égetés mellett és ellen?
+? Mit nem szabad elégetni?
+- Előny: nagyon lecsökken a lerakandó hulladék térfogata, és kevesebb fosszilis tüzelőanyagra van szükség.
+- Hátrány: szén-dioxid keletkezik, drága a füstgáztisztítás, a visszamaradó salakot és pernyét kezelni kell, és elvész az újrahasznosítható anyag.
+- Szakszerű égetéshez magas hőmérséklet és füstgázszűrés kell, különben mérgező dioxinok kerülnek a levegőbe.
+- Hagyományos hulladékégetőbe nem való például az akkumulátor, a robbanásveszélyes és a radioaktív hulladék. A veszélyes hulladékhoz külön égetőművek vannak.
+= Országok összehasonlítása
+? Mely európai országok égetnek sokat, és melyek raknak le sokat?
+- A települési hulladék nagy részét, kb. a felét égetik el az északi országok: Svédország, Dánia, Finnország. Svájcban is magas az arány.
+- Ezekben az országokban és Németországban alig kerül hulladék lerakóba, mert tiltják vagy drágává teszik a lerakást.
+- Görögországban és Bulgáriában még mindig a lerakás a jellemző.
+- Összefüggés: ahol nagy az újrahasznosítás és az égetés együttes aránya, ott kicsi a lerakásé. Ez általában a gazdagabb országokra igaz.
+= Üzemanyag műanyagból
+? Hogyan lesz a műanyagból dízelolaj?
+? Miért nem biodízel a műanyagból készült üzemanyag?
+- A legtöbb műanyag kőolajból származó szénhidrogén. Magas hőmérsékleten, oxigén nélkül hevítve (pirolízis) újra folyékony szénhidrogénné alakítható.
+- Az így készült dízelolaj kénszegény, és a nehezen válogatható műanyagot is hasznosítja.
+- Nem tekinthető megújulónak: az alapanyaga fosszilis eredetű, elégetésekor új szén-dioxid jut a légkörbe. A biodízel ezzel szemben növényi olajból vagy használt sütőolajból készül.
+- A nem megújuló energiaforrások (kőszén, kőolaj, földgáz, urán) készlete véges, a megújuló energiaforrások (nap, szél, víz, geotermikus energia, biomassza) folyamatosan újratermelődnek.
+= Háztartási és utcai szemétégetés
+? Miért tilos és veszélyes otthon hulladékot égetni?
+? Miért gyakori az utcai szemétégetés a fejlődő országokban?
+- Magyarországon tilos a háztartási hulladékot kályhában, kandallóban vagy az udvaron elégetni.
+- Felmérés szerint a lakosság harmada mégis fűt alkalmanként hulladékkal. Ennek oka nemcsak a szegénység, hanem az ismeretek hiánya is.
+- A műanyag, a festett vagy lakkozott fa és a színes papír égésekor mérgező gázok, dioxinok és szálló por keletkezik. Ezek légúti, szív- és érrendszeri és daganatos betegségeket okozhatnak.
+- Sok fejlődő országban (pl. Mexikó, Ghána, Nepál, Fülöp-szigetek) nincs pénz és infrastruktúra a hulladék kezelésére, ezért az utcán égetik el.
+- Az utcai égetés rontja a levegőt, és üvegházhatású gázokat is kibocsát. Segíthet a rendszeres szemétszállítás és a felvilágosítás.
+= Zöldhulladék: komposzt és biogáz
+? Mi a különbség a biohulladék és a biológiailag lebomló hulladék között?
+? Hogyan keletkezik a biogáz, és mire használható?
+- A biológiailag lebomló hulladék minden, szervezetek által lebontható anyag, így a papír és a fa is. A biohulladék ennek része: kerti zöldhulladék, konyhai és élelmiszer-maradék.
+- A komposztálás oxigén jelenlétében zajló lebontás. Végterméke a tápanyagban gazdag komposzt, amely javítja a talajt. Otthon és közösségi komposztálóban is végezhető.
+- A biogáz oxigénmentes (anaerob) térben, szerves anyag erjedésekor keletkezik, és nagyrészt metánból áll.
+- Alapanyaga lehet trágya, szennyvíziszap, háztartási zöldhulladék és mezőgazdasági melléktermék. Elégetésével áram és hő termelhető.
+- A biogázüzem haszna: a metán nem jut a légkörbe, megújuló energiát ad, és a visszamaradó anyag trágyaként hasznosul.
+S Az anyagában nem hasznosítható hulladék energiaforrás lehet: elégetve hőt és áramot ad, hazánkban főként a Fővárosi Hulladékhasznosító Műben. Az égetés csak szigorú füstgáztisztítással elfogadható, otthon vagy az utcán tilos és egészségkárosító. A műanyagból készült dízelolaj fosszilis eredetű, ezért nem igazi biodízel. A gazdagabb európai országok sokat égetnek és hasznosítanak újra, így keveset raknak le. A zöldhulladékból komposzt, oxigénmentes erjesztéssel pedig főként metánt tartalmazó biogáz készíthető.
+# 1304
+= A hulladéklerakás helye
+? Mi a deponálás, és hol áll a hulladékkezelési piramisban?
+? Mennyire elterjedt Magyarországon?
+- A deponálás a települési szilárd hulladék kijelölt lerakóban történő elhelyezése, környezetvédelmi és közegészségügyi szabályok betartásával.
+- A hulladékkezelési piramis utolsó lépcsője, vagyis a leginkább kerülendő megoldás.
+- Világszerte mégis a legelterjedtebb módszer. Magyarországon a települési szilárd hulladék kb. fele kerül lerakóba.
+- Az ország legnagyobb lerakója Pusztazámor határában van, és főként Budapest hulladékát fogadja.
+= Egy korszerű lerakó felépítése
+? Hogyan védik a talajt és a vizeket a lerakóban?
+? Mi történik a keletkező gázokkal?
+- A medence alját vízzáró agyagréteggel és vastag műanyag fóliával szigetelik, hogy a szennyezés ne jusson a talajba és a talajvízbe.
+- A csurgalékvíz a hulladékon átszivárgó, szennyezett víz. Csöveken összegyűjtik és megtisztítják.
+- A lerakó körüli figyelőkutakban rendszeresen vizsgálják a talajvíz minőségét.
+- A szerves anyag bomlásakor metánt tartalmazó depóniagáz keletkezik. Kutakkal elvezetik, majd elégetik vagy áramot termelnek belőle, mert a metán robbanásveszélyes és erős üvegházhatású gáz.
+- A kompaktor nehéz, szeges kerekű gép, amely összetömöríti a hulladékot. Az egyes rétegeket földdel takarják.
+= Rekultiváció
+? Mi történik a betelt lerakóval?
+? Mire használható a helyreállított terület?
+- Emelt szint: a rekultiváció a bányászat vagy hulladéklerakás által tönkretett terület helyreállítása tereprendezéssel, talajpótlással és növénytelepítéssel.
+- A betelt lerakót vízzáró réteggel és termőfölddel fedik le, majd füvesítik. A gázt és a csurgalékvizet ezután is kezelni kell.
+- A Sajó–Bódva völgyében több régi lerakót számoltak fel: 660 ezer m² terület szabadult meg a hulladéktól, 3 millió m³-t ártalmatlanítottak.
+- A helyreállított területen lehet park, rét, sportpálya vagy naperőmű. Súlyos épületeket a süllyedés és a gázképződés miatt nem célszerű ráépíteni.
+= Ahol nem működnek a szabályok
+? Hogyan nőtt óriásira a delhi szeméthegy?
+? Milyen veszélyei vannak a kezeletlen lerakóknak?
+- Delhi Ghazipur városrészének szeméttelepe 1984-ben nyílt, 2002-re megtelt, de más hely híján tovább hordták ide a hulladékot.
+- A szeméthegy 2019-ben meghaladta a 65 métert, alapterülete kb. 40 focipályányi. Azóta részben válogatják és csökkentik.
+- Fő okai: a gyorsan növekvő, több tízmilliós városi népesség, az alacsony egy főre jutó GDP, valamint a gyűjtés és a feldolgozás hiányosságai.
+- Veszélyei: mérgező csurgalékvíz, gáztüzek, légszennyezés, kártevők és fertőzések, valamint a szemétlejtő megcsúszása.
+- A nigériai Lagosban, az Olusosun lerakón emberek ezrei élnek abból, hogy a szemétből hasznosítható anyagot válogatnak.
+= Illegális hulladéklerakás
+? Miért káros az illegális lerakás, és hogyan szorítható vissza?
+- Hazánkban a gyűjtés szervezett és szigorúan szabályozott, mégis sok hulladék kerül illegálisan erdőszélre, árokpartra.
+- Szennyezi a talajt és a talajvizet, balesetet és tüzet okozhat, rontja a tájképet, eltakarítása pedig közpénzbe kerül.
+- Visszaszorítja az ellenőrzés, a bírság, a kamera, az elérhető hulladékudvar, a lomtalanítás és a lakossági szemléletformálás.
+- Az illegális lerakást a HulladékRadar alkalmazásban is be lehet jelenteni.
+= Garbológia
+? Mivel foglalkozik a garbológia?
+? Mit árul el a szemét egy társadalomról?
+- A garbológia az eldobott szemét és a hulladéklerakók vizsgálata régészeti módszerekkel. Az 1970-es években az USA-ban vált kutatási iránnyá.
+- Célja a lebomlási folyamatok megismerése és a még hasznosítható anyagok keresése.
+- A szemét megmutatja a fogyasztási szokásokat: mit eszünk, mit pazarolunk, milyen gyorsan cseréljük a tárgyainkat.
+- A lerakóbányászat a régi lerakók értékes anyagait nyeri ki: vasat, alumíniumot, rezet, az elektronikai hulladékból aranyat és más ritka fémeket.
+S A lerakás a piramis legalján áll, mégis a legelterjedtebb módszer, hazánkban is a települési hulladék kb. felét érinti. A korszerű lerakót szigetelik, a csurgalékvizet tisztítják, a metánt elvezetik, a betelt területet pedig helyreállítják. Ahol hiányoznak a pénz és a szabályok, ott a delhi Ghazipurhoz hasonló, mérgező szeméthegyek nőnek. Magyarországon az illegális lerakás okoz komoly gondot. A garbológia a szemétből következtet a fogyasztási szokásokra, és hasznosítható anyagokat keres.
+# 1350
+= Mi a természeti katasztrófa?
+? Mikor lesz egy természeti jelenségből katasztrófa?
+? Miben más a környezeti katasztrófa?
+- Természeti katasztrófa az a természeti eredetű esemény, amely emberéleteket követel, vagy súlyos anyagi kárt okoz. Lakatlan területen ugyanaz a jelenség nem okoz katasztrófát.
+- A környezeti katasztrófa hirtelen bekövetkező, nagy kiterjedésű, súlyos esemény, amely tartósan károsítja az élővilágot és az emberi életteret. Természeti és emberi eredetű is lehet.
+- Ember okozta hazai példa a 2000-es tiszai ciánszennyezés és a 2010-es ajkai vörösiszap-katasztrófa (Kolontár, Devecser).
+- Több természeti veszély erősödése globális probléma, mert az éghajlatváltozáshoz kötődik, és csak nemzetközi összefogással kezelhető.
+= Áldozatok és károk
+? Hogyan változott egy évszázad alatt az áldozatok és a károk nagysága?
+? Miért a szegényebb országokban hal meg a legtöbb ember?
+- Az elmúlt évtizedben a világ haláleseteinek kb. 0,1%-át okozták természeti katasztrófák.
+- Száz év alatt az évi áldozatok száma kb. egymillióról 60 000 körülire csökkent a jobb előrejelzés, a riasztás és a segélyezés miatt.
+- Korábban az aszály és az árvíz követelte a legtöbb életet, napjainkban a földrengés a legveszélyesebb.
+- A legtöbb áldozat alacsony és közepes jövedelmű országokban él, ahol hiányzik a védekezéshez és a mentéshez szükséges infrastruktúra.
+- A helyreállítás költsége az utóbbi évtizedekben nagyon megnőtt, mert egyre több és értékesebb épület áll veszélyeztetett területen.
+- A gazdasági kár nagyobb a biztosítók által kifizetett összegnél, mert sok érintettnek nincs biztosítása, főleg a szegény országokban.
+= Csoportosítás a kiváltó tényező szerint
+? Milyen fő csoportokba sorolhatók a természeti katasztrófák?
+- Felszín- vagy tömegmozgások: földcsuszamlás, lavina, gleccserszakadás.
+- A levegő közvetlen és közvetett hatása: szélsőséges időjárás, erdőtűz, tengerszint-emelkedés.
+- A víz közvetlen és közvetett hatása: árvíz, belvíz, talajerózió, aszály, elsivatagosodás.
+- Az élővilág okozta veszélyek: özönfajok, allergiát okozó növények, járvány, sáskajárás.
+- Az emberi tevékenységtől független jelenségek: vulkánkitörés, földrengés, cunami.
+= Veszélyeztetett területek
+? Hol gyakori a földrengés és a vulkánkitörés?
+? Mely térségeket fenyegetik trópusi ciklonok és aszályok?
+- Földrengés és vulkánosság: a lemezhatárok mentén gyakori, főleg a Csendes-óceánt övező Tűzgyűrűben (Japán, Indonézia, Fülöp-szigetek, Andok).
+- Erős földrengések pusztítanak az Eurázsiai-hegységrendszer övezetében is: Olaszország, Törökország, Irán, Himalája.
+- Cunami: főként a Csendes-óceán partjait és az Indiai-óceán keleti partvidékét veszélyezteti.
+- Trópusi ciklon: a Karib-térség, Mexikó, az USA délkeleti része, a Fülöp-szigetek, Japán, Kelet-Kína, a Bengáli-öböl partvidéke és Madagaszkár a leginkább érintett.
+- Aszály: a Száhel-öv, Kelet-Afrika, Ausztrália belseje, az USA nyugati része és a Földközi-tenger vidéke van leginkább kitéve.
+= Az éghajlatváltozás szerepe
+? Hogyan erősíti az éghajlatváltozás a természeti veszélyeket?
+? Miért önerősítő folyamat a fagyott talaj olvadása?
+- Emelt szint: a klímaválság az üvegházhatású gázok kibocsátása miatt gyorsuló felmelegedés és következményeinek összessége, például szélsőséges időjárás, aszály és jégolvadás.
+- Az állandóan fagyott talaj (permafroszt) olvadása a tundrán és a tajgán talajfolyást, csuszamlást és épületkárokat okoz.
+- Az olvadó talajból metán is felszabadul, ami fokozza az üvegházhatást, így további olvadást vált ki.
+- A melegebb levegő több vízgőzt képes befogadni, ezért hevesebbek lehetnek az esőzések. Ez villámárvízhez és talajerózióhoz vezet.
+- A szárazság növeli az erdőtűz veszélyét, például Kaliforniában, Görögországban és Ausztráliában.
+= Az ember szerepe és a segítségnyújtás
+? Mely emberi tevékenységek súlyosbítják a katasztrófákat?
+? Kik segítenek a bajba jutottaknak?
+- Az erdőirtás gyorsítja a csapadék lefolyását, ezért nő az árvíz és a talajerózió veszélye. A túllegeltetés a sivatag terjedését segíti.
+- A kár mérsékelhető veszélytérképpel, előrejelzéssel, korai riasztással, szigorú építési szabályokkal és a lakosság felkészítésével.
+- Veszély esetén a hatóságok utasításait kell követni. Segítséget az egységes európai segélyhívó számon, a 112-n kell kérni.
+- Emelt szint: a Nemzetközi Vöröskereszt Henri Dunant kezdeményezésére létrejött, semleges humanitárius mozgalom, amely háborúk és természeti katasztrófák áldozatait segíti.
+- Emelt szint: a Máltai Szeretetszolgálat katolikus karitatív szervezet, amely szociális, egészségügyi és katasztrófa utáni segítséget nyújt Magyarországon és külföldön.
+S A természeti jelenségből akkor lesz katasztrófa, ha embereket és értékeket ér. Az áldozatok száma egy évszázad alatt erősen csökkent, az anyagi kár viszont nő, és a szegényebb országok a legsérülékenyebbek. A veszélyek a felszín mozgásaihoz, a levegőhöz, a vízhez, az élővilághoz vagy a Föld belső erőihez kötődnek. Az éghajlatváltozás, az erdőirtás és a túllegeltetés sok veszélyt felerősít, a vulkánkitörés és a földrengés viszont az embertől független. A kár előrejelzéssel, felkészüléssel és nemzetközi segítséggel mérsékelhető.
+# 1351
+= A tömegmozgások lényege
+? Mi mozgatja a kőzettömeget a lejtőn?
+? Mi indíthatja el a mozgást?
+- Emelt szint: a tömegmozgások során a lejtőn lévő talaj, törmelék vagy kőzet a nehézségi erő hatására mozdul lefelé, szállító közeg (pl. folyóvíz) nélkül.
+- A mozgás lehet nagyon gyors, akár szabadesés, de lehet évekig tartó, alig észrevehető kúszás is.
+- Természetes kiváltó ok a bő csapadék, a hóolvadás, a földrengés és a lejtő alámosása folyóval vagy tengerrel.
+- Emberi ok az erdőirtás, a lejtő bevágása út vagy ház építésekor, a lejtő túlterhelése és a csőtörésből beszivárgó víz.
+- Az átázott agyagréteg csúszóssá válik, a fölötte lévő, vízzel megtelt réteg pedig nehezebb lesz, ezért könnyen megindul.
+= A tömegmozgások típusai
+? Mi a különbség a csuszamlás, az omlás és a folyás között?
+? Miben különleges a suvadás?
+- Emelt szint: omlás: meredek falról gyorsan leszakadó és lezuhanó kőzettömeg. Kiválthatja fagyrepesztés vagy alámosás.
+- Emelt szint: csuszamlás: a talaj vagy a kőzetréteg összefüggő tömegként, csúszófelület mentén mozdul le, gyakran vizes agyagon.
+- Emelt szint: suvadás: agyagos, löszös lejtőn homorú felület mentén, forgó mozgással lecsúszó tömeg, amely lépcsős felszínt hoz létre.
+- Emelt szint: folyás: a vízzel telített talaj vagy törmelék pépszerűen mozog a lejtőn. Gyors formája az iszapár.
+- A lavina a lejtőn lezúduló hótömeg, a gleccserszakadás pedig a jég egy részének leszakadása. Mindkettőt a tömegmozgások közé soroljuk.
+= A dunaszekcsői löszfal
+? Mi történt Dunaszekcsőn 2007–2008-ban?
+? Miért veszélyes a löszfal a Duna mellett?
+- 2007 szeptemberében a Duna menti, kb. 8,6 hektáros löszdombon az esőzések után több száz méter hosszú repedés nyílt.
+- 2008 februárjában félmillió m³ partfal mozdult le, és kis szigetet alakított ki a Dunában.
+- Négy lakatlan hétvégi ház közül egy összedőlt, a többi súlyosan megrongálódott. Személyi sérülés nem történt.
+- 2010 márciusában és júniusában újabb földtömegek omlottak le a sok csapadék miatt.
+- Ok: a Duna alámossa a meredek partot, a lösz pedig átázva elveszti a tartását. Hazánkban a magaspartok és a dombságok a legveszélyeztetettebbek.
+= Veszélyes területek és védekezés
+? Hol követelnek sok áldozatot a csuszamlások?
+? Hogyan mérsékelhető a kár?
+- A legtöbb halálos csuszamlás ott történik, ahol meredek a lejtő, heves az eső (pl. monszun), gyakori a földrengés és sűrű a népesség.
+- Ilyen a Himalája előtere, Délkelet-Ázsia, Délnyugat-Kína, Közép-Amerika és az Andok vidéke.
+- Műszaki védekezés: támfal, acélháló, kőzethorgony, vízelvezető árok, lavinafogó kerítés, teraszosítás.
+- Természetes védelem az erdősítés: a gyökerek megkötik a talajt, a növényzet pedig párologtatja a vizet.
+- Megelőzés: építési tilalom a veszélyes lejtőkön, a repedések és elmozdulások műszeres figyelése, szükség esetén kitelepítés.
+= Lavina
+? Mi okozza a lavinát, és hol gyakori?
+? Hogyan kerülhető el a veszély?
+- Lavina akkor indul, ha a lejtőn felhalmozódott hó elveszti a tapadását, például sok friss hó, hirtelen felmelegedés vagy egy síelő terhelése miatt.
+- Gyakori az Alpokban, a Sziklás-hegységben és a Himalájában. Az olvadás növelheti a lavinaveszélyt.
+- Indulás előtt meg kell nézni a lavinajelentést, és tilos elhagyni a kijelölt sípályát, ha veszélyt jeleznek.
+- A települések fölötti erdő és a lavinafogók fékezik a havat. A veszélyes hótömeget sokszor irányított robbantással indítják el.
+= Gleccsertavak kitörése
+? Hogyan vezet a gleccser olvadása árvízhez?
+? Mely térségek a legveszélyeztetettebbek?
+- A visszahúzódó gleccser előtt az olvadékvíz tóvá gyűlik össze. A gátat jég vagy laza moréna (a jég által lerakott törmelék) alkotja.
+- A folyamat lépései: jég vagy kőzet szakad a tóba, nagy hullám keletkezik, a víz átcsap a gáton, a gát átszakad, és pusztító ár zúdul a völgybe.
+- Az elmúlt 30 évben a gleccsertavak száma, területe és térfogata világszerte kb. 50%-kal nőtt a felmelegedés miatt.
+- A legveszélyeztetettebb térségek az Andok és Ázsia magashegységei, például a Himalája.
+- Az ár lakóházakat, utakat, hidakat, erőműveket és termőföldet pusztít el. A tó mesterséges leeresztése és riasztórendszer csökkenti a kockázatot.
+S A tömegmozgásokat a nehézségi erő mozgatja, kiváltó okuk leggyakrabban a víz, a földrengés, az alámosás vagy az emberi beavatkozás. Fő típusaik az omlás, a csuszamlás, a suvadás és a folyás, de ide tartozik a lavina és a gleccserszakadás is. Hazai példa a dunaszekcsői löszfal 2008-as lecsúszása. A felmelegedés növeli a gleccsertavakat, amelyek kitörése pusztító áradást okozhat. A kár erdősítéssel, műszaki védelemmel, megfigyeléssel és az építkezés korlátozásával mérsékelhető.
+# 1352
+= Trópusi ciklonok
+? Hol és milyen feltételekkel alakul ki trópusi ciklon?
+? Mi a különbség a hurrikán és a tájfun között?
+- Alacsony légnyomású középpont körül forgó, hatalmas légörvény. Átmérője jellemzően 400–500 km, szélsebessége a 200–250 km/h-t is elérheti.
+- Legalább 26–27 °C-os óceánvíz fölött jön létre, energiáját a vízgőz kicsapódásakor felszabaduló hőből nyeri. Szárazföld vagy hideg víz fölött gyengül.
+- Közvetlenül az Egyenlítőn nem keletkezik, mert ott hiányzik a forgást elindító eltérítő erő.
+- Az északi félgömbön gyakoribb. A legtöbb a Csendes-óceán északnyugati részén alakul ki.
+- Ugyanannak a jelenségnek térségenként más a neve: az Atlanti-óceánon és a Csendes-óceán északkeleti részén hurrikán, a Csendes-óceán északnyugati részén tájfun, az Indiai-óceánon ciklon.
+- Közepe a szélcsendes, felhőtlen „szem”, körülötte tombol a legerősebb szél. Az orkán mellett a felhőszakadás és a vihar által partra tolt tengervíz pusztít.
+- A veszélyes viharok nevet kapnak, hogy a figyelmeztetés egyértelmű legyen. 2020-ban rekordszámú, 30 elnevezett atlanti vihar volt, köztük az Eta és a Zeta.
+= Mérsékelt övezeti ciklon és tornádó
+? Miben különbözik a mérsékelt övezeti ciklon a trópusitól?
+? Mi a tornádó?
+- A mérsékelt övezeti ciklon a hideg és a meleg légtömeg határfelületének hullámzásából alakul ki. Átmérője 1000–5000 km, ezért országnyi területek időjárását alakítja.
+- Frontok tartoznak hozzá, a trópusi ciklonhoz viszont nem.
+- A tornádó zivatarfelhőből a talajig lenyúló, gyorsan forgó légoszlop. Átmérője néhány métertől legfeljebb néhány kilométerig terjed.
+- Általában csak percekig tart, de szélsebessége a legnagyobb a Földön. Főleg szárazföld fölött, leggyakrabban az USA középső részén alakul ki.
+= Veszélyes időjárási jelenségek
+? Melyek a legfontosabb időjárási veszélyhelyzetek?
+? Milyen kárt okoz a zivatar és az ónos eső?
+- Időjárási veszélyhelyzetek: hőség, viharos szél, zivatar, jégeső, felhőszakadás, erős havazás, hófúvás, ónos eső. Életet és anyagi javakat veszélyeztetnek.
+- Hőség: hazánkban a napi középhőmérséklet alapján adnak ki hőségriasztást. Másodfok: legalább három napig 25 °C, harmadfok: legalább három napig 27 °C fölötti középhőmérséklet.
+- Viharos szél: zivatarban és hidegfront átvonulásakor is kialakul. A széllökés általában 20–40%-kal erősebb az átlagos szélsebességnél.
+- Zivatar: villámlással, széllel, felhőszakadással, gyakran jégesővel jár. Fákat dönt ki, terményt pusztít, utakat áraszt el.
+- Havazás és hófúvás: a szél hótorlaszokat épít, rossz a látás, a járművek elakadnak.
+- Ónos eső: a hideg felszínre hulló, ráfagyó eső jégpáncélt képez. Csúszóssá teszi az utat, letöri az ágakat és a vezetékeket.
+= Teendők veszélyes időjárásban
+? Hol érdemes tájékozódni a várható veszélyről?
+? Mit tegyél zivatarban és hőségben?
+- Az időjárás-előrejelzés és a HungaroMet (meteorológiai szolgálat) veszélyjelzése az interneten folyamatosan frissül, ezért naprakészebb az újságnál.
+- Zivatar előtt: csukd be az ablakot, rögzítsd vagy vidd be a könnyű tárgyakat, és halaszd el a túrát.
+- Zivatar közben: menj épületbe vagy zárt autóba. Kerüld a magányos fát, a hegygerincet, a nyílt mezőt, a vizet és a fémtárgyakat.
+- Ha nincs menedék, guggolj le összezárt lábbal egy mélyebben fekvő helyen, ne feküdj le, és ne álljatok szorosan egymás mellett.
+- Hőségben: igyál sok vizet, kerüld a déli napot és a megterhelő munkát, maradj árnyékos, hűvös helyen. Gyereket és állatot soha ne hagyj zárt autóban.
+- Különösen figyelni kell az idősekre, a betegekre és a csecsemőkre.
+= Erdőtüzek
+? Mi okozza az erdőtüzeket Magyarországon?
+? Hogyan előzhetők meg?
+- A hazai erdőtüzeket szinte mindig emberi gondatlanság, ritkábban gyújtogatás okozza. Sok közülük mezőgazdasági égetésből terjed át.
+- Kb. 95%-uk felszíni tűz, közel felük tavasszal, a lombfakadás előtt keletkezik a száraz avarban. 50–60%-uk 1 hektárnál kisebb.
+- Nyáron gyakoribb a nagy erejű koronatűz, főleg az alföldi fenyvesekben.
+- Világszerte Kalifornia, Ausztrália, a Földközi-tenger vidéke (Görögország, Spanyolország, Portugália) és Szibéria erdeit sújtják nagy tüzek. Terjedésüket a hőség, a szárazság és a szél segíti.
+- Következmény: rövid távon áldozatok, füst és kár; hosszú távon talajerózió, pusztuló élővilág és több szén-dioxid a légkörben.
+- Megelőzés: tűzgyújtási tilalom idején tilos tüzet rakni. Máskor is csak kijelölt helyen szabad, a tüzet őrizni kell, majd vízzel és földdel eloltani.
+= A tengerszint emelkedése
+? Mi okozza a tengerszint emelkedését?
+? Milyen következményekkel jár?
+- Az oksor: az üvegházgázok fokozott kibocsátása → éghajlatváltozás → a tengerszint emelkedése.
+- Két fő ok: a melegedő tengervíz hőtágulása, valamint a szárazföldi gleccserek és jégtakarók (Grönland, Antarktisz) olvadása. Az úszó tengeri jég olvadása alig emeli a vízszintet.
+- Ma kb. 267 millió ember él 2 méternél alacsonyabb parti területen. Egyméteres emelkedéssel számolva ez 2100-ra 410 millióra nőhet.
+- Leginkább veszélyeztetettek a korallszigetek (Kiribati, Tuvalu, Maldív-szigetek), a folyódelták (Banglades, Nílus-delta) és az alacsony partok (Hollandia).
+- A tenger pusztítja a partot, elsózza a felszín alatti édesvizet és a termőföldet, veszélyezteti a mangroveerdőket.
+- Közvetett következmény az ivóvízhiány, a terméskiesés és a tömeges elvándorlás.
+- A lidar lézeres távérzékelés: a visszaverődő fény idejéből számítja ki a felszín magasságát. Drága, ezért sok szegény ország partjáról nincs pontos adat.
+S A légkör legpusztítóbb jelenségei a meleg óceánok fölött születő trópusi ciklonok, amelyeket térségenként hurrikánnak, tájfunnak vagy ciklonnak neveznek. A mérsékelt övezeti ciklon nagyobb és frontokkal jár, a tornádó kicsi és rövid életű. Hazánkban a hőség, a zivatar, a viharos szél, a hófúvás és az ónos eső jelent veszélyt, ezért figyelni kell a riasztásokat. Az erdőtüzek zömét emberi gondatlanság okozza, tehát megelőzhetők. A felmelegedés a hőtágulás és a jégolvadás miatt emeli a tengerszintet, ami több százmillió ember otthonát és ivóvizét fenyegeti.
+# 1353
+= Árvíz
+? Mi az árvíz, és mi okozza a Kárpát-medencében?
+? Melyek voltak a legnagyobb hazai árvizek?
+- Árvízkor a folyó vízszintje megemelkedik, és a víz kilép a medréből. Oka hóolvadás, tartós vagy heves eső, télen a jégtorlasz.
+- Magyarország medencefekvésű, ezért a környező hegységek vize itt gyűlik össze. A folyók többsége külföldről érkezik.
+- Kora tavasszal a hóolvadás, nyár elején a csapadékmaximum okoz árvizet.
+- Nagy dunai árvizek: 1838 (Pest), 1954, 1965, 2002, 2013. Nagy tiszai és Felső-Tisza-vidéki árvizek: 1879 (Szeged), 1970, 2000, 2001.
+- Az árvíz házakat, utakat, termést pusztít, szennyezi az ivóvizet, és fertőzésveszélyt okoz.
+- Elárasztott útra tilos gyalog vagy autóval behaladni: a víz elsodorhat, és alatta nem látszik az akadály vagy a beszakadt út.
+= Belvíz
+? Mi a belvíz, és hol gyakori?
+? Hogyan kapcsolható össze a belvíz és az aszály kezelése?
+- A belvíz a mélyebben fekvő síkságon összegyűlő, lefolyni nem tudó víz. Csapadékból, hóolvadásból vagy feltörő talajvízből ered.
+- Hazánkban főként az Alföldön gyakori. Késlelteti a vetést, kipusztítja a növényeket, rongálja az épületeket.
+- 2021 februárjában az Alföld csaknem egész területén belvíz alakult ki: kb. 60 ezer hektár került víz alá, és 203 szivattyú napi 10,7 millió m³ vizet emelt át.
+- A belvíz tározókban visszatartva az aszály enyhítésére is használható.
+= Megelőzés és védekezés
+? Mi a különbség a megelőzés és a védekezés között?
+? Mi történt a Tiszán 2021 februárjában?
+- A megelőzés a veszély előtt történik: gátépítés, árvízi tározók, meder- és ártérrendezés, erdősítés, csatornák karbantartása.
+- A védekezés az árvíz idején folyik: figyelőszolgálat, homokzsákolás, szivattyúzás, vésztározó megnyitása, kitelepítés.
+- A Tisza mentén a tározók az árhullám tetejét fogják fel, így csökken a gátakra nehezedő nyomás.
+- 2021 februárjában a Tisza vidékén egyszerre volt árvíz, belvíz és szennyezés. A Szamoson nehézfém érkezett Romániából, ezért zsilipeket zártak le.
+- A Tiszából 42 tonna PET-palackot és más hulladékot szedtek ki. A megelőzéshez a szomszédos országok együttműködése is kell.
+= Villámárvíz
+? Miben különbözik a villámárvíz a többi árvíztől?
+? Mely hazai tájak a legveszélyeztetettebbek?
+- A villámárvíz néhány óra alatt alakul ki, amikor kis vízgyűjtő területre nagy intenzitású csapadék hull. Szélsőséges esetben 1–3 óra alatt 100 mm is eshet.
+- A patakmederben hirtelen árhullám indul, amely sziklát görget, fát csavar ki, hidat és házat sodor el.
+- Gyakori oka, hogy egymás után több zivatarcella vonul át ugyanazon terület fölött.
+- Leginkább a közép- és dombvidékek völgyei veszélyeztetettek, például az Északi-középhegység, a Dunántúli-középhegység és a Mecsek, mert meredek a lejtő, és gyors a lefolyás.
+- A pusztítás nagysága a csapadék erősségétől, a lejtéstől, a talajtól, a növényzettől és a beépítettségtől függ. A beton és az erdőirtás gyorsítja a lefolyást.
+- 2020. június 26-án éjjel Miskolcon a hirtelen esőzés követ és sarat mosott az utakra.
+= Talajerózió régen és ma
+? Miért hanyatlott le Epheszosz?
+? Hogyan mérsékelhető a talajpusztulás?
+- Epheszosz a kis-ázsiai partvidék gazdag ókori kereskedővárosa volt, kb. 200 ezer lakossal, az Égei-tenger közelében, a mai Törökországban.
+- A növekvő népességnek gabona kellett, ezért a dombokról kivágták az erdőt. A védtelen lejtőről az eső a Kausztrosz folyóba mosta a talajt.
+- A folyó hordaléka feltöltötte a kikötőt, a hajók elmaradtak, a város elnéptelenedett. Romjai ma több kilométerre fekszenek a tengertől.
+- Kínában főleg a Lösz-fennsíkot pusztítja az erózió. Következménye a csökkenő termés, a szegénység és a belső vándorlás a keleti nagyvárosok felé.
+- Az éghajlatváltozás Kínán belül is eltérően hat: Nyugat-Kínában nő, Északkelet-Kínában csökken a csapadék.
+- Védekezés: erdősítés, teraszos és szintvonal menti művelés, állandó növényborítás, mezővédő erdősáv.
+= Aszály és elsivatagosodás
+? Mi okozza az elsivatagosodást?
+? Milyen következményei vannak?
+- Aszály akkor alakul ki, ha tartósan kevés a csapadék és nagy a párolgás, ezért a növények nem jutnak elég vízhez.
+- Az elsivatagosodás a száraz területek termőképességének elvesztése. Az éghajlatváltozás mellett a túllegeltetés, az erdőirtás és a helytelen öntözés okozza.
+- A legismertebb példa a Száhel-öv, ahol az aszály éhínséget és elvándorlást válthat ki.
+- Az El Niño a Csendes-óceán trópusi részének időnkénti felmelegedése. Ausztráliában és Indonéziában aszályt, Peru partvidékén heves esőt okozhat. Ellentéte a La Niña.
+= Magyarország és az aszály
+? Miért szárad a Duna–Tisza köze?
+? Miért káros a selyemkóró terjedése?
+- Az 1970-es évek közepétől húsz szárazabb év következett. Ez a Duna–Tisza közén és a Nyírségben jelentősen lesüllyesztette a talajvízszintet.
+- A folyamatot az ember is erősítette a vízkivétellel és a vizet elvezető csatornákkal.
+- Következmény: kiszáradó tavak, terméskiesés, felhagyott szántók, különösen a homoktalajokon.
+- A felhagyott földeken terjed a selyemkóró, amelyet Észak-Amerikából, a 18. században hoztak Európába. Inváziós faj: gyorsan szaporodik, és kiszorítja az őshonos növényeket, például a Kiskunságon.
+- Az aszály a talajnedvességből jelezhető előre: ha áprilisban száraz a talaj, átlagos csapadék mellett is nagy az aszály esélye.
+- Megoldás: vízvisszatartás, víztakarékos öntözés, szárazságtűrő növények, erdősávok.
+S Magyarország medencefekvése miatt az árvíz, a belvíz és az aszály is visszatérő veszély, néha ugyanabban az évben. A megelőzés gátakkal, tározókkal és erdősítéssel, a védekezés homokzsákkal, szivattyúval és kitelepítéssel dolgozik. A villámárvíz órák alatt alakul ki, főleg a hegy- és dombvidéki völgyekben. Epheszosz és a kínai Lösz-fennsík példája mutatja, hogy az erdőirtás talajeróziót és elvándorlást okoz. A Duna–Tisza közén a süllyedő talajvíz és a szárazság miatt a legfontosabb feladat a víz megtartása.
+# 1354
+= Embertől független katasztrófák
+? Mely természeti katasztrófák jönnek létre az embertől függetlenül?
+? Hogyan magyarázza ezeket a lemeztektonika?
+- A vulkánkitörést, a földrengést és a legtöbb cunamit a kőzetlemezek mozgása okozza, ezért az ember nem befolyásolja a kialakulásukat.
+- Területi eloszlásukat a lemeztektonika magyarázza: többségük a lemezhatárokhoz kötődik.
+- Közeledő lemezmozgás: alábukás, mélytengeri árok, heves vulkánosság, a legerősebb földrengések, például Japánban és Chilében.
+- Távolodó lemezmozgás: gyengébb földrengések, nyugodtabb lávaömlés, például Izlandon.
+- Elcsúszó lemezmozgás: erős földrengések, vulkánosság nélkül, például a kaliforniai Szent András-törésvonalnál.
+= A vulkánkitörés veszélyei
+? Mivel pusztít egy tűzhányó?
+? Hogyan mérsékelhető a kár?
+- Közvetlen veszély az izzó láva, a mérgező gáz, a vulkáni hamu, a kőtörmelék és a lejtőn lezúduló, több száz fokos izzó felhő.
+- Kísérő veszély az iszapár, a földcsuszamlás és a cunami. A hamufelhő a légi közlekedést is megbéníthatja.
+- Kr. u. 79-ben a Vezúv kitörése Pompejit és Herculaneumot temette el.
+- Közel 800 millió ember él vulkánok által veszélyeztetett területen, részben a termékeny vulkáni talaj miatt.
+- A kitörésre utal a földrengésraj, a felszín emelkedése és a gázkibocsátás növekedése. Ezért a vulkánokat műszerekkel figyelik.
+- A kitörés nem akadályozható meg, a kár viszont igen: veszélytérképpel, építési korlátozással, riasztással és időben végzett kitelepítéssel csökkenthető.
+= La Palma, 2021
+? Mi történt a Cumbre Vieján 2021-ben?
+? Miért nőtt meg a sziget területe?
+- A Kanári-szigetekhez tartozó La Palmán 2021 szeptemberében, ötven év szünet után tört ki a Cumbre Vieja. A kitörést egyhetes földrengésraj és felszínemelkedés jelezte előre.
+- Emelt szint: a Kanári-szigetek nem lemezhatáron, hanem az Afrikai-lemez belsejében fekszik. Tűzhányóit forrópontos vulkán típusként tartják számon.
+- A láva több mint ezer épületet pusztított el, több ezer embert kellett kitelepíteni. Súlyos kár érte a banántermesztést, a sziget fő exportágazatát.
+- A tengerbe ömlő láva megszilárdult, ezért a sziget területe megnőtt.
+- A kitörés sok kén-dioxidot juttatott a levegőbe, amely Európa fölé is eljutott.
+= A földrengés
+? Mi a földrengés, és mi a különbség a hipocentrum és az epicentrum között?
+? Mitől függ, mekkora kárt okoz?
+- A földrengés a kőzetekben felhalmozódott feszültség hirtelen kioldódása, amely hullámokban terjedő rázkódást okoz.
+- A rengésfészek (hipocentrum) a kipattanás mélyben lévő helye. A rengésközpont (epicentrum) a fölötte lévő felszíni pont, ahol általában a legerősebb a rázkódás.
+- A főrengést utórengés-sorozat követi, amely napokig, hetekig tarthat, és a megrongált épületeket ledöntheti.
+- A pusztítás függ az erősségtől, a fészekmélységtől, az altalajtól, a népsűrűségtől és az épületek minőségétől.
+- Emelt szint: a fészekmélység alapján sekély, közepes és mély fészkű rengés van. Azonos erősségnél a sekély rengés a legpusztítóbb.
+- Hazai példa az 1763-as komáromi és az 1956-os dunaharaszti földrengés. Horvátországban 2020-ban volt erős rengés Zágráb és Petrinja térségében.
+= A földrengés mérése és előrejelzése
+? Mi a különbség a Richter- és a Mercalli-skála között?
+? Hogyan menthet életet a riasztó alkalmazás?
+- Emelt szint: a szeizmográf a talaj rezgéseit rajzolja fel. Több állomás adatából meghatározható az epicentrum helye.
+- Emelt szint: a földrengéshullámok közül a hosszanti P-hullám ér oda elsőként, utána a haránt irányú S-hullám, a legnagyobb kárt a felszíni hullámok okozzák.
+- Emelt szint: a Richter-skála a felszabadult energiát méri. Egy fokozat kb. 32-szeres energiakülönbséget jelent.
+- Emelt szint: a Mercalli-skála 12 fokozatban a rengés hatását, az épületkárokat és az emberek tapasztalatait írja le, ezért helyenként más értéket ad.
+- A földrengés pontos ideje nem jelezhető előre. A riasztó alkalmazás a gyorsabb, gyenge hullámokat érzékeli, és az erős rázkódás előtt néhány másodperccel figyelmeztet.
+= A cunami
+? Hogyan keletkezik a cunami?
+? Miért nem egyforma magas mindenütt?
+- Emelt szint: a tengerrengés víz alatti földrengés. Ha megemeli vagy lesüllyeszti a tengerfeneket, az egész vízoszlop mozgásba jön.
+- Emelt szint: a cunami így keletkező, igen hosszú és gyors hullám. Vulkánkitörés vagy csuszamlás is kiválthatja. A nyílt óceánon alacsony, a sekély part közelében megmagasodik.
+- A magasság függ a rengés erejétől, a távolságtól, a tengerfenék lejtésétől és a part alakjától. A szűk öblökben a víz összetorlódik.
+- 2004. december 26-án az Indiai-óceánon kb. 230 ezer ember halt meg egy szumátrai rengést követő cunamiban.
+- 2011. március 11-én 9-es erősségű rengés rázta meg Japánt. A cunami a keleti part nagy részén pusztított, és súlyos atomerőmű-balesetet okozott Fukusimában.
+= Teendők földrengéskor és cunami idején
+? Mit tegyél, ha földrengés ér épületben?
+? Mi figyelmeztet a cunamira?
+- Épületben: bújj erős asztal alá, védd a fejed, maradj távol az ablaktól és a nehéz bútoroktól. A rengés alatt ne rohanj ki, és ne használj liftet.
+- Szabadban: menj nyílt területre, távol az épületektől, fáktól és villanyvezetékektől.
+- A rengés után zárd el a gázt, ha szivárgást érzel, ne gyújts lángot, hagyd el a sérült épületet, és számíts utórengésre.
+- Tengerparton az erős vagy hosszú földrengés és a hirtelen visszahúzódó tenger cunamit jelezhet. Azonnal menj magasan fekvő helyre, és maradj ott a hivatalos feloldásig, mert több hullám is jöhet.
+- A földrengésbiztos építkezés és a rendszeres gyakorlás a leghatékonyabb védelem. Ennek jó példája Japán.
+S A vulkánkitörés, a földrengés és a cunami a kőzetlemezek mozgásához és a Föld belső erőihez kötődik, az ember nem tudja megakadályozni. A vulkánkitörésnek vannak előjelei, a földrengés időpontja viszont nem jelezhető előre. A rengés a hipocentrumban pattan ki, és az epicentrumban a legerősebb. A cunami a nyílt óceánon alacsony, a part közelében viszont pusztító hullámmá nő. A kár megfigyeléssel, riasztással, földrengésbiztos épületekkel és helyes viselkedéssel csökkenthető.
+# 1400
+= Hogyan terheljük a Földet?
+? Mely emberi tevékenységek károsítják a környezetet?
+? Hogyan hatnak vissza ezek az emberre?
+- Környezetkárosítás minden olyan emberi hatás, amely rontja a levegő, a víz, a talaj vagy az élővilág állapotát.
+- Levegő: a közlekedés, az ipar és a fűtés szennyezése savas csapadékot és légúti betegségeket okoz.
+- Víz és talaj: a szennyvíz, a túlzott vegyszerhasználat, a helytelen öntözés és a hulladék szennyezéshez, szikesedéshez vezet.
+- Élővilág: a beépítés, a bányászat és a folyószabályozás szűkíti az élőhelyeket, csökken a biodiverzitás (biológiai sokféleség).
+- A fény- és zajszennyezés megzavarja az élőlények és az ember bioritmusát. A következmények alól senki nem vonhatja ki magát.
+- Emelt szint: környezeti válság alakul ki, ha a szennyezés, a kimerülő erőforrások és a pusztuló élővilág miatt a természet már nem tudja kiegyenlíteni a terhelést.
+= Egyéni felelősség és tudatos vásárlás
+? Miért számít egyetlen ember döntése is?
+? Mit jelent, hogy „a pénztárcánkkal szavazunk”?
+- Egy ember döntésének hatása kicsi, de sok emberé összeadódik: ha csak minden tizedik ember termelne kevesebb hulladékot, az már jól látszana.
+- A piacgazdaságban a kereslet alakítja a kínálatot. Ha sokan visszaváltható üveges italt vesznek, abból gyártanak többet.
+- A tudatos fogyasztói közösség tagjai a vásárláskor a környezeti és társadalmi szempontokat is figyelembe veszik, például helyi termelőtől vásárolnak.
+- Hétköznapi lépések: gyaloglás, kerékpár, közösségi közlekedés; csapvíz kulacsból; a maradék étel elfogyasztása; javítás új vásárlása helyett.
+- Emelt szint: az energiahatékonyság azt jelenti, hogy ugyanazt az eredményt kevesebb energiával érjük el, például hőszigeteléssel és LED-es világítással.
+= Visszavadítás
+? Mi a visszavadítás célja?
+? Miért segít az éghajlatváltozás ellen?
+- A visszavadítás az ember által átalakított élőhelyek természetközeli állapotának helyreállítása.
+- Növeli a biodiverzitást, és olcsó klímavédelmi módszer, mert a növényzet szén-dioxidot köt meg.
+- Az érintetlen vadon aránya gyorsan csökkent: David Attenborough könyve szerint 1937-ben még 66%, 2020-ban már csak 35% volt.
+- Az erdőkben sokféle fafajra, vegyes korú fákra és holt fákra törekszenek, mert a korhadó törzs is fontos élőhely.
+- A gazdasági erdő mesterséges életközösség: ember telepíti és tartja fenn, ezért jóval fajszegényebb a természetes erdőnél.
+= Példák a visszavadításra
+? Hogyan valósult meg a visszavadítás Frankfurtban és a Duna-deltában?
+- Duna-delta: vízibivalyokat telepítettek vissza, amelyek legelésükkel változatos élőhelyet tartanak fenn, és helyreállítják a víz természetes útját.
+- Frankfurt am Main: a régi repülőtér kifutójának egy részét feltörték, és átengedték a természetnek. Más részén kerékpároznak és görkorcsolyáznak.
+- Dunakeszi: a parlagfüves gyepek helyén fajgazdag, kevésbé allergizáló virágos réteket alakítanak ki.
+- Egyénileg is segíthetünk: ritkábban nyírt gyep, virágos kertrész, madáritató, vegyszermentes kert.
+= A természet védelme
+? Milyen formái vannak a területi védelemnek?
+? Mi a célja a természetvédelemnek?
+- A természetvédelem az élővilág, az élőhelyek és a földtani értékek megőrzésére irányuló tevékenység. A veszélyeztetett élőhely védelme a legsürgetőbb, például a vizes területeké.
+- A nemzeti park nagy kiterjedésű védett terület, ahol a természeti értékek megőrzése az első, de kutatás és bemutatás is folyik. Hazai példa a Hortobágyi Nemzeti Park.
+- A világörökség az UNESCO által elismert, kiemelkedő kulturális vagy természeti értékek összessége, például az Aggteleki-karszt barlangjai. A Duna-delta is ide tartozik.
+- Emelt szint: a tájvédelmi körzet nagyobb, a tájképet és a kultúrtörténeti értéket is óvó terület; a természetvédelmi terület kisebb, egy-egy különleges értéket véd.
+- Emelt szint: a Natura 2000 az Európai Unió ökológiai hálózata, a bioszféra rezervátum pedig az UNESCO programja, amely a védelmet és a fenntartható hasznosítást kapcsolja össze.
+= Őshonos és invazív növények
+? Mi az invazív faj?
+? Milyen előnyei és hátrányai vannak a fehér akácnak?
+- A Kárpát-medencében nem őshonos például a burgonya, a kukorica, a közönséges tuja és a fehér akác. A betelepített fajok többsége hasznos, nem mind káros.
+- Invazív az az idegen faj, amely gyorsan terjed, és kiszorítja az őshonos élőlényeket. Ilyen a fehér akác, a bálványfa, a selyemkóró és a parlagfű.
+- Az akác haszna: építőfa, tűzifa, és a hungarikum akácméz, amely a hazai mézmennyiség kb. felét adja. Gyorsan nő, jól tűri a szárazságot.
+- Az akác hátránya: tőről és gyökérről sarjad, nehezen irtható, magja akár 40 évig csíraképes. Megváltoztatja a talajt, és kevés állatnak ad élőhelyet.
+- Kertbe érdemes őshonos növényt ültetni, például tölgyet, hársat, galagonyát vagy somot.
+= Vedd a hazait!
+? Miért kíméli a környezetet a helyi termék?
+? Kinek előnyös és kinek hátrányos a globális kereskedelem?
+- A Távol-Keletről, főleg Kínából rendelt áru sokszor olcsóbb a hazainál, mert olcsó a munkaerő, és tömegben gyártják.
+- A több ezer kilométeres szállítás üzemanyagot és csomagolást igényel, és szennyezi a levegőt és a tengert.
+- Fő útvonalai: hajóval a Malaka-szoroson és a Szuezi-csatornán át, vasúton Közép-Ázsián keresztül, valamint repülővel.
+- A globális ellátási lánc előnyös a nagyvállalatoknak és az olcsó árut kereső vevőknek, hátrányos a helyi kistermelőknek. Válság idején sérülékeny.
+- A hazai, idényhez igazodó termék rövid úton jut a boltba, és helyi munkahelyeket tart fenn.
+- Emelt szint: a biogazdálkodás szintetikus műtrágya és növényvédő szer nélkül, szerves trágyával és vetésforgóval termel.
+S Az ember szinte minden tevékenységével terheli a környezetét, és a következmények az egészségére is visszahatnak. Az egyéni döntések összeadódnak: a vásárlók kereslete alakítja, mit gyártanak. A visszavadítás helyreállítja az élőhelyeket, növeli a biodiverzitást és szén-dioxidot köt meg. Az invazív fajok, például a hasznos, mégis agresszívan terjedő fehér akác, veszélyeztetik az őshonos élővilágot. A helyi termék vásárlása rövidebb szállítást és kisebb szennyezést jelent.
+# 1401
+= Kettős gond a tengerparti nagyvárosokban
+? Miért fenyegeti egyszerre vízhiány és áradás a tengerparti nagyvárosokat?
+? Hogyan segít a torkolati víztározó?
+- Az éghajlatváltozás egyszerre okozhat tengerszint-emelkedést és édesvízhiányt.
+- Az alacsonyan fekvő tengerparti óriásvárosok lakossága gyorsan nő, ezért kevés az ivóvizük, miközben a tenger és az árvíz is veszélyezteti őket.
+- Sok nagyváros folyótorkolatnál épült. Itt gátakkal elkerített tározót hoznak létre, amelybe magas folyóvízálláskor beengedik az édesvizet.
+- A gát védi a várost az árvíztől és a tengervíz betörésétől, a tározó pedig akár a lakosság vízigényének felét is fedezi.
+- Veszélyei: a sós víz beszivárgása, az algásodás, a hulladék felhalmozódása és a feliszapolódás. Ezek ellen folyamatosan védekezni kell.
+= Példák a világból
+? Melyik európai ország volt a gátépítés úttörője?
+? Hol használnak torkolati víztározót Ázsiában?
+- Hollandia területének jelentős része a tengerszint alatt fekszik, ezért itt építettek először nagy gátrendszert a Rajna, a Maas és a Schelde torkolatvidékén (Delta-terv).
+- Sanghaj: a Qingcaosha víztározó a Jangce torkolatában épült, és a város ivóvizének nagy részét adja.
+- Hongkong és Szingapúr is gáttal elzárt tengeröbölben gyűjti az édesvizet.
+- Kelet- és Dél-Ázsiában a monszun okozza a gondot: nyáron áradást, a száraz évszakban vízhiányt hoz.
+- A tengerparti gátak az árapály energiáját is hasznosíthatják. Árapályerőmű működik például a franciaországi Rance torkolatánál és a dél-koreai Sihwa-tónál.
+= Tengervíz sótalanítása
+? Hol elterjedt a tengervíz sótalanítása?
+? Melyek a hátrányai?
+- A sótalanítás a tengervízből ivóvizet állít elő. Főleg a Közel-Kelet vízszegény, de energiában gazdag országaiban terjedt el, például Szaúd-Arábiában és az Egyesült Arab Emírségekben.
+- Nagyon sok elektromos áramot igényel, ezért drága. Fosszilis energiával működtetve növeli az üvegházgázok kibocsátását.
+- Mellékterméke a rendkívül tömény sóoldat, amely a tengerbe visszavezetve károsítja az élővilágot.
+- Környezeti terhe napenergia használatával mérsékelhető.
+= További alternatív víznyerési módok
+? Milyen módszerekkel pótolható még a hiányzó víz?
+? Melyik módszer mire alkalmas?
+- Használt víz tisztítása és újrahasznosítása: gyakran csak öntözésre jó. Kockázata a fertőzés és a szennyező anyagok kijutása.
+- Légnedvesség kinyerése ködhálóval: Dél-Amerika párás, ködös tengerparti sivatagaiban, például az Atacamában használják. Környezetbarát, de kevés vizet ad.
+- Tengerparti felszín alatti vizek: a partok kb. 50 km-es sávjában és a kontinentális talapzat alatt kevert, enyhén sós (brakk) víz nyerhető ki.
+- Vízszállítás tankerhajóval vízhiányos területekre, például Namíbiába vagy Fokvárosba: egyelőre ritka és drága.
+- Jéghegyek vontatása: csak ötlet, a magas költség miatt nem valósult meg.
+= Energiaigény és vízlábnyom
+? Miért okozhat új gondot a vízhiány technikai megoldása?
+? Mit mutat a vízlábnyom?
+- A vízellátás a világ áramfogyasztásának néhány százalékát adja. 2040-ig jelentős növekedés várható, leginkább a sótalanítás terjedése miatt.
+- A víztározók és a nyitott szennyvízmedencék szerves anyagából metán és dinitrogén-oxid, vagyis üvegházhatású gáz szabadul fel.
+- Így éppen az az éghajlatváltozás erősödhet, amelynek a hatását enyhíteni akarjuk. Ezért összetetten kell tervezni.
+- Emelt szint: a vízlábnyom megmutatja, mennyi édesvizet használ fel egy ember, termék vagy ország, a termékek előállításához szükséges rejtett vizet is beleszámítva.
+- A legolcsóbb megoldás a takarékosság: a csőhálózat javítása, csepegtető öntözés, esővízgyűjtés, rövidebb zuhanyzás.
+= Víz és turizmus
+? Miért fontos a fürdővíz minősége?
+? Hogyan vizsgálják az EU-ban?
+- A tiszta élővíz vonzza a turistákat, ezért a turizmus fontos telepítő tényezője.
+- A 2019-es felmérés szerint az EU fürdőhelyeinek valamivel több mint 85%-a „kiváló” minősítést kapott.
+- Négy országban a fürdőhelyek legalább 95%-a kiváló: Ciprus, Ausztria, Málta és Görögország. Gazdaságukban fontos a vízparti turizmus.
+- A mintát legalább 1 méter mély vízből, a felszín alatt 30 cm-rel veszik, legalább 250 ml-es, átlátszó edénybe. Így a minta a fürdőzők által használt vizet mutatja.
+- A mintát fénytől védve, kb. 4 °C-on szállítják, hogy a baktériumok száma ne változzon meg a vizsgálatig.
+- Rossz eredmény szennyvízre, állati trágyára vagy más szennyezésre utal. Az eredményt a szennyvíztisztítás hiánya, a tömegturizmus és a felmelegedés ronthatja.
+S Az éghajlatváltozás egyszerre okoz vízhiányt és tengerszint-emelkedést, ami a tengerparti nagyvárosokat különösen sújtja. A folyótorkolatba épített gátak és tározók édesvizet gyűjtenek, és az ártól is védenek; a módszer úttörője Hollandia, ma Sanghajban is ilyen működik. Alternatív megoldás a sótalanítás, a használt víz tisztítása és a ködháló, de ezek egy része sok energiát fogyaszt. A vízlábnyom csökkentése és a takarékosság ezért nélkülözhetetlen. Az EU-ban szigorúan mérik a fürdővizek minőségét, és a nagy többségük kiváló.
+# 1402
+= Fenntarthatóság
+? Mit jelent a fenntarthatóság?
+? Mi a három pillére?
+- A fenntarthatóság elve szerint úgy kell kielégíteni a jelen igényeit, hogy a jövő nemzedékek lehetőségei ne sérüljenek.
+- Három pillére a környezet, a társadalom és a gazdaság. Ha az egyiket elhanyagoljuk, a másik kettő is sérül.
+- 1972-ben jelent meg A növekedés határai című könyv, amely az amerikai MIT kutatóinak számítógépes modelljeit mutatta be.
+- A modell szerint változatlan növekedés mellett a nyersanyagok fogynak, a szennyezés nő, majd az élelmiszer-termelés és a népesség visszaesik.
+- Az eltartóképesség az a legnagyobb népesség, amelyet egy terület erőforrásai tartósan el tudnak látni. Túllépése a túlnépesedés.
+- Emelt szint: nyersanyag- és energiaválság akkor alakul ki, ha az alapanyagok és az energiahordozók szűkössé válnak, vagy hirtelen megdrágulnak.
+= Az ENSZ fenntartható fejlődési céljai
+? Mikor, hány célt fogadott el az ENSZ, és meddig szólnak?
+? Miért nehéz teljesíteni őket?
+- 2015-ben az ENSZ-csúcstalálkozón 17 fenntartható fejlődési célt (angol rövidítéssel SDG) fogadtak el, 2030-as határidővel. Elődjük a millenniumi fejlesztési célok voltak.
+- Minden országra ugyanazok a célok érvényesek, függetlenül a fejlettségtől, így a haladás összehasonlítható.
+- Társadalmi célok például: a szegénység és az éhezés felszámolása, egészség, minőségi oktatás, nemek közötti egyenlőség.
+- Gazdasági célok például: tisztességes munka, ipar és innováció, felelős fogyasztás és termelés.
+- Környezeti célok például: fellépés az éghajlatváltozás ellen, a tengerek és a szárazföldi élővilág védelme.
+- Akadályok: pénzhiány, háborúk, járvány, eltérő érdekek és hiányos adatok. A célok egy része várhatóan nem teljesül 2030-ig.
+= Nemzetközi egyezmények
+? Mely egyezmények szabályozzák az éghajlatvédelmet?
+? Miben más a párizsi megállapodás, mint a kiotói?
+- Emelt szint: a riói egyezmény az 1992-es Rio de Janeiró-i ENSZ-konferencián született. Itt fogadták el az éghajlatváltozási és a biológiai sokféleségről szóló egyezményt.
+- Emelt szint: a Kiotói Jegyzőkönyv (1997, hatályos 2005-től) a fejlett országok számára írta elő kötelezően az üvegházgázok csökkentését.
+- Emelt szint: a párizsi egyezmény (2015) célja, hogy a felmelegedés jóval 2 °C alatt, lehetőleg 1,5 °C-on maradjon. Minden részes ország maga tesz vállalást.
+- Az egyezmények gyenge pontja, hogy a vállalások betartatása nehéz.
+= Ökológiai lábnyom és Túlfogyasztás Napja
+? Mit mér az ökológiai lábnyom?
+? Mit jelez a Túlfogyasztás Napja?
+- Az ökológiai lábnyom az a földterület, amely egy ember vagy ország fogyasztásának kiszolgálásához és hulladékának felvételéhez szükséges.
+- A fejlett országok lakóinak lábnyoma többszöröse a szegény országokban élőkének.
+- A Túlfogyasztás Napja az a nap, amikorra az emberiség felhasználta a Föld adott évben megújuló erőforrásait. Az utóbbi években július végére, augusztus elejére esett.
+- Az emberiség jelenleg úgy fogyaszt, mintha közel 1,7–1,8 Föld állna rendelkezésére.
+- A nap későbbre tolható megújuló energiával, kevesebb hulladékkal, kevesebb élelmiszer-pazarlással és energiatakarékossággal.
+= Civil kezdeményezések
+? Milyen szervezetek és akciók segítik a fenntarthatóságot?
+? Hogyan működik az Ocean Cleanup?
+- A WWF nemzetközi természetvédő civil szervezet, jelképe a panda. A biológiai sokféleség megőrzéséért dolgozik.
+- A Föld órája a WWF akciója: 2007-ben, Sydneyben indult, márciusban egy órára lekapcsolják a világítást a figyelemfelkeltés céljából.
+- A fair trade (méltányos kereskedelem) tisztességes árat biztosít a fejlődő országok termelőinek, például a kávé, a kakaó és a banán esetében.
+- Az Ocean Cleanupot 2013-ban alapította a holland Boyan Slat. Az óceánon a tengeráramlatokat kihasználva, úszó gáttal gyűjti össze a műanyagot.
+- A szervezet a folyókon hulladékfogó hajókkal dolgozik, hogy a szemét ki se jusson a tengerbe. Önmagában ez kevés, a kibocsátást is csökkenteni kell.
+= Lineáris és körforgásos gazdaság
+? Mi a különbség a lineáris és a körforgásos gazdaság között?
+? Mit jelent a közösségi gazdaság?
+- Lineáris gazdaság: nyersanyag → gyártás → forgalmazás → fogyasztás → hulladék. A folyamat végén az anyag elvész.
+- Körforgásos gazdaság: az anyag visszakerül a termelésbe, a melléktermék is felhasználható, így kevesebb új nyersanyag kell.
+- Több a szelektív gyűjtésnél: a termelés és a fogyasztási szokások újragondolását is jelenti.
+- A közösségi gazdaság (sharing economy) a tárgyak és szolgáltatások megosztására épül, többnyire digitális alkalmazással, például autómegosztás vagy szállásmegosztás.
+- Előnye a jobb kihasználtság és az alacsonyabb ár. Hátránya a vita a hagyományos szolgáltatókkal az adózás, a verseny és a lakbérek miatt.
+= Hollandia példája
+? Miért jár élen Hollandia a körforgásos gazdaságban?
+? Mi az anyagbank és az anyagtőzsde?
+- A Föld anyaghasználatának csak 8–9%-a körforgásos. Hollandiában ez az arány 24,5%, a legmagasabb volt az EU-ban.
+- Okai: kis terület, nagy népsűrűség, kevés nyersanyag, fejlett ipar és erős környezettudatosság.
+- A hosszú élettartamú termék, például egy épület „anyagbank”: a benne lévő anyag később újra felhasználható. Adatait az anyagútlevél tartalmazza.
+- Az anyagtőzsde összeköti a vállalatokat: ami az egyiknek hulladék, a másiknak nyersanyag lehet.
+- Példák: vasúti sínből építőállvány, farmerből szigetelés, tulipánból festék, gombafonalból csomagolóanyag.
+- A körforgásos gazdaság nem jelent lemondást a jólétről, sőt többletbevételt hozhat.
+S A fenntarthatóság a környezet, a társadalom és a gazdaság egyensúlyát jelenti a jövő nemzedékek érdekében. Az ENSZ 2015-ben 17 fenntartható fejlődési célt fogadott el 2030-ig, az éghajlatvédelmet pedig a riói, a kiotói és a párizsi megállapodás szabályozza. Az ökológiai lábnyom és a Túlfogyasztás Napja azt mutatja, hogy többet használunk, mint amennyit a Föld megújít. A megoldás része a körforgásos gazdaság, amely a hulladékot nyersanyagként viszi vissza a termelésbe. Hollandia példája szerint ez a jóléttel is összeegyeztethető.

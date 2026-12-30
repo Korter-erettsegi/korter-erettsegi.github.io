@@ -1,0 +1,325 @@
+@V-5.1-1
+txt|a) Schlieffen stratégiája|Schlieffen-terv|villámháború;villámháborús terv;Schlieffen terv
+txt|b) A szövetségi rendszer|antant|Antant;hármas antant
+txt|c) A tartós szembenállás harci területe|nyugati front|nyugati hadszíntér;állóháború;lövészárok;francia front
+txt|d) A német támadás éve|1914|
+@V-5.1-2
+txt|a) Ennek az országnak küldött hadüzenettel kezdődött a háború|Szerbia|
+txt|b) Szövetségi ígéretét megszegve lépett be az antant oldalán|Olaszország|Itália
+txt|c) Az 1915-ös hadüzenettel harmadik front nyílt számára|Osztrák–Magyar Monarchia|Monarchia;Ausztria-Magyarország;Osztrák-Magyar Monarchia||Az olasz hadüzenet után a Monarchia a szerb és az orosz front mellett harmadik, olasz fronton is harcolt.
+txt|d) Belépésével legyőzték Szerbiát|Bulgária|
+@V-5.1-3
+set|a) Az amerikai propaganda célja (sorszám)|2
+set|b) Az antant tengeri blokádjának következménye (sorszám)|2
+txt|c) Az igazságtalanság éve|1871|
+txt|d) Az USA elnöke 1918-ban|Woodrow Wilson|Wilson;Thomas Woodrow Wilson
+@V-5.1-4
+txt|a) Országnév|Oroszország|Orosz Birodalom;cári Oroszország
+txt|a) Az ellenfél sorszáma|2||Oszmán Birodalom.
+txt|b) Országnév|Olaszország|Itália
+txt|b) Az ellenfél sorszáma|1||Osztrák–Magyar Monarchia.
+txt|c) Országnév|Nagy-Britannia|Anglia;Egyesült Királyság;Brit Birodalom
+txt|c) Az ellenfél sorszáma|3||Német Császárság.
+txt|d) Országnév|Németország|Német Császárság;Német Birodalom
+txt|d) Az ellenfél sorszáma|5||Franciaország.
+@V-5.2-5
+txt|A)|Károlyi Mihály|Károlyi
+txt|B)|Clemenceau|Georges Clemenceau
+txt|C)|Tisza István|Tisza
+txt|D)|IV. Károly|Károly;IV Károly;IV. Károly király
+@V-5.2-6
+set|a) A két igaz állítás (sorszám)|1, 2
+open|b) A IX. pont következménye Kolozsvárra nézve|A magyar csapatok lefegyverzése és visszavonása miatt a román hadsereg ellenállás nélkül megszállta Kolozsvárt (1918 karácsonyán).
+open|c) Az ellentmondás|Masaryk „szlovák vidékről” beszél, de Pozsonyban a szlovákok aránya csak kb. 16% volt, a város lakosságának többsége német és magyar volt.
+set|d) A plakát üzenete (sorszám)|3||Linder Béla hadügyminiszter („Nem akarok több katonát látni!”) szavai a leszerelési politika bírálataként jelennek meg.
+@V-5.2-7
+txt|1. Kötelezés a termelés fenntartására|C
+txt|2. Kisajátításkor sem szűnik meg a tulajdonhoz való jog|B
+txt|3. A nemzetiségek elszakadási törekvéseinek megakadályozása|E
+txt|4. A kisebb és közepes birtokok védelme|A
+@V-5.2-8
+txt|a) A kormány, amely ürügyet adott|Forradalmi Kormányzótanács|Tanácsköztársaság;Magyarországi Tanácsköztársaság;tanácskormány;Kun Béla kormánya
+open|b) A román hadsereg közvetlen szándéka|Budapest és az ország nagy részének megszállása, az ország anyagi javainak (nyersanyag, élelmiszer, gépek, állatok) elszállítása, kifosztása.
+set|c) A román közigazgatás bevezetésének célja (sorszám)|2
+set|d) Az ellenforradalmi erők térnyerésének oka (sorszám)|2||Az antant nyomására a román csapatok kivonultak, Horthy Nemzeti Hadserege 1919. november 16-án bevonult Budapestre.
+txt|e) Kikkel szemben voltak még Romániának területi igényei?|szerbek|Szerbia;szerbekkel;Szerb–Horvát–Szlovén Királyság||A Bánság hovatartozásán vitatkoztak, ezért választotta el őket francia terület.
+@V-5.2-9
+set|A forradalmi átalakulás kísérlete (két betűjel)|D, E
+set|Tanácsköztársaság (betűjel)|C
+set|Ellenforradalom, 1919 (két betűjel)|B, F
+@V-5.2-10
+txt|a) A hatalomra jutás eszköze az MSZDP szerint|választójog|általános választójog;választások;parlamentáris út;békés út
+txt|b) A hatalomra jutás eszköze a KMP szerint|fegyveres forradalom|fegyveres felkelés;forradalom;általános sztrájk és fegyveres felkelés;erőszak
+txt|c) Az aláhúzott mondat utalása|első világháború|I. világháború;világháború;az első világháború
+txt|d) A hivatalossá tett hatalomgyakorlás|vörösterror|vörös terror
+txt|e) A hírhedt karhatalmi szervezet|Lenin-fiúk|Lenin fiúk;Cserny-különítmény;terrorcsapat
+txt|f) A tanácsköztársaság időtartama|1919. március 21. – augusztus 1.|1919. augusztus 1.;augusztus 1;133 nap;1919. március 21.–augusztus 1.
+@V-5.3-11
+set|a)–b) Szerb–Horvát–Szlovén Királyság (két sorszám)|1, 2
+set|c)–d) Románia (két sorszám)|3, 5
+set|e) Csehszlovákia (sorszám)|4
+@V-5.3-12
+txt|a) A terület, ahol végül népszavazás volt|1||Sopron és környéke, 1921. december.
+txt|b) Az irreguláris alakulat|Rongyos Gárda|Rongyos gárda;felkelők;nyugat-magyarországi felkelők
+txt|c) A feltétel nélküli visszakövetelés szempontja (sorszám)|2|4||A feltétel nélkül visszakövetelt sávok a fontos városokat (Kassa, Szatmárnémeti, Arad–Temesvár) és vasúti összeköttetéseiket foglalták magukba.
+txt|d) A béketerv felülvizsgálatára irányuló törekvés|revízió|revizionizmus;revíziós politika;területi revízió
+@V-5.3-13
+txt|a) Az eszme|nacionalizmus|nemzetállam eszméje;nemzeti önrendelkezés;nemzeti eszme;pánszlávizmus
+txt|b) Nem vált nemzetállammá (1)|Csehszlovákia|Jugoszlávia;Szerb–Horvát–Szlovén Királyság
+txt|c) Nem vált nemzetállammá (2)|Jugoszlávia|Szerb–Horvát–Szlovén Királyság;SZHSZ;Csehszlovákia
+txt|d) Az egyharmadnál kisebb arányú államalkotó nemzet|szlovák|szlovákok||Csehszlovákiában a szlovákok 16%-ot tettek ki, a nem cseh lakosság pedig 50%-ot.
+txt|e) A háború előtt is önálló állam|Románia|
+@V-5.3-14
+txt|1. Pozsony|e
+txt|2. Verecke|b
+txt|3. Kolozsvár|a
+txt|4. Kassa|d
+txt|5. Arad|c
+txt|g) A d) jelű helység utódállama|Csehszlovákia|
+@V-5.3-15
+open|a) A haderőcsökkentés célja|A győztesek Magyarországot katonailag meggyengítették, hogy ne tudja fegyverrel visszaszerezni az elcsatolt területeket, és a szomszédos utódállamok katonai fölényben legyenek vele szemben.
+txt|b) Az 1921-es katonai szövetség|kisantant|Kisantant
+txt|c) A Monarchia legfontosabb kikötője|Trieszt|Fiume;Pola||A Monarchia legnagyobb kereskedelmi kikötője Trieszt, a haditengerészet fő támaszpontja Pola, Magyarország kikötője Fiume volt.
+txt|d) Az utolsó magyar altengernagy|Horthy Miklós|Horthy
+@V-5.3-16
+txt|a) A menekülthullámot elindító esemény|első világháború|I. világháború;az első világháború vége;trianoni békediktátum;Trianon;Monarchia felbomlása
+txt|b) A legkevesebb menekült utódállama|Szerb–Horvát–Szlovén Királyság|SZHSZ;Jugoszlávia;Szerb-Horvát-Szlovén Királyság
+set|c) A menekültek elnevezése (sorszám)|2
+txt|d) A délszláv állam neve 1929-től|Jugoszlávia|Jugoszláv Királyság
+@V-5.4-17
+set|a) Igaz állítás a közmunkásokról (sorszám)|1
+set|b) Igaz állítás a B) képre (sorszám)|3||A felvétel 1930-as, tehát az autópálya-építés Hitler hatalomra jutása (1933) előtt elkezdődött.
+set|c) A nehézipari beruházások forrása (sorszám)|1
+txt|d) A versailles-i tilalom ellenére megvalósult esemény|Anschluss|Ausztria bekebelezése;Ausztria annexiója;Ausztria csatolása
+@V-5.4-18
+txt|a) Az E) következmény előzménye|A||A müncheni egyezmény (1938) után a Szudéta-vidék Németországhoz került.
+txt|b) A C) előzmény következménye|B||Az Anschluss (1938) után a bécsi zsidóság üldözése.
+txt|c) A D) előzmény következménye|F||A Molotov–Ribbentrop-paktum után Lengyelország lerohanása (1939).
+txt|d) A második világháborúban készült képi forrás|F
+@V-5.4-19
+txt|a) A „felszabadítás” a termelés érdekében|B
+txt|b) Nem szűntek meg a hagyományos női szerepek|E
+txt|c) A tisztogatások áldozatai a családanyák is|D
+txt|d) A dolgozó nő mint hős|A
+txt|e) A születésszám csökkenése miatti aggodalom|G||Az „anyahős” kitüntetés a sokgyermekes anyákat jutalmazta.
+txt|f) A dolgozó nő a kommunista eszme elkötelezettje|F
+@V-5.5-20
+txt|a) A C) mellett a másik igazoló forrás|A||Az 1919 márciusában a kormányban részt vevő szociáldemokraták 1920-ban nem indultak; a térképen sincsenek jelen.
+txt|c) Az Egységes Párt szinte csak egyéni körzetekből|B||139 egyéni és 1 listás mandátum.
+txt|d) Az új pártok megosztották a budapesti szavazókat|B
+txt|e) A nők választójogát több cenzus korlátozta|D
+open|f) A választási időszak elhúzódásának oka|A választásokat 1920 januárja és 1921 októbere között, több szakaszban tartották, mert a román és a szerb megszállás alatt álló területeken csak a csapatok kivonulása után lehetett szavazni.
+@V-5.5-21
+txt|a) A párt neve|KMP|Kommunisták Magyarországi Pártja;kommunista párt;Magyarországi Kommunista Párt;kommunisták
+txt|a) Idézet betűjele|B
+txt|b) A párt neve|MSZDP|Magyarországi Szociáldemokrata Párt;szociáldemokrata párt;szociáldemokraták
+txt|b) Idézet betűjele|D||A Bethlen–Peyer-paktum (1921).
+txt|c) A párt neve|Egységes Párt|Keresztény-Keresztyén Kisgazda-, Földműves és Polgári Párt;kormánypárt;Bethlen pártja
+txt|c) Idézet betűjele|A
+set|d) Horthy szavainak politikai szándéka (sorszám)|3
+@V-5.5-22
+txt|a) Az ortodoxok számát leginkább csökkentő elcsatolt országrész|Erdély|Erdély és Partium;Kelet-Magyarország;Délvidék||Az ortodox (görögkeleti) románok és szerbek túlnyomó része Erdélyben, illetve a Délvidéken élt.
+set|b) A D) forrás helyes értelmezése (sorszám)|1
+open|c) Miért lett kisebb a nemzetiségek aránya a felsőoktatásban?|Mert a trianoni Magyarország szinte egynemzetiségű állam lett: a nemzetiségek aránya 10% alá csökkent, így a népességarányos kvóta szerint is kevés nemzetiségi hallgató jutott be.
+set|d) Helyes következtetés a C) grafikonból (sorszám)|2||A zsidó hallgatók aránya az 1920-as és 30-as években többször 10–13% volt, jóval meghaladta országos arányukat (kb. 5–6%).
+txt|e) A zsidóságot vallásuk szerint tartották számon|C|A
+txt|f) A trianoni Magyarország homogén nemzetállam|B
+txt|g) A zsidóság közel fele határon kívülre került|A||A zsidó vallásúak száma 1910 és 1920 között 48,1%-kal csökkent.
+@V-5.5-23
+txt|a) Szociálpolitikai cél|D||Hadiárvák földhöz juttatása.
+txt|b) Gazdaságpolitikai cél|B||Elidegeníthetetlen családi kisbirtokok létrehozása.
+txt|c) Társadalompolitikai cél|A||A középosztály anyagi erejének növelése, vezető szerepe.
+txt|d) Katonapolitikai cél|E
+@V-5.5-24
+txt|a) Az életképes birtok alsó határa 10 hold|A
+txt|b) A kisbirtokosok többsége legfeljebb 10 holdas|A|C
+txt|c) A középbirtok csekély növekedése az 1930-as években|B
+txt|d) 10 év alatt csökkent a 10 holdnál többet birtoklók száma|C
+txt|e) A népesség kb. fele az agráriumból élt|D||A parasztság aránya 49,7% volt.
+@V-5.5-25
+txt|a) A törvény nyomán megvalósuló változás|emancipáció|zsidóemancipáció;egyenjogúsítás;jogegyenlőség;zsidók egyenjogúsítása
+txt|b) Lőw Lipót újítása|magyar nyelvű prédikáció|magyar nyelvű igehirdetés;magyar nyelvű szertartás;magyar nyelv;magyarul prédikált
+open|c) Az integrációt leginkább kifejező mondat|„Hirdette, hogy a zsidó hit és a magyar hazafiság összhangban állnak.”
+set|d) A történelmi folyamat (sorszám)|2
+@V-5.5-26
+txt|a) A vicc hátterében álló jelenség|infláció|hiperinfláció;pénzromlás;a korona elértéktelenedése
+txt|b) A koronát felváltó pénznem|pengő|
+txt|c) A legnagyobb csökkenés 1921 és 1924 között|vas- és fémipar|vasipar;fémipar;vas és fémipar||66%-ról 50%-ra esett (a gépipar 44%-ról 36%-ra).
+set|d) A fejlődés feltétele 1924–1929 között (sorszám)|2||Az 1924-es népszövetségi kölcsön tette lehetővé a pénzügyi stabilizációt.
+@V-5.5-27
+set|a) A nem igaz állítás (sorszám)|3||Budapest központi szerepe nem szűnt meg, sőt a kisebb országban még inkább erősödött.
+open|b) A nemzetközi kereskedelmet korlátozó elcsatolt vasútvonalak|A Fiume (az adriai tengeri kikötő) felé vezető vasútvonalak, valamint a szomszédos országok (Lengyelország, Románia, Balkán) felé vezető fővonalak kerültek határon kívülre.
+set|c) A Belgrád felé vezető, határhoz legközelebbi elcsatolt csomópont (sorszám)|2
+set|d) A határvárossá vált városok (sorszám)|2
+@V-5.6-28
+set|a) Az analfabetizmusból a kultúrdemokráciához vezető eszköz (sorszám)|5
+set|b) A kultúrdemokrácia célja (sorszám)|3
+open|c) A kockázat az írástudatlan szavazók esetén|Az írástudatlan választók könnyen manipulálhatók: nem tudják elolvasni a szavazólapot, ezért bárki befolyásolhatja vagy megtévesztheti őket.
+txt|d) A később megvalósuló kezdeményezés|nyolcosztályos népiskola|nyolcéves tankötelezettség;nyolcosztályos általános iskola;8 osztályos népiskola;általános iskola
+@V-5.6-29
+set|a) A felszólalás tartalma (sorszám)|2
+txt|b) A legtöbbek által elvégzett elemi iskolatípus|hatosztályos elemi|6 osztályos elemi;hat osztályos;6 osztályos;hatosztályos
+set|c) Az analfabéták arányának csökkenése (sorszám)|2||(13,7 − 8,8) / 13,7 ≈ 35,7%.
+txt|d) A Klebelsberget vezető cél|kultúrfölény|magyar kultúrfölény;kulturális fölény;a magyar kultúrfölény megőrzése
+set|e) Igaz állítás a táblázat alapján (sorszám)|2
+@V-5.6-30
+txt|a) Külföldi magyar intézetek|B||Collegium Hungaricum (Berlin).
+txt|b) A műveltség véd a szélsőséges ideológiák ellen|C
+txt|c) Szakképzett vezetők kellenek|F
+txt|d) A neonacionalizmus szociálisan érzékeny politikát kíván|D
+txt|e) A Nobel-díjas tudós|Szent-Györgyi Albert|Szent-Györgyi
+@V-5.6-31
+txt|a) A testnevelés vette át a hadsereg szerepét|B
+txt|b) A sport növelte a nemzetközi elismertséget|C
+txt|c) Kialakult a tömegsport|A
+txt|d) A sport a nemzeti szellem erősítésének eszköze|E
+set|e) A testnevelési főiskola pénzügyi feltétele (sorszám)|2
+@V-5.7-32
+txt|a) Annektálása 1938-ban (sorszám)|4||Ausztria (Anschluss).
+txt|b) 1939-ben Németországhoz csatolt terület (sorszám)|1||Cseh–Morva Protektorátus, 1939. március.
+txt|c) Új független állam Németország oldalán (sorszám)|3||Szlovákia.
+txt|d) A háború ennek megtámadásával kezdődött (sorszám)|2||Lengyelország, 1939. szeptember 1.
+@V-5.7-33
+txt|a) A határokat is kijelölő megállapodás|Molotov–Ribbentrop-paktum|német–szovjet megnemtámadási szerződés;Molotov-Ribbentrop paktum;Hitler–Sztálin-paktum
+txt|b) A német bábállam (sorszám)|4||Szlovákia, amelyet Csehszlovákiától szakítottak el.
+txt|c) A Leningrád védelme miatt megtámadott ország (sorszám)|2||Finnország (téli háború, 1939–40).
+txt|d) Az erődrendszer (sorszám)|1||Maginot-vonal.
+set|e) A Wehrmacht célja Norvégia elfoglalásával (sorszám)|3
+set|f) Az ábrázolt időszak (sorszám)|1
+@V-5.7-34
+txt|a) Hadifoglyok tömeges kivégzése|F
+txt|b) A légierő célpontjai a városok lakónegyedei is|B
+txt|c) Rajtaütések, közlekedési útvonalak felrobbantása|E
+txt|d) Gépesítés – nem alakult ki állóháború|C
+txt|e) Repülőgépek indítása az óceánokról|D
+@V-5.7-35
+txt|a) Megszállási övezetek|A
+txt|b) A háború nem területszerzésért folyik|D
+txt|c) A második front megnyitása|E
+txt|d) A kollektív bűnösség elve|B
+@V-5.7-36
+txt|a) Paulus – Sztálingrád (sorszám)|2
+txt|b) Partraszállás – Normandia (sorszám)|3
+txt|c) A szőnyegbombázással lerombolt barokk város – Drezda (sorszám)|1
+txt|d) Az USA belépése a háborúba (évszám)|1941|1941. december
+@V-5.8-37
+txt|A) idézet → képi forrás sorszáma|4||Kárpátalja visszafoglalása (1939. március) – Verecke.
+txt|B) idézet → képi forrás sorszáma|1||A Felvidék déli része (1938) – Komárom.
+txt|C) idézet → képi forrás sorszáma|2||Észak-Erdély (1940) – Székelyföld.
+txt|d) A 2. terület visszacsatolásának diplomáciai előzménye|második bécsi döntés|II. bécsi döntés;bécsi döntés;második bécsi döntés (1940)
+@V-5.8-38
+txt|a) A visszacsatolt terület|Kárpátalja|Kárpátalja (1939)
+txt|b) A visszacsatolt terület|Észak-Erdély|Észak-Erdély és a Székelyföld;Erdély északi része
+txt|c) A visszacsatolt terület|Felvidék|Dél-Felvidék;a Felvidék déli része;Felvidék magyarlakta része
+txt|d) A zölddel jelölt államok szövetsége|tengelyhatalmak|tengely;háromhatalmi egyezmény;Berlin–Róma–Tokió-tengely
+@V-5.8-39
+set|a) A két, 1940-ben meg nem szállt ország|2, 5
+set|b) A háborús konfliktus elkerülése (sorszám)|2
+set|c) Teleki Szent István-i állameszméje (sorszám)|3||Teleki a Kárpát-medence történelmi egységében, a népek közös államában gondolkodott.
+set|d) Nem köthető Teleki miniszterelnökségéhez (sorszám)|1||Teleki 1941. április 3-án öngyilkos lett; Magyarország nem üzent hadat Jugoszláviának.
+set|e) Az első katonai akció a németek oldalán (sorszám)|3
+@V-5.8-40
+txt|a) Magyarország nem vált diktatúrává (brit / szovjet)|brit
+txt|b) Utalás az 1937-es állapotok visszaállítására|szovjet
+txt|c) A szövetség kényszerű kompromisszum|brit
+txt|d) A kollektív bűnösség elve|szovjet
+txt|e) Nincs lehetőség különbékére|szovjet
+@V-5.8-41
+txt|Teleki Pál|E
+set|Bárdossy László (két betűjel)|C, F
+set|Kállay Miklós (két betűjel)|A, B
+@V-5.9-42
+set|a) első lépés|2||Evakuálás (kitelepítés) keletre.
+set|b) második lépés|1||Átmeneti gettók.
+set|c) harmadik lépés|4||Munkára fogás (munkaszolgálat).
+set|d) negyedik lépés|3||Teljes fizikai megsemmisítés.
+open|e) A Darwin elméletével érvelő mondatszakasz|„természetes kiválasztódásukkal szabadon eresztésük esetén csíráját képeznék egy új zsidó szintézisnek”
+@V-5.9-43
+txt|a) Elsősorban felekezeti alapú minősítés|B
+txt|b) A faji szempont önmagában is elég|A||A nürnbergi törvények („fajilag teljesen zsidó” nagyszülők).
+open|c) Miért nem mentesített az áttérés?|Mert a törvények már nem a saját vallás, hanem a származás (a szülők, nagyszülők vallása) alapján minősítettek valakit zsidónak, vagyis faji alapon.
+txt|d) A harmadik zsidótörvény éve|1941|1941. évi XV. tc.
+@V-5.9-44
+txt|a) A legnagyobb ellenzéki erő antiszemita párt lett|D||A nyilasok 29 mandátummal a legnagyobb ellenzéki frakciót alkották.
+txt|b) Csökkent a bevett vallások száma|B||Az izraelita felekezet „bevett” helyett csak „elismert” lett.
+txt|c) Nagyszámú zsidó közösség került magyar fennhatóság alá|C
+txt|d) A választójog szűkítése sértette a jogegyenlőséget|A
+txt|e) Ellentmond az egyenjogúsítás elvének|B|A
+txt|f) A galíciai tömeggyilkosság helye (sorszám)|2||Kamenyec-Podolszkij, 1941. augusztus.
+@V-5.9-45
+txt|a) A deportálás színhelye|Kamenyec-Podolszkij|Kamenyec Podolszkij;Kamenec-Podolszkij;Galícia;Kárpátalja
+open|b) Miért közel azonos az arány?|Mert a területváltozások (Trianon, majd a visszacsatolások) a zsidó és a nem zsidó népesség számát közel azonos arányban változtatták meg, ezért a zsidóság aránya 5% körül maradt.
+txt|c) A hiányzó nemzetiszocialista mozgalom|nyilasok|nyilas;nyilaskeresztesek;Nyilaskeresztes Párt;nyilas pártszolgálatosok
+txt|d) A svéd diplomata|Raoul Wallenberg|Wallenberg
+@V-5.9-46
+txt|a) Az A) kép fogalma|munkaszolgálat|munkaszolgálatosok;kényszermunka
+txt|b) A B) kép fogalma|deportálás|deportálás (gyűjtőhelyre kísérés);elhurcolás;gettósítás
+txt|c) A C) térkép fogalma|gettó|pesti gettó;budapesti gettó;nagy gettó
+set|d) A sárga csillag viselésének elrendelése (sorszám)|5||1944. április 5-től, a német megszállás után.
+@V-5.10-47
+txt|a) Élelmiszer-utánpótlás miatt fontos|A
+txt|b) Katonai erőket vonna el az ellenségtől|B
+txt|c) A hadiipar egyre inkább német szolgálatban|D
+txt|d) A németek további katonai szerepvállalásra számítanak|A
+txt|e) Lazítani akart a szövetségesével való kapcsolaton|C
+txt|f) A döntés az ország megszállását vonhatja maga után|B
+txt|g) A háborús szerepvállalás ideológiai okai|D||„a bolsevizmus elleni harc”
+txt|h) A német területvesztés miatt felértékelődött|A
+set|i) Magyarország helyzete 1943-ban (sorszám)|1
+@V-5.10-48
+set|a) Veesenmayer javaslata (sorszám)|4
+open|b) Az olasz kiugrás következménye|A németek megszállták Olaszországot (Rómát), és lefegyverezték az olasz hadsereget – ugyanez fenyegette Magyarországot is.
+open|c) A fordulat a keleti fronton|A kurszki csata (1943 nyara) után a szovjet csapatok átvették a kezdeményezést, a front nyugat felé, Magyarország irányába tolódott.
+txt|d) A Keleti-Kárpátok erődrendszere|Árpád-vonal|Árpád vonal
+@V-5.10-49
+txt|a) A bombázást megkezdő országok|USA és Nagy-Britannia|angolszász hatalmak;amerikai és brit;Egyesült Államok és Anglia;szövetségesek;amerikaiak
+txt|b) A haláltábor|Auschwitz|Auschwitz-Birkenau;Birkenau;Oświęcim
+txt|c) A visszaemlékezés szerzője|Horthy Miklós|Horthy
+set|d) Nem veszélyeztette közvetlenül az alkotmányos működést (sorszám)|4
+@V-5.10-50
+txt|a) A Szovjetunió szövetségese a szovjet–román megállapodáskor (1940)|Németország|náci Németország;Hitler;Német Birodalom
+set|b) Sztálin rövid távú célja (sorszám)|3
+set|c) Az eltérő álláspontok valós oka (sorszám)|2
+open|d) Az egyezmény elvárása, amelyről a kormányzó nem tett említést|A Németországnak szóló hadüzenetről (és a visszacsatolt területekről való kivonulásról az 1937-es határok mögé) a kiáltvány nem szólt.
+txt|e) A politikai fordulat a kiugrás után|nyilas hatalomátvétel|nyilas puccs;Szálasi hatalomra jutása;nyilas uralom;Szálasi-kormány
+txt|f) A kiugrási kísérlet pontos dátuma|1944. október 15.|1944.10.15;1944 október 15
+@V-5.10-51
+txt|a) A Nemzetvezető|Szálasi Ferenc|Szálasi
+txt|b) Fiatalkorúak toborzása|D
+txt|c) A hadsereg nem képviselt érdemi erőt|B
+txt|d) A tisztikar nem állt egységesen Szálasi mögött|C
+txt|e) A terror mint eszköz|E
+txt|f) A hadkötelesek nem vonultak be|C
+@V-5.10-52
+open|a) A Vörös Hadsereg haditerve|Budapest bekerítése (körülzárása) észak és dél felől, majd a körülzárt város elfoglalása.
+open|b) Budapest stratégiai fontossága|Fontos közlekedési (vasúti) csomópont, a Duna-hidak és -átkelők, a csepeli és környékbeli ipar, valamint a Bécs felé vezető út kulcsa.
+txt|c) A legtovább védett terület|Budai Vár|budai Vár;Vár;Várhegy;Gellérthegy;Buda
+open|d) Hogyan nehezítették meg a németek a város két részének elfoglalását?|A Duna-hidak felrobbantásával: Pest elfoglalása után a szovjetek nem tudtak közvetlenül átkelni Budára.
+@V-5.10-53
+txt|a) A rettegett politikai rendszer|kommunista diktatúra|kommunizmus;bolsevizmus;szovjet típusú rendszer;szocializmus;proletárdiktatúra
+set|b) A „zabrálás” jelentése (sorszám)|3
+open|c) Miért mond ellent egymásnak a két forrás?|Az A) felhívás a magántulajdon védelmét és felszabadítást ígért, a B) forrás szerint viszont a szovjet katonák a lakosság javait tömegesen elrabolták.
+txt|d) A megkülönböztetés alapja|nemzetiségi (etnikai) alap|nemzetiség;etnikai alap;német származás;származás;nemzetiségi hovatartozás
+@V-5.10-54
+open|a) Miért volt hangsúlyos az életkori határ?|Mert a munkaképes korú lakosságot akarták összegyűjteni és kényszermunkára elhurcolni.
+open|b) Mire számíthattak az egyheti élelem miatt?|Arra, hogy nem háromnapi „kis munkáról” (malenkij robot) van szó, hanem hosszabb időre elhurcolják őket.
+txt|c) A szovjet kényszermunkatábor-hálózat neve|Gulag|GULAG;GUPVI;Gulág
+txt|d) A deportáltak gyűjtőhelye (sorszám)|4
+txt|e) A település neve|Szolyva|
+@V-5.10-55
+txt|a) A német megszállás kezdete|1944|1944. március 19.
+txt|b) A szovjet csapatok kivonulása|1991|1991. június
+txt|c) A szovjet megszálló haderő neve|Vörös Hadsereg|szovjet hadsereg;Szovjet Hadsereg;Vörös hadsereg
+txt|d) A szovjet ideológia|kommunizmus|bolsevizmus;marxizmus-leninizmus;sztálinizmus;szocializmus
+txt|e) A szovjetekkel együttműködő csoport|Magyar Kommunista Párt|MKP;kommunisták;kommunista párt
+txt|f) A német deportálások elsődleges célcsoportja|zsidóság|zsidók;magyar zsidóság
+txt|g) A megsemmisítő táborok összefoglaló neve|koncentrációs táborok|haláltáborok;megsemmisítő táborok;lágerek;KZ-láger;koncentrációs tábor
+txt|h) Apor Vilmos melyik megszállás áldozata?|szovjet|szovjet megszállás
+@V-E-56
+essay|Szempontok a hosszú esszéhez|• A háború kezdete (1914): a szarajevói merénylet után Tisza István miniszterelnök kezdetben ellenezte a háborút, majd elfogadta; a közvélemény lelkesedése, „mire a falevelek lehullanak” – rövid háború reménye; a forrás szerint a pártharcok is elcsitultak (Népszava: „belső béke”, az ellenség elleni összefogás).\n• A háború elhúzódása: állóháború, nagy veszteségek – a forrás (táblázat) szerint Magyarország veszteségei ezer lakosra vetítve a Monarchia átlagánál is súlyosabbak (halott, sebesült, eltűnt, hadifogoly); a frontok: orosz (Galícia, Kárpátok), szerb, olasz (Isonzó, Doberdó, Piave).\n• A hátország: hadigazdálkodás, jegyrendszer, élelmiszer- és tüzelőhiány, infláció, hadikölcsönök, nők munkába állása, hadiözvegyek és -árvák, rekvirálás; elégedetlenség, sztrájkok (1918 januári általános sztrájk), a háborúellenes hangulat erősödése, IV. Károly békekísérletei, Tisza bukása (1917), a választójog kérdése.\n• 1918 ősze: a front összeomlása, a Monarchia felbomlása, a nemzetiségek elszakadása; Tisza meggyilkolása, őszirózsás forradalom (1918. október 31.), Károlyi Mihály kormánya.\n• A padovai fegyverszünet (1918. november 3.): a Monarchia katonai kapitulációja, de a demarkációs vonalat nem rögzítette Magyarország számára; ezért kellett a Károlyi-kormánynak megkötnie a belgrádi katonai konvenciót (1918. november 13.); a hazatérő katonák tömegei, Linder Béla leszerelési politikája, a köztársaság kikiáltása (1918. november 16.).\n• Atlasz: az első világháború frontjai, a Monarchia felbomlása.\n• Fogalmak: világháború, hadigazdálkodás, állóháború, fegyverszünet, polgári demokratikus forradalom.
+@V-E-57
+essay|Szempontok a rövid esszéhez|• A párt (NSDAP) és vezetője: Adolf Hitler; a 25 pontos program (1920).\n• Programelemek (forrás): Nagy-Németország – minden német egyesítése; fajelmélet, antiszemitizmus (zsidó nem lehet „néptárs”, állampolgár); a versailles-i béke eltörlése, életterület (Lebensraum); a sajtó ellenőrzése; erős központi hatalom (vezérelv), népközösség; antikommunizmus, antiliberalizmus, a parlamentarizmus elutasítása.\n• A népszerűség okai: a versailles-i béke sérelmei („tőrdöféses legenda”), jóvátétel; a nagy gazdasági világválság (1929–33) – tömeges munkanélküliség, nyomor; a weimari köztársaság gyengesége, kormányválságok; a kommunistáktól való félelem; a nagytőke támogatása; a hatékony propaganda (Goebbels), tömegrendezvények, SA terror.\n• A hatalomra jutás: 1932 – a legerősebb párt a választásokon; 1933. január 30. – Hitler kancellár; Reichstag-gyújtogatás, felhatalmazási törvény, egypártrendszer.\n• Fogalmak: nemzetiszocializmus, fajelmélet, antiszemitizmus, Führer, totális állam.
+@V-E-58
+essay|Szempontok a rövid esszéhez|• A Gulag: a szovjet kényszermunkatáborok főigazgatósága (1930-tól); a táborok főként Szibériában, a Távol-Keleten, az északi területeken (atlasz).\n• Politikai háttér: Sztálin totális diktatúrája, az ellenségkép („nép ellensége”, kulák, „kártevő”), koncepciós perek, nagy tisztogatások (1936–38), NKVD; a terror mint a hatalom fenntartásának eszköze; a deportálások (kulákok, egész népcsoportok), később hadifoglyok és a megszállt országok polgárai (pl. magyar „malenkij robot”).\n• A foglyok száma (az ábra alapján): a harmincas évektől meredeken nőtt, a második világháború után érte el csúcsát (kb. 2 millió fő a tábori lakosság), Sztálin halála (1953) után csökkent.\n• Gazdasági szerep: ingyenes kényszermunka az erőltetett iparosításban (ötéves tervek): bányák, csatornák (Fehér-tengeri–Balti-csatorna), vasutak, építkezések, fakitermelés zord vidékeken; rendkívül rossz körülmények, magas halálozás.\n• Jelentőség: a sztálini rendszer egyik alapintézménye; Szolzsenyicin: A Gulag szigetcsoport.\n• Fogalmak: Gulag, kényszermunka, terror, tisztogatás, NKVD, kollektivizálás.
+@V-E-59
+essay|Szempontok a hosszú esszéhez|• Előzmények: a Don-kanyari katasztrófa (1943 január) után Kállay Miklós „hintapolitikája”; titkos tárgyalások az angolszászokkal (forrás: 1943. szeptemberi isztambuli előzetes fegyverszüneti megállapodás – a kapituláció titokban tartása, a katonai és gazdasági együttműködés csökkentése); az olasz kiugrás (1943) tapasztalata; Hitler bizalmatlansága, a Margarethe-terv.\n• A megszállás: 1944. március 19. (Horthy Klessheimben); Horthy a helyén maradt, Sztójay Döme kormánya; Veesenmayer birodalmi teljhatalmú megbízott.\n• Politikai következmények: a szuverenitás elvesztése, az ellenzéki pártok betiltása, letartóztatások (Gestapo), a sajtó, gyülekezés korlátozása; fokozott háborús részvétel; Horthy 1944. októberi kiugrási kísérlete, majd a nyilas hatalomátvétel (Szálasi).\n• Társadalmi következmények: a holokauszt – sárga csillag, gettósítás, a vidéki zsidóság deportálása Auschwitzba (1944 május–július, kb. 437 ezer fő), a budapesti zsidóság üldözése; a lakosság szenvedései; mentési akciók.\n• Gazdasági következmények: a magyar gazdaság teljes kiszolgáltatása a német hadigazdaságnak, a zsidó vagyonok elkobzása, az angolszász bombázások megkezdése (1944. április), az ország hadszíntérré válása, a javak nyugatra hurcolása.\n• Atlasz: Magyarország 1944–45-ben, a deportálások útvonalai, a front mozgása.\n• Fogalmak: német megszállás, kiugrási kísérlet, holokauszt, gettó, deportálás, nyilas uralom.

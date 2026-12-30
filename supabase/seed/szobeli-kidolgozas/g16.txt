@@ -1,0 +1,46 @@
+@ID bdae134a-2167-4d9e-aa95-f7e6eac7333b
+@TITLE A) Európa nagyszerkezeti egységei · B) A korfa elemzése
+#S Bevezetés | 1 | A | | termeszet | nagyszerkezeti egység; földtörténet; korfa; népesség
+Az A részben Európa nagyszerkezeti egységeit mutatom be: kialakulásukat, kőzeteiket, formakincsüket és gazdasági jelentőségüket. A B részben a korfa fogalmát határozom meg, elemzem az elméleti korfatípusokat, és összehasonlítom a fiatal és az öregedő társadalom problémáit.
+? Mi a nagyszerkezeti egység? || Mit mutat a korfa?
+#S Szerkezet és felszín | 1 | A | 1 | termeszet | szerkezeti egység; felszínforma; ősföld; gyűrthegység; üledéktakaró
+Fontos megkülönböztetni a szerkezeti egységet és a felszínformát. A szerkezeti egység a kőzetek kora és keletkezése szerint lehatárolt terület, a felszínforma pedig a mai domborzat. Egy ősi alapzatra fiatal üledékek települhetnek, ezért például egy ősföld felszíne lehet sík is. Európa nagyszerkezeti egységei kor szerint: az ősföld, a kaledóniai, a variszkuszi és a fiatal, alpi-himalájai hegységrendszer.
+? Mi a különbség a szerkezeti egység és a felszínforma között? || Milyen nagyszerkezeti egységei vannak Európának?
+#S A Balti-ősföld és a Kelet-európai-síkság | 1.5 | A | 2 | termeszet | Balti-ősföld; kristályos kőzet; gránit; jégformálás; tavak; vasérc; Kelet-európai-síkság
+Európa legidősebb része az ősföld, ennek felszínre bukkanó része a Balti-ősföld, Skandinávia keleti részén és Finnországban. A forrás szerint kőzetei kristályos, mélységi magmás és átalakult kőzetek, például gránit és gneisz. A hosszú lepusztulás után a felszínét a jégkorszaki jégtakaró formálta, ezért ma alacsony, egyenetlen, ezernyi tóval tarkított terület, Finnország az „ezer tó országa”. Gazdag ércekben: Svédországban, Kirunában vasércet bányásznak. Az ősföld keleti, mélyebbre süllyedt részét vastag, fiatalabb üledék takarja, ez a Kelet-európai-síkság, Európa legnagyobb síksága, termékeny talajjal, alatta kőolaj és szén.
+? Milyen kőzetek építik fel az ősföldet? || Miért sok a tó Finnországban?
+#S A kaledóniai és a variszkuszi hegységrendszer | 1.5 | A | 3 | termeszet | kaledóniai; Skandináv-hegység; Skót-felföld; variszkuszi; röghegység; Cseh-medence; feketekőszén
+Az óidőben két nagy hegységképződés zajlott. A kaledóniai hegységrendszer maradványa a Skandináv-hegység és a Skót-felföld. Ezek ma lepusztult, de a jégkorszakban gleccserek által formált hegységek, például a norvég partok fjordjaival. A variszkuszi hegységrendszer később keletkezett, az évmilliók alatt lepusztult, majd később feldarabolódott, és röghegységekként emelkedett ki; ilyen a Francia-középhegység, a Német-középhegység, a Cseh-medence peremhegységei és az Urál. A variszkuszi hegységek peremén alakultak ki Európa nagy feketekőszén-telepei, például a Ruhr-vidéké vagy Felső-Sziléziáé, ezek adták az ipari forradalom alapját.
+? Mely hegységek tartoznak a kaledóniai rendszerhez? || Miért fontos a variszkuszi hegységek gazdasági szerepe?
+#S A fiatal gyűrthegységek | 1.5 | A | 4 | termeszet | alpi-himalájai; Alpok; Pireneusok; Appenninek; Kárpátok; Dinári-hegység; lemezütközés; vulkanizmus
+Az újidőben, a földtörténeti harmadidőszakban az Afrikai- és az Eurázsiai-lemez közeledése során gyűrődtek fel a fiatal, alpi-himalájai hegységrendszer tagjai. Ilyen az Alpok, a Pireneusok, az Appenninek, a Kárpátok, a Dinári-hegység és a Balkán-hegység. Ezek magasak, meredekek, csúcsosak, mert még nem pusztultak le. A jégkorszak gleccserei U alakú völgyeket, tavakat formáltak bennük. Gazdagok vízenergiában, a turizmus, különösen a téli sportok kedvelt területei. Mivel a lemezmozgás ma is tart, Dél-Európában gyakoriak a földrengések és a vulkánok, például a Vezúv és az Etna.
+? Hogyan keletkeztek a fiatal gyűrthegységek? || Miért gyakoriak Dél-Európában a földrengések?
+#S Síkságok és gazdasági jelentőség | 1 | A | 5 | gazdasag | Észak-német-alföld; Párizsi-medence; Pó-síkság; Alföld; mezőgazdaság; közlekedés
+A síkságok a mélyebb területeken a folyók, a szél és a jég üledékeinek felhalmozásával jöttek létre, ilyen az Észak-német-alföld, a Párizsi-medence, a Pó-síkság és a mi Alföldünk. A síkságok kedveznek a mezőgazdaságnak, a közlekedésnek és a városok kialakulásának, ezért sűrűn lakottak. A szerkezeti egységek tehát meghatározzák az ásványkincseket, a mezőgazdaságot, a közlekedést és a turizmust is.
+? Hogyan keletkeztek a síkságok? || Miért sűrűn lakottak a síkságok?
+#S A korfa fogalma és típusai | 2 | B | 6,7,8 | tarsadalom | korfa; piramis; harang; urna; fiatal népesség; öregedő népesség; születésszám
+A korfa a népesség kor és nem szerinti megoszlását mutató ábra: a függőleges tengelyen a korcsoportok, vízszintesen a népesség száma vagy aránya, a bal oldalon a férfiak, jobbra a nők. Elemzéskor mindig ellenőrizni kell az évet, a területet, a mértékegységet és a korcsoportokat. Három elméleti típusa van. A piramis alakú, széles alapú korfa gyorsan növő, fiatal népességre utal: sok a gyermek, a halálozás magas, kevesen élnek idős korig; ilyen sok afrikai ország. A harang alakú korfa stabil, lassan növő népességet mutat. Az urna alakú, szűk alapú korfa fogyó, öregedő népesség jele, kevés a gyermek, sok az idős; ilyen Európa nagy része, köztük Magyarország.
+? Milyen elméleti korfatípusok vannak? || Mire utal a piramis és az urna alakú korfa?
+#S Fiatal és öregedő társadalom, eltartottság | 1.5 | B | 7,8,9 | tarsadalom | oktatási igény; munkahelyteremtés; nyugdíjrendszer; egészségügy; munkaerőhiány; eltartottsági ráta
+A fiatal társadalomban sok iskola, pedagógus és később sok munkahely kell; ha ez nincs meg, munkanélküliség, szegénység és elvándorlás alakul ki. Az öregedő társadalomban az egészségügy, az idősgondozás és a nyugdíjrendszer terhei nőnek, csökken a munkaerő, amit gyakran bevándorlással pótolnak. Az eltartottsági ráta megmutatja, hogy a munkaképes korú, 15–64 éves népességre hány gyermek és idős jut. Fontos, hogy a munkaképes kor nem azonos a foglalkoztatottsággal: nem mindenki dolgozik, aki munkaképes korú, ezért a gazdasági aktivitás is számít.
+? Milyen problémái vannak a fiatal társadalomnak? || Mit mutat az eltartottsági ráta?
+#S Összegzés | 1 | B | 1,6 | tarsadalom | földtörténeti örökség; népesedési szerkezet
+Összegezve: Európa szerkezete az ősföldtől a fiatal gyűrthegységekig a földtörténet különböző korszakaiban alakult ki, és ez határozza meg ásványkincseit és gazdasági lehetőségeit. A korfa a népesség korszerkezetét mutatja meg: a fiatal és az öregedő társadalmak eltérő problémákkal küzdenek, Európa nagy részére az öregedés jellemző.
+? Hogyan befolyásolja a földtörténet Európa gazdaságát? || Milyen típusú Európa korfája?
+@CONCEPTS
+ősföld | A legidősebb, kristályos kőzetekből álló szerkezeti egység
+röghegység | Lepusztult, majd feldarabolódva kiemelkedett hegység
+gyűrthegység | Lemezütközés során felgyűrődött hegység
+fjord | Gleccser vájta, tenger elöntötte völgy
+korfa | A népesség kor és nem szerinti megoszlásának ábrája
+eltartottsági ráta | A gyermekek és idősek aránya a munkaképes korúakhoz
+@PLACES
+Balti-ősföld | Skandinávia keleti része, Finnország
+Kiruna | Svéd vasércbánya
+Skandináv-hegység | Kaledóniai hegység
+Ruhr-vidék, Felső-Szilézia | Feketekőszén
+Alpok, Kárpátok | Fiatal gyűrthegységek
+@TIPS
+Kor szerint: ősföld → kaledóniai → variszkuszi → alpi.
+Variszkuszi peremén SZÉN, alpi hegységben VÍZENERGIA és TURIZMUS.
+Korfa: piramis (fiatal) – harang (stabil) – urna (öregedő).

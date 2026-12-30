@@ -1,0 +1,729 @@
+@ a14e4215-6740-4b45-b69d-1f7ef9e92969
+# 1150
+= Az internet hatása a mindennapokra
+? Mely életterületeket alakította át az internet?
+? Mit jelent a tudásgazdaság?
+- Az internet a távközlésen túl a kultúrát, a nyelvhasználatot, a tanulást és a kapcsolattartást is megváltoztatta.
+- A közösségi média új kommunikációs teret nyitott, és átformálta azt is, hogyan jutunk hírekhez és szórakozáshoz.
+- Az információ ma gyorsabban és olcsóbban érhető el, ezért a puszta adatismeretnél többet ér a válogatás és az értelmezés képessége.
+- A tudásgazdaság olyan gazdaság, amelyben a legfontosabb erőforrás a tudás, az adat és az innováció.
+- Az IKT-eszközök (információs és kommunikációs technológiák) készségszintű használata egyre több munkakörben alapfeltétel.
+= Internet-hozzáférés és digitális szakadék
+? Miért egyenlőtlen az internet elérése a Földön?
+? Milyen infrastruktúra kell a világhálóhoz?
+- 2019-ben az emberiségnek nagyjából a fele használt internetet, a 2020-as évek közepén már körülbelül a kétharmada.
+- Észak-Amerikában, Európában és Kelet-Ázsia fejlett országaiban szinte mindenki eléri a hálózatot, a Szahara alatti Afrikában viszont a lakosságnak csak a kisebb része.
+- A különbségek fő okai: a jövedelem, az áramellátás, a kiépített hálózat, az iskolázottság és a település jellege (város vagy falu).
+- Digitális szakadéknak nevezzük azt a hátrányt, amely a hozzáférés vagy a digitális tudás hiányából fakad.
+- A világháló alapját a tenger alatti és szárazföldi optikai kábelek, az adatközpontok, a mobiltornyok és a műholdak adják. A kiépítést nehezíti a hegyvidék, a sivatag és a nagy távolság.
+= Alapjog vagy szolgáltatás?
+? Milyen következményei vannak az internet korlátozásának?
+? Miért nem valóban ingyenesek az ingyenes szolgáltatások?
+- Több országban előfordult, hogy a hatóságok időlegesen lekapcsolták vagy szűrték az internetet, többnyire tüntetések, választások vagy fegyveres konfliktusok idején.
+- A korlátozás akadályozza a tájékozódást, a banki ügyintézést, az oktatást, a kereskedelmet és a kapcsolattartást, ezért sokan alapvető jognak tartják a hozzáférést.
+- Az ingyenes alkalmazásokért gyakran a saját adatainkkal fizetünk: ezek alapján személyre szabott hirdetéseket kapunk.
+= Veszélyek és védekezés
+? Milyen veszélyek fenyegetik a magánszemélyeket, a cégeket és az államot?
+? Hogyan szűrhetők ki az álhírek?
+- Magánszemélyeket főleg adathalászat, bankkártyás csalás, személyazonosság-lopás és zaklatás fenyeget.
+- A vállalatok adatlopásnak és zsarolóvírusnak, az állami intézmények kibertámadásnak vannak kitéve. Az elkövetők célja lehet pénzszerzés, kémkedés vagy zavarkeltés.
+- Az álhír (fake news) hírnek álcázott hamis vagy félrevezető tartalom, amely a közösségi oldalakon gyorsan terjed.
+- Védekezés: a forrás és a dátum ellenőrzése, több független forrás összevetése, erős jelszó és kétlépcsős azonosítás.
+- Csalás esetén azonnal értesíteni kell a bankot, és feljelentést lehet tenni a rendőrségen.
+= Digitális állam és innovációk
+? Mire jó az e-ügyintézés?
+? Melyek a 21. század elejének fő digitális újításai?
+- Magyarországon 2005 áprilisában indult el az Ügyfélkapu, az állam elektronikus azonosító rendszere. 2025-ben az Ügyfélkapu+ és a Digitális Állampolgárság alkalmazás váltotta fel.
+- Elektronikusan intézhető például az adóbevallás, a felvételi jelentkezés, az anyakönyvi kivonat és sok gépjárműügy. Személyesen a kormányablakok segítenek.
+- Az elektronikus aláírás hitelesen igazolja, hogy ki írta alá a digitális dokumentumot, és hogy a szöveg azóta nem változott.
+- Fontos újítások: drónok, felhőszolgáltatások, 3D nyomtatás, robotok, mesterséges intelligencia, önvezető és elektromos autók, virtuális valóság.
+- Magyar alapítású sikeres cég a 2009-ben indult Prezi, amely látványos, mozgó bemutatók készítésére ad online felületet. Startupként kezdte: így hívjuk az innovatív ötletre épülő, gyors növekedést célzó fiatal vállalkozást.
+= Feladatkiszervezés (outsourcing)
+? Mi az outsourcing, és miért éri meg a vállalatoknak?
+? Miért lett India és a Fülöp-szigetek a kiszervezés központja?
+- Az outsourcing azt jelenti, hogy egy vállalat bizonyos tevékenységeit külső partnerre bízza, sokszor egy másik országban.
+- Leggyakrabban az ügyfélszolgálatot, a bérszámfejtést, az adatelemzést, az informatikai támogatást és az adminisztrációt szervezik ki.
+- A transznacionális vállalatok célja a költségek csökkentése és az, hogy az alaptevékenységükre összpontosíthassanak.
+- India és a Fülöp-szigetek előnye a nagy létszámú, fiatal, angolul jól beszélő és viszonylag olcsó munkaerő.
+- 2011 óta a Fülöp-szigeteken dolgozik a legtöbb call centeres alkalmazott: a 2010-es évek végén az ágazat közel másfél millió embernek adott munkát.
+- A mesterséges intelligencia az egyszerű, ismétlődő feladatokat átveheti, ezért a kiszervezés a nagyobb szaktudást igénylő munkák felé tolódik.
+= Szolgáltatóközpontok Magyarországon
+? Mi az SSC, és mi vonzza hazánkba?
+? Kiknek kínál munkát?
+- A szolgáltatóközpont (SSC, shared service centre) egy nemzetközi nagyvállalat pénzügyi, informatikai, személyügyi vagy ügyfélszolgálati feladatait látja el központosítva.
+- Budapest mellett a 2010-es évektől vidéki nagyvárosokban, például Debrecenben és Szegeden is megjelentek.
+- Telepítő tényezőik: nyelveket beszélő, képzett munkaerő, jó digitális hálózat, kedvező üzleti környezet és állami támogatás.
+- Az ágazat több mint 50 ezer embert foglalkoztat, főként nyelvtudással rendelkező fiatal diplomásokat.
+S Az internet átalakította a munkát, a tanulást, az ügyintézést és a kapcsolattartást, de a hozzáférés a Földön egyenlőtlen. A digitális világban az adat érték, ezért tudatos adatvédelemre és forráskritikára van szükség. A hálózatok lehetővé tették, hogy a vállalatok egyes feladatokat más országba szervezzenek ki. Ennek fő célterülete India és a Fülöp-szigetek, Magyarországra pedig főleg szolgáltatóközpontok települtek. Az egyszerűbb munkákat a jövőben részben a mesterséges intelligencia veheti át.
+# 1151
+= A fenntartható közlekedés fogalma
+? Mitől fenntartható a közlekedés?
+? Miért környezetkímélőbb a közösségi közlekedés az autózásnál?
+- A fenntarthatóság azt jelenti, hogy a jelen igényeit a jövő nemzedékek lehetőségeinek veszélyeztetése nélkül elégítjük ki.
+- A fenntartható közlekedés kevés energiát használ, kevéssé szennyez, ugyanakkor gyors, biztonságos és megfizethető.
+- Egy busz vagy villamos sok autót vált ki, így egy utasra jóval kevesebb energia, szennyezés és útfelület jut.
+- A fejlesztés nagyon drága: az infrastruktúrát meg kell tervezni, építeni és fenn is kell tartani, az építkezés pedig átmeneti kényelmetlenséggel jár.
+- Egy szolgáltatás minőségét a járatsűrűség, az utazási idő, a megbízhatóság, a jegyár, az átszállás, az utastájékoztatás és a járművek állapota mutatja.
+= A közlekedés környezeti hatásai
+? Milyen szennyezést okoz a közúti forgalom?
+? Hogyan alakul ki a városi füstköd?
+- A kipufogógázokkal légszennyező anyagok jutnak a levegőbe: nitrogén-oxidok, szén-monoxid, korom, szálló por, emellett szén-dioxid is.
+- Gyenge légmozgás idején a nagyvárosokban füstköd (szmog) képződhet. A nyári, Los Angeles-i típus fő forrása a gépkocsiforgalom és az erős napsugárzás.
+- Emelt szint: az emisszió a szennyező anyag kibocsátása, a transzmisszió a légköri terjedése és átalakulása, az immisszió pedig a felszín közelében, belélegezhető helyen mért koncentrációja.
+- További terhelés a zaj, a rezgés, a területfoglalás és az élőhelyek feldarabolása.
+= A földrajzi adottságokhoz igazodó megoldások
+? Hogyan igazodnak a különleges közlekedési eszközök a környezethez?
+- Velencében a lagúna és a csatornák miatt vízibusz, azaz vaporetto szállítja az utasokat.
+- A kolumbiai Medellínben kötélpályás felvonó köti össze a meredek hegyoldalakra épült szegénynegyedeket a metróval.
+- Kínában a nagy távolságok és a népes városok indokolták a világ leghosszabb gyorsvasúti hálózatának megépítését.
+- A szlovákiai Magas-Tátrában villamosvasút kapcsolja össze az üdülőtelepüléseket, így kevesebb autó terheli a hegyvidéket.
+= Kerékpározás és megosztás
+? Mik a kerékpározás előnyei és konfliktusai?
+? Mit jelent a megosztáson alapuló közlekedés?
+- A kerékpározás olcsó, egészséges, helytakarékos, és közvetlenül nem jár károsanyag-kibocsátással.
+- Dániában és Hollandiában a sík felszín, a kiépített úthálózat és a hagyomány miatt tömegek járnak biciklivel.
+- Magyarországon nőtt a kerékpárutak hossza és a biciklisek száma, de gyakoribbak lettek az összeütközések az autósokkal és a gyalogosokkal is.
+- A konfliktusokat elkülönített sávok, jól látható jelzések és a szabályok kölcsönös betartása csökkenti.
+- A közösségi kerékpár, az autómegosztás és a telekocsi lényege, hogy kevesebb jármű szolgál ki több embert.
+= Hazai nagyberuházások
+? Mely nagy városi közlekedési fejlesztések valósultak meg?
+- A budapesti 4-es metró 2014-ben nyílt meg a Kelenföld vasútállomás és a Keleti pályaudvar között.
+- A debreceni 2-es villamos szintén 2014-ben indult, és a város északi lakótelepeit köti össze a belvárossal.
+- A Szeged–Hódmezővásárhely vasút-villamos (tram-train) 2021-ben kezdett közlekedni. A két város között vasúti pályán, a városokban villamosként halad.
+= Gyorsforgalmi úthálózat
+? Mi a hazai gyorsforgalmi utak fejlesztésének célja?
+? Miért gond a Budapest-központúság?
+- A fejlesztés egyik fő célja, hogy minden megyei jogú városból közvetlenül el lehessen érni a gyorsforgalmi hálózatot.
+- A hálózat sugaras: a legtöbb autópálya Budapestről indul, ezért sok vidéki nagyváros között kerülni kell.
+- A sugaras szerkezetet a haránt irányú utak, például az M8-as és az M9-es kiépítése enyhítheti.
+- Az építkezést lassítja a magas költség, a kisajátítás, a régészeti feltárás és a nehéz terep. A lakók a zaj, a természetvédők az élőhelyek felszabdalása miatt aggódnak.
+= Elektromobilitás
+? Milyen érvek szólnak az elektromos autók mellett és ellen?
+- Az elektromos autó helyben nem bocsát ki kipufogógázt, csendes, és jobb hatásfokú a belső égésű motornál.
+- Valódi klímahatása attól függ, miből termelik az áramot: megújuló energiaforrások használatával a legkedvezőbb.
+- 2020-ban Magyarországon 1477 nyilvános töltőpont működött, és több mint 12 ezer autós használta őket.
+- Terjedését a magas vételár, a töltőhálózat hiányai, a töltési idő és az akkumulátorgyártás nyersanyagigénye lassítja, a szegényebb országokban az áramellátás is.
+- A zöld rendszám a környezetkímélő járművek jelölése; a hozzá kapcsolt kedvezmények köre időről időre változik.
+- Több ország a 2030-as évekre tervezi az új benzines és dízelautók kivezetését, de a határidők vitatottak, és módosulhatnak.
+S A fenntartható közlekedés egyszerre hatékony, megfizethető és környezetkímélő. A közösségi közlekedés, a kerékpározás és a járműmegosztás csökkenti az egy főre jutó szennyezést. A megoldásokat a földrajzi adottságokhoz kell igazítani, amint Velence, Medellín vagy a Tátra példája mutatja. Magyarországon villamos-, metró- és úthálózat-fejlesztések zajlottak, de a gyorsforgalmi hálózat ma is Budapest-központú. Az elektromobilitás ígéretes, de haszna az áramtermelés módjától is függ.
+# 1152
+= A forgalom növekedése
+? Miért nőtt meg a nemzetközi vízi és légi forgalom?
+? Mit jelent, hogy az utazást időben mérjük?
+- A globalizáció, a nemzetközi munkamegosztás és a turizmus miatt az utóbbi évtizedekben sokszorosára nőtt a légi és a vízi szállítás.
+- A gyorsabb járművek miatt ma az számít, hány óra alatt érünk célba, nem a kilométerek száma.
+- A konténer szabványos méretű szállítódoboz, amely átrakás nélkül kerülhet hajóról vonatra vagy kamionra. Ez gyorsabbá és olcsóbbá tette az áruszállítást.
+- A nagy kikötők és repülőterek a világgazdaság csomópontjai: összekötik a légi, vízi, vasúti és közúti hálózatokat.
+= A hajózás
+? Mire alkalmas leginkább a hajó?
+? Miben különbözik a tengerhajózás és a belvízi hajózás?
+- A tengerhajózás a világkereskedelem legfontosabb ága: az áruk tömegének körülbelül a négyötödét hajón szállítják.
+- Nagy tömegű, nem romlandó árukhoz ideális: kőolaj, vasérc, kőszén, gabona, konténeres iparcikkek. Lassú, de fajlagosan olcsó.
+- A belvízi hajózás folyókon, csatornákon és tavakon zajlik. Olcsó és energiatakarékos, de függ a vízállástól és a jégtől.
+- Európa legfontosabb belvízi útja a Rajna–Majna–Duna vízi út, amely az Északi-tengert köti össze a Fekete-tengerrel. A teljes útvonal 1992 óta hajózható.
+- A vízi út mentén fekvő városoknak a teherforgalom mellett a folyami szállodahajók is bevételt hoznak.
+= Kikötők, csatornák, szorosok
+? Hol vannak a legforgalmasabb kikötők?
+? Mi történik, ha egy kulcsfontosságú vízi út elzáródik?
+- A legnagyobb konténerkikötők Kelet- és Délkelet-Ázsiában vannak, élükön Sanghajjal és Szingapúrral. Európában Rotterdam vezet.
+- A kikötők szerepét a kedvező fekvés, az exportáló ipari háttér és a nagy fogyasztópiacok közelsége magyarázza.
+- A Szuezi-csatorna az Európa–Ázsia, a Panama-csatorna az Atlanti- és a Csendes-óceán közötti utat rövidíti le.
+- Szintén nagy forgalmú a Malaka-szoros, a Hormuzi-szoros, a Gibraltári-szoros és a La Manche.
+- 2021 márciusában az Ever Given konténerhajó hat napra eltorlaszolta a Szuezi-csatornát. Több száz hajó várakozott, és világszerte késtek a szállítmányok.
+- Elzáródáskor a hajóknak Afrikát kell megkerülniük, ami hosszabb utat, drágább szállítást és áremelkedést okoz.
+= A légi közlekedés
+? Mire jó a légi szállítás?
+? Melyek a világ legforgalmasabb repülőterei?
+- A repülő a leggyorsabb, de drága és energiaigényes, ezért főleg utasokat, valamint értékes, sürgős vagy romlandó árut szállít.
+- A legforgalmasabb repülőterek közé tartozik Atlanta, Dubaj, London (Heathrow) és Tokió (Haneda).
+- A nagy forgalmat a népes, gazdag térségek, a pénzügyi központok és a földrészek közötti kedvező átszálló fekvés magyarázza.
+= Hazai repülőterek és a Wizz Air
+? Hogyan változott Budapest és Debrecen forgalma a 2010-es években?
+? Mitől fapados egy légitársaság?
+- A budapesti repülőtér utasforgalma 8,9 millióról (2011) 16,2 millióra nőtt (2019). Közben 2012-ben visszaesett, mert a Malév csődbe ment.
+- Debrecen forgalma ugyanebben az időben 19 ezerről 601 ezer utasra emelkedett, főként a diszkontjáratoknak köszönhetően.
+- 2020-ban a Covid–19 világjárvány miatt a légi forgalom összeomlott, majd néhány év alatt fokozatosan helyreállt.
+- A Wizz Air magyarországi központú diszkont-légitársaság; első járata 2004-ben indult, és 2019-ben érte el a 200 milliomodik utasát.
+- A fapados társaságok olcsók, mert egységes géptípust, sűrű üléssorokat és gyakran kisebb repülőtereket használnak, a kényelmi szolgáltatásokért pedig külön fizettetnek. Nagy európai versenytárs a Ryanair és az easyJet.
+= Környezeti hatások és a jövő
+? Hogyan szennyez a hajózás és a repülés?
+? Miért volt jelentős a Solar Impulse 2 útja?
+- A hajózás olajszennyezéssel, hulladékkal, idegen fajok behurcolásával károsíthatja a tengereket. A nagy hajók hullámverése és kipufogógáza a parti városokat, például Velencét is terheli.
+- A hajók kéntartalmú üzemanyagának égéstermékei hozzájárulnak a savas csapadék, tágabban a savas ülepedés kialakulásához, amely a talajok és tavak elsavanyodását okozhatja.
+- A repülés jelentős szén-dioxid-kibocsátó, emellett zajjal terheli a repülőterek környékét.
+- A Solar Impulse 2 napelemes repülőgép 2015 márciusa és 2016 júliusa között több szakaszban körberepülte a Földet, Abu-Dzabiból indulva és oda érkezve.
+- A gép a szárnyain lévő napelemekkel termelt áramot, és akkumulátorokban tárolta az éjszakai repüléshez.
+- A megújuló energia elterjedését a kis teljesítmény, az időjárásfüggés, az akkumulátorok tömege és a magas költség korlátozza.
+S A globalizáció a hajózást és a légi közlekedést a világgazdaság alapjává tette. A hajó lassú, de olcsón szállít nagy tömegű árut, a repülő gyors, de drága. A forgalom néhány kikötőn, repülőtéren, csatornán és szoroson összpontosul, ezért ezek elzáródása világszerte fennakadást okoz. Hazánkban a 2010-es években a fapados járatok révén nőtt meg a légi forgalom. A növekedés ára a szennyezés, amelyet új, tisztább technológiákkal próbálnak mérsékelni.
+# 1153
+= A turizmus gazdasági jelentősége
+? Miért fejlesztik az országok a turizmust?
+? Mi a multiplikátor-hatás?
+- A turizmus (idegenforgalom) az elmúlt évtizedek egyik leggyorsabban növekvő gazdasági ága volt: munkahelyeket és bevételt teremt.
+- 2019-ben világszerte csaknem 1,5 milliárd nemzetközi turistaérkezést számoltak.
+- Multiplikátor-hatás: a turisták költése továbbgyűrűzik a gazdaságban, és újabb bevételeket hoz más ágazatoknak is.
+- Példa: a szálloda a helyi termelőtől vásárol, a dolgozó a bérét helyben költi el, az önkormányzat és az állam pedig adót kap.
+- A hatás a vendéglátásban, a kereskedelemben, a közlekedésben, az építőiparban és az élelmiszer-termelésben a legerősebb.
+= Turisztikai erőforrások
+? Mi vonzza a turistákat egy helyre?
+? Mi befolyásolja a turizmus fejlődését?
+- Természeti vonzerő például a tengerpart, a hegyvidék, a kellemes éghajlat, a gyógyvíz vagy a különleges élővilág.
+- Társadalmi vonzerő a műemlék, a vallási központ, a fesztivál, a gasztronómia vagy a vásárlási lehetőség.
+- A fejlődéshez jó megközelíthetőség, szálláshely, közbiztonság, képzett munkaerő és kedvező árszint is kell.
+- A keresletet a jövedelem, a szabadidő, a divat és a közösségi média is befolyásolja.
+= A turizmus típusai
+? Milyen típusai vannak a turizmusnak?
+? Mondj példát mindegyikre!
+- Kulturális turizmus: a gízai piramisok vagy a kínai nagy fal megtekintése.
+- Vallási turizmus: zarándoklat Jeruzsálembe, amely a zsidóságnak, a kereszténységnek és az iszlámnak is szent városa.
+- Egészségturizmus: Hévíz gyógyvizű tava. Téli turizmus: síelés az Alpokban.
+- Filmturizmus: Hollywood vagy a filmekből ismert helyszínek, például Dubrovnik felkeresése.
+- Ökoturizmus és aktív turizmus: a norvég fjordok bejárása gyalog vagy kajakkal.
+- További típusok: bor-, sport-, falusi, konferencia-, fesztivál- és bevásárlóturizmus.
+= Luxusturizmus és közösségi média
+? Kiknek szól a luxusturizmus?
+? Hogyan hat a közösségi média az úti célokra?
+- A luxusturizmus magas jövedelmű, egyedi és exkluzív szolgáltatásokat kereső vendégeket céloz.
+- Ismert célpontjai a Maldív-szigetek, a mexikói Cancún és Dubaj.
+- A közösségi média képei divatossá tehetnek egy helyet, de gyakran megszépített képet mutatnak róla.
+- A mai turista jellemzően az interneten tájékozódik, maga foglal szállást, mobiltelefonnal navigál, és egyedi élményeket keres.
+= Egy sérülékeny ágazat
+? Mi vetheti vissza a turizmust?
+- A turizmust természeti katasztrófa, háború, terrorveszély, gazdasági válság vagy járvány is évekre visszavetheti.
+- 2020-ban a Covid–19 miatt a nemzetközi turistaforgalom az előző évinek körülbelül a negyedére esett vissza.
+- Különösen sebezhetők azok az országok, amelyek bevételének nagy része a turizmusból származik, például a kis szigetállamok.
+= Túlturistásodás
+? Mikor beszélünk túlturistásodásról?
+? Milyen károkkal jár?
+- Túlturistásodás akkor alakul ki, ha a látogatók száma meghaladja a hely befogadóképességét.
+- A befogadóképességet a terület mérete, a szállások, a közlekedés, a vízellátás, a hulladékkezelés, valamint a lakosság és az élővilág tűrőképessége határozza meg.
+- Következményei: zsúfoltság, szemét, vízhiány, a műemlékek kopása és a természet pusztulása, vagyis környezetkárosítás.
+- Társadalmi feszültséget okoz az ingatlanárak és a lakbérek emelkedése: Barcelonában emiatt a lakók tüntettek.
+= Korlátozó intézkedések
+? Hogyan védekeznek a túlzsúfolt célpontok?
+? Milyen hátrányai lehetnek a korlátozásnak?
+- A perui Machu Picchuban korlátozták a látogatók számát és a romvárosban tölthető időt.
+- Velence belépődíjat vezetett be az egynapos látogatóknak, amelyet 2024-től a forgalmas napokon szednek.
+- A görög Szantorinin napi 8000 főben szabták meg a tengerjáró hajókról érkezők számát.
+- Dubrovnikban kis létszámú vezetett csoportokkal és a szezon széthúzásával próbálják csökkenteni a tömeget.
+- Bali turisztikai adót szed, amelyet a környezet védelmére és az infrastruktúrára fordítanak.
+- A korlátozás védi a helyet, de csökkentheti a bevételt, és megdrágíthatja az utazást. Segíthet a kevésbé ismert célpontok népszerűsítése.
+S A turizmus munkahelyet és bevételt teremt, amely a multiplikátor-hatás révén más ágazatokba is eljut. Sokféle típusa alakult ki a természeti és társadalmi vonzerők alapján. Az ágazat sérülékeny: járvány, háború vagy katasztrófa gyorsan visszavetheti. Ahol a vendégek száma meghaladja a befogadóképességet, túlturistásodás alakul ki környezeti károkkal és társadalmi feszültséggel. Ezt látogatószám-korlátozással, díjakkal és a forgalom térbeli, időbeli elosztásával kezelik.
+# 1154
+= A fenntartható turizmus lényege
+? Miben más a fenntartható turizmus, mint a tömegturizmus?
+? Mi az ökoturizmus célja?
+- A fenntartható turizmus úgy szolgálja ki a vendégeket, hogy közben megőrzi a természetet, a helyi kultúrát és a közösség megélhetését.
+- Az ökoturizmus a természetközeli tájak felkeresése, amelyhez ismeretterjesztés és szemléletformálás is társul.
+- A tömegturizmus ezzel szemben rövid idő alatt sok embert koncentrál egy helyre, és nagy terhelést okoz.
+- Az ökoturizmus a fenntartható turizmus egyik formája. A fenntarthatóság elve a városi vagy tengerparti turizmusban is érvényesíthető.
+= A fenntarthatóság három szempontja
+? Melyek a környezeti, társadalmi és gazdasági szempontok?
+- Környezeti szempont: az élővilág védelme, takarékos víz- és energiahasználat, kevesebb szennyezés és környezetbarát közlekedés.
+- Társadalmi szempont: a helyi kultúra tisztelete, képzés, megfelelő munkakörülmények, a lakók bevonása a döntésekbe.
+- Gazdasági szempont: helyi munkahelyek, helyi termékek vásárlása, egész évben elosztott, tartós bevétel.
+- A szállásokon hulladékgazdálkodás, újrahasznosítás és szelektív hulladékgyűjtés csökkenti a terhelést.
+- Cél az ökológiai lábnyom mérséklése: ez azt fejezi ki, mekkora terület szükséges a fogyasztásunk kielégítéséhez és a keletkező hulladék elnyeléséhez.
+= Ökoturisztikai célpontok a világban
+? Melyek az ökoturizmus ismert célpontjai?
+- Amerika: a Yellowstone Nemzeti Park az USA-ban, Costa Rica és az Ecuadorhoz tartozó Galápagos-szigetek.
+- Európa: Izland vulkáni és jeges tájai, valamint a Duna-delta madárvilága.
+- Ázsia, Afrika és Óceánia: Nepál, Thaiföld, Kenya és Palau.
+- Közös vonásuk a különleges, viszonylag érintetlen természet. Jellemző programjuk a túrázás, az állatmegfigyelés és a helyi közösségek megismerése.
+- A szegényebb, sokáig elzárt országok turizmusát az infrastruktúra hiánya, a politikai bizonytalanság, a rossz közbiztonság és a képzett munkaerő hiánya fékezheti.
+= Costa Rica példája
+? Miért sikeres Costa Rica az ökoturizmusban?
+? Milyen gondok árnyalják a sikert?
+- Costa Rica Közép-Amerikában, a Csendes-óceán és a Karib-tenger között fekszik, Nicaragua és Panama szomszédságában.
+- Vonzereje a trópusi esőerdő, a vulkánok, a tengerpartok és a rendkívül gazdag élővilág. Területének körülbelül a negyede védett.
+- Villamos áramát szinte teljesen megújuló energiaforrások adják: főleg vízenergia, emellett geotermikus, szél- és napenergia.
+- A turizmus munkahelyeket teremtett, és anyagilag is érdekeltté tette az országot az erdők megőrzésében.
+- Gondot okoz a túlzsúfolt parkok terhelése, az ingatlanok drágulása, a külföldi tulajdonú szállodák térnyerése és a hosszú repülőutak kibocsátása.
+= Védett területek fajtái
+? Miben különbözik a nemzeti park, a tájvédelmi körzet és a természetvédelmi terület?
+- A természetvédelem az élőhelyek, a fajok és a földtani értékek megőrzésére irányul.
+- A nemzeti park nagy kiterjedésű védett terület, ahol a megőrzés mellett a bemutatás és a kutatás is cél. A világon elsőként a Yellowstone kapta meg ezt a rangot 1872-ben.
+- Emelt szint: a tájvédelmi körzet nagyobb terület, amely a jellegzetes természeti és tájképi értékeket óvja, a természetvédelmi terület kisebb, és egy-egy kiemelkedő értéket véd.
+- Emelt szint: a natúrpark a tájvédelmet a pihenéssel, a környezeti neveléssel és a helyi fejlesztéssel köti össze.
+= Nemzetközi védelem
+? Mi a világörökség, a bioszféra-rezervátum és a Natura 2000?
+- A világörökség az UNESCO listáján szereplő, az egész emberiség számára kiemelkedő értékű kulturális és természeti helyszínek összessége.
+- Magyar példa a Hortobágyi Nemzeti Park, valamint az Aggteleki-karszt és a Szlovák-karszt barlangjai.
+- Emelt szint: a bioszféra rezervátum UNESCO-program keretében kijelölt terület, amely mag-, puffer- és átmeneti övezetre tagolódik.
+- Emelt szint: a Natura 2000 az Európai Unió ökológiai hálózata, amely a veszélyeztetett fajokat és élőhelyeket védi.
+= Hazai nemzeti parkok
+? Melyek hazánk nemzeti parkjai, és milyen ökoturisztikai programot kínálnak?
+- Magyarországon tíz nemzeti park működik; az első a Hortobágyi volt 1973-ban.
+- Az Alföldön a Hortobágyi, a Kiskunsági és a Körös-Maros Nemzeti Park a pusztákat, szikeseket és madárvilágukat mutatja be.
+- A hegyvidéken a Bükki, az Aggteleki és a Duna-Ipoly Nemzeti Park túrázásra, az első kettő barlangok látogatására is kiváló.
+- A Dunántúlon a Balaton-felvidéki, a Fertő-Hanság, az Őrségi és a Duna-Dráva Nemzeti Park található. A vízitúra és a madármegfigyelés a Duna-Dráva területén jellemző.
+S A fenntartható turizmus a környezeti, a társadalmi és a gazdasági szempontokat együtt érvényesíti. Az ökoturizmus a természet felkeresését ismeretterjesztéssel köti össze, ismert példája Costa Rica. A védett területek, köztük a nemzeti parkok és a természeti világörökségi helyszínek gyakori célpontok, de a látogatásukat szabályozni kell. Magyarország tíz nemzeti parkja pusztákat, hegyeket, barlangokat és vizes élőhelyeket mutat be.
+# 1200
+= Három fogalom, amelyet gyakran összekevernek
+? Mi a különbség az üvegházhatás, a globális felmelegedés és az éghajlatváltozás között?
+? Miért más kérdés az ózonréteg ritkulása?
+- Az üvegházhatás természetes folyamat: a légkör egyes gázai visszatartják a felszín hőkisugárzásának egy részét. Nélküle a Föld átlaghőmérséklete kb. −18 °C lenne a mai 15 °C körüli érték helyett.
+- Gondot az üvegházhatás fokozódása okoz, mert az ember növeli a szén-dioxid, a metán és a dinitrogén-oxid mennyiségét.
+- A globális felmelegedés a Föld felszínközeli átlaghőmérsékletének tartós emelkedése.
+- Az éghajlatváltozás (klímaváltozás) tágabb fogalom: a hőmérséklet mellett a csapadék, a szél és a szélsőségek hosszú távú átalakulását is jelenti.
+- Az ózonréteg-elvékonyodás (ózonritkulás) külön jelenség: a freonok miatt gyengül az ultraibolya sugárzást kiszűrő réteg.
+= Éghajlatváltozások a múltban
+? Honnan tudjuk, hogy a Föld éghajlata régen is változott?
+? Melyek a természetes okok?
+- A földtörténetben a mainál jóval melegebb és hidegebb időszakok is voltak, a jégkorokban nagy területeket borított jég.
+- Bizonyítékok: a trópusi növényekből képződött kőszén, a sótelepek, a morénák, az ősmaradványok és a jégfuratok légbuborékai.
+- Természetes okok: a Föld pályaelemeinek ciklikus változása, a naptevékenység ingadozása, a vulkanizmus és a kontinensek vándorlása.
+- Az ipari forradalom előtti utolsó jelentősebb változás a nagyjából 14–19. századi kis jégkorszak volt. A hűvösebb időjárás rossz terméseket és éhínségeket hozott Európában.
+= A mai felmelegedés oka
+? Miért az ember a fő felelős a mostani változásért?
+? Mely gazdasági ágak bocsátják ki a legtöbb üvegházgázt?
+- A légkör szén-dioxid-tartalma az ipari forradalom előtt kb. 280 ppm volt, ma meghaladja a 420 ppm-et.
+- A szén-dioxid-szint és az átlaghőmérséklet az utóbbi 140 évben együtt emelkedett. A természetes tényezők ezt a gyors melegedést nem magyarázzák.
+- Fő ok a nem megújuló energiaforrások (kőszén, kőolaj, földgáz) elégetése, mellette az erdőirtás.
+- A kibocsátás legnagyobb forrása az energiatermelés, utána az ipar, a mezőgazdaság és a földhasználat, majd a közlekedés következik.
+- A metán főként a kérődző állatoktól, a rizsföldekről, a hulladéklerakókból és a földgázkitermelésből, a dinitrogén-oxid főleg a műtrágyázásból származik.
+- A kibocsátás azonnali leállítása is csak megállítaná a melegedést, mert a szén-dioxid nagyon sokáig a légkörben marad.
+= Albedó, tengeráramlások, vulkánok
+? Hogyan hatnak ezek a tényezők az éghajlatra?
+- Az albedó a felszín sugárzás-visszaverő képessége: a friss hó nagy részét visszaveri, a sötét óceán és az erdő elnyeli a napsugárzást.
+- Önerősítő folyamat: a melegedés miatt olvad a jég, csökken az albedó, a felszín több hőt nyel el, és még több jég olvad el.
+- A tengeráramlások hőt szállítanak: az Észak-atlanti-áramlás enyhíti Nyugat- és Észak-Európa telét.
+- A nagy robbanásos kitörések kénes részecskéi árnyékolják a Napot, és egy-két évre lehűlést okozhatnak, mint a Pinatubo 1991-es kitörése után.
+= Hőmérsékleti rekordok és klímamodellek
+? Mennyivel melegebb ma a Föld, mint az ipari forradalom előtt?
+? Mire valók a klímamodellek?
+- 2020-ban a Föld kb. 1,25 °C-kal volt melegebb az ipari forradalom előttinél, hasonlóan a korábbi rekordot jelentő 2016-hoz.
+- Azóta új csúcsok születtek: 2023, majd 2024 lett a legmelegebb mért év. Az átlag 2024-ben haladta meg először az 1,5 °C-os különbséget.
+- Az Európai Unió Copernicus szolgálata műholdas és felszíni mérések alapján követi az éghajlat állapotát.
+- A klímamodellek számítógépes szimulációk, amelyek különböző kibocsátási forgatókönyvekre becslik meg a jövő éghajlatát. Mérési adatokra és nagy teljesítményű számítógépekre épülnek.
+= El Niño és La Niña
+? Hogyan alakul ki az El Niño?
+? Milyen időjárási következményei vannak?
+- Emelt szint: az El Niño a Csendes-óceán egyenlítői térségében néhány évente, szabálytalanul visszatérő melegedés.
+- Átlagos években a passzát szél nyugatra, Ázsia felé hajtja a meleg felszíni vizet, Peru partjainál pedig hideg, tápanyagban gazdag víz áramlik fel.
+- Emelt szint: El Niño idején a passzát gyengül, a meleg víz kelet felé húzódik. Peru partjainál heves esők hullanak, és visszaesik a halászat, Indonéziában és Ausztráliában aszály és erdőtűz pusztít.
+- Emelt szint: a La Niña ennek ellentéte: erősebb passzát, hidegebb keleti Csendes-óceán, csapadékosabb Délkelet-Ázsia és Ausztrália.
+- A spanyol nevek jelentése kisfiú (a kis Jézus) és kislány. A perui halászok karácsony táján figyelték meg a melegedést.
+- Hatásuk globális: az El Niño átmenetileg 0,1–0,2 °C-kal is emelheti a Föld átlaghőmérsékletét.
+S A Föld éghajlata mindig változott, de a mostani gyors melegedés fő oka az emberi tevékenység. A fosszilis energiahordozók égetése és az erdőirtás erősíti az üvegházhatást, ezért nő az átlaghőmérséklet. Az éghajlatot az albedó, a tengeráramlások és a vulkánkitörések is befolyásolják. Az El Niño és a La Niña néhány évente természetes ingadozást okoz. A jövőt klímamodellekkel becslik a kutatók.
+# 1201
+= Miért globális probléma?
+? Miért globális probléma az éghajlatváltozás?
+? Kiket érint leginkább?
+- A globális probléma az egész Földet érinti, és csak nemzetközi összefogással kezelhető.
+- A kibocsátott üvegházgázok elkeverednek a légkörben, ezért a hatás független attól, melyik ország bocsátotta ki őket.
+- A következmények térben és időben egyenlőtlenek, de egyetlen földrészt sem kerülnek el.
+- A fejlődő országok sebezhetőbbek: kevés pénzük van a védekezésre, és sokan élnek a mezőgazdaságból.
+- Emelt szint: klímaválság a felgyorsult melegedés és súlyos következményeinek összessége, amely már a társadalom és a gazdaság működését is veszélyezteti.
+= Olvadó jég és emelkedő tengerszint
+? Miért emelkedik a tengerek szintje?
+? Mi a veszélye a permafroszt olvadásának?
+- A tengerszint két fő okból emelkedik: a felmelegedő víz kitágul, a gleccserek és a szárazföldi jégtakarók pedig olvadnak.
+- A világtenger szintje 1900 óta több mint 20 cm-rel emelkedett, és a folyamat gyorsul.
+- Az úszó tengeri jég olvadása alig emeli a vízszintet, de csökkenti az albedót.
+- A gleccserek Alaszkában, az Alpokban, az Andokban és a Himalájában is visszahúzódnak, ezért hosszabb távon apadhat az általuk táplált folyók vize.
+- A permafroszt (állandóan fagyott talaj) olvadásakor metán és szén-dioxid szabadul fel, és megsüllyednek az épületek Szibériában, Alaszkában.
+- Veszélyben vannak az alacsony partok és delták: Banglades, a Nílus deltája, Velence és Kelet-Anglia pusztuló partjai.
+= Szélsőséges időjárás
+? Mely időjárási szélsőségek erősödnek?
+- A hőhullámok gyakoribbak és hosszabbak. A nagyvárosokban, például Párizsban, a városi hősziget tovább növeli a hőséget.
+- A melegebb óceán több energiát ad a trópusi viharoknak, így nő a legerősebb hurrikánok aránya. Főleg Florida, a Karib-térség és Délkelet-Ázsia veszélyeztetett.
+- A melegebb levegő több vízgőzt képes befogadni, ezért a csapadék egyre gyakrabban felhőszakadásként érkezik.
+- Emelt szint: a villámáradás heves esőzés után gyorsan kialakuló és levonuló, nagy pusztítású árhullám.
+= Szárazság, tűz, vízhiány
+? Hol fenyeget elsivatagosodás és vízhiány?
+? Miért terjednek az erdőtüzek?
+- Az elsivatagosodás a sivatagok peremén, például a Száhel-övben a legsúlyosabb, de Dél-Európa is veszélyeztetett.
+- Erdő- és bozóttüzek főleg Ausztráliában, Kaliforniában és a Földközi-tenger vidékén pusztítanak, ahol a forró nyár kiszárítja a növényzetet.
+- A dél-afrikai Fokváros 2018-ban többéves aszály után közel került ahhoz, hogy le kelljen zárni a vízcsapokat.
+= Élővilág és egészség
+? Hogyan hat a melegedés az élőlényekre és az egészségre?
+- A fajok elterjedési területe a sarkok és a magasabb hegyek felé tolódik; amelyik nem tud alkalmazkodni, kipusztulhat. Így csökken a biodiverzitás.
+- Veszélyeztetett élőhely például a korallzátony: a túl meleg vízben a korallok kifehérednek és elpusztulhatnak. Legismertebb példa a Nagy-korallzátony.
+- A trópusi betegségeket, például a maláriát és a dengue-lázat terjesztő szúnyogok új területeken is megjelenhetnek.
+= Láncreakciók a társadalomban
+? Hogyan vezet egy természeti változás társadalmi válsághoz?
+- Példa: tartós hőség és aszály, majd bozóttűz, a lakosság kimenekítése, leégett házak, végül segélyezés és drága újjáépítés.
+- Másik példa: aszály, terméskiesés, drágább élelmiszer, éhezés, elvándorlás és társadalmi feszültség.
+- A nem klimatikus okokat is figyelembe kell venni: az erdőtűz lehet gyújtogatás, a partpusztulás pedig a hullámverés következménye. A melegedés ezeket a folyamatokat erősítheti.
+= Alkalmazkodás
+? Hogyan lehet felkészülni a változásokra?
+? Lehetnek-e nyertesei a melegedésnek?
+- Az alkalmazkodás (adaptáció) eszközei: védőgátak, korai riasztórendszerek, víztakarékos öntözés, szárazságtűrő növények, árnyékos és zöld városi terek.
+- Emelt szint: Hollandiában a polder, vagyis a gátakkal körülvett, szivattyúkkal szárazon tartott mélyföld védelme egyre nagyobb feladat az emelkedő tengerszint miatt.
+- Északabbra, például Skandináviában nőhet a turizmus és a mezőgazdaság lehetősége, miközben alacsonyabban fekvő síterepek veszthetik el havukat.
+S Az éghajlatváltozás globális probléma, mert a légkör közös, és a hatások egyetlen földrészt sem kerülnek el. Olvad a jég, emelkedik a tengerszint, erősödnek a hőhullámok, az aszályok, a tüzek és a viharok. A változások láncreakciót indítanak: terméskieséshez, betegségekhez és elvándorláshoz vezethetnek. Leginkább a szegény országok és az alacsony partvidékek sebezhetők. A kibocsátás csökkentése mellett az alkalmazkodás is elengedhetetlen.
+# 1202
+= Eltérő sérülékenység
+? Mitől függ, mennyire sérülékeny egy ország?
+? Mi a különbség a mérséklés és az adaptáció között?
+- A sérülékenységet a földrajzi fekvés, a domborzat, az ország mérete és a gazdasági fejlettség együtt határozza meg.
+- A nagy, fejlett országoknak több, eltérő éghajlati kihívással kell szembenézniük, de több pénzük és tudásuk van a megoldásra.
+- A kis szigetállamoknak a fennmaradása a tét, mert nincs hová visszahúzódniuk.
+- A mérséklés a kibocsátás csökkentése, az adaptáció a már elkerülhetetlen hatásokhoz való alkalmazkodás.
+= A Száhel-öv adottságai
+? Hol fekszik a Száhel-öv, és milyen az éghajlata?
+? Milyen a népessége és a gazdasága?
+- A Száhel-öv a Szahara déli peremén, az Atlanti-óceántól a Vörös-tengerig húzódó félszáraz sáv.
+- Fontosabb országai: Szenegál, Mauritánia, Mali, Burkina Faso, Niger, Csád és Szudán.
+- Átmeneti terület a sivatag és a szavanna között: kevés és évről évre nagyon ingadozó, nyári csapadék jellemzi.
+- Lakossága gyorsan nő, többsége szegény, önellátó földművelő vagy állattartó. Niger születési aránya a világ legmagasabbjai közé tartozik.
+= Elsivatagosodás és éhezés
+? Mi okozza a Száhel-öv elsivatagosodását?
+? Hogyan függ össze az eltartóképesség és az éhínség?
+- Az elsivatagosodás oka részben az aszály, részben a túllegeltetés, a fakivágás és a talajt kimerítő földművelés.
+- Az eltartóképesség azt fejezi ki, hány embert tud tartósan ellátni egy terület. A Száhelben a túlnépesedés veszélyét az okozza, hogy a lakosság gyorsabban nő, mint az élelmiszer-termelés.
+- Az 1970-es, 1980-as évek aszályai idején súlyos éhínség pusztított. A Szahara alatti Afrika ma is éhségövezet, ahol elterjedt az alultápláltság.
+- A fegyveres konfliktusok és az elvándorlás tovább rontják a helyzetet. Az éhezés elleni küzdelmet az ENSZ római székhelyű szervezete, a FAO segíti.
+= A Nagy Zöld Fal
+? Mi a Nagy Zöld Fal célja?
+? Miért módosult az eredeti terv?
+- A Nagy Zöld Fal 2007-ben indult afrikai program: nagyjából 8000 km hosszú sávban állítanák helyre a földeket Szenegáltól Dzsibutiig.
+- Eredetileg kb. 16 km széles erdősávot terveztek, de a száraz éghajlaton ez nem volt megvalósítható.
+- Ma a hangsúly a meglévő fák védelmén, a jobb művelési módokon, a takarékos vízgazdálkodáson és a legelők helyreállításán van.
+- Cél 2030-ra: 1 millió km² helyreállított terület, 250 millió tonna megkötött szén-dioxid és 10 millió munkahely.
+- A megvalósítást nehezíti a pénzhiány, a politikai bizonytalanság, az aszály és a gyors népességnövekedés.
+- Hasonló tájátalakítás segíthet más sivatagperemi térségekben is. Kínában a Góbi terjeszkedését erdősávokkal fékezik.
+= Süllyedő szigetállamok?
+? Miért veszélyeztetettek a korallszigetek?
+? Mely országok tartoznak ide?
+- Tuvalu, Kiribati, a Marshall-szigetek és a Maldív-szigetek nagyrészt alacsony korallzátonyokból, atollokból állnak, amelyek csak néhány méterrel emelkednek a tenger fölé.
+- Az atoll gyűrű alakú korallzátony: egy lassan süllyedő vulkáni sziget köré épült korallok mészvázából keletkezett.
+- A melegedő és savasodó óceán a korallokat is pusztítja, így gyengül a partok természetes védelme.
+- Nemcsak az elöntés a gond: a tengervíz beszivárog a vékony édesvízkészletbe, elfogy az ivóvíz és az öntözővíz, ezért csökken az élelmiszertermelés.
+- A végső veszély a lakosság elköltözése, sőt az is kérdés, fennmarad-e jogilag egy állam szárazföld nélkül.
+= Védekezés a szigeteken
+? Hogyan védekezhetnek a szigetállamok?
+? Miért van jobb helyzetben a Maldív-szigetek?
+- Lehetséges megoldások: partvédő falak, feltöltött és megemelt szigetek, mangrovetelepítés, esővízgyűjtés, sótalanító üzemek, végső esetben áttelepülés.
+- Kiribati földet vásárolt Fidzsin, Tuvalu pedig Ausztráliával kötött megállapodást polgárai betelepüléséről.
+- A csendes-óceáni kis államok szegények és elszigeteltek; bevételeik fontos forrása a halászat és a külföldi segély.
+- Emelt szint: a túlhalászás, vagyis az állomány pótlódását meghaladó halfogás a szigetlakók élelmét és bevételét is veszélyezteti.
+- A Maldív-szigetek az Indiai-óceánon fekszik, és a luxusturizmusból jelentős bevétele van. Ebből mesterséges, magasabb szigetet (Hulhumalé) is tudott építeni.
+= Klímamigráció
+? Honnan indulhatnak el tömegek a klímaváltozás miatt?
+- Klímamigrációról akkor beszélünk, ha az emberek a környezet romlása miatt hagyják el otthonukat.
+- Fő kibocsátó térségek lehetnek: a Száhel-öv, Dél-Ázsia sűrűn lakott deltái (Banglades), a Közel-Kelet száraz vidékei és a szigetállamok.
+- A többség először saját országán belül, falvakból városokba költözik, ami ott is növeli a vízhiányt és a szegénységet.
+S Az éghajlatváltozás hatása és az alkalmazkodás esélye országonként eltérő. A Száhel-övben az aszály, a túllegeltetés és a gyors népességnövekedés elsivatagosodáshoz és éhezéshez vezet, ezt fékezné a Nagy Zöld Fal. A korall-szigetállamokat az emelkedő tengerszint és az édesvíz elsósodása fenyegeti. A védekezés lehetősége a gazdasági erőtől függ, ezért a Maldív-szigetek jobb helyzetben van, mint Kiribati vagy Tuvalu. Mindkét térségből egyre többen kényszerülhetnek elvándorlásra.
+# 1203
+= Hazánk éghajlata ma
+? Mely tényezők alakítják Magyarország éghajlatát?
+? Mennyi az évi középhőmérséklet és a csapadék?
+- Magyarország a mérsékelt övezetben fekszik; éghajlatára óceáni, kontinentális és mediterrán hatások érkeznek, ezért időjárása változékony.
+- A medencejelleg miatt a csapadék kevesebb, mint a környező hegységekben, és gyakori a téli hideg légpárna.
+- Az évi középhőmérséklet sokáig 10–11 °C volt, az utóbbi évtizedekben érezhetően emelkedik.
+- Az évi csapadék többnyire 500–800 mm. A legtöbb a nyugati határszélen és a hegyekben, a legkevesebb az Alföld közepén, a Közép-Tisza vidékén hullik.
+- A legmelegebb táj az Alföld déli része, Szeged környéke.
+= Várható változások
+? Hogyan változik a hőmérséklet és a csapadék?
+? Milyen lesz nálunk az éghajlat?
+- A 21. század második felére a kedvezőbb becslések is 2–3 °C-os, a kedvezőtlenebbek ennél erősebb melegedést jeleznek hazánkban.
+- A nyarak forróbbak, a hőhullámok hosszabbak, a telek enyhébbek lesznek, és kevesebb lesz a fagyos nap.
+- Az évi csapadék mennyiségénél jobban változik az eloszlása: hosszú száraz időszakokat heves felhőszakadások követnek.
+- A tavasz és az ősz lerövidül, a magyar nagyvárosok éghajlata a mai észak-olasz és balkáni városokéhoz válhat hasonlóvá.
+= Hatás a vizekre
+? Hogyan változik a folyók és tavak vízjárása?
+? Miért kell egyszerre aszályra és árvízre készülni?
+- A folyók vízjárása szélsőségesebb lesz: télen és kora tavasszal áradás, nyáron tartós kisvíz várható. 2018 nyarán a Dunán is rendkívül alacsony volt a vízállás.
+- Csökken a talajvíz szintje, főleg a Duna–Tisza közi Homokhátságon.
+- A sekély tavak, például a Velencei-tó erősen kitettek: a párolgás miatt csökken a vízszintjük, a felmelegedő vízben romlik a minőség.
+- Emelt szint: a melegedő, tápanyagban dús tavakban felgyorsul az eutrofizáció, az algásodás és az oxigénhiány.
+- Villámárvizek főként a középhegységek szűk, meredek völgyeiben fenyegetnek.
+= Hatás az élővilágra és a városokra
+? Mi történik az erdőkkel?
+? Miért melegebb a belváros, mint a környéke?
+- A hűvösebb, nedvesebb klímát igénylő bükkösök visszaszorulhatnak, helyüket szárazságtűrőbb fajok vehetik át. Nő az erdőtűz veszélye.
+- Új kártevők és invazív (tömegesen terjedő, idegenhonos) fajok jelennek meg, például a tigrisszúnyog.
+- A városi hősziget: a beton és az aszfalt elnyeli a hőt, kevés a párologtató növényzet, ezért a belváros több fokkal melegebb lehet a környezeténél.
+= Mezőgazdaság
+? Milyen előnyökkel és hátrányokkal számolhatnak a gazdák?
+- Előny, hogy a melegkedvelő és szárazságtűrő növények termőterülete nőhet, és hosszabb a tenyészidőszak.
+- Hátrány az aszály: több öntözővíz, csatorna és víztározó szükséges.
+- A korán virágzó gyümölcsfákat egyetlen tavaszi fagy, vihar vagy jégeső egész évi termésétől foszthatja meg.
+- A felhőszakadások erősítik a talajeróziót, különösen a lejtős borvidékeken.
+- Költséges a fagy és az új kártevők elleni védekezés, a kiégő legelők pedig az állattartást nehezítik.
+= Energia, egészség, infrastruktúra
+? Hogyan változik az energiaigény?
+? Kiket veszélyeztet a hőstressz?
+- Rövidebb lesz a fűtési szezon, de a légkondicionálás miatt nyáron megnő az áramfogyasztás.
+- Emelt szint: az energiahatékonyság javítása, például a panelházak hőszigetelése télen a fűtési, nyáron a hűtési igényt is mérsékli.
+- A hőhullámok növelik a halálozást, főleg az idősek és a krónikus betegek körében. Több lehet az allergiás és a kullancs, szúnyog terjesztette megbetegedés.
+- Az árvízvédelem, a gátak karbantartása és a záportározók építése sokba kerül. A viharok épületeket, vezetékeket, utakat és vasutakat rongálnak.
+= Turizmus, közlekedés és tájak
+? Hogyan érinti a változás a turizmust?
+? Mely tájakat milyen veszély fenyeget?
+- Meghosszabbodhat a vízparti szezon, de nő a zsúfoltság. A középhegységi síelés egyre inkább hóágyúkra szorul.
+- A belvízi hajózást az alacsony vízállás és az árvíz egyaránt akadályozza.
+- Kiskunság: aszály és talajvízszint-süllyedés. Felső-Tisza-vidék: gyorsan érkező árvizek. Északi-középhegység: villámárvíz és hóhiány.
+- Balaton és Velencei-tó: vízszintcsökkenés, vízminőség-romlás és zsúfoltság. Duna mente: árvíz és hajózást gátló kisvíz.
+- Az alkalmazkodásnak gazdasági haszna is lehet: kisebb rezsi, új növényfajták, hosszabb turisztikai idény, kevesebb kár a jó előrejelzés miatt.
+S Magyarország a Kárpát-medencében átlagosnál erősebb melegedésre számíthat. Forróbb nyarak, enyhébb telek és egyenlőtlenebb csapadék várható, ezért az aszály és a villámárvíz veszélye egyszerre nő. A változás érinti a mezőgazdaságot, az egészséget, az energiafogyasztást, a közlekedést és a turizmust. Akad előnye is, például a rövidebb fűtési idény, de a kihívások vannak túlsúlyban. A károkat vízvisszatartással, hőszigeteléssel és tudatos tervezéssel lehet csökkenteni.
+# 1204
+= Nemzetközi egyezmények
+? Milyen egyezmények születtek az éghajlat védelmében?
+? Miben újított a párizsi egyezmény?
+- Emelt szint: a riói egyezmény az 1992-es ENSZ-konferencián született; az itt elfogadott éghajlatváltozási keretegyezmény a későbbi klímatárgyalások alapja.
+- Emelt szint: a Kiotói Jegyzőkönyv (1997, hatályos 2005-től) a fejlett országoknak írt elő kötelező kibocsátáscsökkentést.
+- Megújítására azért volt szükség, mert az USA nem erősítette meg, a gyorsan növekvő fejlődő országoknak, például Kínának pedig nem volt csökkentési kötelezettségük.
+- Emelt szint: a párizsi egyezmény (2015) minden aláírótól vállalást kér, a fejlődő országoktól is.
+= A párizsi egyezmény céljai
+? Milyen hőmérsékleti célt tűztek ki Párizsban?
+? Hogyan működik a vállalások rendszere?
+- Fő cél: a felmelegedést az ipari forradalom előtti szinthez képest jóval 2 °C alatt tartani, és törekedni arra, hogy ne lépje át az 1,5 °C-ot.
+- További célok: a kibocsátás mérséklése, a társadalmak alkalmazkodóképességének növelése és a veszélyeztetett szegény országok támogatása.
+- Minden ország maga határozza meg a vállalását, és ötévente felülvizsgálja, elvileg egyre szigorúbbra állítva.
+- Gyenge pontja, hogy a vállalások elmulasztásáért nem jár büntetés.
+- Magyarország az Európai Unió közös céljaihoz csatlakozott, és 2050-re klímasemlegességet vállalt. Ekkor csak annyi üvegházgáz kerülhet a légkörbe, amennyit el is nyeletnek.
+= Ki a felelős?
+? Miért vitatott a felelősség megosztása?
+? Mi nehezíti a közös cselekvést?
+- A fejlett országok az ipari forradalom óta a kibocsátás nagy részéért felelnek, a legtöbbet szenvedő szegény országok viszont alig járultak hozzá.
+- Ma Kína bocsátja ki évente a legtöbb szén-dioxidot, az egy főre jutó érték azonban az USA-ban jóval nagyobb.
+- A „közös, de megkülönböztetett felelősség” elve szerint mindenkinek cselekednie kell, de fejlettsége és korábbi kibocsátása arányában.
+- Akadályok: gazdasági érdekek, a fosszilis energiától való függés, a pénzhiány, a rövid távú politikai szempontok és a háborúk.
+= Ki mit tehet?
+? Mit tehet az egyén, a közösség, a vállalat és az állam?
+- Egyén: kevesebb autózás, helyi termékek, takarékos víz- és energiahasználat, újrahasznosítás, az egyszer használatos műanyagok kerülése.
+- Helyi közösség: zöldfelületek és erdők telepítése, kerékpárutak, szelektív hulladékgyűjtés megszervezése.
+- Vállalat: tisztább technológia, kevesebb csomagolás, megújuló energiaforrások használata.
+- Állam és nemzetközi szervezetek: jogszabályok, árvízvédelem, sótalanító üzemek, erőművek átállítása, támogatások. Ezek költsége meghaladja az egyén lehetőségeit.
+- A szegényebb országok sok megoldást csak külső pénzügyi és műszaki segítséggel tudnak megvalósítani.
+= Fogyasztás és klíma
+? Hogyan függ össze a fogyasztás és az éghajlatváltozás?
+? Mi a Túlfogyasztás Napja?
+- A fogyasztói társadalom a folyamatos vásárlásra épül, a túlfogyasztás pedig több energiát, nyersanyagot és hulladékot jelent.
+- A Túlfogyasztás Napja az a nap, amikorra az emberiség elhasználja a Föld által egy év alatt megújítani képes erőforrásokat. Az utóbbi években július végére, augusztus elejére esett.
+- A tudatos fogyasztói közösség tagjai vásárláskor a környezeti és a társadalmi szempontokat is mérlegelik.
+- A WWF nemzetközi civil szervezet, amely a természetvédelemért és a fenntartható erőforrás-használatért dolgozik. Jelképe a panda.
+= Tüntetések, vélemények, tévhitek
+? Mi a klímatüntetések célja?
+? Hogyan válasszuk szét a véleményt és a tudományos tényt?
+- A klímatüntetések, amelyeket gyakran fiatalok szerveznek, figyelemfelkeltésre és gyorsabb politikai döntésekre törekszenek.
+- A kritikusok szerint a tiltakozás önmagában nem megoldás, és a résztvevők életmódja sem mindig következetes.
+- Tudományos tény, hogy a Föld melegszik, és ennek fő oka az ember; ezt mérések és az ENSZ klímatudományi testületének (IPCC) jelentései igazolják.
+- A teendők sorrendje és a terhek elosztása viszont politikai, gazdasági és erkölcsi vita tárgya.
+- A tagadás hátterében gazdasági érdek, bizalmatlanság vagy ismerethiány állhat. A közösségi média gyorsan terjeszti a leegyszerűsítő állításokat.
+- A „már úgyis késő” vélemény is téves, mert minden elkerült tizedfok csökkenti a károkat.
+S Az éghajlatváltozás mérséklése közös, de nem egyforma felelősség. A nemzetközi fellépés főbb állomásai Rió, Kiotó és Párizs. A párizsi egyezmény célja, hogy a melegedés jóval 2 °C alatt maradjon, és lehetőleg ne haladja meg az 1,5 °C-ot. Az egyén a fogyasztásával, az állam és a vállalatok szabályokkal és beruházásokkal tehetnek a legtöbbet. A vitákban fontos elkülöníteni a tudományos tényeket a véleményektől.
+# 1205
+= Miért kell közérthetővé tenni a klímakutatást?
+? Miért fontos, hogy a kutatások eredményei eljussanak mindenkihez?
+? Kik segíthetnek ebben?
+- A klímakutatás adatai nélkül nem születhetnek megalapozott politikai és gazdasági döntések.
+- A környezeti következményeket sokan ismerik, a társadalmi és gazdasági hatásokat viszont jóval kevesebben.
+- A tudósok, tanárok és újságírók mellett művészek, tervezők és filmesek is közvetíthetik az eredményeket.
+- A klímatudatosság azt jelenti, hogy ismerjük a változás okait és következményeit, és döntéseinkben figyelembe vesszük őket.
+= A klímacsíkok
+? Ki készítette az első klímacsíkokat, és mit ábrázolnak?
+? Hogyan kell leolvasni őket?
+- Az első klímacsíkokat 2018-ban Ed Hawkins, a brit Readingi Egyetem klímakutatója tette közzé.
+- Minden függőleges csík egy évet jelöl, a színe pedig azt mutatja, mennyire tért el az év átlaghőmérséklete a sokévi átlagtól.
+- A kék az átlagnál hidegebb, a piros az átlagnál melegebb évet jelenti; a sötétebb árnyalat nagyobb eltérést.
+- A Föld 1850 utáni ábráján balról jobbra haladva a kékeket egyre több piros váltja fel, a legsötétebb pirosak az utóbbi évek.
+- Az egyes országok ábrái eltérnek, mert kisebb területen nagyobb az évek közti ingadozás, de a melegedés szinte mindenütt látszik.
+= A klímacsíkok sikere
+? Miért lett népszerű ez az ábrázolás?
+? Hol találkozhatunk vele?
+- Számok és tengelyek nélkül, egyetlen pillantással érthető, ezért nem kell hozzá szaktudás és nyelvtudás.
+- A #ShowYourStripes hashtaggel terjedt el; megjelent fali plakáton, ruhán, koncerteken és közterületi alkotásokon is.
+- Az Országos Meteorológiai Szolgálat (2024 óta HungaroMet) Magyarországra és 24 hazai településre is elkészítette.
+- Korlátja, hogy önmagában nem mutatja meg a melegedés okát és pontos mértékét, ezért más adatokkal együtt érdemes használni.
+= Képeslapok a gleccseren
+? Mi volt a világ legnagyobb képeslapja?
+? Miért az Aletsch-gleccsert választották?
+- 2018 novemberében kb. 125 ezer, 35 országból küldött képeslapból raktak ki 2500 m²-es képet 3400 m magasan.
+- A felirat a felmelegedés 1,5 °C-on való megállítására szólított fel, az ENSZ klímajelentésére utalva.
+- Az Aletsch-gleccser Svájcban, a Berni-Alpokban található; az Alpok legnagyobb gleccsere és a világörökség része.
+- A helyszín jelképes, mert a gleccser gyorsan fogy, és az olvadás szabad szemmel is látható.
+- A visszahúzódás rövid távon több olvadékvizet, instabil hegyoldalakat és omlásokat okoz, hosszú távon csökkenő vízkészletet és gyengülő turizmust.
+= Filmek a klímaváltozásról
+? Mely ismert dokumentumfilmek szólnak a témáról?
+? Miben tér el a dokumentumfilm a katasztrófafilmtől?
+- Leonardo DiCaprio amerikai színész közreműködésével készült az Özönvíz előtt (2016) és a Forrongó jég (2019).
+- Sir David Attenborough brit természetfilmes az Egy élet a bolygónkon (2020) című filmben saját élettapasztalatán keresztül mutatja be az élővilág pusztulását.
+- A katasztrófafilm a látványra és az izgalomra épít, tudományos alapja sokszor gyenge. A dokumentumfilm adatokra és szakértőkre hivatkozik.
+- A film képpel, zenével és történettel érzelmileg is hat, így többekhez eljut, mint egy tanulmány.
+= Kritikus nézőként
+? Hogyan döntjük el, hogy hiteles-e egy film?
+- A híresség felkelti a figyelmet, de a hitelességet a megnevezett források, a szakértők és az ellenőrizhető adatok adják.
+- Figyelni kell arra, mit hangsúlyoz vagy hallgat el a film, és mennyire túloz a képi világa.
+- Érdemes a film állításait független tudományos forrásokkal, például az IPCC jelentéseivel összevetni.
+- A túlzott ijesztgetés tehetetlenségérzést, szorongást kelthet, ezért a jó alkotás megoldásokat is bemutat.
+S A klímakutatás eredményeit közérthetően kell bemutatni, hogy jó döntések szülessenek. A klímacsíkok színekkel ábrázolják az évek hőmérsékleti eltérését, és egy pillantással láttatják a melegedést. Az Aletsch-gleccseren kirakott képeslap és a dokumentumfilmek szintén a figyelmet irányítják a problémára. A művészet érzelmileg is hat, de a hitelességet adatok és források biztosítják. A nézőnek ezért kritikusan kell gondolkodnia.
+# 1250
+= A Föld vízkészlete
+? A Föld vizének mekkora része édesvíz?
+? Miért kevés a könnyen hozzáférhető víz?
+- A Föld vízkészletének kb. 97,5%-a sós víz, csak 2,5%-a édesvíz.
+- Az édesvíz több mint kétharmada jégben és hóban tárolódik, a maradék nagy része felszín alatti víz.
+- A folyók és tavak az édesvíznek csak töredékét, 1% alatti részét tartalmazzák, pedig ezeket a legkönnyebb használni.
+- A vízgazdálkodás a vízkészletek tervszerű hasznosítása, szabályozása és védelme.
+= Vízstressz
+? Mi a vízstressz, és milyen két fő oka lehet?
+? Hány embert érint?
+- Vízstressz akkor alakul ki, ha a vízigény tartósan vagy időszakosan meghaladja a hozzáférhető készletet.
+- Az egyik ok a víz tényleges hiánya: csapadékhiány, túlzott fogyasztás, népességnövekedés, városiasodás és felmelegedés.
+- A másik ok gazdasági: van víz, de nincs pénz a vezetékekre, kutakra és a tisztításra.
+- Kb. 4 milliárd ember évente legalább egy hónapig vízhiánnyal él, ami többnyire a száraz évszakhoz kötődik.
+- További mintegy 1,6 milliárd embernek a vízellátó hálózat hiánya miatt nem jut elég víz.
+= Vízhiányos térségek
+? Mely térségeket érinti a vízhiány, és miért?
+- Andok országai (pl. Bolívia): az olvadó gleccserek elapadásával csökken a városok vízforrása.
+- India: a vízellátás nem tart lépést a népesség és a városok gyors növekedésével.
+- Közép-Afrika: bőséges csapadék hullik, de a fejletlen gazdaság miatt hiányzik a vízhálózat.
+- Egyiptom sivatagi éghajlatú, szinte teljesen a Nílustól függ. Az USA délnyugati részén és Dél-Olaszországban van tőke, de kevés a víz és nagy az öntözés vízigénye.
+- Skandinávia és Brazília nagy része vízben gazdag, Közép-Európában a nyári aszály növekvő gond. 2050-re főleg Ázsia és Afrika gyorsan növő milliós városaiban, például Delhiben várhatók súlyos vízellátási gondok.
+= Honnan származik hazánk ivóvize?
+? Milyen arányban adják az egyes vízkészletek az ivóvizet?
+? Miért jó minőségű a parti szűrésű víz?
+- Az ivóvíz emberi fogyasztásra alkalmas, egészségügyileg kifogástalan víz. Magyarországon döntő része felszín alatti eredetű.
+- Rétegvíz (kb. 35%): vízzáró rétegek között, tíztől több száz méterig terjedő mélységben található, ezért jól védett.
+- Parti szűrésű víz (kb. 35%): a folyóvíz a part menti kavicsrétegen átszivárogva megtisztul. Legfontosabb területe a Duna mente, innen kapja vizét Budapest is.
+- Karsztvíz (kb. 25%): a mészkő- és dolomithegységek járataiban áramlik. Kemény víz, mert sok oldott kalciumot és magnéziumot tartalmaz.
+- Felszíni víz (kb. 5%): a Tiszából (Szolnok), a Balatonból, valamint a Mátra és a Bükk víztározóiból nyerik, és bonyolult tisztítást igényel.
+= Kutak
+? Milyen kúttípusok vannak?
+- Emelt szint: az ásott kút sekély, a talajvizet tárja fel, ezért könnyen elszennyeződik. Vize többnyire nem iható.
+- Emelt szint: a fúrt kút akár több száz méter mélyre is lehatol, és a védettebb rétegvizet hozza fel.
+- Emelt szint: a csápos kút függőleges aknájából vízszintes szűrőcsövek ágaznak szét a folyóparti kavicsban. A Duna mentén 10–25 m mélyről nagy mennyiségű vizet ad.
+- Az artézi kútból a két vízzáró réteg közé szorult víz saját nyomásától tör fel.
+= A készletek veszélyeztetettsége
+? Mely készletek a legsérülékenyebbek?
+? Milyen tevékenységek szennyezik őket?
+- Legsérülékenyebb a felszíni víz és a talajvíz, legvédettebb a mélyebb rétegvíz.
+- A karsztvíz is érzékeny, mert a repedésekben szűrés nélkül, gyorsan lejut a szennyezés.
+- Vízszennyező források: ipari üzemek, szennyvíz, hulladéklerakók, valamint a szántóföldekről bemosódó műtrágya és növényvédő szer.
+- Emelt szint: a nitrátosodás a talaj- és rétegvizek nitráttartalmának növekedése, főleg műtrágya, trágyalé és szennyvíz miatt. A nitrátos ivóvíz a csecsemőkre különösen veszélyes.
+- Az éghajlatváltozás a csapadéktól közvetlenül függő készleteket (felszíni víz, talajvíz, karsztvíz) érinti leginkább, a mély rétegvizet csak lassan.
+= Vízgazdálkodás a változó Kárpát-medencében
+? Hogyan hat a klímaváltozás a hazai vízgazdálkodásra?
+? Miért kell egyszerre az árvízre és az aszályra készülni?
+- A század végére a Kárpát-medencében 3–4 °C-os melegedés is lehetséges, ami meghaladja a földi átlagot.
+- Nyáron hosszú aszályok és rövid, heves esők váltakoznak. Aszály leginkább az Alföldet, villámárvíz a hegy- és dombvidékeket fenyegeti.
+- Az árvízvédelem eszközei a töltések, a mederrendezés és a tározás. Az árvízvédelmi gát a folyót a medre és a töltés közötti hullámtérbe szorítja.
+- Az ártér a folyó által természetes állapotban elöntött síkság; a gátakkal megvédett része az ármentesített terület.
+- A Tisza mentén vésztározó fogadja be a rendkívüli árhullám egy részét, például a Cigándi- vagy a Tiszaroffi-tározó.
+- Emelt szint: a folyószabályozás a 19. században, Széchenyi István és Vásárhelyi Pál kezdeményezésére indult a Tiszán. Csökkentette az árvízveszélyt, de gyorsította a víz elvezetését.
+- A belvízvédelem csatornákkal és szivattyúkkal vezeti el a síkságon megrekedt vizet. Ma egyre fontosabb cél a víz visszatartása aszály idejére.
+S A Föld vizének csak kis része hozzáférhető édesvíz, és elosztása egyenlőtlen. Vízstresszt a készletek hiánya vagy a kiépítetlen vízhálózat is okozhat. Magyarország ivóvize főként rétegvízből, parti szűrésű vízből és karsztvízből származik, ezeket óvni kell a szennyezéstől. Az éghajlatváltozás miatt nálunk egyszerre nő az aszály és a villámárvíz veszélye. A vízgazdálkodásnak ezért a védekezés mellett a víz megtartásáról is gondoskodnia kell.
+# 1251
+= Az ivóvíz kezelése és minősége
+? Melyek az ivóvízkezelés lépései?
+? Mire utal a magas nitrát- vagy ammóniumtartalom?
+- A kezelés lépései sorrendben: kitermelés, koaguláció (a lebegő szemcsék összetapasztása), ülepítés, szűrés, fertőtlenítés, tárolás, végül fogyasztás.
+- Magyarországon főként klórral fertőtlenítenek. A klórszag állás közben eltűnik, mert a klór elillan a vízből.
+- A sok nitrát műtrágyázásra utal, és rontja a vér oxigénszállítását. Megengedett értéke 50 mg/l, ezért egy 500 mg/l-es víz nem iható. Az ammónium szerves anyagok bomlásakor keletkezik, jelenléte friss szennyvízszennyezésre figyelmeztet.
+- A vas és a mangán főleg a víz színét és ízét rontja, a keménységet az oldott kalcium és magnézium okozza.
+- A gyógyszermaradványok nyomokban kimutathatók. Ha egy liter vízben 100 ng ibuprofén van, 400 mg-hoz 4 millió litert kellene meginni.
+= Víztakarékosság otthon
+? Hogyan lehet otthon vizet megtakarítani?
+? Mennyi vizet spórol a zuhanyzás?
+- Egy kádfürdő kb. 140 liter, egy ötperces zuhany (5 liter/perc) csak 25 liter víz: alkalmanként 115 liter a megtakarítás.
+- Egy ötfős család napi fürdés helyett zuhanyozva évente kb. 210 m³ vizet takaríthat meg.
+- Segít a víztakarékos csaptelep, a kétgombos WC-tartály, a tele töltött mosó- és mosogatógép, valamint a csap elzárása fogmosás közben.
+- Esővíz használható öntözésre, takarításra, autómosásra és WC-öblítésre.
+- A kertet reggel vagy este, csepegtetve érdemes locsolni, mert ilyenkor kevesebb víz párolog el.
+= A globális vízfelhasználás
+? Hogyan oszlik meg a vízfelhasználás az ágazatok között?
+? Hol nő leggyorsabban a vízigény?
+- Világátlagban a kivett édesvíz kb. 70%-át a mezőgazdaság, 20%-át az ipar, 10%-át a háztartások használják.
+- A legtöbb vizet Ázsia használja, mert itt él a legtöbb ember, és nagy az öntözött terület.
+- A vízigény a fejlődő térségekben nő gyorsabban, a népesség, a városok és a gazdaság növekedése miatt. Leginkább a Közel-Kelet, Észak-Afrika és a Szahara alatti Afrika vízellátása bizonytalan.
+= A mezőgazdaság vízigénye
+? Hol alapvető az öntözés?
+? Milyen veszély fenyegeti az Ogallala-réteget?
+- Száraz fejlődő országokban a felhasznált víz akár 90%-a öntözővíz.
+- Hagyományos öntözéses, sűrűn lakott térségek: a Nílus völgye, Mezopotámia, az Indus vidéke és az Amu-darja mente.
+- Az USA középső síkságai alatt húzódó Ogallala-víztartóból gyorsabban szivattyúzzák a vizet, mint ahogy az pótlódik.
+- Kimerülése csökkentené a búza-, kukorica- és hústermelést, ami a világpiaci árakat is emelné.
+= Az ipar vízigénye
+? Mire használja az ipar a vizet?
+? Miért kell visszahűteni a hűtővizet?
+- Az ipari víz 80–95%-a hűtővíz, amelyet főként az erőművek, a vegyipar és a kohászat igényel. Az élelmiszeripar ivóvíz-minőségű vizet használ: a víz a termékbe is bekerül, és mosásra, öblítésre is szükséges.
+- Nagy folyóink mellé települt például a paksi atomerőmű, a dunaújvárosi vasmű, a százhalombattai finomító és a tiszaújvárosi vegyipar.
+- A visszaengedett meleg víz hőszennyezést okoz: csökken az oldott oxigén, és pusztulhatnak a halak. Hőmérsékletét ezért jogszabály korlátozza.
+- A vastartalom elszínezi a terméket, a kemény víz pedig vízkövet rak le a csövekben, ami rontja a hőátadást.
+- Emelt szint: a vízforgatás zárt rendszer, amelyben a vizet hűtés vagy tisztítás után újra felhasználják. Hűtőtornyok működnek például a visontai Mátrai Erőműben.
+= Szennyvíztisztítás
+? Melyek a szennyvíztisztítás fokozatai?
+? Mi a közműolló?
+- A szennyvíztisztítás során a háztartások és az üzemek vizét megtisztítják, mielőtt a folyókba, tavakba vezetik.
+- Emelt szint: a mechanikai szennyvíztisztítás ráccsal, homokfogóval és ülepítővel a darabos szennyeződést távolítja el.
+- Emelt szint: a biológiai szennyvíztisztítás során baktériumok bontják le az oldott szerves anyagokat.
+- Emelt szint: a kémiai szennyvíztisztítás vegyszerekkel csapja ki a maradék anyagokat, főként a foszfort.
+- Emelt szint: a közműolló a vezetékes vízzel és a csatornával ellátott lakások arányának különbsége. Ha tág, sok szennyvíz szivároghat a talajvízbe.
+= Rejtett víz és vízlábnyom
+? Mi a rejtett víz?
+? Mit mutat a vízlábnyom?
+- A rejtett (virtuális) víz egy termék vagy szolgáltatás előállításához felhasznált összes víz.
+- Példák: egy kis dobozos üdítő kb. 200 liter, egy pamutpóló kb. 2500–2700 liter, egy pár bőrcipő 8000 liternél is több víz.
+- Emelt szint: a vízlábnyom azt mutatja, mennyi édesvizet használ fel egy ember, termék vagy ország, a rejtett vizet is beleértve. Egy átlagos európaié kb. 4600 liter naponta.
+- A mezőgazdasági vízlábnyom az élelmiszer- és növénytermesztés teljes vízigénye. A legnagyobb a népes, sokat termelő országokban, például Indiában, Kínában és az USA-ban.
+- Az importáló ország, például az Egyesült Királyság a termékekkel együtt más országok vizét is felhasználja.
+= A ruhaipar vízfogyasztása
+? Miért terheli a környezetet a divatipar?
+? Hogyan csökkenthető a hatása?
+- A ruha- és textiliparban világszerte kb. 60 millió ember dolgozik, és évente becslések szerint 150 milliárd ruhadarab készül.
+- A pamut nagyon vízigényes, termesztése sok műtrágyát és növényvédő szert kíván, a festés pedig szennyvizet termel.
+- Ha kilenc hónappal tovább hordanánk a ruháinkat, a ruhaipar vízigénye és szén-dioxid-kibocsátása akár 20–30%-kal csökkenhetne.
+S Az ivóvíz kezelés után, ellenőrzötten jut a háztartásokba, ahol egyszerű szokásokkal sok víz megtakarítható. Világszinten a mezőgazdaság a legnagyobb vízfogyasztó, az ipar főleg hűtésre használ vizet. A szennyvizet több fokozatban kell tisztítani, hogy ne károsítsa az élővizeket. A termékekben rejtett víz is van, ezt a vízlábnyom mutatja meg. Tudatos vásárlással ezért más országok vízkészletét is kímélhetjük.
+# 1252
+= Vízhiány a településeken
+? Milyen feszültségeket okoz a vízhiány egy városban?
+? Mit tesznek a vízmaffiák?
+- Vízhiány idején korlátozzák a szolgáltatást: csak bizonyos órákban vagy közkutakon van víz, és fejadagokat szabnak meg.
+- A víz megdrágul, romlik az életminőség, nő az elégedetlenség, és konfliktusok alakulnak ki a lakók között.
+- A vízmaffiák illegális kutakat nyitnak, és drágán árulják a vizet, tovább apasztva a felszín alatti készleteket.
+- Az ellenőrizetlen víz betegségeket, például kolerát terjeszthet, vagyis járvány forrása lehet.
+= Bolívia példája
+? Miért fogy a víz La Pazban?
+? Mi történt 2016-ban?
+- Bolívia tengerparttal nem rendelkező andoki ország. Alkotmányos fővárosa Sucre, kormányzati székhelye a kb. 3600 m magasan fekvő La Paz.
+- La Paz és a szomszédos El Alto gyorsan nő, vizének egy része az Andok gleccsereiből és a csapadékból származik.
+- A melegedés miatt a Chacaltaya-gleccser 2009-re eltűnt, a többi gleccser is gyorsan zsugorodik.
+- A sekély Poopó-tó 2015-re szinte teljesen kiszáradt, a Titicaca-tó vízszintje is csökkent az utóbbi években.
+- Emelt szint: az El Niño Bolívia magasföldjén aszályt okoz. Az ezzel is összefüggő 2016-os vízhiány miatt La Pazban korlátozták a vízellátást, és tüntetések törtek ki.
+= Elvándorlás és belső konfliktusok
+? Hogyan vezet az aszály menekülésre?
+? Milyen szerepe volt az aszálynak Szíriában?
+- Ha nincs öntözővíz, megszűnik a mezőgazdasági megélhetés, a családok városokba költöznek, és falvak néptelenednek el.
+- A vízforrások feletti ellenőrzés hatalmi eszköz: fegyveres csoportok is megszerezhetik, ami az ország biztonságát veszélyezteti.
+- Szíriában 2006 után többéves, súlyos aszály pusztított, emiatt sok százezer gazdálkodó költözött a városok szélére.
+- A belső vándorlás növelte a szegénységet és a feszültséget. Más, főként politikai okok mellett ez is hozzájárulhatott a 2011-ben kezdődő polgárháborúhoz.
+= Viták a folyók felső és alsó szakasza között
+? Miért kerülhet szembe egymással két ország egy folyó miatt?
+- A felső szakasz országa kedvező helyzetben van: gátakkal, víztározókkal, elterelő csatornákkal szabályozhatja a továbbfolyó víz mennyiségét. A nagy esés vízerőművek építésére is alkalmas.
+- Az alsó szakasz országának kevesebb víz és termékeny hordalék jut, ami veszélyezteti öntözését és ivóvízellátását.
+- A vita akkor a legélesebb, ha nincs nemzetközi egyezmény, vagy valamelyik fél megszegi azt.
+= Tigris és Eufrátesz
+? Mely országok osztoznak a két folyón?
+? Mi a Délkelet-Anatólia Projekt?
+- A Tigris és az Eufrátesz Törökországban ered, Szírián, illetve Szíria határvidékén át Irakba folyik, majd a Perzsa-öbölbe jut.
+- Alsó szakaszuk Mezopotámia, az ókori öntözéses civilizációk bölcsője. Vizük ma is a térség mezőgazdaságának alapja.
+- A 20. században a vízgyűjtő terület melegedett, gyakoribbá váltak a többéves aszályok, és csökkent a folyók vízhozama.
+- Törökország 1962-ben 7852, 2014-ben már csak 2928 m³ édesvízzel rendelkezett fejenként, főleg a népességnövekedés miatt. Szíriának és Iraknak ennél is kevesebb jut.
+- A Délkelet-Anatólia Projekt (GAP) török fejlesztési program: gátak, vízerőművek és öntözőrendszerek sora, legnagyobb eleme az Atatürk-gát.
+- A GAP áramot és termést adott Törökországnak, de vitát szült Szíriával és Irakkal. Dél-Irakban a kevesebb édesvíz és a benyomuló tengervíz miatt elsósodnak a vizek és a földek.
+= További vitatott folyók
+? Hol alakult ki még vízvita?
+- Mekong: Kína és Laosz gátjai érintik Kambodzsa és Vietnam rizstermelését és halászatát.
+- Indus: India és Pakisztán 1960-ban szerződést kötött a vízgyűjtő folyóinak megosztásáról, de a viták kiújulnak.
+- Jordán: vizén Izrael, Jordánia, a palesztin területek, Szíria és Libanon osztozik.
+- Amu-darja és Szir-darja: a túlzott öntözés miatt az Aral-tó nagy része kiszáradt.
+- Nílus: Etiópia nagy gátja miatt Egyiptom és Szudán a vízellátását félti.
+= Duna-védelmi együttműködés
+? Mikor és miért született a Duna-védelmi egyezmény?
+? Kik írták alá?
+- A Duna-védelmi egyezményt 1994. június 29-én, Szófiában írta alá 11 ország a folyó védelméért és fenntartható használatáért.
+- Aláírói: Németország, Ausztria, Csehország, Szlovákia, Magyarország, Szlovénia, Horvátország, Románia, Bulgária, Moldova és Ukrajna.
+- Csehországon és Szlovénián nem folyik át a Duna, de mellékfolyóik (Morva, illetve Dráva és Száva) a Duna vízgyűjtőjéhez tartoznak.
+- Szerbia duna menti ország, mégsem volt az 1994-es aláírók között; később csatlakozott. Az aláírók fővárosai közül Bécs, Pozsony és Budapest fekszik a Duna partján.
+= Az együttműködés haszna
+? Miért különösen fontos hazánknak az egyezmény?
+? Mi a teendő szennyezés esetén?
+- Magyarország medencefekvése miatt felszíni vizeinek kb. 95%-a külföldről érkezik, így a vizek minősége a szomszédoktól is függ.
+- Az egyezmény közös vízminőség-ellenőrzést, a szennyező források nyilvántartását, árvízvédelmi egyeztetést és takarékos vízhasználatot vár el.
+- Környezeti katasztrófa volt 2000-ben a romániai ciánszennyezés, amely a Szamoson át a Tiszába jutott, és tömeges halpusztulást okozott.
+- Teendők szennyezéskor: az alsóbb országok azonnali riasztása, mintavétel, a vízkivétel leállítása, a szennyeződés megfékezése, végül kárenyhítés és helyreállítás.
+S A vízhiány helyi feszültséget, elvándorlást és országok közötti vitát is okozhat, amint Bolívia és Szíria példája mutatja. A folyók felső szakaszán fekvő államok gátjaikkal befolyásolják az alsóbb országok vízellátását; ilyen vita zajlik a Tigris és az Eufrátesz mentén. A víz összeköthet is: a Duna-védelmi egyezmény 1994 óta szervezi a folyó menti országok közös munkáját. Magyarországnak ez különösen fontos, mert vizeinek zöme külföldről érkezik.

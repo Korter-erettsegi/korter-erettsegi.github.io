@@ -1,0 +1,48 @@
+@ID 0f592f47-8ce7-4b4c-8383-ba4c4d2246b7
+@TITLE A) Az Északi-középhegység · B) Az élelmezési válság
+#S Bevezetés | 1 | A | | termeszet | Északi-középhegység; vulkáni hegységek; karszt; élelmezésbiztonság
+Az A részben az Északi-középhegység természeti viszonyait, fő résztájait és kialakulásukat mutatom be, összekapcsolva a kőzetanyagot, a vízrajzot, az éghajlatot és a növényzetet. A B részben az élelmiszer-termelés és -fogyasztás területi ellentmondásait, az élelmezési bizonytalanság okait, egészségi következményeit és a megoldásokat ismertetem.
+? Milyen hegységekből áll az Északi-középhegység? || Mit jelent az élelmezésbiztonság?
+#S Elhelyezkedés és résztájak | 1.5 | A | 1 | termeszet | Börzsöny; Cserhát; Mátra; Bükk; Aggteleki-karszt; Zempléni-hegység; Dunától a Bodrogig
+Az Északi-középhegység a Dunától a Bodrogig húzódik az ország északi részén. Nyugatról keletre haladva résztájai: a Visegrádi-hegység és a Börzsöny, a Cserhát, a Mátra, a Bükk, az Aggteleki-karszt és a Cserehát, valamint a Zempléni-hegység, más néven Tokaji-hegység. Fontos, hogy a természeti nagytáj nem azonos az Észak-Magyarország statisztikai régióval, mert a Börzsöny például Pest vármegyéhez tartozik.
+? Melyek az Északi-középhegység résztájai nyugatról keletre? || Miért nem azonos a nagytáj a statisztikai régióval?
+#S Kialakulás és kőzetek | 2 | A | 2 | termeszet | miocén vulkanizmus; andezit; riolit; bazalt; mészkő; Bükk; Aggtelek; üledékes kőzet
+Az Északi-középhegység nagy része a harmadidőszaki, miocén vulkanizmus során keletkezett, amikor a Kárpátok ívének belső oldalán sorozatos kitörések voltak. A Börzsöny, a Visegrádi-hegység, a Mátra és a Zempléni-hegység fő kőzete az andezit, a Zempléni-hegységben riolit is található. A Nógrád megyei, Medves-vidéki kúpok bazaltból épülnek fel, a Cserhát változatos, vulkáni és üledékes kőzetekből áll. Ezzel szemben a Bükk és az Aggteleki-karszt nagy része üledékes kőzetekből, főként mészkőből épül fel, ezek tengeri üledékekből jöttek létre. A Bükk magasan fekvő, karsztos fennsíkja a Bükk-fennsík. A forrás szerint a vulkáni és a karsztos terület formakincse és vízrajza is eltér.
+? Milyen kőzet építi fel a vulkáni hegységeket? || Miben tér el a Bükk és az Aggteleki-karszt kőzete?
+#S Éghajlat és vízrajz | 1.5 | A | 3 | termeszet | hűvösebb; csapadékosabb; kitettség; felszíni vízfolyások; karsztvíz; víznyelő; karsztforrás
+A magassággal a hőmérséklet csökken, a csapadék nő, ezért a hegység hűvösebb és csapadékosabb, mint a környező alföldek; a legmagasabb pont, a Kékes 1014 méter. Az északi és a déli lejtők között is különbség van, a déli lejtők melegebbek, ezért ott szőlőt termesztenek. A vízrajz a kőzettől függ: a vulkáni kőzeteken a víz nehezen szivárog el, ezért sok a felszíni vízfolyás és a forrás. A mészkőhegységekben a víz a repedéseken át a mélybe szivárog, karsztvízként halad, ezért kevés a felszíni patak, viszont víznyelők, barlangok és bővizű karsztforrások alakultak ki, például Miskolctapolcán vagy a Szalajka-völgyben.
+? Miért kevés a felszíni víz a karsztos területeken? || Hogyan befolyásolja a kitettség a mezőgazdaságot?
+#S Növényzet, talaj, hasznosítás | 1.5 | A | 4,5 | termeszet | tölgyesek; bükkösök; barna erdőtalaj; rendzina; borvidékek; erdőgazdálkodás; nemzeti parkok; turizmus
+A természetes növényzet a lomberdő: alacsonyabban tölgyesek, a magasabb, hűvösebb részeken bükkösök. A lucfenyő nem általános természetes magassági öv a hegységben, inkább telepített. A talaj többnyire barna erdőtalaj, a mészkövön sekély, humuszos rendzina. A hasznosítás sokrétű: az erdőgazdálkodás, a vízkészletek, a déli lejtőkön a szőlőtermesztés, itt van a Mátrai, az Egri és a Tokaji borvidék, valamint a turizmus. A természet védelmét a Bükki és az Aggteleki Nemzeti Park szolgálja, az aggteleki barlangok a világörökség részei. A fenntartható használat azt jelenti, hogy a turizmus és a gazdaság nem veszélyeztetheti a természeti értékeket.
+? Mely borvidékek találhatók a hegység lejtőin? || Mit jelent a fenntartható használat?
+#S Az élelmezésbiztonság fogalma | 1.5 | B | 6 | tarsadalom | elegendő mennyiség; hozzáférés; hasznosulás; tartósság; mennyiségi éhezés; minőségi éhezés; 700 millió
+Az élelmezésbiztonság azt jelenti, hogy minden ember mindig hozzájut elegendő, biztonságos és tápláló élelmiszerhez. Négy feltétele van: elegendő mennyiség, a hozzáférés, vagyis hogy meg tudja vásárolni vagy megtermelni, a megfelelő hasznosulás, amihez tiszta víz és higiénia kell, és a tartósság, hogy ne csak időnként álljon rendelkezésre. A mennyiségi éhezés az energiahiány, az alultápláltság, a minőségi éhezés pedig a fehérje, a vitaminok és ásványi anyagok hiánya. A FAO adatai szerint ma is mintegy 700 millió ember éhezik, főleg Afrikában és Dél-Ázsiában, miközben a fejlett országokban az elhízás és az élelmiszer-pazarlás okoz gondot.
+? Milyen feltételei vannak az élelmezésbiztonságnak? || Mi a különbség a mennyiségi és a minőségi éhezés között?
+#S Az élelmezési bizonytalanság okai | 2 | B | 7,8 | tarsadalom | aszály; talajromlás; klímaváltozás; szegénység; háború; árnövekedés; tárolás; közlekedés
+Az élelmezési bizonytalanságnak természeti és társadalmi okai vannak. Természeti okok az aszály, az árvíz, a talajromlás, a kártevők és a vízhiány, amelyeket a klímaváltozás tovább súlyosbít. A forrás azonban rámutat, hogy a környezeti kockázatot a technika, a jövedelem és az intézmények módosítják: ugyanaz az aszály egy gazdag országban nem okoz éhínséget. A legfontosabb okok ezért társadalmiak: a szegénység, a háborúk és a politikai instabilitás, az élelmiszerárak emelkedése, a tárolási és szállítási hiányosságok, ezek miatt a termés jelentős része tönkremegy. Egy ország lehet országosan önellátó, mégis lehetnek benne éhező háztartások.
+? Miért nem a természeti tényezők a legfontosabb okok? || Hogyan lehet éhezés egy önellátó országban?
+#S Egészségi következmények és megoldások | 1.5 | B | 9,10 | tarsadalom | gyermekek fejlődése; tanulás; munkaképesség; tiszta víz; segély; helyi termelés; veszteségcsökkentés
+Az alultápláltság súlyos egészségi következményekkel jár: a gyermekek testi és szellemi fejlődése elmarad, csökken a tanulási képesség és később a munkaképesség, gyengül az immunrendszer, nő a fertőző betegségek és a gyermekhalandóság. A tiszta víz és a higiénia hiánya fokozza ezeket. A megoldás rövid távon az élelmiszersegély és a hozzáférés biztosítása, hosszú távon azonban a helyi termelés fejlesztése, a kisgazdálkodók támogatása, a talajvédelem, a víztakarékos öntözés, a tárolás és a szállítás javítása, a veszteségek és a pazarlás csökkentése, valamint a szegénység mérséklése és a béke megteremtése.
+? Milyen következményekkel jár az alultápláltság gyerekkorban? || Miért nem elég a rövid távú segély?
+#S Összegzés | 1 | B | 2,6 | tarsadalom | kőzet és táj kapcsolata; egyenlőtlen elosztás
+Összegezve: az Északi-középhegység vulkáni és mészkőhegységei eltérő kőzetük miatt eltérő vízrajzúak és formakincsűek, a táj az erdő, a víz, a szőlő és a turizmus révén értékes erőforrás. Az élelmezési válság oka ma nem elsősorban az élelmiszer hiánya, hanem egyenlőtlen elosztása és hozzáférhetősége, ezért a megoldás egyszerre gazdasági, társadalmi és környezeti feladat.
+? Hogyan határozza meg a kőzet a táj jellegét? || Mi az élelmezési válság fő oka?
+@CONCEPTS
+andezit | Vulkáni kőzet, a legtöbb északi hegységünk anyaga
+riolit | Savanyú vulkáni kőzet (Zempléni-hegység)
+karsztforrás | A karsztvíz felszínre lépési helye
+rendzina | Mészkövön kialakult sekély talaj
+élelmezésbiztonság | Mindenki mindig hozzájut elegendő, biztonságos, tápláló élelemhez
+mennyiségi éhezés | Energiahiány, alultápláltság
+minőségi éhezés | Fehérje-, vitamin-, ásványianyag-hiány
+FAO | Az ENSZ Élelmezési és Mezőgazdasági Szervezete
+@PLACES
+Kékes | 1014 m, a legmagasabb pont
+Bükk-fennsík | Karsztos fennsík
+Aggteleki-karszt | Cseppkőbarlangok, világörökség
+Miskolctapolca | Karsztforrás, barlangfürdő
+Tokaji borvidék | A Zempléni-hegység lejtőin
+@TIPS
+Vulkáni (andezit): Börzsöny, Mátra, Zemplén; mészkő: Bükk, Aggtelek.
+Vulkáni = sok patak; karszt = barlang, forrás.
+Éhezés oka: nem a hiány, hanem a hozzáférés.

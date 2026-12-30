@@ -1,0 +1,8 @@
+.gf-lap { position: fixed; inset: 0; z-index: 4600; display: flex; flex-direction: column; background: #030709; }
+.gf-sav { display: flex; align-items: center; gap: 16px; min-height: 40px; padding: 0 14px; padding-top: env(safe-area-inset-top); background: #0b1519; color: #eef4ef; }
+.gf-sav a { display: inline-flex; align-items: center; min-height: 40px; color: #f2dc9a; font-weight: 600; text-decoration: none; }
+.gf-sav a:hover { text-decoration: underline; }
+.gf-sav a:focus-visible { outline: 2px solid #f2dc9a; outline-offset: -4px; }
+/* a cím a térkép saját fejlécében látszik; ez a képernyőolvasónak és a tevékenységnaplónak szól */
+.gf-sav h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.gf-lap iframe { flex: 1; width: 100%; min-height: 0; border: 0; }

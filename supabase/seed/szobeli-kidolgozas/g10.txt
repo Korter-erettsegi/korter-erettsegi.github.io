@@ -1,0 +1,50 @@
+@ID 6580953b-adb0-4086-94c7-91feff78377a
+@TITLE A) A mediterrán éghajlat · B) Olaszország földrajza
+#S Bevezetés | 1 | A | | termeszet | mediterrán terület; szárazság; Olaszország; észak–dél különbség
+Az A részben a mediterrán éghajlatú területek elhelyezkedését, éghajlatát, vízrajzát, talaját és növényzetét, valamint a mezőgazdaság és a vízigény kapcsolatát mutatom be. A B részben Olaszország északi és déli része közötti természeti, társadalmi és gazdasági különbségeket, és a felzárkóztatás lehetőségeit ismertetem.
+? Hol található mediterrán éghajlat? || Mi az olasz észak–dél ellentét?
+#S Elhelyezkedés és kialakulás | 1.5 | A | 1,2 | termeszet | 30–45° szélesség; kontinensek nyugati oldala; Földközi-tenger; Kalifornia; Közép-Chile; Fokföld; Délnyugat-Ausztrália
+A mediterrán éghajlat a meleg mérsékelt övben, nagyjából a 30. és 45. szélességi fok között, a kontinensek nyugati oldalán alakul ki. Legnagyobb területe a Földközi-tenger vidéke, de előfordul Kaliforniában, Közép-Chilében, Dél-Afrikában a Fokföldön és Délnyugat-Ausztráliában is. Kialakulását a légnyomásövek évszakos vándorlása magyarázza: nyáron a térítői magasnyomású öv, például az Azori-maximum hatása érvényesül, száraz, felhőtlen idővel. Télen a magasnyomás dél felé húzódik, a nyugati szelek és a ciklonok csapadékot hoznak.
+? Hol fordul elő mediterrán éghajlat? || Miért száraz a nyár és csapadékos a tél?
+#S Éghajlati jellemzők | 1 | A | 2 | termeszet | forró száraz nyár; enyhe csapadékos tél; 20–25 °C; téli csapadékmaximum
+A forrásként szereplő modell szerint a nyár forró és száraz, a júliusi középhőmérséklet 22–28 °C körül van, a tél enyhe, a januári középhőmérséklet 5–12 °C, fagy ritkán fordul elő. Az évi csapadék 500–800 mm, nagy része télen hull, a nyár csapadékszegény.
+? Milyen a mediterrán éghajlat csapadékeloszlása? || Mekkora a téli középhőmérséklet?
+#S Növényzet, talaj, vízrajz | 1.5 | A | 3,4 | termeszet | keménylombú erdő; macchia; olajfa; terra rossa; erózió; időszakos vízfolyások
+A természetes növényzet a keménylombú, örökzöld erdő, például a magyaltölgy és a paratölgy. A növények alkalmazkodtak a nyári szárazsághoz: leveleik kicsik, bőrneműek, vastag viaszréteg, kutikula védi őket, gyökérzetük mélyre hatol. Az eredeti erdőket az ember évezredek óta irtja, helyükön cserjés növényzet, a macchia, illetve még szegényebb változatai alakultak ki. Jellegzetes talaja a mészkövön kialakult vöröses terra rossa. Az erdőirtás után a téli záporok erősen pusztítják a talajt, ez az erózió. A folyók vízjárása ingadozó: télen bővizűek, nyáron sokszor kiszáradnak, ezek az időszakos vízfolyások.
+? Hogyan alkalmazkodtak a növények a nyári szárazsághoz? || Mi a macchia?
+#S Termesztett növények és vízgazdálkodás | 1.5 | A | 5 | gazdasag | olajfa; szőlő; citrusfélék; zöldség; öntözés; turizmus vízigénye; víztakarékosság
+A mediterrán mezőgazdaság jellegzetes növényei a szárazságtűrő olajfa és szőlő, valamint a citrusfélék, a füge, a mandula. A zöldség- és a citrustermesztéshez nyáron öntözés kell. A forrás egy fontos konfliktusra hívja fel a figyelmet: éppen nyáron, amikor a legkevesebb a csapadék, a legnagyobb a vízigény, mert ekkor kell öntözni, és ekkor érkezik a legtöbb turista, a szállodák, uszodák, golfpályák is sok vizet fogyasztanak. A megoldás a víztakarékos csepegtető öntözés, a víztározók, a szennyvíz újrahasznosítása, a talajtakarás és szárazságtűrő fajták alkalmazása.
+? Mely növények jellemzők a mediterrán vidékre? || Miért keletkezik nyáron vízhiány?
+#S Olaszország nagytájai | 1 | B | 6 | termeszet | Alpok; Pó-síkság; Appennini-félsziget; Szicília; Szardínia; vulkánok
+Olaszország három nagy tájra tagolódik. Északon az Alpok, alatta a termékeny, öntözhető Pó-síkság, délre az Appennini-félsziget az Appennini-hegységgel, valamint a szigetek, Szicília és Szardínia. Az ország fiatal gyűrthegységek és lemezszegélyek területén fekszik, ezért gyakoriak a földrengések, és működő vulkánjai is vannak: a Vezúv, az Etna és a Stromboli.
+? Milyen nagytájakra tagolódik Olaszország? || Miért gyakoriak a földrengések?
+#S Az iparosodott Észak | 1.5 | B | 7 | gazdasag | Pó-síkság; Milánó–Torino–Genova; ipari háromszög; Fiat; divat; vízenergia
+Észak-Olaszország az ország gazdasági központja. A forrás szerint adottságai: közelebb van az európai magterülethez, sűrű városhálózata, jó közlekedése, felhalmozott tőkéje és ipari hagyományai vannak. A Milánó–Torino–Genova ipari háromszögben alakult ki a gépipar, az autógyártás, például Torinóban a Fiat, a vegyipar, a textil- és divatipar, Milánó pedig a pénzügyek és a divat központja. Fontos az alpesi vízenergia, és a Pó-síkságon fejlett, gépesített mezőgazdaság folyik, rizzsel, kukoricával, búzával és szarvasmarhatartással. Az észak-olasz régiók Európa leggazdagabbjai közé tartoznak.
+? Mi az ipari háromszög? || Milyen előnyei vannak Észak-Olaszországnak?
+#S A lemaradó Dél | 1.5 | B | 8,9 | tarsadalom | Mezzogiorno; nagybirtok; munkanélküliség; elvándorlás; maffia; GDP/fő
+A Dél, olaszul Mezzogiorno, sokkal elmaradottabb. Okai között szerepel a hegyes felszín és a szárazabb éghajlat, a történelmi örökség, a hosszú ideig fennmaradt nagybirtok-rendszer, a gyengébb elérhetőség és a tőkehiány, valamint a szervezett bűnözés. A forrásként szereplő összehasonlítás mutatja, hogy a déli régiókban az egy főre jutó GDP jelentősen, nagyjából egyharmaddal-felével elmarad az északitól, magasabb a munkanélküliség, különösen a fiataloké. Ezért sok fiatal az északi városokba vagy külföldre vándorol, ami tovább gyengíti a térséget. Ugyanakkor a Dél gazdag kulturális és természeti értékekben, ami a turizmus számára fontos erőforrás.
+? Mik a déli elmaradottság okai? || Milyen következményei vannak a fiatalok elvándorlásának?
+#S A felzárkóztatás lehetőségei | 1 | B | 10 | allam | állami támogatás; EU kohéziós politika; infrastruktúra; képzés; helyi vállalkozások; turizmus
+A Dél felzárkóztatására az olasz állam évtizedek óta próbálkozik, kezdetben nagy állami ipari beruházásokkal, például acélművekkel, amelyeket „katedrálisoknak a sivatagban” neveztek, mert nem húzták magukkal a helyi gazdaságot. A forrás szerint ma a hatékonyabb eszközök az EU kohéziós politikájának forrásai, az infrastruktúra, a közlekedés fejlesztése, a képzés, a helyi kis- és középvállalkozások, az innováció és a fenntartható turizmus támogatása.
+? Miért voltak sikertelenek a korábbi nagy állami beruházások? || Milyen eszközök segíthetik ma a Dél felzárkózását?
+#S Összegzés | 1 | B | 2,6 | gazdasag | évszakos csapadék; víz mint szűk erőforrás; regionális különbség
+Összegezve: a mediterrán éghajlatot a forró, száraz nyár és az enyhe, csapadékos tél jellemzi, a nyári vízhiány a mezőgazdaság és a turizmus legnagyobb gondja. Olaszország egyszerre része az európai magterületnek és a periféria közelében lévő területeknek: a fejlett Észak és a lemaradó Dél közötti különbség az ország legfontosabb regionális problémája.
+? Hogyan kapcsolódik a mediterrán éghajlat Olaszország déli problémáihoz? || Mi Olaszország legfőbb regionális gondja?
+@CONCEPTS
+mediterrán éghajlat | Forró, száraz nyár, enyhe, csapadékos tél
+keménylombú erdő | Szárazságtűrő, örökzöld erdő
+macchia | Az erdőirtás után kialakult örökzöld cserjés
+terra rossa | Mészkövön kialakult vöröses talaj
+időszakos vízfolyás | Nyáron kiszáradó folyó
+ipari háromszög | Milánó–Torino–Genova
+Mezzogiorno | Dél-Olaszország
+kohéziós politika | Az EU felzárkóztatási politikája
+@PLACES
+Pó-síkság | Olaszország legfontosabb mezőgazdasági és ipari területe
+Milánó, Torino, Genova | Ipari háromszög
+Vezúv, Etna | Működő vulkánok
+Kalifornia, Közép-Chile, Fokföld | Mediterrán éghajlatú területek a Földközi-tengeren kívül
+@TIPS
+Nyár: térítői magasnyomás (száraz); tél: nyugati szelek, ciklonok (csapadék).
+Mediterrán hármas: olaj – szőlő – citrus.
+Olaszország: gazdag Észak (ipari háromszög) ↔ szegény Dél (Mezzogiorno).

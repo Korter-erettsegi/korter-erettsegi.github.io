@@ -1,0 +1,52 @@
+@ID 01295b28-1f54-4e5c-9388-f1ddd150b911
+@TITLE A) Az Alföld természetföldrajza · B) A vízburkot érintő globális problémák
+#S Bevezetés | 1 | A | | termeszet | Alföld; feltöltött síkság; vízszennyezés; ivóvíz
+Az A részben az Alföld kialakulását, felszínét, éghajlatát, vízrajzát és talajait, valamint a természeti adottságok és a vízgazdálkodási problémák kapcsolatát mutatom be. A B részben egy vízgyűjtő modelljén a vízszennyezés forrásait, folyamatait, így az eutrofizációt, és az ivóvízkészletekre gyakorolt hatásait ismertetem.
+? Hogyan keletkezett az Alföld? || Miért globális probléma a vízszennyezés?
+#S Az Alföld kialakulása és felszíne | 2 | A | 1 | termeszet | süllyedő medence; Pannon-tenger; feltöltés; folyóvízi hordalék; hordalékkúp; lösz; homok
+Az Alföld hazánk legnagyobb nagytája, az ország területének mintegy felét foglalja el. A Kárpát-medence süllyedő részén alakult ki: a harmadidőszakban a Pannon-tenger, majd tó borította, amely feltöltődött. A negyedidőszakban a folyók, főleg a Duna és a Tisza, valamint mellékfolyóik hatalmas mennyiségű hordalékot hoztak a hegységekből, és a medencét feltöltötték. Ahol a hegységből kilépve lelassultak, hordalékkúpokat építettek, például a Nyírség és a Duna–Tisza köze homokos hordalékkúp. A szél is formálta a felszínt: a homokot buckákba hordta, a finom port pedig löszként rakta le. Az Alföld tehát feltöltött síkság, felszíne azonban nem teljesen sík: árterek, hordalékkúpok, löszhátak és homokbuckák váltakoznak.
+? Mi építette fel az Alföldet? || Milyen felszínformák váltakoznak rajta?
+#S Az Alföld kistájai | 1 | A | 2 | termeszet | Nyírség; Hajdúság; Hortobágy; Kiskunság; Bácskai-löszhát; Körös–Maros köze
+Az Alföld kistájai kialakulásuk és felszíni anyaguk szerint különböznek. Homokos hordalékkúp és homokbuckás terület a Nyírség és a Kiskunság a Duna–Tisza közén. Löszös, termékeny terület a Hajdúság és a Bácskai-löszhát. Az egykori ártéri, szikes puszta a Hortobágy, amely nemzeti park és a világörökség része. A Körös–Maros köze a folyók egykori árterülete.
+? Mely kistájak homokosak és melyek löszösek? || Mi jellemzi a Hortobágyot?
+#S Éghajlat és vízrajz | 1.5 | A | 3 | termeszet | kontinentális hatás; forró nyár; hideg tél; nyári vízhiány; napsütés; Tisza; Duna–Tisza-csatorna
+Az Alföld éghajlata a legkontinentálisabb az országban: nyara forró, tele hideg, az évi hőingás nagy, a csapadék kevesebb, az ország középső részén 500 mm körüli, ezért gyakori az aszály és a nyári vízhiány. Itt a legmagasabb a napfénytartam. A területi eltérések jelentősek, a Nyírség csapadékosabb, a Duna–Tisza köze és a Tiszántúl középső része szárazabb. Vízrajzát a Duna és a Tisza, valamint mellékfolyóik határozzák meg, a vízgazdálkodást csatornák, például a Keleti-főcsatorna és a Nagykunsági-főcsatorna, a Tisza vizét öntözésre szállítják.
+? Miért gyakori az aszály az Alföldön? || Mire szolgálnak a főcsatornák?
+#S Az Alföld talajai | 1.5 | A | 4 | termeszet | csernozjom; homoktalaj; öntéstalaj; réti talaj; szikes talaj; víztartó képesség
+A talaj a felszíni anyagtól és a víztől függ. A forrás szerint a löszön kialakult csernozjom, mezőségi talaj vastag humuszrétegű, jó víztartó képességű, a legtermékenyebb, a Hajdúságban és a Bácskában. A homokon gyenge, laza homoktalaj alakult ki, rossz víztartással, a homokhátságon ezért szőlő-, gyümölcs-, erdő- és fűszerpaprika-termesztés a jellemző. A folyók mentén öntéstalaj és réti talaj, ahol magas a talajvíz és sók halmozódnak fel, például a Tiszántúlon, szikes talaj alakult ki, amely legelőként hasznosítható.
+? Miért termékeny a csernozjom? || Miért gyenge a homoktalaj?
+#S Vízgazdálkodási problémák | 1 | A | 5 | gazdasag | árvíz; belvíz; aszály; homokhátsági vízhiány; vízvisszatartás; heves eső
+Az Alföldön a vízgazdálkodás három fő problémája együtt jelentkezik: az árvíz, a belvíz és az aszály. A forrás rámutat, hogy heves eső után a rosszul beszivárgó, tömörödött talajokon a víz elfolyik, vagy belvízként megáll, nem pótolja a talajvizet. A Duna–Tisza közi homokhátságon a talajvízszint évtizedek óta süllyed. A megoldás a víz tájban tartása, a vizes élőhelyek helyreállítása, a talajvédelem és a víztakarékos öntözés.
+? Miért jelentkezhet egy éven belül belvíz és aszály is? || Mi a homokhátság problémája?
+#S A vízszennyezés forrásai | 1.5 | B | 6 | gazdasag | települési szennyvíz; ipari szennyezés; bányászat; mezőgazdaság; pontszerű forrás; diffúz forrás
+A vízburok minőségét számos forrás veszélyezteti. A forrásként szereplő vízgyűjtő modell szerint a szennyezés útja a felszíni vizekben és a felszín alatt is terjed. A települési szennyvíz szerves anyagokat, kórokozókat, a mosószerekből foszfátot juttat a vizekbe. Az ipar nehézfémeket, vegyszereket, olajat, meleg hűtővizet bocsát ki. A bányászat, például a ciántartalmú zagy vagy a savas bányavíz, súlyos szennyezést okozhat. A mezőgazdaság műtrágyával, növényvédő szerekkel és állattartási trágyával terheli a vizeket. A szennyezés lehet pontszerű, ha egy jól azonosítható helyről, például szennyvízcsőből érkezik, és diffúz, ha nagy területről, például a szántóföldekről mosódik be; ez utóbbit sokkal nehezebb ellenőrizni.
+? Melyek a vízszennyezés fő forrásai? || Mi a különbség a pontszerű és a diffúz szennyezés között?
+#S Az eutrofizáció | 1.5 | B | 7 | termeszet | tápanyagfelesleg; nitrát; foszfát; algavirágzás; oxigénhiány; halpusztulás
+A forrás a tápanyagfelesleg következményeit mutatja be. Ha a vízbe sok nitrát és foszfát jut, az algák és a vízinövények elszaporodnak, ez az algavirágzás. Az algák elpusztulása után a lebontásukhoz a baktériumok elhasználják a víz oxigénjét, oxigénhiány alakul ki, a halak és más élőlények elpusztulnak, a víz büdös, zavaros lesz. Ezt a folyamatot nevezzük eutrofizációnak. Ez a Balatonnál is jelentős probléma volt az 1970–80-as években, a Kis-Balaton védőrendszer kiépítése segített rajta.
+? Hogyan zajlik az eutrofizáció? || Hogyan védekeztek ellene a Balatonnál?
+#S Hatás az ivóvízre és megoldások | 1.5 | B | 8 | gazdasag | ivóvízbázis; talajvíz szennyeződése; nitrát; csatornázás; mechanikai, biológiai, kémiai tisztítás; megelőzés
+A szennyezés az ivóvízkészleteket is veszélyezteti: a talajvíz és a parti szűrésű kutak könnyen szennyeződnek, a nitrát az ivóvízben a csecsemőkre különösen veszélyes. Világszerte több milliárd ember nem jut biztonságos ivóvízhez. A forrás szerint a megoldás elsősorban a megelőzés, a kibocsátás csökkentése, és a tisztítás. A csatornázás után a szennyvíztisztító telepen a mechanikai tisztítás eltávolítja a szilárd anyagokat, a biológiai tisztításban baktériumok bontják le a szerves anyagot, a harmadik, kémiai fokozat a foszfort és a nitrogént vonja ki. Fontos a vízbázisok védőterülete és a takarékos műtrágyázás.
+? Miért veszélyes a nitrát az ivóvízben? || Milyen fokozatai vannak a szennyvíztisztításnak?
+#S Összegzés | 1 | B | 1,7 | gazdasag | feltöltött síkság; víz mint kulcs; megelőzés
+Összegezve: az Alföld a folyók és a szél által feltöltött síkság, kistájait a homok, a lösz és az ártér határozza meg, és a kontinentális éghajlat miatt a víz a legfontosabb korlátozó tényező. A vízszennyezés, az eutrofizáció és az ivóvízkészletek veszélyeztetése globális probléma, amelynek kezelésében a megelőzés és a korszerű szennyvíztisztítás a legfontosabb.
+? Mi köti össze a két részt? || Mi a leghatékonyabb védekezés a vízszennyezés ellen?
+@CONCEPTS
+hordalékkúp | Hegységből kilépő folyó lerakott hordalékából álló forma
+lösz | Szél által lerakott finom por
+csernozjom | Mezőségi talaj, a legtermékenyebb
+szikes talaj | Sók felhalmozódásával kialakult talaj
+diffúz szennyezés | Nagy területről érkező, nehezen azonosítható szennyezés
+eutrofizáció | Tápanyagfelesleg miatti algaelszaporodás és oxigénhiány
+parti szűrésű kút | Folyó menti kavicsrétegen át szűrt vizet adó kút
+@DATES
+1970–80-as évek | A Balaton eutrofizációja, Kis-Balaton védőrendszer
+@PLACES
+Nyírség, Kiskunság | Homokos hordalékkúpok
+Hajdúság, Bácskai-löszhát | Löszös területek, csernozjom
+Hortobágy | Szikes puszta, nemzeti park
+Duna–Tisza közi homokhátság | Talajvízszint-süllyedés
+Kis-Balaton | A Balaton védőrendszere
+@TIPS
+Alföld = feltöltött síkság: folyó (hordalék) + szél (homok, lösz).
+Talaj: lösz → csernozjom; homok → homoktalaj; ártér → öntés, szik.
+Eutrofizáció: tápanyag → alga → bomlás → oxigénhiány.

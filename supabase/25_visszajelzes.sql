@@ -1,0 +1,4 @@
+-- Visszajelzés (értékelés 1–5 csillag és javaslat). A Supabase-en „visszajelzes” migrációként alkalmazva.
+-- Tábla: feedback (member_id, class_id, nickname, kind: ertekeles|otlet|hiba|egyeb, rating, about, body, status: uj|olvasott|kesz, reply).
+-- Diák (p_token): fb_send (óránként legfeljebb 10), fb_my (csak a saját visszajelzései a válaszokkal).
+-- Tanár (is_teacher()): fb_t_list (névvel, osztállyal), fb_t_update (állapot, válasz), fb_t_new_count.

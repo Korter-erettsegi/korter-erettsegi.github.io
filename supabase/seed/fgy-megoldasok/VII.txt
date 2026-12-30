@@ -1,0 +1,105 @@
+@VII-7.1-1
+set|a) Nyári munka engedély nélkül (sorszám)|6
+set|b) Online tanácsadás más tagállamban (sorszám)|4
+set|c) Termékek értékesítése más tagállamokban (sorszám)|10
+set|d) Befektetés külföldi bank részvényeibe (sorszám)|2
+@VII-7.1-2
+txt|a) Költségvetési javaslatot tesz|Európai Bizottság|Bizottság
+txt|b) Módosító javaslatait az uniós polgárok nevében teszi|Európai Parlament|Parlament
+txt|c) Döntéseit a kormányok képviselői hozzák|Európai Unió Tanácsa|Tanács;Miniszterek Tanácsa;az Európai Unió Tanácsa
+txt|d) Csak egyhangú döntéssel határozó intézmény|Európai Tanács|Európai Tanács (az állam- és kormányfők testülete)
+txt|e) A végrehajtásért felelős szerv|Európai Bizottság|Bizottság
+@VII-7.1-3
+txt|a) A legmagasabb gyermekhalálozás 1987-ben (a csökkenők közül)|India||185-ről 130-ra csökkent (Tunézia: 125, Nigériában nőtt).
+txt|b) Egyik ok|védőoltások|oltások;kötelező védőoltás;egészségügyi ellátás javulása;orvosi ellátás;higiénia;tiszta ivóvíz;csecsemőgondozás;jobb táplálkozás
+txt|c) Másik ok|javuló egészségügyi ellátás|egészségügyi ellátás;orvosi ellátás;higiénia;tiszta ivóvíz;védőoltások;oltások;jobb táplálkozás;csecsemőgondozás;védőnői hálózat
+set|d) A fogyó népesség korfája (sorszám)|2||A fordított (urna/hagyma alakú) korfa az elöregedő, fogyó népességet mutatja.
+@VII-7.1-4
+txt|a) Romániából bevándorlók lassították a csökkenést (sorszám)|5
+txt|b) Háború és kitelepítések (sorszám)|2
+txt|c) Abortusztilalom – Rákosi-korszak (sorszám)|4||„Ratkó-korszak” (1953–1956).
+txt|d) Csökkenő születésszám és kivándorlás (sorszám)|6
+txt|e) 200 ezer menekült a megtorlás elől (sorszám)|3||1956–57.
+@VII-7.1-5
+txt|A) forrás – fogalom sorszáma|3||A németek kitelepítése (deportálása) 1946–48.
+txt|B) forrás – fogalom sorszáma|4||A 2015-ös migrációs válság a déli határon.
+txt|C) forrás – fogalom sorszáma|2||Urbanizáció: belső migráció a falvakból a városokba.
+txt|D) forrás – fogalom sorszáma|5||Csehszlovák–magyar lakosságcsere (1946–48).
+txt|E) forrás – fogalom sorszáma|1||Az 1956-os emigráció.
+@VII-7.2-6
+txt|a)|a Szent Koronát|Szent Korona;Szent Koronát
+txt|b)|1949. évi|1949
+txt|c)|Szent István|
+txt|d)|1956-os|1956
+txt|e)|Magyarország|
+txt|f)|köztársaság|
+@VII-7.2-7
+txt|a) A párt, amelynek nevében Péter Gábor bűnöket követett el|Magyar Dolgozók Pártja|MDP;MKP;Magyar Kommunista Párt
+open|b) Miért nem indult ellene eljárás?|Mert a törvény csak 2011-ben született, Péter Gábor pedig 1993-ban meghalt; a rendszerváltoztatás éveiben még nem volt olyan jogszabály, amely a kommunista bűncselekmények elévülését kizárta volna.
+txt|c) Az U) cikk pontja Biszku Béla felelősségéhez|g)|g;g) pont
+set|d) A két tiltott jelkép (sorszám)|2, 5||Vörös csillag sarló-kalapáccsal, illetve a nyilaskereszt. (Az 1. képen nem náci horogkereszt, a 3. képen karácsonyfadísz csillag látható.)
+@VII-7.2-8
+set|Kormány (két sorszám)|4, 7
+set|Alkotmánybíróság (két sorszám)|2, 6
+set|Országgyűlés (két sorszám)|1, 3||Az Országgyűlést négyévente választják, ezért az 5. állítás kimarad.
+@VII-7.2-9
+txt|a) NATO-népszavazás az A) szabály szerint|érvényes és eredményes||Az „igen” szavazók (3,34 millió) az összes választópolgár több mint egynegyede.
+txt|b) Betelepítési népszavazás az A) szabály szerint|érvényes és eredményes||A „nem” szavazatok száma így is meghaladta a választópolgárok negyedét.
+txt|c) NATO-népszavazás a B) szabály szerint|érvénytelen és eredménytelen||A részvétel (49,24%) nem érte el az 50%-ot.
+txt|d) Betelepítési népszavazás a B) szabály szerint|érvénytelen és eredménytelen||A részvétel 41,32% volt.
+txt|e) Alacsonyabb részvétel mellett is eredményes lehetett|A
+@VII-7.2-10
+txt|a) I. körzet, D párt töredékszavazata|0
+txt|b) II. körzet győztes pártja|B
+txt|c) III. körzet, B párt töredékszavazata|1600
+txt|d) IV. körzet, A párt töredékszavazata|100|99||1800 − (1700 + 1) = 99 ≈ 100.
+set|e) A töredékszavazatok sorsa (sorszám)|4||A vesztes jelöltek szavazatai pártjuk listájára kerülnek, a győztes „többletszavazatai” pedig a győztes párt listájára (győzteskompenzáció).
+set|f) Nem közvetlen választás (két sorszám)|2, 4||A miniszterelnököt és a köztársasági elnököt az Országgyűlés választja.
+@VII-7.2-11
+set|a) A választási eljárás (sorszám)|1||10 000 fő alatti településen egyéni listás (kislistás) választás van.
+txt|b) Legfeljebb hány lakos?|5000|5000 fő;5000 lakos||6 képviselő az 1001–5000 lakosú településeken jár.
+@VII-7.3-12
+set|a) A két igaz állítás (sorszám)|3, 4
+txt|b) A legtöbb kérelem országa|Románia|
+txt|c) Csak a magyar állampolgársággal jutott szabad mozgáshoz az EU-ban|Szerbia|Ukrajna;Izrael
+txt|d) A jogi helyzet|kettős állampolgár|kettős állampolgárság
+@VII-7.3-13
+txt|a) Ország 1912–1918|Magyar Királyság|Magyarország;Osztrák–Magyar Monarchia
+txt|b) Ország 1938–1944|Magyarország|Magyar Királyság
+txt|c) Ország 1945–1948|Csehszlovákia|
+txt|d) Ország 1992–2011|Szlovákia|
+txt|e) Állampolgárság 2011–2016|magyar|magyar állampolgár
+open|f) Hogyan kaphattak újra állampolgárságot?|Reszlovakizálással: szlováknak kellett vallaniuk magukat.
+@VII-7.3-14
+txt|a) A magyar nyelv visszaszorul a magánéletbe|Ukrajna|
+txt|b) Regionális hivatalos nyelv|Szerbia|Vajdaság
+txt|c) 1. ország|Románia|Szlovákia
+txt|c) 2. ország|Szlovákia|Románia
+txt|d) Szlovéniához, Horvátországhoz hasonló státus, de kisebb közösség|Ausztria|
+@VII-7.3-15
+open|a) Az összlétszám és a nyelvhasználók száma közötti összefüggés|A nyelvet a közösségben ténylegesen használók száma minden nemzetiségnél jóval kisebb az összlétszámnál – ez a nyelvi asszimiláció előrehaladottságát mutatja.
+txt|b) Nőtt a létszám, és 2022-ben a legtöbb nyelvhasználó|német|németek;német nemzetiség
+txt|c) Legnagyobb létszám, viszonylag alacsony nyelvhasználati arány|cigány|roma;cigány (roma)
+txt|d) A legkisebb különbség 2022-ben|ukrán|ukránok
+set|e) Ki számít nemzetiségi állampolgárnak? (sorszám)|3
+@VII-7.3-16
+txt|a)|nemzetiségi|nemzetiségi listára
+txt|b)|kedvezményes mandátum|nemzetiségi képviselő;kedvezményes nemzetiségi mandátum;mandátumot szerez
+txt|c)|nemzetiségi szószóló|szószóló
+txt|d)|pártlistára|pártlista;párt listájára
+@VII-7.3-17
+txt|a) Alkalmi munkából él|G
+txt|b) Asszimiláció segítheti a beilleszkedést|E|D
+txt|c) Egészségügyi probléma|B
+txt|d) Analfabétizmus|C
+txt|e) Munkahelyi diszkrimináció|A
+txt|f) Sérül a kulturális autonómiához való jog|D||A cigány nyelvű oktatás és intézmények elutasítása.
+@VII-7.3-18
+txt|a) Az önazonosság megőrzése, átörökítése|D||A cigányzenei hagyomány ápolása.
+txt|b) A nemzetiségi nyelv a köznevelésben|A||Beás nyelvű érettségi feladatgyűjtemény.
+txt|c) Muzeális intézmények, épített és tárgyi örökség|E
+txt|d) Jelképek használata|C||Alsószentmárton címere a cigány zászló kerekével.
+@VII-E-19
+essay|Szempontok a rövid esszéhez|• A két legfontosabb jogalkotó intézmény: az Európai Parlament (EP) és az Európai Unió Tanácsa (Miniszterek Tanácsa) – együttdöntési (rendes jogalkotási) eljárás; a jogszabálytervezetet az Európai Bizottság terjeszti elő (kezdeményezési jog).\n• Az Európai Parlament: az uniós polgárok közvetlenül választják ötévente, a képviselők pártcsaládok (frakciók) szerint működnek; megvizsgálja, módosítja vagy elutasítja a tervezetet; költségvetési jogkör.\n• Az EU Tanácsa: a tagállamok szakminiszterei alkotják, a tagállami kormányok érdekeit képviseli; minősített többséggel (népességarányos súlyozás) vagy egyes kérdésekben egyhangúlag dönt; soros elnökség.\n• Együttműködés (az ábra alapján): a Bizottság javaslata → a Parlament és a Tanács egyaránt megvizsgálja, módosíthatja → ha nem értenek egyet, egyeztetés (egyeztető bizottság) → az elfogadott jogszabály kihirdetése.\n• A tagállami érdekek képviselete: a Tanácsban a nemzeti kormányok képviselői; az Európai Tanácsban (állam- és kormányfők) a stratégiai irányok egyhangú kijelölése; a Bizottságban tagállamonként egy biztos (de az uniós érdeket képviseli); vétójog egyhangúságot igénylő ügyekben; a nemzeti parlamentek szerepe (szubszidiaritás).\n• Fogalmak: Európai Bizottság, Európai Parlament, Európai Unió Tanácsa, együttdöntés, minősített többség, szubszidiaritás.
+@VII-E-20
+essay|Szempontok a hosszú esszéhez|• A tanácsrendszer (1950-től): a szovjet mintájú helyi tanácsok – a forrás szerint a „demokratikus centralizmus” elve: egymás alá-fölé rendelt szervek, a végrehajtó bizottságok a felsőbb szerveknek felelősek, a párt (MDP, majd MSZMP) vezetésével; a helyi önállóság hiánya, a pártállam akaratának végrehajtói; egyjelöltes, látszatválasztások (Hazafias Népfront).\n• A rendszerváltoztatás: az önkormányzati törvény (1990. évi LXV. tv.), az első szabad önkormányzati választások (1990 ősz); az önkormányzás mint a választópolgárok közösségének joga (forrás: 2011. évi CLXXXIX. tv.).\n• Választás: a polgármestert közvetlenül választják; a képviselő-testület tagjait 10 000 lakos alatt egyéni listán, felette egyéni választókerületben és kompenzációs listán; a megyei közgyűlést listán; nemzetiségi önkormányzati választás; 5 évente (2014-től), az EP-választással együtt (2024).\n• Működés (ábra): képviselő-testület (döntéshozó, rendeletalkotás, költségvetés), a polgármester és alpolgármester, a jegyző (szakmai vezető, a polgármesteri hivatal irányítója), szakosztályok (adó, építésügy, közlekedés, szociális ügyek); helyi népszavazás; állami törvényességi felügyelet (kormányhivatal).\n• Feladatok: településüzemeltetés, helyi közszolgáltatások (víz, utak, köztisztaság), szociális ellátás, kulturális és sport feladatok; 2013-tól az iskolák állami fenntartásba kerültek.\n• Fogalmak: tanácsrendszer, demokratikus centralizmus, önkormányzat, polgármester, képviselő-testület, jegyző, helyi népszavazás.

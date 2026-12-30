@@ -1,0 +1,2646 @@
+{
+ "schema": 1,
+ "built": "2026-12-29T12:29Z",
+ "datasets": {
+  "dem": {
+   "mode": "ARCHIVE",
+   "title": "ETOPO5 + ETOPO1 domborzat és tengerfenék",
+   "provider": "NOAA NGDC/NCEI",
+   "url": "https://www.ncei.noaa.gov/products/etopo-global-relief-model",
+   "unit": "m",
+   "license": "Közkincs (NOAA), az ETOPO1-kivonat CC BY 4.0 (Fatiando a Terra)",
+   "license_verified": true,
+   "attribution": "NOAA NGDC ETOPO5 (1988), NOAA NGDC ETOPO1 (2009), Fatiando a Terra / ICGEM",
+   "retrieved_from": "https://github.com/NCAR/GeoCAT-datafiles (ETOPO5.DAT); https://github.com/fatiando-data/earth-topography-10arcmin",
+   "resolution": "5 szögperc (kb. 9 km az Egyenlítőn), a mélytenger 10 szögperc",
+   "method": "Szárazföldön és selfen ETOPO5, 1000 m-nél mélyebb tengeren és a 60. déli szélességtől délre ETOPO1, köztük lineáris átmenet.",
+   "limits": "Csúcsok magassága a cellaátlag miatt kisebb a valósnál. Helyi felmérésre nem használható.",
+   "dataset_date": "1988 / 2009",
+   "sha256": {
+    "topo.nc": "e45628a3f559ec600a4003587a2b575402d22986651ee48806930aa909af4cf6",
+    "etopo5.dat": "471d3dd534144aa9a6551fe3e76320a06a45dade6fd8d45f7d6ad981d59f93c3"
+   },
+   "levels": [
+    {
+     "file": "fields/dem_10m.png",
+     "min": -11000,
+     "max": 54535,
+     "grid": {
+      "nx": 2160,
+      "ny": 1080,
+      "lon0": -180,
+      "lat0": 90,
+      "dlon": 0.16666666666666666,
+      "dlat": -0.16666666666666666
+     }
+    },
+    {
+     "file": "fields/dem_5m.png",
+     "min": -11000,
+     "max": 54535,
+     "grid": {
+      "nx": 4320,
+      "ny": 2160,
+      "lon0": -180,
+      "lat0": 90,
+      "dlon": 0.08333333333333333,
+      "dlat": -0.08333333333333333
+     }
+    }
+   ]
+  },
+  "gfs_wind_2016": {
+   "mode": "MODEL_ANALYSIS",
+   "archive": true,
+   "title": "GFS 10 m-es szél, analízis (f000)",
+   "provider": "NOAA NCEP",
+   "url": "https://registry.opendata.aws/noaa-gfs-bdp-pds/",
+   "retrieved_from": "https://github.com/mapbox/webgl-wind (demo/wind)",
+   "license": "Közkincs (NOAA)",
+   "license_verified": true,
+   "attribution": "NOAA/NCEP Global Forecast System, előkészítés: Mapbox webgl-wind (ISC)",
+   "unit": "m/s",
+   "vertical_reference": "10 m a felszín felett (AGL)",
+   "resolution": "1°",
+   "vector_reference": "U: keleti, V: északi összetevő",
+   "method": "Modellanalízis, 8 bitre kvantált komponensek (lépésköz kb. 0,2 m/s).",
+   "limits": "Archív adat, nem a mai időjárás. Modellmező, nem közvetlen mérés.",
+   "grid": {
+    "nx": 360,
+    "ny": 180,
+    "lon0": -180,
+    "lat0": 90,
+    "dlon": 1,
+    "dlat": -1
+   },
+   "steps": [
+    {
+     "valid_time": "2016-11-20T00:00Z",
+     "issue_time": "2016-11-20T00:00Z",
+     "lead_hours": 0,
+     "u": {
+      "file": "fields/gfs_2016112000_u10.png",
+      "min": -21.22564705882353,
+      "max": 26.705647058823537
+     },
+     "v": {
+      "file": "fields/gfs_2016112000_v10.png",
+      "min": -21.485705882352942,
+      "max": 21.504294117647063
+     }
+    },
+    {
+     "valid_time": "2016-11-20T06:00Z",
+     "issue_time": "2016-11-20T06:00Z",
+     "lead_hours": 0,
+     "u": {
+      "file": "fields/gfs_2016112006_u10.png",
+      "min": -19.291862745098037,
+      "max": 25.481862745098045
+     },
+     "v": {
+      "file": "fields/gfs_2016112006_v10.png",
+      "min": -21.10380392156863,
+      "max": 22.85619607843137
+     }
+    },
+    {
+     "valid_time": "2016-11-20T12:00Z",
+     "issue_time": "2016-11-20T12:00Z",
+     "lead_hours": 0,
+     "u": {
+      "file": "fields/gfs_2016112012_u10.png",
+      "min": -18.13733333333333,
+      "max": 24.022666666666666
+     },
+     "v": {
+      "file": "fields/gfs_2016112012_v10.png",
+      "min": -20.15913725490196,
+      "max": 21.080862745098035
+     }
+    },
+    {
+     "valid_time": "2016-11-20T18:00Z",
+     "issue_time": "2016-11-20T18:00Z",
+     "lead_hours": 0,
+     "u": {
+      "file": "fields/gfs_2016112018_u10.png",
+      "min": -20.174705882352942,
+      "max": 23.325294117647058
+     },
+     "v": {
+      "file": "fields/gfs_2016112018_v10.png",
+      "min": -20.33143137254902,
+      "max": 19.738568627450977
+     }
+    },
+    {
+     "valid_time": "2016-11-21T00:00Z",
+     "issue_time": "2016-11-21T00:00Z",
+     "lead_hours": 0,
+     "u": {
+      "file": "fields/gfs_2016112100_u10.png",
+      "min": -19.071372549019607,
+      "max": 25.951372549019613
+     },
+     "v": {
+      "file": "fields/gfs_2016112100_v10.png",
+      "min": -21.99911764705882,
+      "max": 19.250882352941176
+     }
+    },
+    {
+     "valid_time": "2016-11-21T06:00Z",
+     "issue_time": "2016-11-21T06:00Z",
+     "lead_hours": 0,
+     "u": {
+      "file": "fields/gfs_2016112106_u10.png",
+      "min": -19.643137254901962,
+      "max": 24.656862745098035
+     },
+     "v": {
+      "file": "fields/gfs_2016112106_v10.png",
+      "min": -21.708843137254902,
+      "max": 19.681156862745098
+     }
+    },
+    {
+     "valid_time": "2016-11-21T12:00Z",
+     "issue_time": "2016-11-21T12:00Z",
+     "lead_hours": 0,
+     "u": {
+      "file": "fields/gfs_2016112112_u10.png",
+      "min": -21.59827450980392,
+      "max": 25.181725490196076
+     },
+     "v": {
+      "file": "fields/gfs_2016112112_v10.png",
+      "min": -20.162725490196078,
+      "max": 19.24727450980392
+     }
+    },
+    {
+     "valid_time": "2016-11-21T18:00Z",
+     "issue_time": "2016-11-21T18:00Z",
+     "lead_hours": 0,
+     "u": {
+      "file": "fields/gfs_2016112118_u10.png",
+      "min": -23.921313725490197,
+      "max": 26.4086862745098
+     },
+     "v": {
+      "file": "fields/gfs_2016112118_v10.png",
+      "min": -20.827392156862746,
+      "max": 21.30260784313725
+     }
+    },
+    {
+     "valid_time": "2016-11-22T00:00Z",
+     "issue_time": "2016-11-22T00:00Z",
+     "lead_hours": 0,
+     "u": {
+      "file": "fields/gfs_2016112200_u10.png",
+      "min": -21.29,
+      "max": 24.609999999999996
+     },
+     "v": {
+      "file": "fields/gfs_2016112200_v10.png",
+      "min": -20.97062745098039,
+      "max": 19.509372549019613
+     }
+    }
+   ]
+  },
+  "gfs_300_2021": {
+   "mode": "FORECAST",
+   "archive": true,
+   "title": "GFS 300 hPa: geopotenciális magasság, hőmérséklet",
+   "provider": "NOAA NCEP",
+   "url": "https://registry.opendata.aws/noaa-gfs-bdp-pds/",
+   "retrieved_from": "https://github.com/Unidata/MetPy (staticdata/GFS_global.nc)",
+   "license": "Közkincs (NOAA)",
+   "license_verified": true,
+   "attribution": "NOAA/NCEP Global Forecast System, terjesztő: Unidata MetPy",
+   "unit": "m, °C",
+   "vertical_reference": "300 hPa nyomásszint (magassága helyenként kb. 8,2–9,7 km)",
+   "resolution": "1°",
+   "method": "A futóáramlás a geopotenciális magasság lejtéséből számított geosztrofikus szél, nem a modell saját szélmezője.",
+   "limits": "Az Egyenlítő 20 fokos környezetében és a sarkoknál nincs értelmezve, ott nincs adat. Archív adat.",
+   "grid": {
+    "nx": 360,
+    "ny": 181,
+    "lon0": -180,
+    "lat0": 90,
+    "dlon": 1,
+    "dlat": -1
+   },
+   "steps": [
+    {
+     "valid_time": "2021-01-30T12:00Z",
+     "issue_time": "2021-01-30T12:00Z",
+     "lead_hours": 0.0,
+     "u": {
+      "file": "fields/gfs300_2021013012_u.png",
+      "min": -44.93112564086914,
+      "max": 129.27194213867188
+     },
+     "v": {
+      "file": "fields/gfs300_2021013012_v.png",
+      "min": -73.28240966796875,
+      "max": 78.4916000366211
+     },
+     "z": {
+      "file": "fields/gfs300_2021013012_z.png",
+      "min": 8265.1630859375,
+      "max": 9744.4833984375
+     },
+     "t": {
+      "file": "fields/gfs300_2021013012_t.png",
+      "min": -66.44999694824219,
+      "max": -24.04998779296875
+     }
+    },
+    {
+     "valid_time": "2021-01-30T15:00Z",
+     "issue_time": "2021-01-30T12:00Z",
+     "lead_hours": 3.0,
+     "u": {
+      "file": "fields/gfs300_2021013015_u.png",
+      "min": -51.562049865722656,
+      "max": 131.1533203125
+     },
+     "v": {
+      "file": "fields/gfs300_2021013015_v.png",
+      "min": -77.27400970458984,
+      "max": 74.27928924560547
+     },
+     "z": {
+      "file": "fields/gfs300_2021013015_z.png",
+      "min": 8256.31640625,
+      "max": 9742.556640625
+     },
+     "t": {
+      "file": "fields/gfs300_2021013015_t.png",
+      "min": -66.25,
+      "max": -22.649993896484375
+     }
+    },
+    {
+     "valid_time": "2021-01-30T18:00Z",
+     "issue_time": "2021-01-30T12:00Z",
+     "lead_hours": 6.0,
+     "u": {
+      "file": "fields/gfs300_2021013018_u.png",
+      "min": -50.636287689208984,
+      "max": 126.63336944580078
+     },
+     "v": {
+      "file": "fields/gfs300_2021013018_v.png",
+      "min": -79.82476043701172,
+      "max": 73.37704467773438
+     },
+     "z": {
+      "file": "fields/gfs300_2021013018_z.png",
+      "min": 8249.84375,
+      "max": 9741.84375
+     },
+     "t": {
+      "file": "fields/gfs300_2021013018_t.png",
+      "min": -66.04998779296875,
+      "max": -21.849990844726562
+     }
+    }
+   ]
+  },
+  "bluemarble": {
+   "mode": "ARCHIVE",
+   "title": "Blue Marble műholdkép",
+   "provider": "NASA Earth Observatory",
+   "url": "https://visibleearth.nasa.gov/collection/1484/blue-marble",
+   "retrieved_from": "https://pypi.org/project/basemap-data/ (bmng.jpg)",
+   "license": "Szabadon használható (NASA)",
+   "license_verified": true,
+   "attribution": "NASA Earth Observatory, Blue Marble Next Generation",
+   "resolution": "kb. 10 km",
+   "dataset_date": "2004",
+   "file": "fields/bluemarble.jpg",
+   "sha256": {
+    "bmng.jpg": "10f5389b365d7ece89f68a73ce5653fb5692145fde181fc64596d0d87cb89bb8"
+   },
+   "method": "Felhőmentes, több felvételből összeállított MODIS-kép. A domborzat árnyékolása és színerősítése a GeoFlow-ban készül.",
+   "limits": "Nem mai és nem egyetlen pillanatot mutató felvétel."
+  },
+  "gpw_2015": {
+   "mode": "ARCHIVE",
+   "title": "GPWv4 népességrács, 2015",
+   "provider": "CIESIN, Columbia University (NASA SEDAC)",
+   "url": "https://doi.org/10.7927/H46M34XX",
+   "retrieved_from": "https://github.com/openaddresses/population (gpwv4-2015.csv.gz)",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "CIESIN, Gridded Population of the World v4 (GPWv4), ENSZ-összegekhez igazítva",
+   "resolution": "0,1° (kb. 11 km az Egyenlítőn)",
+   "dataset_date": "2015",
+   "sha256": {
+    "oa.csv.gz": "55888e6bece6bf164bd42ce9dfd670fb13b3243b16e58f50f099be18ca248e9d"
+   },
+   "method": "Cellánkénti népesség osztva a cella szárazföldi területével. A népszámlálási körzetek lakóit egyenletesen osztja el.",
+   "limits": "Becslés. Ahol nagyok a népszámlálási körzetek, a kép elmosódottabb a valóságnál.",
+   "grid": {
+    "nx": 3600,
+    "ny": 1800,
+    "lon0": -179.95,
+    "lat0": 89.95,
+    "dlon": 0.1,
+    "dlat": -0.1
+   },
+   "file": {
+    "file": "fields/popdens_2015.png",
+    "min": 0,
+    "max": 5
+   }
+  },
+  "countries": {
+   "mode": "ARCHIVE",
+   "provider": "Natural Earth",
+   "url": "https://www.naturalearthdata.com/",
+   "license": "Közkincs",
+   "license_verified": true,
+   "attribution": "Made with Natural Earth",
+   "sha256": {},
+   "resolution": "1:10 000 000 és 1:50 000 000, egyszerűsítve",
+   "dataset_date": "5.2.0-pre",
+   "title": "Országok, határok",
+   "method": "A Natural Earth német nézőpontú határváltozata (a Krím Ukrajna része, Koszovó önálló). A vitatott szakaszok szaggatottak.",
+   "limits": "A határábrázolás nem jogi állásfoglalás."
+  },
+  "rivers": {
+   "mode": "ARCHIVE",
+   "provider": "Natural Earth",
+   "url": "https://www.naturalearthdata.com/",
+   "license": "Közkincs",
+   "license_verified": true,
+   "attribution": "Made with Natural Earth",
+   "sha256": {},
+   "resolution": "1:10 000 000 és 1:50 000 000, egyszerűsítve",
+   "dataset_date": "5.2.0-pre",
+   "title": "Folyók és tavak",
+   "limits": "Főbb folyók, nem teljes vízhálózat."
+  },
+  "cities": {
+   "mode": "ARCHIVE",
+   "provider": "Natural Earth",
+   "url": "https://www.naturalearthdata.com/",
+   "license": "Közkincs",
+   "license_verified": true,
+   "attribution": "Made with Natural Earth",
+   "sha256": {},
+   "resolution": "1:10 000 000 és 1:50 000 000, egyszerűsítve",
+   "dataset_date": "5.2.0-pre",
+   "title": "Fővárosok és városok",
+   "limits": "A lélekszám a Natural Earth agglomerációs becslése, nem népszámlálási adat."
+  },
+  "plates": {
+   "mode": "ARCHIVE",
+   "title": "PB2002 lemezhatárok",
+   "provider": "Peter Bird (2003)",
+   "url": "https://doi.org/10.1029/2001GC000252",
+   "retrieved_from": "https://github.com/fraxen/tectonicplates",
+   "license": "ODC-By 1.0",
+   "license_verified": true,
+   "attribution": "Peter Bird (2003), Hugo Ahlenius, Nordpil",
+   "resolution": "5824 határszakasz",
+   "dataset_date": "2003",
+   "method": "Publikált lemeztektonikai modell határtípusokkal és relatív sebességekkel.",
+   "limits": "Modell, a kisebb lemezek határai bizonytalanok.",
+   "sha256": {
+    "plates_steps.json": "528fdeb1d57eb3d4c6e730951eabc6fd7da9dbc5fc7038b9f19100c52b986c9a"
+   }
+  },
+  "quakes_2018": {
+   "mode": "OBSERVATION",
+   "archive": true,
+   "title": "USGS földrengések, egy hét",
+   "provider": "USGS",
+   "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php",
+   "retrieved_from": "https://github.com/vega/vega-datasets (data/earthquakes.json)",
+   "license": "Közkincs (USGS)",
+   "license_verified": true,
+   "attribution": "USGS Earthquake Hazards Program",
+   "unit": "magnitúdó, km mélység",
+   "resolution": "297 esemény, M ≥ 2,5",
+   "start": "2018-01-31T02:00Z",
+   "end": "2018-02-07T00:56Z",
+   "fetched_time": "2018-02-07T01:49Z",
+   "file": "events/quakes_2018.json",
+   "method": "Az USGS „all_week” folyamának 2018. februári mentése, 2,5-es magnitúdótól szűrve.",
+   "limits": "A magnitúdó nem azonos a helyi intenzitással. A kisebb rengések észlelése területileg egyenetlen.",
+   "sha256": {
+    "quakes.json": "a42702a83ffbae679f95d1fa53e2cae0bae13b21e599a68cdd50a44fc52129f7"
+   }
+  },
+  "pop": {
+   "mode": "ARCHIVE",
+   "title": "Össznépesség",
+   "provider": "World Bank, World Development Indicators",
+   "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+   "retrieved_from": "https://github.com/datasets/population",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "World Bank, World Development Indicators, csomagolás: DataHub",
+   "file": "stats/pop.json",
+   "resolution": "216 ország és terület, 1960–2025",
+   "method": "Év közepi becslés.",
+   "limits": "A legutóbbi évek becslések, később módosulhatnak.",
+   "sha256": {
+    "pop.csv": "6d7c008acfdb28e920e268b10a15e64839d4308c3e24d767e84635e5a5e895f6"
+   }
+  },
+  "gdp": {
+   "mode": "ARCHIVE",
+   "title": "GDP, folyó USD",
+   "provider": "World Bank, World Development Indicators",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+   "retrieved_from": "https://github.com/datasets/gdp",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "World Bank, World Development Indicators, csomagolás: DataHub",
+   "file": "stats/gdp.json",
+   "resolution": "213 ország és terület, 1960–2025",
+   "method": "Folyó áras érték piaci árfolyamon, inflációval nem korrigált.",
+   "limits": "A legutóbbi évek becslések, később módosulhatnak.",
+   "sha256": {
+    "gdp.csv": "44a6bea0b15491552abbe08b502f007622e6be9e22fbb9122614cdee31a7074b"
+   }
+  },
+  "i_urban": {
+   "mode": "ARCHIVE",
+   "title": "urban_population_percent_of_total",
+   "provider": "Gapminder, Systema Globalis",
+   "url": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Gapminder, CC BY 4.0",
+   "resolution": "212 ország, a legutóbbi széles körű adatév: 2024",
+   "file": "stats/i/urban.json",
+   "dataset_date": "1990–2024",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_popgrowth": {
+   "mode": "ARCHIVE",
+   "title": "population_growth_annual_percent",
+   "provider": "Gapminder, Systema Globalis",
+   "url": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Gapminder, CC BY 4.0",
+   "resolution": "212 ország, a legutóbbi széles körű adatév: 2024",
+   "file": "stats/i/popgrowth.json",
+   "dataset_date": "1990–2024",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_medage": {
+   "mode": "ARCHIVE",
+   "title": "median_age_years",
+   "provider": "Gapminder, Systema Globalis",
+   "url": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Gapminder, CC BY 4.0",
+   "resolution": "225 ország, a legutóbbi széles körű adatév: 2025",
+   "file": "stats/i/medage.json",
+   "dataset_date": "1990–2025",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_deathrate": {
+   "mode": "ARCHIVE",
+   "title": "crude_death_rate_deaths_per_1000_population",
+   "provider": "Gapminder, Systema Globalis",
+   "url": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Gapminder, CC BY 4.0",
+   "resolution": "225 ország, a legutóbbi széles körű adatév: 2025",
+   "file": "stats/i/deathrate.json",
+   "dataset_date": "1990–2025",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_hdi": {
+   "mode": "ARCHIVE",
+   "title": "hdi_human_development_index",
+   "provider": "Gapminder, Systema Globalis",
+   "url": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Gapminder, CC BY 4.0",
+   "resolution": "193 ország, a legutóbbi széles körű adatév: 2023",
+   "file": "stats/i/hdi.json",
+   "dataset_date": "1990–2023",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_gini": {
+   "mode": "ARCHIVE",
+   "title": "inequality_index_gini",
+   "provider": "Gapminder, Systema Globalis",
+   "url": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Gapminder, CC BY 4.0",
+   "resolution": "171 ország, a legutóbbi széles körű adatév: 2021",
+   "file": "stats/i/gini.json",
+   "dataset_date": "1990–2025",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_poverty": {
+   "mode": "ARCHIVE",
+   "title": "extreme_poverty_percent_people_below_300_a_day",
+   "provider": "Gapminder, Systema Globalis",
+   "url": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Gapminder, CC BY 4.0",
+   "resolution": "171 ország, a legutóbbi széles körű adatév: 2021",
+   "file": "stats/i/poverty.json",
+   "dataset_date": "1990–2025",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_agrigdp": {
+   "mode": "ARCHIVE",
+   "title": "agriculture_percent_of_gdp",
+   "provider": "Gapminder, Systema Globalis",
+   "url": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Gapminder, CC BY 4.0",
+   "resolution": "202 ország, a legutóbbi széles körű adatév: 2024",
+   "file": "stats/i/agrigdp.json",
+   "dataset_date": "1990–2024",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_indgdp": {
+   "mode": "ARCHIVE",
+   "title": "industry_percent_of_gdp",
+   "provider": "Gapminder, Systema Globalis",
+   "url": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Gapminder, CC BY 4.0",
+   "resolution": "203 ország, a legutóbbi széles körű adatév: 2024",
+   "file": "stats/i/indgdp.json",
+   "dataset_date": "1990–2024",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_servgdp": {
+   "mode": "ARCHIVE",
+   "title": "services_percent_of_gdp",
+   "provider": "Gapminder, Systema Globalis",
+   "url": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Gapminder, CC BY 4.0",
+   "resolution": "201 ország, a legutóbbi széles körű adatév: 2024",
+   "file": "stats/i/servgdp.json",
+   "dataset_date": "1990–2024",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_agriwork": {
+   "mode": "ARCHIVE",
+   "title": "agriculture_workers_percent_of_employment",
+   "provider": "Gapminder, Systema Globalis",
+   "url": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Gapminder, CC BY 4.0",
+   "resolution": "188 ország, a legutóbbi széles körű adatév: 2023",
+   "file": "stats/i/agriwork.json",
+   "dataset_date": "1990–2023",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_internet": {
+   "mode": "ARCHIVE",
+   "title": "internet_users",
+   "provider": "Gapminder, Systema Globalis",
+   "url": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Gapminder, CC BY 4.0",
+   "resolution": "210 ország, a legutóbbi széles körű adatév: 2024",
+   "file": "stats/i/internet.json",
+   "dataset_date": "1990–2025",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_forest": {
+   "mode": "ARCHIVE",
+   "title": "forest_coverage_percent",
+   "provider": "Gapminder, Systema Globalis",
+   "url": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Gapminder, CC BY 4.0",
+   "resolution": "222 ország, a legutóbbi széles körű adatév: 2023",
+   "file": "stats/i/forest.json",
+   "dataset_date": "1990–2023",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_wateruse": {
+   "mode": "ARCHIVE",
+   "title": "water_withdrawal_cu_meters_per_person",
+   "provider": "Gapminder, Systema Globalis",
+   "url": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Gapminder, CC BY 4.0",
+   "resolution": "180 ország, a legutóbbi széles körű adatév: 2022",
+   "file": "stats/i/wateruse.json",
+   "dataset_date": "1990–2022",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_agriwater": {
+   "mode": "ARCHIVE",
+   "title": "agricultural_water_withdrawal_percent_of_total",
+   "provider": "Gapminder, Systema Globalis",
+   "url": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Gapminder, CC BY 4.0",
+   "resolution": "180 ország, a legutóbbi széles körű adatév: 2022",
+   "file": "stats/i/agriwater.json",
+   "dataset_date": "1990–2022",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_sanitation": {
+   "mode": "ARCHIVE",
+   "title": "at_least_basic_sanitation_overall_access_percent",
+   "provider": "Gapminder, Systema Globalis",
+   "url": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Gapminder, CC BY 4.0",
+   "resolution": "210 ország, a legutóbbi széles körű adatév: 2024",
+   "file": "stats/i/sanitation.json",
+   "dataset_date": "1990–2024",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_exports": {
+   "mode": "ARCHIVE",
+   "title": "exports_percent_of_gdp",
+   "provider": "Gapminder, Systema Globalis",
+   "url": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Gapminder, CC BY 4.0",
+   "resolution": "188 ország, a legutóbbi széles körű adatév: 2024",
+   "file": "stats/i/exports.json",
+   "dataset_date": "1990–2024",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_fdi": {
+   "mode": "ARCHIVE",
+   "title": "foreign_direct_investment_net_inflows_percent_of_gdp",
+   "provider": "Gapminder, Systema Globalis",
+   "url": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Gapminder, CC BY 4.0",
+   "resolution": "201 ország, a legutóbbi széles körű adatév: 2024",
+   "file": "stats/i/fdi.json",
+   "dataset_date": "1990–2024",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_co2pc": {
+   "mode": "ARCHIVE",
+   "title": "co2_per_capita",
+   "provider": "Our World in Data, Global Carbon Budget",
+   "url": "https://github.com/owid/co2-data",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Our World in Data, Global Carbon Project",
+   "resolution": "212 ország, a legutóbbi széles körű adatév: 2025",
+   "file": "stats/i/co2pc.json",
+   "dataset_date": "1990–2025",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_co2cum": {
+   "mode": "ARCHIVE",
+   "title": "share_global_cumulative_co2",
+   "provider": "Our World in Data, Global Carbon Budget",
+   "url": "https://github.com/owid/co2-data",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Our World in Data, Global Carbon Project",
+   "resolution": "213 ország, a legutóbbi széles körű adatév: 2025",
+   "file": "stats/i/co2cum.json",
+   "dataset_date": "1990–2025",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_energypc": {
+   "mode": "ARCHIVE",
+   "title": "energy_per_capita",
+   "provider": "Our World in Data, energia",
+   "url": "https://github.com/owid/energy-data",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Our World in Data, Energy Institute, Ember",
+   "resolution": "212 ország, a legutóbbi széles körű adatév: 2023",
+   "file": "stats/i/energypc.json",
+   "dataset_date": "1990–2024",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_renelec": {
+   "mode": "ARCHIVE",
+   "title": "renewables_share_elec",
+   "provider": "Our World in Data, energia",
+   "url": "https://github.com/owid/energy-data",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Our World in Data, Energy Institute, Ember",
+   "resolution": "209 ország, a legutóbbi széles körű adatév: 2024",
+   "file": "stats/i/renelec.json",
+   "dataset_date": "1990–2025",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_nucelec": {
+   "mode": "ARCHIVE",
+   "title": "nuclear_share_elec",
+   "provider": "Our World in Data, energia",
+   "url": "https://github.com/owid/energy-data",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Our World in Data, Energy Institute, Ember",
+   "resolution": "207 ország, a legutóbbi széles körű adatév: 2024",
+   "file": "stats/i/nucelec.json",
+   "dataset_date": "1990–2025",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "i_fossil": {
+   "mode": "ARCHIVE",
+   "title": "fossil_share_energy",
+   "provider": "Our World in Data, energia",
+   "url": "https://github.com/owid/energy-data",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "attribution": "Our World in Data, Energy Institute, Ember",
+   "resolution": "79 ország, a legutóbbi széles körű adatév: 2024",
+   "file": "stats/i/fossil.json",
+   "dataset_date": "1990–2024",
+   "limits": "Az utolsó évek egy része becslés. A hiányzó ország szürke."
+  },
+  "koppen": {
+   "mode": "ARCHIVE",
+   "title": "Köppen–Geiger éghajlati térkép",
+   "provider": "Rubel és munkatársai",
+   "url": "https://doi.org/10.1127/metz/2016/0816",
+   "retrieved_from": "https://pypi.org/project/kgcpy/",
+   "license": "BSD 3 (kgcpy csomag)",
+   "license_verified": true,
+   "attribution": "F. Rubel, K. Brugger, K. Haslinger, I. Auer (2016), kgcpy",
+   "resolution": "0,1°-ra ritkítva",
+   "dataset_date": "2016",
+   "method": "Hőmérséklet és csapadék alapján számolt osztályozás.",
+   "limits": "Nem azonos a tankönyvi övezetes felosztással, a határai eltérhetnek tőle.",
+   "file": "fields/koppen.png"
+  },
+  "timezones": {
+   "mode": "ARCHIVE",
+   "title": "Időzónák",
+   "provider": "Natural Earth",
+   "url": "https://www.naturalearthdata.com/",
+   "license": "Közkincs",
+   "license_verified": true,
+   "attribution": "Made with Natural Earth",
+   "resolution": "1:10 000 000, egyszerűsítve",
+   "dataset_date": "2012",
+   "limits": "Zónaidő, nyári időszámítás nélkül. Az adat óta néhány ország zónát váltott."
+  },
+  "gvp": {
+   "mode": "ARCHIVE",
+   "title": "Vulkánok",
+   "provider": "Smithsonian Global Volcanism Program",
+   "url": "https://volcano.si.edu/",
+   "retrieved_from": "https://github.com/rfordatascience/tidytuesday (2020-05-12)",
+   "license": "CC0 (Smithsonian GVP)",
+   "license_verified": true,
+   "attribution": "Global Volcanism Program, Smithsonian Institution",
+   "resolution": "958 vulkán",
+   "dataset_date": "2020",
+   "limits": "Archív jegyzék, nem jelez mostani kitörést."
+  },
+  "sky": {
+   "mode": "ARCHIVE",
+   "title": "Csillagkatalógus és csillagképek",
+   "provider": "d3-celestial (XHIP-katalógus)",
+   "url": "https://github.com/ofrohn/d3-celestial",
+   "license": "BSD 3",
+   "license_verified": true,
+   "attribution": "Olaf Frohn, d3-celestial, E. Anderson, C. Francis: XHIP",
+   "resolution": "3232 csillag, 5,6 magnitúdóig",
+   "dataset_date": "J2000"
+  },
+  "ephem": {
+   "mode": "EDUCATIONAL_SIM",
+   "title": "Égitestek helyzete",
+   "provider": "Astronomy Engine",
+   "url": "https://github.com/cosinekitty/astronomy",
+   "license": "MIT",
+   "license_verified": true,
+   "attribution": "Don Cross, Astronomy Engine",
+   "resolution": "kb. 1 ívperc",
+   "method": "Számított pályahelyzet a beállított időpontra. A méretek és távolságok a nézetekben nem arányosak, ezt mindenhol jelezzük.",
+   "dataset_date": "tetszőleges időpont"
+  },
+  "moontex": {
+   "mode": "ARCHIVE",
+   "title": "A Hold felszíne",
+   "provider": "NASA",
+   "url": "https://svs.gsfc.nasa.gov/",
+   "retrieved_from": "https://github.com/mrdoob/three.js (examples/textures/planets)",
+   "license": "Szabadon használható (NASA)",
+   "license_verified": true,
+   "attribution": "NASA, Three.js mintaanyag",
+   "resolution": "1024 × 512"
+  },
+  "atmo76": {
+   "mode": "EDUCATIONAL_SIM",
+   "title": "Szabványlégkör, 1976",
+   "provider": "NOAA, NASA, USAF",
+   "url": "https://ntrs.nasa.gov/citations/19770009539",
+   "license": "Közkincs (egyenletek)",
+   "license_verified": true,
+   "attribution": "U.S. Standard Atmosphere, 1976",
+   "resolution": "0–85 km",
+   "method": "A közepes szélességekre megállapított, rögzített hőmérsékleti gradiensekből számolt profil.",
+   "limits": "Átlagos szabvány, nem mai mérés.",
+   "dataset_date": "1976"
+  },
+  "interior": {
+   "mode": "EDUCATIONAL_SIM",
+   "title": "A Föld belső szerkezete",
+   "provider": "GeoFlow oktatási ábra",
+   "url": "https://doi.org/10.1016/0031-9201(81)90046-7",
+   "license": "Saját ábra",
+   "license_verified": true,
+   "attribution": "Határmélységek: Dziewonski és Anderson (1981), PREM",
+   "resolution": "gömbszimmetrikus modell",
+   "limits": "A kéreg vastagsága a rajzon túlzott.",
+   "dataset_date": "1981"
+  },
+  "fires_2018": {
+   "mode": "OBSERVATION",
+   "archive": true,
+   "title": "Aktív tűzforrópontok, MODIS",
+   "provider": "NASA FIRMS",
+   "url": "https://firms.modaps.eosdis.nasa.gov/",
+   "retrieved_from": "https://github.com/ehmatthes/pcc_2e (world_fires_1_day.csv)",
+   "license": "Szabadon használható (NASA)",
+   "license_verified": true,
+   "attribution": "NASA FIRMS, Land Atmosphere Near real-time Capability for EOS (LANCE)",
+   "resolution": "22509 észlelés, legalább 50%-os megbízhatósággal, 1 km-es képpont",
+   "start": "2018-09-22T01:00Z",
+   "end": "2018-09-23T20:00Z",
+   "file": "events/fires_2018.json",
+   "method": "Műholdas hőanomália.",
+   "limits": "Nem a tűz kiterjedését mutatja. Ipari hőforrás és vulkán is megjelenhet, a felhő eltakarhat tüzeket."
+  },
+  "gfs2006": {
+   "mode": "MODEL_ANALYSIS",
+   "archive": true,
+   "license": "Közkincs (NOAA)",
+   "license_verified": true,
+   "title": "A földfelszín és az időjárás egy időpontban (GFS)",
+   "provider": "NOAA NCEP",
+   "url": "https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast",
+   "retrieved_from": "https://github.com/NCAR/GeoCAT-datafiles (flxf2006040100.grb)",
+   "attribution": "NOAA/NCEP Global Forecast System",
+   "resolution": "T62 Gauss-rács, kb. 1,9 fok",
+   "method": "A relatív páratartalom a hőmérsékletből, a fajlagos nedvességből és a légnyomásból számolt.",
+   "limits": "Egyetlen időpont, nem éghajlati átlag és nem mai állapot.",
+   "dataset_date": "2006. április 1., 00 UTC",
+   "grid": {
+    "nx": 360,
+    "ny": 180,
+    "lon0": -179.5,
+    "lat0": 89.5,
+    "dlon": 1,
+    "dlat": -1
+   },
+   "fields": {
+    "t2m": {
+     "file": "fields/p/gfs_t2m.png",
+     "min": -70.07526486879917,
+     "max": 28.728106626877985
+    },
+    "rh": {
+     "file": "fields/p/gfs_rh.png",
+     "min": 0.0,
+     "max": 100.0
+    },
+    "tpw": {
+     "file": "fields/p/gfs_tpw.png",
+     "min": -0.18749452629970723,
+     "max": 71.24124007507002
+    },
+    "cloud": {
+     "file": "fields/p/gfs_cloud.png",
+     "min": 1.200409978997371,
+     "max": 100.0
+    },
+    "u": {
+     "file": "fields/p/gfs_u.png",
+     "min": -17.202653056655386,
+     "max": 21.88264104450953
+    },
+    "v": {
+     "file": "fields/p/gfs_v.png",
+     "min": -19.38192183230137,
+     "max": 20.674106371646722
+    },
+    "soilm": {
+     "file": "fields/p/gfs_soilm.png",
+     "min": 3.06504657980917,
+     "max": 100.00000000000003
+    },
+    "tskin": {
+     "file": "fields/p/gfs_tskin.png",
+     "min": -79.48330662816609,
+     "max": 31.041174833562977
+    },
+    "ice": {
+     "file": "fields/p/gfs_ice.png",
+     "min": 0.0,
+     "max": 100.00000000000001
+    },
+    "veg": {
+     "file": "fields/p/gfs_veg.png",
+     "min": 0.0,
+     "max": 0.9053547561722506
+    },
+    "dens": {
+     "file": "fields/p/gfs_dens.png",
+     "min": 0.6790046600462757,
+     "max": 1.5078106659925923
+    }
+   }
+  },
+  "wavemodel": {
+   "mode": "EDUCATIONAL_SIM",
+   "archive": true,
+   "license": "Saját számítás, közkincs szélből",
+   "license_verified": true,
+   "title": "Hullámok a szél alapján",
+   "provider": "GeoFlow számítás NOAA-szélből",
+   "url": "https://doi.org/10.1029/JZ069i024p05181",
+   "attribution": "Pierson–Moskowitz-összefüggés, NOAA/NCEP szél",
+   "resolution": "kb. 1,9 fok",
+   "method": "Teljesen kifejlett tenger: Hs = 0,0246·U², Tp = 0,729·U.",
+   "limits": "Nem számol a messziről érkező hullámzással, a partokkal és a szél időtartamával. A valós hullámzástól jelentősen eltérhet.",
+   "dataset_date": "2006. április 1. szélmezeje",
+   "grid": {
+    "nx": 360,
+    "ny": 180,
+    "lon0": -179.5,
+    "lat0": 89.5,
+    "dlon": 1,
+    "dlat": -1
+   },
+   "fields": {
+    "hs": {
+     "file": "fields/p/wave_hs.png",
+     "min": 0.0013825199999999997,
+     "max": 12.174107839976223
+    },
+    "tp": {
+     "file": "fields/p/wave_tp.png",
+     "min": 0.17282067063867096,
+     "max": 16.216148233605278
+    }
+   }
+  },
+  "soiltype": {
+   "mode": "MODEL_ANALYSIS",
+   "archive": true,
+   "license": "Közkincs (NOAA)",
+   "license_verified": true,
+   "title": "Talaj fizikai félesége",
+   "provider": "NOAA NCEP",
+   "url": "https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast",
+   "retrieved_from": "https://github.com/NCAR/GeoCAT-datafiles (flxf2006040100.grb)",
+   "attribution": "NOAA/NCEP GFS felszíni paraméterei",
+   "resolution": "kb. 1,9 fok",
+   "limits": "Durva felbontású modellbemenet: cellánként egyetlen, uralkodó osztály.",
+   "dataset_date": "2006",
+   "file": "fields/p/soiltype.png",
+   "grid": {
+    "nx": 360,
+    "ny": 180,
+    "lon0": -179.5,
+    "lat0": 89.5,
+    "dlon": 1,
+    "dlat": -1
+   }
+  },
+  "landcover": {
+   "mode": "MODEL_ANALYSIS",
+   "archive": true,
+   "license": "Közkincs (NOAA)",
+   "license_verified": true,
+   "title": "Növényzet és felszínborítás",
+   "provider": "NOAA NCEP",
+   "url": "https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast",
+   "retrieved_from": "https://github.com/NCAR/GeoCAT-datafiles (flxf2006040100.grb)",
+   "attribution": "NOAA/NCEP GFS felszíni paraméterei",
+   "resolution": "kb. 1,9 fok",
+   "limits": "Durva felbontású modellbemenet: cellánként egyetlen, uralkodó osztály.",
+   "dataset_date": "2006",
+   "file": "fields/p/landcover.png",
+   "grid": {
+    "nx": 360,
+    "ny": 180,
+    "lon0": -179.5,
+    "lat0": 89.5,
+    "dlon": 1,
+    "dlat": -1
+   }
+  },
+  "gpcp": {
+   "mode": "OBSERVATION",
+   "archive": true,
+   "license": "Szabadon használható (NASA, NOAA)",
+   "license_verified": true,
+   "title": "Havi csapadék sokévi átlaga",
+   "provider": "GPCP, NASA és NOAA",
+   "url": "https://psl.noaa.gov/data/gridded/data.gpcp.html",
+   "retrieved_from": "https://github.com/NCAR/GeoCAT-datafiles (V22_GPCP.1979-2010.nc)",
+   "attribution": "Global Precipitation Climatology Project v2.2",
+   "resolution": "2,5 fok",
+   "method": "Műholdas és felszíni mérések összevonása, 1981–2010-es havi átlag.",
+   "limits": "A hegyvidéki csapadékot elsimítja.",
+   "dataset_date": "1981–2010",
+   "grid": {
+    "nx": 360,
+    "ny": 180,
+    "lon0": -179.5,
+    "lat0": 89.5,
+    "dlon": 1,
+    "dlat": -1
+   },
+   "labels": [
+    "január",
+    "február",
+    "március",
+    "április",
+    "május",
+    "június",
+    "július",
+    "augusztus",
+    "szeptember",
+    "október",
+    "november",
+    "december"
+   ],
+   "frames": {
+    "mm": [
+     {
+      "file": "fields/p/rain_00.png",
+      "min": 0,
+      "max": 900
+     },
+     {
+      "file": "fields/p/rain_01.png",
+      "min": 0,
+      "max": 900
+     },
+     {
+      "file": "fields/p/rain_02.png",
+      "min": 0,
+      "max": 900
+     },
+     {
+      "file": "fields/p/rain_03.png",
+      "min": 0,
+      "max": 900
+     },
+     {
+      "file": "fields/p/rain_04.png",
+      "min": 0,
+      "max": 900
+     },
+     {
+      "file": "fields/p/rain_05.png",
+      "min": 0,
+      "max": 900
+     },
+     {
+      "file": "fields/p/rain_06.png",
+      "min": 0,
+      "max": 900
+     },
+     {
+      "file": "fields/p/rain_07.png",
+      "min": 0,
+      "max": 900
+     },
+     {
+      "file": "fields/p/rain_08.png",
+      "min": 0,
+      "max": 900
+     },
+     {
+      "file": "fields/p/rain_09.png",
+      "min": 0,
+      "max": 900
+     },
+     {
+      "file": "fields/p/rain_10.png",
+      "min": 0,
+      "max": 900
+     },
+     {
+      "file": "fields/p/rain_11.png",
+      "min": 0,
+      "max": 900
+     }
+    ]
+   },
+   "year": {
+    "file": "fields/p/rain_year.png",
+    "min": 4.211898894306289,
+    "max": 4748.831768107553
+   }
+  },
+  "slp": {
+   "mode": "MODEL_ANALYSIS",
+   "archive": true,
+   "license": "Közkincs (NOAA)",
+   "license_verified": true,
+   "title": "Tengerszinti légnyomás havi átlaga",
+   "provider": "NOAA NCEP/NCAR reanalízis",
+   "url": "https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html",
+   "retrieved_from": "https://github.com/NCAR/GeoCAT-datafiles (slp.mon.mean.nc)",
+   "attribution": "NCEP/NCAR Reanalysis 1",
+   "resolution": "2,5 fok",
+   "method": "1981–2010-es havi átlag.",
+   "limits": "Magas hegységek fölött a tengerszintre számított érték bizonytalan.",
+   "dataset_date": "1981–2010",
+   "grid": {
+    "nx": 360,
+    "ny": 180,
+    "lon0": -179.5,
+    "lat0": 89.5,
+    "dlon": 1,
+    "dlat": -1
+   },
+   "labels": [
+    "január",
+    "február",
+    "március",
+    "április",
+    "május",
+    "június",
+    "július",
+    "augusztus",
+    "szeptember",
+    "október",
+    "november",
+    "december"
+   ],
+   "frames": {
+    "hpa": [
+     {
+      "file": "fields/p/slp_00.png",
+      "min": 950,
+      "max": 1060
+     },
+     {
+      "file": "fields/p/slp_01.png",
+      "min": 950,
+      "max": 1060
+     },
+     {
+      "file": "fields/p/slp_02.png",
+      "min": 950,
+      "max": 1060
+     },
+     {
+      "file": "fields/p/slp_03.png",
+      "min": 950,
+      "max": 1060
+     },
+     {
+      "file": "fields/p/slp_04.png",
+      "min": 950,
+      "max": 1060
+     },
+     {
+      "file": "fields/p/slp_05.png",
+      "min": 950,
+      "max": 1060
+     },
+     {
+      "file": "fields/p/slp_06.png",
+      "min": 950,
+      "max": 1060
+     },
+     {
+      "file": "fields/p/slp_07.png",
+      "min": 950,
+      "max": 1060
+     },
+     {
+      "file": "fields/p/slp_08.png",
+      "min": 950,
+      "max": 1060
+     },
+     {
+      "file": "fields/p/slp_09.png",
+      "min": 950,
+      "max": 1060
+     },
+     {
+      "file": "fields/p/slp_10.png",
+      "min": 950,
+      "max": 1060
+     },
+     {
+      "file": "fields/p/slp_11.png",
+      "min": 950,
+      "max": 1060
+     }
+    ]
+   }
+  },
+  "era40": {
+   "mode": "MODEL_ANALYSIS",
+   "archive": true,
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "title": "A légkör szintenként",
+   "labels": [
+    "1000 hPa (felszínközel)",
+    "850 hPa (kb. 1,5 km)",
+    "700 hPa (kb. 3 km)",
+    "500 hPa (kb. 5,5 km)",
+    "300 hPa (kb. 9 km)",
+    "200 hPa (kb. 12 km)",
+    "100 hPa (kb. 16 km)",
+    "50 hPa (kb. 21 km)",
+    "20 hPa (kb. 26 km)",
+    "10 hPa (kb. 31 km)"
+   ],
+   "levels_hpa": [
+    1000,
+    850,
+    700,
+    500,
+    300,
+    200,
+    100,
+    50,
+    20,
+    10
+   ],
+   "grid": {
+    "nx": 240,
+    "ny": 120,
+    "lon0": -179.25,
+    "lat0": 89.25,
+    "dlon": 1.5,
+    "dlat": -1.5
+   },
+   "limits": "Az 1000 hPa-os szint a magas hegységek alatt van, ott számított érték.",
+   "frames": {
+    "t": [
+     {
+      "file": "fields/p/era_t_00.png",
+      "min": -34.05305210620594,
+      "max": 34.871705816744395
+     },
+     {
+      "file": "fields/p/era_t_01.png",
+      "min": -29.099348493492585,
+      "max": 24.524505323174765
+     },
+     {
+      "file": "fields/p/era_t_02.png",
+      "min": -31.74678043557455,
+      "max": 12.10316035669041
+     },
+     {
+      "file": "fields/p/era_t_03.png",
+      "min": -44.262747042215466,
+      "max": -3.786943986736844
+     },
+     {
+      "file": "fields/p/era_t_04.png",
+      "min": -62.26045048416955,
+      "max": -29.572624244368313
+     },
+     {
+      "file": "fields/p/era_t_05.png",
+      "min": -69.11127217870026,
+      "max": -47.03828024022138
+     },
+     {
+      "file": "fields/p/era_t_06.png",
+      "min": -84.16594402976466,
+      "max": -39.18918484580496
+     },
+     {
+      "file": "fields/p/era_t_07.png",
+      "min": -85.59238281249998,
+      "max": -35.47128906249995
+     },
+     {
+      "file": "fields/p/era_t_08.png",
+      "min": -76.66121434997419,
+      "max": -28.553056843850953
+     },
+     {
+      "file": "fields/p/era_t_09.png",
+      "min": -82.79200204706353,
+      "max": -22.256938608160084
+     }
+    ],
+    "u": [
+     {
+      "file": "fields/p/era_u_00.png",
+      "min": -10.583652716621831,
+      "max": 10.787046089238586
+     },
+     {
+      "file": "fields/p/era_u_01.png",
+      "min": -15.310913995044983,
+      "max": 18.44116653319917
+     },
+     {
+      "file": "fields/p/era_u_02.png",
+      "min": -10.580554866060549,
+      "max": 21.730401538738164
+     },
+     {
+      "file": "fields/p/era_u_03.png",
+      "min": -10.91002154782405,
+      "max": 31.76773701176844
+     },
+     {
+      "file": "fields/p/era_u_04.png",
+      "min": -12.355377166689644,
+      "max": 60.234686309983424
+     },
+     {
+      "file": "fields/p/era_u_05.png",
+      "min": -14.335885025041375,
+      "max": 71.80892542076832
+     },
+     {
+      "file": "fields/p/era_u_06.png",
+      "min": -19.61684052396227,
+      "max": 41.42687816576535
+     },
+     {
+      "file": "fields/p/era_u_07.png",
+      "min": -13.76907715586648,
+      "max": 44.24350073327216
+     },
+     {
+      "file": "fields/p/era_u_08.png",
+      "min": -21.391800709610667,
+      "max": 68.92587823366975
+     },
+     {
+      "file": "fields/p/era_u_09.png",
+      "min": -35.83995399441129,
+      "max": 85.56369376690091
+     }
+    ],
+    "v": [
+     {
+      "file": "fields/p/era_v_00.png",
+      "min": -8.996597570407676,
+      "max": 11.388160231727262
+     },
+     {
+      "file": "fields/p/era_v_01.png",
+      "min": -10.95168606383578,
+      "max": 11.241930044506535
+     },
+     {
+      "file": "fields/p/era_v_02.png",
+      "min": -9.89795719230826,
+      "max": 12.901005117168973
+     },
+     {
+      "file": "fields/p/era_v_03.png",
+      "min": -14.989738207459366,
+      "max": 17.14156594707799
+     },
+     {
+      "file": "fields/p/era_v_04.png",
+      "min": -22.16918632356343,
+      "max": 23.57242332531654
+     },
+     {
+      "file": "fields/p/era_v_05.png",
+      "min": -20.11186848519854,
+      "max": 21.166698232221734
+     },
+     {
+      "file": "fields/p/era_v_06.png",
+      "min": -14.650020905064796,
+      "max": 15.989474634538666
+     },
+     {
+      "file": "fields/p/era_v_07.png",
+      "min": -20.850222202972745,
+      "max": 15.902270741180697
+     },
+     {
+      "file": "fields/p/era_v_08.png",
+      "min": -29.62956539694781,
+      "max": 23.565435499377152
+     },
+     {
+      "file": "fields/p/era_v_09.png",
+      "min": -39.28409987472134,
+      "max": 34.77628873515513
+     }
+    ]
+   },
+   "provider": "ECMWF ERA-40",
+   "url": "https://www.ecmwf.int/en/forecasts/dataset/ecmwf-reanalysis-40-years",
+   "retrieved_from": "https://github.com/NCAR/GeoCAT-datafiles (era40.pl.t85.tuvo.200001.nc)",
+   "attribution": "ECMWF ERA-40 reanalízis",
+   "dataset_date": "2000. január, havi átlag",
+   "resolution": "T85, kb. 1,4 fok"
+  },
+  "tropopause": {
+   "mode": "MODEL_ANALYSIS",
+   "archive": true,
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "title": "A tropopauza magassága",
+   "grid": {
+    "nx": 240,
+    "ny": 120,
+    "lon0": -179.25,
+    "lat0": 89.25,
+    "dlon": 1.5,
+    "dlat": -1.5
+   },
+   "method": "A Meteorológiai Világszervezet hőmérsékletigradiens-szabálya szerint számolva a havi átlagos hőmérsékletből.",
+   "limits": "A 23 nyomásszint miatt kb. 1 km pontosságú.",
+   "fields": {
+    "km": {
+     "file": "fields/p/tropopause.png",
+     "min": 8.20037390745063,
+     "max": 16.52458244725394
+    }
+   },
+   "provider": "GeoFlow számítás, ECMWF ERA-40",
+   "url": "https://www.ecmwf.int/en/forecasts/dataset/ecmwf-reanalysis-40-years",
+   "retrieved_from": "https://github.com/NCAR/GeoCAT-datafiles (era40.pl.t85.tuvo.200001.nc)",
+   "attribution": "ECMWF ERA-40 reanalízis",
+   "dataset_date": "2000. január, havi átlag",
+   "resolution": "T85, kb. 1,4 fok"
+  },
+  "sst": {
+   "mode": "OBSERVATION",
+   "archive": true,
+   "license": "Közkincs (NOAA)",
+   "license_verified": true,
+   "title": "Tengerfelszíni hőmérséklet havi átlaga",
+   "dataset_date": "1991–2020",
+   "method": "Hajó- és bójamérésekből szerkesztett rács, 30 éves havi átlag.",
+   "grid": {
+    "nx": 360,
+    "ny": 180,
+    "lon0": -179.5,
+    "lat0": 89.5,
+    "dlon": 1,
+    "dlat": -1
+   },
+   "labels": [
+    "január",
+    "február",
+    "március",
+    "április",
+    "május",
+    "június",
+    "július",
+    "augusztus",
+    "szeptember",
+    "október",
+    "november",
+    "december"
+   ],
+   "frames": {
+    "c": [
+     {
+      "file": "fields/p/sst_00.png",
+      "min": -1.7999999523162842,
+      "max": 30.166695213317876
+     },
+     {
+      "file": "fields/p/sst_01.png",
+      "min": -1.7999999523162842,
+      "max": 29.960084088643395
+     },
+     {
+      "file": "fields/p/sst_02.png",
+      "min": -1.7999999523162842,
+      "max": 29.884381866455083
+     },
+     {
+      "file": "fields/p/sst_03.png",
+      "min": -1.7999999523162842,
+      "max": 30.320687039693194
+     },
+     {
+      "file": "fields/p/sst_04.png",
+      "min": -1.7999999523162842,
+      "max": 30.49294153849284
+     },
+     {
+      "file": "fields/p/sst_05.png",
+      "min": -1.7999999523162842,
+      "max": 31.458464447657263
+     },
+     {
+      "file": "fields/p/sst_06.png",
+      "min": -1.7999999523162842,
+      "max": 32.509687789281216
+     },
+     {
+      "file": "fields/p/sst_07.png",
+      "min": -1.7999999523162842,
+      "max": 33.30010375976563
+     },
+     {
+      "file": "fields/p/sst_08.png",
+      "min": -1.7999999523162842,
+      "max": 32.94855550130208
+     },
+     {
+      "file": "fields/p/sst_09.png",
+      "min": -1.7999999523162842,
+      "max": 31.83269507090251
+     },
+     {
+      "file": "fields/p/sst_10.png",
+      "min": -1.7999999523162842,
+      "max": 30.210721778869633
+     },
+     {
+      "file": "fields/p/sst_11.png",
+      "min": -1.7999999523162842,
+      "max": 30.541690826416016
+     }
+    ]
+   },
+   "provider": "NOAA ERSST v5",
+   "url": "https://psl.noaa.gov/data/gridded/data.noaa.ersst.v5.html",
+   "retrieved_from": "https://github.com/pydata/xarray-data (ersstv5.nc)",
+   "attribution": "NOAA Extended Reconstructed SST v5",
+   "resolution": "2 fok"
+  },
+  "sst_anom": {
+   "mode": "OBSERVATION",
+   "archive": true,
+   "license": "Közkincs (NOAA)",
+   "license_verified": true,
+   "title": "Tengerfelszíni hőmérséklet eltérése az átlagtól",
+   "dataset_date": "1970–2021, decemberek",
+   "method": "A december eltérése az 1991–2020-as decemberi átlagtól.",
+   "grid": {
+    "nx": 180,
+    "ny": 90,
+    "lon0": -179.0,
+    "lat0": 89.0,
+    "dlon": 2,
+    "dlat": -2
+   },
+   "labels": [
+    "1970. december",
+    "1971. december",
+    "1972. december",
+    "1973. december",
+    "1974. december",
+    "1975. december",
+    "1976. december",
+    "1977. december",
+    "1978. december",
+    "1979. december",
+    "1980. december",
+    "1981. december",
+    "1982. december",
+    "1983. december",
+    "1984. december",
+    "1985. december",
+    "1986. december",
+    "1987. december",
+    "1988. december",
+    "1989. december",
+    "1990. december",
+    "1991. december",
+    "1992. december",
+    "1993. december",
+    "1994. december",
+    "1995. december",
+    "1996. december",
+    "1997. december",
+    "1998. december",
+    "1999. december",
+    "2000. december",
+    "2001. december",
+    "2002. december",
+    "2003. december",
+    "2004. december",
+    "2005. december",
+    "2006. december",
+    "2007. december",
+    "2008. december",
+    "2009. december",
+    "2010. december",
+    "2011. december",
+    "2012. december",
+    "2013. december",
+    "2014. december",
+    "2015. december",
+    "2016. december",
+    "2017. december",
+    "2018. december",
+    "2019. december",
+    "2020. december",
+    "2021. december"
+   ],
+   "frames": {
+    "d": [
+     {
+      "file": "fields/p/sstan_00.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_01.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_02.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_03.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_04.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_05.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_06.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_07.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_08.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_09.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_10.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_11.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_12.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_13.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_14.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_15.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_16.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_17.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_18.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_19.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_20.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_21.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_22.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_23.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_24.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_25.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_26.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_27.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_28.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_29.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_30.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_31.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_32.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_33.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_34.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_35.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_36.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_37.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_38.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_39.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_40.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_41.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_42.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_43.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_44.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_45.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_46.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_47.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_48.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_49.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_50.png",
+      "min": -6,
+      "max": 6
+     },
+     {
+      "file": "fields/p/sstan_51.png",
+      "min": -6,
+      "max": 6
+     }
+    ]
+   },
+   "provider": "NOAA ERSST v5",
+   "url": "https://psl.noaa.gov/data/gridded/data.noaa.ersst.v5.html",
+   "retrieved_from": "https://github.com/pydata/xarray-data (ersstv5.nc)",
+   "attribution": "NOAA Extended Reconstructed SST v5",
+   "resolution": "2 fok"
+  },
+  "nino34": {
+   "mode": "OBSERVATION",
+   "archive": true,
+   "license": "Közkincs (NOAA)",
+   "license_verified": true,
+   "title": "Niño 3.4-index",
+   "dataset_date": "1970–2021",
+   "method": "Az é. sz. 5° – d. sz. 5°, ny. h. 170° – 120° közötti terület havi eltérése az 1991–2020-as átlagtól.",
+   "provider": "NOAA ERSST v5",
+   "url": "https://psl.noaa.gov/data/gridded/data.noaa.ersst.v5.html",
+   "retrieved_from": "https://github.com/pydata/xarray-data (ersstv5.nc)",
+   "attribution": "NOAA Extended Reconstructed SST v5",
+   "resolution": "2 fok"
+  },
+  "toms_ai": {
+   "mode": "OBSERVATION",
+   "archive": true,
+   "license": "Szabadon használható (NASA)",
+   "license_verified": true,
+   "title": "Aeroszol-index",
+   "provider": "NASA TOMS, Nimbus-7",
+   "url": "https://disc.gsfc.nasa.gov/datasets/TOMSN7L3mtoms_008/summary",
+   "retrieved_from": "https://github.com/NCAR/GeoCAT-datafiles (L3_aiavg_n7t_197901.txt)",
+   "attribution": "NASA TOMS",
+   "resolution": "1 × 1,25 fok",
+   "method": "Ibolyántúli műholdas mérés. Pozitív érték: elnyelő részecskék, főként sivatagi por és füst.",
+   "limits": "Nem aeroszol optikai mélység. A felhők és az alacsonyan lévő por torzítja.",
+   "dataset_date": "1979. január, havi átlag",
+   "grid": {
+    "nx": 360,
+    "ny": 180,
+    "lon0": -179.5,
+    "lat0": 89.5,
+    "dlon": 1,
+    "dlat": -1
+   },
+   "fields": {
+    "ai": {
+     "file": "fields/p/toms_ai.png",
+     "min": 0.0,
+     "max": 3.3
+    }
+   }
+  },
+  "ir2015": {
+   "mode": "OBSERVATION",
+   "archive": true,
+   "license": "Közkincs (NOAA)",
+   "license_verified": true,
+   "title": "Infravörös műholdkép, északi félgömb",
+   "provider": "NOAA, NWS NOAAPORT",
+   "url": "https://www.ncei.noaa.gov/products/satellite/gridsat",
+   "retrieved_from": "https://github.com/Unidata/MetPy (NHEM-MULTICOMP_1km_IR_20151208_2100.gini)",
+   "attribution": "NOAA több műholdas infravörös mozaik",
+   "resolution": "0,25 fokra átlagolva",
+   "method": "Fényesség: minél világosabb, annál hidegebb (magasabb) a felhőtető.",
+   "limits": "Csak az északi félgömb egy részére van adat. A hideg, havas felszín is világos lehet.",
+   "dataset_date": "2015. december 8., 21 UTC",
+   "grid": {
+    "nx": 1440,
+    "ny": 720,
+    "lon0": -179.875,
+    "lat0": 89.875,
+    "dlon": 0.25,
+    "dlat": -0.25
+   },
+   "fields": {
+    "ir": {
+     "file": "fields/p/ir2015.png",
+     "min": 0,
+     "max": 255
+    }
+   }
+  },
+  "wpc_fronts": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "license": "Közkincs (NOAA)",
+   "license_verified": true,
+   "title": "Időjárási frontok Észak-Amerika körül",
+   "provider": "NOAA Weather Prediction Center",
+   "url": "https://www.wpc.ncep.noaa.gov/",
+   "retrieved_from": "https://github.com/Unidata/MetPy (WPC_sfc_fronts_20210628_1800.txt)",
+   "attribution": "NOAA/NWS WPC felszíni elemzés",
+   "resolution": "0,1 fok",
+   "method": "Szinoptikus meteorológusok kézi elemzése.",
+   "limits": "Csak Észak-Amerika és környezete. Az amerikai elemzésben szereplő teknővonalakat is mutatja.",
+   "dataset_date": "2021. június 28., 18 UTC",
+   "file": "vector/fronts.json"
+  },
+  "platemotion": {
+   "mode": "EDUCATIONAL_SIM",
+   "archive": true,
+   "license": "ODC-By 1.0",
+   "license_verified": true,
+   "title": "Kőzetlemezek mozgása",
+   "provider": "Bird (2003), PB2002",
+   "url": "https://github.com/fraxen/tectonicplates",
+   "attribution": "P. Bird: An updated digital model of plate boundaries, Hugo Ahlenius, Nordpil",
+   "resolution": "kb. 7,5 fokonként egy nyíl",
+   "method": "Az Euler-pólusokból számolt sebesség. A vonatkoztatási rendszerben a lemezek együttes forgása nulla.",
+   "limits": "Merev lemezekkel számol. A hosszú távú átlagos mozgást mutatja.",
+   "dataset_date": "2003",
+   "file": "vector/platemotion.json"
+  },
+  "oscar": {
+   "mode": "OBSERVATION",
+   "archive": true,
+   "license": "Szabadon használható (NASA)",
+   "license_verified": true,
+   "title": "Felszíni tengeráramlás",
+   "provider": "OSCAR, Earth & Space Research",
+   "url": "https://podaac.jpl.nasa.gov/dataset/OSCAR_L4_OC_third-deg",
+   "retrieved_from": "https://github.com/cambecc/earth (20140131-surface-currents-oscar-0.33.json)",
+   "attribution": "OSCAR felszíni áramlás, ESR és NASA PO.DAAC",
+   "resolution": "1/3 fok",
+   "method": "Műholdas tengerszint, szél és hőmérséklet alapján számolt áramlás.",
+   "limits": "Egy ötnapos időszak. A partok közelében és kis örvényekben pontatlan.",
+   "dataset_date": "2014. január 31. körül",
+   "grid": {
+    "nx": 720,
+    "ny": 360,
+    "lon0": -179.75,
+    "lat0": 89.75,
+    "dlon": 0.5,
+    "dlat": -0.5
+   },
+   "fields": {
+    "u": {
+     "file": "fields/p/oscar_u.png",
+     "min": -2.5,
+     "max": 2.5
+    },
+    "v": {
+     "file": "fields/p/oscar_v.png",
+     "min": -2.5,
+     "max": 2.5
+    }
+   }
+  },
+  "godas": {
+   "mode": "MODEL_ANALYSIS",
+   "archive": true,
+   "license": "Közkincs (NOAA)",
+   "license_verified": true,
+   "title": "Tengeri sótartalom és vízszint",
+   "dataset_date": "2005. október, havi átlag",
+   "limits": "A é. sz. 65° fölötti tengerekre nincs adat. A Földközi- és a Fekete-tenger ábrázolása durva.",
+   "grid": {
+    "nx": 360,
+    "ny": 180,
+    "lon0": -179.5,
+    "lat0": 89.5,
+    "dlon": 1,
+    "dlat": -1
+   },
+   "fields": {
+    "sal": {
+     "file": "fields/p/salinity.png",
+     "min": 15.440981981981992,
+     "max": 44.37800000000001
+    },
+    "ssh": {
+     "file": "fields/p/ssh.png",
+     "min": -190.29216216216201,
+     "max": 125.76963963963595
+    }
+   },
+   "provider": "NOAA NCEP GODAS",
+   "url": "https://psl.noaa.gov/data/gridded/data.godas.html",
+   "retrieved_from": "https://github.com/NCAR/GeoCAT-datafiles (godas.M.200510.grb)",
+   "attribution": "NCEP Global Ocean Data Assimilation System",
+   "resolution": "1/3–1 fok"
+  },
+  "garbage": {
+   "mode": "EDUCATIONAL_SIM",
+   "archive": true,
+   "license": "Közkincs (NOAA)",
+   "license_verified": true,
+   "title": "Úszó szemét sodródása",
+   "dataset_date": "szimuláció, 10 év",
+   "method": "260 ezer, a kiinduláskor egyenletesen szétszórt részecske sodródik a 2005. októberi átlagos felszíni áramlással, véletlen keveredéssel.",
+   "limits": "Állandó áramlással számol, a szél közvetlen hatása, a partra sodródás és a süllyedés nincs benne. Nem mért szemétmennyiség.",
+   "grid": {
+    "nx": 180,
+    "ny": 90,
+    "lon0": -179.0,
+    "lat0": 89.0,
+    "dlon": 2,
+    "dlat": -2
+   },
+   "labels": [
+    "kiindulás",
+    "1 év múlva",
+    "2 év múlva",
+    "3 év múlva",
+    "4 év múlva",
+    "5 év múlva",
+    "6 év múlva",
+    "7 év múlva",
+    "8 év múlva",
+    "9 év múlva",
+    "10 év múlva"
+   ],
+   "frames": {
+    "x": [
+     {
+      "file": "fields/p/garbage_00.png",
+      "min": 0,
+      "max": 12
+     },
+     {
+      "file": "fields/p/garbage_01.png",
+      "min": 0,
+      "max": 12
+     },
+     {
+      "file": "fields/p/garbage_02.png",
+      "min": 0,
+      "max": 12
+     },
+     {
+      "file": "fields/p/garbage_03.png",
+      "min": 0,
+      "max": 12
+     },
+     {
+      "file": "fields/p/garbage_04.png",
+      "min": 0,
+      "max": 12
+     },
+     {
+      "file": "fields/p/garbage_05.png",
+      "min": 0,
+      "max": 12
+     },
+     {
+      "file": "fields/p/garbage_06.png",
+      "min": 0,
+      "max": 12
+     },
+     {
+      "file": "fields/p/garbage_07.png",
+      "min": 0,
+      "max": 12
+     },
+     {
+      "file": "fields/p/garbage_08.png",
+      "min": 0,
+      "max": 12
+     },
+     {
+      "file": "fields/p/garbage_09.png",
+      "min": 0,
+      "max": 12
+     },
+     {
+      "file": "fields/p/garbage_10.png",
+      "min": 0,
+      "max": 12
+     }
+    ]
+   },
+   "provider": "GeoFlow szimuláció, NOAA GODAS-áramlással",
+   "url": "https://psl.noaa.gov/data/gridded/data.godas.html",
+   "retrieved_from": "https://github.com/NCAR/GeoCAT-datafiles (godas.M.200510.grb)",
+   "attribution": "NCEP Global Ocean Data Assimilation System",
+   "resolution": "1/3–1 fok"
+  },
+  "basins": {
+   "mode": "EDUCATIONAL_SIM",
+   "archive": true,
+   "title": "Nagy folyók vízgyűjtői",
+   "provider": "GeoFlow számítás",
+   "url": "https://www.naturalearthdata.com/",
+   "retrieved_from": "ETOPO5 (NCAR/GeoCAT-datafiles), Natural Earth folyók",
+   "attribution": "ETOPO5 (NOAA), Natural Earth",
+   "license": "Saját számítás, közkincs adatokból",
+   "license_verified": true,
+   "resolution": "5 szögperc, kb. 9 km",
+   "method": "A torkolatoktól a domborzaton és a folyóvonalakon fölfelé haladva számolt vízgyűjtők.",
+   "limits": "Csak azok szerepelnek, amelyek területe legfeljebb kb. egyharmaddal tér el az ismert értéktől. A vízválasztó helye tájékoztató, sík vidéken több tíz km-t tévedhet.",
+   "dataset_date": "számított",
+   "file": "vector/basins.json"
+  },
+  "glaciers": {
+   "mode": "OBSERVATION",
+   "archive": true,
+   "license": "PDDL, a WGMS megnevezésével",
+   "license_verified": true,
+   "title": "Referenciagleccserek tömegmérlege",
+   "provider": "World Glacier Monitoring Service",
+   "url": "https://wgms.ch/",
+   "retrieved_from": "https://github.com/datasets/glacier-mass-balance",
+   "attribution": "WGMS, DataHub",
+   "resolution": "évi átlag",
+   "limits": "Néhány tucat, hosszan mért gleccser átlaga. A térkép a mai jégtakarót mutatja, nem a változást.",
+   "dataset_date": "1956–2025",
+   "file": "stats/glaciers.json"
+  },
+  "i_natgrowth": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "title": "Természetes szaporodás",
+   "license_verified": true,
+   "license": "CC BY 4.0",
+   "resolution": "212 ország",
+   "provider": "Világbank, WDI",
+   "url": "https://data.worldbank.org/",
+   "attribution": "World Bank, World Development Indicators"
+  },
+  "i_fertility": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "title": "Teljes termékenységi arányszám",
+   "license_verified": true,
+   "license": "CC BY 4.0",
+   "resolution": "212 ország",
+   "provider": "Világbank, WDI",
+   "url": "https://data.worldbank.org/",
+   "attribution": "World Bank, World Development Indicators"
+  },
+  "i_youth": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "title": "0–14 évesek aránya",
+   "license_verified": true,
+   "license": "CC BY 4.0",
+   "resolution": "212 ország",
+   "provider": "Világbank, WDI",
+   "url": "https://data.worldbank.org/",
+   "attribution": "World Bank, World Development Indicators"
+  },
+  "i_old": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "title": "65 év felettiek aránya",
+   "license_verified": true,
+   "license": "CC BY 4.0",
+   "resolution": "212 ország",
+   "provider": "Világbank, WDI",
+   "url": "https://data.worldbank.org/",
+   "attribution": "World Bank, World Development Indicators"
+  },
+  "i_migration": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "title": "Nettó vándorlás",
+   "license_verified": true,
+   "license": "CC BY 4.0",
+   "resolution": "212 ország",
+   "provider": "Világbank, WDI",
+   "url": "https://data.worldbank.org/",
+   "attribution": "World Bank, World Development Indicators"
+  },
+  "i_gdpppp": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "title": "GDP/fő vásárlóerő-paritáson",
+   "license_verified": true,
+   "license": "CC BY 4.0",
+   "resolution": "196 ország",
+   "provider": "Világbank, WDI",
+   "url": "https://data.worldbank.org/",
+   "attribution": "World Bank, World Development Indicators"
+  },
+  "i_pm25": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "title": "PM2,5-szennyezettség",
+   "license_verified": true,
+   "license": "CC BY 4.0",
+   "resolution": "198 ország",
+   "provider": "Világbank, WDI",
+   "url": "https://data.worldbank.org/",
+   "attribution": "World Bank, World Development Indicators"
+  },
+  "i_protected": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "title": "Védett szárazföldi területek",
+   "license_verified": true,
+   "license": "CC BY 4.0",
+   "resolution": "209 ország",
+   "provider": "Világbank, WDI",
+   "url": "https://data.worldbank.org/",
+   "attribution": "World Bank, World Development Indicators"
+  },
+  "i_cereal": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "title": "Gabona termésátlaga",
+   "license_verified": true,
+   "license": "CC BY 4.0",
+   "resolution": "179 ország",
+   "provider": "Világbank, WDI",
+   "url": "https://data.worldbank.org/",
+   "attribution": "World Bank, World Development Indicators"
+  },
+  "i_waterres": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "title": "Megújuló édesvízkészlet egy főre",
+   "license_verified": true,
+   "license": "CC BY 4.0",
+   "resolution": "182 ország",
+   "provider": "Világbank, WDI",
+   "url": "https://data.worldbank.org/",
+   "attribution": "World Bank, World Development Indicators"
+  },
+  "i_tradebal": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "title": "Külkereskedelmi mérleg",
+   "license_verified": true,
+   "license": "CC BY 4.0",
+   "resolution": "190 ország",
+   "provider": "Világbank, WDI",
+   "url": "https://data.worldbank.org/",
+   "attribution": "World Bank, World Development Indicators"
+  },
+  "i_servwork": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "title": "Szolgáltatásban dolgozók aránya",
+   "license_verified": true,
+   "license": "CC BY 4.0",
+   "resolution": "184 ország",
+   "provider": "Világbank, WDI",
+   "url": "https://data.worldbank.org/",
+   "attribution": "World Bank, World Development Indicators"
+  },
+  "i_indwork": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "title": "Iparban dolgozók aránya",
+   "license_verified": true,
+   "license": "CC BY 4.0",
+   "resolution": "184 ország",
+   "provider": "Világbank, WDI",
+   "url": "https://data.worldbank.org/",
+   "attribution": "World Bank, World Development Indicators"
+  },
+  "i_tourism": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "title": "Nemzetközi turistaérkezések",
+   "license_verified": true,
+   "license": "CC BY 4.0",
+   "resolution": "200 ország",
+   "provider": "Világbank, WDI",
+   "url": "https://data.worldbank.org/",
+   "attribution": "World Bank, World Development Indicators"
+  },
+  "i_forestchg": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "title": "Erdőterület változása 20 év alatt",
+   "license_verified": true,
+   "license": "CC BY 4.0",
+   "resolution": "197 ország",
+   "provider": "Világbank, WDI",
+   "url": "https://data.worldbank.org/",
+   "attribution": "World Bank, World Development Indicators"
+  },
+  "i_nox": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "title": "Nitrogén-oxidok kibocsátása egy főre",
+   "license_verified": true,
+   "license": "CC BY 4.0",
+   "resolution": "213 ország",
+   "provider": "CEDS, Our World in Data",
+   "url": "https://github.com/JGCRI/CEDS",
+   "attribution": "Community Emissions Data System (2022), Our World in Data"
+  },
+  "i_so2": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "title": "Kén-dioxid-kibocsátás egy főre",
+   "license_verified": true,
+   "license": "CC BY 4.0",
+   "resolution": "213 ország",
+   "provider": "CEDS, Our World in Data",
+   "url": "https://github.com/JGCRI/CEDS",
+   "attribution": "Community Emissions Data System (2022), Our World in Data"
+  },
+  "i_co": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "title": "Szén-monoxid-kibocsátás egy főre",
+   "license_verified": true,
+   "license": "CC BY 4.0",
+   "resolution": "213 ország",
+   "provider": "CEDS, Our World in Data",
+   "url": "https://github.com/JGCRI/CEDS",
+   "attribution": "Community Emissions Data System (2022), Our World in Data"
+  },
+  "i_mpi": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "title": "Többdimenziós szegénység",
+   "provider": "OPHI és UNDP, Our World in Data",
+   "url": "https://ophi.org.uk/global-mpi",
+   "attribution": "Alkire, Kanagaratnam, Suppa (2022), Our World in Data",
+   "license": "CC BY 4.0 (Our World in Data), az OPHI megnevezésével",
+   "license_verified": true,
+   "resolution": "111 ország",
+   "limits": "Az utolsó felmérés éve országonként más (2010–2021)."
+  },
+  "i_plastic": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "title": "Tengerbe jutó műanyag egy főre",
+   "provider": "Meijer és mtsai (2021), Our World in Data",
+   "url": "https://doi.org/10.1126/sciadv.aaz5803",
+   "attribution": "Meijer et al. (2021), Our World in Data",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "resolution": "155 ország",
+   "limits": "Modellbecslés, a szárazföldi országoknál nem értelmezett."
+  },
+  "wpp": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "title": "Korfa",
+   "provider": "ENSZ Népesedési Osztály",
+   "url": "https://population.un.org/wpp/",
+   "attribution": "United Nations, World Population Prospects",
+   "license": "CC BY 3.0 IGO",
+   "license_verified": true,
+   "resolution": "230 ország, ötéves korcsoportok",
+   "limits": "A 2050-es adat előrejelzés (közepes változat).",
+   "dataset_date": "1950–2050"
+  },
+  "railroads": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "license": "Közkincs",
+   "license_verified": true,
+   "title": "Vasúthálózat",
+   "resolution": "1:10 millió, egyszerűsítve",
+   "limits": "Csak a fontosabb vonalak. Nem menetrend és nem teljes hálózat.",
+   "dataset_date": "5.2.0-pre",
+   "file": "vector/railroads.json",
+   "provider": "Natural Earth",
+   "url": "https://www.naturalearthdata.com/",
+   "attribution": "Natural Earth"
+  },
+  "roads": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "license": "Közkincs",
+   "license_verified": true,
+   "title": "Főúthálózat",
+   "resolution": "1:10 millió, egyszerűsítve",
+   "limits": "Csak a legfontosabb főutak és gyorsforgalmi utak, országonként eltérő részletességgel.",
+   "dataset_date": "5.2.0-pre",
+   "file": "vector/roads.json",
+   "provider": "Natural Earth",
+   "url": "https://www.naturalearthdata.com/",
+   "attribution": "Natural Earth"
+  },
+  "ports": {
+   "mode": "ARCHIVE",
+   "archive": true,
+   "license": "Közkincs",
+   "license_verified": true,
+   "title": "Kikötők",
+   "resolution": "pontadat",
+   "limits": "Forgalmi adat nincs benne.",
+   "dataset_date": "5.2.0-pre",
+   "file": "vector/ports.json",
+   "provider": "Natural Earth",
+   "url": "https://www.naturalearthdata.com/",
+   "attribution": "Natural Earth"
+  },
+  "sealanes": {
+   "mode": "EDUCATIONAL_SIM",
+   "archive": true,
+   "license": "Apache 2.0",
+   "license_verified": true,
+   "title": "Tengeri útvonalhálózat",
+   "provider": "Eurostat SeaRoute, searoute-py",
+   "url": "https://github.com/genthalili/searoute-py",
+   "attribution": "Oak Ridge National Labs, Eurostat SeaRoute, searoute-py",
+   "resolution": "kb. 5–100 km",
+   "method": "A fő hajózási folyosók hálózata, ezen számolható a legrövidebb út.",
+   "limits": "Nem egyes hajók pályája és nem forgalomnagyság.",
+   "dataset_date": "2024",
+   "file": "vector/sealanes.json"
+  },
+  "auroramodel": {
+   "mode": "EDUCATIONAL_SIM",
+   "archive": true,
+   "license": "Saját számítás",
+   "license_verified": true,
+   "dataset_date": "számított",
+   "resolution": "1–2 fok",
+   "title": "Sarkifény-öv",
+   "provider": "GeoFlow modell",
+   "url": "https://www.swpc.noaa.gov/content/tips-viewing-aurora",
+   "attribution": "NOAA SWPC Kp-táblázat, IGRF-dipólpólus",
+   "method": "Az éjféli öv helye a Kp-index szerint, dipólmágneses szélességben.",
+   "limits": "A nappali és éjszakai oldal eltérését nem mutatja.",
+   "labels": [
+    "Kp 0 (nyugodt)",
+    "Kp 1",
+    "Kp 2",
+    "Kp 3",
+    "Kp 4",
+    "Kp 5 (gyenge vihar)",
+    "Kp 6",
+    "Kp 7 (erős vihar)",
+    "Kp 8",
+    "Kp 9 (rendkívüli vihar)"
+   ]
+  },
+  "uvmodel": {
+   "mode": "EDUCATIONAL_SIM",
+   "archive": true,
+   "license": "Saját számítás",
+   "license_verified": true,
+   "dataset_date": "számított",
+   "resolution": "1–2 fok",
+   "title": "Déli UV-index",
+   "provider": "GeoFlow modell",
+   "url": "https://doi.org/10.1111/j.1751-1097.2007.00200.x",
+   "attribution": "Madronich (2007) összefüggése",
+   "method": "12,5·µ^2,42, 300 DU ózonnal, a hónap közepére.",
+   "limits": "Felhő, tengerszint feletti magasság és hó nélkül.",
+   "labels": [
+    "január",
+    "február",
+    "március",
+    "április",
+    "május",
+    "június",
+    "július",
+    "augusztus",
+    "szeptember",
+    "október",
+    "november",
+    "december"
+   ]
+  },
+  "tidemodel": {
+   "mode": "EDUCATIONAL_SIM",
+   "archive": true,
+   "license": "Saját számítás",
+   "license_verified": true,
+   "dataset_date": "számított",
+   "resolution": "1–2 fok",
+   "title": "Egyensúlyi árapály",
+   "provider": "GeoFlow modell",
+   "url": "https://github.com/cosinekitty/astronomy",
+   "attribution": "Astronomy Engine (MIT)",
+   "method": "A Hold és a Nap számított helyzetéből, a dagálykeltő potenciál második tagjával.",
+   "limits": "Partok, medencék és tehetetlenség nélkül."
+  },
+  "ozonprof": {
+   "mode": "EDUCATIONAL_SIM",
+   "archive": true,
+   "license": "Közkincs (amerikai kormányzati)",
+   "license_verified": true,
+   "dataset_date": "számított",
+   "resolution": "1–2 fok",
+   "title": "Az ózon függőleges eloszlása",
+   "provider": "AFGL szabványprofil",
+   "url": "https://apps.dtic.mil/sti/citations/ADA175173",
+   "attribution": "Anderson és mtsai (1986), AFGL-TR-86-0110",
+   "limits": "Közepes földrajzi szélességre jellemző átlag."
+  },
+  "ozonehole": {
+   "mode": "OBSERVATION",
+   "archive": true,
+   "title": "Az antarktiszi ózonlyuk",
+   "provider": "NASA Ozone Watch",
+   "url": "https://ozonewatch.gsfc.nasa.gov/",
+   "retrieved_from": "https://github.com/owid/owid-datasets",
+   "attribution": "NASA Ozone Watch, Our World in Data",
+   "license": "Szabadon használható (NASA)",
+   "license_verified": true,
+   "resolution": "évi érték",
+   "dataset_date": "1979–2020"
+  },
+  "erosionmodel": {
+   "mode": "EDUCATIONAL_SIM",
+   "archive": true,
+   "license": "Saját számítás",
+   "license_verified": true,
+   "dataset_date": "számított",
+   "resolution": "1–2 fok",
+   "title": "Talajpusztulási hajlam",
+   "provider": "GeoFlow modell",
+   "url": "https://esdac.jrc.ec.europa.eu/themes/rusle2015",
+   "attribution": "Domborzat: ETOPO5, csapadék: GPCP, növényzet: NOAA GFS",
+   "method": "100·(1 − exp(−lejtés·csapadék·növényzeti tényező)), a RUSLE-elv egyszerűsített változata.",
+   "limits": "Talajtípus, földhasználat és gyepesítés nélkül. Csak összehasonlításra való."
+  }
+ }
+}

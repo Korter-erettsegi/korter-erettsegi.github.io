@@ -1,0 +1,674 @@
+@ a14e4215-6740-4b45-b69d-1f7ef9e92969
+# 1000
+= A globális energiafogyasztás növekedése
+? Mikor és miért kezdett gyorsan nőni a világ energiafogyasztása?
+? Mely térségek adják ma a növekedés nagy részét?
+- Az emberiség energiafelhasználása a gyáripar megjelenésével indult növekedésnek, majd a 20. század közepétől ugrásszerűen emelkedett.
+- 2019-ben nagyjából hatszor annyi energiát használtunk fel, mint 1950-ben.
+- A növekedés okai: népességnövekedés, iparosodás, a közlekedés bővülése, a gépesített háztartások és az emelkedő életszínvonal.
+- Az utóbbi évtizedekben a többletfogyasztás döntő része a fejlődő országokból, főleg Ázsiából (Kínából és Indiából) származik.
+- Európa energiafogyasztása az 1980-as évek közepe óta nem nő számottevően.
+- Egy főre számítva továbbra is a fejlett országok lakói használják a legtöbb energiát.
+= Megújuló és nem megújuló energiaforrások
+? Mi a különbség a megújuló és a nem megújuló energiaforrások között?
+? Meddig lehetnek elegendők a fosszilis készletek?
+- A nem megújuló energiaforrások készlete véges, emberi léptékben nem pótlódik. Ide tartozik a kőszén, a kőolaj, a földgáz és az urán.
+- A megújuló energiaforrások folyamatosan újratermelődnek vagy kimeríthetetlenek: ilyen a nap-, szél-, víz- és geotermikus energia, valamint a biomassza.
+- A kőolaj és a földgáz ma ismert készletei még ebben az évszázadban kifogyhatnak, a kőszéné a becslések szerint 150–250 évig elegendő.
+- Az ilyen becslések bizonytalanok: új lelőhelyek, új technológiák, az árak és a fogyasztás változása is módosítja őket.
+= Villamosenergia-fogyasztás
+? Mire használja az emberiség az energiát?
+? Hogyan változik az áramfogyasztás a fejlett és a fejlődő országokban?
+- A felhasznált energia mintegy fele fűtésre és hőtermelésre, körülbelül negyede közlekedésre, a többi főként villamos áramként hasznosul.
+- Az egy főre jutó áramfogyasztás gyorsabban nő, mint a világ népessége.
+- Az egy főre jutó áramfogyasztás kiugró a hideg telű, olcsó vízenergiával rendelkező Izlandon és Norvégiában, Kanadában is magas.
+- A legkevesebb áram a Szahara alatti Afrika szegény országaiban, például Csádban jut egy emberre.
+- 2020-ban a koronavírus-járvány miatti korlátozások visszafogták az ipart, a közlekedést és a szolgáltatásokat, ezért átmenetileg csökkent az áram iránti kereslet.
+= Energiahiány Afrikában
+? Mekkora Afrika részesedése a világ áramfogyasztásából?
+? Milyen következményekkel jár az áram hiánya, és mi segíthet rajta?
+- Afrikában él az emberiség csaknem ötöde, mégis a világ villamos áramának kevesebb mint 4%-át használja fel.
+- Észak- és Dél-Afrika ellátottsága viszonylag jó, a Szahara alatti térségben viszont kb. 600 millió ember él áram nélkül.
+- A falvak ellátottsága sokkal rosszabb, mint a városoké; vidéken a fő energiaforrás ma is a tűzifa.
+- Áram nélkül nehezebb az orvosi ellátás, az oktatás, a vállalkozás, a kommunikáció és a háztartás vezetése.
+- Megoldást jelenthetnek a helyi hálózatok, amelyeket kis naperőművek és vízerőművek táplálnak.
+= Az energiamix és a klímacélok
+? Mit nevezünk energiamixnek, és hogyan változik?
+? Milyen nemzetközi egyezmények sürgetik az átalakulást?
+- Az energiamix a felhasznált energiaforrások összetétele, vagyis az egyes források aránya.
+- Az 1960-as évek óta csökkent a kőolaj aránya, nőtt a földgázé, megjelent az atomenergia, újabban pedig gyorsan bővül a szél- és a napenergia.
+- A világ villamos áramának mintegy harmadát még mindig széntüzelésű erőművek adják, főként Ázsia növekvő igényei miatt.
+- A fosszilis tüzelőanyagok égetése szén-dioxidot juttat a légkörbe, ez erősíti az üvegházhatást és a felmelegedést.
+- Emelt szint: a Kiotói Jegyzőkönyv (1997) a fejlett országoknak írt elő kötelező kibocsátáscsökkentést.
+- Emelt szint: a párizsi egyezmény (2015) célja, hogy a felmelegedés jóval 2 °C alatt, lehetőleg 1,5 °C-on belül maradjon az iparosodás előtti szinthez képest.
+= Energiahatékonyság és takarékosság
+? Hogyan csökkenthető az energiafelhasználás a jólét feladása nélkül?
+? Mit tehet az állam és mit a háztartás?
+- Emelt szint: az energiahatékonyság azt jelenti, hogy ugyanazt a hasznot (fűtést, világítást, terméket) kevesebb energiával érjük el.
+- Az USA-ban az egy főre jutó áramfogyasztás 2000 és 2017 között kb. 7%-kal csökkent a gazdasági szerkezetváltás, a takarékosság és a hatékonyabb eszközök révén.
+- Eszközei: hőszigetelés, nyílászárócsere, LED-világítás, korszerű háztartási gépek, hőszivattyú, közösségi közlekedés.
+- Az állam támogatással, adózással, árszabályozással és építési előírásokkal segítheti az átállást a megújuló forrásokra.
+- Az energiatudatos életmód a fenntarthatóság része: a ma igényeit úgy elégítjük ki, hogy az utánunk jövők lehetőségei se szűküljenek.
+S A világ energiafogyasztása az ipari forradalom óta nő, ma elsősorban az ázsiai fejlődő országok igényei miatt. Az energiamixben még mindig a véges készletű fosszilis energiahordozók uralkodnak, de gyorsan terjed a nap- és a szélenergia. Afrikában több száz millió ember ma is áram nélkül él, miközben a fejlett országok egy főre jutó fogyasztása a legnagyobb. A klímacélokhoz egyszerre kell a megújuló források bővítése és a hatékonyabb, takarékosabb energiafelhasználás.
+# 1001
+= A fosszilis energiahordozók szerepe
+? Mekkora a fosszilis energiahordozók részesedése a világ energiafelhasználásában?
+? Miért használunk még mindig sok kőszenet?
+- A világon felhasznált energia több mint 80%-a fosszilis energiahordozókból származik.
+- A legfontosabb a kőolaj, a második a kőszén, a harmadik a földgáz.
+- A fosszilis energiahordozók egykori élőlények maradványaiból, évmilliók alatt, levegőtől elzárva keletkeztek.
+- A széntüzelésű erőművek áramtermelése sok országban olcsó, különösen ott, ahol könnyen kitermelhető szénkészlet van.
+- Kibocsátáscsökkentő egyezmények sora született, a szénfelhasználás mégis lassan csökken, mert Ázsia energiaigénye nő.
+= A szénféleségek
+? Milyen sorrendben nő a szenek kora és fűtőértéke?
+? Hol bányásztak, illetve bányásznak szenet Magyarországon?
+- A szénülés első lépcsője a tőzeg: mocsárban, levegőtlen közegben halmozódik fel, növényi részei még felismerhetők.
+- A lignit fiatal, nagy víztartalmú, kis fűtőértékű szén. Hazánkban Visonta és Bükkábrány külszíni bányáiban termelik ki, a Mátrai Erőmű tüzeli el.
+- A barnakőszén idősebb és jobb fűtőértékű; nálunk többek között Tatabánya, Dorog és Ózd környékén bányászták.
+- A feketekőszén nagy fűtőértékű, kokszolható fajtái a vaskohászat nélkülözhetetlen anyagai. Hazai lelőhelye a Mecsek.
+- Az antracit a legidősebb, 90% feletti széntartalmú szén, amely kevés füsttel ég.
+= A szénbányászat áthelyeződése
+? Hogyan változott a világ széntermelése 1973 és 2016 között?
+? Miért szorult vissza a szénbányászat a fejlett országokban?
+- A kőszénkitermelés 1973-ban 3074 millió tonna, 2016-ban 7269 millió tonna volt, vagyis kb. 2,4-szeresére nőtt.
+- A bányászat súlypontja Európából és Észak-Amerikából Ázsiába, főleg Kínába tolódott, amely ma a világtermelés mintegy felét adja.
+- A legnagyobb termelők: Kína, India, Indonézia, az USA és Ausztrália.
+- A fejlett országokban a bányák bezárását a kimerülő vagy drágán kitermelhető telepek, az olcsóbb import, az olaj és a gáz versenye, valamint a környezetvédelem okozta.
+- A bányabezárás munkanélküliséget okoz, ezért az érintett térségekben gazdasági szerkezetváltásra van szükség.
+= Kőolaj, földgáz és olajhomok
+? Hol található a kőolaj és a földgáz, és mire használjuk?
+? Miért jár súlyos környezetkárosítással az olajhomok bányászata?
+- A kőolaj és a földgáz főként tengeri üledékek szerves anyagából keletkezett, és likacsos tárolókőzetek pórusait tölti ki, nem föld alatti tavakat.
+- Nagy termelők: kőolajnál az USA, Szaúd-Arábia és Oroszország, földgáznál az USA, Oroszország és Irán.
+- Hazánk legjelentősebb szénhidrogén-lelőhelye Algyő; a kőolajat Százhalombattán finomítják. Az ország behozatalra szorul.
+- Kanada a legnagyobb olajkészletű országok közé tartozik: Alberta tartomány olajhomokjában kb. 166 milliárd hordó kitermelhető olaj van.
+- Az olajhomokot 1967 óta részben külszíni fejtéssel termelik ki, ehhez nagy területen letarolják a tajgát.
+- A tajga irtása különösen káros: a fák és a talaj sok szenet tárolnak, ez szén-dioxidként kerül a légkörbe, az erdő pedig lassan nő vissza.
+= Nyersanyag- és energiaválság
+? Mi okozhat energiaválságot?
+? Hogyan csökkenthető a kiszolgáltatottság?
+- Emelt szint: a nyersanyag- és energiaválság az energiahordozók és alapanyagok szűkösségét vagy hirtelen drágulását jelenti.
+- Az 1973-as olajválságot az arab olajtermelő országok szállítási korlátozása és az OPEC áremelése váltotta ki, 1979-ben újabb árrobbanás következett.
+- A drága olaj miatt több ország, köztük az NDK, ismét nagyobb mértékben támaszkodott hazai barnaszenére.
+- A kiszolgáltatottságot több beszállító, tartalékkészletek, takarékosság és a hazai megújuló források bővítése csökkenti.
+= Közlekedés kőolaj nélkül?
+? Mire használjuk a kőolajat?
+? Hogyan változik az autógyártás?
+- A kőolaj legnagyobb felhasználója a közlekedés, ezen belül a közúti forgalom.
+- A kőolaj vegyipari alapanyag is: műanyag, műszál, gumi, festék, gyógyszer, mosószer és aszfalt készül belőle vagy származékaiból.
+- A belső égésű motor kiváltására akkumulátoros elektromos és hidrogénüzemű járműveket fejlesztenek.
+- Az elektromos autók a 2010-es évek elején még alig számítottak, 2021-ben viszont már az új autók kb. 9%-át adták, és arányuk azóta tovább nőtt.
+- 2021-ben hat nagy gyártó (köztük a Ford, a General Motors és a Volvo) vállalta, hogy 2040-ig felhagy a fosszilis üzemű autók gyártásával.
+- A „zéró emissziós” autó menet közben nem bocsát ki szennyező gázt, de az akkumulátor és az áram előállítása járhat kibocsátással.
+= Tájsebek és rekultiváció
+? Milyen károkat okoz a külszíni bányászat?
+? Mit mutat a Lipcse melletti Cospudener See példája?
+- A külszíni fejtés élőhelyeket pusztít el, megbontja a vízháztartást, a mellette magasodó meddőhányók pedig idegenek a tájban.
+- A felhagyott bányákból veszélyes anyagok mosódhatnak ki, ez is környezetkárosítás.
+- A rekultiváció a bányászattal tönkretett terület helyreállítása és új hasznosítása; sok fejlett országban kötelező.
+- A Cospudener See helyén barnakőszénbánya működött: 32 millió tonna szenet termeltek ki, közben kb. 116 hektár ligeterdő pusztult el.
+- A bányát 1990-ben helyi polgári kezdeményezés közreműködésével zárták be, a helyreállítás 1991-ben kezdődött.
+- Ma tó, homokos strand, golfpálya és szabadidőközpont van a helyén: a táj értéke és az idegenforgalom nőtt, a bányászati munkahelyek viszont megszűntek.
+S A világ energiaellátásának több mint négyötöde ma is kőolajra, kőszénre és földgázra épül. A szénbányászat súlypontja Ázsiába, elsősorban Kínába került, a fejlett országokban visszaszorult. A fogyó készletek miatt egyre károsabb módszerekkel, például olajhomok fejtésével is termelnek ki olajat. A közlekedésben az elektromos autók terjedése csökkentheti az olajfüggést. A bányászat tájsebeit rekultivációval lehet gyógyítani, erre jó példa a Lipcse melletti Cospudener See.
+# 1002
+= Miért terjednek a megújulók?
+? Mi segítette a megújuló energiaforrások térnyerését?
+? Mely országok állítják elő áramukat szinte teljesen megújuló forrásból?
+- A megújuló energiaforrások használata során nem, vagy a fosszilis tüzelésnél jóval kevesebb szén-dioxid terheli a légkört, ezért nevezik „zöldnek”.
+- Terjedésüket a klímacélok, a javuló hatásfok, az olcsóbbá váló berendezések és az importfüggőség csökkentésének szándéka segíti.
+- Kína ma a világ legnagyobb beruházója és gyártója a nap- és a szélenergia területén.
+- Áramát legalább 90%-ban megújulókból termeli például Izland, Norvégia, Albánia, Paraguay, Costa Rica, Nepál, Bhután, Etiópia és a Kongói DK.
+- Ezek között fejlett és szegény ország is van; legtöbbjük fő forrása a hegyvidéki vagy bővizű folyók energiája.
+= Vízenergia
+? Mekkora a vízenergia szerepe a világ áramtermelésében?
+? Milyen előnyei és hátrányai vannak a nagy vízerőműveknek?
+- A vízenergiát hasznosítja az ember a legrégebb óta; a világ villamos áramának kb. 15%-át adja, ezzel a legfontosabb megújuló áramforrás.
+- A legnagyobb vízerőmű Kínában, a Jangcén épült Három-szurdok-gát; átlagosan kb. hatszor annyi áramot ad évente, mint a paksi atomerőmű.
+- Előnyei: olcsó és tiszta üzem, jól szabályozható termelés, árvízvédelem, öntözés, javuló hajózás.
+- Hátrányai: lakosság áttelepítése, elárasztott földek és élőhelyek, a hordalék visszatartása, a halak vándorlásának akadályozása.
+- A hallépcső a gát mellett kialakított átjáró, amelyen a vándorló halak feljebb juthatnak. A Vaskapu gátja miatt a nagy tokfélék (például a viza) nem érnek fel a magyar Dunára.
+- A gát vitát okozhat a folyó menti országok között, ilyen a Kék-Níluson épült etióp gát ügye Egyiptommal és Szudánnal.
+= Vízerőművek Albániában és Magyarországon
+? Miért nagy Albánia vízenergia-készlete, és miért sérülékeny az ellátása?
+? Miért csekély a vízenergia szerepe hazánkban?
+- Albánia hegyvidéki ország bő csapadékkal, ezért nagy esésű folyóin szinte teljes áramtermelését vízerőművek adják, főként a Drin három nagy duzzasztója.
+- Csapadékos időben áramot ad el, a száraz mediterrán nyáron viszont kevés a víz, és behozatalra szorul.
+- A kis teljesítményű erőművek egy kisvárost láthatnak el, és a nagyoknál kevésbé alakítják át a környezetet.
+- Magyarország nagyrészt síkság, folyóinak esése kicsi, ezért kevés vízenergia hasznosítható gazdaságosan.
+- Hazai vízerőmű működik például Tiszalöknél és Kiskörénél a Tiszán, valamint a Rábán és a Hernádon.
+- A bős–nagymarosi vízlépcső ellen az 1980-as években erős környezetvédő mozgalom indult a Duna élővilága, az ivóvízkincs és a Dunakanyar tája miatt; Nagymarosnál végül nem épült meg.
+= Napenergia és szélenergia
+? Hol érdemes naperőművet és szélparkot létesíteni?
+? Milyen előnyeik és hátrányaik vannak?
+- A napelem közvetlenül áramot termel, a napkollektor vizet melegít vagy fűtést segít.
+- A napelem kis eszközökhöz (közúti jelzés, parkolóautomata, térvilágítás) és óriási napelemparkokhoz egyaránt alkalmas, sok napsütés kell hozzá.
+- Szélparkot oda érdemes telepíteni, ahol erős és egyenletes a szél: tengerpartokra, sekély tengerekre, nyílt síkságokra, hegygerincekre.
+- Közös hátrányuk, hogy termelésük az időjárástól és a napszaktól függ, ezért tárolásra vagy tartalék erőművekre van szükség.
+- A szélturbina zajjal jár, megváltoztatja a tájképet és veszélyes lehet a madarakra; a napelempark nagy területet foglal.
+- Kaposvár mellett 2021-ben 100 MW-os napelempark indult, akkor ez volt az ország legnagyobbja. Azóta a napenergia a hazai áramtermelés egyik fő forrásává vált.
+= Geotermikus energia
+? Milyen földtani adottság kell a földhő hasznosításához?
+? Miért kedvező Magyarország helyzete?
+- A geotermikus energia a Föld belső hője; fűtésre és magas hőmérsékletnél áramtermelésre is használható.
+- Kedvező ott, ahol a magma közel van a felszínhez: Izland távolodó lemezek határán és forró ponton, Kenya a Kelet-afrikai-árokrendszerben fekszik.
+- Kenya áramának csaknem felét földhőből nyeri. Izland áramának kisebb részét termeli belőle, de otthonai többségét ezzel fűti.
+- Magyarország alatt vékony a kéreg, ezért lefelé az átlagosnál gyorsabban, kilométerenként kb. 50 °C-kal nő a hőmérséklet.
+- A hazai hévizeket fürdőkben, üvegházak és lakások fűtésére használják, például Szegeden; áramtermelésre kevés helyen alkalmasak.
+= Biomassza
+? Milyen anyagok tartoznak a biomasszához?
+? Miért vitatott az energianövények termesztése?
+- Biomassza minden növényi és állati eredetű szerves anyag: tűzifa, mezőgazdasági és erdészeti maradvány, trágya, szerves hulladék, szennyvíz.
+- Leggyakoribb formája a tűzifa; a hagyományos hőerőművekben is elégethető, a trágyából és a szennyvízből biogáz fejleszthető.
+- Energianövény az energiafűz, az akác, a repce (biodízel), a kukorica és a cukornád (bioetanol).
+- Elvileg szénsemleges: elégetésekor annyi szén-dioxid szabadul fel, amennyit a növény élete során megkötött. A szállítás és a feldolgozás viszont kibocsátással jár.
+- Hátránya, hogy az energianövény elveheti a helyet az élelmiszernövénytől, és drágíthatja az élelmet; a túlzott fakitermelés pedig az erdőt pusztítja.
+- A fenntarthatóság feltétele, hogy ne használjunk fel több fát és növényt, mint amennyi ugyanannyi idő alatt újranő.
+S A megújuló energiaforrások a klímavédelem és az importfüggőség csökkentésének fő eszközei. A legtöbb zöld áramot ma a vízerőművek adják, de leggyorsabban a nap- és a szélenergia bővül. Mindegyik forrás csak megfelelő természeti adottságok mellett hatékony, és mindegyiknek van környezeti ára is. Magyarországon elsősorban a napenergia, a földhő és a biomassza hasznosítása ígéretes, a vízenergiáé kevésbé.
+# 1003
+= Az atomenergia szerepe a világban
+? Mely országok termelnek sok atomenergiát?
+? Miért nincs atomerőmű a legtöbb szegény országban?
+- A világon kb. 440 atomreaktor működik valamivel több mint 30 országban, és az áram mintegy tizedét adják.
+- A legnagyobb atomerőművi teljesítmény az USA-ban, Franciaországban és Kínában van; jelentős Oroszország, Japán és Dél-Korea is.
+- Arányában Franciaország vezet: áramának nagyjából kétharmadát atomerőművek termelik.
+- Kevés reaktorral is nagy lehet a szerepe: Szlovákiában, Magyarországon és Belgiumban az áram igen jelentős részét adja.
+- A fejlődő országok többsége nem épít atomerőművet, mert hatalmas tőke, képzett szakember, fejlett hálózat és szigorú felügyelet kell hozzá.
+= Érvek és ellenérvek
+? Milyen előnyei vannak az atomenergia békés felhasználásának?
+? Milyen kockázatok szólnak ellene?
+- Előny: működés közben nem termel szén-dioxidot, egyenletesen, időjárástól függetlenül ad nagy mennyiségű áramot.
+- Előny: kevés fűtőanyag sok energiát ad, a fűtőelem pedig évekre előre tárolható.
+- Hátrány: az építés nagyon drága és lassú, az urán pedig nem megújuló energiaforrás.
+- Hátrány: ritkán, de súlyos baleset történhet, a radioaktív hulladékot pedig nagyon hosszú ideig kell elzárni.
+- Az országok eltérően döntenek: Németország 2023-ban leállította utolsó reaktorait, Franciaország és Kína viszont újakat tervez vagy épít.
+= Az atomerőmű működése
+? Hogyan lesz az uránból villamos áram?
+? Miért van szükség dúsításra és hűtővízre?
+- Fűtőanyagként urán, plutónium vagy tórium jöhet szóba; a legtöbb erőmű az urán 235-ös izotópját használja.
+- A természetes uránnak csak 0,7%-a U-235, ezért dúsítással növelik az arányát.
+- A folyamat: uránbányászat, dúsítás, fűtőelemgyártás, maghasadás a reaktorban, gőzfejlesztés, gőzturbina, áramfejlesztő, elektromos hálózat.
+- Az atommagok hasadása hőt termel; a hő vizet forral, a gőz turbinát hajt, mint a hagyományos hőerőművekben.
+- A turbinákból érkező gőz lecsapatásához sok hűtővíz kell, ezért az atomerőművek folyó vagy tenger mellé épülnek.
+- A visszaengedett melegebb vízben kevesebb az oldott oxigén, ez megváltoztathatja a folyó élővilágát, ezért a vízhőfokot korlátozzák.
+= A paksi atomerőmű
+? Mennyi ideig működhetnek a paksi blokkok?
+? Mi a Paks II. beruházás célja?
+- Hazánk egyetlen atomerőműve Pakson, a Duna mellett működik. Négy blokkja 1982 és 1987 között indult el, összteljesítményük kb. 2000 MW.
+- Ez adja a hazai áramtermelés közel felét.
+- Az eredetileg 30 évre tervezett üzemidőt 20 évvel meghosszabbították, így a blokkok engedélye 2032 és 2037 között jár le. Már a további hosszabbítást is előkészítik.
+- A Paks II. két új, egyenként 1200 MW-os blokkból állna, tervezett üzemidejük 60 év.
+- Az új blokkokat eredetileg a 2020-as évek végére várták, de a munkák csúsznak, így a 2030-as években készülhetnek el.
+= Atomerőmű-balesetek
+? Melyek voltak a legsúlyosabb atomerőmű-balesetek?
+? Mi volt az okuk, és mi lett a következményük?
+- Csernobil (Ukrajna, akkor Szovjetunió), 1986: hibás kísérlet és tervezési hiányosságok miatt felrobbant egy reaktor. Sugárzó anyag szóródott szét Európában.
+- Csernobil környezeti katasztrófa volt: kb. 30 km sugarú zónát ürítettek ki, Pripjaty városa elnéptelenedett.
+- Fukusima (Japán), 2011: erős tengerrengés után szökőár öntötte el az erőművet, leállt a hűtés, a fűtőelemek megolvadtak.
+- Three Mile Island (USA), 1979: részleges zónaolvadás történt, de kevés sugárzó anyag jutott ki.
+- A balesetek után szigorították a biztonsági előírásokat, és több országban megrendült a bizalom az atomenergiában.
+= A radioaktív hulladék elhelyezése
+? Hogyan csoportosítjuk a radioaktív hulladékokat?
+? Miért Bátaapátiban épült tároló?
+- Kis és közepes aktivitású hulladék például a szennyeződött védőruha és szerszám; nagy aktivitású a kiégett fűtőelem.
+- A sugárzás károsítja az élő sejteket és az örökítőanyagot, daganatos betegséget okozhat, ezért a hulladékot el kell zárni az élővilágtól.
+- A tárolókőzet legyen szilárd, repedésmentes és vízzáró, hogy több százezer évig se jusson ki sugárzó anyag.
+- A paksi kis és közepes aktivitású hulladék Bátaapátiba kerül: a föld alatti tárolót 2012-ben adták át a Mórágyi-rög gránitjában, 250 m mélyen.
+- A hordókat betonnal kiöntött konténerekbe zárják; a számítások szerint 600–1000 évig biztonságos a tárolás.
+- A kiégett fűtőelemeket egyelőre a paksi átmeneti tárolóban őrzik; végleges helyüket a Nyugat-Mecsek agyagkőzetében, Boda térségében kutatják.
+S Az atomenergia a világ áramának mintegy tizedét adja, Magyarországon viszont a hazai termelés közel felét. Nagy előnye a szén-dioxid-mentes, egyenletes termelés, hátránya a drága építés, a ritka, de súlyos balesetek veszélye és a radioaktív hulladék. Az erőműben az urán maghasadásának hője gőzt fejleszt, amely turbinát hajt. A paksi hulladék kis és közepes aktivitású része a bátaapáti gránitba kerül, a nagy aktivitású hulladék végleges elhelyezése még megoldásra vár.
+# 1004
+= Az ipar nyersanyagai
+? Mit nevezünk ásványi nyersanyagnak, és hogyan csoportosítjuk?
+? Mit jelent: „ma még csak kőzet, holnap már érc”?
+- Az ásványi nyersanyag a földkéregben felhalmozódott, bányászattal kitermelhető anyag, amelyet az ipar vagy az energiatermelés hasznosít.
+- Fő csoportjai: energiahordozók, ércek, nemérces nyersanyagok (például kősó, kálisó) és építőanyagok.
+- Ércnek azt a kőzetet nevezzük, amelyből gazdaságosan nyerhető ki fém. Ha nő a fém ára vagy fejlődik a technika, egy addig haszontalan kőzet is érccé válhat.
+- A nyersanyagok zöme nem megújuló: a telepek évmilliók alatt keletkeztek, készletük véges.
+- A nyersanyagok árát a világpiac alakítja, ezért a főként nyersanyagot eladó szegény országok bevételei erősen ingadoznak.
+= Vasérc és acél
+? Hol bányásznak sok vasércet?
+? Hogyan lesz a vasércből acél?
+- A vasérc az acélgyártás alapanyaga; a legnagyobb termelők közé tartozik Ausztrália, Brazília, Kína és India.
+- Kiruna a svéd vasércbányászat híres központja: föld alatti bánya az északi sarkkörön túl. A bánya okozta süllyedés miatt a városközpontot áthelyezik.
+- A nagyolvasztóba vasérc, koksz és mészkő kerül, a termék a nyersvas.
+- A nyersvasból a széntartalom csökkentésével acél készül, ebből gyártanak gépeket, járműveket, síneket és épületszerkezeteket.
+- Hazánkban Rudabányán folyt vasércbányászat, 1985-ben szűnt meg.
+= Bauxit és alumínium
+? Milyen éghajlaton keletkezik a bauxit, és hol található?
+? Miért érdemes az alumíniumot újrahasznosítani?
+- A bauxit meleg, csapadékos éghajlaton, mállással keletkezik; a legtöbbet Guineában, Ausztráliában és Kínában termelik ki.
+- Emelt szint: a lateritbauxit szilikátos kőzetek trópusi kilúgozódásával jön létre, a karsztbauxit mészkő és dolomit mélyedéseiben halmozódott fel.
+- Hazai telepei a Bakonyban és a Vértesben karsztbauxitok; a bányászat mára lényegében megszűnt.
+- A gyártás lépései: bauxit, timföld, majd elektrolízissel alumínium. Az utolsó lépés rengeteg villamos energiát igényel.
+- Az újraolvasztáshoz az elsődleges gyártás energiájának csak kb. 5%-a kell, ezért a hulladék alumínium értékes nyersanyag.
+= Más ércek és építőanyagok
+? Hogyan keletkeznek az érctelepek?
+? Mire használják a nemérces nyersanyagokat?
+- Emelt szint: magmás ércképződés során a lehűlő magmából és a forró oldatokból dúsulnak fel a fémek, például a króm, a nikkel és a réz.
+- Emelt szint: üledékes ércképződés eredménye a bauxit, sok vas- és mangántelep, valamint a folyók hordalékában felhalmozódó arany.
+- Emelt szint: a nehézfémek ércásványai közé tartozik a magnetit, a hematit és a galenit; a színesfémek ércásványai például a kalkopirit (réz) és a szfalerit (cink).
+- Emelt szint: a nemesfémek ércásványai mellett az arany, az ezüst és a platina gyakran tiszta fémként, termésállapotban is előfordul.
+- A világ legnagyobb rézérctermelője Chile. Hazánkban Recsk mélyén van jelentős, kiaknázatlan rézérctelep, Úrkúton mangánércet bányásztak.
+- A kősó az élelmiszer- és vegyipar, a kálisó a műtrágyagyártás, a kvarchomok az üveggyártás alapanyaga.
+- Az építőipar agyagból téglát és cserepet, mészkőből és agyagból cementet készít, a gipsz vakolóanyag.
+= Ritkaföldfémek és a koltán
+? Mire kellenek a ritkaföldfémek, és melyik ország uralja a piacukat?
+? Milyen társadalmi ára van a koltán bányászatának?
+- A ritkaföldfémek (például a lantán és a neodímium) elektromos autók, szélturbinák és elektronikai eszközök nélkülözhetetlen anyagai. Általában elszórtan, kis töménységben fordulnak elő.
+- Kína a bányászat mintegy kétharmadát, a feldolgozásnak pedig kb. 90%-át adja, ezért sok ország függ tőle.
+- A koltán nem ritkaföldfém, hanem tantál- és nióbiumtartalmú érc; a tantálból apró, nagy teljesítményű kondenzátorok készülnek.
+- 2020-ban a világ koltántermelésének kb. felét a Kongói Demokratikus Köztársaság és Ruanda adta.
+- Kelet-Kongóban fegyveres csoportok ellenőriznek bányákat, gyakori a kényszermunka és a gyerekmunka.
+- A „konfliktusásványokat” hamis papírokkal csempészik tovább, ezért nehéz ellenőrizni a származásukat.
+- A bányászat a gorillák erdeit is pusztítja, tehát veszélyeztetett élőhely sorsa is összefügg a telefonjainkkal.
+= Értékes hulladék: a mobiltelefon
+? Miért érdemes leadni a használt telefont?
+? Miért kevés az újrahasznosított elektronikai hulladék?
+- Egy mobiltelefonban több mint 40-féle kémiai elem van; a fémek közül sok benne a réz, de aranyat is tartalmaz.
+- A világ elektronikai hulladékának kevesebb mint negyedét gyűjtik be és hasznosítják újra szabályosan.
+- A legtöbb alapanyagot olcsóbb bányászni, mint a hulladékból kinyerni, ez fékezi az újrahasznosítást.
+- A szelektív hulladékgyűjtés része, hogy a régi készüléket gyűjtőponton vagy üzletben adjuk le.
+- Emelt szint: a környezetgazdálkodás az erőforrások ésszerű használatát és a szennyezés megelőzését szervezi, ennek része a nyersanyagok visszaforgatása is.
+- A moduláris telefon részei külön cserélhetők, így a készülék tovább használható, és kevesebb nyersanyag kell.
+S Az ipar ércekre, energiahordozókra, nemérces nyersanyagokra és építőanyagokra épül, ezek készlete véges. A vasércből acél, a bauxitból timföldön át alumínium készül. Az elektronikai ipar miatt felértékelődtek a ritkaföldfémek, amelyek piacát Kína uralja, és a koltán, amelynek kongói bányászata súlyos emberi jogi gondokkal jár. A takarékosság, a javítható eszközök és az újrahasznosítás csökkenti a bányászat terheit.
+# 1050
+= Honnan származnak az élelmiszereink?
+? Miért kapható egész évben szinte minden zöldség és gyümölcs?
+? Mi ösztönzi a termelőket a termelés növelésére?
+- Az üvegházak, a hűtött szállítás és a világkereskedelem miatt télen is kapható eper, paradicsom és trópusi gyümölcs.
+- Az ananász, a mangó, a papaja és a maracuja forró övezeti növény, hozzánk nagy távolságból érkezik.
+- A keresletet a növekvő népesség és a fejlett országok lakóinak változó igényei egyaránt bővítik.
+- A messziről szállított vagy fűtött üvegházban nevelt áru előállítása sok energiát igényel; a helyi, idényjellegű termék rendszerint kisebb terhelést jelent.
+= Belterjes és külterjes termelés
+? Mit jelent az intenzív mezőgazdaság?
+? Milyen környezeti ára lehet?
+- Az intenzív (belterjes) gazdálkodás egységnyi területről nagy hozamot ér el sok tőkével, géppel, öntözéssel, műtrágyával és nemesített fajtákkal.
+- Az extenzív (külterjes) gazdálkodás kevés ráfordítással dolgozik, ezért a hozam kisebb; a termelést inkább a terület bővítésével növeli.
+- A nagyüzemi állattartás olcsó húst ad, de sok takarmányt és vizet igényel, és sok trágya keletkezik egy helyen.
+- A szántóföld mesterséges életközösség: kevés fajból áll, és emberi munka nélkül nem maradna fenn.
+- A monokultúra, vagyis egyetlen növény nagy területű, ismételt termesztése kimeríti a talajt és kedvez a kártevőknek.
+= Vegyszerek a környezetben
+? Milyen utakon terjednek a növényvédő szerek?
+? Hogyan kerülhetnek az emberi szervezetbe?
+- A kipermetezett szer egy részét a szél elsodorja, más részét a csapadék kimossa a levegőből vagy a felszíni vizekbe hordja.
+- A szermaradvány a talajból a talajvízbe szivároghat, a kezelt talaj szemcséit pedig a szél viszi tovább.
+- A szerek egy része napfény hatására, illetve a talajban és a vízben kémiai úton és mikrobák révén lebomlik.
+- Az emberhez a terméssel, az ivóvízzel, a belélegzett permettel vagy állati termékekkel juthatnak el.
+- A fölösleges műtrágya nitrátként szennyezi az ivóvizet, a tavakban pedig algásodást okoz.
+= Ökogazdálkodás
+? Mitől „bio” a biotermék?
+? Miért drágább, és hol van rá nagy kereslet?
+- Emelt szint: a biogazdálkodás (ökogazdálkodás) mellőzi a szintetikus műtrágyát és növényvédő szert.
+- Helyettük szerves trágyát, vetésforgót, ellenálló fajtákat és természetes kártevőszabályozást alkalmaz.
+- Az előírások betartását ellenőrző szervezet vizsgálja; az EU-ban a biotermék jelzése a csillagokból álló zöld levél.
+- Drágább, mert kisebb a hozam, több a kézi munka, és az ellenőrzés is pénzbe kerül.
+- Főként a fejlett országokban keresik; ahol a napi élelem is bizonytalan, ott a mennyiség az elsődleges.
+= A GMO-vita
+? Mit jelent a GMO, és hol termesztik?
+? Milyen érvek szólnak mellette és ellene?
+- Emelt szint: a GMO olyan élőlény, amelynek örökítőanyagát génsebészettel módosították, például kártevőnek vagy gyomirtónak ellenálló kukorica, szója, gyapot.
+- 2012-ben 170 millió, napjainkban kb. 200 millió hektáron vetik; a legnagyobb területek az USA-ban, Brazíliában és Argentínában vannak.
+- Mellette szól: kisebb termésveszteség, bizonyos esetekben kevesebb rovarölő szer, tápanyagban dúsabb fajták lehetősége.
+- Ellene szól: függés a vetőmaggyártó cégektől, ellenállóvá váló gyomok és kártevők, beporzással terjedő gének, csökkenő fajtagazdagság.
+- 2013-ban a génmódosított növények kutatói kapták a Világélelmezési Díjat, ami tovább élénkítette a vitát.
+- Magyarországon az Alaptörvény GMO-mentes mezőgazdaságot ír elő; ez piaci előny is a mentes terméket kereső vevőknél.
+= Éghajlatváltozás és mezőgazdaság
+? Hogyan hat az éghajlatváltozás a termelésre?
+? Hogyan járul hozzá a mezőgazdaság a felmelegedéshez?
+- A mezőgazdaság térbeli rendjét az éghajlat, a talaj és a domborzat szabja meg; közülük az éghajlat a legfontosabb.
+- Emelt szint: a klímaválság a felgyorsult felmelegedés és következményeinek együttese. A Föld átlaghőmérséklete az iparosodás előttihez képest már több mint 1 °C-kal nőtt, a legerősebben az északi sarkvidék melegszik.
+- Következmények: gyakoribb aszály, hőhullám, felhőszakadás, új kártevők, a termesztési övezetek eltolódása a sarkok felé.
+- A magasabb szélességeken hosszabbodhat a tenyészidő, a száraz térítői és mediterrán vidékeken viszont csökkenhet a termés.
+- A mezőgazdaság maga is kibocsátó: a kérődzők és az árasztott rizsföldek metánt, a műtrágyázott talajok dinitrogén-oxidot juttatnak a légkörbe.
+= Új utak: okosüvegház és új növények
+? Hogyan függetlenítheti a termelést az időjárástól az okosüvegház?
+? Milyen lehetőség és kockázat rejlik az új növényekben?
+- Az okosüvegházban számítógépes vezérlés szabályozza a fényt, a vizet, a hőt és a szén-dioxidot, így egész évben lehet termelni.
+- Egy magyar fejlesztés a tervezői szerint 90–95%-kal kevesebb vízzel, vegyszerek nélkül több mint 50-féle növényt tud nevelni.
+- Hátránya a magas beruházási költség, ezért a szegény országokban csak támogatással terjedhet.
+- A meleg- és fényigényes édesburgonya hazai termesztése is terjed, részben a melegedő éghajlat miatt.
+- Az új fajok bővítik a kínálatot, de új kártevőket hozhatnak be, egyes növények pedig özönfajként elszaporodhatnak.
+S A növekvő igényeket a mezőgazdaság főként intenzív termeléssel elégíti ki, ez azonban terheli a talajt, a vizet és az élővilágot. Az ökogazdálkodás kíméletesebb, de drágább; a génmódosított növények termesztése erősen vitatott, Magyarország GMO-mentes maradt. Az éghajlatváltozás átrendezi a termesztés feltételeit, miközben a mezőgazdaság maga is üvegházhatású gázokat bocsát ki. Az okosüvegházak és az új növények segíthetnek, de nem mindenhol megfizethetők.
+# 1051
+= Éhezés és elhízás egyszerre
+? Hány embert érint az éhezés, és hol?
+? Mit mutatnak az adatok a túlsúlyról?
+- A FAO, az ENSZ római székhelyű élelmezésügyi és mezőgazdasági szervezete 2021-ben akár 811 millió alultáplált emberről számolt be.
+- Ez az emberiség kb. tizede volt; az arány azóta kissé csökkent, de továbbra is több százmillióan éheznek.
+- A legtöbb éhező Ázsiában él, a népességhez viszonyított arány viszont Afrikában a legnagyobb.
+- Az élelmezési bizonytalanság a nőket jobban sújtja, mint a férfiakat.
+- Közben több mint kétmilliárd ember túlsúlyos, közülük több százmillióan elhízottak. A hiány és a bőség tehát egyszerre globális probléma.
+= Az éhezés formái
+? Miben különbözik a mennyiségi és a minőségi éhezés?
+? Milyen következményei vannak?
+- Alultápláltság: a szervezet tartósan kevesebb energiához és fehérjéhez jut a szükségesnél.
+- Emelt szint: minőségi éhezés esetén az energia elegendő, de hiányzik a fehérje, a vitamin vagy az ásványi anyag, például a vas és a jód.
+- Egyoldalú táplálkozás akkor alakul ki, ha az étrend szinte csak egy alapélelmiszerre, például rizsre, kukoricára vagy maniókára épül.
+- Következményei: fertőzésekre fogékony szervezet, gyermekeknél lassabb növekedés és tanulási nehézség, felnőtteknél gyengébb munkaképesség.
+- Éhínségről akkor beszélünk, ha az élelem súlyos hiánya egy térségben tömeges halálozást okoz.
+- A fő éhségövezet a Szahara alatti Afrika, különösen a Száhel és Kelet-Afrika, valamint Dél-Ázsia egyes részei.
+= Az éhezés okai
+? Milyen természeti okok vezetnek éhezéshez?
+? Milyen társadalmi és gazdasági okai vannak?
+- Természeti okok: aszály, trópusi viharok és árvizek, talajpusztulás, elsivatagosodás; ezeket az éghajlatváltozás súlyosbítja.
+- Afrika és Ázsia egyes részein a népesség gyorsabban nő, mint az élelmiszer-termelés.
+- A jó földek egy részén korszerű ültetvények exportra termelnek kávét, kakaót, fűszert és virágot.
+- A helyi ellátást adó gazdaságok aprók, eszközeik kezdetlegesek, a szegény országoknak pedig nincs pénzük behozatalra.
+- A háború elűzi a gazdákat és megbénítja a szállítást; sok mai éhínség fő oka fegyveres konfliktus.
+- Emelt szint: élelmezési válság alakul ki, ha terméskiesés, háború vagy áremelkedés miatt sokan nem jutnak elegendő vagy megfizethető élelemhez.
+= A fajtagazdagság csökkenése
+? Miért veszélyes, ha kevés fajtát termesztünk?
+? Mit mutat Srí Lanka és India példája?
+- Srí Lankán az egykori 2000 rizsfajtából a forrás szerint már csak 5-öt termesztenek.
+- Indiában valaha 30 ezer rizsváltozat élt, ma kb. 20 adja a termés háromnegyedét.
+- A genetikailag egyforma növényállományt egyetlen kártevő vagy betegség is végigpusztíthatja.
+- A régi fajták megőrzése tartalékot jelent az éghajlatváltozáshoz való alkalmazkodáshoz.
+= A bőség ára
+? Miért jellemző a fejlett világra az élelmiszer-túltermelés?
+? Milyen következményei vannak a túlfogyasztásnak?
+- Az élelmiszer-túltermelés oka az intenzív gazdálkodás és az állami támogatás: a kínálat meghaladja a fizetőképes keresletet.
+- A túlfogyasztás hulladékkal, nagy energia- és vízigénnyel, pazarlással jár; a megtermelt élelmiszer jelentős része kidobásra kerül.
+- Az elhízáshoz kapcsolódó betegségek növelik az egészségügyi kiadásokat és gyengítik a munkaerőt.
+- A leszakadó rétegek élelmezése a gazdag országokban is gond, rajtuk például élelmiszerbankok segítenek.
+= A Túlfogyasztás Napja
+? Mit jelöl a Túlfogyasztás Napja?
+? Miért esik országonként más időpontra?
+- A Túlfogyasztás Napja az a nap, amikorra az emberiség elhasználja a Föld által egy év alatt megújítani képes erőforrásokat.
+- 2021-ben július 29-re esett; Magyarországra számítva a forrás június 8-át adja meg.
+- Az 1970-es évek óta egyre korábbra került, 2020-ban a járvány miatt átmenetileg későbbre tolódott.
+- Alapja az ökológiai lábnyom: az a terület, amely a fogyasztásunk kiszolgálásához és a hulladékunk elnyeléséhez kell.
+- A gazdag fogyasztói társadalom lábnyoma nagy, ezért náluk korán jön el ez a nap; a szegény országokban év végén vagy egyáltalán nem.
+= Méltányosabb élelmiszer-kereskedelem
+? Mi a fair trade célja?
+? Kihez kerül a banán árának nagy része?
+- A fair trade (méltányos kereskedelem) olyan árat biztosít a fejlődő országbeli termelőnek, amely fedezi a munkabért, a költségeket és a környezet kímélését.
+- A banán árából a tankönyvi példa szerint csak 4% jut a munkásoknak és 20% az ültetvény tulajdonosának.
+- A többi a szállításé (23%), az uniós vámé (12%), a közvetítőé (12%) és a kiskereskedőé (29%).
+- Az élelmiszer-önrendelkezési mozgalmak a helyi termelést támogatják; a tudatos fogyasztói közösség tagjai helyi, idényjellegű vagy méltányos árut vesznek, és megosztják a fölösleges élelmiszert.
+- A segélyszállítmány csak átmeneti enyhülés; tartós megoldás a helyi termelés, az oktatás, az öntözés, az utak fejlesztése és a béke.
+S A világon egyszerre van jelen az éhezés és a túlfogyasztás: százmilliók alultápláltak, miközben több mint kétmilliárd ember túlsúlyos. Az éhezés természeti, népesedési, gazdasági és politikai okok együtteséből ered, legsúlyosabban a Szahara alatti Afrikát érinti. A fejlett országok túltermelése és pazarlása a környezetet terheli, ezt a Túlfogyasztás Napja jól szemlélteti. A méltányos kereskedelem, a helyi termelés és a tudatos vásárlás mérsékelheti az ellentmondásokat.
+# 1052
+= Táplálkozás és életminőség
+? Mire van szüksége a szervezetnek a táplálékból?
+? Mitől függ az energiaigény?
+- A táplálék energiát és építőanyagot ad; a megfelelő ellátás az egészség, a tanulás és a munkaképesség feltétele.
+- Fő tápanyagok: fehérjék, zsírok, szénhidrátok. Rajtuk kívül vitaminra, ásványi anyagra, rostra és vízre is szükség van.
+- A zsírok egységnyi tömege több mint kétszer annyi energiát ad, mint a szénhidrátoké vagy a fehérjéké.
+- Az energiaigény egyénenként eltér: függ például az életkortól, a testmozgástól és a hőmérséklettől, hidegben nagyobb.
+= Hiány és többlet a szervezetben
+? Mi történik tartós éhezéskor?
+? Miben más a fejlett világ táplálkozási gondja?
+- A fel nem használt tápanyagot a szervezet glikogénként és zsírként raktározza, ezért rövid ideig nélkülözni is képes.
+- Tartós éhezéskor a test saját fehérjéit is lebontja, ezért legyengül.
+- A fejlett országokban általában nem a mennyiség hiányzik, hanem az arányok tolódtak el: sok a cukor, a só és a telített zsír, kevés a rost.
+- Az eltolódott arány és a mozgásszegény életmód a lakosság szintjén több szív- és érrendszeri betegséggel és 2-es típusú cukorbetegséggel jár együtt.
+= Élelmiszer-jelölés és fogyasztóvédelem
+? Mire szolgál a csomagoláson a tápértékjelölés?
+? Hogyan véd a fogyasztóvédelem?
+- A gyártónak fel kell tüntetnie az élelmiszer összetevőit és tápanyagtartalmát.
+- A referencia beviteli érték (RBÉ) egy átlagos felnőttre számolt viszonyítási alap a termékek összehasonlításához, nem egyénre szabott előírás.
+- A vitaminoknál és ásványi anyagoknál a csomagolás százalékban mutatja, mekkora részét fedezi a termék az átlagos napi szükségletnek.
+- Emelt szint: a fogyasztóvédelem jogszabályokkal és ellenőrzéssel óvja a vásárlók egészségét, biztonságát és pénzét, fellép a megtévesztő reklám ellen.
+- A tájékozott vásárlók igényei a gyártókat is egészségesebb termékek felé terelhetik.
+= Táplálkozási modellek és irányzatok
+? Mire valók a táplálkozási modellek?
+? Miért választanak az emberek különböző irányzatokat?
+- A modellek ábrával szemléltetik az élelmiszercsoportok egymáshoz viszonyított ajánlott arányát.
+- Ismert forma a táplálkozási piramis, amely az 1990-es években terjedt el; Magyarországon újabb modell az OKOSTÁNYÉR.
+- Az ajánlások az új kutatásokkal változnak, és országonként a helyi ételekhez igazodnak.
+- Irányzatok: vegetáriánus (hús nélkül), vegán (állati termék nélkül), flexitáriánus (kevés hússal), paleo (gabona és tejtermék nélkül).
+- A választás oka lehet egészségi, erkölcsi, vallási vagy környezeti.
+- Emelt szint: a vízlábnyom a termék előállításához összesen felhasznált édesvíz mennyisége; a marhahúsé jóval nagyobb, mint a legtöbb növényi élelmiszeré.
+= Változó étkezési szokások
+? Hogyan alakította át az életszínvonal emelkedése az étkezést a fejlett országokban?
+? Hogyan avatkozott be az állam?
+- Az 1980-as évektől a fejlett világban terjedtek a gyorséttermek, a cukros üdítők, az édességek és a sós készételek, különösen a fiatalok között.
+- Szerepet játszott benne a reklám, a kevesebb szabadidő, a stressz és az ülő életmód.
+- Leglátványosabb következménye a túlsúlyos népesség arányának gyors növekedése.
+- Több ország szigorította a reklámozást; Magyarországon az iskolai büfék kínálatát is szabályozták, és 2011-től népegészségügyi termékadót vezettek be.
+= Globális ízek, helyi hagyományok
+? Hogyan terjed a globalizált étkezés a fejlődő országokban?
+? Mi szól a helyi ételek megőrzése mellett?
+- A 21. század elejére a gyorsétteremláncok és a világmárkák a fejlődő országok városaiban is megjelentek.
+- A jómódú városiak körében a készételek és a világtermékek a jólét jelképévé váltak, a hagyományos étrend inkább a falusi, szegényebb rétegeknél maradt fenn.
+- Emiatt sok fejlődő országban egymás mellett van az alultápláltság és az elhízás.
+- A tájjellegű ételek a kulturális örökség részei, helyi alapanyagra épülnek, és az idegenforgalmat is segítik.
+- A nagy konyhák az éghajlatot tükrözik: a mediterránra az olívaolaj, a hal és a zöldség, a kelet-ázsiaira a rizs és a szója jellemző.
+= Étrend-kiegészítők és mesterséges élelmiszerek
+? Miért kell óvatosan fogadni a „csodaszereket”?
+? Mi a laboratóriumi hús, és miért kísérleteznek vele?
+- A vitaminok, étrend-kiegészítők és fogyókúrás szerek nagy üzletet jelentenek, a reklám ígérete azonban nem bizonyíték.
+- A kiegészítő nem helyettesíti a változatos étkezést; egészségi kérdésben orvos vagy dietetikus ad megbízható tanácsot.
+- A laboratóriumi hús állati őssejtekből tenyésztett izomszövet; az első ilyen hamburgert 2013-ban mutatták be.
+- Célja, hogy kevesebb állattal, földdel és kibocsátással lehessen kielégíteni a növekvő húskeresletet.
+- Elterjedését a magas ár, a nagyüzemi gyártás nehézsége, energiaigénye és a fogyasztók bizalmatlansága akadályozza; néhány ország engedélyezte, mások tiltják.
+- Növényi alapú tej- és húshelyettesítők, például szójából vagy csillagfürtből, már sok boltban kaphatók.
+S A táplálkozás minősége meghatározza az egészséget, a munkaképességet és végül a társadalom fejlődését. A szegény térségekben a hiány, a fejlett világban inkább a tápanyagok arányának eltolódása okoz népegészségügyi gondot. A globalizáció világszerte hasonló termékeket terjeszt, és háttérbe szoríthatja a helyi konyhákat. Az élelmiszer-jelölés, a szabályozás és az oktatás a tudatos választást segíti. Az új élelmiszerek ígéretesek, de még sok a nyitott kérdés.
+# 1100
+= A Föld népességének növekedése
+? Mikor érte el a népesség az egyes milliárdokat?
+? Hogyan változott a növekedés üteme?
+- A Föld népessége 1804 körül érte el az 1 milliárdot, 1927-ben a 2, 1960-ban a 3, 1974-ben a 4 milliárdot.
+- 1987-ben 5, 1999-ben 6, 2011-ben 7, 2022 novemberében pedig 8 milliárdan lettünk.
+- A második milliárdhoz még 123 év kellett, a legutóbbiakhoz már csak 11–13 év.
+- 2019 és 2020 között kb. 81 millió fővel nőtt a népesség, ez naponta több mint 220 ezer embert jelent.
+- A növekedés üteme az 1960-as évek vége óta lassul; az ENSZ bizonytalan előrejelzése szerint a népesség a 2080-as években 10 milliárd fölött tetőzhet.
+= Népességrobbanás és hatásai
+? Mi a népességrobbanás, és mi okozza?
+? Milyen gondokat von maga után?
+- Népességrobbanás: a lakosságszám rendkívül gyors növekedése, mert a halandóság már csökken, a születésszám viszont magas marad.
+- Okai: védőoltások, antibiotikumok, tisztább ivóvíz, jobb higiénia és több élelem.
+- Európában a 18–19. században zajlott le, a fejlődő országokban a 20. század közepén indult meg.
+- Több ivóvíz, élelem, energia, lakás és közlekedés kell hozzá, és több hulladék keletkezik.
+- A népességrobbanás globális probléma, de a környezet terhelése a fogyasztás szintjétől is függ, nem csupán a lélekszámtól.
+= Demográfiai mutatók
+? Hogyan számítjuk ki a népességszám természetes változását?
+? Milyen értékek fordulnak elő a világon?
+- A születési arány az 1000 lakosra jutó évi élveszületések, a halálozási arány az 1000 lakosra jutó évi halálozások száma; mértékegysége az ezrelék (‰).
+- A kettő különbsége a természetes népmozgalom: pozitív értéke természetes szaporodás, negatív értéke természetes fogyás.
+- A tényleges népességváltozáshoz a vándorlást is hozzá kell számítani. Népességfogyás akkor van, ha a kettő összege negatív.
+- A születési arány kb. 6 és 45‰ között változik, a halálozási arány a legtöbb országban 15‰ alatt marad.
+- Példa 2021-ből: Nigériában 34,4‰ a születés és 8,9‰ a halálozás, a természetes szaporodás tehát kb. 25,5‰.
+- Példa 2021-ből: Magyarországon a becslés szerint 8,7‰ és 12,9‰, vagyis kb. 4,2‰ a természetes fogyás.
+= Miért csalóka a halálozási arány?
+? Miért lehet alacsony a halálozási arány egy szegény országban?
+? Melyik mutató árul el többet a fejlettségről?
+- A fejlődő országokban kicsi a halálozási arány, mert sok a fiatal, és az egészségügyi ellátás is javult.
+- A fejlett országokban azért nagyobb, mert a lakosság jelentős része 65 évesnél idősebb.
+- A fejlettségről a születési arány, a csecsemőhalandóság és a születéskor várható átlagos élettartam többet mond.
+- A korfa a népesség kor és nem szerinti összetételét ábrázolja: a piramis alakú fiatalodó társadalomra, az urna alakú elöregedőre utal.
+= A népesedési átmenet
+? Milyen szakaszai vannak a népesedési átmenetnek?
+? Mely országok tartoznak egy-egy szakaszhoz?
+- A népesedési átmenet (demográfiai átmenet) során a magas születési és halálozási arányt alacsony értékek váltják fel.
+- 1. szakasz: mindkét arány magas, a népesség alig nő. Ma már csak elzárt természeti népeknél, például Amazóniában fordulhat elő.
+- 2. szakasz: a halálozás gyorsan csökken, a születés magas marad, a növekedés robbanásszerű; ide áll közel Afganisztán és Nigéria.
+- 3. szakasz: a születések száma is csökken, a növekedés lassul, például Indiában.
+- 4. szakasz: mindkét arány alacsony, a népesség alig változik vagy fogy, például Németországban, Olaszországban és Magyarországon.
+= Mi befolyásolja a gyermekvállalást?
+? Miért születik kevesebb gyermek a fejlődő gazdaságokban és a városokban?
+? Miért marad magas a gyermekszám a szegény falvakban?
+- Hagyományos falusi társadalomban a gyermek munkaerő, és az idős szülők eltartását is biztosítja.
+- A gépesített mezőgazdaság és az ipar kevesebb kézi munkát kíván, viszont iskolázottabb munkaerőt, ezért a gyermeknevelés hosszabb és költségesebb.
+- A városi lakás drága, a gyermek nem keres, hanem tanul, ezért az urbanizáció csökkenti a gyermekszámot.
+- A nők tanulása és munkavállalása későbbre tolja az első gyermek születését.
+- Hat rá a csecsemőhalandóság, a vallás, a hagyomány, a családtervezés lehetősége és az állami támogatás is.
+= Országpéldák
+? Mi jellemző Afganisztán, Brazília, Németország és az USA népesedésére?
+- Afganisztán: szegény, politikailag bizonytalan ország sok önellátó gazdával és nomád pásztorral; születési aránya 36‰ körüli.
+- Brazília: feltörekvő, zömmel keresztény ország; népessége 1980 óta erősen nőtt, de a családok ma már kevés gyermeket vállalnak.
+- Németország: elöregedő társadalom, évtizedek óta több a halálozás, mint a születés; a lakosságszámot a bevándorlás tartja fenn.
+- USA: India és Kína után a harmadik legnépesebb ország, növekedésének fő forrása a bevándorlás.
+- 2023-ban India lélekszámban megelőzte Kínát, ahol a népesség 2022 óta csökken.
+S A Föld népessége két évszázad alatt egymilliárdról nyolcmilliárdra nőtt, de a növekedés üteme már lassul. A népességrobbanást a csökkenő halandóság és a tartósan magas születésszám együtt okozza, ma főként a fejlődő országokban. A természetes szaporodás a születési és a halálozási arány különbsége, hosszú távú változását a demográfiai átmenet modellje írja le. A gazdasági fejlődés, a városiasodás és a nők iskolázottsága csökkenti a gyermekszámot.
+# 1101
+= Mit jelent a túlnépesedés?
+? Minek az aránya alapján dönthető el, hogy egy terület túlnépesedett-e?
+? Miért nem elég a lakosságszámot ismerni?
+- Túlnépesedés: a lakosság száma meghaladja azt, amennyit az elérhető erőforrások tartósan el tudnak látni.
+- Az eltartóképesség az a legnagyobb népesség, amelyet egy terület adottságai és technikai fejlettsége mellett tartósan el lehet látni.
+- Nagy népességű ország sem feltétlenül túlnépesedett, ha sok az erőforrása, például az USA.
+- Kis népességű ország is lehet túlnépesedett, ha kevés a víz, a termőföld vagy az energia.
+- A népsűrűség (fő/km²) önmagában nem elég: sivatagban kevés ember is sok, termékeny síkságon sok is eltartható.
+= A túlnépesedés két útja
+? Hogyan alakul ki a túlnépesedés szegény és gazdag országban?
+? Mit mutat a túlnépesedési lista?
+- Szegény országokban a gyors népességnövekedéssel nem tart lépést az élelem, a munkahely, az iskola és az egészségügyi ellátás.
+- Gazdag országokban a nagy egy főre jutó fogyasztás haladja meg a hazai erőforrásokat.
+- Egy nemzetközi kutatás (Optimum Population Trust) 130 vizsgált ország közül 77-et talált túlnépesedettnek.
+- A lista élén Szingapúr, Izrael és Kuvait állt: jóval több erőforrást használnak, mint amennyi saját területükön van, ezért behozatalra szorulnak.
+- A népességtömörülések, például Kelet-Kína vagy a Gangesz vidéke, termékeny síkságokon és iparosodott térségekben alakultak ki.
+= A túlnépesedés következményei
+? Milyen környezeti és társadalmi terhekkel jár a túlnépesedés?
+- Környezeti hatások: erdőirtás, talajkimerülés, vízhiány, víz- és levegőszennyezés, sok kezeletlen hulladék.
+- Társadalmi hatások: zsúfolt iskolák és kórházak, lakáshiány, nyomornegyedek, munkanélküliség, növekvő bűnözés.
+- Gazdasági hatások: nő az élelmiszer és az energia behozatala, kevés tőke marad fejlesztésre.
+- A zsúfoltság és a rossz közegészségügyi állapot miatt könnyen terjed a járvány, például a kolera.
+= Nigéria
+? Mit mutatnak Nigéria népesedési adatai?
+? Milyen gondokkal küzd az ország?
+- Nigéria Afrika legnépesebb országa több mint 200 millió lakossal.
+- Afrika területének csak kb. 3%-át foglalja el, népességének viszont mintegy 15%-a itt él.
+- Olajban gazdag, mégis nagy tömegek élnek mélyszegénységben.
+- Hiányos az ivóvízellátás, a szennyvízelvezetés és az egészségügy, ezért gyakoriak a járványok.
+- Az alacsony színvonalú oktatás miatt kevés a szakember, a hiányos út- és vasúthálózat a gazdaságot is fékezi.
+= Makoko, a vízre épült nyomornegyed
+? Hol van Makoko, és hogyan élnek a lakói?
+? Milyen kísérletek történtek a helyzet megváltoztatására?
+- Makoko Lagosban, Nigéria legnagyobb városában és gazdasági központjában fekszik, a lagúna partján és vizén.
+- Lakosságát kb. 200 ezerre becsülik; cölöpökre épült faházakban élnek, egy házban akár 6–10 ember.
+- Közlekedni főleg kenuval lehet, nincs vezetékes víz, és az illemhelyek szennyvize a lagúnába folyik.
+- A víz annyira szennyezett, hogy a halászat is ellehetetlenül, az ivóvizet zacskóban árulják.
+- 2012-ben a hatóságok a házak egy részét lebontották; 2013-ban úszó iskola épült, amely 2016-ban viharban összedőlt.
+= Kerala sikeres útja
+? Milyen intézkedésekkel csökkent a születésszám Keralában?
+? Miért különleges Kerala példája?
+- Kerala India délnyugati tengerparti állama, ahol az 1950-es évektől sajátos, oktatásra épülő népesedéspolitikát folytattak.
+- Fejlesztették az iskolákat, csökkentették a felnőttek írástudatlanságát, és egyenlőbb esélyt adtak a lányoknak.
+- Védőoltásokkal csökkentették a csecsemő- és gyermekhalandóságot, így a szülők kevesebb gyermeket is biztonságosnak éreztek.
+- Ingyenes fogamzásgátlást adtak, népszerűsítették a kisebb családot és a későbbi házasságot, a támogatásokat az első két gyermekhez kötötték.
+- Eredmény: 2010 körül egy nőre 1,8 szülés jutott, míg az alacsony jövedelmű országokban 3,5 körüli volt az átlag.
+- Kerala azt mutatja, hogy a születésszám kényszer nélkül, viszonylag alacsony jövedelem mellett is csökkenthető.
+= Kína népesedéspolitikája
+? Milyen szabályokkal korlátozta Kína a születéseket?
+? Mi lett a hosszú távú következménye?
+- A születésszabályozás a gyermekvállalás tudatos befolyásolása felvilágosítással, fogamzásgátlással vagy törvénnyel.
+- Kína az 1970-es években kezdte fékezni a születéseket, az „egyke” politikát 1979–1980-tól alkalmazta.
+- A szabály megszegőit pénzbírsággal és hátrányokkal sújtották; Keralában ezzel szemben az oktatásra és az önkéntességre építettek.
+- Következmény: lassult a növekedés, de gyorsan öregszik a társadalom, fogy a munkaerő, és több a férfi, mint a nő.
+- 2016-tól két, 2021-től három gyermek vállalható, a születésszám mégis tovább csökkent.
+S A túlnépesedés nem egyszerűen sok embert jelent, hanem a népesség és az erőforrások aránytalanságát. Szegény országokban a gyors népességnövekedés, gazdagokban a túlzott fogyasztás vezet hozzá. Nigéria és Makoko példája a hiányos ellátást, a szennyezést és a járványveszélyt mutatja. Kerala oktatással és egészségügyi fejlesztéssel, Kína szigorú korlátozással csökkentette a születések számát, utóbbinak súlyos társadalmi következményei lettek.
+# 1102
+= Az elöregedés okai
+? Mi az öregedő társadalom, és hol jellemző?
+? Milyen folyamatok vezetnek hozzá?
+- Öregedő társadalom az, amelyben magas és növekvő az idősek aránya, a fiataloké pedig csökken.
+- Főként a magas jövedelmű országokra jellemző, például Japánra, Olaszországra, Németországra és Magyarországra.
+- Egyik oka a tartósan alacsony születésszám, a másik a hosszabbodó élettartam.
+- A jólét, az egészségesebb életmód és a fejlett orvosi ellátás növeli a születéskor várható átlagos élettartamot.
+- Ha a halálozás meghaladja a születést, természetes fogyás lép fel; bevándorlás nélkül ez népességfogyáshoz vezet.
+= Japán korszerkezete
+? Hogyan változott a korcsoportok aránya Japánban 1950 és 2020 között?
+? Milyen Japán mai korfája?
+- A 0–14 évesek aránya 1950-ben kb. 35%, 1980-ban 24%, 2020-ban már csak 12% volt.
+- A 65 év felettieké ugyanekkor kb. 5%-ról 9%, majd 28% fölé emelkedett; számuk 4 millióról 36 millióra nőtt.
+- A 15–64 évesek aránya az 1980-as kb. 67%-ról 2020-ra 59%-ra csökkent.
+- A mai korfa urna alakú: keskeny alap, felfelé szélesedő idős korosztályok.
+- A 2000-es évek második felétől a természetes szaporodás helyét fogyás vette át: csökkent a születés, és az idősek nagy száma miatt nőtt a halálozás.
+- Japán robotokkal, hosszabb munkában töltött idővel és óvatosan bővülő munkaerő-bevándorlással próbálja pótolni a munkaerőt.
+= A nyugdíj és az ellátás terhei
+? Miért kerül nehéz helyzetbe a nyugdíjrendszer?
+? Milyen megoldások merülnek fel?
+- Európában sok helyen a 20. század első évtizedeiben vezették be az állami nyugdíjat, amikor az élettartam alig haladta meg a nyugdíjkorhatárt.
+- Ma az élettartam Európában kb. 80 év, ezért jóval hosszabb ideig kell nyugdíjat fizetni.
+- A felosztó-kirovó rendszerben a mai dolgozók járulékaiból fizetik a mai nyugdíjakat, így egyre kevesebb kereső tart el egyre több időst.
+- Nő az egészségügyi ellátás és az idősgondozás költsége, különösen a 85 év felettiek miatt.
+- Lehetséges válaszok: magasabb nyugdíjkorhatár, több foglalkoztatott, családtámogatás, bevándorlás, kiegészítő nyugdíjcélú megtakarítás.
+- Olaszországban becslések szerint a század végére a 60 év felettiek aránya elérheti a 40%-ot, míg a 20 év alattiaké 15% alatt maradhat.
+= Az idősek mint erőforrás
+? Hogyan élénkíthetik az idősek a gazdaságot?
+- A 60–70-es éveikben járók közül sokan aktívak, utaznak, és szolgáltatásokat vesznek igénybe.
+- Az úgynevezett ezüstgazdaság az idősek igényeire épül: ide tartozik a turizmus, az egészségügy, a lakásátalakítás és a gondozás.
+- Többen nyugdíj mellett is dolgoznak, így enyhítik a munkaerőhiányt és adót fizetnek.
+- Önkéntes munkájuk és az unokák gondozása a családokat és a közösséget is segíti.
+= A teljes termékenységi arányszám
+? Mit fejez ki a teljes termékenységi arányszám?
+? Miért a 2,1-es érték a határ?
+- A teljes termékenységi arányszám (TTA) azt mutatja, hány gyermeke születne egy nőnek élete során, ha az adott évi gyermekvállalási szokások maradnának.
+- A népesség vándorlás nélkül hosszú távon akkor marad állandó, ha az érték legalább 2,1.
+- 2019-ben Franciaországban 1,86, Írországban 1,71, Németországban 1,54, Magyarországon 1,55 volt.
+- Dél-Európában különösen alacsony: Olaszországban 1,27, Spanyolországban 1,23. Európa egyetlen nagy országa sem éri el a 2,1-et.
+- Magyarországon a mutató 2011-ben volt a mélyponton (1,23), 2020–2021-re emelkedett, majd ismét csökkent.
+= Családtámogatás
+? Milyen eszközökkel ösztönözhetik az államok a gyermekvállalást?
+? Mi befolyásolja a párok döntését?
+- Pénzbeli eszközök: családi pótlék, adókedvezmény, lakáshitel- és otthonteremtési támogatás, gyermekgondozási ellátások.
+- Szolgáltatások: elérhető bölcsőde, óvoda, egészségügyi ellátás, iskolai étkeztetés, közlekedési kedvezmény.
+- Munkahelyi feltételek: részmunkaidő, rugalmas munkaidő, otthoni munkavégzés, visszatérés a szülés után.
+- Fontos az apák szerepvállalása a gyermeknevelésben és a nagyszülők segítsége is.
+- A hatás rendszerint lassú, és függ a lakhatástól, a megélhetés biztonságától és az életmódbeli értékektől.
+= Fiatalodó és öregedő társadalmak összevetése
+? Miben tér el a fiatalodó és az öregedő társadalom?
+- A fiatalodó társadalom széles alapú, piramis alakú korfája sok gyermekre utal; jellemző például Nigerre és Afganisztánra.
+- A fiatalodó országnak iskolára és munkahelyekre, az öregedőnek nyugdíjra, orvosra és gondozóra kell többet költenie.
+- A két térség különbsége vándorlást is elindít: a fiatal országokban munkaerő-felesleg, az öregedőkben munkaerőhiány van.
+- Az öregedés már a közepesen fejlett országokat is eléri, gyorsan zajlik például Kínában.
+S Az elöregedés fő okai a kevés születés és a hosszabbodó élettartam. Japán példáján jól látszik, hogyan szűkül a fiatalok és tágul az idősek korcsoportja. Egyre kevesebb kereső fedezi egyre több idős ellátását, ezért nehéz helyzetbe kerül a nyugdíjrendszer és az egészségügy. A népesség fennmaradásához 2,1-es teljes termékenységi arányszám kellene, ettől Európa országai elmaradnak. Az államok családtámogatással, a nyugdíjrendszer átalakításával vagy bevándorlással próbálnak alkalmazkodni.
+# 1103
+= A vándorlás fogalma és típusai
+? Hogyan csoportosítjuk a népességmozgásokat?
+? Mi a különbség az állandó és az időszakos mozgás között?
+- A népességmozgás (migráció) az emberek lakóhelyének ideiglenes vagy tartós megváltoztatása.
+- A belföldi vándorlás országhatáron belül zajlik, a nemzetközi vándorlás átlépi azt.
+- Kivándorlás az ország elhagyása, bevándorlás a letelepedési szándékú érkezés egy másik országba.
+- Emelt szint: időszakos népességmozgás az ingázás (rendszeres utazás a munkahelyre vagy iskolába), az idénymunka és a turizmus, mert az ember visszatér a kiindulási helyére.
+- Emelt szint: állandó népességmozgás a tartós lakóhelyváltoztatás, amely a népesség területi eloszlását is átalakítja.
+= Vonzó és taszító tényezők
+? Mi a különbség a vonzó és a taszító tényezők között?
+? Milyen akadályok nehezítik a vándorlást?
+- A taszító tényezők elhagyásra késztetnek: szegénység, munkanélküliség, háború, üldöztetés, aszály, árvíz, földhiány.
+- A vonzó tényezők a célterület előnyei: magasabb bér, munkahely, biztonság, jobb oktatás és egészségügy, ott élő rokonok.
+- Az okok lehetnek természetiek, társadalmiak, gazdaságiak és politikaiak, és gyakran együtt hatnak.
+- Akadály lehet a távolság, az utazás költsége, a határ és a vízum, a nyelv, valamint a család hátrahagyása.
+- A vándorlás következménye mindkét oldalon kétarcú: a kibocsátó ország munkaerőt veszít, de hazautalt pénzt kap; a fogadó ország munkaerőt nyer, de gondoskodnia kell a beilleszkedésről.
+= Vándorlások a történelemben
+? Milyen nagy vándorlásokat ismersz a múltból?
+? Mi különbözteti meg az önkéntes és a kényszerű költözést?
+- Emelt szint: interkontinentális vándorlás volt a 19. század és a 20. század eleje európai tömegeinek áramlása Amerikába; Magyarországról is több mint egymillióan indultak el.
+- A 16–19. században több mint tízmillió afrikait hurcoltak rabszolgaként Amerikába, ez kényszervándorlás volt.
+- Emelt szint: betelepítés során az állam új lakókat költöztet egy területre, például a Bánátba a 18. században.
+- Emelt szint: kitelepítés hatósági kényszerrel történik, ilyen volt a magyarországi németek elköltöztetése 1946–1948-ban.
+= Munkaerő-vándorlás
+? Kik a vendégmunkások?
+? Miért hátrányos az agyelszívás a kibocsátó országnak?
+- Emelt szint: vendégmunkás az, aki külföldön huzamosabb ideig, de nem végleges szándékkal dolgozik, például az 1960-as évektől a törökök Németországban.
+- Ma sok dél-ázsiai vendégmunkás dolgozik az olajban gazdag Öböl menti országokban.
+- Emelt szint: az agyelszívás (brain drain) a képzett szakemberek, például orvosok és mérnökök elvándorlása a gazdagabb országokba.
+- A kibocsátó ország elveszíti a képzésre költött pénzt, és szakemberhiánnyal küzd.
+= Menekültek: a rohingyák
+? Miért menekültek el a rohingyák Mianmarból?
+? Milyen körülmények között élnek Bangladesben?
+- Emelt szint: menekült az, akinek üldöztetés vagy háború miatt kell elhagynia hazáját; jogait a genfi egyezmény rögzíti.
+- A rohingyák muszlim etnikai kisebbség a buddhista többségű Mianmarban, ahol többségük állampolgárságát sem ismerik el.
+- 2017 augusztusától több mint 700 ezren menekültek el a katonai erőszak elől a szomszédos Bangladesbe.
+- Zsúfolt, kormány által kijelölt táborokban élnek, lakóik közel fele gyermek; ellátásuk segélyekre épül, helyzetük rendezetlen.
+- Banglades maga is szegény és sűrűn lakott: sokak élelmezése és ivóvízellátása bizonytalan, gyakoriak az árvizek és a ciklonok.
+- A világon a legtöbb menekült nem távoli gazdag országba, hanem a szomszédos államokba jut.
+= Segítségnyújtás és beilleszkedés
+? Kik segítik a menekülteket?
+? Mi szükséges a tartós megoldáshoz?
+- Az ENSZ menekültügyi szervezete (UNHCR) táborokat, élelmet, orvosi ellátást és jogi védelmet szervez.
+- Emelt szint: a Nemzetközi Vöröskereszt háborúk és katasztrófák áldozatait segíti, pártatlanul.
+- Emelt szint: a Máltai Szeretetszolgálat katolikus segélyszervezet, amely Magyarországon 1989-ben keletnémet menekülteket, 2022-től ukrajnai menekülteket is ellátott.
+- Tartós megoldás a biztonságos hazatérés, a befogadó országban való beilleszkedés vagy az áttelepítés egy harmadik országba.
+- Beilleszkedés nélkül nő a szegénység, a kiszolgáltatottság és a feszültség, ezért fontos a nyelvtanulás, az iskola és a munka.
+= Belső vándorlás Magyarországon
+? Mely vármegyék nyertek és veszítettek lakosokat a belföldi vándorlással?
+? Milyen folyamat növeli Pest vármegye népességét?
+- Emelt szint: a vándorlási egyenleg az érkezők és az elköltözők számának különbsége; pozitív, ha több az érkező.
+- 2019-ben a vármegyék értéke ezer lakosra számítva kb. –9 és +12,5 között szóródott.
+- A legnagyobb nyertes Pest vármegye, de vonzó volt a fejlett északnyugat, például Győr-Moson-Sopron is.
+- Nagy az elvándorlás Szabolcs-Szatmár-Bereg és Borsod-Abaúj-Zemplén vármegyéből, ahol kevesebb a jól fizető munkahely és alacsonyabbak a bérek.
+- Pest vármegyébe sokan Budapestről költöznek ki: ez a szuburbanizáció, vagyis a városi népesség kiáramlása az agglomerációba.
+- Következménye a növekvő ingázás, a zsúfolt utak és a beépülő zöldterület; az elvándorlási területeken viszont elöregednek a falvak.
+S A vándorlást taszító és vonzó tényezők együtt irányítják, formája lehet belföldi vagy nemzetközi, ideiglenes vagy végleges. A történelemben önkéntes és kényszerű vándorlások egyaránt átrendezték a népességet. A rohingyák példája mutatja, hogy a menekültek zöme szegény szomszédos országban talál menedéket. Magyarországon a keleti vármegyék veszítenek, Pest vármegye és az északnyugat nyer a belső vándorlással. A vándorlás gazdasági és társadalmi hatása a kibocsátó és a fogadó területen is kétoldalú.

@@ -1,0 +1,411 @@
+{
+  "models": [
+    {
+      "id": "abs",
+      "name": "Abszolút monarchia",
+      "type": "Monarchia",
+      "intro": "A király központi hivatalokra és tanácsadókra támaszkodik. Ebben a modellben nincs a királyt megkötő rendi vagy parlamenti törvényhozási jóváhagyás.",
+      "questions": [
+        {
+          "q": "Ki engedélyezi az új adót a modellben?",
+          "choices": [
+            "A rendi gyűlés önmagában",
+            "Az uralkodó",
+            "Az összes lakos népszavazása"
+          ],
+          "answer": 1,
+          "why": "A központi döntést az uralkodó hozza; a történeti valóságban szokások, rendi jogok és gyakorlati korlátok is létezhettek."
+        },
+        {
+          "q": "Ki szervezi a végrehajtást?",
+          "choices": [
+            "Az uralkodó hivatalnokai",
+            "A parlamentnek felelős kormány",
+            "Az összes polgár közvetlenül"
+          ],
+          "answer": 0,
+          "why": "A központi hivatalnokok az uralkodó nevében intézkednek."
+        },
+        {
+          "q": "Mi a modell fő jellemzője?",
+          "choices": [
+            "Mindenki általános választójoggal bír",
+            "A hatalom központi összpontosítása",
+            "A király csak reprezentál"
+          ],
+          "answer": 1,
+          "why": "A királyi hatalom erős központosítása az abszolutizmus lényege."
+        }
+      ]
+    },
+    {
+      "id": "enl",
+      "name": "Felvilágosult abszolutizmus",
+      "type": "Monarchia – abszolút hatalom reformorientált változata",
+      "intro": "Az uralkodó központi hatalma megmarad, de felülről reformokat indít, például az oktatásban vagy igazgatásban.",
+      "questions": [
+        {
+          "q": "Ki hagyja jóvá a reformot és a kiadást?",
+          "choices": [
+            "Az uralkodó",
+            "Minden felnőtt választó",
+            "Egy független parlament kizárólag"
+          ],
+          "answer": 0,
+          "why": "A reform felülről, uralkodói döntéssel történik."
+        },
+        {
+          "q": "Mi különbözteti meg a modellben az abszolutizmus más változatától?",
+          "choices": [
+            "Megszűnik a monarchia",
+            "Felülről bevezetett korszerűsítő reformok",
+            "Megszűnik minden központi hatalom"
+          ],
+          "answer": 1,
+          "why": "A reformcél nem változtatja automatikusan a monarchiát demokráciává."
+        },
+        {
+          "q": "Ki hajtja végre a reformot?",
+          "choices": [
+            "Közvetlenül az összes lakos",
+            "A királyi hivatalnoki apparátus",
+            "A választott elnök"
+          ],
+          "answer": 1,
+          "why": "A központi igazgatás az uralkodó döntéseit hajtja végre."
+        }
+      ]
+    },
+    {
+      "id": "est",
+      "name": "Rendi monarchia",
+      "type": "Monarchia",
+      "intro": "A király az ország kiváltságos rendjeivel egyeztet. Az adott fiktív modellben az új adóhoz a rendi gyűlés hozzájárulása és királyi jóváhagyás szükséges.",
+      "questions": [
+        {
+          "q": "Kiknek kell jóváhagyniuk az új adót?",
+          "choices": [
+            "A királynak és a rendi gyűlésnek",
+            "Csak az elnöknek",
+            "Az összes lakosnak közvetlenül"
+          ],
+          "answer": 0,
+          "why": "A rendi képviselet beleegyezése és a király együtt szükséges az adott modellben."
+        },
+        {
+          "q": "Kiket képvisel a rendi gyűlés?",
+          "choices": [
+            "Minden felnőttet egyenlő választójoggal",
+            "Elsősorban a kiváltságos rendeket és az intézményesen képviselt csoportokat",
+            "Kizárólag a városi szegényeket"
+          ],
+          "answer": 1,
+          "why": "A rendi képviselet történetileg nem azonos a modern általános választójoggal."
+        },
+        {
+          "q": "Ki szervezi a gyakorlatban a végrehajtást?",
+          "choices": [
+            "Az elnöki kabinet",
+            "A királyi és rendi/helyi igazgatás",
+            "A népszavazás önmagában"
+          ],
+          "answer": 1,
+          "why": "A központi és helyi intézmények együttműködése történeti modellenként eltérhet."
+        }
+      ]
+    },
+    {
+      "id": "con",
+      "name": "Alkotmányos (dualisztikus) monarchia",
+      "type": "Monarchia",
+      "intro": "Ebben a történeti mintatípusban a monarcha és a parlament közösen vesz részt a törvényhozásban, a végrehajtásban az uralkodónak is tényleges szerepe van. Az alkotmány korlátozza az önkényes döntést.",
+      "questions": [
+        {
+          "q": "Ki fogadja el az adótörvényt ebben a modellben?",
+          "choices": [
+            "Csak az uralkodó korlátlanul",
+            "A parlament, az uralkodó jóváhagyásával",
+            "A bíróság egyedül"
+          ],
+          "answer": 1,
+          "why": "A törvényhozásban a parlament és az uralkodó egyaránt részt vesz."
+        },
+        {
+          "q": "Mi korlátozza a királyt?",
+          "choices": [
+            "A véletlen",
+            "Semmi intézményi szabály",
+            "Alkotmányos és törvényi előírások"
+          ],
+          "answer": 2,
+          "why": "Az alkotmányos berendezkedés lényege a hatalom jogi korlátozása."
+        },
+        {
+          "q": "Van-e a modellben az uralkodónak érdemi végrehajtó szerepe?",
+          "choices": [
+            "Igen, a történeti mintatípusban",
+            "Nem, mindig csak reprezentál",
+            "Az uralkodó nem létezik"
+          ],
+          "answer": 0,
+          "why": "Ez különbözteti meg a választott modellt a modern parlamentáris monarchia mintájától."
+        }
+      ]
+    },
+    {
+      "id": "parmon",
+      "name": "Parlamentáris monarchia",
+      "type": "Monarchia – az alkotmányos monarchia egyik típusa",
+      "intro": "Az örökletes államfő főként reprezentál. A kormány politikailag a parlamentnek felelős; a törvényhozás útja az alkotmányos szabályokon alapul.",
+      "questions": [
+        {
+          "q": "Melyik testület fogadja el az adótörvényt?",
+          "choices": [
+            "Az örökletes király egyedül",
+            "A parlament",
+            "A hadsereg"
+          ],
+          "answer": 1,
+          "why": "A törvényhozói érdemi döntés a parlamenté."
+        },
+        {
+          "q": "Ki irányítja a végrehajtást?",
+          "choices": [
+            "A parlamentnek felelős kormány",
+            "A király korlátlan döntéssel",
+            "Az alkotmánybíróság"
+          ],
+          "answer": 0,
+          "why": "A kormány a parlament bizalmától függ."
+        },
+        {
+          "q": "Mi az államfő jellemzője?",
+          "choices": [
+            "Választott köztársasági elnök",
+            "Mindenkor abszolút uralkodó",
+            "Örökletes, főként reprezentatív uralkodó"
+          ],
+          "answer": 2,
+          "why": "A parlamentáris monarchia monarchia marad, ugyanakkor lehet demokratikus."
+        }
+      ]
+    },
+    {
+      "id": "parrep",
+      "name": "Parlamentáris köztársaság",
+      "type": "Köztársaság",
+      "intro": "A modell demokratikus köztársaság: nincs örökletes monarcha, a kormány a parlament bizalmától függ. Az államfő a modellben meghatározott időre választott elnök.",
+      "questions": [
+        {
+          "q": "Ki fogadja el az adótörvényt?",
+          "choices": [
+            "A parlament",
+            "Egy örökletes király",
+            "A kormány egyetlen tagja"
+          ],
+          "answer": 0,
+          "why": "A törvényhozás a parlament feladata."
+        },
+        {
+          "q": "Ki hajtja végre a beruházást?",
+          "choices": [
+            "A parlamentnek felelős kormány",
+            "A rendi gyűlés",
+            "A törvényhozó testület egyedül"
+          ],
+          "answer": 0,
+          "why": "A kormány irányítja a végrehajtást és politikailag a parlamentnek felel."
+        },
+        {
+          "q": "Miben különbözik az államforma a parlamentáris monarchiától?",
+          "choices": [
+            "Nincs örökletes uralkodó",
+            "Nincs parlament",
+            "Nem szükséges alkotmány"
+          ],
+          "answer": 0,
+          "why": "A köztársaságban nincs örökletes monarcha; a demokratikus működés külön ismérv."
+        }
+      ]
+    },
+    {
+      "id": "pres",
+      "name": "Elnöki köztársaság",
+      "type": "Köztársaság",
+      "intro": "A demokratikus mintamodellben az elnök vezeti a végrehajtást, önálló mandátuma van; a törvényhozást külön választott testület végzi, és az intézmények ellenőrzik egymást.",
+      "questions": [
+        {
+          "q": "Ki alkotja meg az adótörvényt?",
+          "choices": [
+            "Az elnök korlátlanul",
+            "A törvényhozás; az elnöknek lehet alkotmányos jóváhagyási/vétószerepe",
+            "A monarcha"
+          ],
+          "answer": 1,
+          "why": "A törvényhozás és a végrehajtás elkülönül; további részleteik országonként változnak."
+        },
+        {
+          "q": "Ki vezeti a végrehajtást?",
+          "choices": [
+            "A parlament bizalmától függő miniszterelnök",
+            "A választott elnök",
+            "Az örökletes király"
+          ],
+          "answer": 1,
+          "why": "Az elnöki kormányformában az elnök a végrehajtás vezetője."
+        },
+        {
+          "q": "Mi a modell fontos ellenőrző elve?",
+          "choices": [
+            "A hatalmi ágak elkülönülése, kölcsönös fékek",
+            "Az elnök korlátlan hatalma",
+            "Az örökletes címek"
+          ],
+          "answer": 0,
+          "why": "A törvényhozó és végrehajtó hatalom elkülönül, működésüket jogi korlátok szabályozzák."
+        }
+      ]
+    },
+    {
+      "id": "ath",
+      "name": "Athéni közvetlen demokrácia",
+      "type": "Ókori polisz – korlátozott polgárjog",
+      "intro": "Egyszerűsített klasszikus athéni modell. A döntésben közvetlenül a teljes jogú polgárok vehetnek részt, nem az összes lakos. Nők, rabszolgák és betelepültek nem rendelkeznek ezzel a politikai joggal.",
+      "questions": [
+        {
+          "q": "Ki dönt a népgyűlésben az ügyekről?",
+          "choices": [
+            "A teljes jogú polgárok",
+            "Az összes lakos kivétel nélkül",
+            "Egy király"
+          ],
+          "answer": 0,
+          "why": "A politikai jogok a teljes jogú polgárokra korlátozódtak."
+        },
+        {
+          "q": "Miért közvetlen a döntéshozatal?",
+          "choices": [
+            "Az elnök dönt helyettük",
+            "A jogosult polgárok maguk szavaznak",
+            "Örökletes rendek képviselik őket"
+          ],
+          "answer": 1,
+          "why": "A népgyűlésben a jogosult résztvevők közvetlenül határozhattak."
+        },
+        {
+          "q": "Miben tér el a modern általános választójogtól?",
+          "choices": [
+            "Minden lakos szavaz",
+            "Sok lakos ki volt zárva a politikai részvételből",
+            "Nincs politikai közösség"
+          ],
+          "answer": 1,
+          "why": "A polgárjog és a részvétel történetileg erősen korlátozott volt."
+        }
+      ]
+    },
+    {
+      "id": "rome",
+      "name": "Római köztársaság",
+      "type": "Ókori köztársaság",
+      "intro": "Egyszerűsített köztársaságkori római modell: magistratusok, népgyűlések és senatus kölcsönhatása, korlátozott polgárjog és jelentős társadalmi különbségek.",
+      "questions": [
+        {
+          "q": "Mely intézményegyüttes jellemző a római köztársaságra?",
+          "choices": [
+            "Királlyal működő modern parlement",
+            "Magistratusok, népgyűlések és senatus",
+            "Egyetlen korlátlan császár"
+          ],
+          "answer": 1,
+          "why": "A köztársaságkori állam e több intézményének hatáskörei és erőviszonyai változtak."
+        },
+        {
+          "q": "Miért köztársaság?",
+          "choices": [
+            "Mert nincs örökletes királyi államfő",
+            "Mert minden lakos politikailag egyenlő",
+            "Mert nincs állami törvény"
+          ],
+          "answer": 0,
+          "why": "A választott tisztségek nem jelentettek modern, általános választójogot."
+        },
+        {
+          "q": "Melyik példa segít felismerni a hatalom korlátozásának egyik formáját?",
+          "choices": [
+            "Élethosszig tartó korlátlan királyság",
+            "A consuli tisztség időbeli és kollegiális korlátai",
+            "Az összes lakos egyszerre uralkodik"
+          ],
+          "answer": 1,
+          "why": "A köztársasági tisztségek időtartama és a kollegialitás többek között a hatalom összpontosítását korlátozta."
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Hídépítés",
+      "desc": "A folyó két partja közötti közlekedés nehézkes. A fejlesztéshez költségvetési forrás és esetleg külön adó szükséges.",
+      "choices": [
+        {
+          "label": "A meglévő híd javítása",
+          "cost": 30,
+          "effect": "A helyi átkelés javul."
+        },
+        {
+          "label": "Új, nagyobb híd",
+          "cost": 60,
+          "effect": "Nagyobb kapacitás, jelentős kiadás."
+        },
+        {
+          "label": "Halasztás",
+          "cost": 0,
+          "effect": "A kincstár megmarad, a közlekedési gond nem oldódik meg."
+        }
+      ]
+    },
+    {
+      "name": "Árvízvédelem",
+      "desc": "A folyó áradása veszélyezteti a lakásokat és termőföldeket.",
+      "choices": [
+        {
+          "label": "Kisebb helyi védmű",
+          "cost": 30,
+          "effect": "A közvetlenül veszélyeztetett terület védelme."
+        },
+        {
+          "label": "Összetett vízvisszatartás és védelem",
+          "cost": 60,
+          "effect": "Nagyobb terv, több terület és intézmény együttműködése."
+        },
+        {
+          "label": "Halasztás",
+          "cost": 0,
+          "effect": "A kockázat és a beruházási szükséglet megmarad."
+        }
+      ]
+    },
+    {
+      "name": "Iskolaépítés",
+      "desc": "A növekvő településnek új oktatási terekre van szüksége.",
+      "choices": [
+        {
+          "label": "Meglévő tanterem bővítése",
+          "cost": 30,
+          "effect": "Kisebb bővítés, kevesebb kiadás."
+        },
+        {
+          "label": "Új iskola",
+          "cost": 60,
+          "effect": "Több kapacitás, magasabb költség."
+        },
+        {
+          "label": "Halasztás",
+          "cost": 0,
+          "effect": "A kapacitáshiány fennmarad."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+@ID f4389b84-835f-4800-9fe4-6c3279f58e39
+@TITLE A) A hideg övezet · B) Az EU hagyományos iparvidékei: a Ruhr-vidék
+#S Bevezetés | 1 | A | | termeszet | hideg övezet; sarkköri öv; sarkvidéki öv; Ruhr-vidék; szerkezetváltás
+Az A részben a hideg éghajlati övezet természetföldrajzi jellemzőit mutatom be, a sarkköri és a sarkvidéki övet. A B részben az Európai Unió hagyományos iparvidékeinek példájaként a Ruhr-vidék kialakulását, válságát és átalakulását ismertetem.
+? Milyen övekre tagolódik a hideg övezet? || Miért éppen a Ruhr-vidék a hagyományos iparvidékek példája?
+#S A hideg övezet elhelyezkedése és éghajlata | 1.5 | A | 1 | termeszet | sarkkörök; alacsony napállás; sarki éjszaka; sarki nappal; sarki szelek
+A hideg övezet a sarkkörökön túl, a 66,5. szélességi fokoktól a sarkokig terjed. A napsugarak itt mindig kis szögben érkeznek, ezért kevés energia jut a felszínre, amit a hó és a jég nagy része vissza is ver. Jellemző a sarki nappal és a sarki éjszaka: nyáron hetekig, a sarkokon fél évig le sem megy a Nap, télen fel sem kel. A sarkvidékek fölött hideg, leszálló levegő miatt magasnyomású terület alakul ki, ahonnan a hideg, száraz sarki szelek fújnak a mérsékelt öv felé. A hideg levegő kevés vízgőzt tartalmaz, ezért csapadék kevés hullik.
+? Miért kap kevés energiát a hideg övezet? || Mik a sarki szelek?
+#S A sarkköri öv | 2 | A | 2 | termeszet | tundra; rövid hűvös nyár; örökfagy; mohák és zuzmók; rénszarvas; Szibéria; Kanada; Alaszka
+A sarkköri öv a sarkvidékek és a tajga között húzódik, főleg az északi félgömbön: Észak-Szibériában, Észak-Kanadában, Alaszkában és Észak-Skandináviában. A tél hosszú és nagyon hideg, a nyár rövid és hűvös, a legmelegebb hónap középhőmérséklete 10 °C alatt marad, a csapadék kevés. A talaj nagy része örökfagyos, nyáron csak a felső néhány tíz centiméter enged fel, ezért a víz nem tud elszivárogni, a felszín mocsaras. A talaj vékony, savanyú. A növényzet a tundra: mohák, zuzmók, törpecserjék, törpefák, ezek alacsonyak, hogy a hótakaró alatt átvészeljék a telet. Állatai a rénszarvas, a sarki róka, a lemming, nyáron sok vándormadár és szúnyog. A felszínt a fagy aprózó hatása és az egykori jégtakaró formálta.
+? Miért mocsaras a tundra nyáron? || Milyen növények élnek a tundrán, és miért alacsonyak?
+#S A sarkvidéki öv | 1.5 | A | 3 | termeszet | állandó fagy; belföldi jégtakaró; Antarktisz; Grönland; jégtakaró vastagsága; jegesmedve; pingvin
+A sarkvidéki öv a Föld leghidegebb területe, ide tartozik az Antarktisz, Grönland belseje és a Jeges-tenger. A hőmérséklet egész évben fagypont alatti, az Antarktiszon mérték a Föld leghidegebb hőmérsékletét, közel −90 °C-ot. A csapadék nagyon kevés, mégis vastag belföldi jégtakaró alakult ki, mert a lehulló hó nem olvad el, hanem évezredek alatt jéggé tömörödik; az Antarktisz jégtakarója helyenként több mint 4 km vastag, és itt van a Föld édesvízkészletének legnagyobb része. Növényzet szinte nincs, az élet a tengerhez kötődik: az északi sarkvidéken a jegesmedve és a fókák, a déli sarkvidéken a pingvinek élnek, a tenger planktonban és halban gazdag.
+? Hogyan alakul ki vastag jégtakaró kevés csapadék mellett? || Mely állatok élnek a sarkvidékeken?
+#S A Ruhr-vidék kialakulása és hagyományos iparágai | 1.5 | B | 4 | gazdasag | Németország; Rajna; feketekőszén; kohászat; acélipar; Essen; Dortmund; Duisburg
+A Ruhr-vidék Németország nyugati részén, a Rajna és a Ruhr folyó mentén fekszik. A 19. században a jó minőségű feketekőszén-telepekre épülve alakult ki Európa egyik legnagyobb nehézipari körzete. A szén mellé a kohászat és az acélipar települt, a vasércet a Rajnán szállították, majd erre épült a gépipar és a vegyipar. A forrás szerint 1955-ben a térséget a bányák, kohók, gyárak és a hozzájuk tartozó munkáslakótelepek uralták. Városai, Essen, Dortmund, Duisburg, Bochum és Gelsenkirchen összenőttek, ez egy policentrikus nagyvárosi övezet, konurbáció. Duisburg a világ egyik legnagyobb belvízi kikötője lett. A Ruhr-vidék volt a német gazdasági csoda egyik motorja.
+? Milyen adottságokra épült a Ruhr-vidék ipara? || Mi a konurbáció?
+#S A válság és a szerkezetváltás | 1.5 | B | 5 | gazdasag | szénválság; olcsó import; bányabezárások; munkanélküliség; acélválság; utolsó bánya 2018
+A hagyományos iparvidékek az 1960-as évektől válságba kerültek. A Ruhr-vidéki szén mélyen, drágán volt kitermelhető, a kőolaj és az olcsó importszén kiszorította. Az 1970-es években az acélipar is válságba került a túltermelés és az ázsiai versenytársak miatt. A bányák és a kohók sorra bezártak, a munkanélküliség megnőtt, sokan elvándoroltak. Az utolsó feketekőszénbánya 2018-ban zárt be. A térségnek új gazdasági szerkezetet kellett kialakítania: egyetemeket, kutatóintézeteket alapítottak, például Bochumban és Dortmundban, megjelentek a szolgáltatások, a logisztika, az informatika és a modern, környezetvédelmi ipar.
+? Miért került válságba a Ruhr-vidék ipara? || Milyen új ágazatok jelentek meg?
+#S Környezeti rehabilitáció és új szerep | 1.5 | B | 6 | gazdasag | rekultiváció; Emscher-park; ipari örökség; Zollverein; zöld területek; kultúra
+A forrásként szereplő, 2000-es állapotot mutató ábra szerint a térség képe jelentősen megváltozott. A nehézipar súlyosan szennyezte a levegőt, a vizeket és a talajt, ezért nagyszabású környezeti rehabilitáció kezdődött. Az egykori bányákat, meddőhányókat rekultiválták, parkokká, tavakká, szabadidős területekké alakították. Az Emscher folyót, amely korábban szennyvízcsatornaként működött, megtisztították. Az ipari épületek egy részét ipari műemlékként megőrizték: az esseni Zollverein szénbánya ma a világörökség része, múzeum és kulturális központ. 2010-ben a Ruhr-vidék Európa kulturális fővárosa volt. A térség példája mutatja, hogy egy hagyományos iparvidék a szolgáltatások, az oktatás és a kultúra irányába is megújulhat.
+? Hogyan változott meg a Ruhr-vidék környezete? || Mi lett a régi ipari épületek sorsa?
+#S Összegzés | 1 | B | 1,5,6 | gazdasag | szélsőséges természeti környezet; iparvidékek életciklusa
+Összegezve: a hideg övezetet az alacsony napállás, a hideg, száraz éghajlat, a tundra és a jégtakaró jellemzi, ez a Föld egyik legsérülékenyebb környezete. A Ruhr-vidék a szénre épülő ipar felemelkedését, válságát és sikeres megújulását mutatja be: a nehézipari központból a tudás, a szolgáltatások és a kultúra térsége lett.
+? Melyek az iparvidék életciklusának szakaszai? || Mi teszi sérülékennyé a hideg övezetet?
+@CONCEPTS
+sarki éjszaka | A sarkkörön túl télen napokig, hónapokig tartó sötétség
+tundra | Mohák, zuzmók, törpecserjék alkotta sarkköri növénytakaró
+örökfagy | Állandóan fagyott talaj
+belföldi jégtakaró | Szárazföldet borító vastag jégpajzs
+konurbáció | Összenőtt nagyvárosokból álló, többközpontú övezet
+szerkezetváltás | Az elavult iparágak helyett új ágazatok kialakulása
+rekultiváció | Tönkretett terület helyreállítása
+@DATES
+19. század | A Ruhr-vidéki nehézipar kialakulása
+1960-as évek | A szénválság kezdete
+2010 | A Ruhr-vidék Európa kulturális fővárosa
+2018 | Az utolsó feketekőszénbánya bezárása
+@PLACES
+Antarktisz | A Föld leghidegebb kontinense
+Grönland | Belföldi jégtakaró az északi félgömbön
+Essen, Dortmund, Duisburg | A Ruhr-vidék városai
+Zollverein | Világörökségi ipari műemlék Essenben
+@TIPS
+Hideg övezet: sarkköri (tundra, örökfagy) + sarkvidéki (jégtakaró).
+Ruhr: szén → acél → válság → tudás, kultúra.
+Válság oka: drága szén, olcsó import, olaj, ázsiai acél.

@@ -1,0 +1,23 @@
+/* Savaria felkészülés: témáról témára, leckékkel, Cornell-jegyzettel és térképekkel */
+.sv { text-align: justify; hyphens: auto; }
+.sv h1 { display: flex; align-items: center; gap: 10px; }
+.sv-valaszto { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+.sv-fej { margin: 18px 0; padding: 16px 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+.sv-fej h2 { margin-top: 0; }
+.sv-tartalom { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; text-align: left; }
+.sv-tema { margin: 18px 0; padding: 16px 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); scroll-margin-top: calc(var(--nav-h, 70px) + 12px); }
+.sv-tema h3 { margin-top: 0; }
+.sv-szam { color: var(--gold); }
+.sv-tema h4 { margin: 16px 0 8px; }
+.sv-leckek { display: flex; flex-wrap: wrap; gap: 8px; text-align: left; }
+.sv-lecke { display: inline-flex; padding: 6px 12px; border: 1.5px solid var(--gold); border-radius: 999px; color: var(--fg); font-weight: 600; text-decoration: none; }
+.sv-lecke:hover { background: var(--accent); }
+.sv-cornell { margin: 8px 0; padding: 8px 12px; border: 1px solid var(--border); border-radius: 12px; }
+.sv-cornell summary { cursor: pointer; font-weight: 700; }
+.sv-cornell-sor { display: grid; grid-template-columns: minmax(160px, 1fr) 2fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); text-align: left; }
+.sv-cue ul { margin: 6px 0 0; padding-left: 1.1em; font-size: .9rem; color: var(--muted); }
+.sv-notes { margin: 0; padding-left: 1.1em; }
+.sv-osszegzes { margin: 10px 0 0; }
+.sv-onell summary { cursor: pointer; font-weight: 600; }
+.sv-feladat { margin-bottom: 12px; }
+@media (max-width: 640px) { .sv-cornell-sor { grid-template-columns: 1fr; } .sv-tema, .sv-fej { padding: 12px 14px; } }

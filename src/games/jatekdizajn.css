@@ -1,0 +1,67 @@
+/* Közös játékdizájn. Csak játékútvonalon él (html.jatekter), az oldal többi részét nem érinti.
+   Minden játék ugyanazt a válaszgombot, állapotjelzést, címméretet és gombsorrendet használja, a saját színvilágát megtartva. */
+html.jatekter { --jd-r: 14px; --jd-jo: #1f7a4d; --jd-rossz: #b3392c; }
+html.jatekter .ht .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* a díszfejléc és a vendégjelzés helyett a hős áll felül */
+html.jatekter .tf-grafikai-fejlec, html.jatekter .vendeg-sav { display: none; }
+
+/* válaszgombok: azonos méret, térköz és betű; a jelnek előre van helye, ezért válaszkor nem törik újra a szöveg */
+html.jatekter main :is(.options, .ladder-opts, .arena-opts, .sz-opts, .kd-choices, .hp-opts) { gap: 8px; }
+html.jatekter main :is(button.option, div.option, .ladder-opt, .arena-opt, .sz-opt, .kd-choice, .hp-option) { position: relative; min-height: 52px; padding: 11px 38px 11px 14px; border-radius: var(--jd-r); border-width: 2px; font-size: 1.02rem; font-weight: 500; line-height: 1.35; box-sizing: border-box; align-items: center; overflow-wrap: anywhere; }
+html.jatekter main :is(.option, .sz-opt, .kd-choice, .arena-opt) { background: var(--card); }
+html.jatekter main :is(button.option, .sz-opt, .kd-choice, .arena-opt, .hp-option):active:not(:disabled) { transform: scale(.985); }
+html.jatekter main :is(.option, .ladder-opt, .arena-opt, .sz-opt, .kd-choice, .hp-option):focus-visible { outline: 3px solid #d99a1e; outline-offset: 2px; }
+html.jatekter main :is(.opt-key, .ladder-letter, .hp-k) { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; margin: 0; border-radius: 8px; font-weight: 800; font-size: .92rem; }
+html.jatekter main .ladder-opt { display: flex; gap: 10px; } html.jatekter main .ladder-opt:is(.ok, .bad) .ladder-letter { color: inherit; }
+html.jatekter main .ladder-stage { min-width: 0; } html.jatekter main .score { white-space: nowrap; }
+/* állapotok: szín és jel együtt, minden játékban ugyanúgy */
+html.jatekter main :is(.option.correct, .sz-opt.good, .kd-choice.right, .arena-opt.ok, .ladder-opt.ok, .hp-option.right) { background: var(--jd-jo); border-color: var(--jd-jo); color: #fff; opacity: 1; }
+html.jatekter main :is(.option.wrong, .sz-opt.bad, .kd-choice.wrong, .arena-opt.bad, .ladder-opt.bad) { background: #fbe4e0; border-color: var(--jd-rossz); color: #571710; opacity: 1; }
+html.jatekter main :is(.option.correct, .sz-opt.good, .kd-choice.right, .arena-opt.ok, .ladder-opt.ok, .hp-option.right)::after { content: '✓'; }
+html.jatekter main :is(.option.wrong, .sz-opt.bad, .kd-choice.wrong, .arena-opt.bad, .ladder-opt.bad)::after { content: '✗'; }
+html.jatekter main :is(.option, .sz-opt, .kd-choice, .arena-opt, .ladder-opt, .hp-option)::after { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); font-weight: 800; font-size: 1.15rem; }
+html.jatekter main :is(.option.correct, .option.wrong) .opt-key { background: rgb(255 255 255 / .22); color: inherit; }
+html.jatekter main .option.dim { opacity: .6; }
+
+/* visszajelzés: ugyanaz a doboz minden játékban */
+html.jatekter main .feedback { border-radius: var(--jd-r); padding: 14px 16px; line-height: 1.5; }
+html.jatekter main .feedback > b:first-child { font-size: 1.1rem; }
+
+/* gombok: egy kitöltött főgomb, a többi körvonalas, mind kényelmesen koppintható */
+html.jatekter main .btn { min-height: 46px; font-weight: 700; }
+html.jatekter main .btn-sm { min-height: 44px; padding: 8px 14px; font-size: .92rem; }
+html.jatekter main .btn-ghost { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+html.jatekter main .row > a:not(.btn):only-child { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* eredmény: a számok egy sorban, a hős értékelése és a teendő alattuk */
+html.jatekter main .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin: 8px 0 14px; }
+html.jatekter main .stat { min-width: 0; padding: 10px 12px; border-radius: var(--jd-r); box-shadow: none; } html.jatekter main .stat b { font-size: 1.45rem; } html.jatekter main .stat span { line-height: 1.25; }
+html.jatekter main .container:has(> .mn-gyak) > :is(h1, h2, p, .stat-row) { display: none; }
+html.jatekter main .mn-gomb { max-width: none; min-height: 54px; padding-inline: 12px; font-size: 1.02rem; }
+html.jatekter main :is(.mn-pont, .mn-hibak li) { border-radius: var(--jd-r); }
+html.jatekter .ladder-play .mn :is(.mn-pont, .mn-hibak li) { color: var(--fg); } html.jatekter .ladder-play .mn-pont h2, html.jatekter .ladder-play .mn-pont .muted { color: inherit; } html.jatekter .ladder-play .ht-vege { background: #0d3a33; }
+
+@media (max-width: 760px) {
+  html.jatekter main h1 { font-size: 1.45rem; line-height: 1.2; margin: 4px 0 8px; }
+  /* a játéktér már kitölti a képernyőt, a gomb csak a szöveget takarná */
+  html.jatekter main .fs-box:not(.fs-on) > .fs-btn { display: none; }
+  html.jatekter main p:has(> a[href="#/jatek"]:only-child) { display: none; }
+  html.jatekter main .panel { padding: 14px; }
+  html.jatekter main .stat { padding: 9px 10px; } html.jatekter main .stat b { font-size: 1.3rem; }
+  html.jatekter main .ladder-stage > .row:first-child { flex-wrap: nowrap; align-items: baseline; gap: 10px; } html.jatekter main .ladder-step { white-space: nowrap; }
+  html.jatekter main .ladder-stage > .row:first-child .small { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html.jatekter main .ladder-q { margin: 10px 0; padding: 14px 16px; font-size: 1.1rem; border-radius: 20px; }
+  html.jatekter main .ladder-lifes { margin-top: 12px; gap: 8px; } html.jatekter main .ladder-lifes button { min-height: 44px; padding: 6px 13px; font-size: .92rem; }
+  html.jatekter main .to-sor .btn { white-space: nowrap; flex: none; } html.jatekter main .to-sor > span { min-width: 0; } html.jatekter main .tv-team { padding: 8px 10px; font-size: .92rem; } html.jatekter main .tv-head { margin-bottom: 6px; }
+  html.jatekter main .kv-seged .btn { flex: none; white-space: nowrap; } html.jatekter main .kv-clues li::marker { color: var(--fg); } html.jatekter main .kv-opts .option { padding: 10px 28px 10px 11px; font-size: .96rem; overflow-wrap: break-word; hyphens: auto; } html.jatekter main .kv-opts .option::after { right: 9px; }
+  html.jatekter main .hp-qbar { gap: 2px 12px; }
+  .game-exit-hosszu { display: none; }
+  html.jatekter .game-exit-inner { gap: 10px; } html.jatekter .game-exit-button { flex: none; box-shadow: none; padding: 8px 11px; min-height: 44px; gap: 5px; }
+  html.jatekter .game-exit-inner .back-btn.back-sor { width: 44px; height: 44px; padding: 0; justify-content: center; font-size: 0; margin-left: 0; flex: none; } html.jatekter .game-exit-inner .back-btn.back-sor span { display: none; } html.jatekter .game-exit-inner .back-btn.back-sor::before { content: '←'; font-size: 1.2rem; }
+  body:has(.game-exit-bar) .tj-full .tj-top { padding-left: 134px; }
+}
+@media (max-width: 345px) { html.jatekter .game-exit-button > span:last-child { display: none; } }
+@media (prefers-reduced-motion: reduce) { html.jatekter main * { scroll-behavior: auto; } }
+html.jatekter main .badge { display: inline-block; opacity: 1; padding: 4px 11px; border-radius: 99px; background: var(--soft); border: 0; font-size: .82rem; color: var(--fg); }
+/* játék közben semmi nem lebeg a játéktér fölött */
+html.jatekter :is(.room-dock, .mentor-fab, .dock-fab) { display: none !important; }

@@ -1,0 +1,22 @@
+/* Rögzített játéktér telefonon. A GameExit minden játékútvonalon a „jatekter” osztályt teszi a html elemre.
+   Az oldal nem görög, csak a játéktér belseje: a böngésző címsora nem csukódik ki és be, ezért a méret játék közben állandó. */
+@media screen and (max-width: 760px), screen and (max-height: 500px) and (pointer: coarse) {
+  html.jatekter, html.jatekter body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+  html.jatekter { --nav-h: 0px; --jt-fel: calc(56px + env(safe-area-inset-top)); }
+  html.jatekter .app-header, html.jatekter .footer, html.jatekter .mobile-nav { display: none; }
+  html.jatekter .game-exit-bar:not(.game-exit-native) { position: fixed; top: 0; left: 0; right: 0; height: var(--jt-fel); box-sizing: border-box; padding-top: env(safe-area-inset-top); }
+  html.jatekter main { position: fixed; inset: var(--jt-fel) 0 0 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; scrollbar-gutter: stable; background: var(--bg); }
+  html.jatekter main .container.page { box-sizing: border-box; min-height: 100%; padding-top: 10px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); margin-top: 0; }
+  html.jatekter main button, html.jatekter main a { touch-action: manipulation; }
+  /* a visszajelzés és a „Tovább” gomb mindig a játéktér alján látszik, a kérdés és a válaszok nem mozdulnak el */
+  html.jatekter main :is(.feedback, .ladder-res):has(> .btn, > .row > .btn) { position: sticky; bottom: 0; z-index: 6; max-height: 50vh; overflow-y: auto; overscroll-behavior: contain; margin-top: 12px; box-shadow: 0 -8px 22px rgb(0 0 0 / .22); border: 1px solid var(--border); }
+  html.jatekter main .feedback > .btn-primary { position: sticky; bottom: 0; width: 100%; min-height: 48px; }
+  html.jatekter main .feedback.ok { background: #e6f4e8; color: #17351f; } html.jatekter main .feedback.bad { background: #fbe7e4; color: #431a14; }
+  html.jatekter main .ladder-res { background: #1b2740; }
+  html.jatekter .quiz-card { padding: 14px; } html.jatekter .quiz-prompt { font-size: 1.15rem; } html.jatekter .quiz-prompt.long { font-size: 1.02rem; }
+  html.jatekter .wheel-wrap { max-width: min(78vw, 46vh); margin-inline: auto; }
+  html.jatekter .toasts { bottom: auto; top: calc(var(--jt-fel) + 6px); }
+  html.jatekter .to-cur { top: 0; } html.jatekter .to-gap { min-height: 40px; } html.jatekter .to-sor { min-height: 40px; flex-wrap: nowrap; }
+  html.jatekter .kd-gyors .kd-hero, html.jatekter .kd-gyors .kd-concepts, html.jatekter .kd-gyors .kd-class { display: none; }
+  html.jatekter .kv-who { font-size: 1.3rem; margin: 4px 0; } html.jatekter .kv-clues { font-size: 1rem; margin: 8px 0; height: 27vh; overflow-y: auto; overscroll-behavior: contain; align-content: start; } html.jatekter .kv-seged { min-height: 50px; flex-wrap: nowrap; } html.jatekter .kv-opts { grid-template-columns: 1fr 1fr; }
+}

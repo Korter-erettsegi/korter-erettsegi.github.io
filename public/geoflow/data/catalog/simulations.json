@@ -1,0 +1,963 @@
+{
+  "schema_version": "1.0",
+  "status": "planned",
+  "simulations": [
+    {
+      "id": "elevation",
+      "name_hu": "Domborzati metszet és túlmagasítás",
+      "layer_ids": [
+        "terrain",
+        "relief_classes"
+      ],
+      "parameters_hu": [
+        "metszet két pontja",
+        "túlmagasítás"
+      ],
+      "expected_observation_hu": "valós magasságprofil",
+      "limitations_hu": "a túlmagasítás csak vizuális",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M1",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "earth_inside",
+      "name_hu": "Földbelső rétegei",
+      "layer_ids": [
+        "earth_interior"
+      ],
+      "parameters_hu": [
+        "metszet",
+        "mélység"
+      ],
+      "expected_observation_hu": "rétegek és relatív méretek",
+      "limitations_hu": "oktatási sematikus modell",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M2",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "plate_diverge",
+      "name_hu": "Óceáni hátság és távolodás",
+      "layer_ids": [
+        "plate_bounds",
+        "plate_motion",
+        "bathymetry"
+      ],
+      "parameters_hu": [
+        "sebesség",
+        "idő"
+      ],
+      "expected_observation_hu": "szétválás és hátság",
+      "limitations_hu": "egyszerűsített lemeztektonika",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M2",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "plate_subduct",
+      "name_hu": "Szubdukció és vulkanizmus",
+      "layer_ids": [
+        "plate_bounds",
+        "volcanoes",
+        "earth_interior"
+      ],
+      "parameters_hu": [
+        "lemezszög",
+        "sebesség"
+      ],
+      "expected_observation_hu": "szubdukciós metszet",
+      "limitations_hu": "nem lokális földtani mérés",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M2",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "mountain",
+      "name_hu": "Hegységképződés",
+      "layer_ids": [
+        "terrain",
+        "plate_motion"
+      ],
+      "parameters_hu": [
+        "konvergencia",
+        "idő"
+      ],
+      "expected_observation_hu": "sematikus deformáció",
+      "limitations_hu": "nem geológiai előrejelzés",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M2",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "earthquake",
+      "name_hu": "Földrengéshullám-terjedés",
+      "layer_ids": [
+        "earthquakes",
+        "earth_interior"
+      ],
+      "parameters_hu": [
+        "mélység",
+        "hullámtípus"
+      ],
+      "expected_observation_hu": "sematikus hullámfront",
+      "limitations_hu": "nem helyi kockázati prognózis",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M2",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "volcanism",
+      "name_hu": "Vulkánkitörés és hamuterjedés",
+      "layer_ids": [
+        "volcanoes",
+        "wind_10m"
+      ],
+      "parameters_hu": [
+        "kibocsátás",
+        "szél"
+      ],
+      "expected_observation_hu": "tanítási hamufelhő",
+      "limitations_hu": "nem operatív hamufelhő előrejelzés",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M2",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "rock_cycle",
+      "name_hu": "Kőzetkörforgás",
+      "layer_ids": [
+        "geology",
+        "earth_interior"
+      ],
+      "parameters_hu": [
+        "hő",
+        "nyomás",
+        "idő"
+      ],
+      "expected_observation_hu": "állapotátmenet",
+      "limitations_hu": "fogalmi modell",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M2",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "erosion",
+      "name_hu": "Mállás, erózió és üledék",
+      "layer_ids": [
+        "erosion",
+        "terrain",
+        "precip"
+      ],
+      "parameters_hu": [
+        "lejtés",
+        "csapadék",
+        "borítás"
+      ],
+      "expected_observation_hu": "anyagszállítás relatív mértéke",
+      "limitations_hu": "illusztratív, nem kalibrált",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M2",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "layers_air",
+      "name_hu": "Légköri rétegek és nyomás",
+      "layer_ids": [
+        "atmo_thermal",
+        "temp_profile",
+        "density_air"
+      ],
+      "parameters_hu": [
+        "magasság",
+        "szélesség",
+        "skála"
+      ],
+      "expected_observation_hu": "réteghatárok és profil",
+      "limitations_hu": "standard/empirikus profil külön",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M2",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "vertical_convection",
+      "name_hu": "Konvekció és felhőképződés",
+      "layer_ids": [
+        "temp_profile",
+        "humidity",
+        "cloud_model"
+      ],
+      "parameters_hu": [
+        "felszín T",
+        "pára"
+      ],
+      "expected_observation_hu": "emelkedés és kondenzáció",
+      "limitations_hu": "idealizált modell",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M2",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "orographic",
+      "name_hu": "Hegyvidéki csapadék és esőárnyék",
+      "layer_ids": [
+        "terrain",
+        "wind_10m",
+        "precip"
+      ],
+      "parameters_hu": [
+        "szélirány",
+        "lejtő",
+        "pára"
+      ],
+      "expected_observation_hu": "szél felőli és szélárnyékos oldal",
+      "limitations_hu": "nem lokális csapadékprognózis",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M2",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "front_cold",
+      "name_hu": "Hidegfront",
+      "layer_ids": [
+        "fronts",
+        "temp_air",
+        "pressure",
+        "precip"
+      ],
+      "parameters_hu": [
+        "légtömeg T",
+        "sebesség"
+      ],
+      "expected_observation_hu": "front menti folyamat",
+      "limitations_hu": "sematikus front",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M2",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "front_warm",
+      "name_hu": "Melegfront",
+      "layer_ids": [
+        "fronts",
+        "cloud_model",
+        "precip"
+      ],
+      "parameters_hu": [
+        "légtömeg T",
+        "pára"
+      ],
+      "expected_observation_hu": "rétegfelhő és csapadéksáv modell",
+      "limitations_hu": "sematikus",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M2",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "cyclone",
+      "name_hu": "Ciklon és anticiklon",
+      "layer_ids": [
+        "pressure",
+        "wind_10m"
+      ],
+      "parameters_hu": [
+        "nyomásgradiens",
+        "félteke"
+      ],
+      "expected_observation_hu": "áramlási irány",
+      "limitations_hu": "idealizált forgás",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M2",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "coriolis",
+      "name_hu": "Coriolis és passzátszelek",
+      "layer_ids": [
+        "wind_pressure",
+        "terrain"
+      ],
+      "parameters_hu": [
+        "szélesség",
+        "mozgási irány"
+      ],
+      "expected_observation_hu": "eltérülés",
+      "limitations_hu": "idealizált",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M2",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "global_cells",
+      "name_hu": "Hadley, Ferrel, poláris cella",
+      "layer_ids": [
+        "wind_pressure",
+        "atmo_thermal"
+      ],
+      "parameters_hu": [
+        "évszak",
+        "besugárzás"
+      ],
+      "expected_observation_hu": "globális cirkuláció",
+      "limitations_hu": "átlagolt sematikus modell",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M2",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "monsoon",
+      "name_hu": "Monszun és föld–tenger hőkontraszt",
+      "layer_ids": [
+        "wind_10m",
+        "temp_air",
+        "precip"
+      ],
+      "parameters_hu": [
+        "évszak",
+        "T-kontraszt"
+      ],
+      "expected_observation_hu": "áramlás fordulása",
+      "limitations_hu": "idealizált, régiófüggő",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M2",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "jet",
+      "name_hu": "Jet stream magassági nézet",
+      "layer_ids": [
+        "jetstream",
+        "wind_pressure",
+        "atmo_thermal"
+      ],
+      "parameters_hu": [
+        "szint",
+        "évszak"
+      ],
+      "expected_observation_hu": "nagysebességű sáv",
+      "limitations_hu": "nyomásszint ≠ fix km",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M2",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "cloud_precip",
+      "name_hu": "Vízkörforgás a légkörben",
+      "layer_ids": [
+        "tpw",
+        "cloud_model",
+        "precip"
+      ],
+      "parameters_hu": [
+        "párolgás",
+        "hűlés",
+        "pára"
+      ],
+      "expected_observation_hu": "kondenzáció–csapadék",
+      "limitations_hu": "fogalmi, TPW nem azonnali csapadék",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M2",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "ozone_uv",
+      "name_hu": "Ózon és UV-sugárzás",
+      "layer_ids": [
+        "ozone_column",
+        "ozone_profile",
+        "uv_index"
+      ],
+      "parameters_hu": [
+        "ózon",
+        "beesési szög"
+      ],
+      "expected_observation_hu": "relatív UV-abszorpció",
+      "limitations_hu": "nem egészségügyi előrejelzés",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M2",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "meteor",
+      "name_hu": "Meteor abláció",
+      "layer_ids": [
+        "atmo_thermal"
+      ],
+      "parameters_hu": [
+        "méret",
+        "relatív sebesség"
+      ],
+      "expected_observation_hu": "sematikus abláció",
+      "limitations_hu": "nem pontos pályaszámítás",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M2",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "aurora_model",
+      "name_hu": "Sarki fény és ionoszféra",
+      "layer_ids": [
+        "ionosphere",
+        "aurora"
+      ],
+      "parameters_hu": [
+        "naptevékenység",
+        "látószög"
+      ],
+      "expected_observation_hu": "sematikus ionizáció",
+      "limitations_hu": "nem garantált láthatóság",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M3",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "pollution_drift",
+      "name_hu": "Légszennyezés szállítása",
+      "layer_ids": [
+        "pm25",
+        "wind_10m",
+        "dust"
+      ],
+      "parameters_hu": [
+        "forrásintenzitás",
+        "szél"
+      ],
+      "expected_observation_hu": "relatív koncentráció",
+      "limitations_hu": "nem egészségügyi vagy pontos diszperziós modell",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M3",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "water_cycle",
+      "name_hu": "Víz földi körforgása",
+      "layer_ids": [
+        "precip",
+        "soil_moisture",
+        "rivers",
+        "ocean_currents"
+      ],
+      "parameters_hu": [
+        "hő",
+        "csapadék",
+        "lefolyás"
+      ],
+      "expected_observation_hu": "víztárolók változása",
+      "limitations_hu": "egyszerűsített anyagmérleg",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M3",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "runoff",
+      "name_hu": "Csapadék és lefolyás vízgyűjtőn",
+      "layer_ids": [
+        "watersheds",
+        "precip",
+        "soil_moisture"
+      ],
+      "parameters_hu": [
+        "talajtelítettség",
+        "csapadék"
+      ],
+      "expected_observation_hu": "lefolyási görbe",
+      "limitations_hu": "nem operatív",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M3",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "flood",
+      "name_hu": "Árhullám és elöntés",
+      "layer_ids": [
+        "river_stage",
+        "river_discharge",
+        "flood_forecast",
+        "flood_extent"
+      ],
+      "parameters_hu": [
+        "csapadék",
+        "tározó",
+        "gát"
+      ],
+      "expected_observation_hu": "sematikus elöntés/idősor",
+      "limitations_hu": "nem veszélytérkép, helyi mérce datum",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M3",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "groundwater_sim",
+      "name_hu": "Beszivárgás és talajvíz",
+      "layer_ids": [
+        "groundwater",
+        "soil_type",
+        "precip"
+      ],
+      "parameters_hu": [
+        "infiltráció",
+        "talaj"
+      ],
+      "expected_observation_hu": "relatív vízszintváltozás",
+      "limitations_hu": "nem fúrási előrejelzés",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M3",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "river_meander",
+      "name_hu": "Folyó kanyarulat és hordalék",
+      "layer_ids": [
+        "rivers",
+        "terrain",
+        "erosion"
+      ],
+      "parameters_hu": [
+        "lejtés",
+        "vízhozam"
+      ],
+      "expected_observation_hu": "meander és üledék modellje",
+      "limitations_hu": "sematikus",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M3",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "ocean_gyres",
+      "name_hu": "Tengeráramlás és szél",
+      "layer_ids": [
+        "ocean_currents",
+        "wind_10m"
+      ],
+      "parameters_hu": [
+        "szél",
+        "félteke"
+      ],
+      "expected_observation_hu": "felszíni áramlási minta",
+      "limitations_hu": "szimuláció és modelladat elkülönül",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M3",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "thermohaline",
+      "name_hu": "Hőmérséklet és sótartalom",
+      "layer_ids": [
+        "sst",
+        "salinity",
+        "ocean_currents"
+      ],
+      "parameters_hu": [
+        "sótartalom",
+        "T"
+      ],
+      "expected_observation_hu": "sűrűségkülönbség és süllyedés",
+      "limitations_hu": "idealizált",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M3",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "tides",
+      "name_hu": "Árapály",
+      "layer_ids": [
+        "tide",
+        "bathymetry"
+      ],
+      "parameters_hu": [
+        "Hold/Nap helyzete"
+      ],
+      "expected_observation_hu": "relatív vízszint",
+      "limitations_hu": "nem kikötői árapálynaptár",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M3",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "enso_sim",
+      "name_hu": "El Niño és La Niña",
+      "layer_ids": [
+        "enso",
+        "sst_anom",
+        "ocean_currents",
+        "wind_10m",
+        "precip"
+      ],
+      "parameters_hu": [
+        "passzát",
+        "termoklin"
+      ],
+      "expected_observation_hu": "upwelling és anomália modell",
+      "limitations_hu": "nem determinisztikus globális hatás",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M3",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "garbage",
+      "name_hu": "Óceáni hulladék-felhalmozódás",
+      "layer_ids": [
+        "garbage_zone",
+        "garbage_drift",
+        "ocean_currents"
+      ],
+      "parameters_hu": [
+        "forrás",
+        "szél",
+        "áramlás"
+      ],
+      "expected_observation_hu": "részecskekoncentráció kvalitatívan",
+      "limitations_hu": "nem élő műanyagmérés",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M3",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "ice_melt",
+      "name_hu": "Jég és albedó",
+      "layer_ids": [
+        "sea_ice",
+        "glaciers",
+        "sst"
+      ],
+      "parameters_hu": [
+        "T",
+        "albedó"
+      ],
+      "expected_observation_hu": "relatív változás",
+      "limitations_hu": "nem tengerszint-prognózis",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M3",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "soil_erosion",
+      "name_hu": "Talajvédelem",
+      "layer_ids": [
+        "soil_type",
+        "landcover",
+        "erosion"
+      ],
+      "parameters_hu": [
+        "borítás",
+        "lejtés",
+        "eső"
+      ],
+      "expected_observation_hu": "eróziós különbség",
+      "limitations_hu": "nem kalibrált lokális becslés",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M3",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "desert",
+      "name_hu": "Elsivatagosodás",
+      "layer_ids": [
+        "precip",
+        "soil_moisture",
+        "vegetation"
+      ],
+      "parameters_hu": [
+        "csapadék",
+        "borítás"
+      ],
+      "expected_observation_hu": "relatív állapotváltozás",
+      "limitations_hu": "nem pontos előrejelzés",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M3",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "urban_heat",
+      "name_hu": "Városi hősziget",
+      "layer_ids": [
+        "land_temp",
+        "landcover",
+        "cities"
+      ],
+      "parameters_hu": [
+        "beépítettség",
+        "zöld"
+      ],
+      "expected_observation_hu": "T-különbség modell",
+      "limitations_hu": "LST nem levegő T",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M3",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "forest",
+      "name_hu": "Erdőborítás és vízmérleg",
+      "layer_ids": [
+        "forest_change",
+        "soil_moisture",
+        "precip"
+      ],
+      "parameters_hu": [
+        "erdőarány",
+        "eső"
+      ],
+      "expected_observation_hu": "lefolyás/párolgás",
+      "limitations_hu": "egyszerűsített",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M3",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "population_map",
+      "name_hu": "Népesség és népsűrűség",
+      "layer_ids": [
+        "population_total",
+        "population_density",
+        "pop_country_density"
+      ],
+      "parameters_hu": [
+        "év",
+        "megjelenítés"
+      ],
+      "expected_observation_hu": "összeg és területarány összehasonlítása",
+      "limitations_hu": "adatévek és modellbecslés jelölése",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M4",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "demography",
+      "name_hu": "Demográfiai átmenet",
+      "layer_ids": [
+        "age_structure",
+        "fertility",
+        "natural_growth"
+      ],
+      "parameters_hu": [
+        "születés",
+        "halálozás"
+      ],
+      "expected_observation_hu": "népesség és korfa",
+      "limitations_hu": "forgatókönyv nem hivatalos előreszámítás",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M4",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "migration_sim",
+      "name_hu": "Migráció és vonzás",
+      "layer_ids": [
+        "migration",
+        "cities",
+        "employment"
+      ],
+      "parameters_hu": [
+        "vonzás",
+        "távolság"
+      ],
+      "expected_observation_hu": "aggregált áramlás",
+      "limitations_hu": "nem egyéni követés/prognózis",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M4",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "urbanization_sim",
+      "name_hu": "Urbanizáció",
+      "layer_ids": [
+        "urbanization",
+        "population_density",
+        "landcover"
+      ],
+      "parameters_hu": [
+        "városi arány",
+        "terjeszkedés"
+      ],
+      "expected_observation_hu": "területi minta",
+      "limitations_hu": "sematikus",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M4",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "development",
+      "name_hu": "Fejlettség több mutatóval",
+      "layer_ids": [
+        "gdp_pc",
+        "gdp_ppp",
+        "hdi",
+        "poverty",
+        "mpi",
+        "gini"
+      ],
+      "parameters_hu": [
+        "mutató",
+        "év",
+        "definíció"
+      ],
+      "expected_observation_hu": "összehasonlítás",
+      "limitations_hu": "azonos év és fogalom; hiány ≠ nulla",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M4",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "energy_mix",
+      "name_hu": "Energiamix és kibocsátás",
+      "layer_ids": [
+        "energy",
+        "emissions"
+      ],
+      "parameters_hu": [
+        "mix",
+        "fogyasztás"
+      ],
+      "expected_observation_hu": "feltételezett kibocsátás",
+      "limitations_hu": "faktorok és egységek jelölése",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M4",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "trade_network",
+      "name_hu": "Világkereskedelem és ellátási lánc",
+      "layer_ids": [
+        "trade",
+        "ports",
+        "road_network"
+      ],
+      "parameters_hu": [
+        "termék",
+        "év",
+        "partner"
+      ],
+      "expected_observation_hu": "aggregált áramlás",
+      "limitations_hu": "nem egyedi rakomány",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M4",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "shipping_detour",
+      "name_hu": "Hajóútvonal és csatornazár",
+      "layer_ids": [
+        "shipping_routes",
+        "ports",
+        "ais_presence",
+        "ship_tracks"
+      ],
+      "parameters_hu": [
+        "útvonal",
+        "sebesség",
+        "költségfaktor"
+      ],
+      "expected_observation_hu": "kerülő távolság/idő/CO₂",
+      "limitations_hu": "modell nem mért út",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M4",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "flight_wind",
+      "name_hu": "Repülési útvonal és szél",
+      "layer_ids": [
+        "aircraft",
+        "wind_pressure"
+      ],
+      "parameters_hu": [
+        "szint",
+        "sebesség",
+        "szél"
+      ],
+      "expected_observation_hu": "relatív idő/út",
+      "limitations_hu": "nem repülésirányítás",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M4",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "rail_road",
+      "name_hu": "Közlekedési hálózatok",
+      "layer_ids": [
+        "rail_network",
+        "road_network",
+        "trains",
+        "road_traffic"
+      ],
+      "parameters_hu": [
+        "mód",
+        "indulás/cél"
+      ],
+      "expected_observation_hu": "modell útvonal és idő",
+      "limitations_hu": "menetrend vs valós pozíció",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M4",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    },
+    {
+      "id": "sustainability",
+      "name_hu": "Fenntartható térség",
+      "layer_ids": [
+        "landcover",
+        "energy",
+        "emissions",
+        "population_density"
+      ],
+      "parameters_hu": [
+        "zöldterület",
+        "mix",
+        "fogyasztás"
+      ],
+      "expected_observation_hu": "összefüggések és forgatókönyvek",
+      "limitations_hu": "nem hivatalos prognózis",
+      "mode": "EDUCATIONAL_SIM",
+      "priority": "M4",
+      "status": "TODO",
+      "show_distinct_model_label": true
+    }
+  ]
+}

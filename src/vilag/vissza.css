@@ -1,0 +1,4 @@
+.vissza-jatek { position: sticky; top: 69px; z-index: 35; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 6px 12px; background: #14233c; color: #f6e7c1; border-bottom: 2px solid #e9c46a; }
+.vissza-jatek span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vissza-jatek .btn { flex: none; min-height: 40px; }
+@media (max-width: 900px) { .vissza-jatek { top: 59px; } }

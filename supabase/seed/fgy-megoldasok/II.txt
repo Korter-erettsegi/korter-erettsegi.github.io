@@ -1,0 +1,133 @@
+@II-2.1-1
+txt|a) 1. Az iszlám legszentebb kultuszhelye|Mekka|
+txt|a) 2. Mohamed menedéke 622-ben|Medina|Jathrib
+txt|a) 3. Nagy Sándorról elnevezett város|Alexandria|
+txt|a) 4. Az ellenálló keresztény állam fővárosa|Konstantinápoly|Bizánc;Byzantion
+txt|a) 5. Salamon templomának városa|Jeruzsálem|
+txt|a) 6. Itt állították meg a frankok az arabokat|Poitiers|Poitiers-i csata;Tours
+txt|b) A vallás lényegi eleme|monoteizmus|egyistenhit;egyistenhívő;egy isten
+@II-2.2-2
+txt|a) Az engedélyezett jog|szabad költözés joga|szabad költözés;költözési jog;szabad költözési jog
+set|b) A jobbágy saját tulajdona (sorszámok)|1, 2, 6, 8||Az ingóságok (eszközök, állatok) és a gazdasági épületek a jobbágyé, a föld és a földesúri épületek a földesúré.
+set|b) A földesúr tulajdona (sorszámok)|3, 4, 5, 7
+txt|c) Egy földesúrnak járó jobbágyi szolgáltatás|cenzus|terragium;földbér;robot;kilenced;ajándék;munkajáradék;terményjáradék;pénzjáradék
+@II-2.2-3
+txt|a) 1. Városi kiváltság|bíróválasztás joga|szabad bíróválasztás;bíróválasztás;saját bíró választása;elöljáró választása;ispán választása
+txt|a) 2. Városi kiváltság|papválasztás joga|szabad papválasztás;plébánosválasztás;plébánosválasztás joga;papválasztás;saját bíráskodás;önálló bíráskodás
+txt|b) Az aláhúzott szöveg szereplőinek neve|hospesek|hospes;vendégek;telepesek;vendégnépek
+set|c) A legtöbb vendég kiváltsága (sorszám)|3
+@II-2.2-4
+txt|a) 1. fokozat|inas|tanonc
+txt|a) 2. fokozat|legény|segéd;mesterlegény
+txt|a) 3. fokozat|mester|
+open|b) A vándorlás célja|Szakmai tapasztalatot szerzett más mestereknél: a vándorlás (vándorévek) a mesterré válás feltétele volt.
+open|c) Elvárás az elvégzett munkával kapcsolatban|A céh tagjától minőségi munkát vártak el, és a hibás munkáért szavatosságot (garanciát) kellett vállalnia: saját költségén kellett kijavítania.
+@II-2.2-5
+txt|a)|Hanza-városok|Hanza;Hanza városok
+txt|b)|levantei kereskedelem|levantei
+txt|c)|Velence|
+txt|d)|Firenze|
+@II-2.3-6
+txt|a) A szerzetesrend|bencés|bencések;bencés rend;Szent Benedek-rend;bencés szerzetesrend
+txt|b) „Szülőatyánk”|Géza|Géza fejedelem
+txt|c) A monostor helye|Pannonhalma|Szent Márton-hegy;Pannonhalmi Főapátság
+txt|d) A 13. századi szerzetesi közösség|pálos rend|pálosok;pálos;Remete Szent Pál rend;Szent Pál első remete rendje
+@II-2.3-7
+txt|a) Kinek az emlékét őrzi a legenda?|Szent Margit|Árpád-házi Szent Margit;Margit
+txt|b) A fogadalmat tevő király|IV. Béla|Béla;IV Béla
+txt|c) A szerzetesek, apácák épülete|kolostor|klastrom;monostor;zárda
+txt|d) Kézzel másolt középkori könyv|kódex|kódexek
+@II-2.3-8
+set|a) csúcsíves boltozat – melyik forrás? (A/B)|B||A reimsi katedrális gótikus, az esztergomi Bakócz-kápolna reneszánsz.
+set|b) félköríves boltozatú mennyezet – melyik forrás? (A/B)|A
+set|c) nagy méretű üvegablakok – melyik forrás? (A/B)|B
+set|d) a fény hatásának erősítése – melyik forrás? (A/B)|B
+txt|e) Az A) kép stílusa|reneszánsz|
+@II-2.3-9
+set|a) A három reneszánsz jegy sorszáma|1, 2, 6
+txt|b) A reneszánsz megjelenése Magyarországon (század)|15. század|15;XV. század;15. sz;XV;Mátyás korában
+@II-2.4-10
+txt|a) A csata helyszíne|Pozsony|pozsonyi csata;Brezalauspurc
+txt|b) A B) forrásban rögzített esemény évszáma|895|895–900;900;895-900||A honfoglalás 895-ben kezdődött, a Dunántúlt 900 körül vették birtokba.
+txt|c) A C) forrásban rögzített esemény|vérszerződés|vérszerződés megkötése;Álmos fejedelemmé választása
+txt|d) Az uralkodói család elnevezése|Árpád-ház|Árpádok;Árpád-házi;Árpád nemzetség
+@II-2.4-11
+set|a) Az igaz állítás sorszáma|2
+open|b) Bizonyítás a forrásból|Az onogur-magyarok 670–680 táján, a dunai bolgár állam megalakulásával egy időben telepedtek meg, vagyis a térség hatalmi átrendeződésének idején.
+txt|c) Az Árpád vezette honfoglalás évszáma|895|895–900;Kr. u. 895
+txt|d) László Gyula elmélete|kettős honfoglalás|kettős honfoglalás elmélete;kettős honfoglalás-elmélet
+@II-2.5-12
+txt|a)|G|
+txt|b)|A|
+txt|c)|E|
+txt|d)|F|
+txt|e)|D||A „szép szóval vagy erővel” térítés a D) forrásban szerepel; a kimaradó forrás a C).
+txt|f)|B|
+txt|g)|H|
+@II-2.5-13
+txt|a) Az utolsó pogány fejedelem|Géza|Géza fejedelem;Taksony||Géza már megkeresztelkedett, de a pogány szokásokat is megtartotta; István az első keresztény király.
+txt|b) Meddig uralkodott az első magyar király?|1038|1038-ig;1000/1001–1038
+txt|c) vallás|nyugati (római katolikus) kereszténység|katolikus;római katolikus;nyugati kereszténység;latin kereszténység;nyugati keresztény
+txt|d) vallás|keleti (ortodox) kereszténység|ortodox;görögkeleti;keleti kereszténység;bizánci kereszténység;pravoszláv;görög katolikus
+txt|e) vallás|iszlám|muszlim;mohamedán;muzulmán
+set|f) Az ábrázolt időszak (sorszám)|3
+@II-2.5-14
+set|a) A szerviensek saját birtoka (cikkely)|3
+set|b) Az ispánok visszaélései (cikkelyek)|14, 29
+set|c) Sarkalatos nemesi joggá vált cikkelyek|3, 7||Az adómentesség és a hadkötelezettség korlátozása (külföldi hadjárat csak a király költségén) a nemesi szabadságjogok alapja lett.
+set|d) Regálékból származó jövedelem (cikkelyek)|23, 24, 29||Pénzverés (kamara haszna), só- és vámjövedelem.
+open|e) Kik voltak a szerviensek?|A serviensek a király közvetlen szolgálatában álló, saját birtokkal rendelkező szabad birtokosok voltak, akikből a köznemesség alakult ki.
+@II-2.5-15
+txt|a) A) gyűlölködés oka → indoklás|G|
+txt|b) B) → indoklás|H|
+txt|c) C) → indoklás|F|
+txt|d) D) → indoklás|I|
+txt|e) E) → indoklás|J|
+@II-2.5-16
+txt|a) A csata helyszíne|Muhi|Muhi puszta;muhi csata;Sajó;Sajó folyó;Muhi mellett
+txt|b) A csata éve|1241|
+txt|c) A tatár hadak vezére|Batu kán|Batu;Batu kán (Dzsingisz kán unokája)
+txt|d) IV. Béla leányának szent neve|Szent Margit|Árpád-házi Szent Margit;Margit
+@II-2.6-17
+txt|a) Az utalt nemzetközi esemény|visegrádi királytalálkozó|visegrádi királytalálkozó (1335);visegrádi találkozó;visegrádi kongresszus;visegrádi királyi találkozó
+txt|b) A szerződések éve|1335|
+txt|c) Az esemény színhelye (szám)|2||Visegrád a Dunakanyarban, Esztergom és Vác között.
+txt|d) A törvényes koronázás színhelye (szám)|1||Székesfehérvár.
+@II-2.6-18
+txt|a) Közjogi viszony I. Károly halála után|perszonálunió|perszonális unió;personalunió;lengyel–magyar perszonálunió||Nagy Lajos 1370-től lengyel király is lett.
+txt|b) A közös ellenségnek tekintett dinasztia|Habsburgok|Habsburg;Habsburg-ház;Habsburg dinasztia
+set|c) A bőkezűség forrása (sorszám)|3
+open|d) A gazdasági megállapodás|Új kereskedelmi útvonalat jelöltek ki (Buda – Kassa – Krakkó, illetve Brünn felé), amely elkerülte Bécset és annak árumegállító jogát.
+@II-2.6-19
+set|a) A hűbéres fejedelemségek szerepe (sorszám)|1
+txt|b) A csata helyszíne|Nikápoly|nikápolyi csata;Nikopol
+set|c) Zsigmond következtetése (sorszám)|3
+txt|d) A zászlók alatt vonuló alakulatok|bandériumok|bandérium;zászlóaljak;bandériumok (zászlós uraké)
+@II-2.6-20
+txt|a) A hadsereg közkeletű neve|fekete sereg|zsoldos sereg;Mátyás fekete serege;állandó zsoldos hadsereg
+txt|b) Kinek az adója fedezte a kiadások zömét?|jobbágyok|jobbágyság;jobbágyok (rendkívüli hadiadó)||A legnagyobb tétel, a rendkívüli hadiadó (250 000 Ft) a jobbágyokat terhelte.
+txt|c) Választófejedelmi cím (sorszám)|3||A cseh korona (Morvaország, Szilézia) megszerzése választófejedelmi rangot jelentett volna.
+txt|d) A német-római császári cím reménye (sorszám)|1||Bécs elfoglalása, 1485.
+txt|e) Az ütközőállamok támogatása (sorszám)|4||Havasalföld és Moldva támogatása a török ellen.
+txt|f) Kinizsi Pál győzelme (sorszám)|2||Kenyérmező, 1479 (Erdély).
+@II-2.6-21
+txt|a) A rendi monarchia meglétét bizonyító intézmény|országgyűlés|rendi országgyűlés
+open|b) Hogyan irányította Mátyás közvetlenül a kormányzatot?|A tisztségviselőket ő maga nevezte ki (tőle függő, hozzá hű hivatalnokokkal), és 1464-ben egyesítette a kancelláriákat egy általa kinevezett főkancellár vezetése alatt.
+txt|c) Polgári és köznemesi származású tisztségviselők|kincstartó|kincstartóság;kancellária;kancellár||A kincstartói hivatal élére Mátyás polgári származású szakembert (Ernuszt János) is kinevezett; a kancellária hivatalnokai zömmel képzett köznemesek voltak.
+txt|d) Végrehajtói és igazságszolgáltatási szerep egyszerre|kancellária|királyi kancellária;egyesített kancellária;főkancellár
+txt|e) Az egységes jogalkalmazás intézménye|királyi jelenlét bírósága|királyi személyes jelenlét bírósága;személyes jelenlét bírósága;királyi jelenléti bíróság
+@II-2.6-22
+set|a) Anjou I. Károly (betűjelek)|B, C, F||C: a firenzei mintájú liliomos aranyforint; F: kapuadó.
+set|a) Hunyadi Mátyás (betűjelek)|A, D, E||A: a Szent Korona visszaszerzése III. Frigyestől (1463); D: Mátyás aranyforintja a cseh oroszlánnal; E: füstpénz.
+txt|b) A Szent Korona képe (betűjel)|G
+txt|c) Az E) forrásban szereplő rendszeres pénzbeli jövedelem|füstpénz|füstpénz (királyi adó);királyi kincstári adó;rendes adó
+@II-E-23
+essay|Szempontok a rövid esszéhez|• Mekka: kereskedőváros az Arab-félszigeten (karavánutak, tömjénút), már az iszlám előtt vallási központ: a Kába szentély sok törzsi istenséggel.\n• Mohamed (kb. 570–632) Mekkában született, itt kezdett prédikálni (egyistenhit, Allah); a mekkai előkelők elűzték: hidzsra (622, Medina) – az iszlám időszámítás kezdete.\n• 630: Mohamed visszatérése, a Kába megtisztítása a bálványoktól; a fekete kő a Kábában Allah szentélyévé lett.\n• Mekka a vallási életben: az iszlám legszentebb városa; a napi ötszöri ima iránya (kibla) Mekka felé; a zarándoklat (haddzs) az iszlám öt pillérének egyike, legalább egyszer életében minden hívőnek kötelező.\n• Fogalmak: iszlám, Allah, Korán, próféta, hidzsra, kibla, haddzs, mecset.
+@II-E-24
+essay|Szempontok a rövid esszéhez|• Alapítás: Assisi Szent Ferenc, 13. század eleje (1209/1223 – regula pápai jóváhagyása); kolduló rend.\n• Eszmény: Krisztus követése szegénységben és alázatban (forrás: szegénység, alamizsnagyűjtés, a betegek, leprások, kitaszítottak közötti szolgálat); a rend kezdetben tulajdont sem birtokolt.\n• Működés: a városokban telepedtek meg, nem a világtól elzárt monostorokban; prédikáció a nép nyelvén, lelkipásztorkodás, betegápolás, szegénygondozás; missziós (térítő) tevékenység (pl. a kunok között); az egyház megújítása, az eretnekmozgalmak ellensúlyozása; később egyetemi oktatás, inkvizíció.\n• Magyarországon: a 13. században megjelentek, sok kolostoruk épült; Szent Erzsébet és a ferences lelkiség.\n• Fogalmak: szerzetesrend, regula, kolduló rend, szegénység, misszió, prédikáció.
+@II-E-25
+essay|Szempontok a hosszú esszéhez|• Időkeret és fogalom: kalandozások (támadó hadjáratok) 899–970 között; irányok: nyugat (Itália, német területek, Galliáig, Hispániáig), dél-kelet (Bizánc).\n• Célok: zsákmányszerzés (nemesfém, foglyok), adófizetésre kényszerítés (évi adó), szövetségesként való részvétel a nyugati uralkodók belharcaiban (zsoldos szerep), a szállásterület biztosítása, előretolt védelem.\n• Harcmodor (forrás): könnyűlovas íjászok, gyors, váratlan támadás; színlelt menekülés és csapda (Brenta, 899), visszafelé nyilazás (aquileai freskó), cselvetés, a táborban pihenő ellenség lerohanása; a megerősített helyeket, várakat általában elkerülték, ostromhoz nem értettek.\n• Lehetővé tevő tényezők: a széttagolt Nyugat (Karoling-birodalom felbomlása, gyenge központi hatalom), a lovasíjász taktika fölénye a nehézpáncélos lovagsereggel szemben, kiváló felderítés és mozgékonyság.\n• Kudarcok és fordulat: Merseburg (933), Augsburg / Lech-mező (955) – a forrás a Lech-mezei vereségről szól; Arkadiopolisz (970) – a kalandozások vége, a letelepedés és a nyugati orientáció (Géza) előkészítése.\n• Fogalmak: kalandozás, lovasíjász, színlelt menekülés, zsákmány, évi adó.
+@II-E-26
+essay|Szempontok a hosszú esszéhez|• Cél: a királyi hatalom területi kiépítése és megszilárdítása (a legyőzött törzsfők – Koppány, Gyula, Ajtony – területeinek megszervezése), a királyi birtok igazgatása, adószedés, a védelem és a rend biztosítása.\n• Működés: a vármegye központja a királyi vár (megyeszékhely); élén a király által kinevezett ispán (pl. Csanád); a várbirtok jövedelmének 2/3-a a királyé, 1/3-a az ispáné; várkatonák (katonai szolgálat) és várnépek (szolgáltatások); a vármegye egyben katonai, igazgatási és bírói egység.\n• Udvarbirtokok és a nádorispán (az udvar ispánja) – a királyi udvar ellátása.\n• Birtoktípusok tulajdonos szerint: királyi birtok (várbirtok és udvarbirtok – az ország földjének nagy része), egyházi birtok (püspökségek, monostorok adományai), magánföldesúri (nemzetségi és adománybirtok), vitézek birtokai.\n• Kapcsolódás: egyházszervezés (10 püspökség), törvények, a magántulajdon védelme.\n• Atlasz: Magyarország a 11. században – vármegyék, püspökségek; Csanád, Erdély megszervezése.\n• Fogalmak: vármegye, ispán, várispánság, királyi birtok, egyházi birtok, magánbirtok, nádor.
+@II-E-27
+essay|Szempontok a hosszú esszéhez|• Háttér: az Oszmán Birodalom terjeszkedése a Balkánon; Hunyadi erdélyi vajda (1441), kormányzó (1446–1452), főkapitány.\n• Hadvezetési elvek: aktív, támadó védelem – a török ellen a Balkánon, az ország határain kívül kell harcolni; gyors mozgás, meglepetés; a hosszú hadjárat (1443–1444); a helyi lakosság, keresztény balkáni népek bevonása; a végvárak (Nándorfehérvár) védelme.\n• Csaták: győzelmek (Szeben, Vaskapu 1442, hosszú hadjárat 1443–44), vereségek (Várna 1444, Rigómező 1448), a nándorfehérvári diadal (1456) – déli harangszó.\n• A hadsereg újszerű vonásai: zsoldos sereg saját jövedelméből (hatalmas birtokai), szekérvár (huszita minta) alkalmazása, tüzérség, könnyűlovasság és nehézlovasság együttműködése; képzett, állandó szolgálatú katonák.\n• Jelentőség: a török terjeszkedés évtizedekre megállt, Hunyadi nemzetközi hírneve; fia, Mátyás trónra jutásának előkészítése.\n• Fogalmak: zsoldos, szekérvár, végvár, hosszú hadjárat, kormányzó.

@@ -1,0 +1,14 @@
+node_modules
+dist
+.env
+.env.local
+.DS_Store
+__pycache__/
+
+# tankönyvi oldalak: csak a zárt tárhelyen (tananyag-vedett)
+public/tortk/
+public/altort/
+public/fold/
+public/fgy/
+public/fgy-e/
+public/atlasz/

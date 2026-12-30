@@ -1,0 +1,48 @@
+@ID fc8448bb-95d8-47bb-9264-ae0d2e601802
+@TITLE A) A Föld belső szerkezete · B) Budapest és városszerkezete
+#S Bevezetés | 1 | A | | termeszet | Föld belseje; gömbhéjak; Budapest; városszerkezet
+Az A részben a Föld belső szerkezetét mutatom be: a gömbhéjakat anyagi és mechanikai felosztás szerint, fizikai jellemzőiket, valamint azt, hogyan ismerhetjük meg a Föld belsejét. A B részben Budapest funkcióit, városszerkezeti öveit és agglomerációs kapcsolatait ismertetem.
+? Hogyan ismerjük meg a Föld belsejét? || Milyen övekre tagolódik Budapest?
+#S A gömbhéjak anyagi felosztása | 1.5 | A | 1 | termeszet | földkéreg; földköpeny; földmag; Mohorovičić-határ; 6371 km
+Anyagi összetétel szerint a Föld három fő gömbhéjra tagolódik. A legkülső a földkéreg, amely vékony, szárazföldek alatt átlagosan 30–40 km, hegységek alatt akár 70 km, óceánok alatt mindössze 5–10 km vastag. A kéreg alatt a földköpeny található, amely kb. 2900 km mélységig tart, fő anyaga szilikátos, vasban és magnéziumban gazdag kőzet. A kéreg és a köpeny határa a Mohorovičić-határ. A Föld középpontjában a földmag van, amely főleg vasból és nikkelből áll, és a Föld középpontjáig, 6371 km-ig tart.
+? Milyen gömbhéjak vannak anyagi felosztás szerint? || Milyen vastag a kéreg a szárazföldek és az óceánok alatt?
+#S Kontinentális és óceáni kőzetlemez | 1.5 | A | 2 | termeszet | kontinentális kéreg; óceáni kéreg; gránit; bazalt; sűrűség
+A földkéregnek két típusa van. A kontinentális kéreg vastagabb, könnyebb, idősebb, felső része gránitos összetételű, alsó része bazaltos. Az óceáni kéreg vékonyabb, nagyobb sűrűségű, fiatalabb, mert az óceánközépi hátságoknál folyamatosan keletkezik, és az alábukási zónákban elnyelődik; fő kőzete a bazalt és a gabbró. A sűrűségkülönbség miatt bukik alá ütközéskor az óceáni kéreg a kontinentális alá. Fontos tudni, hogy a modellek leegyszerűsítik a valóságot, a határok nem éles vonalak.
+? Miben különbözik a kontinentális és az óceáni kéreg? || Miért fiatalabb az óceáni kéreg?
+#S Mechanikai felosztás és a mag | 1.5 | A | 1,3 | termeszet | litoszféra; asztenoszféra; külső mag folyékony; belső mag szilárd; mágneses tér
+Mechanikai, vagyis fizikai állapot szerint más tagolódást kapunk. A kőzetburok, a litoszféra, a földkéreg és a földköpeny legfelső, szilárd része együtt, átlagosan mintegy 100 km vastag, és kőzetlemezekre tagolódik. Alatta az asztenoszféra található, amely részben megolvadt, képlékeny réteg, ezen mozognak a kőzetlemezek. A köpeny mélyebb része ismét szilárdabb. A külső mag folyékony, olvadt vasból áll, mozgása hozza létre a Föld mágneses terét. A belső mag a nagy nyomás miatt szilárd, annak ellenére, hogy hőmérséklete 5000 °C fölött van.
+? Mi a litoszféra és az asztenoszféra? || Miért szilárd a belső mag a nagy hőmérséklet ellenére?
+#S Hőmérséklet, nyomás, sűrűség, megismerés | 1.5 | A | 4,5 | termeszet | geotermikus gradiens; nyomás nő; sűrűség nő; szeizmikus hullámok; árnyékzóna; fúrások
+A mélységgel nő a hőmérséklet, a nyomás és a sűrűség. A felszín közelében a hőmérséklet átlagosan 100 méterenként kb. 3 °C-kal emelkedik, ez a geotermikus gradiens, Magyarországon nagyobb, kb. 5 °C, ezért gazdagok vagyunk termálvízben. A Föld belsejét közvetlenül csak kis mélységig ismerjük: a legmélyebb fúrás alig több mint 12 km. Ezért közvetett módszereket használunk, elsősorban a földrengéshullámok terjedését. A forrás szerint a hullámok sebessége az anyag sűrűségétől és halmazállapotától függ, a gyűrődéses, vagyis transzverzális hullámok a folyadékon nem haladnak át, ezért a folyékony külső mag árnyékzónát hoz létre. Ebből következtettek a mag szerkezetére.
+? Miért gazdag Magyarország termálvízben? || Hogyan derült ki, hogy a külső mag folyékony?
+#S Budapest funkciói és fejlődése | 1.5 | B | 6 | tarsadalom | főváros; 1873 egyesítés; 1,7 millió; adminisztratív; gazdasági; kulturális
+Budapest 1873-ban jött létre Pest, Buda és Óbuda egyesítésével. Ma mintegy 1,7 millió lakosa van, ez az ország népességének közel ötöde, az agglomerációval együtt a harmada. Budapest az ország egyetlen nagyvárosi központja, többfunkciós város: itt van a parlament, a kormány és a minisztériumok, a legnagyobb cégek székhelye, a pénzintézetek, egyetemek, kórházak, színházak, múzeumok, és a közlekedési hálózat is ide fut be. A városodás a városi népesség növekedése, a városiasodás pedig a városi életmód és infrastruktúra terjedése; Budapest mindkettő motorja volt.
+? Milyen funkciói vannak Budapestnek? || Mi a különbség a városodás és a városiasodás között?
+#S Budapest városszerkezeti övei | 2 | B | 7,8 | tarsadalom | City; belső munkahelyöv; belső lakóöv; átmeneti öv; külső ipari öv; kertvárosi öv; lakótelep
+Budapest szerkezete övezetes. A forrás alapján a központban az V. kerület, a City található, irodákkal, bankokkal, üzletekkel, minisztériumokkal; itt nappal sokkal többen vannak, mint éjszaka, mert sokan ide járnak dolgozni. Körülötte a belső lakóövezet terül el, sűrűn beépített, régi bérházakkal, például Terézváros és Erzsébetváros. Ezt követte az egykori ipari, átmeneti öv a vasutak mentén, ahol régen gyárak működtek; ezek egy része ma barnamezős terület, amelyeket lakóparkokká, irodákká alakítanak. A külső övezetben ipari parkok, raktárak, nagy bevásárlóközpontok, valamint lakótelepek, például Békásmegyer vagy Újpalota, és kertvárosi családi házas övezetek, például Rákosmente vagy a budai hegyvidék találhatók.
+? Mi jellemzi a City-t? || Mi történik az egykori ipari övezetben?
+#S Agglomeráció és közlekedési gondok | 1.5 | B | 9,10 | tarsadalom | agglomeráció; ingázás; szuburbanizáció; torlódás; elővárosi közlekedés; P+R
+Budapest körül az agglomeráció alakult ki: a főváros és a vele szoros kapcsolatban álló környező települések együttese, például Budaörs, Érd, Szentendre, Gödöllő. Az 1990-es évektől erőteljes szuburbanizáció indult: sok család a zöldebb, olcsóbb környékre költözött, de munkahelye a fővárosban maradt. A forrás szerint ez napi ingázással jár. Ennek következményei a reggeli és esti forgalmi torlódások, a túlterhelt bevezető utak, a légszennyezés, valamint a környező települések intézményeinek, iskolák, orvosi rendelők, zsúfoltsága. A megoldást az elővárosi vasúti és HÉV-közlekedés fejlesztése, a P+R parkolók, az átjárható tarifarendszer és a helyi munkahelyek létrehozása jelentheti.
+? Mi a szuburbanizáció és milyen következményei vannak? || Hogyan lehetne enyhíteni a közlekedési gondokat?
+#S Összegzés | 1 | B | 1,6 | tarsadalom | övezetes szerkezet; gömbhéjak; Budapest
+Összegezve: a Föld belseje anyagi szempontból kéregre, köpenyre és magra, fizikai szempontból litoszférára, asztenoszférára és magra tagolódik, szerkezetét elsősorban a földrengéshullámok alapján ismerjük. Budapest az ország meghatározó központja, szerkezete a City-től a kertvárosokig övezetes, a szuburbanizáció pedig szorosan összekapcsolta az agglomerációval.
+? Mi a közös a két rész „övezetes” szerkezetében? || Mi a legnagyobb városszerkezeti probléma?
+@CONCEPTS
+litoszféra | A kéreg és a felső köpeny szilárd része, kőzetlemezekre tagolódik
+asztenoszféra | Képlékeny, részben olvadt réteg a litoszféra alatt
+geotermikus gradiens | A hőmérséklet mélységgel való növekedése (kb. 3 °C/100 m)
+árnyékzóna | Ahová a mag miatt bizonyos rengéshullámok nem jutnak el
+City | A nagyváros üzleti-igazgatási központja
+barnamezős terület | Felhagyott ipari terület
+agglomeráció | Nagyváros és a vele szorosan összefonódott települések
+szuburbanizáció | Kiköltözés a nagyvárosból a környékre
+@DATES
+1873 | Pest, Buda és Óbuda egyesítése
+@PLACES
+V. kerület | Budapest Citye
+Békásmegyer, Újpalota | Budapesti lakótelepek
+Budaörs, Érd, Gödöllő | Agglomerációs települések
+@TIPS
+Anyagi: kéreg–köpeny–mag; fizikai: lito–asztenoszféra–mag.
+Külső mag folyékony (mágneses tér), belső szilárd (nyomás).
+Budapest: City → lakóöv → ipari öv → külső öv → agglomeráció.

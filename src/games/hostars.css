@@ -1,0 +1,31 @@
+/* A hős a kilépősávban: rögzített magasságú hely, a szöveg legfeljebb két sor, így semmi nem mozdul el, amikor reagál */
+.ht { position: relative; flex: 1 1 auto; min-width: 0; max-width: 460px; }
+.ht-gomb { display: flex; align-items: center; gap: 9px; width: 100%; height: 48px; padding: 2px 10px 2px 3px; box-sizing: border-box; border: 0; border-radius: 26px; background: transparent; color: var(--fg); font: 600 .95rem/1.22 var(--sans); text-align: left; cursor: pointer; touch-action: manipulation; }
+.ht-gomb:focus-visible { outline: 3px solid #d99a1e; outline-offset: 1px; }
+.ht-arc { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; background: #d9e6df; box-shadow: 0 0 0 3px var(--ht-szin, #9c8a63); }
+.ht-arc > svg, .ht-arc > div { display: block; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; overflow: hidden; }
+.ht-arc > i { position: absolute; right: -5px; bottom: -3px; width: 20px; height: 20px; border-radius: 50%; background: var(--ht-szin); color: #fff; font: 800 13px/20px var(--sans); text-align: center; box-shadow: 0 0 0 2px var(--nav, #fff); }
+.ht-uz { min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.ht-jo { --ht-szin: #1f7a4d; } .ht-rossz { --ht-szin: #a5481f; } .ht-jav { --ht-szin: #8a5a00; }
+.ht-jo .ht-arc { animation: ht-bolint .45s ease-out; } .ht-rossz .ht-arc { animation: ht-billen .5s ease-out; } .ht-jav .ht-arc { animation: ht-ragyog .8s ease-out; }
+@keyframes ht-bolint { 40% { transform: translateY(-4px) scale(1.05); } }
+@keyframes ht-billen { 35% { transform: rotate(-9deg); } 70% { transform: rotate(5deg); } }
+@keyframes ht-ragyog { 40% { transform: scale(1.08); box-shadow: 0 0 0 7px #ffc33899; } }
+@media (prefers-reduced-motion: reduce) { .ht-arc { animation: none !important; } }
+.ht-lap { position: absolute; top: calc(100% + 8px); left: 0; width: min(340px, calc(100vw - 24px)); box-sizing: border-box; padding: 14px 16px 16px; border-radius: 16px; background: var(--card); color: var(--fg); border: 1px solid var(--border); box-shadow: 0 14px 40px rgb(0 0 0 / .28); z-index: 5; }
+.ht-arc .tf-role-art { background-size: 400% 400%; background-position: var(--ht-hol, 0 0); } .ht-arc:has([style*='100% 0%']) { --ht-hol: 87% 0; } .ht-arc:has([style*='0% 100%']) { --ht-hol: 18% 66%; } .ht-arc:has([style*='100% 100%']) { --ht-hol: 83% 63%; } .ht-arc:has([style*=' 0% 0%'], [style*=':0% 0%']) { --ht-hol: 17% 0; }
+.ht-arc .tf-role-art { width: 44px !important; height: 44px !important; min-width: 44px; border: 0 !important; border-radius: 50%; }
+.ht-tanacs { padding: 10px 12px; border-radius: 10px; background: var(--soft); }
+.ht-lap p { margin: 8px 0; } .ht-lap-fej { display: flex; align-items: center; justify-content: space-between; font-size: 1.1rem; }
+.ht-zar { width: 44px; height: 44px; margin: -8px -10px -8px 0; border: 0; background: none; color: inherit; font-size: 1.1rem; cursor: pointer; }
+.ht-lap dl { margin: 0; } .ht-lap dl div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border); } .ht-lap dd { margin: 0; font-weight: 700; text-align: right; }
+@media (max-width: 760px) { .ht-gomb { font-size: .84rem; gap: 8px; padding-right: 2px; } .ht-lap { position: fixed; top: calc(var(--jt-fel, 56px) + 6px); left: 12px; width: calc(100vw - 24px); max-height: calc(100dvh - var(--jt-fel, 56px) - 20px); overflow-y: auto; } }
+/* teljes képernyőn saját háttérrel, a csatatér saját vezérlői között pedig nem jelenik meg */
+.game-exit-native .ht, body:has(.iv-pseudo, .sz-pseudo, .fs-pseudo, .pz) .game-exit-inner .ht { width: 300px; max-width: calc(100vw - 230px); background: var(--nav); border-radius: 26px; }
+body:has(.tj-full) .game-exit-bar .ht { display: none; }
+
+/* a menet végi értékelés: a hős mondja el, hogyan ment, és ő hív a hibák gyakorlására */
+.ht-vege { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 2px 16px; align-items: end; padding: 12px 16px 0 12px; border-radius: 18px; background: #123c36; color: #fff; }
+.ht-alak { display: block; align-self: end; } .ht-alak .tf-role-art { width: 104px; height: 118px; aspect-ratio: auto; border-radius: 12px 12px 0 0; }
+.ht-vege-sz { align-self: center; padding-bottom: 14px; } .ht-vege-sz h2 { margin: 0 0 4px !important; font-size: 1.35rem !important; color: #ffd98a !important; } .ht-vege-sz p { margin: 0; line-height: 1.45; color: #fff; }
+.ht-vege + .mn-gomb { margin-top: 12px; }

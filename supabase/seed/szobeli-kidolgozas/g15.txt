@@ -1,0 +1,49 @@
+@ID fe63bea6-83bf-4f21-9297-744702cc3d35
+@TITLE A) Afrika természetföldrajza · B) A gazdasági szektorok
+#S Bevezetés | 1 | A | | termeszet | Afrika; övezetesség; gazdasági szerkezet; szektorok
+Az A részben Afrika természetes növényzetének és állatvilágának övezetes elrendeződését mutatom be, a trópusi övezettől a meleg mérsékelt övig. A B részben a gazdasági szektorokat, a gazdasági szerkezet átalakulását, a szolgáltatások felértékelődését és az infrastruktúra szerepét ismertetem.
+? Miért övezetes Afrika természetföldrajza? || Melyek a gazdasági szektorok?
+#S Afrika övezetessége | 1 | A | 1 | termeszet | Egyenlítő; szimmetrikus elrendeződés; csapadék csökkenése; forró övezet
+Afrika különlegessége, hogy az Egyenlítő nagyjából középen szeli át, ezért természetföldrajzi övezetei szinte szimmetrikusan ismétlődnek északon és délen. A forrásként szereplő ábra mutatja, hogy az Egyenlítőtől távolodva a csapadék mennyisége csökken, és a száraz évszak egyre hosszabb lesz, ennek megfelelően változik a növényzet és az állatvilág: az esőerdőt a szavanna, majd a sivatag követi, a kontinens északi és déli csücskén pedig mediterrán terület található.
+? Miért ismétlődnek az övezetek Afrika északi és déli felén? || Hogyan változik a csapadék az Egyenlítőtől távolodva?
+#S Az esőerdő | 1.5 | A | 1 | termeszet | Kongó-medence; Guineai-öböl; egész évben csapadék; többszintes erdő; gorilla; csimpánz
+Az egyenlítői övben, a Kongó-medencében és a Guineai-öböl partvidékén egész évben meleg és csapadékos az éghajlat, itt a többszintes, örökzöld trópusi esőerdő alakult ki. Rendkívül fajgazdag, a fák magasak, a lombkorona zárt, a talaj tápanyagban szegény. Állatai nagy része a fák lombjában él: majmok, köztük a gorilla és a csimpánz, sokféle madár, kígyó és rovar. Az esőerdőt a fakitermelés és a mezőgazdasági terjeszkedés veszélyezteti.
+? Hol található Afrikában esőerdő? || Mely állatok jellemzők rá?
+#S A szavanna | 1.5 | A | 1 | termeszet | szavanna; nyári esős évszak; száraz évszak; füves terület; ligetes; elefánt; zsiráf; oroszlán; vándorlás
+Az esőerdőtől északra és délre a szavanna terül el. Az éghajlatot az esős és a száraz évszak váltakozása jellemzi: a nyári félévben, amikor a Nap magasan delel, csapadék hull, télen száraz idő van. Minél távolabb van az Egyenlítőtől, annál rövidebb az esős évszak. A növényzet magas fűből és elszórt fákból, például akáciákból és majomkenyérfákból áll. A szavanna a nagytestű növényevők, az elefánt, a zsiráf, a zebra, a gnú, az antilop és a ragadozók, az oroszlán, a gepárd, a hiéna hazája. Az állatok a száraz évszakban víz és legelő után vándorolnak. A nemzeti parkok, például a Serengeti, ma a turizmus fontos vonzerői.
+? Mi jellemzi a szavanna éghajlatát? || Miért vándorolnak az állatok?
+#S A sivatag és a mediterrán terület | 1.5 | A | 1,2 | termeszet | Szahara; Kalahári; Namib; térítői magasnyomás; oázis; teve; mediterrán terület; Atlasz; Fokföld
+A térítők környékén, a térítői magasnyomású öv alatt a leszálló száraz levegő miatt alakultak ki a sivatagok: északon a Föld legnagyobb forró sivataga, a Szahara, délen a Kalahári és a Namib. A csapadék évi 100–200 mm alatt van, a napi hőingás nagy. Növényzet csak az oázisokban és a folyóvölgyekben, például a Nílus mentén él, az állatok, a tevék, a sivatagi rókák, az ízeltlábúak alkalmazkodtak a szárazsághoz. A kontinens északi peremén, az Atlasz hegység vidékén, és déli csücskén, a Fokföldön meleg mérsékelt övi mediterrán terület található, keménylombú erdőkkel és cserjésekkel. A hegyvidékeken, például a Kilimandzsárón vagy az Etióp-magasföldön, a magassággal változik a növényzet, ez a függőleges övezetesség.
+? Miért alakult ki sivatag a térítők környékén? || Hol van Afrikában mediterrán terület?
+#S A gazdasági szektorok | 1.5 | B | 3 | gazdasag | primer szektor; szekunder szektor; tercier szektor; kvaterner szektor; foglalkoztatás
+A gazdaság tevékenységeit szektorokba soroljuk. A primer, vagyis elsődleges szektor a természeti erőforrások közvetlen kitermelése: mezőgazdaság, erdőgazdálkodás, halászat, bányászat. A szekunder, másodlagos szektor a feldolgozóipar és az építőipar, amely a nyersanyagokból termékeket állít elő. A tercier, harmadlagos szektor a szolgáltatások köre, például a kereskedelem, a közlekedés, az oktatás, az egészségügy, a turizmus. Gyakran külön kezelik a kvaterner szektort, a tudásalapú szolgáltatásokat: a kutatás-fejlesztést, az informatikát, a pénzügyi és tanácsadói tevékenységet.
+? Milyen tevékenységek tartoznak a primer szektorba? || Mi a kvaterner szektor?
+#S A gazdasági szerkezet átalakulása | 1.5 | B | 3,4 | gazdasag | agrártársadalom; ipari társadalom; posztindusztriális társadalom; Magyarország; fejlődő országok
+A forrásként szereplő foglalkoztatási ábra mutatja, hogyan alakul át a gazdaság szerkezete. Az agrártársadalmakban a foglalkoztatottak többsége a primer szektorban dolgozik, ilyen ma is sok afrikai ország. Az iparosodás során a szekunder szektor aránya nő, ez az ipari társadalom. A fejlett országokban pedig a szolgáltatások aránya meghaladja a 60–70 százalékot, ez a posztindusztriális, vagyis szolgáltató társadalom. Magyarországon a foglalkoztatottak nagyjából kétharmada a szolgáltatásokban, mintegy negyede-harmada az iparban, és kevesebb mint 5 százaléka a mezőgazdaságban dolgozik. A szolgáltatások felértékelődésének oka a termelékenység növekedése a mezőgazdaságban és az iparban, a jövedelmek növekedése és az új igények.
+? Hogyan változik a foglalkoztatási szerkezet a fejlődés során? || Miért értékelődnek fel a szolgáltatások?
+#S Az infrastruktúra | 1 | B | 5 | gazdasag | infrastruktúra; közlekedés; energiahálózat; közművek; termelési és társadalmi infrastruktúra
+Az infrastruktúra azoknak a létesítményeknek és szolgáltatásoknak az összessége, amelyek a gazdaság és a társadalom működéséhez szükségesek. A termelési, műszaki infrastruktúrához tartoznak a közlekedési hálózatok, az energia- és vízellátás, a csatornázás és a távközlés. A társadalmi infrastruktúra az oktatás, az egészségügy, a kultúra intézményei. A fejlett infrastruktúra a befektetések egyik legfontosabb feltétele, hiánya, például Afrika sok térségében, a fejlődés akadálya.
+? Mit jelent az infrastruktúra? || Miért fontos a befektetők számára?
+#S Összegzés | 1 | B | 1,3 | gazdasag | övezetesség; természeti adottságok; gazdasági fejlődés
+Összegezve: Afrika természetes növényzete és állatvilága az Egyenlítőtől távolodva csökkenő csapadék szerint övezetesen és szimmetrikusan rendeződik: esőerdő, szavanna, sivatag, mediterrán terület. A gazdaság fejlődése során a primer szektor súlya csökken, az ipar, majd a szolgáltatások válnak meghatározóvá. Afrika sok országa még ma is az agrár- és nyersanyagtermelő szakaszban van.
+? Hogyan kapcsolódik össze Afrika természeti adottsága és gazdasági szerkezete? || Melyik szektor a legnagyobb a fejlett országokban?
+@CONCEPTS
+esőerdő | Örökzöld, többszintes trópusi erdő
+szavanna | Füves, ligetes terület esős és száraz évszakkal
+oázis | Vízhez kötött élettér a sivatagban
+függőleges övezetesség | A növényzet változása a magassággal
+primer szektor | Mezőgazdaság, bányászat
+szekunder szektor | Ipar, építőipar
+tercier szektor | Szolgáltatások
+kvaterner szektor | Tudásalapú szolgáltatások
+infrastruktúra | A gazdaság és társadalom működéséhez szükséges létesítmények
+@PLACES
+Kongó-medence | Esőerdő
+Serengeti | Szavanna, nemzeti park
+Szahara | A legnagyobb forró sivatag
+Kalahári, Namib | Déli sivatagok
+Kilimandzsáró | Afrika legmagasabb hegye
+@TIPS
+Afrika tükörkép: esőerdő – szavanna – sivatag – mediterrán, északon és délen is.
+Szektorok: primer (föld), szekunder (gyár), tercier (szolgáltatás), kvaterner (tudás).
+Fejlődés: agrár → ipari → szolgáltató társadalom.

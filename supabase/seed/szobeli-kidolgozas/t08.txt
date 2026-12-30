@@ -1,0 +1,58 @@
+@ID 3838d8d0-d76e-4ee9-b99a-f8d8ebc0fd0e
+@TITLE A tatárjárás és az ország újjáépítése IV. Béla idején (1235–1270)
+#S Bevezetés | 1 | A | | politika | IV. Béla 1235–1270; mongol birodalom; második honalapító
+IV. Béla 1235-től 1270-ig uralkodott. Uralkodását a 13. század legnagyobb katasztrófája, az 1241–42-es tatárjárás osztja ketté. A tatárjárás előtt Béla a királyi hatalom helyreállításán dolgozott, utána pedig újjáépítette az elpusztult országot, ezért második honalapítónak is nevezzük. Feleletemben bemutatom a tatárjárás előtti belpolitikát, a katasztrófához vezető okokat és a katonai eseményeket, végül az újjáépítést.
+? Miért nevezik IV. Bélát második honalapítónak? || Mely évekre esik a tatárjárás?
+#S Belpolitika a tatárjárás előtt | 2 | A | 1 | allam | birtok-visszavételek; II. András birtokadományai; bárók elégedetlensége; székek elégetése
+IV. Béla apja, II. András idején a király hatalmas birtokokat adományozott híveinek az új berendezkedés, vagyis a szabad birtokadományozás politikája jegyében, így a királyi birtokok jelentősen csökkentek, a bárók megerősödtek. Béla trónra lépése után a királyi hatalmat a III. Béla-kori állapotok szerint akarta helyreállítani. Ezért felülvizsgáltatta az apja által tett adományokat, és visszavette a jogtalanul eladományozott birtokokat. Megtiltotta, hogy a bárók jelenlétében leüljenek, sőt a tanácsterem székeit is elégettette, hogy kifejezze a király tekintélyét. Ezekkel az intézkedésekkel a főurak nagy részét maga ellen fordította, akik a tatárjárás idején sem támogatták.
+? Miért vette vissza Béla az eladományozott birtokokat? || Hogyan hatott ez a bárókra?
+#S A kunok befogadása és a belső ellentétek | 1.5 | A | 2 | konfliktus | kunok; Kötöny kán; befogadás 1239; Kötöny meggyilkolása; Rogerius
+1239-ben a mongolok elől menekülő kunok Kötöny kán vezetésével bebocsátást kértek az országba. Béla befogadta őket, mert katonai erejükkel a királyi hatalmat akarta erősíteni a bárókkal szemben. A nomád kunok azonban állataikkal kárt tettek a vetésekben, összetűzésbe kerültek a helyi lakossággal. A forrásként szereplő Rogerius-mű, a Siralmas ének, részletesen leírja, hogy a nemesség és a nép gyűlölte a kunokat, és a királyt hibáztatta befogadásukért. Amikor a tatárok már az országban voltak, a pesti tömeg Kötönyt kémnek tartva meggyilkolta, mire a kunok kivonultak az országból, és útközben pusztítottak. Így a király elveszítette a legfontosabb katonai erejét.
+? Miért fogadta be Béla a kunokat? || Mi történt Kötöny kánnal, és mi lett a következménye?
+#S A tatárjárás okai és a muhi csata | 2 | A | 2 | konfliktus | Batu kán; Vereckei-hágó; muhi csata 1241; Sajó; szekérvár; nyílzápor
+A mongolok, akiket Európában tatároknak neveztek, Dzsingisz kán vezetésével hatalmas birodalmat hoztak létre. Batu kán seregei 1241 tavaszán több irányból törtek be az országba, a fősereg a Vereckei-hágón át. Béla figyelmeztetéseket kapott, de a bárók nem hitték el a veszély nagyságát, és a hadsereg lassan gyűlt össze. A katasztrófa okai között szerepelt a belső megosztottság, a kunok kivonulása, a magyar nehézlovasság elavult, a mongol taktikát nem ismerő hadviselése, valamint a mongolok fegyelmezett, könnyűlovas, íjász harcmodora. 1241. április 11-én a Sajó folyó partján, Muhinál a magyar sereg szekérvárba húzódott, amelyet a mongolok körülzártak, és nyílzáporral, égő anyagokkal támadtak. A seregnek egy rést hagytak, a menekülőket pedig lemészárolták. A csatában elesett a magyar főpapság és nemesség jelentős része, a király csak nehezen menekült meg.
+? Mik voltak a vereség okai? || Hogyan zajlott a muhi csata?
+#S A pusztítás és a tatárok kivonulása | 1.5 | A | 2 | konfliktus | Dunántúl; Trau; Ögödej halála 1242; népességveszteség; éhínség
+A csata után a tatárok egy évig pusztították az Alföldet és a Tiszántúlt, 1241–42 telén a befagyott Dunán átkelve a Dunántúlt is. A király előbb Ausztriába menekült, ahol Frigyes osztrák herceg kizsarolta és három nyugati vármegyét is elvett tőle, majd a dalmáciai Trau várába húzódott. 1242 tavaszán a tatárok váratlanul kivonultak, valószínűleg Ögödej nagykán halála és a hatalmi harcok, valamint a sereg utánpótlási nehézségei miatt. A pusztítás óriási volt: az Alföldön a népesség nagy része elpusztult vagy éhen halt, a becslések szerint az ország népességének 15–20 százaléka, egyes területeken a fele. Kiderült, hogy csak a kőből épült várak és a megerősített városok tudtak ellenállni.
+? Miért vonultak ki a tatárok 1242-ben? || Milyen tanulsága volt a tatárjárásnak?
+#S Az ország újjáépítése | 2.5 | A | 3 | allam | kővárépítés; nagybirtokosok; betelepítés; kunok visszahívása; városok; Buda; pénzreform
+Béla felismerte, hogy egy újabb támadás ellen a kővárak nyújtanak védelmet. Korábbi politikáját megváltoztatta: a főuraknak birtokokat adományozott, és arra ösztönözte őket, hogy kővárakat építsenek. A forrásként szereplő adatok mutatják, hogy a tatárjárás előtt alig néhány kővár volt az országban, 1270-re viszont már több tucat, a becslések szerint mintegy hatvan–száz kővár épült, főként magánkézben. Az 1260-as oklevél is a várépítés jelentőségét mutatja. Ennek hosszú távú következménye a nagybirtokosok megerősödése lett. Béla visszahívta a kunokat, és fiát, Istvánt egy kun hercegnővel házasította össze. A kunok az ország közepén telepedtek le, és könnyűlovasságot adtak. Az elnéptelenedett vidékekre telepeseket hívott, főként németeket, és a hospesek számára kedvezményeket adott. Városokat alapított, illetve kiváltságokkal látott el, így jött létre a budai vár és város a Várhegyen, valamint Székesfehérvár, Pest és több bányaváros fejlődése is ekkor indult. Megerősítette a nehézlovasságot. Ugyanakkor uralkodása végén fiával, Istvánnal is meg kellett küzdenie, aki trónigénnyel lépett fel.
+? Milyen fordulat történt Béla birtokpolitikájában? || Hogyan változott a várak száma a forrás szerint?
+#S Összegzés | 1 | A | 1,2,3 | allam | második honalapító; kővárak; nagybirtok megerősödése; hosszú távú hatás
+Összefoglalva: IV. Béla a tatárjárás előtt a királyi hatalom erősítésére törekedett, de ezzel megosztotta az országot, ami a muhi vereség egyik oka lett. A tatárjárás hatalmas pusztítást okozott. Béla legnagyobb érdeme az újjáépítés: a kővárak, a betelepítés és a városfejlesztés. Ennek köszönhető, hogy a második, 1285-ös tatár betörés már nem okozott hasonló katasztrófát. A várépítés ugyanakkor a nagybirtokosok, a későbbi tartományurak megerősödéséhez vezetett.
+? Miért nem okozott katasztrófát az 1285-ös tatár támadás? || Milyen hátrányos következménye lett a várépítésnek?
+@DATES
+1235 | IV. Béla trónra lépése
+1239 | A kunok befogadása
+1241. április 11. | Muhi csata
+1242 | A tatárok kivonulása
+1243 | A kunok visszahívása
+1270 | IV. Béla halála
+1285 | Második tatár betörés
+@CONCEPTS
+tatárok | A mongolok európai neve
+szekérvár | Szekerekből körben felállított védelmi tábor
+kun | Nomád török nyelvű nép, 1239-ben menekült Magyarországra
+hospes | Vendégtelepes, kedvezményekkel letelepített idegen
+kővár | Kőből épített vár, a tatárjárás után terjedt el
+@PEOPLE
+IV. Béla | Magyar király (1235–1270)
+II. András | IV. Béla apja, birtokadományozó király
+Kötöny kán | A kunok vezetője
+Batu kán | A Magyarországot megtámadó mongol sereg vezetője
+Rogerius | Váradi kanonok, a Siralmas ének szerzője
+Frigyes osztrák herceg | A menekülő királyt kizsarolta
+@PLACES
+Vereckei-hágó | A mongol fősereg betörésének helye
+Muhi | A vesztes csata helyszíne a Sajó mellett
+Trau | Dalmáciai vár, a király menedéke
+Buda | A tatárjárás után alapított várváros
+@PERIODS
+1235 | 1270 | kormany | IV. Béla uralkodása
+1235 | 1241 | szakasz | Birtok-visszavételek
+1241 | 1242 | esemeny | Tatárjárás
+1242 | 1270 | szakasz | Újjáépítés
+@TIPS
+Három szakasz: ELŐTTE (birtokok, kunok) – ALATTA (Muhi) – UTÁNA (kővárak, betelepítés).
+Muhi: 1241. április 11., Sajó, szekérvár.
+Kővárak: néhány → több tucat (1270-ig).

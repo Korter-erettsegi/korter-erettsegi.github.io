@@ -1,0 +1,1405 @@
+{
+ "schema_version": "1.0",
+ "layers": {
+  "terrain": {
+   "status": "READY",
+   "adapter": "dem",
+   "dataset": "dem",
+   "legend": "land",
+   "on": 1,
+   "note": "Cellaátlag: a csúcsok a valósnál alacsonyabbnak látszanak."
+  },
+  "bathymetry": {
+   "status": "READY",
+   "adapter": "dem",
+   "dataset": "dem",
+   "legend": "sea",
+   "on": 1
+  },
+  "relief_classes": {
+   "status": "READY",
+   "adapter": "classes",
+   "dataset": "dem",
+   "legend": "classes",
+   "note": "A magassági övek készen vannak, a lejtőszög-térkép még nem."
+  },
+  "borders": {
+   "status": "READY",
+   "adapter": "vector",
+   "dataset": "countries",
+   "legend": "borders",
+   "on": 1,
+   "note": "A vitatott szakaszok szaggatottak. Nem jogi állásfoglalás."
+  },
+  "capitals": {
+   "status": "READY",
+   "adapter": "places",
+   "dataset": "cities",
+   "legend": "none",
+   "on": 1
+  },
+  "cities": {
+   "status": "READY",
+   "adapter": "places",
+   "dataset": "cities",
+   "legend": "none",
+   "note": "A nézettől függően a fontosabb városok jelennek meg."
+  },
+  "plate_bounds": {
+   "status": "MODEL",
+   "adapter": "plates",
+   "dataset": "plates",
+   "legend": "plates",
+   "note": "A sebesség a két lemez egymáshoz viszonyított mozgása (kattints a határ közelébe)."
+  },
+  "earthquakes": {
+   "status": "ARCHIVE",
+   "adapter": "events",
+   "dataset": "quakes_2018",
+   "axis": "quakes",
+   "legend": "quakes"
+  },
+  "wind_10m": {
+   "status": "ARCHIVE",
+   "adapter": "particles",
+   "dataset": "gfs_wind_2016",
+   "axis": "gfs",
+   "legend": "particles",
+   "note": "A mozgó csíkok a szélmezőt követik, nem egyedi levegőrészecskék és nem felhők."
+  },
+  "tpw": {
+   "status": "ARCHIVE",
+   "adapter": "raster",
+   "dataset": "gfs2006",
+   "var": "tpw",
+   "ramp": "TPW",
+   "note": "A légoszlop teljes vízgőztartalma, nem lehullott csapadék. Az azonos időpontú szélhez kapcsold be a „Szél 10 m, 2006” réteget.",
+   "live": {
+    "var": "tpw"
+   }
+  },
+  "temp_air": {
+   "status": "ARCHIVE",
+   "adapter": "raster",
+   "dataset": "gfs2006",
+   "var": "t2m",
+   "ramp": "TEMP",
+   "note": "Egyetlen időpont, nem átlag.",
+   "live": {
+    "var": "t2m"
+   }
+  },
+  "pressure": {
+   "status": "ARCHIVE",
+   "adapter": "raster",
+   "dataset": "slp",
+   "axis": "month",
+   "var": "hpa",
+   "ramp": "MSLP",
+   "note": "M: magas nyomású, A: alacsony nyomású központ. A vonalak az izobárok, 4 hPa-onként.",
+   "live": {
+    "var": "mslp"
+   },
+   "iso": 4
+  },
+  "jetstream": {
+   "status": "MODEL",
+   "adapter": "particles",
+   "dataset": "gfs_300_2021",
+   "axis": "gfs300",
+   "legend": "particles",
+   "note": "A 300 hPa-os szint magasságából számított geosztrofikus szél. Az Egyenlítő közelében nem értelmezhető."
+  },
+  "rivers": {
+   "status": "READY",
+   "adapter": "vector",
+   "dataset": "rivers",
+   "legend": "rivers"
+  },
+  "lakes": {
+   "status": "READY",
+   "adapter": "vector",
+   "dataset": "rivers",
+   "legend": "none",
+   "on": 1
+  },
+  "population_total": {
+   "status": "READY",
+   "adapter": "symbols",
+   "dataset": "pop",
+   "axis": "year",
+   "legend": "symbols",
+   "stat": "pop",
+   "tint": "#ff6fb1",
+   "max": 1500000000,
+   "ticks": [
+    1000000000,
+    100000000,
+    10000000
+   ]
+  },
+  "gdp_total": {
+   "status": "READY",
+   "adapter": "symbols",
+   "dataset": "gdp",
+   "axis": "year",
+   "legend": "symbols",
+   "stat": "gdp",
+   "tint": "#ffc94d",
+   "max": 32000000000000,
+   "ticks": [
+    20000000000000,
+    2000000000000,
+    200000000000
+   ]
+  },
+  "pop_country_density": {
+   "status": "READY",
+   "adapter": "choropleth",
+   "dataset": "pop",
+   "axis": "year",
+   "legend": "density",
+   "stat": "density",
+   "note": "Össznépesség osztva az ország teljes területével (Natural Earth, tavakkal). Országos átlag, a belső különbségeket elrejti."
+  },
+  "gdp_pc": {
+   "status": "READY",
+   "adapter": "choropleth",
+   "dataset": "gdp",
+   "axis": "year",
+   "legend": "gdppc",
+   "stat": "gdppc",
+   "note": "GDP osztva a népességgel, folyó áron és piaci árfolyamon. Nem vásárlóerő-paritás, nem jövedelem."
+  },
+  "aircraft": {
+   "status": "BLOCKED",
+   "adapter": null,
+   "reason": "Az OpenSky éles használatához írásos engedély kellhet."
+  },
+  "ship_tracks": {
+   "status": "BLOCKED",
+   "adapter": null,
+   "reason": "Nincs engedélyezett, egyedi hajópályákat adó AIS-forrás."
+  },
+  "trains": {
+   "status": "BLOCKED",
+   "adapter": null,
+   "reason": "A MÁV gépi hozzáférése nem igazolt, a BKK API-kulcsot kér."
+  },
+  "road_traffic": {
+   "status": "BLOCKED",
+   "adapter": null,
+   "reason": "Nincs engedélyezett regionális forgalmi adatfolyam."
+  },
+  "population_density": {
+   "status": "READY",
+   "adapter": "popgrid",
+   "dataset": "gpw_2015",
+   "legend": "popgrid",
+   "note": "A felszín a népsűrűséggel emelkedik, nem a tengerszint feletti magassággal. 2015-ös becslés."
+  },
+  "urbanization": {
+   "status": "READY",
+   "adapter": "choropleth",
+   "dataset": "i_urban",
+   "axis": "year",
+   "legend": "stat",
+   "stat": "urban"
+  },
+  "hdi": {
+   "status": "READY",
+   "adapter": "choropleth",
+   "dataset": "i_hdi",
+   "axis": "year",
+   "legend": "stat",
+   "stat": "hdi",
+   "note": "Várható élettartamból, iskolázottságból és jövedelemből számolt index."
+  },
+  "gini": {
+   "status": "READY",
+   "adapter": "choropleth",
+   "dataset": "i_gini",
+   "axis": "year",
+   "legend": "stat",
+   "stat": "gini",
+   "note": "Kevés országnak van minden évre adata."
+  },
+  "poverty": {
+   "status": "READY",
+   "adapter": "choropleth",
+   "dataset": "i_poverty",
+   "axis": "year",
+   "legend": "stat",
+   "stat": "poverty",
+   "note": "Napi 3 nemzetközi dollár alatt élők aránya. Kevés országnak van friss adata."
+  },
+  "emissions": {
+   "status": "READY",
+   "adapter": "choropleth",
+   "dataset": "i_co2pc",
+   "axis": "year",
+   "legend": "stat",
+   "stat": "co2pc",
+   "note": "Egy főre jutó, az ország területén keletkező fosszilis CO₂."
+  },
+  "volcanoes": {
+   "status": "READY",
+   "adapter": "volcano",
+   "dataset": "gvp",
+   "legend": "volcano",
+   "note": "Az utóbbi kb. 10 ezer évben működött vulkánok. Nem jelez mostani kitörést."
+  },
+  "atmo_thermal": {
+   "status": "MODEL",
+   "adapter": "figure",
+   "figure": "atmo",
+   "dataset": "atmo76",
+   "legend": "none",
+   "note": "Ábra nyílik meg a térkép alján."
+  },
+  "earth_interior": {
+   "status": "MODEL",
+   "adapter": "space",
+   "figure": "belso",
+   "dataset": "interior",
+   "legend": "none",
+   "note": "Forgatható 3D modell nyílik meg.",
+   "name": "A Föld belső szerkezete (3D)"
+  },
+  "active_fire": {
+   "status": "ARCHIVE",
+   "adapter": "fires",
+   "dataset": "fires_2018",
+   "legend": "fires",
+   "note": "Két nap műholdas észlelése. Egy pont hőanomáliát jelent, nem a tűz teljes kiterjedését."
+  },
+  "plate_motion": {
+   "status": "MODEL",
+   "adapter": "segs",
+   "lines": "platemotion",
+   "dataset": "platemotion",
+   "legend": "platemotion",
+   "note": "A nyíl hossza a sebességgel arányos. Kattints a térképre a lemez nevéért és sebességéért."
+  },
+  "erosion": {
+   "status": "MODEL",
+   "adapter": "raster",
+   "dataset": "erosionmodel",
+   "var": "erosion",
+   "ramp": "EROS",
+   "mask": 2,
+   "note": "A lejtés, az évi csapadék és a növényzet alapján számolt, szemléltető viszonyszám. A tényleges talajpusztulást a talaj és a földhasználat is befolyásolja.",
+   "calc": "erosion",
+   "unit": "viszonyszám",
+   "name": "Talajpusztulási hajlam"
+  },
+  "tropopause": {
+   "status": "MODEL",
+   "adapter": "raster",
+   "dataset": "tropopause",
+   "var": "km",
+   "ramp": "TROPO",
+   "note": "A trópusokon a legmagasabb, a sarkok felé alacsonyabb. A futóáramlás a meredek átmenet mentén fut."
+  },
+  "ionosphere": {
+   "status": "MODEL",
+   "adapter": "figure",
+   "figure": "iono",
+   "dataset": "atmo76",
+   "legend": "none",
+   "note": "Ábra nyílik meg a térkép alján."
+  },
+  "wind_pressure": {
+   "status": "ARCHIVE",
+   "adapter": "particles",
+   "dataset": "era40",
+   "axis": "level",
+   "vref": 40,
+   "legend": "particles",
+   "name": "Szél a légkör szintjein",
+   "note": "Az idősávon a magassági szintet állítod. 2000. januári átlag."
+  },
+  "temp_profile": {
+   "status": "ARCHIVE",
+   "adapter": "figure",
+   "figure": "profil",
+   "dataset": "era40",
+   "legend": "none",
+   "note": "Kattints a térképre: az ábra a kijelölt hely hőmérsékletét mutatja a magasság szerint."
+  },
+  "density_air": {
+   "status": "MODEL",
+   "adapter": "figure",
+   "figure": "suruseg",
+   "dataset": "atmo76",
+   "legend": "none",
+   "note": "Ábra nyílik meg a térkép alján."
+  },
+  "humidity": {
+   "status": "ARCHIVE",
+   "adapter": "raster",
+   "dataset": "gfs2006",
+   "var": "rh",
+   "ramp": "RH",
+   "note": "Egyetlen időpont, nem átlag."
+  },
+  "precip": {
+   "status": "ARCHIVE",
+   "adapter": "raster",
+   "dataset": "gpcp",
+   "axis": "month",
+   "var": "mm",
+   "ramp": "RAIN",
+   "unit": "mm/hónap",
+   "name": "Havi csapadék (sokévi átlag)"
+  },
+  "cloud_sat": {
+   "status": "ARCHIVE",
+   "adapter": "raster",
+   "dataset": "ir2015",
+   "var": "ir",
+   "ramp": "IR",
+   "note": "Infravörös kép: a világos folt hideg, magas felhőtető. A mérsékelt övi ciklonok spirálja jól felismerhető.",
+   "unit": "fényesség"
+  },
+  "cloud_model": {
+   "status": "ARCHIVE",
+   "adapter": "raster",
+   "dataset": "gfs2006",
+   "var": "cloud",
+   "ramp": "CLOUD",
+   "note": "Egyetlen időpont, nem átlag."
+  },
+  "cape": {
+   "status": "BLOCKED",
+   "adapter": null,
+   "reason": "Csak az élő NOAA GFS-kapcsolattal érkezhet. Nincs hozzá szabadon elérhető archív rács."
+  },
+  "fronts": {
+   "status": "ARCHIVE",
+   "adapter": "segs",
+   "lines": "fronts",
+   "dataset": "wpc_fronts",
+   "legend": "fronts",
+   "note": "Észak-Amerika körüli valódi elemzés egy nyári napról."
+  },
+  "pm25": {
+   "status": "READY",
+   "adapter": "choropleth",
+   "dataset": "i_pm25",
+   "axis": "year",
+   "legend": "stat",
+   "stat": "pm25",
+   "note": "A lakosságot érő évi átlagos szennyezettség. A WHO ajánlása legfeljebb 5 µg/m³."
+  },
+  "aerosol": {
+   "status": "ARCHIVE",
+   "adapter": "raster",
+   "dataset": "toms_ai",
+   "var": "ai",
+   "ramp": "AI",
+   "note": "1979. januári átlag. A Szahara déli pereme felől érkező por és a szavannatüzek füstje jól látszik.",
+   "unit": "index",
+   "name": "Aeroszol-index (por, füst)"
+  },
+  "no2": {
+   "status": "READY",
+   "adapter": "choropleth",
+   "dataset": "i_nox",
+   "axis": "year",
+   "legend": "stat",
+   "stat": "nox",
+   "note": "Kibocsátás, nem a levegőben mért koncentráció.",
+   "name": "Nitrogén-oxidok kibocsátása",
+   "unit": "kg/fő/év"
+  },
+  "so2": {
+   "status": "READY",
+   "adapter": "choropleth",
+   "dataset": "i_so2",
+   "axis": "year",
+   "legend": "stat",
+   "stat": "so2",
+   "note": "Kibocsátás, nem a levegőben mért koncentráció.",
+   "name": "Kén-dioxid-kibocsátás",
+   "unit": "kg/fő/év"
+  },
+  "co": {
+   "status": "READY",
+   "adapter": "choropleth",
+   "dataset": "i_co",
+   "axis": "year",
+   "legend": "stat",
+   "stat": "co",
+   "note": "Kibocsátás, nem a levegőben mért koncentráció.",
+   "name": "Szén-monoxid-kibocsátás",
+   "unit": "kg/fő/év"
+  },
+  "dust": {
+   "status": "BLOCKED",
+   "adapter": null,
+   "reason": "Önálló poradat nincs. A sivatagi port az Aeroszol-index réteg mutatja."
+  },
+  "ozone_column": {
+   "status": "ARCHIVE",
+   "adapter": "figure",
+   "figure": "ozonlyuk",
+   "dataset": "ozonehole",
+   "legend": "none",
+   "note": "Ábra nyílik meg a térkép alján.",
+   "name": "Az ózonlyuk az Antarktisz fölött"
+  },
+  "ozone_profile": {
+   "status": "MODEL",
+   "adapter": "figure",
+   "figure": "ozon",
+   "dataset": "ozonprof",
+   "legend": "none",
+   "note": "Ábra nyílik meg a térkép alján."
+  },
+  "aurora": {
+   "status": "MODEL",
+   "adapter": "raster",
+   "dataset": "auroramodel",
+   "axis": "kp",
+   "var": "aurora",
+   "ramp": "AURORA",
+   "note": "Szemléltető modell, nem előrejelzés. Az idősávon a mágneses vihar erősségét (Kp) állítod. Az öv éjszaka, derült égnél látható.",
+   "calc": "aurora",
+   "unit": "viszonyszám",
+   "name": "Sarkifény-öv"
+  },
+  "uv_index": {
+   "status": "MODEL",
+   "adapter": "raster",
+   "dataset": "uvmodel",
+   "axis": "month",
+   "var": "uv",
+   "ramp": "UV",
+   "note": "Derült égre, délre számolt érték, 300 DU ózonnal. A felhőzet, a magasság és a hó módosítja.",
+   "calc": "uv"
+  },
+  "watersheds": {
+   "status": "MODEL",
+   "adapter": "basins",
+   "dataset": "basins",
+   "legend": "basins",
+   "note": "Kattints egy vízgyűjtőre a nevéért és a területéért."
+  },
+  "river_stage": {
+   "status": "BLOCKED",
+   "adapter": null,
+   "reason": "Élő állomási adat kell hozzá, a felhasználásához engedélyt kell kérni (OVF, HungaroMet)."
+  },
+  "river_discharge": {
+   "status": "BLOCKED",
+   "adapter": null,
+   "reason": "A nemzetközi vízhozam-adatbázis (GRDC) nem engedi a továbbadást."
+  },
+  "river_temp": {
+   "status": "BLOCKED",
+   "adapter": null,
+   "reason": "Élő állomási adat kell hozzá, a felhasználásához engedélyt kell kérni."
+  },
+  "flood_forecast": {
+   "status": "BLOCKED",
+   "adapter": null,
+   "reason": "Élő előrejelzés kell hozzá (GloFAS), ehhez regisztrált kapcsolat szükséges."
+  },
+  "flood_extent": {
+   "status": "BLOCKED",
+   "adapter": null,
+   "reason": "Élő műholdas adat kell hozzá (Copernicus), ehhez regisztrált kapcsolat szükséges."
+  },
+  "groundwater": {
+   "status": "BLOCKED",
+   "adapter": null,
+   "reason": "Nincs egységes, szabadon továbbadható világméretű mérőhálózati adat."
+  },
+  "soil_moisture": {
+   "status": "ARCHIVE",
+   "adapter": "raster",
+   "dataset": "gfs2006",
+   "var": "soilm",
+   "ramp": "SOILM",
+   "mask": 2,
+   "note": "A felső 10 cm. Egyetlen időpont, nem átlag.",
+   "unit": "térfogat%"
+  },
+  "ocean_currents": {
+   "status": "ARCHIVE",
+   "adapter": "particles",
+   "dataset": "oscar",
+   "vref": 0.55,
+   "legend": "particles",
+   "note": "Keresd meg a Golf-áramlást, a Kuro-siót és az Egyenlítő menti áramlásokat."
+  },
+  "sst": {
+   "status": "ARCHIVE",
+   "adapter": "raster",
+   "dataset": "sst",
+   "axis": "month",
+   "var": "c",
+   "ramp": "SST",
+   "mask": 1
+  },
+  "sst_anom": {
+   "status": "ARCHIVE",
+   "adapter": "raster",
+   "dataset": "sst_anom",
+   "axis": "dec",
+   "var": "d",
+   "ramp": "ANOM",
+   "mask": 1,
+   "note": "Piros: melegebb, kék: hidegebb az 1991–2020-as átlagnál. 1997 és 2015 erős El Niño volt."
+  },
+  "enso": {
+   "status": "ARCHIVE",
+   "adapter": "figure",
+   "figure": "enso",
+   "dataset": "nino34",
+   "legend": "none",
+   "note": "Ábra nyílik meg a térkép alján."
+  },
+  "salinity": {
+   "status": "ARCHIVE",
+   "adapter": "raster",
+   "dataset": "godas",
+   "var": "sal",
+   "ramp": "SAL",
+   "mask": 1,
+   "unit": "ezrelék"
+  },
+  "sea_level": {
+   "status": "ARCHIVE",
+   "adapter": "raster",
+   "dataset": "godas",
+   "var": "ssh",
+   "ramp": "SSH",
+   "mask": 1,
+   "note": "A tenger felszíne nem sík: a meleg vizű örvények közepe akár 1 méterrel magasabb.",
+   "unit": "cm"
+  },
+  "waves": {
+   "status": "MODEL",
+   "adapter": "raster",
+   "dataset": "wavemodel",
+   "var": "hs",
+   "ramp": "WAVE",
+   "mask": 1,
+   "note": "A 2006. április 1-jei szélből számolt, kifejlett tengert feltételező hullámmagasság. Nem mérés."
+  },
+  "wave_period": {
+   "status": "MODEL",
+   "adapter": "raster",
+   "dataset": "wavemodel",
+   "var": "tp",
+   "ramp": "WPER",
+   "mask": 1,
+   "note": "Ugyanebből a szélből számolt hullámperiódus. Nem mérés."
+  },
+  "tide": {
+   "status": "MODEL",
+   "adapter": "raster",
+   "dataset": "tidemodel",
+   "axis": "sun",
+   "var": "tide",
+   "ramp": "TIDE",
+   "note": "Egyensúlyi dagály egy végig vízzel borított Földön. A valódi árapály a medencék alakja miatt sokkal összetettebb, akár 10 méternél is nagyobb.",
+   "unit": "cm",
+   "name": "Árapály (oktatási modell)",
+   "calc": "tide"
+  },
+  "sea_ice": {
+   "status": "ARCHIVE",
+   "adapter": "raster",
+   "dataset": "gfs2006",
+   "var": "ice",
+   "ramp": "ICE",
+   "mask": 1,
+   "note": "2006. április 1.: az északi félgömbön közel a legnagyobb, a délin a legkisebb utáni kiterjedés."
+  },
+  "glaciers": {
+   "status": "ARCHIVE",
+   "adapter": "figure",
+   "figure": "gleccser",
+   "dataset": "glaciers",
+   "legend": "none",
+   "note": "Ábra nyílik meg a térkép alján."
+  },
+  "garbage_zone": {
+   "status": "MODEL",
+   "adapter": "raster",
+   "dataset": "garbage",
+   "var": "x",
+   "ramp": "TRASH",
+   "mask": 1,
+   "note": "A sodródási kísérlet végállapota. Az öt nagy örvényben sűrűsödik az úszó szemét. Nem mért mennyiség.",
+   "frame": 10,
+   "unit": "× a kiinduláshoz képest"
+  },
+  "garbage_drift": {
+   "status": "MODEL",
+   "adapter": "raster",
+   "dataset": "garbage",
+   "axis": "drift",
+   "var": "x",
+   "ramp": "TRASH",
+   "mask": 1,
+   "note": "Az egyenletesen szétszórt úszó szemetet az áramlás néhány év alatt az örvényekbe gyűjti. Indítsd el a lejátszást.",
+   "unit": "× a kiinduláshoz képest"
+  },
+  "soil_type": {
+   "status": "ARCHIVE",
+   "adapter": "category",
+   "dataset": "soiltype",
+   "legend": "category",
+   "cat": "SOIL",
+   "name": "Talaj fizikai félesége",
+   "note": "Szemcseösszetétel szerinti csoportok, nem genetikai talajtípusok."
+  },
+  "landcover": {
+   "status": "ARCHIVE",
+   "adapter": "category",
+   "dataset": "landcover",
+   "legend": "category",
+   "cat": "COVER"
+  },
+  "vegetation": {
+   "status": "ARCHIVE",
+   "adapter": "raster",
+   "dataset": "gfs2006",
+   "var": "veg",
+   "ramp": "VEG",
+   "mask": 2,
+   "note": "Április eleji állapot.",
+   "unit": "%",
+   "name": "Zöld növényzet aránya"
+  },
+  "forest_change": {
+   "status": "READY",
+   "adapter": "choropleth",
+   "dataset": "i_forestchg",
+   "axis": "year",
+   "legend": "stat",
+   "stat": "forestchg",
+   "note": "A megelőző 20 évhez képest.",
+   "unit": "% 20 év alatt"
+  },
+  "protected": {
+   "status": "READY",
+   "adapter": "choropleth",
+   "dataset": "i_protected",
+   "axis": "year",
+   "legend": "stat",
+   "stat": "protected",
+   "note": "A szárazföldi terület aránya."
+  },
+  "land_temp": {
+   "status": "ARCHIVE",
+   "adapter": "raster",
+   "dataset": "gfs2006",
+   "var": "tskin",
+   "ramp": "TEMP",
+   "mask": 2,
+   "note": "Egyetlen időpont, nem átlag. Greenwichben éjfél van: a túlsó oldalon nappal, ezért ott melegebb a felszín."
+  },
+  "natural_growth": {
+   "status": "READY",
+   "adapter": "choropleth",
+   "dataset": "i_natgrowth",
+   "axis": "year",
+   "legend": "stat",
+   "stat": "natgrowth",
+   "note": "Élveszületés mínusz halálozás, ezer lakosra.",
+   "unit": "ezrelék"
+  },
+  "fertility": {
+   "status": "READY",
+   "adapter": "choropleth",
+   "dataset": "i_fertility",
+   "axis": "year",
+   "legend": "stat",
+   "stat": "fertility",
+   "note": "A népesség egyszerű reprodukciójához kb. 2,1 kell."
+  },
+  "age_structure": {
+   "status": "READY",
+   "adapter": "figure",
+   "figure": "korfa",
+   "dataset": "wpp",
+   "legend": "none",
+   "note": "Kattints egy országra a korfájáért."
+  },
+  "migration": {
+   "status": "READY",
+   "adapter": "choropleth",
+   "dataset": "i_migration",
+   "axis": "year",
+   "legend": "stat",
+   "stat": "migration",
+   "note": "Bevándorlók mínusz kivándorlók, ezer lakosra.",
+   "unit": "ezrelék"
+  },
+  "gdp_ppp": {
+   "status": "READY",
+   "adapter": "choropleth",
+   "dataset": "i_gdpppp",
+   "axis": "year",
+   "legend": "stat",
+   "stat": "gdpppp",
+   "note": "Az árszínvonal különbségét kiegyenlítő, 2021-es árakon számolt érték.",
+   "unit": "nemzetközi dollár/fő"
+  },
+  "mpi": {
+   "status": "READY",
+   "adapter": "choropleth",
+   "dataset": "i_mpi",
+   "axis": "year",
+   "legend": "stat",
+   "stat": "mpi",
+   "note": "A több dimenzióban (egészség, oktatás, életkörülmények) nélkülözők aránya. Az utolsó felmérés éve országonként 2010 és 2021 közötti.",
+   "unit": "%"
+  },
+  "employment": {
+   "status": "READY",
+   "adapter": "choropleth",
+   "dataset": "i_servwork",
+   "axis": "year",
+   "legend": "stat",
+   "stat": "servwork",
+   "note": "A mezőgazdasági és ipari arány külön rétegen látható.",
+   "name": "Szolgáltatásban dolgozók aránya"
+  },
+  "agri": {
+   "status": "READY",
+   "adapter": "choropleth",
+   "dataset": "i_cereal",
+   "axis": "year",
+   "legend": "stat",
+   "stat": "cereal",
+   "note": "Átlagtermés, nem össztermelés.",
+   "name": "Gabona termésátlaga",
+   "unit": "t/ha"
+  },
+  "energy": {
+   "status": "READY",
+   "adapter": "figure",
+   "figure": "energia",
+   "dataset": "i_renelec",
+   "legend": "none",
+   "note": "Kattints egy országra az áramtermelés összetételéért.",
+   "name": "Az áramtermelés összetétele"
+  },
+  "trade": {
+   "status": "READY",
+   "adapter": "choropleth",
+   "dataset": "i_tradebal",
+   "axis": "year",
+   "legend": "stat",
+   "stat": "tradebal",
+   "note": "Export mínusz import. Zöld: többlet, vörös: hiány. Nem országpárok közötti áramlás.",
+   "name": "Külkereskedelmi mérleg",
+   "unit": "a GDP %-a"
+  },
+  "tourism": {
+   "status": "READY",
+   "adapter": "choropleth",
+   "dataset": "i_tourism",
+   "axis": "year",
+   "legend": "stat",
+   "stat": "tourism",
+   "note": "A 100 lakosra jutó külföldi érkezések. 2020-ban a járvány miatt visszaesett.",
+   "name": "Turistaérkezések",
+   "unit": "érkezés/100 fő"
+  },
+  "ais_presence": {
+   "status": "BLOCKED",
+   "adapter": null,
+   "reason": "A hajójelenlét-adatok továbbadásához engedély kell. A fő útvonalakat a Tengeri útvonalak réteg mutatja."
+  },
+  "ports": {
+   "status": "READY",
+   "adapter": "ports",
+   "dataset": "ports",
+   "legend": "ports"
+  },
+  "shipping_routes": {
+   "status": "MODEL",
+   "adapter": "segs",
+   "lines": "lanes_main",
+   "dataset": "sealanes",
+   "legend": "route",
+   "name": "Tengeri útvonalak és útvonaltervező",
+   "note": "22 nagy kikötő közti legrövidebb utak, nem mért hajóforgalom. A tervező bármely két tengerparti pont között megkeresi a legrövidebb utat."
+  },
+  "rail_network": {
+   "status": "READY",
+   "adapter": "segs",
+   "lines": "railroads",
+   "dataset": "railroads",
+   "legend": "rail"
+  },
+  "road_network": {
+   "status": "READY",
+   "adapter": "segs",
+   "lines": "roads",
+   "dataset": "roads",
+   "legend": "road"
+  }
+ },
+ "extensions": [
+  {
+   "id": "wind_speed",
+   "after": "wind_10m",
+   "group": "légkör",
+   "name_hu": "Szélsebesség 10 m",
+   "unit": "m/s",
+   "priority": "MVP",
+   "impl": {
+    "status": "ARCHIVE",
+    "adapter": "raster",
+    "dataset": "gfs_wind_2016",
+    "axis": "gfs",
+    "var": "speed",
+    "ramp": "WIND",
+    "note": "Az U és V összetevőből számolt sebesség."
+   }
+  },
+  {
+   "id": "jet_speed",
+   "after": "jetstream",
+   "group": "légkör",
+   "name_hu": "Szélsebesség 300 hPa szinten",
+   "unit": "m/s",
+   "priority": "M2",
+   "impl": {
+    "status": "MODEL",
+    "adapter": "raster",
+    "dataset": "gfs_300_2021",
+    "axis": "gfs300",
+    "var": "speed",
+    "ramp": "JET",
+    "note": "Számított geosztrofikus szél. A szürkés sávban nincs értelmezve."
+   }
+  },
+  {
+   "id": "hgt300",
+   "after": "jet_speed",
+   "group": "légkör",
+   "name_hu": "300 hPa-os szint magassága",
+   "unit": "m",
+   "priority": "M2",
+   "impl": {
+    "status": "ARCHIVE",
+    "adapter": "raster",
+    "dataset": "gfs_300_2021",
+    "axis": "gfs300",
+    "var": "z",
+    "ramp": "HGT300",
+    "note": "A nyomásszint magassága helyről helyre változik, nem fix kilométer."
+   }
+  },
+  {
+   "id": "temp300",
+   "after": "hgt300",
+   "group": "légkör",
+   "name_hu": "Hőmérséklet 300 hPa szinten",
+   "unit": "°C",
+   "priority": "M2",
+   "impl": {
+    "status": "ARCHIVE",
+    "adapter": "raster",
+    "dataset": "gfs_300_2021",
+    "axis": "gfs300",
+    "var": "t",
+    "ramp": "TEMP300"
+   }
+  },
+  {
+   "id": "popgrowth",
+   "after": "fertility",
+   "group": "társadalom",
+   "name_hu": "Népességnövekedés",
+   "unit": "%/év",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_popgrowth",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "popgrowth",
+    "note": "A vándorlással együtt."
+   }
+  },
+  {
+   "id": "medage",
+   "after": "popgrowth",
+   "group": "társadalom",
+   "name_hu": "Mediánéletkor",
+   "unit": "év",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_medage",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "medage",
+    "note": "A népesség fele ennél fiatalabb."
+   }
+  },
+  {
+   "id": "deathrate",
+   "after": "medage",
+   "group": "társadalom",
+   "name_hu": "Halálozási arány",
+   "unit": "ezrelék",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_deathrate",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "deathrate"
+   }
+  },
+  {
+   "id": "sanitation",
+   "after": "deathrate",
+   "group": "társadalom",
+   "name_hu": "Alapvető szennyvízkezelés elérése",
+   "unit": "%",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_sanitation",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "sanitation"
+   }
+  },
+  {
+   "id": "internet",
+   "after": "sanitation",
+   "group": "társadalom",
+   "name_hu": "Internethasználók aránya",
+   "unit": "%",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_internet",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "internet"
+   }
+  },
+  {
+   "id": "agrigdp",
+   "after": "employment",
+   "group": "gazdaság",
+   "name_hu": "Mezőgazdaság aránya a GDP-ben",
+   "unit": "%",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_agrigdp",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "agrigdp"
+   }
+  },
+  {
+   "id": "indgdp",
+   "after": "agrigdp",
+   "group": "gazdaság",
+   "name_hu": "Ipar aránya a GDP-ben",
+   "unit": "%",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_indgdp",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "indgdp"
+   }
+  },
+  {
+   "id": "servgdp",
+   "after": "indgdp",
+   "group": "gazdaság",
+   "name_hu": "Szolgáltatások aránya a GDP-ben",
+   "unit": "%",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_servgdp",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "servgdp"
+   }
+  },
+  {
+   "id": "agriwork",
+   "after": "servgdp",
+   "group": "gazdaság",
+   "name_hu": "Mezőgazdaságban dolgozók aránya",
+   "unit": "%",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_agriwork",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "agriwork"
+   }
+  },
+  {
+   "id": "exports",
+   "after": "trade",
+   "group": "gazdaság",
+   "name_hu": "Export a GDP arányában",
+   "unit": "%",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_exports",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "exports"
+   }
+  },
+  {
+   "id": "fdi",
+   "after": "exports",
+   "group": "gazdaság",
+   "name_hu": "Működőtőke-beáramlás a GDP arányában",
+   "unit": "%",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_fdi",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "fdi",
+    "note": "Évenként erősen ingadozik, a negatív érték tőkekivonást jelent."
+   }
+  },
+  {
+   "id": "energypc",
+   "after": "energy",
+   "group": "gazdaság",
+   "name_hu": "Energiafelhasználás egy főre",
+   "unit": "kWh/fő/év",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_energypc",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "energypc"
+   }
+  },
+  {
+   "id": "fossil",
+   "after": "energypc",
+   "group": "gazdaság",
+   "name_hu": "Fosszilis energia aránya",
+   "unit": "%",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_fossil",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "fossil",
+    "note": "Csak kb. 80 országra van adat."
+   }
+  },
+  {
+   "id": "renelec",
+   "after": "fossil",
+   "group": "gazdaság",
+   "name_hu": "Megújulók aránya az áramtermelésben",
+   "unit": "%",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_renelec",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "renelec"
+   }
+  },
+  {
+   "id": "nucelec",
+   "after": "renelec",
+   "group": "gazdaság",
+   "name_hu": "Atomenergia aránya az áramtermelésben",
+   "unit": "%",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_nucelec",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "nucelec"
+   }
+  },
+  {
+   "id": "co2cum",
+   "after": "emissions",
+   "group": "gazdaság",
+   "name_hu": "Részesedés az összes eddigi CO₂-kibocsátásból",
+   "unit": "%",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_co2cum",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "co2cum",
+    "note": "1750 óta összeadva."
+   }
+  },
+  {
+   "id": "forest",
+   "after": "forest_change",
+   "group": "élővilág",
+   "name_hu": "Erdősültség",
+   "unit": "%",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_forest",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "forest"
+   }
+  },
+  {
+   "id": "wateruse",
+   "after": "groundwater",
+   "group": "vízburok",
+   "name_hu": "Vízkivétel egy főre",
+   "unit": "m³/fő/év",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_wateruse",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "wateruse"
+   }
+  },
+  {
+   "id": "agriwater",
+   "after": "wateruse",
+   "group": "vízburok",
+   "name_hu": "Mezőgazdaság aránya a vízkivételben",
+   "unit": "%",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_agriwater",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "agriwater"
+   }
+  },
+  {
+   "id": "climate",
+   "after": "ozone_profile",
+   "group": "légkör",
+   "name_hu": "Éghajlati típusok (Köppen)",
+   "unit": "típus",
+   "priority": "M3",
+   "impl": {
+    "status": "READY",
+    "adapter": "climate",
+    "dataset": "koppen",
+    "legend": "climate",
+    "note": "Nemzetközi osztályozás. A tankönyvi övezetektől a határai eltérhetnek."
+   }
+  },
+  {
+   "id": "daynight",
+   "after": "terrain",
+   "group": "csillagászat",
+   "name_hu": "Nappal és éjszaka",
+   "unit": "",
+   "priority": "M2",
+   "impl": {
+    "status": "MODEL",
+    "adapter": "daynight",
+    "dataset": "ephem",
+    "axis": "sun",
+    "legend": "daynight",
+    "note": "A beállított időpontra számolt napsugárzás."
+   }
+  },
+  {
+   "id": "timezones",
+   "after": "daynight",
+   "group": "csillagászat",
+   "name_hu": "Időzónák",
+   "unit": "óra",
+   "priority": "M2",
+   "impl": {
+    "status": "READY",
+    "adapter": "zones",
+    "dataset": "timezones",
+    "legend": "zones",
+    "note": "Zónaidő, nyári időszámítás nélkül. 2012-es állapot."
+   }
+  },
+  {
+   "id": "wind_2006",
+   "after": "wind_speed",
+   "group": "légkör",
+   "name_hu": "Szél 10 m, 2006. április 1.",
+   "unit": "m/s",
+   "priority": "M2",
+   "impl": {
+    "status": "ARCHIVE",
+    "adapter": "particles",
+    "dataset": "gfs2006",
+    "vref": 14,
+    "legend": "particles",
+    "note": "A 2006-os hőmérséklet-, felhő- és vízgőzréteggel azonos időpont."
+   }
+  },
+  {
+   "id": "temp_level",
+   "after": "temp_profile",
+   "group": "légkör",
+   "name_hu": "Hőmérséklet a légkör szintjein",
+   "unit": "°C",
+   "priority": "M2",
+   "impl": {
+    "status": "ARCHIVE",
+    "adapter": "raster",
+    "dataset": "era40",
+    "axis": "level",
+    "var": "t",
+    "ramp": "TEMPL",
+    "note": "Az idősávon a magassági szintet állítod. 2000. januári átlag."
+   }
+  },
+  {
+   "id": "precip_year",
+   "after": "precip",
+   "group": "légkör",
+   "name_hu": "Évi csapadék (sokévi átlag)",
+   "unit": "mm/év",
+   "priority": "M2",
+   "impl": {
+    "status": "ARCHIVE",
+    "adapter": "raster",
+    "dataset": "gpcp",
+    "var": "year",
+    "ramp": "RAINY"
+   }
+  },
+  {
+   "id": "indwork",
+   "after": "employment",
+   "group": "gazdaság",
+   "name_hu": "Iparban dolgozók aránya",
+   "unit": "%",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_indwork",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "indwork"
+   }
+  },
+  {
+   "id": "youth",
+   "after": "age_structure",
+   "group": "társadalom",
+   "name_hu": "0–14 évesek aránya",
+   "unit": "%",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_youth",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "youth"
+   }
+  },
+  {
+   "id": "old",
+   "after": "youth",
+   "group": "társadalom",
+   "name_hu": "65 év felettiek aránya",
+   "unit": "%",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_old",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "old"
+   }
+  },
+  {
+   "id": "plastic",
+   "after": "garbage_drift",
+   "group": "vízburok",
+   "name_hu": "Tengerbe jutó műanyag",
+   "unit": "g/fő/év",
+   "priority": "M3",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_plastic",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "plastic",
+    "note": "2015-ös modellbecslés. A tenger nélküli országokra nincs értelmezve."
+   }
+  },
+  {
+   "id": "waterres",
+   "after": "watersheds",
+   "group": "vízburok",
+   "name_hu": "Megújuló édesvízkészlet",
+   "unit": "m³/fő/év",
+   "priority": "M4",
+   "impl": {
+    "status": "READY",
+    "adapter": "choropleth",
+    "dataset": "i_waterres",
+    "axis": "year",
+    "legend": "stat",
+    "stat": "waterres",
+    "note": "Csak az ország területén keletkező készlet. Magyarország vizének döntő része külföldről érkezik, ezért itt kicsi az érték. 1700 m³ alatt vízstresszről beszélünk."
+   }
+  }
+ ]
+}

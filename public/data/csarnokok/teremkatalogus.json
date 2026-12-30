@@ -1,0 +1,2418 @@
+{
+  "version": "2.0",
+  "rooms": [
+    {
+      "id": "okor",
+      "title": "Az antik civilizációk csarnoka",
+      "period": "Ókor",
+      "branch": "Egyetemes",
+      "sensitive": false,
+      "image": "grafika/01_okor_egyetemes.webp",
+      "hotspots": [
+        {
+          "id": "periklesz",
+          "name": "Periklész mellszobra",
+          "rect": [
+            1,
+            13,
+            16,
+            39
+          ]
+        },
+        {
+          "id": "amfora",
+          "name": "Görög amfora",
+          "rect": [
+            2,
+            54,
+            13,
+            21
+          ]
+        },
+        {
+          "id": "parthenon",
+          "name": "Parthenón makettje",
+          "rect": [
+            20,
+            44,
+            19,
+            20
+          ]
+        },
+        {
+          "id": "map",
+          "name": "A Mediterráneum fali térképe",
+          "rect": [
+            34,
+            15,
+            34,
+            32
+          ]
+        },
+        {
+          "id": "time",
+          "name": "Az ókor időfala",
+          "rect": [
+            37,
+            47,
+            27,
+            11
+          ]
+        },
+        {
+          "id": "augustus",
+          "name": "Augustus mellszobra",
+          "rect": [
+            71,
+            22,
+            13,
+            27
+          ]
+        },
+        {
+          "id": "colosseum",
+          "name": "Római építészeti makett",
+          "rect": [
+            63,
+            48,
+            18,
+            17
+          ]
+        },
+        {
+          "id": "tekercs",
+          "name": "A vallások tekercsei",
+          "rect": [
+            88,
+            29,
+            12,
+            10
+          ]
+        },
+        {
+          "id": "tablet",
+          "name": "Ékírásos agyagtábla",
+          "rect": [
+            89,
+            40,
+            9,
+            12
+          ]
+        },
+        {
+          "id": "lamp",
+          "name": "Ókori mécses",
+          "rect": [
+            89,
+            54,
+            11,
+            8
+          ]
+        },
+        {
+          "id": "coins",
+          "name": "Ókori érmék",
+          "rect": [
+            80,
+            67,
+            20,
+            13
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "id": "egyiptom",
+          "title": "Ókori Egyiptom",
+          "aliases": [
+            "egyiptom",
+            "ókori kelet"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "hellasz",
+          "title": "Ókori Hellász",
+          "aliases": [
+            "görögország",
+            "hellász",
+            "athén",
+            "spárta"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "roma",
+          "title": "Ókori Róma",
+          "aliases": [
+            "római köztársaság",
+            "római birodalom",
+            "róma"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "antik_vallas",
+          "title": "Ókori vallások",
+          "aliases": [
+            "zsidó vallás",
+            "kereszténység",
+            "politeizmus"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "antik_alt",
+          "title": "Ókori civilizáció és államszervezet – vegyes lexika",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "antik_emelt",
+          "title": "Ókori emelt lexika – vegyes áttekintés",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        }
+      ]
+    },
+    {
+      "id": "kozep_egy",
+      "title": "Királyságok és katedrálisok",
+      "period": "Középkor",
+      "branch": "Egyetemes",
+      "sensitive": false,
+      "image": "grafika/kozep_egy.webp",
+      "hotspots": [
+        {
+          "id": "ke_szerz",
+          "name": "Szerzetes és kézirat",
+          "rect": [
+            4,
+            10,
+            17,
+            41
+          ]
+        },
+        {
+          "id": "ke_varos",
+          "name": "Város és céhműhely",
+          "rect": [
+            1,
+            49,
+            36,
+            26
+          ]
+        },
+        {
+          "id": "ke_terkep",
+          "name": "Európa és az iszlám világ",
+          "rect": [
+            32,
+            2,
+            36,
+            37
+          ]
+        },
+        {
+          "id": "ke_ido",
+          "name": "Középkori időfal",
+          "rect": [
+            32,
+            40,
+            36,
+            12
+          ]
+        },
+        {
+          "id": "ke_ur",
+          "name": "Uralkodó szobra",
+          "rect": [
+            82,
+            5,
+            16,
+            34
+          ]
+        },
+        {
+          "id": "ke_katedralis",
+          "name": "Katedrális makettje",
+          "rect": [
+            69,
+            32,
+            28,
+            30
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "id": "kozep_allam",
+          "title": "Középkori állam és társadalom",
+          "aliases": [
+            "hűbériség",
+            "rendi monarchia"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "kozep_gazd",
+          "title": "Középkori gazdaság és városok",
+          "aliases": [
+            "céhek",
+            "uradalom"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "kozep_egyhaz",
+          "title": "Kereszténység és egyház",
+          "aliases": [
+            "szerzetesség",
+            "egyház"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "iszlam",
+          "title": "Az iszlám világ",
+          "aliases": [
+            "iszlám"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "kozep_europa",
+          "title": "A középkori Európa – vegyes lexika",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "kozep_birodalmak",
+          "title": "Hódító birodalmak",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "kozep_emelt_egy",
+          "title": "Egyetemes középkori emelt lexika",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        }
+      ]
+    },
+    {
+      "id": "arpad",
+      "title": "A magyar királyok csarnoka",
+      "period": "Középkor",
+      "branch": "Magyar",
+      "sensitive": false,
+      "image": "grafika/02_arpad_kor_magyar.webp",
+      "hotspots": [
+        {
+          "id": "istvan",
+          "name": "Szent István szobra",
+          "rect": [
+            3,
+            5,
+            14,
+            49
+          ]
+        },
+        {
+          "id": "korona",
+          "name": "Koronázási jelvények",
+          "rect": [
+            1,
+            60,
+            15,
+            16
+          ]
+        },
+        {
+          "id": "oklevel",
+          "name": "Aranybulla – pecsétes oklevél",
+          "rect": [
+            17,
+            57,
+            22,
+            17
+          ]
+        },
+        {
+          "id": "map-hu",
+          "name": "Kárpát-medence térképe",
+          "rect": [
+            32,
+            15,
+            36,
+            35
+          ]
+        },
+        {
+          "id": "time-hu",
+          "name": "Árpád-kori időfal",
+          "rect": [
+            32,
+            51,
+            35,
+            10
+          ]
+        },
+        {
+          "id": "bela",
+          "name": "IV. Béla szobra",
+          "rect": [
+            68,
+            22,
+            12,
+            33
+          ]
+        },
+        {
+          "id": "castle",
+          "name": "Középkori vár makettje",
+          "rect": [
+            58,
+            57,
+            25,
+            20
+          ]
+        },
+        {
+          "id": "codex",
+          "name": "Kolostori kódex",
+          "rect": [
+            82,
+            46,
+            16,
+            15
+          ]
+        },
+        {
+          "id": "coins-hu",
+          "name": "Középkori pénzérmék",
+          "rect": [
+            84,
+            65,
+            16,
+            13
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "id": "honfoglalas",
+          "title": "Őstörténet és honfoglalás",
+          "aliases": [
+            "magyar őstörténet",
+            "honfoglalás"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "arpadkor",
+          "title": "Államalapítás és Árpád-kor",
+          "aliases": [
+            "árpád-kor",
+            "államalapítás"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "vegyeshaz",
+          "title": "Vegyesházi királyok",
+          "aliases": [
+            "anjou-kor",
+            "hunyadiak",
+            "mátyás"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "kozep_emelt_magyar",
+          "title": "Magyar középkori emelt lexika",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        }
+      ]
+    },
+    {
+      "id": "korauj_egy",
+      "title": "Felfedezések és reformáció",
+      "period": "Kora újkor",
+      "branch": "Egyetemes",
+      "sensitive": false,
+      "image": "grafika/korauj_egy.webp",
+      "hotspots": [
+        {
+          "id": "ka_fel",
+          "name": "Felfedező portréja",
+          "rect": [
+            11,
+            8,
+            17,
+            32
+          ]
+        },
+        {
+          "id": "ka_hajo",
+          "name": "Hajó és tengeri kereskedelem",
+          "rect": [
+            0,
+            41,
+            31,
+            37
+          ]
+        },
+        {
+          "id": "ka_terkep",
+          "name": "Felfedezések világtérképe",
+          "rect": [
+            32,
+            4,
+            36,
+            36
+          ]
+        },
+        {
+          "id": "ka_ido",
+          "name": "A kora újkor időfala",
+          "rect": [
+            32,
+            40,
+            36,
+            12
+          ]
+        },
+        {
+          "id": "ka_luther",
+          "name": "Luther portréja",
+          "rect": [
+            75,
+            8,
+            17,
+            33
+          ]
+        },
+        {
+          "id": "ka_konyv",
+          "name": "Nyomtatott könyvek és államelméletek",
+          "rect": [
+            67,
+            50,
+            32,
+            33
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "id": "felfedezesek",
+          "title": "Földrajzi felfedezések",
+          "aliases": [
+            "felfedezések",
+            "gyarmatosítás"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "reformacio",
+          "title": "Reformáció és katolikus megújulás",
+          "aliases": [
+            "reformáció",
+            "ellenreformáció"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "felvilagosodas",
+          "title": "Felvilágosodás és államformák",
+          "aliases": [
+            "felvilágosodás",
+            "abszolutizmus",
+            "alkotmányos monarchia"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "francia",
+          "title": "Francia forradalom és Napóleon",
+          "aliases": [
+            "francia forradalom",
+            "napóleon"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "korauj_alt",
+          "title": "Kora újkori egyetemes gazdaság, vallás és állam",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "korauj_emelt_egy",
+          "title": "Egyetemes kora újkori emelt lexika",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        }
+      ]
+    },
+    {
+      "id": "korauj_magyar",
+      "title": "Végvárak és fejedelmek",
+      "period": "Kora újkor",
+      "branch": "Magyar",
+      "sensitive": false,
+      "image": "grafika/korauj_magyar.webp",
+      "hotspots": [
+        {
+          "id": "km_portre",
+          "name": "A végvári korszak arcképcsarnoka",
+          "rect": [
+            5,
+            12,
+            22,
+            32
+          ]
+        },
+        {
+          "id": "km_var",
+          "name": "Végvár makettje",
+          "rect": [
+            0,
+            48,
+            31,
+            30
+          ]
+        },
+        {
+          "id": "km_terkep",
+          "name": "Három részre szakadt ország",
+          "rect": [
+            31,
+            8,
+            39,
+            35
+          ]
+        },
+        {
+          "id": "km_ido",
+          "name": "A kora újkor magyar időfala",
+          "rect": [
+            31,
+            43,
+            39,
+            13
+          ]
+        },
+        {
+          "id": "km_maria",
+          "name": "Mária Terézia portréja",
+          "rect": [
+            74,
+            12,
+            21,
+            32
+          ]
+        },
+        {
+          "id": "km_oklevel",
+          "name": "Béke és újranépesülés dokumentumai",
+          "rect": [
+            70,
+            48,
+            30,
+            35
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "id": "torokkor",
+          "title": "Török kor – három részre szakadt Magyarország",
+          "aliases": [
+            "török kor",
+            "török hódoltság",
+            "hódoltság",
+            "végvári korszak",
+            "mohács"
+          ],
+          "image": "grafika/torokkor.webp",
+          "type": "bejarhato_mellekterem",
+          "sceneHotspots": [
+            {
+              "id": "torokkor-targy",
+              "name": "Tárgyak és fogalmak",
+              "category": "fogalom",
+              "rect": [
+                3,
+                28,
+                28,
+                43
+              ]
+            },
+            {
+              "id": "torokkor-terkep",
+              "name": "Térképfal",
+              "category": "topografia",
+              "rect": [
+                36,
+                12,
+                29,
+                33
+              ]
+            },
+            {
+              "id": "torokkor-ido",
+              "name": "Időfal",
+              "category": "evszam",
+              "rect": [
+                36,
+                48,
+                29,
+                12
+              ]
+            },
+            {
+              "id": "torokkor-szemely",
+              "name": "Személyek és források",
+              "category": "szemely",
+              "rect": [
+                72,
+                16,
+                24,
+                46
+              ]
+            }
+          ]
+        },
+        {
+          "id": "erdely",
+          "title": "Erdélyi Fejedelemség",
+          "aliases": [
+            "erdély",
+            "erdélyi fejedelemség"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "rakoczi",
+          "title": "Rákóczi-szabadságharc",
+          "aliases": [
+            "rákóczi szabadságharc",
+            "rákóczi-kor"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "habsburg",
+          "title": "Habsburg-kor – Magyarország a 18. században",
+          "aliases": [
+            "habsburg-kor",
+            "habsburg kor",
+            "18. századi magyarország",
+            "felvilágosult abszolutizmus",
+            "mária terézia",
+            "ii. józsef"
+          ],
+          "image": "grafika/habsburg.webp",
+          "type": "bejarhato_mellekterem",
+          "sceneHotspots": [
+            {
+              "id": "habsburg-targy",
+              "name": "Tárgyak és fogalmak",
+              "category": "fogalom",
+              "rect": [
+                3,
+                28,
+                28,
+                43
+              ]
+            },
+            {
+              "id": "habsburg-terkep",
+              "name": "Térképfal",
+              "category": "topografia",
+              "rect": [
+                36,
+                12,
+                29,
+                33
+              ]
+            },
+            {
+              "id": "habsburg-ido",
+              "name": "Időfal",
+              "category": "evszam",
+              "rect": [
+                36,
+                48,
+                29,
+                12
+              ]
+            },
+            {
+              "id": "habsburg-szemely",
+              "name": "Személyek és források",
+              "category": "szemely",
+              "rect": [
+                72,
+                16,
+                24,
+                46
+              ]
+            }
+          ]
+        },
+        {
+          "id": "korauj_emelt_magyar",
+          "title": "Magyar kora újkori emelt lexika",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "magyar_korauj_alt",
+          "title": "Magyarország a kora újkorban – vegyes lexika",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        }
+      ]
+    },
+    {
+      "id": "ujkor_egy",
+      "title": "Forradalmak és iparosodás",
+      "period": "Újkor",
+      "branch": "Egyetemes",
+      "sensitive": false,
+      "image": "grafika/ujkor_egy.webp",
+      "hotspots": [
+        {
+          "id": "ue_eszm",
+          "name": "Politikai gondolkodók",
+          "rect": [
+            12,
+            9,
+            16,
+            29
+          ]
+        },
+        {
+          "id": "ue_gep",
+          "name": "Gőzgép és textilipar",
+          "rect": [
+            0,
+            41,
+            31,
+            40
+          ]
+        },
+        {
+          "id": "ue_terkep",
+          "name": "Európa és az iparosodás",
+          "rect": [
+            32,
+            8,
+            36,
+            35
+          ]
+        },
+        {
+          "id": "ue_ido",
+          "name": "Az újkor időfala",
+          "rect": [
+            32,
+            43,
+            36,
+            12
+          ]
+        },
+        {
+          "id": "ue_munkas",
+          "name": "Munkástársadalom",
+          "rect": [
+            74,
+            10,
+            19,
+            30
+          ]
+        },
+        {
+          "id": "ue_vasut",
+          "name": "Vasút, iparváros és polgári állam",
+          "rect": [
+            72,
+            48,
+            27,
+            34
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "id": "eszmek",
+          "title": "A XIX. század politikai eszméi",
+          "aliases": [
+            "liberalizmus",
+            "nacionalizmus",
+            "konzervativizmus"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "ipari",
+          "title": "Ipari forradalmak",
+          "aliases": [
+            "ipari forradalom",
+            "iparosodás"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "nemzetallam",
+          "title": "Nemzetállamok és polgári társadalom",
+          "aliases": [
+            "nemzetállamok",
+            "polgári társadalom"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "ujkor_alt",
+          "title": "Új eszmék és iparosodás – vegyes lexika",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "ujkor_emelt_egy",
+          "title": "Egyetemes újkori emelt lexika",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        }
+      ]
+    },
+    {
+      "id": "ujkor_magyar",
+      "title": "Reformkor, szabadságharc és dualizmus",
+      "period": "Újkor",
+      "branch": "Magyar",
+      "sensitive": false,
+      "image": "grafika/ujkor_magyar.webp",
+      "hotspots": [
+        {
+          "id": "um_szechenyi",
+          "name": "Széchenyi István portréja",
+          "rect": [
+            13,
+            12,
+            16,
+            34
+          ]
+        },
+        {
+          "id": "um_hid",
+          "name": "Lánchíd és városmodernizáció",
+          "rect": [
+            2,
+            56,
+            30,
+            28
+          ]
+        },
+        {
+          "id": "um_terkep",
+          "name": "A reformkori és dualizmus kori tér",
+          "rect": [
+            33,
+            12,
+            34,
+            36
+          ]
+        },
+        {
+          "id": "um_ido",
+          "name": "A magyar újkor időfala",
+          "rect": [
+            34,
+            50,
+            32,
+            12
+          ]
+        },
+        {
+          "id": "um_kossuth",
+          "name": "Kossuth Lajos portréja",
+          "rect": [
+            72,
+            12,
+            15,
+            34
+          ]
+        },
+        {
+          "id": "um_nyomda",
+          "name": "Nyomda és politikai dokumentumok",
+          "rect": [
+            75,
+            43,
+            24,
+            39
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "id": "reformkor",
+          "title": "Reformkor",
+          "aliases": [
+            "reformkor"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "1848",
+          "title": "Forradalom és szabadságharc, 1848–1849",
+          "aliases": [
+            "1848",
+            "1848–1849",
+            "1848-49"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "dualizmus",
+          "title": "Dualizmus, 1867–1918",
+          "aliases": [
+            "dualizmus",
+            "dualizmus kora",
+            "osztrák–magyar monarchia",
+            "kiegyezés"
+          ],
+          "image": "grafika/dualizmus.webp",
+          "type": "bejarhato_mellekterem",
+          "sceneHotspots": [
+            {
+              "id": "dualizmus-targy",
+              "name": "Tárgyak és fogalmak",
+              "category": "fogalom",
+              "rect": [
+                3,
+                28,
+                28,
+                43
+              ]
+            },
+            {
+              "id": "dualizmus-terkep",
+              "name": "Térképfal",
+              "category": "topografia",
+              "rect": [
+                36,
+                12,
+                29,
+                33
+              ]
+            },
+            {
+              "id": "dualizmus-ido",
+              "name": "Időfal",
+              "category": "evszam",
+              "rect": [
+                36,
+                48,
+                29,
+                12
+              ]
+            },
+            {
+              "id": "dualizmus-szemely",
+              "name": "Személyek és források",
+              "category": "szemely",
+              "rect": [
+                72,
+                16,
+                24,
+                46
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ujkor_emelt_magyar",
+          "title": "Magyar újkori emelt lexika",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        }
+      ]
+    },
+    {
+      "id": "vilag_egy",
+      "title": "A két világháború dokumentációs terme",
+      "period": "Világháborúk kora",
+      "branch": "Egyetemes",
+      "sensitive": true,
+      "image": "grafika/vilag_egy.webp",
+      "hotspots": [
+        {
+          "id": "ve_civ",
+          "name": "A világháborús hétköznapok",
+          "rect": [
+            7,
+            13,
+            20,
+            31
+          ]
+        },
+        {
+          "id": "ve_jegy",
+          "name": "Jegyrendszer és gazdasági válság",
+          "rect": [
+            4,
+            47,
+            26,
+            34
+          ]
+        },
+        {
+          "id": "ve_terkep",
+          "name": "Európa változó politikai tere",
+          "rect": [
+            33,
+            5,
+            35,
+            37
+          ]
+        },
+        {
+          "id": "ve_ido",
+          "name": "A két világháború időfala",
+          "rect": [
+            34,
+            43,
+            33,
+            13
+          ]
+        },
+        {
+          "id": "ve_jog",
+          "name": "Jogfosztás és emlékezet",
+          "rect": [
+            74,
+            13,
+            20,
+            32
+          ]
+        },
+        {
+          "id": "ve_dok",
+          "name": "Diktatúrák és békekeresés iratai",
+          "rect": [
+            70,
+            49,
+            29,
+            25
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "id": "vh1",
+          "title": "Első világháború",
+          "aliases": [
+            "i. vh",
+            "i. világháború",
+            "első világháború",
+            "1. világháború"
+          ],
+          "image": "grafika/vh1.webp",
+          "type": "bejarhato_mellekterem",
+          "sceneHotspots": [
+            {
+              "id": "vh1-targy",
+              "name": "Tárgyak és fogalmak",
+              "category": "fogalom",
+              "rect": [
+                3,
+                28,
+                28,
+                43
+              ]
+            },
+            {
+              "id": "vh1-terkep",
+              "name": "Térképfal",
+              "category": "topografia",
+              "rect": [
+                36,
+                12,
+                29,
+                33
+              ]
+            },
+            {
+              "id": "vh1-ido",
+              "name": "Időfal",
+              "category": "evszam",
+              "rect": [
+                36,
+                48,
+                29,
+                12
+              ]
+            },
+            {
+              "id": "vh1-szemely",
+              "name": "Személyek és források",
+              "category": "szemely",
+              "rect": [
+                72,
+                16,
+                24,
+                46
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ketvh",
+          "title": "A két világháború közötti világ",
+          "aliases": [
+            "két világháború között",
+            "gazdasági világválság"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "nacinemet",
+          "title": "Náci Németország",
+          "aliases": [
+            "náci németország",
+            "nemzetiszocializmus",
+            "hitleri németország",
+            "hitler"
+          ],
+          "image": "grafika/nacinemet.webp",
+          "type": "bejarhato_mellekterem",
+          "sceneHotspots": [
+            {
+              "id": "nacinemet-targy",
+              "name": "Tárgyak és fogalmak",
+              "category": "fogalom",
+              "rect": [
+                3,
+                28,
+                28,
+                43
+              ]
+            },
+            {
+              "id": "nacinemet-terkep",
+              "name": "Térképfal",
+              "category": "topografia",
+              "rect": [
+                36,
+                12,
+                29,
+                33
+              ]
+            },
+            {
+              "id": "nacinemet-ido",
+              "name": "Időfal",
+              "category": "evszam",
+              "rect": [
+                36,
+                48,
+                29,
+                12
+              ]
+            },
+            {
+              "id": "nacinemet-szemely",
+              "name": "Személyek és források",
+              "category": "szemely",
+              "rect": [
+                72,
+                16,
+                24,
+                46
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vh2",
+          "title": "Második világháború",
+          "aliases": [
+            "ii. vh",
+            "ii. világháború",
+            "második világháború",
+            "2. világháború"
+          ],
+          "image": "grafika/vh2.webp",
+          "type": "bejarhato_mellekterem",
+          "sceneHotspots": [
+            {
+              "id": "vh2-targy",
+              "name": "Tárgyak és fogalmak",
+              "category": "fogalom",
+              "rect": [
+                3,
+                28,
+                28,
+                43
+              ]
+            },
+            {
+              "id": "vh2-terkep",
+              "name": "Térképfal",
+              "category": "topografia",
+              "rect": [
+                36,
+                12,
+                29,
+                33
+              ]
+            },
+            {
+              "id": "vh2-ido",
+              "name": "Időfal",
+              "category": "evszam",
+              "rect": [
+                36,
+                48,
+                29,
+                12
+              ]
+            },
+            {
+              "id": "vh2-szemely",
+              "name": "Személyek és források",
+              "category": "szemely",
+              "rect": [
+                72,
+                16,
+                24,
+                46
+              ]
+            }
+          ]
+        },
+        {
+          "id": "holokauszt",
+          "title": "Holokauszt és emlékezet",
+          "aliases": [
+            "holokauszt",
+            "jogfosztás és népirtás"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "atalakulas_egy",
+          "title": "Az első világháborút követő nemzetközi átalakulás",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "vilag_emelt_egy",
+          "title": "Egyetemes világháborús emelt lexika",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "szovjet_diktatura",
+          "title": "A szovjet diktatúra és sztálinizmus",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "fasiszta_olasz",
+          "title": "Fasizmus és Olaszország",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        }
+      ]
+    },
+    {
+      "id": "vilag_magyar",
+      "title": "Trianontól 1945-ig – magyar dokumentációs terem",
+      "period": "Világháborúk kora",
+      "branch": "Magyar",
+      "sensitive": true,
+      "image": "grafika/vilag_magyar.webp",
+      "hotspots": [
+        {
+          "id": "vm_civil",
+          "name": "Magyar hétköznapok a háborúk idején",
+          "rect": [
+            7,
+            11,
+            20,
+            31
+          ]
+        },
+        {
+          "id": "vm_szerz",
+          "name": "Trianoni békedokumentum",
+          "rect": [
+            1,
+            44,
+            27,
+            34
+          ]
+        },
+        {
+          "id": "vm_terkep",
+          "name": "Kárpát-medence változó határai",
+          "rect": [
+            32,
+            4,
+            36,
+            35
+          ]
+        },
+        {
+          "id": "vm_ido",
+          "name": "Magyarország válságainak időfala",
+          "rect": [
+            33,
+            41,
+            34,
+            13
+          ]
+        },
+        {
+          "id": "vm_iskola",
+          "name": "Oktatás és társadalom",
+          "rect": [
+            74,
+            10,
+            20,
+            33
+          ]
+        },
+        {
+          "id": "vm_jog",
+          "name": "Jogfosztás és emberi jogok dokumentumai",
+          "rect": [
+            70,
+            48,
+            29,
+            34
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "id": "magyarvh1",
+          "title": "Magyarország az első világháborúban",
+          "aliases": [
+            "magyarország az első világháborúban",
+            "magyarország i. világháború"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "trianon",
+          "title": "Trianon és következményei",
+          "aliases": [
+            "trianon",
+            "trianoni béke"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "horthy",
+          "title": "Horthy-korszak, 1920–1944",
+          "aliases": [
+            "horthy-korszak",
+            "horthy kor",
+            "horthy-kor",
+            "horthy korszak"
+          ],
+          "image": "grafika/horthy.webp",
+          "type": "bejarhato_mellekterem",
+          "sceneHotspots": [
+            {
+              "id": "horthy-targy",
+              "name": "Tárgyak és fogalmak",
+              "category": "fogalom",
+              "rect": [
+                3,
+                28,
+                28,
+                43
+              ]
+            },
+            {
+              "id": "horthy-terkep",
+              "name": "Térképfal",
+              "category": "topografia",
+              "rect": [
+                36,
+                12,
+                29,
+                33
+              ]
+            },
+            {
+              "id": "horthy-ido",
+              "name": "Időfal",
+              "category": "evszam",
+              "rect": [
+                36,
+                48,
+                29,
+                12
+              ]
+            },
+            {
+              "id": "horthy-szemely",
+              "name": "Személyek és források",
+              "category": "szemely",
+              "rect": [
+                72,
+                16,
+                24,
+                46
+              ]
+            }
+          ]
+        },
+        {
+          "id": "magyarvh2",
+          "title": "Magyarország a második világháborúban",
+          "aliases": [
+            "magyarország a második világháborúban",
+            "magyarország ii. világháború"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "magyarholokauszt",
+          "title": "A magyarországi holokauszt",
+          "aliases": [
+            "magyarországi holokauszt"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "atalakulas_magyar",
+          "title": "Magyarország átalakulása 1918–1920",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "vilag_emelt_magyar",
+          "title": "Magyar világháborús emelt lexika",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        }
+      ]
+    },
+    {
+      "id": "hideg_egy",
+      "title": "A kétpólusú világ",
+      "period": "Hidegháború kora",
+      "branch": "Egyetemes",
+      "sensitive": false,
+      "image": "grafika/hideg_egy.webp",
+      "hotspots": [
+        {
+          "id": "he_civil",
+          "name": "Háború utáni társadalmak",
+          "rect": [
+            6,
+            12,
+            21,
+            35
+          ]
+        },
+        {
+          "id": "he_berlin",
+          "name": "Berlini fal makettje",
+          "rect": [
+            1,
+            47,
+            29,
+            35
+          ]
+        },
+        {
+          "id": "he_terkep",
+          "name": "A hidegháború világtérképe",
+          "rect": [
+            32,
+            14,
+            36,
+            29
+          ]
+        },
+        {
+          "id": "he_ido",
+          "name": "A kétpólusú világ időfala",
+          "rect": [
+            34,
+            44,
+            32,
+            11
+          ]
+        },
+        {
+          "id": "he_tudomany",
+          "name": "Tudomány és technikai verseny",
+          "rect": [
+            74,
+            11,
+            20,
+            36
+          ]
+        },
+        {
+          "id": "he_radio",
+          "name": "Médiumok és diplomácia",
+          "rect": [
+            72,
+            51,
+            27,
+            29
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "id": "hideghaboru",
+          "title": "Hidegháború és kétpólusú világ",
+          "aliases": [
+            "hidegháború",
+            "kétpólusú világ"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "dekolonizacio",
+          "title": "Dekolonizáció és a harmadik világ",
+          "aliases": [
+            "dekolonizáció",
+            "harmadik világ"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "hidegvege",
+          "title": "A kétpólusú világ felbomlása",
+          "aliases": [
+            "szovjetunió felbomlása",
+            "hidegháború vége"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "hideg_emelt_egy",
+          "title": "Egyetemes hidegháborús emelt lexika",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        }
+      ]
+    },
+    {
+      "id": "hideg_magyar",
+      "title": "Diktatúráktól a rendszerváltoztatásig",
+      "period": "Hidegháború kora",
+      "branch": "Magyar",
+      "sensitive": true,
+      "image": "grafika/hideg_magyar.webp",
+      "hotspots": [
+        {
+          "id": "hm_pol",
+          "name": "A társadalom a pártállam korában",
+          "rect": [
+            7,
+            10,
+            23,
+            33
+          ]
+        },
+        {
+          "id": "hm_radio",
+          "name": "Rádió és mindennapi élet",
+          "rect": [
+            1,
+            49,
+            30,
+            26
+          ]
+        },
+        {
+          "id": "hm_terkep",
+          "name": "Magyarország a szovjet tömbben",
+          "rect": [
+            34,
+            8,
+            32,
+            31
+          ]
+        },
+        {
+          "id": "hm_ido",
+          "name": "A magyar hidegháború időfala",
+          "rect": [
+            34,
+            40,
+            32,
+            13
+          ]
+        },
+        {
+          "id": "hm_rendsz",
+          "name": "Rendszerváltoztatás arcképcsarnoka",
+          "rect": [
+            70,
+            10,
+            24,
+            34
+          ]
+        },
+        {
+          "id": "hm_valaszt",
+          "name": "Választás és gazdasági átmenet",
+          "rect": [
+            69,
+            51,
+            29,
+            26
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "id": "szovjetizalas",
+          "title": "Szovjetizálás, 1944–1949",
+          "aliases": [
+            "szovjetizálás",
+            "szovjetizáció",
+            "kommunista hatalomátvétel",
+            "pártállam kiépítése"
+          ],
+          "image": "grafika/szovjetizalas.webp",
+          "type": "bejarhato_mellekterem",
+          "sceneHotspots": [
+            {
+              "id": "szovjetizalas-targy",
+              "name": "Tárgyak és fogalmak",
+              "category": "fogalom",
+              "rect": [
+                3,
+                28,
+                28,
+                43
+              ]
+            },
+            {
+              "id": "szovjetizalas-terkep",
+              "name": "Térképfal",
+              "category": "topografia",
+              "rect": [
+                36,
+                12,
+                29,
+                33
+              ]
+            },
+            {
+              "id": "szovjetizalas-ido",
+              "name": "Időfal",
+              "category": "evszam",
+              "rect": [
+                36,
+                48,
+                29,
+                12
+              ]
+            },
+            {
+              "id": "szovjetizalas-szemely",
+              "name": "Személyek és források",
+              "category": "szemely",
+              "rect": [
+                72,
+                16,
+                24,
+                46
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rakosi",
+          "title": "Rákosi-korszak",
+          "aliases": [
+            "rákosi-korszak",
+            "rákosi kor",
+            "rákosi-diktatúra"
+          ],
+          "image": "grafika/rakosi.webp",
+          "type": "bejarhato_mellekterem",
+          "sceneHotspots": [
+            {
+              "id": "rakosi-targy",
+              "name": "Tárgyak és fogalmak",
+              "category": "fogalom",
+              "rect": [
+                3,
+                28,
+                28,
+                43
+              ]
+            },
+            {
+              "id": "rakosi-terkep",
+              "name": "Térképfal",
+              "category": "topografia",
+              "rect": [
+                36,
+                12,
+                29,
+                33
+              ]
+            },
+            {
+              "id": "rakosi-ido",
+              "name": "Időfal",
+              "category": "evszam",
+              "rect": [
+                36,
+                48,
+                29,
+                12
+              ]
+            },
+            {
+              "id": "rakosi-szemely",
+              "name": "Személyek és források",
+              "category": "szemely",
+              "rect": [
+                72,
+                16,
+                24,
+                46
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1956",
+          "title": "1956-os forradalom és szabadságharc",
+          "aliases": [
+            "1956",
+            "1956-os forradalom"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "kadar",
+          "title": "Kádár-korszak",
+          "aliases": [
+            "kádár-korszak",
+            "kádár kor",
+            "kádár-rendszer"
+          ],
+          "image": "grafika/kadar.webp",
+          "type": "bejarhato_mellekterem",
+          "sceneHotspots": [
+            {
+              "id": "kadar-targy",
+              "name": "Tárgyak és fogalmak",
+              "category": "fogalom",
+              "rect": [
+                3,
+                28,
+                28,
+                43
+              ]
+            },
+            {
+              "id": "kadar-terkep",
+              "name": "Térképfal",
+              "category": "topografia",
+              "rect": [
+                36,
+                12,
+                29,
+                33
+              ]
+            },
+            {
+              "id": "kadar-ido",
+              "name": "Időfal",
+              "category": "evszam",
+              "rect": [
+                36,
+                48,
+                29,
+                12
+              ]
+            },
+            {
+              "id": "kadar-szemely",
+              "name": "Személyek és források",
+              "category": "szemely",
+              "rect": [
+                72,
+                16,
+                24,
+                46
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rendszervaltas",
+          "title": "Rendszerváltás, 1989–1990",
+          "aliases": [
+            "rendszerváltás",
+            "rendszerváltozás",
+            "rendszerváltoztatás",
+            "1989–1990"
+          ],
+          "image": "grafika/rendszervaltas.webp",
+          "type": "bejarhato_mellekterem",
+          "sceneHotspots": [
+            {
+              "id": "rendszervaltas-targy",
+              "name": "Tárgyak és fogalmak",
+              "category": "fogalom",
+              "rect": [
+                3,
+                28,
+                28,
+                43
+              ]
+            },
+            {
+              "id": "rendszervaltas-terkep",
+              "name": "Térképfal",
+              "category": "topografia",
+              "rect": [
+                36,
+                12,
+                29,
+                33
+              ]
+            },
+            {
+              "id": "rendszervaltas-ido",
+              "name": "Időfal",
+              "category": "evszam",
+              "rect": [
+                36,
+                48,
+                29,
+                12
+              ]
+            },
+            {
+              "id": "rendszervaltas-szemely",
+              "name": "Személyek és források",
+              "category": "szemely",
+              "rect": [
+                72,
+                16,
+                24,
+                46
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hideg_emelt_magyar",
+          "title": "Magyar hidegháborús emelt lexika",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "hideg_magyar_alt",
+          "title": "Magyarország 1956-tól az ezredfordulóig – vegyes lexika",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        }
+      ]
+    },
+    {
+      "id": "jelen_egy",
+      "title": "Globalizáció és Európai Unió",
+      "period": "Jelenkor",
+      "branch": "Egyetemes",
+      "sensitive": false,
+      "image": "grafika/jelen_egy.webp",
+      "hotspots": [
+        {
+          "id": "je_eu",
+          "name": "Az európai integráció intézményei",
+          "rect": [
+            3,
+            10,
+            26,
+            34
+          ]
+        },
+        {
+          "id": "je_parl",
+          "name": "Parlamenti ülésterem",
+          "rect": [
+            0,
+            45,
+            29,
+            30
+          ]
+        },
+        {
+          "id": "je_terkep",
+          "name": "Demográfia és népmozgások",
+          "rect": [
+            33,
+            8,
+            34,
+            31
+          ]
+        },
+        {
+          "id": "je_ido",
+          "name": "Az integráció időfala",
+          "rect": [
+            33,
+            40,
+            34,
+            13
+          ]
+        },
+        {
+          "id": "je_nep",
+          "name": "Népesség és társadalom",
+          "rect": [
+            73,
+            10,
+            22,
+            33
+          ]
+        },
+        {
+          "id": "je_gazd",
+          "name": "Világkereskedelem és ellátási láncok",
+          "rect": [
+            71,
+            46,
+            28,
+            36
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "id": "eu",
+          "title": "Európai Unió",
+          "aliases": [
+            "európai unió",
+            "európai integráció"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "globalizacio",
+          "title": "Globalizáció és népesség",
+          "aliases": [
+            "globalizáció",
+            "demográfia",
+            "migráció"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "jelen_emelt_egy",
+          "title": "Egyetemes jelenkori emelt lexika",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        }
+      ]
+    },
+    {
+      "id": "jelen_magyar",
+      "title": "A modern Magyarország",
+      "period": "Jelenkor",
+      "branch": "Magyar",
+      "sensitive": false,
+      "image": "grafika/jelen_magyar.webp",
+      "hotspots": [
+        {
+          "id": "jm_orszag",
+          "name": "Az Országház képe",
+          "rect": [
+            8,
+            9,
+            20,
+            34
+          ]
+        },
+        {
+          "id": "jm_val",
+          "name": "Választási urna és ülésterem",
+          "rect": [
+            1,
+            44,
+            28,
+            30
+          ]
+        },
+        {
+          "id": "jm_terkep",
+          "name": "Kárpát-medence és nemzetiségek",
+          "rect": [
+            33,
+            7,
+            34,
+            34
+          ]
+        },
+        {
+          "id": "jm_ido",
+          "name": "Magyarország integrációs időfala",
+          "rect": [
+            33,
+            41,
+            34,
+            14
+          ]
+        },
+        {
+          "id": "jm_tars",
+          "name": "A társadalom sokszínűsége",
+          "rect": [
+            72,
+            9,
+            20,
+            34
+          ]
+        },
+        {
+          "id": "jm_onk",
+          "name": "Önkormányzat és Alaptörvény",
+          "rect": [
+            72,
+            46,
+            27,
+            36
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "id": "modern_allam",
+          "title": "A modern magyar állam",
+          "aliases": [
+            "alaptörvény",
+            "államszervezet"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "magyartars",
+          "title": "Magyarország társadalma és nemzetiségei",
+          "aliases": [
+            "nemzetiségek",
+            "határon túli magyarok"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "jelen_emelt_magyar",
+          "title": "Magyar jelenkori emelt lexika",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        }
+      ]
+    },
+    {
+      "id": "allampolgari",
+      "title": "Állampolgári ismeretek csarnoka",
+      "period": "Jelenkor",
+      "branch": "Magyar",
+      "subject": "allampolgari",
+      "sensitive": false,
+      "image": "grafika/allampolgari.webp",
+      "hotspots": [
+        {
+          "id": "civ-parl",
+          "name": "Országgyűlés makettje",
+          "rect": [
+            5,
+            20,
+            29,
+            33
+          ],
+          "topicIds": [
+            "orszaggyules"
+          ]
+        },
+        {
+          "id": "civ-urna",
+          "name": "Szavazóurna",
+          "rect": [
+            2,
+            55,
+            14,
+            18
+          ],
+          "topicIds": [
+            "valasztas"
+          ]
+        },
+        {
+          "id": "civ-alkotmany",
+          "name": "Az államszervezet fala",
+          "rect": [
+            35,
+            11,
+            28,
+            28
+          ],
+          "topicIds": [
+            "jogallam",
+            "alapjog"
+          ]
+        },
+        {
+          "id": "civ-ido",
+          "name": "Demokratikus intézmények időfala",
+          "rect": [
+            36,
+            41,
+            26,
+            8
+          ],
+          "topicIds": [
+            "jogallam",
+            "valasztas"
+          ]
+        },
+        {
+          "id": "civ-igazsag",
+          "name": "Igazságszolgáltatás",
+          "rect": [
+            69,
+            12,
+            22,
+            25
+          ],
+          "topicIds": [
+            "jogallam",
+            "alapjog"
+          ]
+        },
+        {
+          "id": "civ-varoshaza",
+          "name": "Önkormányzat",
+          "rect": [
+            68,
+            39,
+            23,
+            19
+          ],
+          "topicIds": [
+            "onkormanyzat"
+          ]
+        },
+        {
+          "id": "civ-iroda",
+          "name": "Ügyintéző asztala",
+          "rect": [
+            69,
+            61,
+            28,
+            19
+          ],
+          "topicIds": [
+            "ugyintezes",
+            "csalad",
+            "penzugyek",
+            "fogyaszto",
+            "vallalkozas"
+          ]
+        },
+        {
+          "id": "civ-eu",
+          "name": "Európa és nemzetközi együttműködés",
+          "rect": [
+            92,
+            16,
+            7,
+            18
+          ],
+          "topicIds": [
+            "nemzet_eu",
+            "nemzetkoziossz"
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "id": "jogallam",
+          "title": "Jogállam, Alaptörvény és hatalmi ágak",
+          "aliases": [
+            "jogállam",
+            "alaptörvény",
+            "hatalmi ágak",
+            "hatalommegosztás"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "orszaggyules",
+          "title": "Országgyűlés, Kormány és államfő",
+          "aliases": [
+            "országgyűlés",
+            "kormány",
+            "köztársasági elnök"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "valasztas",
+          "title": "Választások és politikai részvétel",
+          "aliases": [
+            "választási rendszer",
+            "választások",
+            "népszavazás"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "alapjog",
+          "title": "Alapvető jogok és kötelezettségek",
+          "aliases": [
+            "emberi jogok",
+            "állampolgári jogok",
+            "állampolgári kötelezettségek"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "onkormanyzat",
+          "title": "Helyi önkormányzat és közösségi részvétel",
+          "aliases": [
+            "önkormányzat",
+            "helyi önkormányzat",
+            "civil szervezetek"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "ugyintezes",
+          "title": "Mindennapi ügyintézés",
+          "aliases": [
+            "ügyintézés",
+            "közigazgatás"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "nemzet_eu",
+          "title": "Nemzettudat, nemzetiségek és Európai Unió",
+          "aliases": [
+            "nemzettudat",
+            "hazafiság",
+            "uniós állampolgárság"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "csalad",
+          "title": "Család és társadalmi felelősség",
+          "aliases": [
+            "család",
+            "családi szocializáció"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "penzugyek",
+          "title": "Háztartási gazdálkodás és pénzügyi alapismeretek",
+          "aliases": [
+            "családi gazdálkodás",
+            "bankrendszer",
+            "hitelfelvétel"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "fogyaszto",
+          "title": "Fogyasztóvédelem és környezeti felelősség",
+          "aliases": [
+            "fogyasztóvédelem",
+            "környezetvédelem",
+            "természetvédelem"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "vallalkozas",
+          "title": "Vállalkozás és vállalat",
+          "aliases": [
+            "vállalkozás",
+            "vállalat",
+            "állam gazdasági szerepe"
+          ],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "nemzetkoziossz",
+          "title": "Nemzetközi együttműködés – NATO és EU",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        }
+      ]
+    },
+    {
+      "id": "alapozo",
+      "title": "A történelmi alapozás és összefüggések csarnoka",
+      "period": "Korszakokon átívelő",
+      "branch": "Közös",
+      "image": "grafika/alapozo.webp",
+      "sensitive": false,
+      "hotspots": [],
+      "topics": [
+        {
+          "id": "szemelyes",
+          "title": "Személyes történelem és történelmi módszerek",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "magyar_merleg",
+          "title": "A magyar történelem mérlege",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "regiok",
+          "title": "Régiók története",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        },
+        {
+          "id": "nepesedes",
+          "title": "Népesedés és társadalom",
+          "aliases": [],
+          "type": "tematikus_targycsoport"
+        }
+      ]
+    }
+  ],
+  "categories": [
+    "fogalom",
+    "szemely",
+    "evszam",
+    "topografia",
+    "esemeny",
+    "forras",
+    "egyeb"
+  ]
+}

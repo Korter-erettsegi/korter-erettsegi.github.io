@@ -1,0 +1,21 @@
+/* a menet vége: célzott ismétlés gombja, pontok indoklása, hibalista */
+.mn { margin-top: 14px; } .mn h2 { font-size: 1.2rem; margin: 0 0 8px; } .mn-hc { margin-top: 18px !important; }
+.mn-gomb { width: 100%; max-width: 460px; }
+.mn-pont { margin-top: 16px; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
+.mn-pont table { width: 100%; border-collapse: collapse; } .mn-pont th { text-align: left; font-weight: 600; padding: 7px 0; } .mn-pont td { text-align: right; font-weight: 800; font-size: 1.1rem; white-space: nowrap; padding: 7px 0 7px 12px; vertical-align: top; }
+.mn-pont small { display: block; font-weight: 400; color: var(--muted); } .mn-pont tr + tr > *, .mn-pont tfoot tr > * { border-top: 1px solid var(--border); } .mn-pont tfoot tr > * { border-top-width: 2px; } .mn-pont p { margin: 8px 0 0; }
+.mn-hibak { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.mn-hibak li { display: grid; gap: 4px; padding: 12px 14px; border: 1px solid var(--border); border-left: 5px solid var(--bad); border-radius: 10px; background: var(--card); overflow-wrap: anywhere; }
+.mn-hibak small { color: var(--muted); } .mn-hibak p { margin: 2px 0 0; font-size: .95rem; } .mn-rossz { color: var(--bad); } .mn-jo { color: var(--ok); font-weight: 700; }
+.mn-hatra { margin: 0 0 8px; } .mn-kesz .btn { display: inline-flex; } .mn-cim { font-size: 1.4rem; margin: 0 0 8px; } .mn-fej { gap: 10px; min-height: 28px; }
+.mn-sav { height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; margin: 6px 0 12px; } .mn-sav i { display: block; height: 100%; background: var(--ok); transition: width .3s; }
+
+/* játékkártya: idő, nehézség, gyors indítás */
+.jt-kartya { display: flex; flex-direction: column; min-width: 0; } .jt-kartya .jt-card { flex: 1; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.jt-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; font-size: .88rem; font-weight: 700; color: var(--fg); } .jt-meta span { white-space: nowrap; }
+.jt-pont { letter-spacing: 2px; color: #a8590c; } [data-theme='dark'] .jt-pont { color: #ffc338; }
+.jt-gyors { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; min-height: 52px; padding: 8px 12px; box-sizing: border-box; border-radius: 0 0 18px 18px; background: #123c36; color: #fff; font-weight: 800; text-decoration: none; text-align: center; line-height: 1.2; }
+.jt-gyors:hover { background: #0c2c27; color: #fff; } .jt-gyors:focus-visible { outline: 3px solid #d99a1e; outline-offset: 2px; } .jt-gyors small { font-weight: 500; opacity: .92; }
+.jt-kiemelt { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; margin: 0 0 16px; }
+.jt-kiemelt a { display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 16px; border: 2px solid #123c36; background: var(--card); color: var(--fg); text-decoration: none; } .jt-kiemelt a:hover { border-color: #d99a1e; }
+.jt-kiemelt span { font-size: 2rem; line-height: 1; } .jt-kiemelt b { display: block; font-size: 1.12rem; } .jt-kiemelt small { color: var(--muted); }

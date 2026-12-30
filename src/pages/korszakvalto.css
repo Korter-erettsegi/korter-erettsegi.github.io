@@ -1,0 +1,23 @@
+/* Korszakválasztó: sötétkék–arany, oldalirányú görgetés nélkül */
+.kv { --arany: #8a6420; --keret: rgb(176 138 74 / .45); } [data-theme='dark'] .kv { --arany: #e9c46a; }
+.kv-sav { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; margin: 12px 0 18px; }
+.kv-sav button { display: grid; justify-items: center; align-content: start; gap: 5px; min-height: 72px; padding: 8px 4px; border: 1px solid var(--keret); border-radius: 12px; background: var(--card); color: inherit; font: inherit; font-size: .82rem; line-height: 1.2; text-align: center; cursor: pointer; }
+.kv-sav i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--arany); color: var(--arany); font-style: normal; font-weight: 700; }
+.kv-sav button.on { background: #14233c; color: #f6e7c1; border-color: #e9c46a; box-shadow: 0 0 0 1px #e9c46a; font-weight: 700; } .kv-sav button.on i { background: #e9c46a; color: #14233c; }
+.kv-sav button.masik { border-style: dashed; border-color: var(--arany); } .kv-sav button:hover { border-color: var(--arany); } .kv-sav button:focus-visible { outline: 3px solid #c9a05a; outline-offset: 2px; }
+.kv-fej { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 20px; margin-bottom: 10px; } .kv-fej h2 { margin: 0; scroll-margin-top: 80px; } .kv-fej p { margin: 2px 0 0; }
+.kv-eszk { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .kv-eszk label { display: flex; align-items: center; gap: 8px; } .kv-eszk select { width: auto; max-width: 220px; }
+.kv-ket { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .kv-allapot { margin: 10px 0; }
+.kv-fok { display: inline-block; padding: 2px 10px; border-radius: 99px; border: 1px solid currentColor; font-size: .86rem; font-weight: 700; } .kv-fok.f0 { color: var(--bad); } .kv-fok.f2 { color: var(--ok); } .kv-fok.f1, .kv-fok.f3 { color: var(--arany); } .kv-fok.f4 { color: var(--muted); }
+.kv-sor { margin: 0 0 12px; padding: 12px 14px; border: 1px solid var(--keret); border-radius: 14px; background: var(--card); } .kv .kv-sor h3 { margin: 0 0 8px; color: var(--arany); } .kv-sor h3 small { color: var(--muted); font-weight: 400; margin-left: 6px; }
+.kv-cella { padding: 10px 12px; border-left: 4px solid #5b8bc4; border-radius: 8px; background: rgb(91 139 196 / .1); } .kv-cella.h { border-color: #c9a05a; background: rgb(201 160 90 / .12); }
+.kv-cella small { display: block; color: var(--muted); } .kv-cella b { font-size: 1.08rem; } .kv-cella p { margin: 2px 0 0; }
+.kv-fed { width: 100%; min-height: 52px; margin-top: 4px; border: 1px dashed var(--arany); border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.kv-jegy { padding: 10px 14px; border-radius: 12px; border: 1px solid var(--keret); background: var(--card); }
+.kv-miert { padding: 16px 18px; border-radius: 14px; border: 1px solid #c9a05a; background: #14233c; color: #f1e3c0; } .kv .kv-miert h3 { margin: 0 0 10px; color: #e9c46a; }
+.kv-ok { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; } .kv-ok span { opacity: .8; } .kv-ok b { padding: 4px 12px; border-radius: 99px; background: #e9c46a; color: #14233c; }
+.kv-fo { margin: 0; font-size: 1.1rem; } .kv-miert details { margin-top: 10px; } .kv-miert summary, .kv-ossz summary { cursor: pointer; min-height: 32px; }
+.kv-ossz { margin: 18px 0 8px; } .kv-ossz ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+.kv-ossz li button { display: grid; grid-template-columns: 1.1fr 1.4fr 1.4fr; gap: 4px 12px; width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: inherit; font: inherit; text-align: left; cursor: pointer; } .kv-ossz li.on button { border-color: var(--arany); }
+@media (max-width: 900px) { .kv-sav { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .kv-sav { gap: 5px; } .kv-sav button { min-height: 64px; padding: 6px 2px; font-size: .72rem; overflow-wrap: anywhere; hyphens: auto; } .kv-sav i { width: 22px; height: 22px; } .kv-ket, .kv-ossz li button { grid-template-columns: 1fr; } .kv-sor h3 small { display: block; margin: 2px 0 0; } .kv-eszk, .kv-eszk label { width: 100%; } .kv-eszk select { flex: 1; min-width: 0; max-width: none; } }

@@ -1,0 +1,55 @@
+@ID fbe3579a-1113-45f4-ae9d-3e7d5b9597cf
+@TITLE A) A térkép · B) A világ népesedési folyamatai
+#S Bevezetés | 1 | A | | termeszet | térkép; tájékozódás; világnépesség; két rész
+A tételem két részből áll. Az A részben a térképről beszélek: mi a térkép, milyen elemekből áll, hogyan ábrázolja a domborzatot, és hogyan lehet róla magasságot és távolságot meghatározni. A B részben a világ népesedési folyamatait mutatom be: a népességnövekedést, a demográfiai átmenet szakaszait és ezek következményeit. Mindkét részben felhasználom a mellékelt forrásokat és a középiskolai földrajzi atlaszt.
+? Milyen két nagy témát kapcsol össze a tétel? || Milyen forrásokat használsz?
+#S A térkép fogalma és méretaránya | 1.5 | A | 1 | termeszet | kicsinyített; felülnézet; síkba tett; méretarány; nagy és kis méretarány
+A térkép a Föld felszínének vagy egy részének kicsinyített, felülnézeti, síkba tett, magyarázatokkal ellátott ábrázolása. Mivel a Föld gömbölyű, a síkba tételkor mindig torzulás lép fel, ezt a vetületek különböző módon kezelik. A méretarány megmutatja, hogy a térképen mért távolság hányszorosa a valóságban: például az 1:100 000-es méretarány azt jelenti, hogy a térképen 1 cm a valóságban 100 000 cm, vagyis 1 km. Minél kisebb a méretarány nevezője, annál nagyobb a méretarány, és annál részletesebb a térkép. A nagy méretarányú térképek, például az 1:10 000-es, kis területet ábrázolnak részletesen, a kis méretarányúak, például az 1:10 000 000-es atlaszlapok, nagy területet kevés részlettel. A méretarányt megadhatják számmal, vonalas aránymértékkel vagy szövegesen.
+? Mit jelent az 1:100 000 méretarány? || Mi a különbség a nagy és a kis méretarányú térkép között?
+#S A térkép elemei és jelrendszere | 1.5 | A | 2 | termeszet | síkrajz; vízrajz; névrajz; domborzatrajz; jelkulcs
+A térkép tartalma több elemből áll. A síkrajz a települések, utak, vasutak, határok ábrázolása, a vízrajz a folyók, tavak, tengerek kék színnel jelölt rajza. A névrajz a térképen szereplő földrajzi neveket jelenti, a betűtípus és -méret is információt hordoz, például a nagyobb településeket nagyobb betűvel írják. A domborzatrajz a felszín magassági viszonyait mutatja. A térképen használt jeleket, színeket és rövidítéseket a jelkulcs magyarázza meg; jelkulcs nélkül a térkép nem olvasható. A jelek lehetnek felületi jelek, például erdő, vonalas jelek, például út, folyó, és pontszerű jelek, például templom vagy bánya.
+? Milyen elemekből áll a térkép tartalma? || Mire szolgál a jelkulcs?
+#S A domborzat ábrázolása | 1.5 | A | 3 | termeszet | szintvonal; színfokozat; magassági szám; lejtő meredeksége; árnyékolás
+A domborzat ábrázolásának legpontosabb módja a szintvonalas ábrázolás. A szintvonal az azonos tengerszint feletti magasságú pontokat összekötő vonal. A forrásként szereplő szintvonalas modell jól mutatja, hogy ahol a szintvonalak sűrűn futnak, ott meredek a lejtő, ahol ritkán, ott lankás. A zárt, egymásba ágyazódó szintvonalak dombot vagy hegycsúcsot, illetve mélyedést jelölnek. Az atlaszokban a színfokozatos ábrázolást használják: a síkságokat zöld, a dombságokat sárga, a hegységeket barna, egyre sötétebb árnyalat jelzi, a tengermélységeket pedig a kék egyre sötétebb árnyalatai. A magassági számok, például egy hegycsúcs mellett, pontos értéket adnak meg. A domborzatárnyékolás plasztikus, szemléletes képet ad a felszínről.
+? Hogyan látszik a szintvonalas térképen a meredek lejtő? || Mit jelentenek a színfokozatok?
+#S Abszolút és relatív magasság, távolságszámítás | 1.5 | A | 4 | termeszet | abszolút magasság; tengerszint; relatív magasság; Kékes 1014 m; távolságszámítás
+Az abszolút magasság a tengerszinttől mért függőleges távolság, Magyarországon a Balti-tenger középszintjéhez viszonyítunk. A relatív magasság két pont magasságkülönbsége, például egy hegy csúcsa és a lábánál lévő völgy közötti különbség. Ha a Kékes abszolút magassága 1014 méter, és a lábánál fekvő település 300 méter magasan van, akkor a relatív magasság 714 méter. A távolságszámítás a méretarány alapján történik: a térképen mért távolságot megszorozzuk a méretarány nevezőjével. A forrásban szereplő 1:50 000-es térképen mért 6 cm a valóságban 6 × 50 000 cm = 300 000 cm, azaz 3 km. Fordítva is számolhatunk: a valós távolságot elosztjuk a nevezővel.
+? Mi a különbség az abszolút és a relatív magasság között? || Hogyan számolod ki 6 cm valós hosszát 1:50 000-es térképen?
+#S Természetes és tényleges népességváltozás | 1.5 | B | 5 | tarsadalom | születési arányszám; halálozási arányszám; természetes szaporodás; vándorlási egyenleg; tényleges szaporodás
+A B részt a népességváltozás fogalmaival kezdem. A születési és a halálozási arányszám azt mutatja, hogy ezer lakosra évente hány születés, illetve haláleset jut. A kettő különbsége a természetes szaporodás vagy fogyás. A forrásban szereplő számítás szerint ha a születések száma nagyobb a halálozásokénál, a népesség természetes úton nő. A tényleges népességváltozás ennél többet mutat: a természetes szaporodáshoz hozzáadjuk a vándorlási egyenleget, vagyis a bevándorlók és a kivándorlók különbségét. Ezért fordulhat elő, hogy egy ország természetes úton fogy, de a bevándorlás miatt népessége mégis nő, mint sok nyugat-európai országban.
+? Mi a különbség a természetes és a tényleges népességváltozás között? || Hogyan nőhet egy ország népessége természetes fogyás mellett?
+#S A világ népességének növekedése | 1.5 | B | 7 | tarsadalom | 8 milliárd; népességrobbanás; 1800 egymilliárd; Ázsia; Afrika
+A világ népessége sokáig nagyon lassan nőtt, 1800 körül érte el az egymilliárd főt. Ezután a növekedés felgyorsult: 1927 körül kétmilliárd, 1960 körül hárommilliárd, 2022-ben pedig már nyolcmilliárd ember élt a Földön. A 20. század második felének gyors növekedését népességrobbanásnak nevezzük, oka az volt, hogy a fejlődő országokban a halálozás az orvoslás, a védőoltások és a jobb higiénia miatt gyorsan csökkent, a születések száma viszont magas maradt. Napjainkban a növekedés lassul, a népesség legnagyobb része Ázsiában él, a leggyorsabban pedig Afrika népessége nő.
+? Mikor érte el a világnépesség az egy-, illetve a nyolcmilliárd főt? || Mi okozta a népességrobbanást?
+#S A demográfiai átmenet szakaszai | 2 | B | 6 | tarsadalom | demográfiai átmenet; magas születés és halálozás; csökkenő halálozás; csökkenő születés; alacsony szint
+A népesedés változását a demográfiai átmenet modellje írja le, amely négy, újabban öt szakaszra bontható. Az első szakaszban mind a születés, mind a halálozás magas, a népesség alig nő; ez jellemezte a hagyományos agrártársadalmakat. A második szakaszban a halálozás gyorsan csökken, a születés magas marad, ezért a népesség gyorsan nő: ebben a szakaszban van sok afrikai ország. A harmadik szakaszban a születések száma is csökkenni kezd a városiasodás, a nők iskolázottsága és a családtervezés miatt, a növekedés lassul. A negyedik szakaszban mindkét mutató alacsony, a népesség alig változik. Az ötödik szakaszban a születések száma a halálozás alá csökken, a népesség természetes úton fogy, ilyen például Magyarország vagy Japán.
+? Milyen szakaszai vannak a demográfiai átmenetnek? || Melyik szakaszban van Magyarország, és melyikben sok afrikai ország?
+#S Korösszetétel és következmények | 1.5 | B | 7 | tarsadalom | fiatal korszerkezet; öregedő társadalom; oktatás; munkahely; nyugdíjrendszer
+A népesedési folyamatok a korösszetételt is meghatározzák. A gyorsan növő népességű országokban a fiatalok aránya nagy; a forrásban is szereplő fiatal népességnek sok iskolára és munkahelyre van szüksége, különben munkanélküliség, szegénység és elvándorlás alakul ki. A fejlett országokban a társadalom öregszik: kevés a gyermek, nő az idősek aránya és a várható élettartam. Ez terheli a nyugdíj- és egészségügyi rendszert, munkaerőhiányt okoz, amit sok ország bevándorlással próbál pótolni.
+? Milyen problémái vannak a fiatal korszerkezetű országoknak? || Mivel jár a társadalom öregedése?
+#S Összegzés | 1 | B | 1,4,6,7 | tarsadalom | térképolvasás; népesedési különbségek; összefüggés
+Összegezve: a térkép a földrajz alapvető eszköze, a méretarány, a jelkulcs és a domborzatábrázolás ismeretében magasságot és távolságot is meghatározhatunk róla. A világ népessége a demográfiai átmenet különböző szakaszaiban lévő országok miatt egyenlőtlenül nő: a fejlődő világban a fiatal népesség, a fejlett országokban az öregedés okoz gondot. A népesedési térképek és diagramok olvasása mindkét rész ismereteit összekapcsolja.
+? Hogyan kapcsolódik össze a két rész? || Mi a legfontosabb tanulság a népesedésről?
+@CONCEPTS
+térkép | A Föld felszínének kicsinyített, felülnézeti, síkba tett, magyarázatokkal ellátott ábrázolása
+méretarány | A térképi és a valós távolság aránya
+szintvonal | Az azonos magasságú pontokat összekötő vonal
+jelkulcs | A térképi jelek magyarázata
+abszolút magasság | A tengerszinttől mért magasság
+relatív magasság | Két pont magasságkülönbsége
+természetes szaporodás | Születések és halálozások különbsége
+vándorlási egyenleg | Bevándorlók és kivándorlók különbsége
+demográfiai átmenet | A születési és halálozási arányszám változásának szakaszos modellje
+népességrobbanás | A népesség rendkívül gyors növekedése a 20. század második felében
+@DATES
+1800 körül | A világnépesség eléri az 1 milliárd főt
+1960 körül | 3 milliárd fő
+2022 | 8 milliárd fő
+@PLACES
+Kékes | Magyarország legmagasabb pontja, 1014 m
+Afrika | A leggyorsabban növekvő népességű kontinens
+Ázsia | A legnépesebb kontinens
+@TIPS
+Méretarány: térképi cm × nevező = valós cm (100 000 cm = 1 km).
+Sűrű szintvonal = meredek lejtő.
+Demográfiai átmenet: magas-magas → csökkenő halálozás → csökkenő születés → alacsony-alacsony → fogyás.

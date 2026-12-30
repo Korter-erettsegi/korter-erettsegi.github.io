@@ -1,0 +1,2153 @@
+{
+  "schema_version": "1.0",
+  "status": "planned",
+  "layers": [
+    {
+      "id": "terrain",
+      "group": "domborzat",
+      "name_hu": "Szárazföldi domborzat",
+      "render": "terrain",
+      "source_ids": [
+        "gebco"
+      ],
+      "unit": "m",
+      "priority": "MVP",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "bathymetry",
+      "group": "domborzat",
+      "name_hu": "Tengerfenék domborzata",
+      "render": "terrain",
+      "source_ids": [
+        "gebco"
+      ],
+      "unit": "m",
+      "priority": "MVP",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "relief_classes",
+      "group": "domborzat",
+      "name_hu": "Magassági övek és lejtők",
+      "render": "raster",
+      "source_ids": [
+        "gebco"
+      ],
+      "unit": "m, fok",
+      "priority": "MVP",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "borders",
+      "group": "társadalom",
+      "name_hu": "Országhatárok",
+      "render": "polygon",
+      "source_ids": [
+        "naturalearth"
+      ],
+      "unit": "kategória",
+      "priority": "MVP",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "capitals",
+      "group": "társadalom",
+      "name_hu": "Fővárosok",
+      "render": "point",
+      "source_ids": [
+        "naturalearth"
+      ],
+      "unit": "név",
+      "priority": "MVP",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "cities",
+      "group": "társadalom",
+      "name_hu": "Városok",
+      "render": "point",
+      "source_ids": [
+        "naturalearth"
+      ],
+      "unit": "név",
+      "priority": "MVP",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "plate_bounds",
+      "group": "kőzetburok",
+      "name_hu": "Lemezhatárok",
+      "render": "line",
+      "source_ids": [
+        "tectonics"
+      ],
+      "unit": "típus",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "plate_motion",
+      "group": "kőzetburok",
+      "name_hu": "Kőzetlemezek mozgása",
+      "render": "vector",
+      "source_ids": [
+        "tectonics",
+        "edu"
+      ],
+      "unit": "cm/év",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "earthquakes",
+      "group": "kőzetburok",
+      "name_hu": "Földrengések",
+      "render": "event",
+      "source_ids": [
+        "usgs_eq"
+      ],
+      "unit": "magnitúdó, km mélység",
+      "priority": "MVP",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "volcanoes",
+      "group": "kőzetburok",
+      "name_hu": "Vulkánok és jelentések",
+      "render": "event",
+      "source_ids": [
+        "gvp"
+      ],
+      "unit": "státusz",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "earth_interior",
+      "group": "kőzetburok",
+      "name_hu": "Földbelső metszet",
+      "render": "section",
+      "source_ids": [
+        "edu"
+      ],
+      "unit": "km",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "geology",
+      "group": "kőzetburok",
+      "name_hu": "Geológiai térkép",
+      "render": "polygon",
+      "source_ids": [
+        "geology"
+      ],
+      "unit": "kőzettípus",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "erosion",
+      "group": "kőzetburok",
+      "name_hu": "Erózió szemléltetése",
+      "render": "raster",
+      "source_ids": [
+        "edu"
+      ],
+      "unit": "modell",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "atmo_thermal",
+      "group": "légkör",
+      "name_hu": "Öt légköri hőmérsékleti réteg",
+      "render": "volume",
+      "source_ids": [
+        "edu",
+        "nrlmsis"
+      ],
+      "unit": "km",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "tropopause",
+      "group": "légkör",
+      "name_hu": "Tropopauza",
+      "render": "volume",
+      "source_ids": [
+        "era5",
+        "edu"
+      ],
+      "unit": "km",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "ionosphere",
+      "group": "légkör",
+      "name_hu": "Ionoszféra",
+      "render": "volume",
+      "source_ids": [
+        "edu",
+        "swpc"
+      ],
+      "unit": "km",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "wind_10m",
+      "group": "légkör",
+      "name_hu": "Felszínközeli szél 10 m",
+      "render": "particle",
+      "source_ids": [
+        "gfs",
+        "ecmwf"
+      ],
+      "unit": "m/s",
+      "priority": "MVP",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "wind_pressure",
+      "group": "légkör",
+      "name_hu": "Szél nyomási szinteken",
+      "render": "particle",
+      "source_ids": [
+        "gfs",
+        "ecmwf",
+        "era5"
+      ],
+      "unit": "m/s; hPa",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "jetstream",
+      "group": "légkör",
+      "name_hu": "Futóáramlás",
+      "render": "particle",
+      "source_ids": [
+        "gfs",
+        "ecmwf",
+        "era5"
+      ],
+      "unit": "m/s; hPa",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "temp_air",
+      "group": "légkör",
+      "name_hu": "2 m levegő-hőmérséklet",
+      "render": "raster",
+      "source_ids": [
+        "gfs",
+        "ecmwf",
+        "era5",
+        "hungaromet"
+      ],
+      "unit": "°C",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "temp_profile",
+      "group": "légkör",
+      "name_hu": "Vertikális hőmérsékleti profil",
+      "render": "section",
+      "source_ids": [
+        "era5",
+        "nrlmsis"
+      ],
+      "unit": "°C/K",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "pressure",
+      "group": "légkör",
+      "name_hu": "Tengerszintre redukált légnyomás",
+      "render": "contour",
+      "source_ids": [
+        "gfs",
+        "ecmwf"
+      ],
+      "unit": "hPa",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "density_air",
+      "group": "légkör",
+      "name_hu": "Légsűrűség profil",
+      "render": "section",
+      "source_ids": [
+        "nrlmsis",
+        "edu"
+      ],
+      "unit": "kg/m³",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "tpw",
+      "group": "légkör",
+      "name_hu": "Kihullatható víz teljes oszlopban (TPW)",
+      "render": "raster",
+      "source_ids": [
+        "gfs",
+        "ecmwf"
+      ],
+      "unit": "kg/m²",
+      "priority": "MVP",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "humidity",
+      "group": "légkör",
+      "name_hu": "Relatív páratartalom",
+      "render": "raster",
+      "source_ids": [
+        "gfs",
+        "ecmwf"
+      ],
+      "unit": "%",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "precip",
+      "group": "légkör",
+      "name_hu": "Csapadék mennyiség/intenzitás",
+      "render": "raster",
+      "source_ids": [
+        "imerg",
+        "gfs",
+        "ecmwf",
+        "hungaromet"
+      ],
+      "unit": "mm/időszak, mm/h",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "cloud_sat",
+      "group": "légkör",
+      "name_hu": "Műholdas felhőkép",
+      "render": "raster",
+      "source_ids": [
+        "gibs"
+      ],
+      "unit": "termék szerint",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "cloud_model",
+      "group": "légkör",
+      "name_hu": "Modell felhőfedettség",
+      "render": "raster",
+      "source_ids": [
+        "gfs",
+        "ecmwf"
+      ],
+      "unit": "%",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "cape",
+      "group": "légkör",
+      "name_hu": "CAPE",
+      "render": "raster",
+      "source_ids": [
+        "gfs",
+        "ecmwf"
+      ],
+      "unit": "J/kg",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "fronts",
+      "group": "légkör",
+      "name_hu": "Frontok és frontmodell",
+      "render": "line",
+      "source_ids": [
+        "edu",
+        "ecmwf"
+      ],
+      "unit": "típus",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "pm25",
+      "group": "légkör",
+      "name_hu": "PM2.5",
+      "render": "raster",
+      "source_ids": [
+        "cams"
+      ],
+      "unit": "µg/m³",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "aerosol",
+      "group": "légkör",
+      "name_hu": "Aeroszol optikai mélység",
+      "render": "raster",
+      "source_ids": [
+        "cams"
+      ],
+      "unit": "dimenziótlan",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "no2",
+      "group": "légkör",
+      "name_hu": "Nitrogén-dioxid",
+      "render": "raster",
+      "source_ids": [
+        "cams"
+      ],
+      "unit": "termékegység",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "so2",
+      "group": "légkör",
+      "name_hu": "Kén-dioxid",
+      "render": "raster",
+      "source_ids": [
+        "cams"
+      ],
+      "unit": "termékegység",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "co",
+      "group": "légkör",
+      "name_hu": "Szén-monoxid",
+      "render": "raster",
+      "source_ids": [
+        "cams"
+      ],
+      "unit": "termékegység",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "dust",
+      "group": "légkör",
+      "name_hu": "Sivatagi por",
+      "render": "raster",
+      "source_ids": [
+        "cams"
+      ],
+      "unit": "termékegység",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "ozone_column",
+      "group": "légkör",
+      "name_hu": "Teljes oszlopózon",
+      "render": "raster",
+      "source_ids": [
+        "ozone"
+      ],
+      "unit": "DU",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "ozone_profile",
+      "group": "légkör",
+      "name_hu": "Ózon vertikális profil",
+      "render": "section",
+      "source_ids": [
+        "cams",
+        "edu"
+      ],
+      "unit": "termékegység",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "aurora",
+      "group": "légkör",
+      "name_hu": "Sarki fény prognózis",
+      "render": "raster",
+      "source_ids": [
+        "swpc"
+      ],
+      "unit": "valószínűség/termék",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "uv_index",
+      "group": "légkör",
+      "name_hu": "UV-index",
+      "render": "raster",
+      "source_ids": [
+        "cams"
+      ],
+      "unit": "index",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "rivers",
+      "group": "vízburok",
+      "name_hu": "Folyóhálózat",
+      "render": "line",
+      "source_ids": [
+        "hydrorivers"
+      ],
+      "unit": "folyónév",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "watersheds",
+      "group": "vízburok",
+      "name_hu": "Vízgyűjtők",
+      "render": "polygon",
+      "source_ids": [
+        "hydrorivers"
+      ],
+      "unit": "km²",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "lakes",
+      "group": "vízburok",
+      "name_hu": "Tavak",
+      "render": "polygon",
+      "source_ids": [
+        "naturalearth",
+        "hydrorivers"
+      ],
+      "unit": "km²",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "river_stage",
+      "group": "vízburok",
+      "name_hu": "Állomási vízállás",
+      "render": "point",
+      "source_ids": [
+        "ovf",
+        "wmo_whos",
+        "usgs_water"
+      ],
+      "unit": "cm helyi nullpont",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "river_discharge",
+      "group": "vízburok",
+      "name_hu": "Vízhozam",
+      "render": "point",
+      "source_ids": [
+        "ovf",
+        "wmo_whos",
+        "usgs_water"
+      ],
+      "unit": "m³/s",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "river_temp",
+      "group": "vízburok",
+      "name_hu": "Folyóvíz-hőmérséklet",
+      "render": "point",
+      "source_ids": [
+        "ovf",
+        "usgs_water"
+      ],
+      "unit": "°C",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "flood_forecast",
+      "group": "vízburok",
+      "name_hu": "Folyami árvíz előrejelzés",
+      "render": "raster",
+      "source_ids": [
+        "glofas"
+      ],
+      "unit": "termék szerint",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "flood_extent",
+      "group": "vízburok",
+      "name_hu": "Műholdas elöntés",
+      "render": "polygon",
+      "source_ids": [
+        "flood_sat"
+      ],
+      "unit": "km²",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "groundwater",
+      "group": "vízburok",
+      "name_hu": "Talajvíz mérőállomások",
+      "render": "point",
+      "source_ids": [
+        "ovf"
+      ],
+      "unit": "m, referencia szerint",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "soil_moisture",
+      "group": "talaj",
+      "name_hu": "Talajnedvesség",
+      "render": "raster",
+      "source_ids": [
+        "ecmwf",
+        "era5"
+      ],
+      "unit": "m³/m³",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "ocean_currents",
+      "group": "vízburok",
+      "name_hu": "Felszíni tengeráramlás",
+      "render": "particle",
+      "source_ids": [
+        "marine_phy"
+      ],
+      "unit": "m/s",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "sst",
+      "group": "vízburok",
+      "name_hu": "Tengerfelszíni hőmérséklet",
+      "render": "raster",
+      "source_ids": [
+        "oisst",
+        "marine_phy"
+      ],
+      "unit": "°C",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "sst_anom",
+      "group": "vízburok",
+      "name_hu": "Tengerfelszíni T-anomália",
+      "render": "raster",
+      "source_ids": [
+        "oisst"
+      ],
+      "unit": "°C eltérés",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "enso",
+      "group": "vízburok",
+      "name_hu": "Niño 3.4 és ENSO index",
+      "render": "polygon",
+      "source_ids": [
+        "roni",
+        "enso_disc"
+      ],
+      "unit": "°C index",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "salinity",
+      "group": "vízburok",
+      "name_hu": "Tengeri sótartalom",
+      "render": "raster",
+      "source_ids": [
+        "marine_phy"
+      ],
+      "unit": "termékegység",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "sea_level",
+      "group": "vízburok",
+      "name_hu": "Tengeri vízszint/anomália",
+      "render": "raster",
+      "source_ids": [
+        "marine_phy"
+      ],
+      "unit": "m",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "waves",
+      "group": "vízburok",
+      "name_hu": "Hullámmagasság",
+      "render": "raster",
+      "source_ids": [
+        "marine_wav"
+      ],
+      "unit": "m",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "wave_period",
+      "group": "vízburok",
+      "name_hu": "Hullámperiódus",
+      "render": "raster",
+      "source_ids": [
+        "marine_wav"
+      ],
+      "unit": "s",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "tide",
+      "group": "vízburok",
+      "name_hu": "Árapály oktatási modell",
+      "render": "volume",
+      "source_ids": [
+        "edu"
+      ],
+      "unit": "modell m",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "sea_ice",
+      "group": "vízburok",
+      "name_hu": "Tengeri jég koncentráció",
+      "render": "raster",
+      "source_ids": [
+        "ice"
+      ],
+      "unit": "%",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "glaciers",
+      "group": "vízburok",
+      "name_hu": "Gleccserek változása",
+      "render": "raster",
+      "source_ids": [
+        "gibs",
+        "land"
+      ],
+      "unit": "km²",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "garbage_zone",
+      "group": "vízburok",
+      "name_hu": "Tengeri szemét-felhalmozódási zónák",
+      "render": "polygon",
+      "source_ids": [
+        "debris",
+        "cleanup"
+      ],
+      "unit": "becslés forrás szerint",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "garbage_drift",
+      "group": "vízburok",
+      "name_hu": "Szemét sodródás kísérlet",
+      "render": "particle",
+      "source_ids": [
+        "edu",
+        "marine_phy"
+      ],
+      "unit": "modell",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "soil_type",
+      "group": "talaj",
+      "name_hu": "Talajtípus és jellemzők",
+      "render": "raster",
+      "source_ids": [
+        "soil"
+      ],
+      "unit": "kategória",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "landcover",
+      "group": "élővilág",
+      "name_hu": "Felszínborítás",
+      "render": "raster",
+      "source_ids": [
+        "land"
+      ],
+      "unit": "kategória",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "vegetation",
+      "group": "élővilág",
+      "name_hu": "Vegetációs index",
+      "render": "raster",
+      "source_ids": [
+        "land",
+        "gibs"
+      ],
+      "unit": "index",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "forest_change",
+      "group": "élővilág",
+      "name_hu": "Erdőterület változása",
+      "render": "raster",
+      "source_ids": [
+        "land"
+      ],
+      "unit": "km² / %",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "active_fire",
+      "group": "élővilág",
+      "name_hu": "Aktív tűzforrópontok",
+      "render": "event",
+      "source_ids": [
+        "firms"
+      ],
+      "unit": "detekció",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "protected",
+      "group": "élővilág",
+      "name_hu": "Védett területek",
+      "render": "polygon",
+      "source_ids": [
+        "protected"
+      ],
+      "unit": "kategória",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "land_temp",
+      "group": "élővilág",
+      "name_hu": "Felszíni hőmérséklet",
+      "render": "raster",
+      "source_ids": [
+        "lst"
+      ],
+      "unit": "°C",
+      "priority": "M3",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "population_total",
+      "group": "társadalom",
+      "name_hu": "Ország össznépesség",
+      "render": "symbol",
+      "source_ids": [
+        "wb",
+        "unwpp"
+      ],
+      "unit": "fő",
+      "priority": "MVP",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "population_density",
+      "group": "társadalom",
+      "name_hu": "Népsűrűség cellánként",
+      "render": "raster",
+      "source_ids": [
+        "worldpop"
+      ],
+      "unit": "fő/km²",
+      "priority": "M2",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "pop_country_density",
+      "group": "társadalom",
+      "name_hu": "Országos átlagos népsűrűség",
+      "render": "choropleth",
+      "source_ids": [
+        "wb"
+      ],
+      "unit": "fő/km²",
+      "priority": "MVP",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "urbanization",
+      "group": "társadalom",
+      "name_hu": "Városi népesség aránya",
+      "render": "choropleth",
+      "source_ids": [
+        "wb"
+      ],
+      "unit": "%",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "natural_growth",
+      "group": "társadalom",
+      "name_hu": "Természetes népességváltozás",
+      "render": "choropleth",
+      "source_ids": [
+        "unwpp"
+      ],
+      "unit": "ezrelék/év",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "fertility",
+      "group": "társadalom",
+      "name_hu": "Teljes termékenységi arányszám",
+      "render": "choropleth",
+      "source_ids": [
+        "wb",
+        "unwpp"
+      ],
+      "unit": "gyermek/nő",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "age_structure",
+      "group": "társadalom",
+      "name_hu": "Korcsoportok és korfa",
+      "render": "symbol",
+      "source_ids": [
+        "unwpp"
+      ],
+      "unit": "fő, %",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "migration",
+      "group": "társadalom",
+      "name_hu": "Nettó migráció",
+      "render": "choropleth",
+      "source_ids": [
+        "unwpp",
+        "wb"
+      ],
+      "unit": "fő/időszak",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "gdp_total",
+      "group": "gazdaság",
+      "name_hu": "GDP összesen",
+      "render": "symbol",
+      "source_ids": [
+        "wb"
+      ],
+      "unit": "folyó USD",
+      "priority": "MVP",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "gdp_pc",
+      "group": "gazdaság",
+      "name_hu": "GDP/fő",
+      "render": "choropleth",
+      "source_ids": [
+        "wb"
+      ],
+      "unit": "folyó USD/fő",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "gdp_ppp",
+      "group": "gazdaság",
+      "name_hu": "GDP/fő PPP",
+      "render": "choropleth",
+      "source_ids": [
+        "wb"
+      ],
+      "unit": "nemzetközi dollár/fő",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "hdi",
+      "group": "gazdaság",
+      "name_hu": "Emberi fejlettségi index",
+      "render": "choropleth",
+      "source_ids": [
+        "undp"
+      ],
+      "unit": "index 0–1",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "poverty",
+      "group": "gazdaság",
+      "name_hu": "Szegénységi ráta",
+      "render": "choropleth",
+      "source_ids": [
+        "wb"
+      ],
+      "unit": "%, küszöbdefinícióval",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "mpi",
+      "group": "gazdaság",
+      "name_hu": "Multidimenzionális szegénység",
+      "render": "choropleth",
+      "source_ids": [
+        "undp"
+      ],
+      "unit": "index",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "gini",
+      "group": "gazdaság",
+      "name_hu": "Gini-együttható",
+      "render": "choropleth",
+      "source_ids": [
+        "wb"
+      ],
+      "unit": "forrás szerinti skála",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "employment",
+      "group": "gazdaság",
+      "name_hu": "Foglalkoztatás ágazatok szerint",
+      "render": "symbol",
+      "source_ids": [
+        "wb",
+        "eurostat",
+        "ksh"
+      ],
+      "unit": "%",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "agri",
+      "group": "gazdaság",
+      "name_hu": "Mezőgazdaság termelés",
+      "render": "symbol",
+      "source_ids": [
+        "faostat"
+      ],
+      "unit": "t/év, termékfüggő",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "energy",
+      "group": "gazdaság",
+      "name_hu": "Energiatermelés és mix",
+      "render": "symbol",
+      "source_ids": [
+        "energy",
+        "wb"
+      ],
+      "unit": "MWh, %",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "trade",
+      "group": "gazdaság",
+      "name_hu": "Kereskedelmi áramlások",
+      "render": "flow",
+      "source_ids": [
+        "comtrade"
+      ],
+      "unit": "érték vagy tömeg",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "tourism",
+      "group": "gazdaság",
+      "name_hu": "Turizmus",
+      "render": "symbol",
+      "source_ids": [
+        "wb",
+        "eurostat",
+        "ksh"
+      ],
+      "unit": "fő/év",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "emissions",
+      "group": "gazdaság",
+      "name_hu": "CO₂-kibocsátás",
+      "render": "choropleth",
+      "source_ids": [
+        "wb"
+      ],
+      "unit": "t/fő/év vagy össz M t",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "aircraft",
+      "group": "közlekedés",
+      "name_hu": "Repülőgépek tényleges pozíciói",
+      "render": "track",
+      "source_ids": [
+        "opensky"
+      ],
+      "unit": "km/h, magasság",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "ais_presence",
+      "group": "közlekedés",
+      "name_hu": "AIS hajójelenlét aggregált",
+      "render": "raster",
+      "source_ids": [
+        "gfw"
+      ],
+      "unit": "termék szerint",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "ship_tracks",
+      "group": "közlekedés",
+      "name_hu": "Egyedi AIS hajóutak",
+      "render": "track",
+      "source_ids": [
+        "ais_track"
+      ],
+      "unit": "idő, sebesség",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "ports",
+      "group": "közlekedés",
+      "name_hu": "Kikötők",
+      "render": "point",
+      "source_ids": [
+        "naturalearth",
+        "osm"
+      ],
+      "unit": "név",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "shipping_routes",
+      "group": "közlekedés",
+      "name_hu": "Tengeri útvonal kísérlet",
+      "render": "flow",
+      "source_ids": [
+        "edu"
+      ],
+      "unit": "km, óra",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "rail_network",
+      "group": "közlekedés",
+      "name_hu": "Vasúthálózat",
+      "render": "line",
+      "source_ids": [
+        "osm"
+      ],
+      "unit": "kategória",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "trains",
+      "group": "közlekedés",
+      "name_hu": "Vonatpozíciók/menetrend",
+      "render": "track",
+      "source_ids": [
+        "mav",
+        "bkk"
+      ],
+      "unit": "idő, hely",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "road_network",
+      "group": "közlekedés",
+      "name_hu": "Közúthálózat",
+      "render": "line",
+      "source_ids": [
+        "osm"
+      ],
+      "unit": "kategória",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    },
+    {
+      "id": "road_traffic",
+      "group": "közlekedés",
+      "name_hu": "Tényleges forgalom",
+      "render": "line",
+      "source_ids": [
+        "roads_live"
+      ],
+      "unit": "termék szerint",
+      "priority": "M4",
+      "implementation_status": "TODO",
+      "availability": "Ellenőrizendő; EDU csak szemléltető",
+      "requires_provenance": true,
+      "controls": [
+        "visibility",
+        "opacity",
+        "legend",
+        "source",
+        "time_if_available"
+      ]
+    }
+  ]
+}

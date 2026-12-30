@@ -1,0 +1,18 @@
+{
+ "schema":"korter-topografia-referenciapont-v1",
+ "note":"Ellenőrzött mai földrajzi tájékozódási pontok, nem az egykori városok kiterjedését mutató történelmi térképek. A képek generált illusztrációk. A térkép gomb OpenStreetMap mai alaptérképre visz (internetes kapcsolat szükséges).",
+ "points":[
+ {"sourceId":"t58","label":"Róma","presentName":"Roma, Olaszország","lat":41.90036,"lon":12.49575,"source":"https://www.geonames.org/3169071/roma.html","scope":"Mai városi referenciapont"},
+ {"sourceId":"t55","label":"Athén","presentName":"Athén, Görögország","lat":37.98376,"lon":23.72784,"source":"https://www.geonames.org/264371/athens.html","scope":"Mai városi referenciapont"},
+ {"sourceId":"t56","label":"Alexandria","presentName":"Alexandria, Egyiptom","lat":31.20176,"lon":29.91582,"source":"https://www.geonames.org/361058/alexandria.html","scope":"Mai városi referenciapont"},
+ {"sourceId":"t61","label":"Aquincum","presentName":"Aquincum régészeti helyszín, Budapest, Magyarország","lat":47.5592,"lon":19.0505,"source":"https://vocab.getty.edu/page/tgn/8713146","scope":"Régészeti lelőhely referenciapontja"},
+ {"sourceId":"t167","label":"Firenze","presentName":"Firenze, Olaszország","lat":43.77925,"lon":11.24626,"source":"https://www.geonames.org/3176959/Florence.html","scope":"Mai városi referenciapont"},
+ {"sourceId":"t166","label":"Velence","presentName":"Venezia, Olaszország","lat":45.43713,"lon":12.33265,"source":"https://www.geonames.org/3164603/venice.html","scope":"Mai városi referenciapont"},
+ {"sourceId":"t262","label":"Visegrád","presentName":"Visegrád, Magyarország","lat":47.78483,"lon":18.97367,"source":"https://en.wikipedia.org/wiki/Visegr%C3%A1d%2C_Hungary","scope":"Mai települési referenciapont"},
+ {"sourceId":"t438","label":"Pest-Buda","presentName":"Budapest, Magyarország","lat":47.49835,"lon":19.04045,"source":"https://www.geonames.org/3054643/budapest.html","scope":"Mai Budapest tájékozódási pontja, nem az egykori városok határa"},
+ {"sourceId":"t215","label":"Esztergom","presentName":"Esztergom, Magyarország","lat":47.79280,"lon":18.74148,"source":"https://www.geonames.org/3053163/esztergom.html","scope":"Mai települési referenciapont"},
+ {"sourceId":"t115","label":"Konstantinápoly","presentName":"Isztambul, Törökország","lat":41.01384,"lon":28.94966,"source":"https://www.geonames.org/745044/istanbul.html","scope":"Mai Isztambul tájékozódási pontja, nem a bizánci város határa"},
+ {"sourceId":"t351","label":"Bécs","presentName":"Wien, Ausztria","lat":48.20849,"lon":16.37208,"source":"https://www.geonames.org/2761369/vienna.html","scope":"Mai városi referenciapont"},
+ {"sourceId":"t317","label":"Párizs","presentName":"Paris, Franciaország","lat":48.85340,"lon":2.34860,"source":"https://www.geonames.org/2968815/paris.html","scope":"Mai városi referenciapont"}
+ ]
+}

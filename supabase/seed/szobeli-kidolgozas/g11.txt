@@ -1,0 +1,50 @@
+@ID 19527fa2-7ea8-40af-afa3-358d64bcafce
+@TITLE A) Az egyenlítői éghajlat · B) Oroszország földrajza
+#S Bevezetés | 1 | A | | termeszet | egyenlítői öv; esőerdő; erdőirtás; Oroszország; nyersanyagok
+Az A részben az egyenlítői öv elhelyezkedését, éghajlatát, vízrajzát, talaját és élővilágát, valamint az erdőirtás következményeit mutatom be. A B részben Oroszország világgazdasági szerepét, erőforrásait, gazdasági szerkezetét és térszerkezetét ismertetem, külön választva a régebbi adatokat a 2014 és 2022 utáni változásoktól.
+? Hol húzódik az egyenlítői öv? || Mire épül Oroszország gazdasága?
+#S Elhelyezkedés és éghajlat | 2 | A | 1,2 | termeszet | Amazonas-medence; Kongó-medence; Indonézia; magas napállás; feláramlás; zenitális eső; 25–27 °C
+Az egyenlítői öv az Egyenlítő két oldalán, nagyjából az északi és déli 5–10. szélességi fok között húzódik. Legnagyobb területei az Amazonas-medence Dél-Amerikában, a Kongó-medence Afrikában, valamint Délkelet-Ázsia szigetei, például Indonézia. A Nap egész évben magasan delel, ezért a felszín erősen felmelegszik, a meleg, nedves levegő felemelkedik, lehűl, és szinte minden délután heves zápor, zivatar hull, ezt zenitális esőnek nevezzük. A forrásként szereplő modell szerint a hőmérséklet egész évben 25–27 °C körüli, az évi közepes hőingás nagyon kicsi, csupán 1–3 °C, a napi hőingás nagyobb, mint az évi. Évszakok nincsenek, az évi csapadék 2000 mm fölötti, egész évben hullik.
+? Miért hullik szinte minden délután eső? || Miért nincsenek évszakok?
+#S Vízrajz, talaj, élővilág | 2 | A | 3,4 | termeszet | bővizű folyók; Amazonas; többszintes esőerdő; liánok; fán lakók; vörösföld; kilúgozás; gyors tápanyagforgalom
+A folyók egész évben bővizűek, egyenletes vízjárásúak, az Amazonas a Föld legbővizűbb folyója. A természetes növényzet a többszintes, rendkívül fajgazdag trópusi esőerdő. A fák 40–60 méter magasra nőnek, lombkoronájuk zárt, ezért az alsó szintekre kevés fény jut; a fény felé törekvő növények közül a liánok kúsznak fel a fákon, a fán lakók, az epifitonok a fák ágain élnek. Az állatok nagy része a lombkoronában él. A meleg és csapadékos éghajlat miatt a mállás erős, a talaj mély, de a sok csapadék kimossa a tápanyagokat, ez a kilúgozás. A vöröses színű talaj a vas- és alumínium-oxidoktól ered, és szegény tápanyagban. A lehulló avar gyorsan lebomlik, a tápanyagot a növények azonnal felveszik, vagyis a tápanyag nagy része az élővilágban, nem a talajban van.
+? Miért szegény tápanyagban a talaj a dús növényzet ellenére? || Mi jellemzi az esőerdő szintjeit?
+#S Az erdőirtás következményei | 1.5 | A | 5 | gazdasag | erdőirtás; égetéses-irtásos gazdálkodás; legelő; szója; erózió; biodiverzitás; klíma
+Az esőerdőket fakitermelés, legelők, ültetvények, például szója és olajpálma, bányászat, utak és települések miatt irtják. A hagyományos égetéses-irtásos gazdálkodás során néhány évig művelik a földet, majd továbbállnak. Mivel a tápanyag a növényzetben volt, az irtás után a talaj gyorsan kimerül, a heves esők lemossák, erodálják, a terület elsivatagosodhat, és az erdő csak nagyon lassan tér vissza. Csökken a biológiai sokféleség, fajok tűnnek el. Mivel az esőerdő sok szén-dioxidot köt meg, irtása és égetése növeli a légkör szén-dioxid-tartalmát, és befolyásolja a regionális csapadékot is.
+? Miért gyorsan kimerül a talaj irtás után? || Milyen globális következményei vannak az erdőirtásnak?
+#S Oroszország elhelyezkedése és térszerkezete | 1.5 | B | 6,10 | termeszet | 17 millió km²; Eurázsia; európai rész; Szibéria; örökfagy; népességkoncentráció
+Oroszország a Föld legnagyobb területű országa, mintegy 17 millió km², Kelet-Európától a Csendes-óceánig terjed. Népessége kb. 145 millió fő, nagy része az ország európai részén él, ahol kedvezőbb az éghajlat, itt van a főváros, Moszkva, és Szentpétervár. Az Urálon túl, Szibériában a népesség ritka, a nagyvárosok a vasútvonalak, főként a Transzszibériai vasút mentén húzódnak. Az éghajlat nagy részén kontinentális és hideg, északon a tundra és a hatalmas tajga uralkodik, a talaj nagy területen állandóan fagyott, örökfagyos. Az örökfagy megnehezíti az építkezést, az utak és a vezetékek fenntartását, olvadása pedig károkat okoz.
+? Hogyan oszlik el Oroszország népessége? || Milyen gondokat okoz az örökfagy?
+#S Erőforrások és energiahordozók | 1.5 | B | 7 | gazdasag | kőolaj; földgáz; Nyugat-Szibéria; szén; fémércek; vezetékek; export
+Oroszország a világ egyik legnagyobb nyersanyag- és energiahordozó-készletével rendelkezik. A forrás szerint kiemelkedő a kőolaj és a földgáz, amelynek fő lelőhelyei Nyugat-Szibériában vannak, emellett jelentős a szén, a vasérc, a nikkel, az alumínium, a gyémánt és az arany. Kiterjedt erdeit is hasznosítják. A szénhidrogéneket hosszú csővezetékeken, például a Barátság kőolajvezetéken, valamint tankerekkel szállították Európába és Ázsiába. Az energiahordozók adják az export és az állami bevételek jelentős részét, ezért a gazdaság erősen függ a világpiaci áraktól.
+? Mely nyersanyagokban gazdag Oroszország? || Miért függ az orosz gazdaság a világpiaci áraktól?
+#S Gazdasági szerkezet és változások | 2 | B | 8,9 | gazdasag | Szovjetunió felbomlása 1991; kitermelőipar; hadiipar; szolgáltatások; szankciók 2014 és 2022; kereskedelmi átrendeződés
+A Szovjetunió 1991-es felbomlása után Oroszország gazdasága súlyos válságon ment át, a privatizáció során a nagyvállalatok egy szűk csoport, az oligarchák kezébe kerültek. A 2000-es években a magas olajárak miatt a gazdaság növekedett. A GDP-ben a szolgáltatások aránya a legnagyobb, de az exportban az energiahordozók és a nyersanyagok dominálnak, emellett jelentős a gépipar és a hadiipar. Fontos, hogy a történeti ábra adatait elkülönítsük a későbbi változásoktól. 2014-ben, a Krím annektálása után, majd 2022-től, Ukrajna megtámadása után az Európai Unió és más nyugati országok szankciókat vezettek be: korlátozták az orosz energiahordozók importját, a technológia exportját és a pénzügyi kapcsolatokat. Oroszország kereskedelme ezért átrendeződött, egyre inkább Kína, India és Törökország felé fordult.
+? Hogyan változott Oroszország gazdasága 1991 után? || Milyen hatásai voltak a szankcióknak?
+#S Kihívások | 1 | B | 10 | tarsadalom | diverzifikáció; technológiai lemaradás; népességfogyás; nagy távolságok
+Oroszország legnagyobb kihívása a gazdaság diverzifikálása, vagyis hogy ne csak nyersanyag-kitermelésből éljen. Ezt nehezíti a technológiai lemaradás, amelyet a szankciók tovább súlyosbítanak, valamint a népességfogyás és a szibériai területek elnéptelenedése. A hatalmas távolságok és az örökfagyos infrastruktúra fenntartása is nagy költséggel jár.
+? Mit jelent a gazdaság diverzifikálása? || Milyen demográfiai gondjai vannak Oroszországnak?
+#S Összegzés | 1 | B | 2,7 | gazdasag | esőerdő sérülékenysége; nyersanyag-gazdaság; függés
+Összegezve: az egyenlítői öv egész évben meleg és csapadékos, fajgazdag esőerdeje rendkívül sérülékeny, mert tápanyagkészlete az élővilágban van, ezért az erdőirtás súlyos és tartós károkat okoz. Oroszország óriási területe és nyersanyagkincse révén világgazdasági szereplő, de gazdasága egyoldalúan a nyersanyagexportra épül, és a szankciók nyomán átrendeződött.
+? Mi a közös a két rész témájában a természeti erőforrások szempontjából? || Mi Oroszország gazdaságának legfőbb gyengesége?
+@CONCEPTS
+zenitális eső | Az erős felmelegedés okozta feláramlásból származó délutáni zápor
+kilúgozás | A tápanyagok kimosódása a talajból
+epifiton | Fán lakó növény
+égetéses-irtásos gazdálkodás | Az erdő felégetése után néhány évig tartó művelés
+örökfagy | Állandóan fagyott talaj
+diverzifikáció | A gazdaság sokoldalúvá tétele
+szankció | Gazdasági, pénzügyi korlátozó intézkedés
+@DATES
+1991 | A Szovjetunió felbomlása
+2014 | A Krím annektálása, első szankciók
+2022 | Ukrajna megtámadása, kiterjedt szankciók
+@PLACES
+Amazonas-medence | A legnagyobb esőerdő
+Kongó-medence | Afrikai esőerdő
+Nyugat-Szibéria | Kőolaj és földgáz
+Transzszibériai vasút | Moszkva–Vlagyivosztok
+@TIPS
+Egyenlítői öv: mindig meleg, mindig esik, nincs évszak.
+Esőerdő paradoxona: dús erdő – szegény talaj.
+Oroszország: nagy, hideg, nyersanyag-gazdag, exportfüggő.

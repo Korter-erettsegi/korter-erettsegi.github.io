@@ -1,0 +1,65 @@
+@ID 1ca04d94-0a61-42f2-ba8b-a68c667f34af
+@TITLE A keresztény magyar állam megszervezése: Géza és Szent István
+#S Bevezetés | 1 | A | | politika | honfoglalás; kalandozások; augsburgi vereség 955; államalapítás
+A honfoglalás után a magyarok fél évszázadon át kalandozó hadjáratokat vezettek Európa különböző részeire. 955-ben azonban Augsburg mellett súlyos vereséget szenvedtek I. Ottó német királytól, ezután a nyugati kalandozások megszűntek. A magyarság előtt két út állt: vagy beilleszkedik a keresztény Európába, vagy elpusztul, ahogyan más sztyeppei népek is eltűntek. Feleletemben bemutatom Géza nagyfejedelem politikáját, István hatalomra kerülését és államszervező munkáját, az egyházszervezést és a trónutódlás kérdését.
+? Miért vált szükségessé az életmód- és politikaváltás 955 után? || Mi volt a két lehetséges út?
+#S Géza nagyfejedelem politikája | 2 | A | 1 | politika | Géza 972–997; quedlinburgi követség 973; nyugati kereszténység; Sarolt; törzsfők
+Géza 972 körül lett nagyfejedelem. Felismerte, hogy a magyarság fennmaradásának feltétele a nyugati kereszténység felvétele és a béke a szomszédokkal, különösen a Német-római Birodalommal. 973-ban követséget küldött I. Ottó császár quedlinburgi udvarába, és hittérítőket kért. A forrásként szereplő szövegrészlet is azt mutatja, hogy Géza felismerte a nyugati kereszténység felvételének fontosságát, bár ő maga még a régi hitet is gyakorolta: egyszerre áldozott a keresztény Istennek és a régi isteneknek. Térítőként érkezett Szent Adalbert és Bruno püspök. Géza keményen, erőszakkal is fellépett a hatalmát nem elismerő törzsfőkkel szemben, de hatalma valójában csak az ország nyugati és középső részére terjedt ki. Feleségül vette Saroltot, az erdélyi gyula leányát, így szövetségre lépett az egyik legerősebb törzsfővel. Fia, Vajk, a későbbi István, keresztény neveltetést kapott, és Géza megszerezte számára a bajor hercegi család leányát, Gizellát feleségként.
+? Miért küldött Géza követséget Quedlinburgba? || Hogyan készítette elő István uralmát?
+#S István hatalomra kerülése | 1.5 | A | 2 | konfliktus | seniorátus; primogenitúra; Koppány; Veszprém 997; koronázás 1000
+Géza halála után, 997-ben harc tört ki az utódlásért. A régi magyar szokás, a seniorátus szerint a dinasztia legidősebb férfi tagja, Koppány örökölte volna a hatalmat. István ezzel szemben a keresztény Európában elterjedt elsőszülöttségi elvre, a primogenitúrára hivatkozott. Koppány Veszprém mellett vereséget szenvedett István német lovagokkal megerősített seregétől, holttestét felnégyelték, és négy várra tűzték ki elrettentésül. István ezután a pápától és a császártól támogatást szerezve 1000 karácsonyán, más vélekedés szerint 1001 január elsején királlyá koronáztatta magát. A koronát II. Szilveszter pápától kapta III. Ottó császár jóváhagyásával. Így a magyar állam a keresztény Európa független királysága lett, nem vált a Német-római Birodalom hűbéresévé.
+? Mi a különbség a seniorátus és a primogenitúra között? || Miért volt fontos, hogy István a pápától kapott koronát?
+#S A királyi hatalom megerősítése | 2 | A | 2 | allam | Ajtony; gyula; vármegye; ispán; királyi birtok; törvények
+István ezután a még független törzsfőket is legyőzte: 1003 körül nagybátyját, az erdélyi gyulát, később a Maros vidékén uralkodó Ajtonyt. Ezzel az egész ország felett megszilárdult a hatalma. A királyi hatalom alapja a földbirtok volt: a legyőzött ellenfelek birtokait elkobozta, így az ország földjének nagyobb része királyi kézbe került. Az országot vármegyékre osztotta, ezek élén az általa kinevezett ispánok álltak, akik a várhoz tartozó földek jövedelmét kezelték, bíráskodtak és vezették a vár katonaságát. A királyi tanácsban az egyházi és világi előkelők ültek. István két törvénykönyvet adott ki, amelyek védték a magántulajdont, büntették a pogány szokásokat, és szabályozták az egyház helyzetét. Létrehozta a királyi udvart, a nádor volt a legfőbb méltóság.
+? Mi volt a királyi vármegye, és ki vezette? || Mire épült István hatalma?
+#S Az egyházszervezés | 2 | A | 3 | kultura | érsekség; püspökség; Esztergom; Kalocsa; tized; tíz falu egy templom; Pannonhalma
+István a keresztény egyház megszervezését állami feladatnak tekintette. Két érsekséget, az esztergomit és a kalocsait, valamint nyolc püspökséget alapított, köztük a veszprémit, a győrit, a pécsit, az egrit és az erdélyit. Kolostorokat alapított, a legkorábbi a Géza által megkezdett pannonhalmi bencés apátság volt. A forrásként szereplő II. törvénykönyv rendelkezése szerint tíz falunak kellett egy templomot építenie, és vasárnap mindenkinek templomba kellett mennie. Az egyház fenntartásáról is gondoskodott: bevezette a tizedet, vagyis a termés tizedét az egyháznak kellett adni. Ez a gazdasági alap tette lehetővé, hogy az egyház a kereszténység terjesztése mellett az írásbeliség és a műveltség hordozója legyen. A forrásként szereplő koronázási palást, amely eredetileg miseruhának készült 1031-ben, Istvánt és Gizellát ábrázolja, és a korszak keresztény királyi reprezentációját mutatja.
+? Hány érsekséget és püspökséget alapított István? || Mit írt elő a tized és a templomépítés?
+#S A trónutódlás kérdése | 1.5 | A | 4 | konfliktus | Imre herceg 1031; Vazul; Orseolo Péter; Intelmek
+István egyetlen felnőttkort megélt fia, Imre herceg 1031-ben vadászbalesetben meghalt. Neki szólt az Intelmek, amelyben István a jó uralkodó erényeiről írt, és arról, hogy az idegenek befogadása erősíti az országot. Imre halála után az utódlás kérdése válságot okozott. A legközelebbi férfirokon, Vazul, akit pogány érzelműnek tartottak, merényletet tervezett, ezért megvakították. István végül nővére fiát, a velencei Orseolo Pétert jelölte utódjául. Ez a döntés belső harcokhoz vezetett, de István halála után, 1038-ban a kereszténység már nem volt visszafordítható.
+? Kinek szólt az Intelmek, és mi a mondanivalója? || Miért okozott válságot Imre halála?
+#S Összegzés: Géza és István érdemei | 1 | A | 4 | allam | keresztény királyság; függetlenség; szentté avatás 1083; európai beilleszkedés
+Összefoglalva: Géza indította el a magyarság beilleszkedését a keresztény Európába, István pedig befejezte azt. István legyőzte a törzsfőket, létrehozta a független keresztény királyságot, kiépítette a vármegyerendszert és az egyházszervezetet, és törvényekkel biztosította az új rendet. Ennek köszönhető, hogy a magyar állam évszázadokon át fennmaradt. Istvánt 1083-ban szentté avatták, államalapító királyként tiszteljük.
+? Mi volt Géza és mi István érdeme? || Miért tartjuk Istvánt államalapítónak?
+@DATES
+955 | Augsburgi vereség
+972 | Géza nagyfejedelemmé válása (kb.)
+973 | Quedlinburgi követség
+997 | Géza halála, Koppány legyőzése
+1000/1001 | István koronázása
+1003 | Gyula legyőzése
+1031 | Imre herceg halála
+1038 | István halála
+1083 | István szentté avatása
+@CONCEPTS
+seniorátus | Öröklési rend, amelyben a dinasztia legidősebb férfitagja örököl
+primogenitúra | Elsőszülöttségi öröklési rend
+vármegye | Királyi vár köré szervezett közigazgatási egység
+ispán | A vármegye király által kinevezett vezetője
+tized | A termés tizede, az egyház fenntartására
+érsekség | Több püspökséget magában foglaló egyházkerület
+Intelmek | István Imre herceghez írt erkölcsi-politikai tanítása
+@PEOPLE
+Géza | Nagyfejedelem (kb. 972–997)
+I. (Szent) István | Az első magyar király (997/1000–1038)
+Koppány | Somogyi törzsfő, a seniorátus alapján trónigénylő
+Gizella | Bajor hercegnő, István felesége
+Imre herceg | István fia
+Vazul | Árpád-házi herceg, megvakították
+Orseolo Péter | István unokaöccse és utódja
+II. Szilveszter | Pápa, koronát küldött Istvánnak
+@PLACES
+Esztergom | Királyi székhely, érsekség
+Székesfehérvár | Koronázási és temetkezési hely
+Kalocsa | A második érsekség
+Pannonhalma | Az első bencés apátság
+Veszprém | Koppány legyőzésének helye
+@PERIODS
+972 | 997 | kormany | Géza nagyfejedelemsége
+997 | 1038 | kormany | István uralkodása
+997 | 1003 | szakasz | Harc a törzsfők ellen
+1000 | 1000 | esemeny | Koronázás
+@TIPS
+Géza ELINDÍTJA, István BEFEJEZI.
+Számok: 2 érsekség + 8 püspökség; 10 falu – 1 templom.
+Koppány = seniorátus, István = primogenitúra.

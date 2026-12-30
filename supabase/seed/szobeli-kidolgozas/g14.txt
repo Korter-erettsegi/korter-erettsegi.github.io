@@ -1,0 +1,44 @@
+@ID ceb720d4-cb78-4c96-9ca0-7c1719c26172
+@TITLE A) A külső erők · B) A világgazdaság centrum- és periférikus térségei
+#S Bevezetés | 1 | A | | termeszet | külső erők; felszínformálás; centrum; periféria; globalizáció
+Az A részben a külső felszínformáló erőket mutatom be: az aprózódást, a mállást, a lepusztítást, a szállítást és a felhalmozást, valamint a víz, a szél, a jég és a gravitáció munkáját. A B részben a világgazdaság centrum, félperiféria és periféria térségeit hasonlítom össze, és bemutatom az értékláncok, az integráció és a globalizáció hatását.
+? Mi különbözteti meg a külső és a belső erőket? || Mi a centrum és a periféria?
+#S A külső erők jellemzői | 1 | A | 1 | termeszet | napenergia; gravitáció; lepusztítás; szállítás; felhalmozás; belső erők
+A külső erők energiájukat a Nap sugárzásából és a gravitációból nyerik, szemben a belső erőkkel, amelyek a Föld belső hőjéből táplálkoznak. Míg a belső erők, a hegységképződés és a vulkanizmus, a domborzatot emelik és tagolják, a külső erők lepusztítják a magasabb részeket, és feltöltik a mélyebbeket, vagyis a felszín kiegyenlítésére törekszenek. Munkájuk három szakasza a lepusztítás, a szállítás és a felhalmozás. A domborzat a belső és a külső erők együttes munkájának eredménye.
+? Honnan nyerik energiájukat a külső erők? || Milyen szakaszai vannak munkájuknak?
+#S Aprózódás és mállás | 1.5 | A | 2 | termeszet | aprózódás; hőingadozás; fagyaprózódás; mállás; oldódás; kémiai átalakulás
+A lepusztítást a kőzetek aprózódása és mállása készíti elő. Az aprózódás fizikai folyamat: a kőzet darabokra esik, de anyaga nem változik meg. Okozhatja a hőingadozás, főleg a sivatagokban, ahol a nappali és éjszakai hőmérséklet nagyon eltér, és a kőzet ismételten kitágul, összehúzódik. A fagyaprózódás akkor jön létre, amikor a kőzet repedéseibe jutott víz megfagy, térfogata mintegy egytizedével nő, és szétfeszíti a kőzetet; a hideg és magashegységi területeken jellemző. A mállás kémiai folyamat, a kőzet anyaga átalakul, például oldódik, oxidálódik. Leginkább a meleg és nedves trópusokon erős, ahogy a forrás is mutatja.
+? Mi a különbség az aprózódás és a mállás között? || Hogyan működik a fagyaprózódás?
+#S A víz, a szél, a jég és a karszt formakincse | 2 | A | 3 | termeszet | folyóvíz; völgy; hordalékkúp; delta; szél; homokbucka; lösz; gleccser; moréna; karszt; cseppkő
+A legfontosabb felszínformáló erő a folyóvíz. Felső szakaszán főleg bevág, V alakú völgyet alakít ki, középső szakaszán szállít, alsó szakaszán lerak; a hegységből kilépve hordalékkúpot, a torkolatnál deltát épít. A szél száraz, növényzet nélküli területeken formál: a homokot kifújja, szállítja, és homokbuckákat, dűnéket épít, a finom port a lösz formájában rakja le, ilyen az Alföld löszháta. A jég munkája a magashegységekben és a sarkvidéken jellemző: a gleccserek U alakú völgyeket vájnak, és a magukkal hordott törmeléket morénaként rakják le. A tenger a partot pusztítja, abráziós partot és fövenyes partot alakít ki. A mészkövet a szén-dioxidos víz oldja, így alakul ki a karszt: víznyelők, töbrök, barlangok, a barlangokban pedig cseppkövek, például az Aggteleki-karsztban.
+? Milyen formákat hoz létre a folyóvíz a különböző szakaszain? || Hogyan keletkeznek a cseppkövek?
+#S Tömegmozgások és emberi hatások | 1 | A | 4 | termeszet | omlás; csuszamlás; kúszás; suvadás; partfal; védekezés
+A gravitáció hatására a lejtőkön tömegmozgások jönnek létre. Ilyen a kőomlás, a talaj- és kőzetcsuszamlás, például a Balaton magas partfalainál vagy a Duna menti löszfalaknál, valamint a lassú kúszás. Az ember is kiválthatja ezeket: a lejtők alámosásával, beépítésével, az erdők kivágásával. A védekezés eszközei a vízelvezetés, a lejtők megtámasztása, a növénytelepítés és a veszélyeztetett területek beépítésének tilalma.
+? Milyen tömegmozgásokat ismersz? || Hogyan védekezhetünk a csuszamlások ellen?
+#S Centrum, félperiféria, periféria | 2 | B | 5 | gazdasag | centrum; félperiféria; periféria; magas jövedelem; döntéshozatal; nyersanyagexport; termelékenység
+A világgazdaság térségei fejlettségük és szerepük alapján három csoportra oszthatók. A centrum országai, például az Egyesült Államok, Nyugat-Európa vagy Japán, magas jövedelmű, tudásalapú gazdaságok, itt vannak a nagyvállalatok központjai, a döntéshozatal, a kutatás-fejlesztés és a pénzügyek. A termelékenység magas, a szolgáltatások dominálnak. A periféria országai, például sok afrikai ország, alacsony jövedelműek, gazdaságuk nyersanyag- és mezőgazdasági termékek exportjára épül, kevés a hozzáadott érték, nagy a külföldi függőség. A félperiféria, például Kelet-Közép-Európa, Latin-Amerika egy része, Kína vagy Brazília, átmeneti helyzetű: iparosodott, de a fejlesztés és a döntések gyakran a centrumban születnek. A térségek határai nem merevek, egy ország feljebb léphet, ahogy Dél-Korea is a centrum közelébe került.
+? Mi jellemzi a centrum országait? || Miben különbözik a periféria és a félperiféria?
+#S Értékláncok, multinacionális vállalatok, integráció | 2 | B | 6 | gazdasag | értéklánc; TNC; outsourcing; szabadkereskedelmi övezet; vámunió; közös piac; WTO
+A globalizáció során a termelés egyes lépései különböző országokba települnek, ez a globális értéklánc. A tervezés, a kutatás és a marketing, a legnagyobb hozzáadott értékű tevékenységek többnyire a centrumban maradnak, az összeszerelés pedig olcsóbb munkaerejű országokba kerül. A folyamat fő szereplői a transznacionális vállalatok. Az országok gazdasági integrációkat hoznak létre. A forrás szerint a szabadkereskedelmi övezetben a tagok eltörlik egymás közt a vámokat, a vámunióban ezen felül közös külső vámot alkalmaznak, a közös piacon pedig a tőke, a munkaerő és a szolgáltatások is szabadon mozoghatnak; legfejlettebb formája az Európai Unió. A felzárkózás lehetőségei: a működőtőke vonzása, az oktatás és a kutatás fejlesztése, az értékláncban magasabb szintre lépés, és a jó kormányzás.
+? Mi a globális értéklánc? || Mi a különbség a szabadkereskedelmi övezet és a vámunió között?
+#S Összegzés | 1 | B | 1,5 | gazdasag | kiegyenlítő erők; egyenlőtlen fejlődés; globalizáció
+Összegezve: a külső erők a Nap energiája és a gravitáció segítségével aprózzák, mállasztják, lepusztítják és feltöltik a felszínt, formakincsük a víz, a szél, a jég és az oldás munkájáról árulkodik. A világgazdaság egyenlőtlenül fejlett: a centrum, a félperiféria és a periféria szerepe eltér, a globalizáció és az integráció egyszerre ad lehetőséget a felzárkózásra, és tartja fenn a függőséget.
+? Mit jelent, hogy a külső erők kiegyenlítő erők? || Hogyan léphet feljebb egy periférikus ország?
+@CONCEPTS
+aprózódás | Fizikai darabolódás anyagi változás nélkül
+mállás | A kőzet kémiai átalakulása
+hordalékkúp | A hegységből kilépő folyó lerakott hordaléka
+karszt | Oldódó mészkőterület sajátos formakincse
+moréna | Gleccser által szállított és lerakott törmelék
+centrum | A világgazdaság fejlett, irányító térségei
+periféria | Alacsony fejlettségű, függő helyzetű térségek
+értéklánc | A termék előállításának lépései országok között szétosztva
+vámunió | Belső vámok nélkül, közös külső vámmal működő integráció
+@PLACES
+Aggteleki-karszt | Cseppkőbarlangok
+Balaton-felvidéki és Duna menti partfalak | Csuszamlásveszély
+Dél-Korea | Félperifériából a centrumba felzárkózó ország
+@TIPS
+Külső erő = Nap + gravitáció; lepusztít → szállít → felhalmoz.
+Aprózódás fizikai, mállás kémiai.
+Integráció lépcsői: szabadkereskedelem → vámunió → közös piac → gazdasági unió.

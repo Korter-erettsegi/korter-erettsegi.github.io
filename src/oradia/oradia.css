@@ -1,0 +1,14 @@
+.od-dia { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; container-type: inline-size; }
+.od-dia > *, .od-kis > * { position: absolute; box-sizing: border-box; display: block; }
+.od-dia .od-svg { inset: 0; width: 100%; height: 100%; }
+.od-dia .od-t { display: flex; flex-direction: column; line-height: 1.2; white-space: pre-line; text-align: left; }
+.od-ures { background: rgb(128 128 128 / .18); font-size: 11px; color: #777; display: grid !important; place-items: center; }
+.od-racs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 18px; }
+.od-racs figure { margin: 0; min-width: 0; } .od-racs figure.rejt .od-nyit { opacity: .3; }
+.od-nyit { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; box-shadow: 0 2px 10px rgb(0 0 0 / .22); border-radius: 4px; overflow: hidden; }
+.od-racs figcaption { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 6px; font-size: .85rem; } .od-racs figcaption span { flex: 1 1 100px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.od-db { display: inline-flex; gap: 5px; align-items: center; font-size: .92rem; } .od-mi { margin-bottom: 8px; }
+.od-valaszto { width: min(1000px, 94vw); max-height: 88vh; overflow: auto; }
+.od-kepek { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; } .od-kepek button { border: 1px solid var(--border, #ccc); border-radius: 8px; background: var(--card); color: inherit; padding: 6px; cursor: pointer; font: inherit; text-align: left; min-width: 0; } .od-kepek small { display: block; margin-top: 4px; line-height: 1.25; }
+.od-kis { position: relative; display: block; aspect-ratio: 13.333 / 9; container-type: inline-size; overflow: hidden; background: #fff; } .od-nincs { display: grid; place-items: center; min-height: 100px; }
+.od-nagy { position: fixed; inset: 0; z-index: 1000; background: rgb(8 12 20 / .96); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 10px; } .od-vaszon { width: min(96vw, calc((100vh - 90px) * 16 / 9)); } .od-lepes { display: flex; gap: 10px; align-items: center; color: #fff; flex-wrap: wrap; justify-content: center; }

@@ -1,0 +1,648 @@
+{
+  "title": "Dokumentációs és emlékezeti szárny",
+  "description": "Másodlagos hivatkozások az eredeti lexikonhoz. A válogatás nem az összes történelmi emberi jogsértés listája, és nem tesz egyenlőségjelet különböző történelmi események között. A képek szemléltető, generált múzeumterek; nem korabeli források.",
+  "rooms": [
+    {
+      "id": "emlek_holokauszt",
+      "title": "A holokauszt és a magyarországi zsidóság emlékezete",
+      "image": "grafika/emlek_holokauszt.webp",
+      "sharedImage": false,
+      "sourceIds": [
+        "t639",
+        "t638",
+        "t641",
+        "t643",
+        "t640",
+        "t642",
+        "t688",
+        "t662",
+        "t663",
+        "t671",
+        "t1090",
+        "t1093",
+        "t1110",
+        "t1149",
+        "t1148",
+        "t1123",
+        "t1126",
+        "t1127",
+        "t1130",
+        "t1133",
+        "t1132",
+        "a329",
+        "a330",
+        "a331",
+        "a310"
+      ],
+      "mode": "emlekezet",
+      "theme": "Az üldözöttek személyes történetei, jogfosztás, kirekesztés, a holokauszt, embermentés, emlékezet.",
+      "reflection": "Hogyan változtatja meg a történelmi esemény értelmezését egy személyes visszaemlékezés? Mit tud egy dokumentum bizonyítani, és mit nem?",
+      "hotspots": [
+        {
+          "id": "emlek_holokauszt-1",
+          "name": "Személyes tárgyak és családi emlékek",
+          "rect": [
+            3,
+            24,
+            28,
+            44
+          ]
+        },
+        {
+          "id": "emlek_holokauszt-2",
+          "name": "A jogfosztás összefüggései",
+          "rect": [
+            36,
+            12,
+            29,
+            32
+          ]
+        },
+        {
+          "id": "emlek_holokauszt-3",
+          "name": "Emlékezeti időfal",
+          "rect": [
+            36,
+            47,
+            29,
+            13
+          ]
+        },
+        {
+          "id": "emlek_holokauszt-4",
+          "name": "Tanúságtételek és megemlékezés",
+          "rect": [
+            71,
+            18,
+            26,
+            54
+          ]
+        }
+      ],
+      "allowXP": false,
+      "allowGold": false,
+      "allowLeaderboard": false,
+      "allowTimedChallenge": false,
+      "allowLoot": false
+    },
+    {
+      "id": "emlek_naci",
+      "title": "Náci rémuralom – jogfosztás és diktatúra",
+      "image": "grafika/nacinemet.webp",
+      "sharedImage": true,
+      "sourceIds": [
+        "t602",
+        "t599",
+        "t598",
+        "t600",
+        "t597",
+        "t601",
+        "t604",
+        "t614",
+        "t607",
+        "t608",
+        "t609",
+        "t1073",
+        "t1091",
+        "t1102",
+        "t1144",
+        "t1122",
+        "a310"
+      ],
+      "mode": "emlekezet",
+      "theme": "A demokrácia leépülése, propaganda és kirekesztés, elnyomás, ellenállás.",
+      "reflection": "Mely intézményi és társadalmi változások jelzik a jogállam leépülését?",
+      "hotspots": [
+        {
+          "id": "emlek_naci-1",
+          "name": "Mindennapok és propaganda forrásai",
+          "rect": [
+            3,
+            24,
+            28,
+            44
+          ]
+        },
+        {
+          "id": "emlek_naci-2",
+          "name": "Politikai rendszer és intézmények",
+          "rect": [
+            36,
+            12,
+            29,
+            32
+          ]
+        },
+        {
+          "id": "emlek_naci-3",
+          "name": "Kronológiai összefüggések",
+          "rect": [
+            36,
+            47,
+            29,
+            13
+          ]
+        },
+        {
+          "id": "emlek_naci-4",
+          "name": "Jogfosztás és ellenállás",
+          "rect": [
+            71,
+            18,
+            26,
+            54
+          ]
+        }
+      ],
+      "allowXP": false,
+      "allowGold": false,
+      "allowLeaderboard": false,
+      "allowTimedChallenge": false,
+      "allowLoot": false
+    },
+    {
+      "id": "emlek_nyilas",
+      "title": "Nyilas rémuralom – üldöztetés és embermentés Magyarországon",
+      "image": "grafika/emlek_nyilas.webp",
+      "sharedImage": false,
+      "sourceIds": [
+        "t621",
+        "t656",
+        "t657",
+        "t658",
+        "a327",
+        "a337",
+        "a338",
+        "t662",
+        "t663",
+        "t671"
+      ],
+      "mode": "emlekezet",
+      "theme": "A nyilas diktatúra, magyarországi jogfosztás és üldözés, az áldozatok és az embermentők története, felelősség és emlékezet.",
+      "reflection": "Miben állt az embermentés erkölcsi jelentősége? Hogyan segíthet egy védlevél vagy személyes visszaemlékezés az üldözöttek történetének megértésében?",
+      "hotspots": [
+        {
+          "id": "nyilas-forras",
+          "name": "Személyes iratok és emlékek",
+          "rect": [
+            3,
+            24,
+            28,
+            44
+          ]
+        },
+        {
+          "id": "nyilas-rendszer",
+          "name": "Jogi és történelmi összefüggések",
+          "rect": [
+            36,
+            12,
+            29,
+            32
+          ]
+        },
+        {
+          "id": "nyilas-ido",
+          "name": "Emlékezeti időfal",
+          "rect": [
+            36,
+            47,
+            29,
+            13
+          ]
+        },
+        {
+          "id": "nyilas-embermentes",
+          "name": "Embermentés és tanúságtételek",
+          "rect": [
+            71,
+            18,
+            26,
+            54
+          ]
+        }
+      ],
+      "allowXP": false,
+      "allowGold": false,
+      "allowLeaderboard": false,
+      "allowTimedChallenge": false,
+      "allowLoot": false
+    },
+    {
+      "id": "emlek_vorosterror",
+      "title": "A vörösterror dokumentumai",
+      "image": "grafika/emlek_vorosterror.webp",
+      "sharedImage": false,
+      "sourceIds": [
+        "t552",
+        "a284"
+      ],
+      "mode": "emlekezet",
+      "theme": "A Tanácsköztársaság kontextusa, politikai erőszak és érintett közösségek.",
+      "reflection": "Milyen különböző forrástípusok segítségével érthetjük meg az áldozatok tapasztalatait?",
+      "hotspots": [
+        {
+          "id": "emlek_vorosterror-1",
+          "name": "Sajtó és iratok",
+          "rect": [
+            3,
+            24,
+            28,
+            44
+          ]
+        },
+        {
+          "id": "emlek_vorosterror-2",
+          "name": "Történelmi előzmények",
+          "rect": [
+            36,
+            12,
+            29,
+            32
+          ]
+        },
+        {
+          "id": "emlek_vorosterror-3",
+          "name": "Korszak időfala",
+          "rect": [
+            36,
+            47,
+            29,
+            13
+          ]
+        },
+        {
+          "id": "emlek_vorosterror-4",
+          "name": "Személyes emlékezet",
+          "rect": [
+            71,
+            18,
+            26,
+            54
+          ]
+        }
+      ],
+      "allowXP": false,
+      "allowGold": false,
+      "allowLeaderboard": false,
+      "allowTimedChallenge": false,
+      "allowLoot": false
+    },
+    {
+      "id": "emlek_feherterror",
+      "title": "A fehérterror dokumentumai",
+      "image": "grafika/emlek_feherterror.webp",
+      "sharedImage": false,
+      "sourceIds": [
+        "t555",
+        "a285"
+      ],
+      "mode": "emlekezet",
+      "theme": "A Tanácsköztársaság utáni politikai erőszak, megtorlások, antiszemitizmus, érintett közösségek.",
+      "reflection": "Hogyan vizsgáljuk a történelmi felelősséget anélkül, hogy az áldozatokat névtelen statisztikává redukálnánk?",
+      "hotspots": [
+        {
+          "id": "emlek_feherterror-1",
+          "name": "Személyes iratok",
+          "rect": [
+            3,
+            24,
+            28,
+            44
+          ]
+        },
+        {
+          "id": "emlek_feherterror-2",
+          "name": "Történeti összefüggések",
+          "rect": [
+            36,
+            12,
+            29,
+            32
+          ]
+        },
+        {
+          "id": "emlek_feherterror-3",
+          "name": "Korszak időfala",
+          "rect": [
+            36,
+            47,
+            29,
+            13
+          ]
+        },
+        {
+          "id": "emlek_feherterror-4",
+          "name": "Megemlékezés",
+          "rect": [
+            71,
+            18,
+            26,
+            54
+          ]
+        }
+      ],
+      "allowXP": false,
+      "allowGold": false,
+      "allowLeaderboard": false,
+      "allowTimedChallenge": false,
+      "allowLoot": false
+    },
+    {
+      "id": "emlek_szovjet",
+      "title": "Sztálini diktatúra és GULAG",
+      "image": "grafika/emlek_elnyomas.webp",
+      "sharedImage": false,
+      "sourceIds": [
+        "t588",
+        "t589",
+        "t591",
+        "t587",
+        "t592",
+        "t586",
+        "t593",
+        "t590",
+        "t603",
+        "t611",
+        "t612",
+        "t613",
+        "t610",
+        "t605",
+        "t1074",
+        "t1081",
+        "t1075",
+        "t1082",
+        "t1103",
+        "t1099",
+        "a307"
+      ],
+      "mode": "emlekezet",
+      "theme": "Politikai üldözés, kényszermunka, szabadságjogok elvonása, állami kényszer.",
+      "reflection": "Mit árul el egy személyes dokumentum az állam és az ember kapcsolatáról?",
+      "hotspots": [
+        {
+          "id": "emlek_szovjet-1",
+          "name": "Személyes emlékek",
+          "rect": [
+            3,
+            24,
+            28,
+            44
+          ]
+        },
+        {
+          "id": "emlek_szovjet-2",
+          "name": "Elnyomás intézményei",
+          "rect": [
+            36,
+            12,
+            29,
+            32
+          ]
+        },
+        {
+          "id": "emlek_szovjet-3",
+          "name": "Kronológiai összefüggések",
+          "rect": [
+            36,
+            47,
+            29,
+            13
+          ]
+        },
+        {
+          "id": "emlek_szovjet-4",
+          "name": "Tanúságtételek",
+          "rect": [
+            71,
+            18,
+            26,
+            54
+          ]
+        }
+      ],
+      "allowXP": false,
+      "allowGold": false,
+      "allowLeaderboard": false,
+      "allowTimedChallenge": false,
+      "allowLoot": false
+    },
+    {
+      "id": "emlek_rakosi",
+      "title": "Politikai üldözés, internálás, kitelepítés Magyarországon",
+      "image": "grafika/rakosi.webp",
+      "sharedImage": true,
+      "sourceIds": [
+        "t1163",
+        "t1162",
+        "t1173",
+        "t1185",
+        "t738",
+        "t737",
+        "t734",
+        "t736",
+        "t735",
+        "t741",
+        "t743",
+        "t742",
+        "t755",
+        "t754",
+        "t753",
+        "t751",
+        "t693",
+        "a410",
+        "a374",
+        "a375"
+      ],
+      "mode": "emlekezet",
+      "theme": "Koncepciós perek, internálás, elhurcolás, kitelepítés, a diktatúra társadalmi következményei.",
+      "reflection": "Hogyan különböztethető meg a hatalom hivatalos irata és az érintettek nézőpontja?",
+      "hotspots": [
+        {
+          "id": "emlek_rakosi-1",
+          "name": "A hétköznapi élet forrásai",
+          "rect": [
+            3,
+            24,
+            28,
+            44
+          ]
+        },
+        {
+          "id": "emlek_rakosi-2",
+          "name": "A politikai rendszer",
+          "rect": [
+            36,
+            12,
+            29,
+            32
+          ]
+        },
+        {
+          "id": "emlek_rakosi-3",
+          "name": "Időfal",
+          "rect": [
+            36,
+            47,
+            29,
+            13
+          ]
+        },
+        {
+          "id": "emlek_rakosi-4",
+          "name": "Az érintettek emlékezete",
+          "rect": [
+            71,
+            18,
+            26,
+            54
+          ]
+        }
+      ],
+      "allowXP": false,
+      "allowGold": false,
+      "allowLeaderboard": false,
+      "allowTimedChallenge": false,
+      "allowLoot": false
+    },
+    {
+      "id": "emlek_1956",
+      "title": "1956 emlékezete és az azt követő megtorlások",
+      "image": "grafika/hideg_magyar.webp",
+      "sharedImage": true,
+      "sourceIds": [
+        "t1164",
+        "t1176",
+        "t1175",
+        "t1188",
+        "t756",
+        "t758",
+        "t759",
+        "t757",
+        "t760",
+        "t761",
+        "t764",
+        "t766",
+        "t762",
+        "t763",
+        "t765",
+        "t771",
+        "t770",
+        "t772",
+        "t773",
+        "t769",
+        "t767",
+        "t768"
+      ],
+      "mode": "emlekezet",
+      "theme": "Forradalom, szabadságtörekvés, megtorlás és emigráció, személyes emlékezet.",
+      "reflection": "Miért fontos egy történelmi esemény után a hosszú távú következményekre is figyelni?",
+      "hotspots": [
+        {
+          "id": "emlek_1956-1",
+          "name": "Személyes emlékek",
+          "rect": [
+            3,
+            24,
+            28,
+            44
+          ]
+        },
+        {
+          "id": "emlek_1956-2",
+          "name": "A forradalom összefüggései",
+          "rect": [
+            36,
+            12,
+            29,
+            32
+          ]
+        },
+        {
+          "id": "emlek_1956-3",
+          "name": "Kronológiai háttér",
+          "rect": [
+            36,
+            47,
+            29,
+            13
+          ]
+        },
+        {
+          "id": "emlek_1956-4",
+          "name": "Megtorlás és emlékezet",
+          "rect": [
+            71,
+            18,
+            26,
+            54
+          ]
+        }
+      ],
+      "allowXP": false,
+      "allowGold": false,
+      "allowLeaderboard": false,
+      "allowTimedChallenge": false,
+      "allowLoot": false
+    },
+    {
+      "id": "emlek_ormeny",
+      "title": "Az örmény népirtás és az üldözött civilek emlékezete",
+      "image": "grafika/vh1.webp",
+      "sharedImage": true,
+      "sourceIds": [
+        "t548"
+      ],
+      "mode": "emlekezet",
+      "theme": "Az üldöztetés, a civil népesség kiszolgáltatottsága és az emlékezet történelmi fontossága.",
+      "reflection": "Milyen szerepe van az emlékezésnek a tömeges emberi jogsértések megértésében?",
+      "hotspots": [
+        {
+          "id": "emlek_ormeny-1",
+          "name": "Személyes iratok",
+          "rect": [
+            3,
+            24,
+            28,
+            44
+          ]
+        },
+        {
+          "id": "emlek_ormeny-2",
+          "name": "Történelmi összefüggések",
+          "rect": [
+            36,
+            12,
+            29,
+            32
+          ]
+        },
+        {
+          "id": "emlek_ormeny-3",
+          "name": "Időfal",
+          "rect": [
+            36,
+            47,
+            29,
+            13
+          ]
+        },
+        {
+          "id": "emlek_ormeny-4",
+          "name": "Tanúságtételek",
+          "rect": [
+            71,
+            18,
+            26,
+            54
+          ]
+        }
+      ],
+      "allowXP": false,
+      "allowGold": false,
+      "allowLeaderboard": false,
+      "allowTimedChallenge": false,
+      "allowLoot": false
+    }
+  ]
+}

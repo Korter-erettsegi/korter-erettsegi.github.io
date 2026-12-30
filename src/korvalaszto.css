@@ -1,0 +1,7 @@
+/* „Miből kérdezzen?” választó (KorValaszto.jsx) */
+.kv { margin: 10px 0; min-width: 0; } .kv-modok { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.kv-modok button { min-height: 46px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); color: var(--fg); font: inherit; font-size: .95rem; line-height: 1.2; cursor: pointer; } .kv-modok button.on { background: #8a5a12; border-color: #8a5a12; color: #fff; font-weight: 700; }
+.kv-modok button:disabled { opacity: .5; cursor: not-allowed; } .kv-modok button:focus-visible { outline: 3px solid #d8ab4e; outline-offset: 2px; }
+.kv-cimke { display: block; margin: 12px 0 5px; font-weight: 700; font-size: .92rem; } .kv select { width: 0; min-width: 100%; max-width: 100%; text-overflow: ellipsis; } .kv-meg { margin: 6px 0 0; }
+.kv-allapot { margin-top: 8px; } .kv-allapot p { margin: 0 0 6px; } .kv-keves { padding: 10px 14px; border-radius: 12px; background: #fdf0d3; color: #4a3410; } .kv-keves .btn { min-height: 40px; white-space: normal; text-align: left; }
+@media (max-width: 620px) { .kv-modok { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

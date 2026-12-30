@@ -1,0 +1,57 @@
+@ID aef1f77e-e1ca-47b4-8a89-47987b12d84e
+@TITLE A felvilágosult abszolutizmus Magyarországon: Mária Terézia és II. József
+#S Bevezetés | 1 | A | | politika | 18. század; felvilágosodás; Habsburg Birodalom; modernizáció
+A 18. században Európában a felvilágosodás eszméi hatottak, és több uralkodó ezek egy részét felhasználva próbálta modernizálni országát. Ezt nevezzük felvilágosult abszolutizmusnak. Magyarországon a Habsburg uralkodók, Mária Terézia és fia, II. József alkalmazták ezt a politikát. Feleletemben megmagyarázom a fogalmat, bemutatom Mária Terézia és II. József intézkedéseit, valamint reformjaik eszmei hátterét és fogadtatását.
+? Mi a felvilágosult abszolutizmus? || Kik voltak a magyarországi képviselői?
+#S A felvilágosult abszolutizmus fogalma | 1.5 | A | 1 | politika | felülről jövő reform; Nagy Frigyes; II. Katalin; „a nép első szolgája”; birodalmi érdek
+A felvilágosult abszolutizmus olyan uralkodási forma, amelyben az uralkodó abszolút hatalmát megtartva, felülről, rendeletekkel vezet be reformokat a felvilágosodás egyes eszméi alapján. Célja nem a nép szabadsága volt, hanem az állam erősítése, a hatékonyabb adózás, a népesség és a gazdaság növelése a nagyhatalmi versenyben. A rendszer azokban az államokban alakult ki, amelyek elmaradtak Nyugat-Európától: Poroszországban II. (Nagy) Frigyes, Oroszországban II. Katalin, és a Habsburg Birodalomban. Nagy Frigyes mondta, hogy az uralkodó „az állam első szolgája”.
+? Miért nevezzük „felülről jövő” reformnak? || Mely országokban alakult ki?
+#S Mária Terézia intézkedései | 2.5 | A | 2 | allam | Pragmatica Sanctio; urbárium 1767; Ratio Educationis 1777; kettős vámrendszer 1754; Helytartótanács
+Mária Terézia 1740-ben a Pragmatica Sanctio alapján, a nőági öröklés jogán került trónra, és az osztrák örökösödési háborúban a magyar rendek segítségével tartotta meg trónját. Óvatosan reformált, kerülte a nyílt szembenállást a magyar rendekkel. A forrásként szereplő 1754-es kettős vámrendszer azt mutatja, hogy a birodalmi érdekek domináltak: a birodalom külső határán vámot szedtek, de az osztrák és cseh tartományok és Magyarország között is volt egy belső vámhatár. Ez úgy működött, hogy az osztrák ipari termékek kedvezően jutottak Magyarországra, a magyar ipari áruk viszont nehezen jutottak ki, a mezőgazdasági termékeket pedig főleg a birodalomba lehetett szállítani. Magyarország így agrárország maradt, a birodalom élelmiszer- és nyersanyagellátója. Mária Terézia legfontosabb magyarországi intézkedése az 1767-es úrbéri rendelet, amely egységesen szabályozta a jobbágytelek nagyságát és a jobbágyok terheit, például az évi 52 nap igás vagy 104 nap gyalogrobotot, és ezzel védte a jobbágyokat a földesúri túlkapásoktól, megőrizve adófizető képességüket. Az 1777-es Ratio Educationis egységesen szabályozta az oktatást. Az egészségügyben is fontos rendelkezéseket hozott, és a betelepítéseket is folytatta a Bánságban.
+? Hogyan működött a kettős vámrendszer, és mi volt a hatása? || Mit szabályozott az urbárium?
+#S II. József eszméi és rendeletei | 2.5 | A | 3 | politika | kalapos király; türelmi rendelet 1781; jobbágyrendelet 1785; nyelvrendelet 1784; megyerendszer felszámolása
+II. József 1780-ban lépett trónra. Nem koronáztatta meg magát magyar királlyá, hogy ne kelljen esküt tennie a rendi alkotmányra, ezért nevezték kalapos királynak. Rendeletekkel kormányzott, a forrásként szereplő hitvallása szerint ő tudja, mi a jó az alattvalóknak, és az egész birodalmat egységes, központosított államként akarta irányítani. 1781-ben kiadta a türelmi rendeletet, amely szabad vallásgyakorlást biztosított a protestánsoknak és az ortodoxoknak, és hivatalt viselhettek. Feloszlatta a nem tanító vagy betegápoló szerzetesrendeket. Az 1784-es nyelvrendelet a latin helyett a németet tette a hivatalos nyelvvé. A vármegyerendszert felszámolta, és az országot tíz kerületre osztotta, élükön kinevezett biztosokkal. Elrendelte az első népszámlálást, amelybe a nemeseket is beleszámolták, ami a nemesi adózás előkészítésének tűnt. A forrásként szereplő 1785-ös jobbágyrendelet eltörölte az örökös jobbágyság fogalmát: a jobbágy szabadon költözhetett, megházasodhatott, kitaníttathatta gyermekét, és mesterséget tanulhatott.
+? Miért nevezték kalapos királynak? || Milyen jogokat adott a jobbágyrendelet?
+#S A reformok fogadtatása és bukása | 1.5 | A | 3 | konfliktus | nemesi ellenállás; nyelvrendelet; török háború; visszavonás 1790; nemzeti ébredés
+II. József reformjait a magyar nemesség nagy része elutasította, mert sértették a rendi alkotmányt és kiváltságaikat. A nyelvrendelet különösen nagy ellenállást váltott ki, és éppen ez indította el a magyar nyelv ápolásának mozgalmát, a nemzeti ébredést. A sikertelen török háború miatt gazdasági nehézségek jelentkeztek, a vármegyék ellenálltak. Végül II. József halálos ágyán, 1790-ben három rendelete kivételével, a türelmi rendelet, a jobbágyrendelet és a lelkészek ügyére vonatkozó rendelet kivételével, minden rendeletét visszavonta. A Szent Koronát visszaszállították Budára, ahol nagy ünnepléssel fogadták.
+? Miért utasította el a nemesség József reformjait? || Melyik rendeletei maradtak érvényben?
+#S Összegzés | 1 | A | 1,2,3 | allam | felülről jövő modernizáció; birodalmi érdek; rendi ellenállás; nemzeti ébredés
+Összefoglalva: a felvilágosult abszolutizmus Magyarországon a birodalmi érdekeknek alárendelt, felülről jövő modernizáció volt. Mária Terézia óvatosan, a rendekkel kompromisszumot keresve, II. József radikálisan, rendeletekkel reformált. Az urbárium, a Ratio Educationis, a türelmi és a jobbágyrendelet tartós eredmények voltak, a központosítás és a germanizálás viszont kudarcot vallott, és a nemesi ellenállás egyben a nemzeti öntudat erősödéséhez vezetett.
+? Mi különböztette meg Mária Terézia és II. József politikáját? || Melyek voltak a tartós eredmények?
+@DATES
+1740 | Mária Terézia trónra lépése
+1754 | Kettős vámrendszer
+1767 | Úrbéri rendelet
+1777 | Ratio Educationis
+1780 | II. József trónra lépése
+1781 | Türelmi rendelet
+1784 | Nyelvrendelet
+1785 | Jobbágyrendelet
+1790 | A rendeletek visszavonása, József halála
+@CONCEPTS
+felvilágosult abszolutizmus | Felülről, rendeletekkel végrehajtott modernizáció az uralkodó teljhatalmának megtartásával
+kettős vámrendszer | Külső és belső vámhatárral működő birodalmi vámpolitika
+urbárium | A jobbágyterheket egységesen szabályozó rendelet
+Ratio Educationis | Az oktatásügy egységes szabályozása (1777)
+türelmi rendelet | A protestánsok és ortodoxok vallásszabadsága (1781)
+kalapos király | Meg nem koronázott uralkodó (II. József)
+Pragmatica Sanctio | Nőági örökösödést biztosító törvény (1723)
+@PEOPLE
+Mária Terézia | Magyar királynő 1740–1780
+II. József | Uralkodó 1780–1790
+II. (Nagy) Frigyes | Porosz király, felvilágosult abszolutista
+II. Katalin | Orosz cárnő, felvilágosult abszolutista
+Kosáry Domokos | Történész, a kettős vámrendszerről írt forrás szerzője
+@PLACES
+Bécs | A birodalom központja
+Buda | A korona visszaszállításának helye 1790-ben
+Bánság | Betelepítések területe
+@PERIODS
+1740 | 1780 | kormany | Mária Terézia uralkodása
+1780 | 1790 | kormany | II. József uralkodása
+1740 | 1748 | szakasz | Osztrák örökösödési háború
+1781 | 1785 | szakasz | II. József nagy rendeletei
+@TIPS
+Anya óvatos (urbárium, oktatás), fiú radikális (türelmi, jobbágy, nyelvrendelet).
+1790: minden rendelet vissza – kivéve 3 (türelmi, jobbágy, lelkészi).
+Kettős vám = agrárország marad.

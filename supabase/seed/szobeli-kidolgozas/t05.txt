@@ -1,0 +1,58 @@
+@ID eacb8309-827e-43d8-910b-fb867644f3b6
+@TITLE Népmozgások és nemzetiségi arányok a XVIII. századi Magyarországon
+#S Bevezetés | 1 | A | | tarsadalom | török kiűzése; Rákóczi-szabadságharc; elnéptelenedés; újjáépítés
+A 17. század végén, 1686-ban Buda visszafoglalása, majd az 1699-es karlócai béke után Magyarország felszabadult a török uralom alól. Az ország azonban, különösen a középső és déli része, nagyrészt elnéptelenedett, amit a felszabadító háborúk és a Rákóczi-szabadságharc pusztításai, valamint a pestisjárványok tovább súlyosbítottak. A 18. század a népesség újbóli gyarapodásának és a gazdasági újjáépítésnek a százada lett. Feleletemben bemutatom a népmozgások formáit, a népesség növekedését és a demográfiai, etnikai változásokat.
+? Miért néptelenedett el az ország a 18. század elejére? || Milyen események zárták le a török hódoltságot?
+#S A népesség helyzete a század elején | 1.5 | A | 2 | tarsadalom | 4 millió fő; elpusztult területek; Alföld; Dunántúl; Felvidék
+A forrásként szereplő grafikon szerint Magyarország népessége a 15. század végén, Mátyás korában már 4 millió körül lehetett, a 18. század elejére, 1720 körül azonban szintén csak mintegy 4 millió fő élt az országban, vagyis két évszázadig gyakorlatilag nem nőtt a népesség. A háborúk legjobban az Alföldet és a Dél-Dunántúlt sújtották, sok település teljesen eltűnt, a helyén legelő, mocsár vagy erdő maradt. A Felvidék és Erdély hegyvidéki területei kevésbé szenvedtek, ezért ott sűrűbb maradt a népesség. A népesség aránytalan eloszlása határozta meg a következő évtizedek népmozgásait.
+? Mekkora volt a népesség 1720 körül? || Mely területek szenvedtek legtöbbet?
+#S A népmozgások három formája | 2.5 | A | 1 | tarsadalom | belső vándorlás; spontán bevándorlás; szervezett betelepítés; románok; szerbek
+A népesség pótlásának három formája volt. Az első a belső vándorlás: az északi, sűrűbben lakott hegyvidékekről a magyar és szlovák jobbágyok lehúzódtak a jobb földeket kínáló, elnéptelenedett alföldi területekre. Így alakultak ki például a szlovák falvak Békés vármegyében, Tótkomlós és Békéscsaba környékén. A második a spontán bevándorlás volt. A Balkánról a török elől menekülve szerbek érkeztek, már 1690-ben, Csernojevics pátriárka vezetésével nagy csoportjuk telepedett le a Dél-Alföldön. Havasalföldről és Moldvából románok vándoroltak Erdélybe és a keleti határvidékre, ahol a magyar földesurak jobbágyként szívesen fogadták őket. A harmadik forma a szervezett betelepítés volt. Ezt egyrészt a földesurak szervezték: például a Károlyi család német telepeseket hozott Szatmárba. Másrészt az állam, a bécsi udvar szervezte, főleg a kamarai birtokokra, a Bánságba és Bácskába. Az így érkező német telepeseket nevezzük összefoglalóan sváboknak.
+? Melyik volt a népmozgások három formája? || Honnan érkeztek a szerbek és a románok?
+#S Az ösztönzők és Kollonich terve | 1.5 | A | 1 | allam | Kollonich Lipót; Einrichtungswerk; adómentesség; robotmentesség; katolikus telepesek
+A bécsi udvar terveit jól mutatja a forrásként szereplő Kollonich Lipót javaslata, az úgynevezett Einrichtungswerk. Kollonich bíboros azt javasolta, hogy az elnéptelenedett területekre telepeseket kell hozni, és ehhez kedvezményeket kell nyújtani. A forrás szerint a betelepülők adó- és robotmentességet kaptak: a magyarok három évre, a németek öt évre. Ez is mutatja, hogy az udvar a megbízhatóbbnak tartott katolikus német telepeseket részesítette előnyben, mert erősíteni akarta a dinasztiához hű rétegeket. A telepesek szerződést kötöttek, kedvező feltételekkel kaptak földet, és gyakran fejlettebb gazdálkodási módszereket hoztak magukkal.
+? Milyen kedvezményeket ígért Kollonich javaslata? || Miért részesítették előnyben a német telepeseket?
+#S A népesség növekedése | 1.5 | A | 2 | gazdasag | 8 millió 1787; II. József népszámlálása; természetes szaporodás; gazdasági fellendülés
+A 18. század folyamán a népesség gyorsan nőtt. A grafikon szerint az 1787-es népszámláláskor, amelyet II. József rendelt el, az ország lakossága már mintegy 8 millió fő volt, vagyis 1720 és 1787 között megduplázódott. A növekedés oka egyrészt a bevándorlás és a betelepítés, másrészt a természetes szaporodás volt: béke köszöntött az országra, a pestisjárványok megszűntek, az utolsó nagy pestis 1738–39-ben pusztított, és a mezőgazdasági termelés is fellendült. Az elnéptelenedett alföldi területeken újra falvak és mezővárosok épültek, a mocsarakat elkezdték lecsapolni.
+? Hogyan változott a népesség 1720 és 1787 között? || Mi okozta a népesség gyors növekedését?
+#S Etnikai változások és következményeik | 2 | A | 3 | tarsadalom | magyarság aránya; nemzetiségi térkép; szlovákok; románok; svábok; nemzetiségi kérdés
+A népmozgások gyökeresen megváltoztatták az ország etnikai összetételét. A középkor végén a magyarság a népesség mintegy háromnegyedét, más becslések szerint akár 80 százalékát tette ki, a 18. század végére viszont aránya mintegy 40 százalékra csökkent. Így Magyarország soknemzetiségű országgá vált, ahol a magyarság relatív többségben volt. A forrásként szereplő nemzetiségi térkép jól mutatja az elhelyezkedést: az északi hegyvidéken a szlovákok, északkeleten a ruszinok, keleten, Erdélyben és a Partiumban a románok, délen a szerbek és a horvátok, a Bánságban és Bácskában, valamint a Dunántúl egyes részein és a Szepességben a németek éltek. A magyarság főként az ország középső részén, az Alföldön és a Dunántúl nagy részén, valamint Erdély keleti részén, a Székelyföldön élt. A változás következménye a 19. században jelentkezett: a nemzeti ébredés idején a nemzetiségek is saját nemzeti jogaikat követelték, ez lett a nemzetiségi kérdés, amely súlyos konfliktusokhoz vezetett.
+? Hogyan változott a magyarság aránya? || Hol éltek az egyes nemzetiségek a térkép szerint?
+#S Összegzés | 1 | A | 1,2,3 | tarsadalom | újjánépesülés; soknemzetiségű ország; hosszú távú hatás
+Összefoglalva: a 18. században Magyarország népessége a belső vándorlás, a spontán bevándorlás és a szervezett betelepítés révén, valamint a természetes szaporodás miatt megduplázódott. Az ország újra benépesült és gazdaságilag fejlődni kezdett, ugyanakkor a magyarság kisebbségbe került saját hazájában, és kialakult az a soknemzetiségű szerkezet, amely a következő évszázad politikai küzdelmeit, sőt az első világháború utáni területi változásokat is döntően befolyásolta.
+? Mi volt a 18. századi népmozgások legfontosabb hosszú távú következménye? || Miért mondjuk, hogy a magyarság relatív többségben volt?
+@DATES
+1686 | Buda visszafoglalása
+1690 | Szerbek nagy csoportjának bevándorlása Csernojevics vezetésével
+1699 | Karlócai béke
+1703–1711 | Rákóczi-szabadságharc
+1720 | Az első népösszeírás (kb. 4 millió fő)
+1738–1739 | Az utolsó nagy pestisjárvány
+1787 | II. József népszámlálása (kb. 8 millió fő)
+@CONCEPTS
+belső vándorlás | Az országon belüli népmozgás a sűrűbb északi területekről az Alföldre
+spontán bevándorlás | Szervezés nélküli beköltözés a szomszéd területekről
+szervezett betelepítés | Földesurak vagy az állam által tervezetten idehozott telepesek
+svábok | A 18. században betelepült németek összefoglaló neve
+Einrichtungswerk | Kollonich Lipót terve az ország berendezésére
+nemzetiség | Az államban élő, a többségtől eltérő nyelvű, kultúrájú népcsoport
+@PEOPLE
+Kollonich Lipót | Esztergomi érsek, bíboros, a betelepítési terv kidolgozója
+Csernojevics Arzén | Szerb pátriárka, népe bevándorlásának vezetője
+Károlyi Sándor | Földesúr, német telepeseket hozott Szatmárba
+II. József | Népszámlálást rendelt el 1784–87-ben
+Mária Terézia | Uralkodása alatt folytak a nagy bánsági betelepítések
+@PLACES
+Bánság, Bácska | Szervezett német betelepítések területei
+Békés vármegye | Szlovák belső vándorlás célpontja
+Erdély | Román bevándorlás célpontja
+Szatmár | Károlyi-féle sváb telepítés
+@PERIODS
+1686 | 1711 | szakasz | Felszabadító háborúk és Rákóczi-szabadságharc
+1711 | 1790 | korszak | Újjánépesülés és betelepítések
+1740 | 1780 | kormany | Mária Terézia uralkodása
+1780 | 1790 | kormany | II. József uralkodása
+@TIPS
+3 forma: BELSŐ – SPONTÁN – SZERVEZETT (BSS).
+Számok: 4 millió (1720) → 8 millió (1787); magyarság ~80% → ~40%.
+Kollonich: magyar 3 év, német 5 év kedvezmény.

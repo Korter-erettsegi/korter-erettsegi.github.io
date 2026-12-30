@@ -1,0 +1,2760 @@
+[
+  {
+    "sourceId": "f1267",
+    "title": "Kairó",
+    "image": "kep/f1267.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 30.0626,
+      "lon": 31.2497
+    },
+    "country": "Egyiptom",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1269",
+    "title": "Alexandria",
+    "image": "kep/f1269.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/egypt ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 31.20176,
+      "lon": 29.91582
+    },
+    "country": "Egyiptom",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1268",
+    "title": "Pretoria",
+    "image": "kep/f1268.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": -25.7449,
+      "lon": 28.1878
+    },
+    "country": "Dél-afrikai Köztársaság",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1270",
+    "title": "Fokváros",
+    "image": "kep/f1270.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/south-africa ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": -33.92584,
+      "lon": 18.42322
+    },
+    "country": "Dél-afrikai Köztársaság",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1271",
+    "title": "Johannesburg",
+    "image": "kep/f1271.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/south-africa ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": -26.20227,
+      "lon": 28.04363
+    },
+    "country": "Dél-afrikai Köztársaság",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1266",
+    "title": "Abuja",
+    "image": "kep/f1266.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 9.0579,
+      "lon": 7.4951
+    },
+    "country": "Nigéria",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1272",
+    "title": "Lagos",
+    "image": "kep/f1272.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/nigeria ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 6.45407,
+      "lon": 3.39467
+    },
+    "country": "Nigéria",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1337",
+    "title": "Brazíliaváros",
+    "image": "kep/f1337.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": -15.7797,
+      "lon": -47.9297
+    },
+    "country": "Brazília",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1348",
+    "title": "Rio de Janeiro",
+    "image": "kep/f1348.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/brazil ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": -22.90642,
+      "lon": -43.18223
+    },
+    "country": "Brazília",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1358",
+    "title": "São Paulo",
+    "image": "kep/f1358.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/brazil ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": -23.5475,
+      "lon": -46.63611
+    },
+    "country": "Brazília",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1338",
+    "title": "Buenos Aires",
+    "image": "kep/f1338.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": -34.6131,
+      "lon": -58.3772
+    },
+    "country": "Argentína",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1339",
+    "title": "Caracas",
+    "image": "kep/f1339.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 10.488,
+      "lon": -66.8792
+    },
+    "country": "Venezuela",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1344",
+    "title": "Mexikóváros",
+    "image": "kep/f1344.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 19.4285,
+      "lon": -99.1277
+    },
+    "country": "Mexikó",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1354",
+    "title": "Havanna",
+    "image": "kep/f1354.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 23.133,
+      "lon": -82.383
+    },
+    "country": "Kuba",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1357",
+    "title": "Santiago",
+    "image": "kep/f1357.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": -33.4569,
+      "lon": -70.6483
+    },
+    "country": "Chile",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1340",
+    "title": "Chicago",
+    "image": "kep/f1340.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/united-states ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 41.85003,
+      "lon": -87.65005
+    },
+    "country": "Amerikai Egyesült Államok",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1341",
+    "title": "Dallas",
+    "image": "kep/f1341.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/united-states ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 32.78306,
+      "lon": -96.80667
+    },
+    "country": "Amerikai Egyesült Államok",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1342",
+    "title": "Houston",
+    "image": "kep/f1342.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/united-states ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 29.76328,
+      "lon": -95.36327
+    },
+    "country": "Amerikai Egyesült Államok",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1343",
+    "title": "Los Angeles",
+    "image": "kep/f1343.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/united-states ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 34.05223,
+      "lon": -118.24368
+    },
+    "country": "Amerikai Egyesült Államok",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1345",
+    "title": "New Orleans",
+    "image": "kep/f1345.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/united-states/new-orleans ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 29.95465,
+      "lon": -90.07507
+    },
+    "country": "Amerikai Egyesült Államok",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1346",
+    "title": "New York",
+    "image": "kep/f1346.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/united-states ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 40.71427,
+      "lon": -74.00597
+    },
+    "country": "Amerikai Egyesült Államok",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1349",
+    "title": "San Francisco",
+    "image": "kep/f1349.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/united-states ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 37.77493,
+      "lon": -122.41942
+    },
+    "country": "Amerikai Egyesült Államok",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1350",
+    "title": "Seattle",
+    "image": "kep/f1350.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/united-states/seattle ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 47.60621,
+      "lon": -122.33207
+    },
+    "country": "Amerikai Egyesült Államok",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1351",
+    "title": "Washington",
+    "image": "kep/f1351.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 38.8951,
+      "lon": -77.0364
+    },
+    "country": "Amerikai Egyesült Államok",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1352",
+    "title": "Boston",
+    "image": "kep/f1352.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/united-states/boston ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 42.35843,
+      "lon": -71.05977
+    },
+    "country": "Amerikai Egyesült Államok",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1353",
+    "title": "Detroit",
+    "image": "kep/f1353.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/united-states/detroit ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 42.33143,
+      "lon": -83.04575
+    },
+    "country": "Amerikai Egyesült Államok",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1355",
+    "title": "Miami",
+    "image": "kep/f1355.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/united-states ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 25.77427,
+      "lon": -80.19366
+    },
+    "country": "Amerikai Egyesült Államok",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1347",
+    "title": "Ottawa",
+    "image": "kep/f1347.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 45.4112,
+      "lon": -75.6981
+    },
+    "country": "Kanada",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1356",
+    "title": "Montréal",
+    "image": "kep/f1356.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/canada ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 45.50884,
+      "lon": -73.58781
+    },
+    "country": "Kanada",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1372",
+    "title": "Canberra",
+    "image": "kep/f1372.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": -35.2835,
+      "lon": 149.1281
+    },
+    "country": "Ausztrália",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1373",
+    "title": "Melbourne",
+    "image": "kep/f1373.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/australia ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": -37.814,
+      "lon": 144.96332
+    },
+    "country": "Ausztrália",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1374",
+    "title": "Sydney",
+    "image": "kep/f1374.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/australia ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": -33.86785,
+      "lon": 151.20732
+    },
+    "country": "Ausztrália",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1375",
+    "title": "Wellington",
+    "image": "kep/f1375.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": -41.2866,
+      "lon": 174.7756
+    },
+    "country": "Új-Zéland",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1458",
+    "title": "Ankara",
+    "image": "kep/f1458.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 39.9199,
+      "lon": 32.8543
+    },
+    "country": "Törökország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1463",
+    "title": "Isztambul",
+    "image": "kep/f1463.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/turkey ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 41.01384,
+      "lon": 28.94966
+    },
+    "country": "Törökország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1459",
+    "title": "Bagdad",
+    "image": "kep/f1459.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 33.3406,
+      "lon": 44.4009
+    },
+    "country": "Irak",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1460",
+    "title": "Bangkok",
+    "image": "kep/f1460.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 13.754,
+      "lon": 100.5014
+    },
+    "country": "Thaiföld",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1461",
+    "title": "Bengaluru (Bangalore)",
+    "image": "kep/f1461.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/india ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 12.97194,
+      "lon": 77.59369
+    },
+    "country": "India",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1469",
+    "title": "Kolkata (Calcutta)",
+    "image": "kep/f1469.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/india ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 22.56263,
+      "lon": 88.36304
+    },
+    "country": "India",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1472",
+    "title": "Mumbai (Bombay)",
+    "image": "kep/f1472.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/india ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 19.07283,
+      "lon": 72.88261
+    },
+    "country": "India",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1480",
+    "title": "Újdelhi",
+    "image": "kep/f1480.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 28.6214,
+      "lon": 77.2148
+    },
+    "country": "India",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1481",
+    "title": "Váránaszi (Benares)",
+    "image": "kep/f1481.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/india/varanasi ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 25.31668,
+      "lon": 83.01041
+    },
+    "country": "India",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1486",
+    "title": "Csennai (Madras)",
+    "image": "kep/f1486.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/india ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 13.08784,
+      "lon": 80.27847
+    },
+    "country": "India",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1484",
+    "title": "Dubaj",
+    "image": "kep/f1484.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://ungegn.un.org/dashboard/cities/details?id=1893 ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 25.252222,
+      "lon": 55.28
+    },
+    "country": "Egyesült Arab Emírségek",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1464",
+    "title": "Jakarta",
+    "image": "kep/f1464.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": -6.2146,
+      "lon": 106.8451
+    },
+    "country": "Indonézia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1466",
+    "title": "Jeruzsálem",
+    "image": "kep/f1466.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 31.769,
+      "lon": 35.2163
+    },
+    "country": "Izrael",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1465",
+    "title": "Jekatyerinburg",
+    "image": "kep/f1465.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/russia ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 56.85733,
+      "lon": 60.61529
+    },
+    "country": "Oroszország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1482",
+    "title": "Vlagyivosztok",
+    "image": "kep/f1482.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/russia/vladivostok ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 43.10562,
+      "lon": 131.87353
+    },
+    "country": "Oroszország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1485",
+    "title": "Cseljabinszk",
+    "image": "kep/f1485.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/russia ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 55.1611,
+      "lon": 61.42877
+    },
+    "country": "Oroszország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1488",
+    "title": "Krasznojarszk",
+    "image": "kep/f1488.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/russia ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 56.03742,
+      "lon": 92.93136
+    },
+    "country": "Oroszország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1489",
+    "title": "Novoszibirszk",
+    "image": "kep/f1489.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/russia ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 55.02259,
+      "lon": 82.93175
+    },
+    "country": "Oroszország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1702",
+    "title": "Moszkva",
+    "image": "kep/f1702.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 55.752,
+      "lon": 37.6178
+    },
+    "country": "Oroszország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1704",
+    "title": "Murmanszk",
+    "image": "kep/f1704.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/russia/murmansk ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 68.96778,
+      "lon": 33.09922
+    },
+    "country": "Oroszország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1732",
+    "title": "Szentpétervár",
+    "image": "kep/f1732.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/russia ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 59.93863,
+      "lon": 30.31413
+    },
+    "country": "Oroszország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1744",
+    "title": "Volgográd",
+    "image": "kep/f1744.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/russia ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 48.71378,
+      "lon": 44.4976
+    },
+    "country": "Oroszország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1753",
+    "title": "Nyizsnyij Novgorod",
+    "image": "kep/f1753.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/russia/nizhniy-novgorod ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 56.32867,
+      "lon": 44.00205
+    },
+    "country": "Oroszország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1467",
+    "title": "Jokohama (Yokohama)",
+    "image": "kep/f1467.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/japan ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 35.43333,
+      "lon": 139.65
+    },
+    "country": "Japán",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1473",
+    "title": "Oszaka (Osaka)",
+    "image": "kep/f1473.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/japan ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 34.69379,
+      "lon": 135.50107
+    },
+    "country": "Japán",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1479",
+    "title": "Tokió",
+    "image": "kep/f1479.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 35.6895,
+      "lon": 139.6917
+    },
+    "country": "Japán",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1487",
+    "title": "Kiotó (Kyoto)",
+    "image": "kep/f1487.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/japan ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 35.02107,
+      "lon": 135.75385
+    },
+    "country": "Japán",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1468",
+    "title": "Kanton",
+    "image": "kep/f1468.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/china ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 23.11667,
+      "lon": 113.25
+    },
+    "country": "Kína",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1474",
+    "title": "Peking",
+    "image": "kep/f1474.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 39.9075,
+      "lon": 116.3972
+    },
+    "country": "Kína",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1476",
+    "title": "Sanghaj",
+    "image": "kep/f1476.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/china ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 31.22222,
+      "lon": 121.45806
+    },
+    "country": "Kína",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1483",
+    "title": "Vuhan",
+    "image": "kep/f1483.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/china ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 30.58333,
+      "lon": 114.26667
+    },
+    "country": "Kína",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1490",
+    "title": "Sencsen",
+    "image": "kep/f1490.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/china ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 22.54554,
+      "lon": 114.0683
+    },
+    "country": "Kína",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1470",
+    "title": "Manila",
+    "image": "kep/f1470.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 14.6042,
+      "lon": 120.9822
+    },
+    "country": "Fülöp-szigetek",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1471",
+    "title": "Mekka",
+    "image": "kep/f1471.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/saudi-arabia ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 21.42664,
+      "lon": 39.82563
+    },
+    "country": "Szaúd-Arábia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1475",
+    "title": "Rijád",
+    "image": "kep/f1475.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 24.6877,
+      "lon": 46.7219
+    },
+    "country": "Szaúd-Arábia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1477",
+    "title": "Szöul",
+    "image": "kep/f1477.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 37.566,
+      "lon": 126.9784
+    },
+    "country": "Dél-Korea",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1478",
+    "title": "Teherán",
+    "image": "kep/f1478.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 35.6944,
+      "lon": 51.4215
+    },
+    "country": "Irán",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1648",
+    "title": "Athén",
+    "image": "kep/f1648.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 37.9838,
+      "lon": 23.7278
+    },
+    "country": "Görögország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1755",
+    "title": "Thesszaloniki (Szaloniki)",
+    "image": "kep/f1755.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/greece ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 40.64072,
+      "lon": 22.93493
+    },
+    "country": "Görögország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1649",
+    "title": "Barcelona",
+    "image": "kep/f1649.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/spain ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 41.38879,
+      "lon": 2.15899
+    },
+    "country": "Spanyolország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1697",
+    "title": "Madrid",
+    "image": "kep/f1697.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 40.4165,
+      "lon": -3.7026
+    },
+    "country": "Spanyolország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1748",
+    "title": "Bilbao",
+    "image": "kep/f1748.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/spain ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 43.26271,
+      "lon": -2.92528
+    },
+    "country": "Spanyolország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1754",
+    "title": "Sevilla",
+    "image": "kep/f1754.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/spain ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 37.38283,
+      "lon": -5.97317
+    },
+    "country": "Spanyolország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1650",
+    "title": "Belgrád",
+    "image": "kep/f1650.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 44.804,
+      "lon": 20.4651
+    },
+    "country": "Szerbia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1730",
+    "title": "Szabadka",
+    "image": "kep/f1730.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/serbia ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 46.1,
+      "lon": 19.66667
+    },
+    "country": "Szerbia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1739",
+    "title": "Újvidék",
+    "image": "kep/f1739.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/serbia ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 45.25167,
+      "lon": 19.83694
+    },
+    "country": "Szerbia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1651",
+    "title": "Beregszász",
+    "image": "kep/f1651.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://en.wikipedia.org/wiki/Berehove ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 48.20556,
+      "lon": 22.64722
+    },
+    "country": "Ukrajna",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1662",
+    "title": "Csernobil",
+    "image": "kep/f1662.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://mapcarta.com/hu/Csernobil ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 51.2705,
+      "lon": 30.2196
+    },
+    "country": "Ukrajna",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1664",
+    "title": "Doneck",
+    "image": "kep/f1664.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/ukraine ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 48.023,
+      "lon": 37.80224
+    },
+    "country": "Ukrajna",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1684",
+    "title": "Kijev",
+    "image": "kep/f1684.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 50.4547,
+      "lon": 30.5238
+    },
+    "country": "Ukrajna",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1703",
+    "title": "Munkács",
+    "image": "kep/f1703.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geonames.org/700646/mukachevo.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 48.44248,
+      "lon": 22.718
+    },
+    "country": "Ukrajna",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1708",
+    "title": "Odessza",
+    "image": "kep/f1708.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/ukraine ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 46.48572,
+      "lon": 30.74383
+    },
+    "country": "Ukrajna",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1740",
+    "title": "Ungvár",
+    "image": "kep/f1740.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/ukraine/uzhgorod ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 48.6242,
+      "lon": 22.2947
+    },
+    "country": "Ukrajna",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1652",
+    "title": "Berlin",
+    "image": "kep/f1652.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 52.5244,
+      "lon": 13.4105
+    },
+    "country": "Németország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1657",
+    "title": "Bréma",
+    "image": "kep/f1657.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/germany ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 53.07582,
+      "lon": 8.80717
+    },
+    "country": "Németország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1665",
+    "title": "Dortmund",
+    "image": "kep/f1665.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/germany ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 51.51494,
+      "lon": 7.466
+    },
+    "country": "Németország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1666",
+    "title": "Drezda",
+    "image": "kep/f1666.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/germany ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 51.05089,
+      "lon": 13.73832
+    },
+    "country": "Németország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1669",
+    "title": "Duisburg",
+    "image": "kep/f1669.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/germany ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 51.43247,
+      "lon": 6.76516
+    },
+    "country": "Németország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1672",
+    "title": "Frankfurt am Main",
+    "image": "kep/f1672.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/germany ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 50.11552,
+      "lon": 8.68417
+    },
+    "country": "Németország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1679",
+    "title": "Hamburg",
+    "image": "kep/f1679.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/germany ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 53.55073,
+      "lon": 9.99302
+    },
+    "country": "Németország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1687",
+    "title": "Köln",
+    "image": "kep/f1687.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/germany ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 50.93333,
+      "lon": 6.95
+    },
+    "country": "Németország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1690",
+    "title": "Lipcse",
+    "image": "kep/f1690.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/germany ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 51.33962,
+      "lon": 12.37129
+    },
+    "country": "Németország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1705",
+    "title": "München",
+    "image": "kep/f1705.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/germany ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 48.13743,
+      "lon": 11.57549
+    },
+    "country": "Németország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1721",
+    "title": "Rostock",
+    "image": "kep/f1721.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/germany/rostock ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 54.0887,
+      "lon": 12.14049
+    },
+    "country": "Németország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1729",
+    "title": "Stuttgart",
+    "image": "kep/f1729.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/germany ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 48.78232,
+      "lon": 9.17702
+    },
+    "country": "Németország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1653",
+    "title": "Bern",
+    "image": "kep/f1653.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 46.9481,
+      "lon": 7.4474
+    },
+    "country": "Svájc",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1674",
+    "title": "Genf",
+    "image": "kep/f1674.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/switzerland ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 46.20222,
+      "lon": 6.14569
+    },
+    "country": "Svájc",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1746",
+    "title": "Zürich",
+    "image": "kep/f1746.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/switzerland ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 47.36667,
+      "lon": 8.55
+    },
+    "country": "Svájc",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1654",
+    "title": "Bécs",
+    "image": "kep/f1654.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 48.2085,
+      "lon": 16.3721
+    },
+    "country": "Ausztria",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1678",
+    "title": "Graz",
+    "image": "kep/f1678.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/austria ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 47.06733,
+      "lon": 15.44197
+    },
+    "country": "Ausztria",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1689",
+    "title": "Linz",
+    "image": "kep/f1689.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/austria ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 48.30639,
+      "lon": 14.28611
+    },
+    "country": "Ausztria",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1724",
+    "title": "Salzburg",
+    "image": "kep/f1724.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/austria ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 47.79941,
+      "lon": 13.04399
+    },
+    "country": "Ausztria",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1655",
+    "title": "Birmingham",
+    "image": "kep/f1655.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/united-kingdom ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 52.48142,
+      "lon": -1.89983
+    },
+    "country": "Egyesült Királyság",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1677",
+    "title": "Glasgow",
+    "image": "kep/f1677.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/united-kingdom ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 55.86515,
+      "lon": -4.25763
+    },
+    "country": "Egyesült Királyság",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1692",
+    "title": "Liverpool",
+    "image": "kep/f1692.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/united-kingdom ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 53.41058,
+      "lon": -2.97794
+    },
+    "country": "Egyesült Királyság",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1694",
+    "title": "London",
+    "image": "kep/f1694.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 51.5085,
+      "lon": -0.1257
+    },
+    "country": "Egyesült Királyság",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1698",
+    "title": "Manchester",
+    "image": "kep/f1698.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/united-kingdom ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 53.48095,
+      "lon": -2.23743
+    },
+    "country": "Egyesült Királyság",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1656",
+    "title": "Brassó",
+    "image": "kep/f1656.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/romania ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 45.64861,
+      "lon": 25.60613
+    },
+    "country": "Románia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1660",
+    "title": "Bukarest",
+    "image": "kep/f1660.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 44.4323,
+      "lon": 26.1063
+    },
+    "country": "Románia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1661",
+    "title": "Constanţa",
+    "image": "kep/f1661.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/romania ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 44.18073,
+      "lon": 28.63432
+    },
+    "country": "Románia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1663",
+    "title": "Csíkszereda",
+    "image": "kep/f1663.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/romania/miercurea-ciuc ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 46.35,
+      "lon": 25.8
+    },
+    "country": "Románia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1685",
+    "title": "Kolozsvár",
+    "image": "kep/f1685.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/romania ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 46.76667,
+      "lon": 23.6
+    },
+    "country": "Románia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1699",
+    "title": "Marosvásárhely",
+    "image": "kep/f1699.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/romania/targu-mures ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 46.54245,
+      "lon": 24.55747
+    },
+    "country": "Románia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1706",
+    "title": "Nagyvárad",
+    "image": "kep/f1706.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/romania ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 47.0458,
+      "lon": 21.91833
+    },
+    "country": "Románia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1712",
+    "title": "Ploieşti",
+    "image": "kep/f1712.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/romania/ploiesti ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 44.95,
+      "lon": 26.01667
+    },
+    "country": "Románia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1733",
+    "title": "Székelyudvarhely",
+    "image": "kep/f1733.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/romania/odorheiu-secuiesc ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 46.3,
+      "lon": 25.3
+    },
+    "country": "Románia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1736",
+    "title": "Temesvár",
+    "image": "kep/f1736.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/romania ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 45.75372,
+      "lon": 21.22571
+    },
+    "country": "Románia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1658",
+    "title": "Brno",
+    "image": "kep/f1658.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/czechia ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 49.19522,
+      "lon": 16.60796
+    },
+    "country": "Csehország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1681",
+    "title": "Karlovy Vary",
+    "image": "kep/f1681.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/czechia/karlovy-vary ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 50.23271,
+      "lon": 12.87117
+    },
+    "country": "Csehország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1710",
+    "title": "Ostrava",
+    "image": "kep/f1710.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/czechia ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 49.83465,
+      "lon": 18.28204
+    },
+    "country": "Csehország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1713",
+    "title": "Plzeň",
+    "image": "kep/f1713.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/czechia ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 49.74747,
+      "lon": 13.37759
+    },
+    "country": "Csehország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1716",
+    "title": "Prága",
+    "image": "kep/f1716.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 50.088,
+      "lon": 14.4208
+    },
+    "country": "Csehország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1659",
+    "title": "Brüsszel",
+    "image": "kep/f1659.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 50.8505,
+      "lon": 4.3488
+    },
+    "country": "Belgium",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1747",
+    "title": "Antwerpen",
+    "image": "kep/f1747.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/belgium ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 51.22047,
+      "lon": 4.40026
+    },
+    "country": "Belgium",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1667",
+    "title": "Dublin",
+    "image": "kep/f1667.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 53.3331,
+      "lon": -6.2489
+    },
+    "country": "Írország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1668",
+    "title": "Dubrovnik",
+    "image": "kep/f1668.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/croatia/dubrovnik ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 42.64125,
+      "lon": 18.10909
+    },
+    "country": "Horvátország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1670",
+    "title": "Eszék",
+    "image": "kep/f1670.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/croatia ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 45.55066,
+      "lon": 18.6942
+    },
+    "country": "Horvátország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1671",
+    "title": "Fiume (Rijeka)",
+    "image": "kep/f1671.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/croatia ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 45.32673,
+      "lon": 14.44241
+    },
+    "country": "Horvátország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1726",
+    "title": "Split",
+    "image": "kep/f1726.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/croatia ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 43.50891,
+      "lon": 16.43915
+    },
+    "country": "Horvátország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1745",
+    "title": "Zágráb",
+    "image": "kep/f1745.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 45.8144,
+      "lon": 15.978
+    },
+    "country": "Horvátország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1673",
+    "title": "Gdańsk",
+    "image": "kep/f1673.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/poland ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 54.35227,
+      "lon": 18.64912
+    },
+    "country": "Lengyelország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1683",
+    "title": "Katowice",
+    "image": "kep/f1683.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/poland ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 50.2597,
+      "lon": 19.02173
+    },
+    "country": "Lengyelország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1688",
+    "title": "Krakkó",
+    "image": "kep/f1688.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/poland ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 50.06143,
+      "lon": 19.93658
+    },
+    "country": "Lengyelország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1741",
+    "title": "Varsó",
+    "image": "kep/f1741.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 52.2298,
+      "lon": 21.0118
+    },
+    "country": "Lengyelország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1675",
+    "title": "Genova",
+    "image": "kep/f1675.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/italy ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 44.40478,
+      "lon": 8.94439
+    },
+    "country": "Olaszország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1701",
+    "title": "Milánó",
+    "image": "kep/f1701.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/italy ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 45.46427,
+      "lon": 9.18951
+    },
+    "country": "Olaszország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1707",
+    "title": "Nápoly",
+    "image": "kep/f1707.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/italy ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 40.85216,
+      "lon": 14.26811
+    },
+    "country": "Olaszország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1723",
+    "title": "Róma",
+    "image": "kep/f1723.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 41.8919,
+      "lon": 12.5113
+    },
+    "country": "Olaszország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1737",
+    "title": "Torino",
+    "image": "kep/f1737.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/italy ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 45.07049,
+      "lon": 7.68682
+    },
+    "country": "Olaszország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1738",
+    "title": "Trieszt",
+    "image": "kep/f1738.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/italy/trieste ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 45.64953,
+      "lon": 13.77678
+    },
+    "country": "Olaszország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1742",
+    "title": "Velence",
+    "image": "kep/f1742.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/italy/venice ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 45.43713,
+      "lon": 12.33265
+    },
+    "country": "Olaszország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1680",
+    "title": "Helsinki",
+    "image": "kep/f1680.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 60.1695,
+      "lon": 24.9354
+    },
+    "country": "Finnország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1682",
+    "title": "Kassa",
+    "image": "kep/f1682.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/slovakia ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 48.71441,
+      "lon": 21.25802
+    },
+    "country": "Szlovákia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1715",
+    "title": "Pozsony",
+    "image": "kep/f1715.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 48.1482,
+      "lon": 17.1067
+    },
+    "country": "Szlovákia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1719",
+    "title": "Révkomárom",
+    "image": "kep/f1719.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geonames.org/3059436/komarno.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 47.76356,
+      "lon": 18.12263
+    },
+    "country": "Szlovákia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1686",
+    "title": "Koppenhága",
+    "image": "kep/f1686.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 55.6759,
+      "lon": 12.5655
+    },
+    "country": "Dánia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1691",
+    "title": "Lisszabon",
+    "image": "kep/f1691.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 38.7251,
+      "lon": -9.1498
+    },
+    "country": "Portugália",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1693",
+    "title": "Ljubljana",
+    "image": "kep/f1693.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 46.0511,
+      "lon": 14.5051
+    },
+    "country": "Szlovénia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1695",
+    "title": "Luxembourg",
+    "image": "kep/f1695.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 49.6098,
+      "lon": 6.1327
+    },
+    "country": "Luxemburg",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1696",
+    "title": "Lyon",
+    "image": "kep/f1696.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/france ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 45.74906,
+      "lon": 4.84789
+    },
+    "country": "Franciaország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1700",
+    "title": "Marseille",
+    "image": "kep/f1700.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/france ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 43.29695,
+      "lon": 5.38107
+    },
+    "country": "Franciaország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1711",
+    "title": "Párizs",
+    "image": "kep/f1711.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 48.8534,
+      "lon": 2.3488
+    },
+    "country": "Franciaország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1728",
+    "title": "Strasbourg",
+    "image": "kep/f1728.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/france ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 48.58392,
+      "lon": 7.74553
+    },
+    "country": "Franciaország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1709",
+    "title": "Oslo",
+    "image": "kep/f1709.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 59.9127,
+      "lon": 10.7461
+    },
+    "country": "Norvégia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1714",
+    "title": "Podgorica",
+    "image": "kep/f1714.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 42.4412,
+      "lon": 19.2631
+    },
+    "country": "Montenegró",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1717",
+    "title": "Priština",
+    "image": "kep/f1717.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 42.6727,
+      "lon": 21.1669
+    },
+    "country": "Koszovó",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1718",
+    "title": "Reykjavík",
+    "image": "kep/f1718.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 64.1355,
+      "lon": -21.8954
+    },
+    "country": "Izland",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1720",
+    "title": "Riga",
+    "image": "kep/f1720.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 56.946,
+      "lon": 24.1059
+    },
+    "country": "Lettország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1722",
+    "title": "Rotterdam",
+    "image": "kep/f1722.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/netherlands ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 51.9225,
+      "lon": 4.47917
+    },
+    "country": "Hollandia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1751",
+    "title": "Hága",
+    "image": "kep/f1751.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/netherlands ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 52.07667,
+      "lon": 4.29861
+    },
+    "country": "Hollandia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1725",
+    "title": "Skopje (Szkopje)",
+    "image": "kep/f1725.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 41.9965,
+      "lon": 21.4314
+    },
+    "country": "Észak-Macedónia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1727",
+    "title": "Stockholm",
+    "image": "kep/f1727.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 59.3294,
+      "lon": 18.0687
+    },
+    "country": "Svédország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1750",
+    "title": "Göteborg",
+    "image": "kep/f1750.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/sweden ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 57.70716,
+      "lon": 11.96679
+    },
+    "country": "Svédország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1731",
+    "title": "Szarajevó",
+    "image": "kep/f1731.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 43.8486,
+      "lon": 18.3564
+    },
+    "country": "Bosznia-Hercegovina",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1734",
+    "title": "Szófia",
+    "image": "kep/f1734.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 42.6975,
+      "lon": 23.3241
+    },
+    "country": "Bulgária",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1735",
+    "title": "Tallinn",
+    "image": "kep/f1735.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 59.437,
+      "lon": 24.7535
+    },
+    "country": "Észtország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1743",
+    "title": "Vilnius",
+    "image": "kep/f1743.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 54.6892,
+      "lon": 25.2798
+    },
+    "country": "Litvánia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1749",
+    "title": "Chișinău",
+    "image": "kep/f1749.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 47.009,
+      "lon": 28.8594
+    },
+    "country": "Moldova",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1752",
+    "title": "Minszk",
+    "image": "kep/f1752.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 53.9002,
+      "lon": 27.5665
+    },
+    "country": "Fehéroroszország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1756",
+    "title": "Tirana",
+    "image": "kep/f1756.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geolocatify.com/reference/world-capitals.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 41.3274,
+      "lon": 19.8187
+    },
+    "country": "Albánia",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1880",
+    "title": "Kőszeg",
+    "image": "kep/f1880.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/koszeg ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 47.38922,
+      "lon": 16.541
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1881",
+    "title": "Makó",
+    "image": "kep/f1881.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/mako ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 46.21667,
+      "lon": 20.48333
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1883",
+    "title": "Mohács",
+    "image": "kep/f1883.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/mohacs ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 45.9902,
+      "lon": 18.68621
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1886",
+    "title": "Orosháza",
+    "image": "kep/f1886.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/oroshaza ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 46.56667,
+      "lon": 20.66667
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1888",
+    "title": "Paks",
+    "image": "kep/f1888.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/paks ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 46.6221,
+      "lon": 18.85569
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1889",
+    "title": "Pápa",
+    "image": "kep/f1889.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/papa ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 47.33004,
+      "lon": 17.4674
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1893",
+    "title": "Siófok",
+    "image": "kep/f1893.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://en.wikipedia.org/wiki/Si%C3%B3fok ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 46.92393,
+      "lon": 18.09012
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1899",
+    "title": "Szentendre",
+    "image": "kep/f1899.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/szentendre ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 47.66943,
+      "lon": 19.07561
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1900",
+    "title": "Szentgotthárd",
+    "image": "kep/f1900.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://mapcarta.com/Szentgotth%C3%A1rd ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 46.9529,
+      "lon": 16.2749
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1895",
+    "title": "Százhalombatta",
+    "image": "kep/f1895.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/szazhalombatta ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 47.32949,
+      "lon": 18.93878
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1892",
+    "title": "Sárospatak",
+    "image": "kep/f1892.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://mapcarta.com/S%C3%A1rospatak ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 48.3217,
+      "lon": 21.5656
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1903",
+    "title": "Tata",
+    "image": "kep/f1903.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/tata ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 47.65289,
+      "lon": 18.31838
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1905",
+    "title": "Tihany",
+    "image": "kep/f1905.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/tihany ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 46.91369,
+      "lon": 17.88918
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1906",
+    "title": "Tiszaújváros",
+    "image": "kep/f1906.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/tiszaszederken ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 47.93333,
+      "lon": 21.08333
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1907",
+    "title": "Tokaj",
+    "image": "kep/f1907.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://en.wikipedia.org/wiki/Tokaj ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 48.121443,
+      "lon": 21.412468
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1910",
+    "title": "Veresegyház",
+    "image": "kep/f1910.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/veresegyhaz ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 47.6459,
+      "lon": 19.29536
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1911",
+    "title": "Veszprém",
+    "image": "kep/f1911.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 47.09327,
+      "lon": 17.91149
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1912",
+    "title": "Visegrád",
+    "image": "kep/f1912.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/cities/visegrad-pest ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 47.7853,
+      "lon": 18.9709
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1913",
+    "title": "Visonta",
+    "image": "kep/f1913.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.mindat.org/feature-714009.html ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 47.78,
+      "lon": 20.02905
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1908",
+    "title": "Vác",
+    "image": "kep/f1908.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/vac ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 47.77591,
+      "lon": 19.13612
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1909",
+    "title": "Várpalota",
+    "image": "kep/f1909.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/varpalota ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 47.19936,
+      "lon": 18.13954
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1915",
+    "title": "Zalakaros",
+    "image": "kep/f1915.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://mapcarta.com/Zalakaros ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 46.5608,
+      "lon": 17.1222
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1916",
+    "title": "Záhony",
+    "image": "kep/f1916.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://www.geodatos.net/en/coordinates/hungary/zahony ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 48.40906,
+      "lon": 22.17614
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  },
+  {
+    "sourceId": "f1887",
+    "title": "Ózd",
+    "image": "kep/f1887.webp",
+    "imageType": "gis_reference_map",
+    "source": "https://en.wikipedia.org/wiki/%C3%93zd ; Natural Earth 1:10m Admin 0/1 v4.1.0, QGIS world_map.gpkg (2019): https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+    "coordinates": {
+      "lat": 48.217,
+      "lon": 20.3
+    },
+    "country": "Magyarország",
+    "mapKind": "locality_point",
+    "note": "Forrásolt közelítő települési hely, nem településhatár; 2019-es generalizált adminisztratív háttér. Nem DEM vagy navigációs térkép."
+  }
+]

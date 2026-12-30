@@ -1,0 +1,239 @@
+[
+ {
+  "id": "domborzat",
+  "name": "A Föld domborzata",
+  "view": [
+   11,
+   -6,
+   0,
+   38,
+   0
+  ],
+  "layers": [
+   "terrain",
+   "bathymetry",
+   "lakes"
+  ],
+  "exag": "auto",
+  "tasks": [
+   "Hol sorakoznak a legmagasabb hegységek és a legmélyebb árkok? Keress olyan helyet, ahol egymás mellett vannak.",
+   "Miért futnak óceáni hátságok az Atlanti-óceán közepén, és miért nincs ott mélytengeri ároksorozat?",
+   "Kapcsold be a lemezhatárokat, majd állítsd a túlmagasítást 50×-re, végül 5×-re. Mi változik, és mi nem?",
+   "A túlmagasítás csak a szemléltetést segíti. A Föld valódi domborzata ekkora méretben szinte simának látszana."
+  ]
+ },
+ {
+  "id": "karpat",
+  "name": "Kárpát-medence",
+  "view": [
+   19.6,
+   46.9,
+   0.27,
+   48,
+   0
+  ],
+  "layers": [
+   "terrain",
+   "bathymetry",
+   "borders",
+   "capitals",
+   "cities",
+   "rivers",
+   "lakes"
+  ],
+  "exag": "auto",
+  "section": [
+   [
+    14.5,
+    47.3
+   ],
+   [
+    26.5,
+    46.3
+   ]
+  ],
+  "tasks": [
+   "Olvasd le a metszetről: milyen magas az Alföld, és milyen magas a két hegységkeret?",
+   "Miért gyűlnek össze a folyók a medence közepén?",
+   "Vegyél fel új metszetet észak–déli irányban a Tátrától az Al-Dunáig.",
+   "A metszet kb. 9 km-es cellák átlagából készül, ezért a csúcsok alacsonyabbak a térképeken megadottnál."
+  ]
+ },
+ {
+  "id": "szel",
+  "name": "A nagy földi szélrendszerek",
+  "view": [
+   11,
+   -6,
+   0,
+   30,
+   0
+  ],
+  "layers": [
+   "terrain",
+   "bathymetry",
+   "wind_10m",
+   "wind_speed"
+  ],
+  "exag": "auto",
+  "play": 1,
+  "tasks": [
+   "Keresd meg a passzátszelek övét és a déli félteke erős nyugati szeleit. Hol a leggyengébb a szél?",
+   "Miért erősebb a szél a déli óceánok felett, mint az északi mérsékelt övben?",
+   "Léptesd végig a két napot. Melyik ciklon mozdul el, és merre forog?",
+   "Ez két novemberi nap 2016-ból. Egyetlen időpont nem bizonyítja az éghajlati átlagot."
+  ]
+ },
+ {
+  "id": "jet",
+  "name": "Futóáramlás a magasban",
+  "view": [
+   -35,
+   42,
+   2.4,
+   42,
+   0
+  ],
+  "layers": [
+   "terrain",
+   "bathymetry",
+   "jetstream",
+   "jet_speed"
+  ],
+  "exag": "auto",
+  "play": 1,
+  "tasks": [
+   "Hol a leggyorsabb az áramlás, és merre kanyarog?",
+   "Hogyan függ össze az erős szél a sarki hideg és a trópusi meleg levegő határával?",
+   "Váltsd a színezést a 300 hPa-os szint magasságára. Hol a legsűrűbb a változás?",
+   "A szelet a nyomásszint lejtéséből számoltuk. Az Egyenlítő közelében ez a módszer nem működik."
+  ]
+ },
+ {
+  "id": "lemez",
+  "name": "Lemezhatárok és földrengések",
+  "view": [
+   150,
+   5,
+   4.2,
+   36,
+   0
+  ],
+  "layers": [
+   "terrain",
+   "bathymetry",
+   "plate_bounds",
+   "earthquakes"
+  ],
+  "exag": "auto",
+  "tasks": [
+   "Hol vannak a mély fészkű rengések, és milyen lemezhatár mellett?",
+   "Miért csak sekély rengések kísérik az óceáni hátságokat?",
+   "Kattints egy szubdukciós határ közelébe, és olvasd le a lemezek relatív sebességét.",
+   "Egyetlen hét rengései látszanak. A csendes területeken is lehet földrengés, és a magnitúdó nem a helyi károk mértéke."
+  ]
+ },
+ {
+  "id": "nepesseg",
+  "name": "Népesség és népsűrűség",
+  "view": [
+   40,
+   12,
+   0,
+   28,
+   0
+  ],
+  "layers": [
+   "terrain",
+   "bathymetry",
+   "borders",
+   "population_total",
+   "pop_country_density"
+  ],
+  "exag": "auto",
+  "year": 2025,
+  "tasks": [
+   "Keress országot, amelynek nagy a népessége, de kicsi a népsűrűsége, és fordítva.",
+   "Miért félrevezető Egyiptom vagy Oroszország országos átlaga?",
+   "Húzd az évet 1960-tól a legutóbbi évig. Hol nőtt a leggyorsabban a népesség?",
+   "Az országos átlag nem mutatja, hol élnek az emberek az országon belül."
+  ]
+ },
+ {
+  "id": "gdp",
+  "name": "GDP: összesen és egy főre",
+  "view": [
+   30,
+   18,
+   0,
+   28,
+   0
+  ],
+  "layers": [
+   "terrain",
+   "bathymetry",
+   "borders",
+   "gdp_total",
+   "gdp_pc"
+  ],
+  "exag": "auto",
+  "year": 2023,
+  "tasks": [
+   "Melyik országnak nagy a GDP-je, de alacsony az egy főre jutó értéke?",
+   "Mi okozhat magas egy főre jutó GDP-t egy kis népességű országban?",
+   "Hasonlítsd össze Magyarországot és szomszédait két különböző évben.",
+   "A folyó áras adat az árfolyammal és az inflációval is változik. Az életszínvonalat önmagában nem méri."
+  ]
+ },
+ {
+  "id": "emberek",
+  "name": "Hol élnek az emberek?",
+  "view": [
+   78,
+   21,
+   3.1,
+   50,
+   -12
+  ],
+  "layers": [
+   "terrain",
+   "bathymetry",
+   "population_density",
+   "capitals"
+  ],
+  "exag": "auto",
+  "tasks": [
+   "Keresd meg a három legnagyobb összefüggő népességtömörülést. Milyen folyók mentén emelkedik ki a felszín?",
+   "Miért látszik keskeny gerincnek a Nílus völgye, és miért sík a Szahara vagy Szibéria belseje?",
+   "Kapcsold be az országos átlagos népsűrűséget. Mit takar el az országátlag Egyiptomnál és Kínánál?",
+   "A kiemelkedés nem hegy, hanem fő/km². A magasság nem egyenesen arányos: a nagyon sűrű városokat összenyomja, hogy a ritkábban lakott térségek is látsszanak."
+  ]
+ },
+ {
+  "id": "gomb",
+  "name": "Földgömb: szelek és tüzek",
+  "globe": 1,
+  "view": [
+   20,
+   12,
+   9,
+   0,
+   0
+  ],
+  "layers": [
+   "terrain",
+   "bathymetry",
+   "wind_10m",
+   "active_fire",
+   "borders"
+  ],
+  "exag": "auto",
+  "play": 1,
+  "tasks": [
+   "Forgasd meg a földgömböt. Mely térségekben sűrűsödnek a tüzek?",
+   "Miért van sok tűz a szavannák száraz évszakában, és miért kevés a sivatagban vagy az esőerdő belsejében?",
+   "Válts síktérképre a G billentyűvel. Hogyan változik Grönland és Afrika alakja, és mi marad azonos?",
+   "A szél 2016-os, a tüzek 2018-asak. A két réteg együtt nem bizonyít ok-okozati kapcsolatot."
+  ]
+ }
+]

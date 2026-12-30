@@ -1,0 +1,703 @@
+{
+ "tortenelem": {
+  "cim": "Tanulj meg történelmet tanulni!",
+  "alcim": "KorTér – Tanulásmódszertani útmutató",
+  "celcsoport": "Középiskolások és érettségire készülők",
+  "alapelv": [
+   "Megérteni",
+   "Rendszerezni",
+   "Felidézni",
+   "Alkalmazni",
+   "Ismételni"
+  ],
+  "pillerek": [
+   {
+    "cim": "Idő",
+    "kerdes": "Mikor történt?",
+    "jel": "◷"
+   },
+   {
+    "cim": "Tér",
+    "kerdes": "Hol történt?",
+    "jel": "⌖"
+   },
+   {
+    "cim": "Szereplők",
+    "kerdes": "Kik vettek részt benne?",
+    "jel": "♙"
+   },
+   {
+    "cim": "Okok és következmények",
+    "kerdes": "Miért történt, és mi változott?",
+    "jel": "↔"
+   },
+   {
+    "cim": "Források és bizonyítékok",
+    "kerdes": "Honnan tudjuk, hogy mi történt?",
+    "jel": "▤"
+   }
+  ],
+  "modszerek": [
+   {
+    "cim": "Aktív felidézés",
+    "kategoria": "Kiemelten ajánlott",
+    "leiras": "Olvasd el a tananyagot, csukd be a könyvet, és mondd el segítség nélkül a lényeget. Ellenőrizd a válaszaidat, és javítsd a hibákat.",
+    "pelda": "Sorold fel emlékezetből a földrajzi felfedezések három okát!",
+    "funkcio": "Felidézőkártyák és önellenőrző kérdések",
+    "to": "/tanulas?ful=fogalmak"
+   },
+   {
+    "cim": "Időben elosztott ismétlés",
+    "kategoria": "Kiemelten ajánlott",
+    "leiras": "Térj vissza több napon át ugyanahhoz a tananyaghoz. A bizonytalan részeket ismételd gyakrabban.",
+    "pelda": "Ismételd át Kolumbusz útját holnap, három nap múlva, majd egy hét múlva.",
+    "funkcio": "Ismétlési naptár",
+    "to": "/haladasom"
+   },
+   {
+    "cim": "Cornell-jegyzetelés",
+    "kategoria": "Kiegészítő",
+    "leiras": "A bal oldalon írj kérdéseket, a jobb oldalon lényeges információkat, alul rövid saját összefoglalást. Takard le a jobb oldalt, és válaszolj a kérdésekre.",
+    "pelda": "Kérdés: Miért kerestek új útvonalakat? Jegyzet: Ázsia áruinak elérése, közvetítő kereskedelem, hajózási ismeretek.",
+    "funkcio": "Cornell-jegyzetműhely",
+    "to": "/tanulas?ful=cornell"
+   },
+   {
+    "cim": "Gondolattérkép",
+    "kategoria": "Kiegészítő",
+    "leiras": "A központi témából kiindulva csoportosítsd az információkat. Az ágak között jelöld az összefüggéseket. Próbáld emlékezetből újra felépíteni a térképet.",
+    "pelda": "Felfedezések: okok, hajózás, szereplők, eredmények, következmények.",
+    "funkcio": "Gondolattérképek",
+    "to": "/tanulas?ful=terkep"
+   },
+   {
+    "cim": "Idővonal",
+    "kategoria": "Kiegészítő",
+    "leiras": "Állítsd időrendbe az eseményeket, és keresd meg a fordulópontokat, előzményeket és következményeket.",
+    "pelda": "1488 – Dias; 1492 – Kolumbusz; 1498 – da Gama; 1519–1522 – első körülhajózás.",
+    "funkcio": "Interaktív kronológia",
+    "to": "/tanulas"
+   },
+   {
+    "cim": "Saját szavas magyarázat",
+    "kategoria": "Ajánlott",
+    "leiras": "Magyarázd el egyszerűen a témát, mintha egy osztálytársadnak tanítanád. Amit nem tudsz világosan elmondani, azt nézd át újra.",
+    "pelda": "Miért volt fontos az új tengeri útvonalak megtalálása?",
+    "funkcio": "Magyarázd el!",
+    "to": "/szobeli"
+   },
+   {
+    "cim": "Ok-okozati lánc",
+    "kategoria": "Kiegészítő",
+    "leiras": "Különítsd el az előzményeket, közvetlen kiváltó tényezőket, az eseményt és következményeit. Egy eseménynek több oka is lehet.",
+    "pelda": "Útvonalak keresése → expedíciók → kereskedelem átalakulása, gyarmatosítás.",
+    "funkcio": "Összefüggéskereső",
+    "to": "/tanulas?ful=ok"
+   },
+   {
+    "cim": "Térképes tanulás",
+    "kategoria": "Kiegészítő",
+    "leiras": "Keresd meg történelmi atlaszban az események helyszíneit. Vizsgáld az útvonalakat, a határokat, a természeti adottságokat.",
+    "pelda": "Kövesd Vasco da Gama útját Portugáliától Afrika megkerülésével Indiáig.",
+    "funkcio": "Térképes gyakorló",
+    "to": "/foldgomb"
+   },
+   {
+    "cim": "Forráselemzés",
+    "kategoria": "Történelmi készség",
+    "leiras": "Kérdezd meg, ki és mikor, milyen céllal készítette a forrást. Vizsgáld meg a nézőpontját, és vesd össze más forrásokkal.",
+    "pelda": "Miben térhet el egy európai hajós beszámolója egy őslakos közösség tapasztalatától?",
+    "funkcio": "Forráslabor",
+    "to": "/forrasok"
+   },
+   {
+    "cim": "Vegyes gyakorlás",
+    "kategoria": "Ajánlott",
+    "leiras": "Váltogasd a kérdéstípusokat és a már feldolgozott témaköröket, hogy megtanuld felismerni és alkalmazni a szükséges tudást.",
+    "pelda": "Egy évszámos feladat után oldj meg egy térképes, majd egy forrásalapú kérdést.",
+    "funkcio": "Vegyes érettségi gyakorló",
+    "to": "/gyakorlok"
+   }
+  ],
+  "mintatema": {
+   "cim": "A nagy földrajzi felfedezések",
+   "kulcsinformaciok": [
+    "Új kereskedelmi útvonalak keresése",
+    "Ázsiai fűszerek és egyéb áruk iránti kereslet",
+    "A hajózási ismeretek fejlődése",
+    "Kolumbusz, Vasco da Gama, Magellán és Elcano",
+    "Gyarmatosítás és a világkereskedelem átalakulása"
+   ],
+   "okozat": [
+    "Útvonalak keresése",
+    "Tengeri expedíciók",
+    "Új területek európai feltérképezése",
+    "Gyarmatosítás és távolsági világkereskedelem bővülése",
+    "Gazdasági és társadalmi átalakulás"
+   ],
+   "idovonal": [
+    {
+     "ev": "1488",
+     "esemeny": "Bartolomeu Dias megkerüli Afrika déli csücskét."
+    },
+    {
+     "ev": "1492",
+     "esemeny": "Kolumbusz eléri a Karib-térséget."
+    },
+    {
+     "ev": "1498",
+     "esemeny": "Vasco da Gama eléri Indiát tengeri úton."
+    },
+    {
+     "ev": "1519–1522",
+     "esemeny": "Magellán expedíciója, amelyet Elcano fejez be, körülhajózza a Földet."
+    }
+   ],
+   "kartyak": [
+    {
+     "kerdes": "Miért kerestek az európaiak új kereskedelmi útvonalakat?",
+     "valasz": "Közvetlenebb hozzáférést kerestek Ázsia áruihoz és új kereskedelmi lehetőségeket."
+    },
+    {
+     "kerdes": "Mi történt 1492-ben?",
+     "valasz": "Kolumbusz Kristóf expedíciója elérte a Karib-térséget."
+    },
+    {
+     "kerdes": "Ki jutott el Indiába Afrika megkerülésével?",
+     "valasz": "Vasco da Gama, 1498-ban."
+    },
+    {
+     "kerdes": "Mi volt a felfedezések egyik fontos gazdasági következménye?",
+     "valasz": "A kontinensek közötti kereskedelmi kapcsolatok kibővülése."
+    },
+    {
+     "kerdes": "Milyen következményekkel járt a gyarmatosítás az őslakosok számára?",
+     "valasz": "Területvesztéssel, erőszakkal, járványokkal és számos közösség pusztulásával."
+    }
+   ]
+  },
+  "tanulasi_ido": [
+   {
+    "cim": "Ráhangolódás, korábbi tudás",
+    "arany": 0.1
+   },
+   {
+    "cim": "Új tananyag megértése",
+    "arany": 0.3
+   },
+   {
+    "cim": "Jegyzetelés és rendszerezés",
+    "arany": 0.2
+   },
+   {
+    "cim": "Aktív felidézés",
+    "arany": 0.3
+   },
+   {
+    "cim": "Hibák javítása",
+    "arany": 0.1
+   }
+  ],
+  "gondolkodas": [
+   [
+    "Mi történt?",
+    "Tárgyi tudás"
+   ],
+   [
+    "Miért történt?",
+    "Ok-okozati gondolkodás"
+   ],
+   [
+    "Mi változott meg?",
+    "Változások felismerése"
+   ],
+   [
+    "Mi maradt változatlan?",
+    "Folytonosság"
+   ],
+   [
+    "Hogyan látták a kortársak?",
+    "Nézőpontok megértése"
+   ],
+   [
+    "Milyen bizonyítékaink vannak?",
+    "Forráskritika"
+   ],
+   [
+    "Miben hasonlít egy másik eseményhez?",
+    "Összehasonlítás"
+   ],
+   [
+    "Miért volt jelentős?",
+    "Történelmi értékelés"
+   ]
+  ],
+  "hibak": [
+   [
+    "Szó szerint bemagolod a tankönyvet.",
+    "Saját szavaiddal mondd el a lényeget."
+   ],
+   [
+    "Minden mondatot kiemelsz.",
+    "Csak a kulcsfogalmakat jelöld."
+   ],
+   [
+    "Kizárólag évszámokat tanulsz.",
+    "Kapcsold eseményekhez és összefüggésekhez."
+   ],
+   [
+    "Mindent az utolsó este tanulsz meg.",
+    "Oszd el több napra."
+   ],
+   [
+    "Csak könnyű feladatokat oldasz meg.",
+    "Gyakorold a bizonytalan területeket."
+   ],
+   [
+    "Elolvasod a megoldásokat.",
+    "Először önállóan válaszolj."
+   ],
+   [
+    "Csak a jegyzet szépségére figyelsz.",
+    "Ellenőrizd, hogy valóban megjegyezted-e."
+   ]
+  ],
+  "onellenorzes": [
+   "Segítség nélkül el tudom mondani a témakör lényegét.",
+   "Ismerem a legfontosabb évszámokat.",
+   "Ismerem a szereplőket és a fogalmakat.",
+   "Térképen is el tudom helyezni az eseményeket.",
+   "Meg tudom magyarázni az események okait.",
+   "Ismerem a következményeket.",
+   "Tudok történelmi forrást értelmezni.",
+   "Képes vagyok önállóan válaszolni esszékérdésre."
+  ],
+  "ajanlasok": [
+   [
+    "Összekeverem az évszámokat",
+    "Idővonal és felidézőkártyák"
+   ],
+   [
+    "Nem értem az események okait",
+    "Ok-okozati lánc"
+   ],
+   [
+    "Nem jegyzem meg a fogalmakat",
+    "Ismétlőkártyák"
+   ],
+   [
+    "Nehezen felelek önállóan",
+    "Saját szavas magyarázat"
+   ],
+   [
+    "Nehezen tájékozódom az atlaszban",
+    "Térképes gyakorlás"
+   ],
+   [
+    "Gyakran elfelejtem a tanultakat",
+    "Ütemezett ismétlés"
+   ],
+   [
+    "Nehezen írok esszét",
+    "Irányított esszéíró műhely"
+   ],
+   [
+    "Nehezen osztom be az időmet",
+    "Személyes tanulási naptár"
+   ]
+  ],
+  "forrasok": [
+   {
+    "cim": "Dunlosky és mtsai. (2013). Improving Students’ Learning With Effective Learning Techniques.",
+    "url": "https://doi.org/10.1177/1529100612453266"
+   },
+   {
+    "cim": "Van Drie & Van Boxtel (2008). Historical Reasoning: Towards a Framework for Analyzing Students’ Reasoning about the Past.",
+    "url": "https://doi.org/10.1007/s10648-007-9056-1"
+   },
+   {
+    "cim": "Institute of Education Sciences. Organizing Instruction and Study to Improve Student Learning.",
+    "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1"
+   },
+   {
+    "cim": "Digital Inquiry Group. Historical Thinking Chart.",
+    "url": "https://www.inquirygroup.org/history-lessons/historical-thinking-chart"
+   }
+  ],
+  "ismetles": [
+   {
+    "nap": 0,
+    "feladat": "Új tananyag feldolgozása"
+   },
+   {
+    "nap": 1,
+    "feladat": "Első önellenőrzés"
+   },
+   {
+    "nap": 3,
+    "feladat": "Fogalmak és összefüggések"
+   },
+   {
+    "nap": 7,
+    "feladat": "Önálló felidézés"
+   },
+   {
+    "nap": 14,
+    "feladat": "Gyakorlófeladatok"
+   },
+   {
+    "nap": 30,
+    "feladat": "Témaköri tudáspróba"
+   }
+  ]
+ },
+ "foldrajz": {
+  "cim": "Tanulj meg földrajzot tanulni!",
+  "alcim": "KorTér – Tanulásmódszertani útmutató",
+  "celcsoport": "Középiskolások és érettségire készülők",
+  "alapelv": [
+   "Megérteni",
+   "Rendszerezni",
+   "Felidézni",
+   "Alkalmazni",
+   "Ismételni"
+  ],
+  "pillerek": [
+   {
+    "cim": "Tér",
+    "kerdes": "Hol található, hol zajlik?",
+    "jel": "⌖"
+   },
+   {
+    "cim": "Folyamatok",
+    "kerdes": "Hogyan megy végbe?",
+    "jel": "↻"
+   },
+   {
+    "cim": "Okok és következmények",
+    "kerdes": "Miért éppen ott és úgy?",
+    "jel": "↔"
+   },
+   {
+    "cim": "Ember és környezet",
+    "kerdes": "Hogyan hat az emberre, és az ember rá?",
+    "jel": "♲"
+   },
+   {
+    "cim": "Adatok és ábrák",
+    "kerdes": "Mit mutatnak a térképek és diagramok?",
+    "jel": "▥"
+   }
+  ],
+  "modszerek": [
+   {
+    "cim": "Aktív felidézés",
+    "kategoria": "Kiemelten ajánlott",
+    "leiras": "Olvasd el a leckét, csukd be a könyvet, és mondd el segítség nélkül a lényeget. Ellenőrizd a válaszaidat, és javítsd a hibákat.",
+    "pelda": "Sorold fel emlékezetből a kőzetlemez-szegélyek három típusát!",
+    "funkcio": "Felidézőkártyák és önellenőrző kérdések",
+    "to": "/tanulas?ful=fogalmak"
+   },
+   {
+    "cim": "Időben elosztott ismétlés",
+    "kategoria": "Kiemelten ajánlott",
+    "leiras": "Térj vissza több napon át ugyanahhoz a tananyaghoz. A bizonytalan részeket ismételd gyakrabban.",
+    "pelda": "Ismételd át a lemezmozgásokat holnap, három nap múlva, majd egy hét múlva.",
+    "funkcio": "Ismétlési naptár",
+    "to": "/haladasom"
+   },
+   {
+    "cim": "Cornell-jegyzetelés",
+    "kategoria": "Kiegészítő",
+    "leiras": "A bal oldalon írj kérdéseket, a jobb oldalon lényeges információkat, alul rövid saját összefoglalást. Takard le a jobb oldalt, és válaszolj a kérdésekre.",
+    "pelda": "Kérdés: Hogyan keletkezik a gyűrthegység? Jegyzet: két szárazföldi kőzetlemez ütközik, a rétegek meggyűrődnek, pl. Himalája.",
+    "funkcio": "Cornell-jegyzetműhely",
+    "to": "/tanulas?ful=cornell"
+   },
+   {
+    "cim": "Gondolattérkép",
+    "kategoria": "Kiegészítő",
+    "leiras": "A központi fogalomból kiindulva csoportosítsd az információkat. Az ágak között jelöld az összefüggéseket. Próbáld emlékezetből újra felépíteni a térképet.",
+    "pelda": "Lemeztektonika: hajtóerő, lemezszegélyek, felszínformák, földrengés, vulkánosság.",
+    "funkcio": "Gondolattérképek",
+    "to": "/tanulas?ful=terkep"
+   },
+   {
+    "cim": "Folyamatábra",
+    "kategoria": "Kiegészítő",
+    "leiras": "Rajzold le lépésről lépésre, hogyan zajlik egy természeti vagy társadalmi folyamat. Jelöld a nyilakkal, mi miből következik.",
+    "pelda": "Köpenyáramlás → lemezmozgás → alábukás → mélytengeri árok és vulkáni hegység.",
+    "funkcio": "Lépésről lépésre",
+    "to": "/tanulas?ful=lepesek"
+   },
+   {
+    "cim": "Saját szavas magyarázat",
+    "kategoria": "Ajánlott",
+    "leiras": "Magyarázd el egyszerűen a témát, mintha egy osztálytársadnak tanítanád. Amit nem tudsz világosan elmondani, azt nézd át újra.",
+    "pelda": "Miért gyakoriak a földrengések a Csendes-óceán peremén?",
+    "funkcio": "Magyarázd el!",
+    "to": "/szobeli"
+   },
+   {
+    "cim": "Ok-okozati lánc",
+    "kategoria": "Kiegészítő",
+    "leiras": "Különítsd el a természeti adottságokat, a kiváltó tényezőket, a folyamatot és a következményeit. Egy jelenségnek több oka is lehet.",
+    "pelda": "Lemezek közeledése → alábukás → magmaképződés → vulkánkitörések.",
+    "funkcio": "Összefüggéskereső",
+    "to": "/tanulas?ful=ok"
+   },
+   {
+    "cim": "Térképes tanulás",
+    "kategoria": "Kiemelten ajánlott",
+    "leiras": "Minden tanult helyet, tájat és jelenséget keress meg az atlaszban. Figyeld meg a fekvést, a szomszédos tájakat és a természeti adottságokat.",
+    "pelda": "Keresd meg az atlaszban a Közép-atlanti-hátságot, az Andokat és a Himaláját!",
+    "funkcio": "Térképes gyakorló",
+    "to": "/foldtortenet"
+   },
+   {
+    "cim": "Ábra- és adatelemzés",
+    "kategoria": "Földrajzi készség",
+    "leiras": "Nézd meg, mit ábrázol a diagram, milyen mértékegységben. Keress benne legnagyobb, legkisebb értéket, változást, arányt, és fogalmazd meg a tanulságot.",
+    "pelda": "Olvasd le egy klímadiagramról a legmelegebb hónap középhőmérsékletét és az évi csapadékot!",
+    "funkcio": "Ábratár",
+    "to": "/abratar"
+   },
+   {
+    "cim": "Vegyes gyakorlás",
+    "kategoria": "Ajánlott",
+    "leiras": "Váltogasd a feladattípusokat és a már feldolgozott témaköröket, hogy megtanuld felismerni és alkalmazni a szükséges tudást.",
+    "pelda": "Egy fogalmi kérdés után oldj meg egy térképes, majd egy számítási feladatot (pl. időzóna, méretarány).",
+    "funkcio": "Vegyes érettségi gyakorló",
+    "to": "/gyakorlok"
+   }
+  ],
+  "mintatema": {
+   "cim": "A lemeztektonika és következményei",
+   "kulcsinformaciok": [
+    "A kőzetburok kőzetlemezekre tagolódik, amelyek a képlékeny asztenoszférán mozognak.",
+    "A mozgás hajtóereje a Föld belső hője által keltett köpenyáramlás.",
+    "Lemezszegélyek: távolodó (széttartó), közeledő (alábukó vagy ütköző) és elcsúszó.",
+    "Közeledéskor mélytengeri árok, vulkáni hegység vagy gyűrthegység keletkezik.",
+    "A földrengések és a vulkánok többsége a lemezszegélyek mentén található."
+   ],
+   "okozat": [
+    "A Föld belső hője",
+    "Köpenyáramlások",
+    "Kőzetlemezek mozgása",
+    "Alábukás, ütközés, távolodás",
+    "Hegységképződés, földrengés, vulkánosság"
+   ],
+   "idovonalCim": "Földtörténeti időrend",
+   "idovonal": [
+    {
+     "ev": "kb. 4,6 milliárd éve",
+     "esemeny": "Kialakul a Föld."
+    },
+    {
+     "ev": "kb. 300 millió éve",
+     "esemeny": "Összeáll a Pangea ősszárazföld."
+    },
+    {
+     "ev": "kb. 200 millió éve",
+     "esemeny": "Megkezdődik a Pangea feldarabolódása, nyílni kezd az Atlanti-óceán."
+    },
+    {
+     "ev": "kb. 50 millió éve",
+     "esemeny": "Az Indiai-lemez ütközik az Eurázsiai-lemezzel, emelkedni kezd a Himalája."
+    },
+    {
+     "ev": "ma",
+     "esemeny": "Az Atlanti-óceán évente néhány centiméterrel szélesedik."
+    }
+   ],
+   "kartyak": [
+    {
+     "kerdes": "Mi mozgatja a kőzetlemezeket?",
+     "valasz": "A Föld belső hője által keltett köpenyáramlások."
+    },
+    {
+     "kerdes": "Mi jön létre, ha óceáni kőzetlemez bukik szárazföldi alá?",
+     "valasz": "Mélytengeri árok és vulkáni lánchegység, például az Andok."
+    },
+    {
+     "kerdes": "Hogyan keletkezett a Himalája?",
+     "valasz": "Két szárazföldi kőzetlemez, az Indiai- és az Eurázsiai-lemez ütközésével, gyűrődéssel."
+    },
+    {
+     "kerdes": "Milyen lemezszegélyen fekszik Izland?",
+     "valasz": "Távolodó (széttartó) lemezszegélyen, a Közép-atlanti-hátságon."
+    },
+    {
+     "kerdes": "Miért gyakoriak a földrengések és vulkánkitörések a Csendes-óceán peremén?",
+     "valasz": "Mert alábukási zónák, lemezszegélyek övezik (Csendes-óceáni tűzgyűrű)."
+    }
+   ]
+  },
+  "ismetles": [
+   {
+    "nap": 0,
+    "feladat": "Új tananyag feldolgozása"
+   },
+   {
+    "nap": 1,
+    "feladat": "Első önellenőrzés"
+   },
+   {
+    "nap": 3,
+    "feladat": "Fogalmak és összefüggések"
+   },
+   {
+    "nap": 7,
+    "feladat": "Önálló felidézés"
+   },
+   {
+    "nap": 14,
+    "feladat": "Gyakorlófeladatok"
+   },
+   {
+    "nap": 30,
+    "feladat": "Témaköri tudáspróba"
+   }
+  ],
+  "tanulasi_ido": [
+   {
+    "cim": "Ráhangolódás, korábbi tudás",
+    "arany": 0.1
+   },
+   {
+    "cim": "Új tananyag megértése",
+    "arany": 0.3
+   },
+   {
+    "cim": "Jegyzetelés és rendszerezés",
+    "arany": 0.2
+   },
+   {
+    "cim": "Aktív felidézés",
+    "arany": 0.3
+   },
+   {
+    "cim": "Hibák javítása",
+    "arany": 0.1
+   }
+  ],
+  "gondolkodas": [
+   [
+    "Hol található?",
+    "Térbeli elhelyezés"
+   ],
+   [
+    "Miért éppen ott?",
+    "Térbeli okok keresése"
+   ],
+   [
+    "Hogyan zajlik?",
+    "Folyamatok megértése"
+   ],
+   [
+    "Mi következik belőle?",
+    "Ok-okozati gondolkodás"
+   ],
+   [
+    "Hogyan hat az emberre, és az ember rá?",
+    "Ember–környezet kapcsolat"
+   ],
+   [
+    "Mit mutatnak az adatok?",
+    "Adat- és ábraelemzés"
+   ],
+   [
+    "Miben hasonlít más térségekhez?",
+    "Összehasonlítás"
+   ],
+   [
+    "Mennyire fenntartható?",
+    "Értékelés, fenntarthatóság"
+   ]
+  ],
+  "hibak": [
+   [
+    "Szó szerint bemagolod a tankönyvet.",
+    "Saját szavaiddal mondd el a lényeget."
+   ],
+   [
+    "Atlasz nélkül tanulsz.",
+    "Minden helyet keress meg a térképen."
+   ],
+   [
+    "Csak a meghatározásokat tanulod meg.",
+    "Rajzold le a folyamatot, és magyarázd el."
+   ],
+   [
+    "A számadatokat pontosan magolod.",
+    "A nagyságrendeket és arányokat jegyezd meg."
+   ],
+   [
+    "Mindent az utolsó este tanulsz meg.",
+    "Oszd el több napra."
+   ],
+   [
+    "Elolvasod a megoldásokat.",
+    "Először önállóan válaszolj."
+   ],
+   [
+    "Átugrod a diagramokat és táblázatokat.",
+    "Olvass le belőlük adatokat, és fogalmazd meg a tanulságot."
+   ]
+  ],
+  "onellenorzes": [
+   "Segítség nélkül el tudom mondani a téma lényegét.",
+   "Ismerem és pontosan használom a fogalmakat.",
+   "Térképen el tudom helyezni a tanult helyeket.",
+   "Le tudom rajzolni és el tudom magyarázni a folyamatokat.",
+   "Meg tudom magyarázni a jelenségek okait.",
+   "Ismerem az ember és a környezet kölcsönhatásait.",
+   "Tudok diagramot, táblázatot és térképet értelmezni.",
+   "Meg tudom oldani a témához tartozó számítási feladatokat."
+  ],
+  "ajanlasok": [
+   [
+    "Összekeverem a fogalmakat",
+    "Felidézőkártyák"
+   ],
+   [
+    "Nem értem a folyamatokat",
+    "Folyamatábra és ok-okozati lánc"
+   ],
+   [
+    "Nehezen tájékozódom az atlaszban",
+    "Térképes gyakorlás"
+   ],
+   [
+    "Nehezen értelmezem a diagramokat",
+    "Ábra- és adatelemzés az Ábratárban"
+   ],
+   [
+    "Nehezen felelek önállóan",
+    "Saját szavas magyarázat"
+   ],
+   [
+    "Gyakran elfelejtem a tanultakat",
+    "Ütemezett ismétlés"
+   ],
+   [
+    "Hibázok a számítási feladatokban",
+    "Vegyes gyakorlás számításokkal"
+   ],
+   [
+    "Nehezen osztom be az időmet",
+    "Személyes tanulási naptár"
+   ]
+  ],
+  "forrasok": [
+   {
+    "cim": "Dunlosky és mtsai. (2013). Improving Students’ Learning With Effective Learning Techniques.",
+    "url": "https://doi.org/10.1177/1529100612453266"
+   },
+   {
+    "cim": "Institute of Education Sciences. Organizing Instruction and Study to Improve Student Learning.",
+    "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1"
+   }
+  ]
+ }
+}

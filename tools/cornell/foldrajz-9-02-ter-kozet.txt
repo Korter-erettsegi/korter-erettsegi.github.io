@@ -1,0 +1,691 @@
+@ ecf3e58d-ab96-4112-a15b-ef89eda21471
+# 1000
+= Környezet, térkép, földgömb
+? Miből áll a földrajzi környezet?
+? Miben különbözik a térkép a földgömbtől?
+- A természeti környezet elemei az embertől függetlenül alakultak ki: kőzetek, felszínformák, éghajlat, vizek, talaj, élővilág.
+- A társadalmi környezet az ember alkotása: népesség, települések, gazdaság, kultúra, intézmények.
+- A kettő kölcsönhatásban álló együttese a földrajzi környezet, ebben élünk és dolgozunk.
+- A térkép a Föld felszínének vagy egy részének kicsinyített, síkban ábrázolt, jelekkel magyarázott rajza.
+- A földgömb a Föld kicsinyített, térbeli modellje. A távolságokat, területeket és szögeket helyesen mutatja, a sík térkép viszont mindig torzít.
+- Az atlasz egységes szerkesztésű térképek kötetbe rendezett gyűjteménye, név- és tárgymutatóval.
+= Méretarány és térképfajták
+? Mit fejez ki a méretarány, és hogyan számolsz vele?
+? Hogyan csoportosítjuk a térképeket méretarány és tartalom szerint?
+- A méretarány megadja, hányszorosára kicsinyítették a valóságot. Az 1 : 40 000 méretarányú térképen 1 cm a valóságban 40 000 cm, azaz 400 m.
+- Számítás: térképi távolság szorozva a méretarány nevezőjével. Példa: 5 cm az 1 : 40 000 térképen 200 000 cm, vagyis 2 km.
+- A vonalas aránymérték beosztott szakasz, amelyről számolás nélkül leolvasható a valódi távolság.
+- Nagy méretarányú térkép: kis területet mutat részletesen, nevezője kicsi (például 1 : 10 000); túrázáshoz, tervezéshez való.
+- Közepes méretarányú térkép: tájakat, kisebb országokat ábrázol, nevezője kb. 200 000 és 1 000 000 közötti. Kis méretarányú térkép: földrészeket, a világot mutatja kevés részlettel, nevezője 1 000 000-nál nagyobb.
+- A topográfiai térkép pontos felmérésen alapul, és részletesen ábrázolja a domborzatot, a vizeket, az utakat, a településeket és a növényzetet. A földrajzi térkép nagy területek általános képét adja.
+- A tematikus térkép egyetlen témát emel ki, például az éghajlatot, a népsűrűséget vagy a talajtípusokat.
+= A térkép tartalma
+? Mire való a jelkulcs és a keresőhálózat?
+? Milyen elemekből áll össze a térkép rajza?
+- A jelkulcs magyarázza el a térképen használt jeleket, színeket és vonalakat.
+- A keresőhálózat betűkkel és számokkal jelölt négyzetrács: a névmutató adatai alapján gyorsan megtaláljuk vele a keresett helyet.
+- Emelt szint: a síkrajz a domborzaton kívüli elemeket mutatja: vizek, települések, utak, határok, növényzet.
+- Emelt szint: a domborzatrajz a felszín magasságát és formáit ábrázolja szintvonalakkal, színekkel, árnyékolással és magassági számokkal.
+- Emelt szint: a névrajz a térkép feliratainak összessége; a betűk fajtája és mérete utal az objektum típusára és jelentőségére.
+= Magasság és domborzatábrázolás
+? Mi a különbség az abszolút és a relatív magasság között?
+? Miről ismered fel a térképen a meredek lejtőt?
+- A tengerszint feletti magasság a pont függőleges távolsága az átlagos tengerszinttől. Ez az abszolút magasság, a térképen magassági szám jelzi.
+- A relatív magasság két felszíni pont magasságkülönbsége. Példa: egy 130 m és egy 258 m magas pont között 128 m.
+- A szintvonalas domborzatábrázolás az azonos magasságú pontokat köti össze görbékkel. Ahol sűrűn futnak a szintvonalak, ott meredek a lejtő.
+- A színfokozatos domborzatábrázolás magassági szintenként más színt használ: az alföld zöld, a hegység barna.
+- Az árnyékolásos domborzatábrázolás fény-árnyék hatással teszi szemléletessé, térhatásúvá a formákat.
+= Térképvetületek
+? Miért torzít minden sík térkép?
+? Melyik vetület melyik terület ábrázolására alkalmas?
+- A gömbfelület nem teríthető ki síkba torzulás nélkül, ezért minden vetület megváltoztatja a területet, a távolságot vagy a szögeket.
+- Emelt szint: síkvetület – a gömböt egy síklapra képezik le; a torzítás az érintési pont körül a legkisebb, ezért a sarkvidékekhez használják.
+- Emelt szint: hengervetület – a fokhálózat hengerpalástra kerül; az Egyenlítő mentén pontos, a sarkok felé egyre jobban torzít.
+- Emelt szint: kúpvetület – a palástot sapkaként illesztik a gömbre; az érintő szélességi kör mentén pontos, így a mérsékelt övi országokhoz jó.
+- Példa a torzításra: sok világtérképen Grönland közel akkorának látszik, mint Afrika, pedig valójában Afrika kb. 14-szer nagyobb.
+= A földrajzi fokhálózat
+? Miért az Egyenlítő a kezdő szélességi kör, és miért kellett megegyezni a kezdő hosszúsági körben?
+? Melyek a nevezetes szélességi körök?
+- A földrajzi fokhálózat a szélességi és a hosszúsági körök képzeletbeli rendszere; ezzel bármely hely helyzete pontosan megadható.
+- A szélességi kör az Egyenlítővel párhuzamos, kelet–nyugati irányban fut. Számozása az Egyenlítőtől (0°) a sarkokig (90°) tart.
+- A hosszúsági kör a két sarkot összekötő félkör, más néven délkör, észak–déli irányú. Számozása keletre és nyugatra 180°-ig tart.
+- Az Egyenlítő a leghosszabb szélességi kör, ezért természetes kiindulópont. A délkörök viszont egyforma hosszúak, így a kezdő hosszúsági kört 1884-ben nemzetközi megállapodással jelölték ki: a londoni Greenwich csillagvizsgálóján halad át.
+- Nevezetes szélességi körök: Ráktérítő (é. sz. 23,5°), Baktérítő (d. sz. 23,5°), Északi sarkkör (é. sz. 66,5°), Déli sarkkör (d. sz. 66,5°).
+- A Föld forgástengelyének végpontjai az Északi-sark és a Déli-sark. Egy délkör hossza 20 004 km, ezért 1 szélességi fok kb. 111 km.
+= Földrajzi fekvés, félgömbök, földrészek
+? Miben különbözik a tényleges és a viszonylagos fekvés?
+? Mely félgömbökre osztja a Földet a két kezdőkör?
+- A tényleges földrajzi fekvés a hely koordinátáival adható meg. Budapest: é. sz. 47,5°, k. h. 19°.
+- A viszonylagos földrajzi fekvés más tájakhoz, országokhoz, tengerekhez mért helyzet. Példa: Magyarország Közép-Európában, a Kárpát-medencében fekszik.
+- Az Egyenlítő választja el az északi félgömb és a déli félgömb területét; a szárazföldek nagyobb része északon van.
+- A kezdő délkör és a 180°-os hosszúsági kör határolja a keleti félgömb és a nyugati félgömb területét.
+- A földrészek terület szerint csökkenő sorrendben: Ázsia, Amerika, Afrika, Antarktika, Európa, Ausztrália. Európa és Ázsia közös szárazföldi tömbje Eurázsia.
+- Az óceánok nagyság szerint: Csendes-óceán, Atlanti-óceán, Indiai-óceán, Déli-óceán, Jeges-óceán (Jeges-tenger).
+- A Déli-sarkvidék (Antarktisz) jéggel fedett szárazföld, az Északi-sarkvidék (Arktisz) középpontja viszont a befagyott Jeges-óceán.
+= Égtájak és tájolás
+? Hogyan találod meg éjszaka az északi irányt?
+? Miért nem pontosan a földrajzi északra mutat az iránytű?
+- A főwilágtájak: észak, kelet, dél, nyugat. A mellékvilágtájak: északkelet, délkelet, délnyugat, északnyugat.
+- A Sarkcsillag az északi égi pólus közelében áll, ezért szinte mozdulatlannak látszik, és észak felé mutat.
+- Megkeresése: a Nagy Göncöl két hátsó kerekét összekötő vonalat kb. ötszörösére meghosszabbítjuk. A Sarkcsillag a Kis Göncöl rúdjának végén van.
+- Emelt szint: a földrajzi északi irány (csillagászati északi irány) a délkör mentén az Északi-sark felé mutat; a térképeken általában ez van felül.
+- Emelt szint: a mágneses északi irány az, amerre az iránytű mutat. Nem esik egybe a földrajzival, mert a mágneses pólus máshol van, mint a forgástengely végpontja.
+- Emelt szint: a két irány közötti szög a mágneses deklináció, más néven mágneses elhajlás; helyenként és időben is változik.
+= Távérzékelés
+? Mit nevezünk távérzékelésnek?
+? Miben tér el az aktív és a passzív távérzékelés?
+- A távérzékelés során úgy gyűjtünk adatot a felszínről vagy a légkörről, hogy a műszer nem érintkezik a vizsgált tárggyal.
+- A légi felvétel repülőgépről vagy drónról, az űrfelvétel műholdról vagy űrhajóról készül.
+- A műholdfelvétel nem közönséges fénykép: a műhold jeleit földi állomás fogadja, és számítógépes feldolgozás alakítja képpé.
+- Emelt szint: a passzív távérzékelés a visszavert napsugárzást vagy a felszín saját hősugárzását méri.
+- Emelt szint: az aktív távérzékelés műszere maga bocsát ki jelet (radar, lézer), és a visszaverődést méri, ezért éjjel és felhős időben is működik.
+= Műholdak és pályáik
+? Miért látszik mozdulatlannak a geostacionárius műhold?
+? Melyik pálya való a felszín változásainak megfigyelésére?
+- A műhold a Föld körül meghatározott pályán keringő mesterséges égitest. Az elsőt, a Szputnyik–1-et 1957-ben állították pályára.
+- A geostacionárius pálya az Egyenlítő síkjában, kb. 36 000 km magasan van. A keringési idő egy nap, ezért a műhold mindig ugyanazon pont fölött áll.
+- Geostacionárius pályán működik sok távközlési és meteorológiai műhold, például a Meteosat; egy adott területet folyamatosan figyelnek.
+- Az alacsonyabb, gyakran a sarkok fölött átvezető pályákon a műhold csak bizonyos időközönként tér vissza ugyanazon terület fölé.
+- Ilyen pályán járnak a földmegfigyelő műholdak (Landsat, SPOT). Különböző időpontokban készült képeik összevetése mutatja a felszín változásait, például az erdőirtást.
+= A felvételek értelmezése és haszna
+? Mit jelöl az élénkvörös szín a hamis színes felvételen?
+? Mire használják a távérzékelést a gazdaságban és a környezetvédelemben?
+- Emelt szint: a valós színes felvétel a látható fényből áll össze, a tárgyak a megszokott színükben látszanak.
+- Emelt szint: a hamis színes felvétel nem látható sávot (például közeli infravöröset) is megjelenít. A növényzet rajta élénkvörös, a víz sötét, a település szürkés.
+- Emelt szint: a felbontóképesség megadja, mekkora az a legkisebb részlet, amelyet a műszer még meg tud különböztetni.
+- Meteorológia: a légtömegek mozgásának követése, időjárás-előrejelzés.
+- Mezőgazdaság: a talaj állapotának, a tápanyaghiánynak, a kártevőknek és a várható termésnek a felmérése.
+- Környezetvédelem: az ózonréteg, az üvegházgázok, az erdőtüzek és a vízszennyezés figyelése; a korai észlelés gyors védekezést tesz lehetővé.
+= GPS, digitális térkép, térinformatika
+? Hogyan határozza meg a GPS a helyzetünket?
+? Miért előnyös, hogy a térinformatika rétegenként kezeli az adatokat?
+- A globális helymeghatározó rendszer (GPS) legalább 24 műholdja kb. 20 200 km magasan, naponta kétszer kerüli meg a Földet.
+- A vevő a rádiójelek futási idejéből számítja ki a műholdak távolságát, ezért kell pontos idő és pontos műholdpálya. A szélesség, a hosszúság és a magasság meghatározásához legalább négy műhold jele szükséges.
+- A digitális térkép számítógépes adatállomány: a helyek térbeli és leíró adatait számokkal kódolva tárolja. Könnyen frissíthető, nagyítható, kereshető.
+- A térinformatika (geoinformatika) térbeli adatokat gyűjt, tárol, elemez és jelenít meg számítógéppel.
+- Emelt szint: a földrajzi információs rendszer (GIS) egymásra helyezhető rétegekben kezeli az adatokat, például utak, telkek, vízkészlet, földtani felépítés. Egy réteg frissítésekor a térkép is megújul.
+- Alkalmazásai: nyersanyagkutatás, felszín alatti vizek modellezése, településtervezés, közműnyilvántartás, navigáció, menetrendek, üzletek telephelyének kiválasztása.
+S A térkép a felszín kicsinyített, sík és ezért mindig torzított ábrázolása, amelyet a méretarány és a jelkulcs segítségével olvasunk. A helyek pontos megadására a szélességi és hosszúsági körök fokhálózata szolgál, kiindulópontja az Egyenlítő és a greenwichi délkör. A távérzékelés műholdakról és repülőgépekről, érintkezés nélkül gyűjt adatokat a Földről. A GPS legalább négy műhold jeléből számítja ki a vevő helyét. A térinformatika rétegekbe rendezi a térbeli adatokat, így segíti a tervezést, a gazdaságot és a környezetvédelmet.
+
+# 1001
+= A Világegyetem keletkezése
+? Mit állít az ősrobbanás elmélete?
+? Hogyan jöttek létre az első csillagok?
+- A Világegyetem (Univerzum) minden anyagot, energiát, teret és időt magában foglal.
+- Emelt szint: az ősrobbanás elmélete szerint kb. 13,8 milliárd éve egy rendkívül sűrű és forró állapotból indult meg a tér hirtelen tágulása.
+- Ez nem hétköznapi robbanás volt: maga a tér tágult, miközben energia alakult anyaggá.
+- A lehűlés során megszülettek az első atomok: hidrogén és hélium.
+- A gázfelhők egy része a saját gravitációja miatt összehúzódott, felforrósodott, és beindult benne az energiatermelés: így születnek ma is a csillagok.
+- A Világegyetem ma is tágul: a távoli galaxisok távolodnak tőlünk, és minél messzebb vannak, annál gyorsabban.
+= Csillag, galaxis, csillagkép
+? Miben különbözik a csillagrendszer és a csillagkép?
+? Miért világít a csillag?
+- A csillag izzó, nagy tömegű gázgömb, amely a belsejében termelt energiát sugározza ki.
+- A csillagrendszer (galaxis) csillagok, gáz és por gravitációval összetartott hatalmas együttese. A nagy galaxisokban több százmilliárd csillag van.
+- A csillagkép csak látszólagos alakzat: csillagai a Földről nézve egy irányban látszanak, de különböző távolságra vannak tőlünk.
+- Ismert csillagkép a Nagy Medve, ennek része a Nagy Göncöl. A Kis Medve csillagait Kis Göncölnek is hívjuk.
+- Emelt szint: az exobolygó a Naprendszeren kívüli bolygó, amely más csillag körül kering.
+= A Tejútrendszer
+? Milyen alakú a Tejútrendszer, és hol van benne a Nap?
+? Miért látunk sötét foltokat a Tejút sávjában?
+- A mi galaxisunk a Tejútrendszer (Galaktika): korong alakú, spirálkarokkal. Átmérője kb. 100 000 fényév.
+- A csillagok középen a legsűrűbbek. A Nap a korongban, a középponttól kb. 26 000 fényévre, egy spirálkar szélén helyezkedik el.
+- A Tejút az égen húzódó halvány fénysáv: a korongot belülről, oldalról látjuk, ezért olvad össze a sok millió csillag fénye.
+- A sáv sötét foltjait a csillagközi por okozza, amely elnyeli a mögötte lévő csillagok fényét.
+- A fényszennyezés (közvilágítás, reklámfények, kivilágított épületek) elhalványítja a Tejutat. A csillagoségbolt-parkok a sötét égboltot védik.
+= Csillagászati távolságok
+? Mi a fényév, és mi a csillagászati egység?
+? Melyiket használjuk a Naprendszeren belül?
+- A fényév távolság, nem idő: ennyi utat tesz meg a fény egy év alatt a légüres térben, másodpercenként 300 000 km-es sebességgel.
+- Egy fényév kb. 9,5 billió km. A csillagok és a galaxisok távolságát mérjük vele.
+- A csillagászati egység (CSE) a Nap és a Föld közepes távolsága, kb. 150 millió km. A Naprendszeren belül ezt használjuk.
+- A fény a Naptól kb. 8 perc alatt ér a Földre.
+= A Nap és a Naprendszer
+? Mely égitestek tartoznak a Naprendszerhez?
+? Milyen anyagból van a Nap?
+- A Naprendszer az a kb. 2 fényév sugarú térség, ahol a Nap gravitációja érvényesül.
+- Tagjai: a Nap, a nagybolygók, a törpebolygók, a kisbolygók, a holdak, az üstökösök, a meteoroidok és a bolygóközi anyag.
+- A bolygóközi anyag az égitestek közötti ritka gáz és por.
+- A Nap átlagos méretű csillag: izzó gázgömb, főként hidrogénből és héliumból, kb. 2% nehezebb elemmel. A Naprendszer tömegének több mint 99%-a benne van.
+- A Nap forog a tengelye körül, és kb. 220 km/s sebességgel kering a Tejútrendszer középpontja körül. Egy kör kb. 240 millió évig tart.
+- Emelt szint: a Nap anyaga plazma, azaz szabad elektronokból és ionokból álló, forró, ionizált gáz.
+= A Nap szerkezete
+? Hol és hogyan termelődik a Nap energiája?
+? Sorold fel a Nap gömbhéjait belülről kifelé!
+- Emelt szint: a Nap magja kb. 15 millió °C-os. Itt megy végbe a magfúzió (termonukleáris folyamat): hidrogénből hélium lesz, közben hatalmas energia szabadul fel.
+- Emelt szint: a Nap sugárzási öve veszi körül a magot, ebben az energia sugárzással, igen lassan halad kifelé.
+- Emelt szint: a Nap áramlási öve a következő réteg, itt felszálló forró és lesüllyedő hűvösebb gázok szállítják az energiát.
+- Emelt szint: a fotoszféra a Nap látható felszíne, kb. 5500 °C-os. Innen származik a fénysugárzás túlnyomó része.
+- Emelt szint: a kromoszféra vékony, vöröses légköri réteg a fotoszféra fölött.
+- Emelt szint: a napkorona a legkülső, ritka, több mint 1 millió °C-os réteg. Teljes napfogyatkozáskor szabad szemmel is feltűnik.
+= A naptevékenység és földi hatásai
+? Mi okozza a napfoltokat és a sarki fényt?
+? Hogyan hat a Nap a földi életre?
+- A Nap fénye és hője hajtja az időjárást és a víz körforgását; a fotoszintézis révén szinte a teljes élővilágot ellátja energiával.
+- A kőszén, a kőolaj és a földgáz évmilliókkal ezelőtt megkötött napenergiát tárol. A napenergia megújuló, a fosszilis készlet nem.
+- Emelt szint: a naptevékenység a Nap mágneses eredetű jelenségeinek összessége, kb. 11 évenként erősödik fel.
+- Emelt szint: a napfolt a fotoszféra hűvösebb, ezért sötétebbnek látszó területe, erős mágneses térrel.
+- Emelt szint: a napkitörés hirtelen energiafelszabadulás; zavarhatja a műholdakat, a rádiózást és az áramhálózatot.
+- Emelt szint: a napszél a Napból kiáramló töltött részecskék árama. Ha részecskéi a sarkok közelében gerjesztik a felső légkör gázait, sarki fény keletkezik.
+S A Világegyetem az ősrobbanás elmélete szerint kb. 13,8 milliárd éve keletkezett, és azóta tágul. Csillagai galaxisokba tömörülnek; a mi galaxisunk a korong alakú, spirálkaros Tejútrendszer, amelynek külső vidékén van a Naprendszer. A Nap átlagos csillag, energiáját a magjában zajló magfúzió adja, hidrogénből hélium keletkezik. A Naprendszeren belül csillagászati egységgel, a csillagok között fényévvel mérünk. A Nap sugárzása a földi élet és a legtöbb felszíni folyamat alapvető energiaforrása.
+
+# 1002
+= A bolygók és csoportjaik
+? Mi a különbség a csillag és a bolygó között?
+? Hogyan csoportosítjuk a nagybolygókat?
+- A bolygó csillag körül keringő égitest, saját fénye nincs, csak visszaveri a csillag fényét.
+- A Naprendszerben nyolc nagybolygó van. Sorrendjük a Naptól: Merkúr, Vénusz, Föld, Mars, Jupiter, Szaturnusz, Uránusz, Neptunusz.
+- Helyzetük szerint az első négy a belső, a második négy a külső Naprendszer bolygója.
+- A kőzetbolygó (Föld-típusú bolygó) kis tömegű, nagy sűrűségű, szilárd kérge van: Merkúr, Vénusz, Föld, Mars.
+- A gázbolygó (Jupiter-típusú bolygó) óriási tömegű, kis sűrűségű, sok holdja és gyűrűrendszere van. Mélyén a nagy nyomás miatt a gáz folyékonnyá válik, középen szilárd vagy részben szilárd mag lehet.
+- A gyűrűrendszer jégből, kőzetből és porból álló, a bolygó egyenlítői síkjában keringő szemcsék sokasága.
+= A bolygómozgás törvényei
+? Milyen alakú a bolygók pályája?
+? Mikor halad gyorsabban a bolygó: napközelben vagy naptávolban?
+- A bolygók mozgását a Nap tömegvonzása irányítja. Minél messzebb van egy bolygó a Naptól, annál lassabban halad, és annál tovább tart egy keringése.
+- Példa: a Merkúr 0,24 év, a Föld 1 év, a Jupiter 11,9 év, a Neptunusz 164,8 év alatt kerüli meg a Napot.
+- Emelt szint: Johannes Kepler német csillagász a 17. század elején Tycho Brahe megfigyelései alapján írta le a bolygómozgás törvényeit.
+- Emelt szint: Kepler első törvénye – a bolygók ellipszispályán keringenek, amelynek egyik gyújtópontjában a Nap áll.
+- Emelt szint: Kepler második törvénye – a Nap és a bolygó közötti vezérsugár egyenlő idők alatt egyenlő területet súrol, ezért a bolygó napközelben gyorsabb, naptávolban lassabb.
+- Emelt szint: Kepler harmadik törvénye – a keringési idők négyzetei úgy aránylanak egymáshoz, mint a közepes naptávolságok köbei.
+= A Föld típusú bolygók
+? Miért a Vénusz a legforróbb bolygó, ha nem az van legközelebb a Naphoz?
+? Miért éppen a Földön alakulhatott ki élet?
+- Merkúr: a legkisebb, a Naphoz legközelebbi bolygó. Felszínét kráterek borítják, állandó légköre nincs, ezért óriási a napi hőingása.
+- A Merkúr éve (88 földi nap) rövidebb, mint egy napja két napkelte között (176 földi nap).
+- Vénusz: sűrű, szén-dioxidos légkörében erős az üvegházhatás, a felszín éjjel-nappal közel 500 °C-os. Kénsavas felhői jól visszaverik a fényt, ezért ilyen fényes; népi neve Esthajnalcsillag.
+- Föld: a megfelelő naptávolság, a folyékony víz és az oxigéntartalmú légkör tette lehetővé a fejlett élet kialakulását.
+- Mars: a vörös bolygó, színét a felszín vas-oxidja adja. Légköre nagyon ritka, főként szén-dioxid, ezért gyenge az üvegházhatása; átlagosan –60 °C körüli, nagy hőingással.
+- A Marson a hőmérséklet-különbségek erős szelet és hetekig tartó porviharokat okoznak.
+= Az óriásbolygók
+? Miről ismered fel az egyes óriásbolygókat?
+? Melyik a legnagyobb tömegű bolygó?
+- Jupiter: a legnagyobb bolygó, tömege kb. 318 földtömeg. Kb. 10 óra alatt fordul meg a tengelye körül; legismertebb alakzata egy hatalmas örvény, a Nagy Vörös Folt.
+- Szaturnusz: leglátványosabb a gyűrűje, ez már kis távcsővel is látszik. Sűrűsége kisebb a vízénél.
+- Uránusz: tengelye majdnem a keringési síkjában fekszik, ezért az oldalán fekve forog. Neki is van gyűrűrendszere.
+- Neptunusz: a legtávolabbi nagybolygó, 30 csillagászati egységre a Naptól. Helyét az Uránusz pályájának eltéréseiből számították ki, 1846-ban fedezték fel.
+- Az Uránuszt és a Neptunuszt ma gyakran jégóriásnak is nevezik, mert sok vizet, ammóniát és metánt tartalmaznak.
+= Törpebolygók, kisbolygók, holdak
+? Miért nem nagybolygó már a Plútó?
+? Hol található a legtöbb kisbolygó?
+- A törpebolygó közel gömb alakú, a Nap körül kering, de a pályája környezetét nem tisztította meg más égitestektől.
+- A Plútó a Neptunusz pályáján túli törpebolygó. 2006-ban a Nemzetközi Csillagászati Unió prágai ülésén sorolták át a nagybolygók közül.
+- A Plútó pályája olyan elnyúlt, hogy időnként közelebb van a Naphoz, mint a Neptunusz. Legnagyobb holdja a Charon.
+- A kisbolygó (aszteroida) szabálytalan alakú, kőzetből vagy fémből álló, a törpebolygóknál kisebb égitest. A legtöbb a Mars és a Jupiter pályája között kering.
+- A hold olyan természetes égitest, amely bolygó körül kering. A Merkúrnak és a Vénusznak nincs, az óriásbolygóknak sok van.
+= Üstökösök
+? Milyen részekből áll az üstökös?
+? Miért csak a Nap közelében látványos?
+- Az üstökös jégből, porból és fagyott gázokból álló kis égitest, elnyújtott ellipszispályán, a Naprendszer külső részéből érkezik.
+- A Nap közelében a jég gázzá válik, és port ragad magával, ettől lesz az égitest fényes. Ismert példa a 76 évenként visszatérő Halley-üstökös.
+- Emelt szint: az üstökös magja néhány km-es, jégből és kőzetporból álló szilárd test.
+- Emelt szint: az üstökös kómája a magot körülvevő gáz- és porburok.
+- Emelt szint: az üstökös csóvája a Nappal ellentétes irányba mutat, mert a napszél és a napsugárzás elfújja a gázt és a port.
+= Meteoroid, meteor, meteorit
+? Mi a különbség a meteoroid, a meteor és a meteorit között?
+? Miért van kevés kráter a Földön?
+- A meteoroid a Nap körül keringő, többnyire apró, legfeljebb néhány méteres szilárd test.
+- A meteor fényjelenség, népies nevén hullócsillag: a légkörbe nagy sebességgel érkező test felizzik, és a levegőt is világításra készteti.
+- A meteorit a földfelszínt elérő, el nem égett darab.
+- Csillaghullás akkor látható, amikor a Föld egy üstökös pályáján szétszóródott poron halad át; ilyen az augusztusi Perseidák raj.
+- Emelt szint: a meteoritkráter becsapódáskor keletkező, kör alakú mélyedés. Az arizonai Barringer-kráter 1200 m széles, egy kb. 50 m-es test ütötte.
+- A Földön kevés kráter maradt meg, mert a külső erők lepusztítják, a légkör pedig a kisebb testeket elégeti. A Merkúron és a Holdon nincs, ami eltüntesse a nyomokat.
+= Az űrkutatás
+? Melyek az emberes űrrepülés legfontosabb állomásai?
+? Melyik űreszköz mire való?
+- Emelt szint: Jurij Gagarin szovjet űrhajós 1961-ben elsőként járt a világűrben, és megkerülte a Földet.
+- Emelt szint: Neil Armstrong, az Apollo–11 parancsnoka 1969-ben elsőként lépett a Holdra.
+- Emelt szint: Farkas Bertalan 1980-ban az első magyar űrhajósként dolgozott a Szaljut–6 űrállomáson. Bay Zoltán fizikus csoportja 1946-ban radarjelet küldött a Holdra, és észlelte a visszhangját.
+- Emelt szint: az űrhajó embereket visz a világűrbe és vissza (Vosztok, Apollo). Az űrrepülőgép (űrsikló) többször felhasználható, szárnyas jármű volt (Space Shuttle).
+- Emelt szint: az űrállomás hosszú ideig keringő, lakott kutatóhely, például a Nemzetközi Űrállomás (ISS).
+- Emelt szint: az űrszonda ember nélkül vizsgál más égitesteket. A Marson az Opportunity marsjáró 2004-től 2018-ig küldött adatokat.
+- Emelt szint: az űrtávcső a légkör zavaró hatása nélkül figyeli az eget (például a Hubble). Az űrszemét elromlott műholdakból és törmelékből áll, ütközéskor veszélyes.
+S A Naprendszer nyolc nagybolygója a Nap körül kering: a belső négy kis, sűrű kőzetbolygó, a külső négy hatalmas, kis sűrűségű óriásbolygó. A bolygók ellipszispályán mozognak, és a Naptól távolodva egyre hosszabb a keringési idejük. A Plútó 2006 óta törpebolygó; a kisbolygók többsége a Mars és a Jupiter között található. Az üstökös a Nap közelében fejleszt csóvát, a meteor a légkörben felizzó, a meteorit a felszínre lehulló test. Ismereteink nagy részét űrszondáknak, űrtávcsöveknek és az emberes űrrepülésnek köszönhetjük.
+
+# 1003
+= A Föld alakja és méretei
+? Miért nem szabályos gömb a Föld?
+? Mi bizonyítja a mindennapokban, hogy a Föld felszíne görbült?
+- A Föld közelítőleg gömb alakú. Bizonyíték: a part felé tartó hajónak először az árboca bukkan fel a látóhatáron.
+- A látóhatár (horizont) az a vonal, ahol az ég és a felszín látszólag összeér. Minél magasabban állunk, annál messzebbre látunk.
+- A forgásból eredő centrifugális erő miatt a Föld az Egyenlítőnél kissé kidudorodik, a sarkoknál lapult.
+- Az egyenlítői sugár 6378 km, a sarki 6357 km, a különbség 21 km. Az Egyenlítő hossza kb. 40 076 km.
+- Emelt szint: a forgási ellipszoid a Föld alakját közelítő szabályos mértani test.
+- Emelt szint: a földalak (geoid) a Föld valódi, kissé szabálytalan elméleti alakja; felszíne a közepes tengerszinttel esik egybe, a szárazföldek alatt is folytatva.
+= A tengely körüli forgás
+? Milyen irányban és mennyi idő alatt fordul meg a Föld?
+? Mi a forgás következménye?
+- A tengely körüli forgás nyugatról keletre történik, egy fordulat kerekítve 24 óra.
+- A Nap mindig csak a Föld felé forduló felét világítja meg, ezért váltakoznak a nappalok és az éjszakák.
+- A Nap látszólagos járása is a forgásból ered: valójában nem a Nap mozog az égen, hanem mi fordulunk el kelet felé.
+- A Nap kelet felől kel, délben delel, vagyis ekkor áll a legmagasabban, és nyugat felé nyugszik.
+- A forgáson alapul a napi időszámítás.
+= Az eltérítő erő
+? Merre térnek el a mozgó testek az északi és a déli félgömbön?
+? Mi az eltérülés oka?
+- Az eltérítő erő (Coriolis-erő) a Föld forgása miatt hat a mozgó légtömegekre, tengeráramlásokra és folyóvizekre.
+- Az északi félgömbön jobbra, a déli félgömbön balra térít el, a mozgás irányába nézve.
+- Oka: a kerületi sebesség az Egyenlítőn a legnagyobb, a sarkok felé csökken. A mozgó levegő a tehetetlensége miatt megtartja kiindulási helyének sebességét.
+- Az északi félgömbön az Egyenlítő felé áramló levegő lemarad a gyorsabban forgó felszínhez képest, ezért nyugat felé, jobbra tér ki.
+- Az eltérítő erő az Egyenlítőn nulla, a sarkok felé növekszik. Gaspard-Gustave Coriolis francia tudósról nevezték el.
+= A Nap körüli keringés
+? Mi okozza az évszakok váltakozását?
+? Miért tévedés, hogy a naptávolság miatt van nyár és tél?
+- A Nap körüli keringés ellipszis alakú pályán történik, időtartama kb. 365 és ¼ nap, vagyis egy év.
+- Az ekliptika a Föld keringésének síkja. Az Egyenlítő síkja ezzel 23,5°-os szöget zár be.
+- A tengelyferdeség azt jelenti, hogy a forgástengely 23,5°-kal eltér a keringési síkra állított merőlegestől, és keringés közben közel ugyanabba az irányba mutat.
+- Emiatt az év során változik a Nap delelési magassága, a nappalok hossza és a felszínre jutó napsugárzás mennyisége: kialakulnak az évszakok.
+- Az évszakokat nem a naptávolság okozza: a Föld január elején van a legközelebb a Naphoz, amikor nálunk tél van.
+= Nevezetes napok
+? Melyik napon hol delel merőlegesen a Nap?
+? Mikor egyforma hosszú a nappal és az éjszaka?
+- Tavaszi nap-éj egyenlőség (március 20–21.): a Nap az Egyenlítő fölött delel merőlegesen.
+- Nyári napforduló (június 21–22.): a Nap a Ráktérítő fölött delel merőlegesen; az északi félgömbön ekkor a leghosszabb a nappal.
+- Őszi nap-éj egyenlőség (szeptember 22–23.): a Nap ismét az Egyenlítő fölött delel merőlegesen.
+- Téli napforduló (december 21–22.): a Nap a Baktérítő fölött delel merőlegesen; az északi félgömbön ekkor a legrövidebb a nappal.
+- Nap-éj egyenlőségkor a két félgömb azonos mennyiségű napsugárzást kap, a nappal és az éjszaka kb. 12-12 óra.
+- A sarkkörökön túl van olyan nap, amikor a Nap nem nyugszik le, illetve nem kel fel; a sarkokon fél évig tart a nappal és fél évig az éjszaka.
+= Csillagászati évszakok
+? Mely napok határolják az évszakokat?
+? Milyen évszak van Ausztráliában, amikor nálunk nyár?
+- A csillagászati évszakok határait a napfordulók és a nap-éj egyenlőségek jelölik ki. A két félgömb évszakai ellentétesek.
+- Csillagászati tavasz az északi félgömbön: március 21. körültől június 21. körülig; a nappal hosszabb az éjszakánál, és tovább nő.
+- Csillagászati nyár: június 21. körültől szeptember 23. körülig.
+- Csillagászati ősz: szeptember 23. körültől december 22. körülig; az éjszaka a hosszabb, és tovább nő.
+- Csillagászati tél: december 22. körültől március 21. körülig.
+- A naptári évszakok ettől eltérnek, a hónapok elsején kezdődnek: például a naptári nyár június 1-jén.
+= A delelési magasság kiszámítása
+? Hány fokos szögben delel a Nap Budapesten a nevezetes napokon?
+? Hol lehet a Nap a zenitben?
+- Emelt szint: a zenit az égbolt pontja, amely pontosan a fejünk fölött van. A Nap csak a két térítő között és a térítőkön delelhet a zenitben.
+- Emelt szint: a delelési magasság a Nap látóhatár fölötti szöge a deleléskor.
+- Emelt szint: képlete 90° mínusz a hely és a merőleges delelés szélességi körének távolsága fokban.
+- Példa: Budapest (é. sz. 47,5°) június 21-én 24°-ra van a Ráktérítőtől, ezért a Nap 90° – 24° = 66°-os szögben delel.
+- Budapesten nap-éj egyenlőségkor 42,5°, a téli napfordulón 19° a delelési magasság.
+= Mozgások és naptár
+? Hasonlítsd össze a forgást és a keringést időtartam és következmény szerint!
+? Miben tért el a Juliánus- és a Gergely-naptár?
+- Forgás: 24 óra; következménye a nappalok és éjszakák váltakozása, a helyi idők eltérése, az eltérítő erő.
+- Keringés: egy év; a tengelyferdeséggel együtt az évszakokat és a nappalok hosszának változását okozza.
+- Emelt szint: a Juliánus-naptár Julius Caesar nevéhez fűződik, minden negyedik évben szökőnapot iktatott be.
+- Emelt szint: a Gergely-naptár (1582) elhagyott három szökőévet 400 évenként, így pontosabban követi a Nap járását.
+S A Föld közelítőleg gömb alakú, de a forgása miatt a sarkoknál kissé lapult. Tengelye körül nyugatról keletre, 24 óra alatt fordul meg; ebből következik a nappalok és éjszakák váltakozása és az eltérítő erő. A Napot egy év alatt, ellipszispályán kerüli meg. A 23,5°-os tengelyferdeség miatt a keringés során változik a delelési magasság és a nappalok hossza, így alakulnak ki az évszakok. Ezek határnapjai a két napforduló és a két nap-éj egyenlőség.
+
+# 1004
+= A Hold jellemzői
+? Milyen égitest a Hold?
+? Miért nincs hang és időjárás a Holdon?
+- A Hold a Föld egyetlen természetes kísérője, átlagosan 384 000 km-re kering tőlünk. A Nap után a legfényesebb égitest.
+- Átmérője kb. 3500 km, a földi átmérő nagyjából negyede. Saját fénye nincs, a napfényt veri vissza.
+- Számottevő légköre nincs, ezért nem terjed benne hang, nincs időjárás, fekete az égbolt, és óriási a hőingás.
+- Tömegvonzása a földi hatoda: egy 60 kg tömegű ember súlya ott annyi, mint itt egy 10 kg-os testé.
+- Égi mérete azért látszik közel akkorának, mint a Napé, mert kb. 400-szor kisebb, de kb. 400-szor közelebb is van.
+= A Hold felszíne
+? Miért borítják kráterek a Holdat?
+? Mik a sötét foltok a Holdon?
+- A felszínt laza törmelék és vastag por fedi, ezt a becsapódások aprózták szét.
+- A lábnyomok rendkívül sokáig megmaradnak, mert nincs szél és víz, amely eltüntetné őket.
+- Emelt szint: a meteoritkráter itt jóval gyakoribb, mint a Földön, mert nincs légköri védelem, és alig van lepusztulás.
+- Emelt szint: a holdtenger nem víz, hanem bazaltos lávával feltöltött, sötét, sima medence. Régi, nagy becsapódások helyén jött létre.
+= A Hold mozgásai
+? Miért mindig ugyanazt az oldalát látjuk a Holdnak?
+? Miért hosszabb a holdfázisok ciklusa a keringési időnél?
+- A Hold forog a tengelye körül, ellipszispályán kering a Föld körül, és a Földdel együtt a Nap körül is.
+- Tengely körüli forgása és Föld körüli keringése egyaránt 27,3 napig tart, ezért mindig ugyanazt a felét fordítja felénk.
+- A holdfázisok teljes ciklusa 29,5 nap.
+- A 2,2 nap eltérés oka: közben a Föld is továbbhalad a Nap körül, ezért a Holdnak tovább kell keringenie, hogy ismét ugyanabba a helyzetbe kerüljön.
+= A holdfázisok
+? Hogyan követik egymást a holdfázisok?
+? Miről ismered fel, hogy nő vagy fogy a Hold?
+- A holdfázisok a Hold megvilágított felének a Földről látható, változó alakjai. Okuk a Nap, a Föld és a Hold változó helyzete.
+- Újhold: a Hold a Föld és a Nap között áll, sötét oldalát fordítja felénk, ezért nem látjuk.
+- Első negyed: a növő Holdnak a jobb fele világos az északi félgömbön. A növő Hold D betűre emlékeztet (dagad).
+- Holdtölte (telihold): a Föld van a Nap és a Hold között, a teljes korong világos. Kb. két héttel követi az újholdat.
+- Utolsó negyed: a fogyó Holdnak a bal fele világos. A fogyó Hold C betűre emlékeztet (csökken).
+= Holdfogyatkozás
+? Mikor jöhet létre holdfogyatkozás?
+? Miért nincs minden teliholdkor fogyatkozás?
+- Holdfogyatkozás teliholdkor lehet, amikor a Hold a Föld árnyékába kerül.
+- Teljes, ha a Hold egészen belemerül a Föld teljes árnyékába, részleges, ha csak egy része.
+- A teljesen elfogyatkozott Hold vörösesen dereng, mert a földi légkör a vörös fényt az árnyékba téríti.
+- Minden olyan helyről látható, ahol ekkor a Hold a látóhatár fölött van.
+- Fogyatkozás évente csak néhányszor van, mert a Hold pályája kb. 5°-kal hajlik a Föld keringési síkjához, így a három égitest ritkán kerül egy vonalba.
+= Napfogyatkozás
+? Mikor jöhet létre napfogyatkozás?
+? Miért csak keskeny sávban teljes a napfogyatkozás?
+- Napfogyatkozás újholdkor lehet, amikor a Hold eltakarja előlünk a Napot, és árnyéka a Földre vetül.
+- A Hold teljes árnyékának keskeny sávjában teljes, a félárnyékban részleges napfogyatkozás látszik.
+- A teljes fogyatkozás egy helyen csak néhány percig tart. Magyarországon legutóbb 1999. augusztus 11-én lehetett látni.
+- A Napba védőeszköz nélkül nézni tilos, mert maradandó szemkárosodást okoz.
+= A tengerjárás
+? Mi okozza a dagályt és az apályt?
+? Mikor a legnagyobb a különbség a kettő között?
+- A tengerjárás a tengerszint szabályos emelkedése és süllyedése. A legtöbb helyen naponta két dagály és két apály van.
+- A dagály a vízszint emelkedése, az apály a süllyedése. A két dagály között kb. 12 és fél óra telik el.
+- A Hold felőli oldalon a Hold vonzóereje emeli meg a vizet.
+- A túlsó oldalon a Föld és a Hold közös tömegközéppont körüli keringéséből adódó centrifugális erő okoz dagályt.
+- Újholdkor és teliholdkor a Nap és a Hold hatása összeadódik, ilyenkor a legnagyobb a dagály. Első és utolsó negyedkor a legkisebb a szintkülönbség.
+- A tengerjárás energiája árapályerőműben áramtermelésre használható.
+S A Hold a Föld légkör nélküli, kráterekkel borított kísérője, amely 27,3 nap alatt kerüli meg bolygónkat, és mindig ugyanazt az oldalát mutatja. A holdfázisok 29,5 naponként ismétlődnek: újhold, első negyed, telihold, utolsó negyed. Holdfogyatkozás teliholdkor, napfogyatkozás újholdkor jöhet létre, ha a három égitest egy vonalba kerül. A tengerjárást főként a Hold vonzása és a közös tömegközéppont körüli keringés okozza. A legnagyobb dagály újholdkor és teliholdkor alakul ki.
+
+# 1050
+= A Föld gömbhéjai
+? Miért rendeződött gömbhéjakba a Föld anyaga?
+? Melyek a külső és a belső geoszférák?
+- A gömbhéj (geoszféra) a Föld közel azonos középpontú, eltérő tulajdonságú rétege.
+- A Föld anyaga sűrűség szerint különült el: a nehezebb fémek középre süllyedtek, a könnyebb anyagok kívülre kerültek.
+- Belső gömbhéjak kívülről befelé: földkéreg, földköpeny, földmag.
+- Külső gömbhéjak: a vízburok (hidroszféra) a Föld vizeit, a levegőburok (atmoszféra) a Földet övező gázokat foglalja magában.
+- A talajburok (pedoszféra) a kőzetburok legfelső, laza, termékeny rétege. A bioszféra az élőlények által lakott övezet, a többi szféra határterülete.
+= Hogyan ismerjük a Föld belsejét?
+? Miért alkalmasak a földrengéshullámok a Föld vizsgálatára?
+? Hogyan változik a nyomás, a sűrűség és a hőmérséklet lefelé?
+- Fúrásokkal alig 12 km mélyre jutottunk, ezért a belső szerkezetre főleg a földrengéshullámokból következtetünk.
+- A hullámok sebessége és iránya a gömbhéjak határán hirtelen megváltozik. A legfeltűnőbb változás kb. 2900 km mélyen, a köpeny és a mag határán van.
+- A haránthullámok a külső magon nem haladnak át, ez bizonyítja, hogy az folyékony.
+- A nyomás a mélységgel folyamatosan nő, a Föld középpontjában több mint 3 milliószorosa a felszíninek.
+- A sűrűség is nő, de ugrásszerűen, a gömbhéjak határain. A hőmérséklet lefelé emelkedik, a középpontban több ezer °C.
+= A belső hő
+? Mi a geotermikus gradiens, és mennyi az értéke?
+? Honnan származik a Föld belső hője, és mire használjuk?
+- A geotermikus gradiens megadja, mennyit nő a hőmérséklet 100 méterenként lefelé. Földi átlaga 3 °C.
+- Hazánkban az átlagosnál nagyobb, mert a Pannon-medence alatt vékony a kéreg. Vulkáni területen, például a Vezúv környékén, szintén magas.
+- A belső hő egyik forrása a radioaktív elemek (urán, tórium) bomlása, a másik a Föld keletkezésekor felhalmozódott hő.
+- A belső hő tartja fenn a köpeny áramlását, így végső soron a lemezmozgást és a vulkánosságot.
+- A geotermikus energia megújuló és környezetkímélő: fűtés Izlandon és Szegeden, üvegházak Szentesen, gyógyfürdő Hévízen, Bükön.
+= A földkéreg
+? Miben különbözik a kontinentális és az óceáni kéreg?
+? Hol a legvastagabb a kéreg?
+- A földkéreg a legkülső, szilárd, rideg gömbhéj, amely főleg szilícium- és oxigéntartalmú ásványokból, szilikátokból áll.
+- A kontinentális kéreg átlagosan 35–40 km vastag, a magashegységek alatt 70 km-nél is több.
+- A kontinentális kéreg felső része szilícium-dioxidban gazdag, kisebb sűrűségű; alsó része fémekben gazdagabb, sűrűbb.
+- Az óceáni kéreg vékony, kb. 5–10 km, bazaltos anyagú és nagyobb sűrűségű, mert hiányzik belőle a könnyebb felső réteg.
+- Az óceáni kéreg jóval fiatalabb, mint a kontinentális.
+= Földköpeny és kőzetburok
+? Mi a különbség a földkéreg és a kőzetburok között?
+? Miért fontos az asztenoszféra?
+- A földköpeny a kéreg aljától kb. 2900 km mélységig tart, a Föld térfogatának legnagyobb része. Anyaga vasban és magnéziumban gazdag szilikát.
+- A kőzetburok (litoszféra) a földkéreg és a köpeny legfelső, szilárd részének együttese. A szárazföldek alatt 70–100 km, az óceánok alatt kb. 50 km vastag.
+- Az asztenoszféra a kőzetburok alatti képlékeny réteg, nagyjából 250 km mélységig húzódik. Ezen mozdulnak el a kőzetlemezek.
+- Emelt szint: az izosztázia a kőzetburok úszási egyensúlya az asztenoszférán. A vastagabb, kisebb sűrűségű kéreg mélyebbre merül, de magasabbra is emelkedik.
+- Ahogy a víz tetején úszó nagyobb fahasáb is jobban kiemelkedik, a magas hegységeknek vastag a „gyökerük”.
+= A földmag
+? Milyen halmazállapotú a külső és a belső mag?
+? Miből áll a földmag?
+- A földmag kb. 2900 km-től a 6371 km mélyen lévő középpontig tart, főként vasból és nikkelből áll.
+- A külső mag kb. 2900 és 5100 km között folyékony fémolvadék.
+- A belső mag 5100 km alatt szilárd, mert az óriási nyomás a nagy hőség ellenére sem engedi megolvadni.
+= A Föld mágnessége
+? Mi hozza létre a Föld mágneses terét?
+? Miért mutat az iránytű kissé más irányba, mint a földrajzi észak?
+- A földmágnesség forrása a külső mag vastartalmú olvadékának áramlása.
+- A mágneses tér megvédi a felszínt a Napból érkező töltött részecskék nagy részétől.
+- A mágneses pólus nem esik egybe a forgástengely felszíni pontjával, és lassan vándorol.
+- Ezért az iránytű észak–déli iránya eltér a földrajzi észak–déli iránytól.
+S A Föld sűrűség szerint elkülönült gömbhéjakból áll: a földkéregből, a földköpenyből, a folyékony külső és a szilárd belső magból. Szerkezetét főleg a földrengéshullámok viselkedéséből ismerjük. A kontinentális kéreg vastag és könnyebb, az óceáni kéreg vékony és sűrűbb. A kéreg és a köpeny szilárd felső része alkotja a kőzetburkot, amely a képlékeny asztenoszférán nyugszik. Lefelé nő a hőmérséklet, a nyomás és a sűrűség; a külső mag áramlása hozza létre a mágneses teret.
+
+# 1052
+= A hegységképződés feltétele és szakaszai
+? Hol keletkeznek hegységek?
+? Mitől függ a hegység felépítése?
+- A hegységképződés közeledő lemezszegélyeken megy végbe. A hegység szerkezete attól függ, milyen lemezek találkoznak.
+- A hegységrendszer az egy hegységképződési időszakban keletkezett, összetartozó hegységek együttese.
+- Emelt szint: üledékfelhalmozódás – a lemezek közötti tengermedencében vastag üledékrétegek rakódnak le.
+- Emelt szint: tektogenezis – a közeledő lemezek összenyomják, meggyűrik és összetörik a rétegeket.
+- Emelt szint: orogenezis – a meggyűrt, megvastagodott kőzettömeg az izosztázia miatt magasba emelkedik, miközben már pusztulni is kezd.
+= Két óceáni lemez találkozása
+? Hogyan keletkezik a szigetív?
+? Milyen kőzetek építik fel?
+- Két óceáni lemezszegély közeledése esetén az idősebb, sűrűbb lemez a másik alá bukik, és mélytengeri árok alakul ki.
+- Az alábukó lemezből felszabaduló víz segíti a kőzetek megolvadását. A felnyomuló magma ívben sorakozó vulkánokat hoz létre: ez a vulkáni szigetív.
+- Kőzetei főként vulkániak. Példák: Salamon-szigetek, Új-Hebridák, Mariana-szigetek.
+- A Mariana-árok a Föld legmélyebb árka, közel 11 000 m: a Csendes-óceáni-lemez itt a Fülöp-lemez alá bukik.
+= Óceáni és kontinentális lemez találkozása
+? Miért az óceáni lemez bukik alá?
+? Hogyan keletkezett az Andok?
+- Egy óceáni és egy kontinentális lemezszegély közeledése során a vékonyabb, de sűrűbb óceáni lemez bukik a kontinentális alá.
+- Az üledék egy része a mélytengeri árokba préselődik, más része meggyűrődve a kontinens pereméhez tapad.
+- A felnyomuló magma miatt vulkánokkal kísért lánchegység emelkedik ki, sok magmás kőzettel.
+- Példa: az Andok. Itt a Nazca-lemez bukik a Dél-amerikai-lemez alá.
+- A Japán-árok mentén a Csendes-óceáni-lemez bukik alá, emiatt gyakoriak Japánban a földrengések és a vulkánkitörések.
+= Két kontinentális lemez ütközése
+? Miért nem bukik mélyre egyik lemez sem?
+? Mely hegységek keletkeztek így?
+- Két kontinentális lemezszegély közeledése fokozatosan bezárja a köztük lévő óceáni medencét, üledékei meggyűrődnek.
+- A kontinentális kéreg kis sűrűsége miatt nem süllyed mélyre, ezért a kéreg megvastagszik, és a hegység kiemelkedik.
+- Az ütközés a rétegeket egymásra tolja: takaróredők, majd takarórendszerek jönnek létre.
+- Példa: az Ausztrál–Indiai-lemez és az Eurázsiai-lemez ütközése a Himaláját emelte ki.
+- Az Afrikai-lemez és az Eurázsiai-lemez közeledése alakította ki az Alpokat és a Kárpátokat, az Arab-lemez ütközése a Zagroszt.
+= Gyűrődés
+? Mikor gyűrődik, és mikor törik a kőzet?
+? Hogyan jön létre az álló, a ferde és a fekvő redő?
+- A szerkezeti mozgások két fő formája a gyűrődés és a vetődés.
+- A gyűrődés a mélyben, nagy nyomáson és hőmérsékleten képlékennyé vált rétegek meghajlása oldalirányú nyomás hatására. Alapformája a redő.
+- Álló redő akkor keletkezik, ha a két oldalról ható nyomás egyforma. Eltérő nyomásnál ferde redő, még erősebb egyoldali nyomásnál fekvő redő alakul ki.
+- Emelt szint: a redőboltozat a redő felfelé domborodó, a redőteknő a lefelé hajló része.
+- Emelt szint: az áttolt redő elszakad az eredeti helyétől, és más rétegekre tolódik. Az ilyen takaróredők az Alpokban gyakoriak, akár 100 km-nél is messzebbre kerülhetnek.
+= Vetődés
+? Miért a felszín közelében jellemző a vetődés?
+? Mi a különbség a sasbérc és az árok között?
+- A vetődés a hidegebb, rideg kőzetek törése és elmozdulása a törés mentén, függőleges vagy vízszintes irányban.
+- A vetősík az a felület, amelyen a kőzettestek elmozdulnak; felszíni nyoma a törésvonal.
+- A rög törésvonalakkal határolt kéregdarab. A párhuzamos vetők között kiemelt rög a sasbérc, például a Vosges és a Fekete-erdő.
+- Az árok párhuzamos vetők között lesüllyedt kéregdarab, például a Rajna-árok és a Kelet-afrikai-árokrendszer.
+- A lépcsővidék egymás után egyre mélyebbre zökkent rögök sora. A tektonikus medence kéregmozgással lesüllyedt terület, például a Pannon-medence.
+- A legtöbb hegységben gyűrt és töréses szerkezet is van, mert a kiemelkedés közben a gyűrt rétegek összetöredeznek.
+= A szárazföldek nagyszerkezeti egységei
+? Miben különbözik a fedett és a fedetlen ősmasszívum?
+? Sorold fel az ősföldeket!
+- Az ősföld (ősmasszívum) a kontinensek több mint félmilliárd éves, kristályos kőzetű, szilárd magja.
+- A fedetlen ősmasszívum kőzetei a felszínen vannak (Kanadai-pajzs). A fedett ősmasszívum felszínét üledék takarja; ez a táblás vidék, például a Kelet-európai-síkság.
+- Északi ősföldek: Kanadai-ősföld, Balti-ősföld, Angara-ősföld, Kínai-ősföld.
+- Az egykori Gondwana ősföldjei: Brazil-ősföld, Guyanai-ősföld, Afrikai-ősföld, Arab-ősföld, Dekkán-ősföld, Nyugat-ausztráliai-ősföld, Antarktiszi-ősföld.
+- Síkságtípusok: a feltöltött síkság süllyedékterület üledékkel kitöltve (Alföld, Pó-síkság); a lepusztult (letarolt) síkság egykori magasabb felszín maradványa.
+- Az óceánfenék egységei: óceánközépi hátság, óceáni medence, benne a mélytengeri síkság, valamint a mélytengeri árok.
+= Hegységrendszerek
+? Melyik hegységrendszer mikor keletkezett?
+? Miben különbözik a gyűrthegység és a röghegység?
+- Kaledóniai-hegységrendszer: az óidő első felében gyűrődött fel, ma lepusztult röghegység (Skandináv-hegység, Skót-felföld).
+- Variszkuszi-hegységrendszer: az óidő végén keletkezett (Német-középhegység, Francia-középhegység, Urál, Appalache).
+- Eurázsiai-hegységrendszer: a középidőtől, főleg az újidőben gyűrődött fel (Atlasz, Pireneusok, Alpok, Kárpátok, Kaukázus, Himalája).
+- Pacifikus-hegységrendszer: a Csendes-óceánt övezi (Andok, Kordillerák, Kelet-Ázsia szigetívei).
+- A gyűrthegység fiatal, magas, redőkből és takarókból álló hegység. A rögös szerkezetű hegység idős, lepusztult, törésekkel feldarabolt.
+- Emelt szint: a megfiatalított rögös szerkezetű hegység régi, letarolt hegység, amelyet az újidei mozgások törésvonalak mentén újra kiemeltek.
+S A hegységek közeledő lemezszegélyeken keletkeznek. Két óceáni lemeznél vulkáni szigetív, óceáni és kontinentális lemeznél vulkánokkal kísért lánchegység, két kontinentális lemez ütközésénél gyűrt, takarós hegység jön létre. A mélyben a képlékeny kőzet gyűrődik, a felszín közelében a rideg kőzet törik és elvetődik. A vetődések sasbérceket, árkokat és lépcsővidékeket formálnak. A kontinensek magját az ősföldek alkotják, ezekhez kapcsolódnak a különböző korú hegységrendszerek.
+
+# 1053
+= Magma és láva
+? Mi a különbség a magma és a láva között?
+? Mikor beszélünk mélységi magmatizmusról?
+- A magma a Föld belsejében lévő, gázokat is tartalmazó izzó kőzetolvadék. A felszínre jutva lávának nevezzük.
+- Mélységi magmatizmus: a magma a kéregben reked, lassan kihűl, és mélységi magmás kőzetté szilárdul.
+- Felszíni vulkánosság: a magma eléri a felszínt, és a láva gyorsan lehűlve vulkáni kőzetté válik.
+- Emelt szint: a telér a kőzetrepedésekbe nyomult és ott megszilárdult, lemezszerű magmás test.
+= A magma összetétele
+? Mi határozza meg, hogy milyen lesz a kitörés?
+? Miben tér el a bázikus és a savanyú magma?
+- A magma tulajdonságait főként a szilícium-dioxid (SiO2) aránya határozza meg. Minél több van benne, annál sűrűbben folyik, és annál világosabb kőzet lesz belőle.
+- Bázikus (bázisos) magma: 52% alatti SiO2, 1100–1200 °C, hígan folyó. Kőzetei a gabbró (mélységi) és a bazalt (kiömlési).
+- Semleges magma: 52–65% SiO2. Kőzetei a diorit (mélységi) és az andezit (kiömlési).
+- Savanyú magma: 65% fölötti SiO2, 800–900 °C, nehezen folyó. Kőzetei a gránit (mélységi) és a riolit (kiömlési).
+= Vulkánosság a távolodó szegélyeken
+? Miért csendesebbek itt a kitörések?
+? Milyen formákat épít a híg láva?
+- A magma kb. négyötöde az óceánközépi hátságok mentén keletkezik. Az asztenoszférából származik, bázikus és gázban szegény.
+- A híg bazaltláva messzire folyik, ezért enyhe lejtők és lapos formák születnek, heves robbanás nélkül.
+- A hasadékvulkán hosszú repedés mentén ömleszti a lávát. Ilyen az izlandi Laki.
+- Emelt szint: a pajzsvulkán széles, lapos, hígan folyó lávából épült; a bazaltfennsík nagy területet elborító lávatakaró, például a Dekkán.
+- Emelt szint: a párnaláva víz alatti kitöréskor, gyors lehűléssel keletkező, párna alakú lávatömbök halmaza.
+= Vulkánosság az alábukási zónákban
+? Miért robbanásosak és meredekek ezek a vulkánok?
+? Hol van a Csendes-óceáni tűzgyűrű?
+- Az alábukó lemez fölött keletkező magma szilícium-dioxidban és gázokban gazdagabb, sűrűbben folyik.
+- A gázok nehezen távoznak belőle, ezért gyakori a heves robbanás, láva mellett sok törmelékkel.
+- A sűrű láva nem folyik messzire, így meredek kúpok épülnek. Példa a mexikói Popocatépetl.
+- Az alábukási övezetek vulkánjai és földrengései a Csendes-óceán peremén alkotják a tűzgyűrűt.
+= A rétegvulkán felépítése
+? Nevezd meg a rétegvulkán részeit alulról felfelé!
+? Mitől réteges a rétegvulkán?
+- A rétegvulkán (sztratovulkán) lávából és vulkáni törmelékből felváltva épül fel. Példa: Vezúv, Etna, Fuji.
+- A magmakamra a tűzhányó alatti, olvadékot tároló tér. Innen a kürtő vezet a felszínre, felső, tölcséres nyílása a kráter.
+- A csatornás (kürtős) vulkán egyetlen központi kürtőn át működik; oldalán mellékkráterek nyílhatnak.
+- A vulkáni hamu 2 mm-nél kisebb szemcsékből áll. Leülepedve és összecementálódva vulkáni tufa lesz belőle.
+- Emelt szint: a kaldera nagy, üstszerű mélyedés, amely a kiürült magmakamra beomlásával vagy hatalmas robbanással keletkezik.
+= Forrópontos vulkánosság
+? Hogyan jön létre vulkán a lemez belsejében?
+? Miért egyre idősebbek a Hawaii-szigetek északnyugat felé?
+- A forró pontokon a köpeny mélyéből felszálló forró anyag lemezhatártól távol is vulkánosságot okoz.
+- A forró pont nagyjából egy helyben marad, a kőzetlemez viszont elmozdul fölötte, ezért vulkánsor keletkezik.
+- Emelt szint: a forrópontos vulkán addig működik, amíg a forró pont fölött van; a továbbvándorolt vulkán kialszik. Példa: Hawaii, Kanári-szigetek.
+- A Hawaii-lánc legfiatalabb, működő vulkánjai délkeleten vannak, északnyugat felé egyre idősebb, kialudt vulkánok sorakoznak.
+= Vulkáni utóműködés
+? Mi a különbség a fumarola, a szolfatára és a mofetta között?
+? Hogyan működik a gejzír?
+- Emelt szint: a vulkáni utóműködés a kitörések szünetében vagy megszűnése után jelentkező gáz-, gőz- és hévízfeltörés, akár évmilliókig tarthat.
+- Emelt szint: a fumarola forró vízgőzt és gázokat bocsát ki, akár több száz °C-osat (Etna).
+- Emelt szint: a szolfatára kénes gázokat lehel ki, kb. 100–200 °C-os; névadója a Nápoly melletti Solfatara.
+- Emelt szint: a mofetta 100 °C alatti, szén-dioxidos gázömlés. A torjai Büdös-barlangban a nehéz gáz fulladást okozhat.
+- Emelt szint: a gejzír időszakos szökőhévforrás; kürtőjében a leszivárgott vizet a forró kőzet hevíti fel (Izland, Yellowstone).
+- Emelt szint: a savanyúvíz szén-dioxidban gazdag forrásvíz: Erdélyben borvíz, a Mátrában csevice a neve.
+= Nevezetes kitörések, károk és hasznok
+? Melyik kitörés temette be Pompejit?
+? Milyen haszna van a vulkánosságnak?
+- Kr. u. 79-ben a Vezúv hamuja és forró törmelékárja betemette Pompejit, több ezer ember halt meg.
+- 1883-ban az indonéziai Krakatau robbanása és az általa keltett szökőár kb. 36 000 áldozatot követelt, 18 köbkilométer anyag került a levegőbe.
+- 1980-ban 123 év nyugalom után tört ki a Mount Saint Helens az USA-ban. Európa rendszeresen működő vulkánja a Stromboli és az Etna.
+- Károk: lávaömlés, törmelékár, mérgező gázok, hamu, amely a légi közlekedést is megbéníthatja.
+- Hasznok: termékeny talaj, geotermikus energia, építőkő, ércek, hévizek, turizmus.
+S A magma a mélyben lévő kőzetolvadék, a felszínre jutva láva a neve. Szilícium-dioxid-tartalma dönti el, hogyan folyik, milyen a kitörés és milyen kőzet lesz belőle. A távolodó szegélyeken híg bazaltláva lapos formákat, az alábukási zónákban sűrű, gázos magma meredek, robbanásos rétegvulkánokat épít. Lemezek belsejében a forró pontok hoznak létre vulkánokat. A kitörések után gejzírek, gáz- és gőzfeltörések, savanyúvizek jelzik az utóműködést.
+
+# 1054
+= A földrengés keletkezése
+? Mi okozza a földrengéseket?
+? Mi a különbség a rengésfészek és a rengésközpont között?
+- A földrengés a kőzetekben felhalmozódott feszültség hirtelen kioldódása, amely hullámokban terjedő rázkódást kelt.
+- Legtöbbször törésvonalakhoz, a kőzetlemezek határához kötődik; kisebb rengést vulkánkitörés vagy beomlás is okozhat.
+- A rengésfészek (hipocentrum) a mélyben az a hely, ahol a rengés kipattan.
+- A rengésközpont (epicentrum) a fészek fölött, a felszínen van. Ide érnek el elsőként a hullámok, itt a legerősebb a rázkódás.
+- Az utórengés a fő rengést követő, többnyire gyengébb rázkódás, amely a megsérült épületeket ledöntheti.
+= Fészekmélység és lemezhatárok
+? Hol fordulnak elő mély fészkű rengések?
+? Mely területek a legveszélyeztetettebbek?
+- Távolodó szegélyeken a rengések sekélyek és többnyire gyengébbek.
+- A mélytengeri árkok környékén sekély, közepes és mély fészkű rengések is vannak, mert az alábukó lemez mentén egyre mélyebben pattannak ki.
+- Elcsúszó szegélyeken, például a Szent András-törésvonalnál, sekély, de erős rengések várhatók.
+- Emelt szint: a fészekmélység szerint a rengés sekély (0–70 km), közepes (70–300 km) vagy mély (300 km alatti). Azonos erősségnél a sekély okoz nagyobb kárt.
+- Két fő földrengésöv van: a Csendes-óceán pereme, valamint a Földközi-tengertől a Himalájáig húzódó sáv. A vulkánok zöme is lemezhatárokon van, ezért a két térkép hasonló.
+= Földrengéshullámok és műszerek
+? Melyik hullám érkezik meg először?
+? Mire való a szeizmográf?
+- Emelt szint: a földrengéshullámok közül az elsődleges (P) hosszanti hullám a leggyorsabb, szilárd és folyékony anyagban is terjed.
+- Emelt szint: a másodlagos (S) haránthullám lassabb, folyadékban nem terjed. A felszíni hullámok a leglassabbak, de a legtöbb kárt okozzák.
+- Emelt szint: a szeizmográf folyamatosan méri a talaj rezgéseit, rajza a szeizmogram.
+- A P- és az S-hullám érkezése közötti időből kiszámítható a rengés távolsága; legalább három állomás adataiból a rengésközpont helye is.
+= A földrengés erőssége
+? Mit mér a Richter-skála, és mit a Mercalli-skála?
+? Mennyivel nagyobb egy 7-es rengés energiája egy 6-osnál?
+- Emelt szint: a Richter-skála a rengés méretét (magnitúdóját) fejezi ki, amely a felszabaduló energiával függ össze. Egy rengésnek egy magnitúdója van.
+- Emelt szint: egy fokozat növekedés kb. 32-szer több energiát jelent. Elvi felső határa nincs.
+- Emelt szint: a Mercalli-skála 12 fokozatban a hatásokat írja le, ezért értéke a központtól távolodva csökken.
+- A legerősebb műszerrel mért rengés 1960-ban Chilében volt, magnitúdója 9,5.
+= Mitől függ a pusztítás?
+? Miért okozhat egy gyengébb rengés nagyobb kárt, mint egy erősebb?
+? Miért veszélyesek a nagyvárosok?
+- A károk a központ közelében és sekély fészeknél a legnagyobbak.
+- Laza, homokos, vizes altalajon erősebb a rombolás, mint szilárd kőzeten.
+- A téglaépületek könnyebben összedőlnek, mint a vasbeton szerkezetűek; a földrengésálló építés életeket ment.
+- A népsűrűség és a felkészültség is számít, ezért a rengés erőssége és a kár nagysága nem jár mindig együtt.
+- A sérült gáz- és villanyvezetékek miatt kitörő tüzek sokszor több kárt okoznak, mint maga a rengés.
+= Tengerrengés és cunami
+? Hogyan keletkezik a cunami?
+? Miért magasodik meg a hullám a part közelében?
+- Emelt szint: a tengerrengés a tengerfenék alatt kipattanó földrengés; ha hirtelen megemeli vagy lesüllyeszti az aljzatot, a fölötte lévő vizet is megmozdítja.
+- Emelt szint: a cunami az így keletkező szökőár. Nyílt óceánon alacsony és igen gyors, a sekély partnál lelassul, feltorlódik, akár 30 m magas is lehet.
+- 2004. december 26-án Szumátra partjainál kipattant rengés cunamija az Indiai-óceán partvidékén legalább 230 000 ember halálát okozta, a legtöbbet Indonéziában.
+- 2011. március 11-én a japán Tóhoku régió rengése keltett szökőárt; közel 20 000 áldozata volt, és atomerőmű-baleset is történt Fukusimában.
+- A rengéshullámok gyorsabbak a cunaminál, ezért riasztórendszerrel lehet figyelmeztetni. A közeli partokon csak percek, a távoliakon órák maradnak a menekülésre.
+= Védekezés és hazai rengések
+? Mit kell tenned földrengéskor?
+? Előre lehet-e jelezni a földrengést?
+- A rengés pontos ideje nem jelezhető előre, csak a veszélyeztetett területek ismertek.
+- Épületben húzódj erős asztal alá, védd a fejed, maradj távol az ablakoktól, és ne használj liftet.
+- A szabadban menj távol az épületektől és a vezetékektől. Tengerparton a rengés után azonnal indulj magasabb helyre.
+- A rengés után zárd el a gázt és az áramot, és számíts utórengésekre.
+- Magyarország földrengésveszélye mérsékelt, erős rengés ritkán fordul elő. Ismertebb rengések: Komárom (1763), Dunaharaszti (1956), Berhida (1985).
+S A földrengést a kőzetekben felgyűlt feszültség hirtelen kioldódása okozza, legtöbbször a lemezhatárokon. A mélyben lévő rengésfészekből induló hullámok először a fölötte fekvő rengésközpontot érik el. A Richter-skála a rengés méretét, a Mercalli-skála a hatását fejezi ki. A pusztítás a távolságtól, a fészek mélységétől, az altalajtól, az épületektől és a népsűrűségtől is függ. A tenger alatti rengések cunamit kelthetnek, amely ellen riasztórendszer és gyors menekülés véd.
+
+# 1055
+= Ásvány, kőzet, nyersanyag
+? Mi a különbség az ásvány és a kőzet között?
+? Mitől függ, hogy egy kőzet ércnek számít-e?
+- Az ásvány természetes eredetű, szilárd, meghatározott kémiai összetételű anyag, atomjai többnyire szabályos kristályrácsban helyezkednek el.
+- A kőzet egy vagy többféle ásványból áll. Keletkezése szerint magmás, üledékes vagy átalakult.
+- A földkéreg kb. 99%-át nyolc elem adja, a leggyakoribb az oxigén és a szilícium.
+- Az ásványi nyersanyag a földkéregből kitermelhető, hasznosítható anyag: érc, só, építőkő, energiahordozó.
+- Az érc olyan kőzet, amelyből gazdaságosan nyerhető ki fém; ez a technika fejlődésével változhat. A vasérc az acélgyártás alapanyaga.
+= Ásványok meghatározása
+? Milyen tulajdonságok alapján ismered fel az ásványokat?
+? Hogyan ismered fel a kalcitot?
+- Vizsgálható a szín, a karcnyom színe, a sűrűség, a keménység, a hasadás és a kristályalak.
+- A karcnyom színét mázatlan porcelánon nézzük meg; sokszor eltér az ásvány színétől.
+- A keménységet karcolással vizsgáljuk: a keményebb karcolja a puhábbat. A legpuhább a zsírkő (talk), a legkeményebb a gyémánt.
+- Kvarc: szilícium-dioxid, kemény, zsírfényű vagy üvegfényű; a homok és a gránit alkotója, az üveggyártás alapanyaga.
+- Kalcit: kalcium-karbonát, savval pezseg; a mészkő és a márvány fő ásványa.
+- Gipsz: puha, körömmel karcolható, építőipari kötőanyag. Kősó: nátrium-klorid, vízben oldódik. Kálisó: műtrágya alapanyaga.
+= Magmás kőzetek csoportjai
+? Miről ismered fel a mélységi és a kiömlési kőzetet?
+? Hogyan osztályozzuk a magmás kőzeteket kémiai összetételük szerint?
+- A magmás kőzet kőzetolvadékból szilárdul meg. Minél lassabban hűl, annál nagyobb kristályok nőnek benne.
+- A mélységi magmás kőzet lassan hűl ki, kristályai szabad szemmel is láthatók.
+- A vulkáni kiömlési kőzet gyorsan hűl, kristályai aprók, vagy a hirtelen megszilárdulás miatt üveges.
+- A vulkáni törmelékes kőzet (tufa) a robbanáskor kiszórt hamuból és törmelékből áll össze.
+- Emelt szint: savanyú magmás kőzet a gránit és a riolit, semleges magmás kőzet a diorit és az andezit, bázisos magmás kőzet a gabbró és a bazalt.
+= A fontosabb magmás kőzetek
+? Mely ásványokból áll a gránit?
+? Hol találsz andezitet és bazaltot Magyarországon?
+- Gránit: földpát, kvarc és csillám alkotja, díszítőkő. Lelőhelye: Velencei-hegység, Mórágyi-rög, Geresdi-dombság.
+- Andezit: szürke, fő ásványa a földpát, mellette sötét ásványok vannak. Útépítésre használják. Lelőhelye: Mátra, Börzsöny, Visegrádi-hegység, Cserhát.
+- Bazalt: sötét, tömött; földpát, piroxén és olivin alkotja, lehűléskor oszlopokra válhat szét. Lelőhelye: Badacsony, Szent György-hegy, Somló, Ság.
+- Riolit: világos, a gránit kiömlési párja, például a Zempléni-hegységben.
+- Tufák: a riolittufa puha, jól faragható (Bükkalja); andezittufa a Mátrában és a Visegrádi-hegységben, bazalttufa Tihanyban fordul elő.
+= Törmelékes üledékes kőzetek
+? Hogyan keletkezik a lösz?
+? Miben különbözik a folyami homok és a futóhomok?
+- Az üledékes kőzet lerakódott anyagokból, összetömörödéssel és összecementálódással jön létre, gyakran réteges.
+- A törmelékes üledékes kőzet idősebb kőzetek elszállított, felhalmozódott darabjaiból áll.
+- Homok: főként kvarcszemcsék. A folyami szögletesebb, érdesebb; a szél szállította futóhomok gömbölyűbb. Lelőhelye: Nyírség, Kiskunság, Belső-Somogy.
+- Betonhoz a vízi lerakódású homok jó; a túlzott kitermelés világszerte környezeti gond. Az összecementált homok a homokkő.
+- Lösz: a szél által szállított porból lett, sárgás, likacsos, meszes kőzet. Jó termőtalaj képződik rajta. Lelőhelye: Mezőföld, Hajdúság.
+- Agyag: nagyon finom szemcséjű, vízzáró, nedvesen formázható; tégla és kerámia készül belőle.
+= Vegyi és szerves eredetű kőzetek
+? Hogyan válik ki a kősó?
+? Miért pezseg a mészkő a savtól?
+- A vegyi üledékes kőzet vizes oldatból válik ki, például bepárlódó tengeröblökben: kősó, gipsz, kálisó.
+- A szerves eredetű üledékes kőzet élőlények maradványaiból keletkezik: a legtöbb mészkő és a kőszén.
+- Mészkő: jórészt tengeri élőlények mészvázából álló kőzet, ecettől és sósavtól pezseg. Építőkő, cementgyártás. Lelőhelye: Bakony, Vértes, Mecsek, Bükk, Aggteleki-karszt.
+- Dolomit: kalcium- és magnéziumtartalmú, hideg híg sósavval alig pezseg. A Dunántúli-középhegységben gyakori.
+= Szenek és szénhidrogének
+? Sorold fel a szénülési sor tagjait!
+? Hogyan halmozódik fel a kőolaj és a földgáz?
+- Mocsarakban, levegőtől elzárva a növényi maradvány nem bomlik el teljesen, hanem szénné alakul.
+- A szénülési sor: tőzeg, lignit, barnakőszén, feketekőszén, antracit. A sorban előre haladva nő a széntartalom és a fűtőérték.
+- Barnakőszén: barna karcú, erőművi tüzelő; hazai lelőhelye a Dunántúli-középhegység és a Borsodi-medence. Feketekőszén a Mecsekben van.
+- A kőolaj és a földgáz főleg tengeri plankton maradványaiból, oxigénhiányos környezetben keletkezett szénhidrogén.
+- Kis sűrűségük miatt felfelé vándorolnak, amíg egy áthatolhatatlan réteg alatt csapdába nem kerülnek.
+= Átalakult kőzetek és kőzetkörforgás
+? Mi alakítja át a kőzeteket?
+? Miből lesz a márvány?
+- Az átalakult kőzet meglévő kőzet átkristályosodásával keletkezik, nagy nyomáson és magas hőmérsékleten, megolvadás nélkül.
+- A márvány mészkőből vagy dolomitból keletkezik, csiszolható díszítőkő és szobrászati alapanyag.
+- A palás kőzetek lemezesen hasadnak, például az agyagpala és a csillámpala.
+- Emelt szint: a kőzetanyag-körforgás során a kőzetek egymásba alakulnak: megszilárdulás, lepusztulás, üledékképződés, átalakulás, újraolvadás.
+= Ércek keletkezése
+? Hogyan dúsulnak fel a fémek?
+? Miben különbözik a lateritbauxit és a karsztbauxit?
+- A bauxit az alumínium érce: vörös vagy sárgás, alumíniumtartalmú kőzetek meleg, nedves éghajlaton képződött málladéka.
+- Emelt szint: magmás ércképződés – a hűlő magmából és a belőle távozó forró oldatokból válnak ki és dúsulnak fel az ércásványok.
+- Emelt szint: üledékes ércképződés – mállás, kicsapódás vagy hordalékból való kiülepedés dúsítja fel a fémet (bauxit, mangánérc, torlatarany).
+- Emelt szint: a lateritbauxit trópusi mállással, helyben képződik (Ausztrália, Guinea). A karsztbauxit mészkő és dolomit mélyedéseiben halmozódott fel (Bakony, Vértes).
+- Emelt szint: nehézfémek ércásványai: magnetit és hematit (vas), galenit (ólom). Színesfémek ércásványai: kalkopirit (réz), szfalerit (cink), kassziterit (ón).
+- Emelt szint: nemesfémek ércásványai: az arany, az ezüst és a platina gyakran elemi állapotban, termésfémként fordul elő.
+S Az ásványok meghatározott összetételű szilárd anyagok, belőlük épülnek fel a kőzetek. A magmás kőzet olvadékból, az üledékes lerakódott anyagból, az átalakult kőzet nagy nyomáson és hőmérsékleten, átkristályosodással keletkezik. A mélységi kőzet kristályai nagyok, a kiömlésié aprók, mert a lassú hűlés kedvez a kristálynövekedésnek. A szenek mocsári növényekből, a kőolaj és a földgáz tengeri planktonból jött létre. Az érc az a kőzet, amelyből gazdaságosan kinyerhető a fém.

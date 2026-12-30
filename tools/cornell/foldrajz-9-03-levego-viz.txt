@@ -1,0 +1,601 @@
+@ ecf3e58d-ab96-4112-a15b-ef89eda21471
+# 1100
+= A légkör szerepe és határa
+? Mi a légkör, és miből áll?
+? Miért nem lehet pontosan megadni a felső határát?
+- A légkör (atmoszféra) a Földet körülvevő, több tízezer kilométer vastag levegőburok.
+- Anyaga a levegő: különböző gázok keveréke, amely cseppfolyós és szilárd részecskéket is tartalmaz.
+- Nélkülözhetetlen a földi élethez: oxigént ad, véd a káros sugárzástól és a kisebb meteoroidoktól, és mérsékli a hőmérséklet ingadozását.
+- Felfelé haladva egyre ritkul, és éles határ nélkül megy át a bolygóközi térbe.
+- A légnyomás a magassággal folyamatosan csökken, mert egyre kevesebb levegő van fölöttünk.
+- Idő: a légkör pillanatnyi állapota egy helyen. Időjárás: ennek változása órák, napok alatt. Éghajlat (klíma): a légköri viszonyok sokévi, általában 30 éves átlaga és szokásos ingadozása.
+- Emelt szint: a mikroklíma egy kis terület, például egy völgy, erdő vagy városrész környezetétől eltérő éghajlata.
+= A levegő összetétele
+? Hogyan csoportosítjuk a légköri gázokat mennyiségük tartóssága alapján?
+? Mondj példát mindhárom csoportra!
+? Mik a vendéganyagok?
+- Állandó gázok: arányuk több száz év alatt sem változik. Ilyen a nitrogén (78%), az oxigén (21%) és a nemesgázok, főleg az argon (0,9%).
+- Változó gázok: mennyiségük néhány év vagy évtized alatt észrevehetően módosul. Ilyen a szén-dioxid, a metán, a hidrogén és az ózon.
+- Erősen változó gázok: arányuk napok, hetek alatt is változik. Ilyen a vízgőz, a szén-monoxid, a nitrogén-dioxid, az ammónia, a kén-dioxid és a kén-hidrogén.
+- Vendéganyagok: nem állandó összetevők, például por, korom, hamu, pollen és sókristály. A szilárd szemcséken indul meg a vízgőz kicsapódása.
+- A vízgőz kis mennyisége ellenére döntő jelentőségű: belőle keletkezik a felhő és a csapadék.
+= Az ember hatása a levegőre
+? Mely tevékenységek változtatják meg a levegő összetételét?
+? Mit tehetünk a tiszta levegőért?
+- Az ipar, az energiatermelés, a közlekedés, a fűtés és a mezőgazdaság egyaránt légszennyező anyagokat juttat a levegőbe.
+- Égéskor szén-dioxid, szén-monoxid, nitrogén-oxidok, kén-dioxid, korom és por keletkezik.
+- A metán fő forrása az állattartás, a rizstermesztés, a hulladéklerakók és a földgázkitermelés, a dinitrogén-oxidé főleg a műtrágyázás.
+- A levegő védelme: tömegközlekedés, kerékpározás, energiatakarékosság, megújuló energia, szűrőberendezések, a kerti égetés és a hulladékégetés elhagyása.
+= Az alsó légkör rétegei
+? Miért a troposzféra a legfontosabb réteg?
+? Miért emelkedik a hőmérséklet a sztratoszférában?
+- A rétegek határa ott van, ahol a hőmérséklet csökkenése növekedésbe vált át, vagy fordítva.
+- Az alsó légkör a troposzférából és a sztratoszférából áll, kb. 50 km magasságig tart.
+- A troposzféra átlagosan 10–12 km vastag: a sarkoknál kb. 8, az Egyenlítőnél kb. 17 km. Itt van a légkör tömegének kb. 80%-a és csaknem az összes vízgőz.
+- A troposzférában zajlik az időjárási jelenségek többsége. Felfelé 100 méterenként átlagosan 0,65 °C-kal hűl a levegő, a felső határán kb. –56 °C van.
+- A sztratoszféra a troposzféra fölött kb. 50 km-ig húzódik. Kevés benne a vízgőz, és felfelé nő a hőmérséklete, mert az ózon elnyeli az ibolyántúli sugárzást.
+= Az ózonréteg
+? Hogyan keletkezik az ózon?
+? Miért létfontosságú az ózonréteg?
+- Az ózonréteg a sztratoszféra ózonban leggazdagabb sávja, kb. 20–30 km magasságban.
+- Keletkezése: az ibolyántúli (UV-) sugárzás atomokra bontja az oxigénmolekulák (O2) egy részét, és az oxigénatomok más oxigénmolekulákkal ózont (O3) alkotnak.
+- Az ózon bomlékony: az UV-sugárzást elnyelve felbomlik, majd újraképződik. Eközben felmelegíti a környezetét.
+- Az ózonréteg kiszűri az élővilágra káros ibolyántúli sugárzás nagy részét.
+- Az ózonréteg-elvékonyodás (ózonritkulás) fő oka a hűtőgépekben és hajtógázként használt freonok (CFC) légkörbe jutása volt; gyártásukat nemzetközi egyezmény korlátozza.
+= A középső és a felső légkör
+? Hol van a légkör leghidegebb pontja?
+? Mi az ionoszféra, és mire jó?
+- A középső légkör a mezoszféra, kb. 50–80 km között. Felfelé csökken a hőmérséklete, felső határán van a légkör leghidegebb része (kb. –90 °C).
+- A Föld felé tartó meteoroidok nagy része a mezoszférában ég el; fényjelenségük a hullócsillag.
+- A felső légkör része a termoszféra (kb. 80–500 km). Elnyeli a nagy energiájú napsugárzást, ezért hőmérséklete felfelé erősen nő.
+- Emelt szint: az ionoszféra a felső légkörnek az a tartománya, ahol a gázok elektromosan töltött részecskékre, ionokra bomlanak. Visszaveri a rádióhullámokat, és itt alakul ki a sarki fény.
+- A legkülső réteg az exoszféra, amelyből a legkönnyebb gázok (hidrogén, hélium) a világűrbe szökhetnek.
+S A légkör több tízezer kilométer vastag gázkeverék, amely fokozatosan megy át a világűrbe. Gázait állandó, változó és erősen változó csoportba soroljuk, emellett vendéganyagokat is tartalmaz, összetételét pedig az ember is módosítja. A hőmérséklet változása alapján rétegekre osztjuk: troposzféra, sztratoszféra, mezoszféra, termoszféra, exoszféra. Az időjárás a troposzférában zajlik, ahol a légkör tömegének kb. 80%-a található. A sztratoszféra ózonrétege az ibolyántúli sugárzástól védi az élővilágot.
+
+# 1101
+= A napsugárzás útja
+? Milyen folyamatok érik a napsugárzást a légkörben és a felszínen?
+? Mi az albedó?
+- A földfelszíni és a légköri meleg forrása a Nap. A beérkező napsugárzás a besugárzás, ez rövidhullámú.
+- A napsugárzásnak nagyjából a fele éri el a felszínt. A többi sorsa visszaverődés vagy elnyelődés a felhőkön, a gázokon és a lebegő szemcséken.
+- A sugárzás-visszaverő képesség (albedó) megmutatja, hogy a felszín a ráeső sugárzás hány százalékát veri vissza.
+- A friss hó albedója nagy, ezért keveset melegszik; a sötét talajé, erdőé és a vízé kicsi.
+- Emelt szint: a napállandó a légkör felső határán merőlegesen beérkező napsugárzás energiája, kb. 1360 W négyzetméterenként.
+= A levegő alulról melegszik
+? Miért csökken a hőmérséklet felfelé a troposzférában?
+? Mi a különbség a nappali és az éjszakai hőforgalom között?
+- A felszínen elnyelődő napsugárzás hővé alakul, és a felszín ebből melegíti fel a levegő legalsó rétegét.
+- A levegő tehát alulról, a felszín közvetítésével melegszik fel, ezért a troposzférában felfelé csökken a hőmérséklet.
+- A felszín hosszúhullámú hősugárzást bocsát ki: ez a kisugárzás.
+- Felmelegedés és lehűlés: nappal a besugárzás általában felülmúlja a kisugárzást, éjszaka csak kisugárzás van, ezért hűl a levegő.
+- Emelt szint: fordított hőrétegződés (hőmérsékleti inverzió) idején alul hideg, fölötte melegebb levegő van. Főleg télen, szélcsendben, medencékben alakul ki, kedvez a ködnek és a füstködnek.
+= Üvegházhatás
+? Hogyan működik az üvegházhatás?
+? Miért hasznos, és mikor válik veszélyessé?
+- Az üvegházgázok (vízgőz, szén-dioxid, metán, dinitrogén-oxid) átengedik a napfényt, de elnyelik a felszín hosszúhullámú sugárzásának nagy részét.
+- Az elnyelt hő egy részét visszasugározzák a felszín felé: ez az üvegházhatás.
+- A természetes üvegházhatás tartja fenn az életet: nélküle a felszín átlaghőmérséklete kb. +15 °C helyett –18 °C lenne.
+- Az üvegházhatás fokozódása viszont emberi eredetű: több szén-dioxid és metán jut a levegőbe, és ez globális felmelegedéshez vezet.
+= A felmelegedést módosító tényezők
+? Hogyan függ össze a napsugarak hajlásszöge és a felmelegedés?
+? Miért melegszik lassabban a tenger, mint a szárazföld?
+- Minél nagyobb a napsugarak hajlásszöge, annál kisebb felületen oszlik el ugyanannyi energia, ezért annál erősebb a felmelegedés.
+- A Föld gömbalakja miatt a hajlásszög az Egyenlítőtől a sarkok felé csökken, így csökken a felmelegedés is.
+- A víz fajlagos hőkapacitása nagy, ezért lassan melegszik fel és lassan hűl le. A szárazföldé kicsi, ezért gyorsan változik a hőmérséklete.
+- Módosít a felszín színe, anyaga és növényzete, a felhőzet, a szél és a tengeráramlás is.
+- Emelt szint: a lejtőkitettség a lejtő égtáj szerinti helyzete. Az északi félgömbön a déli lejtő kapja a legtöbb meleget, ezért kedvez például a szőlőnek.
+- Emelt szint: a napfénytartam a napsütés időtartama órában. Hazánkban évente kb. 1800–2100 óra, a legtöbb az Alföld középső és déli részén.
+= A hőmérséklet napi és évi járása
+? Mikor a legmelegebb és a leghidegebb a nap folyamán, és miért?
+? Mi jellemzi az évi járást hazánkban?
+- A hőmérséklet napi és évi járása a Nap látszólagos járását követi, de késéssel.
+- A napi minimum napkelte körül van, mert addig tart az éjszakai lehűlés.
+- A napi maximum derült időben kb. két órával a Nap delelése után következik be, mert a felszínnek idő kell a levegő felmelegítéséhez.
+- Hazánkban a legmelegebb hónap a július, a leghidegebb a január, vagyis az évi járás is késik a napfordulókhoz képest.
+= Középhőmérséklet és hőingás
+? Hogyan számítjuk ki a napi, a havi és az évi középhőmérsékletet?
+? Mi a különbség a napi, az évi közepes és az abszolút hőingás között?
+- Napi középhőmérséklet: az egy nap különböző időpontjaiban mért adatok átlaga. Példa: (7 + 5 + 24 + 27) : 4 = 15,75 °C.
+- Havi középhőmérséklet: a hónap napi középhőmérsékleteinek átlaga. Évi középhőmérséklet: a 12 havi középérték átlaga.
+- Napi hőingás: a nap legmagasabb és legalacsonyabb hőmérsékletének különbsége. Példa: 21 – 4 = 17 °C.
+- Évi közepes hőingás: a legmelegebb és a leghidegebb hónap középhőmérsékletének különbsége; a tengertől távolodva nő.
+- Az abszolút hőingás a valaha mért legmagasabb és legalacsonyabb hőmérséklet különbsége.
+- Az izoterma az azonos hőmérsékletű pontokat összekötő görbe vonal a térképen.
+= Hőség és hőigény
+? Mikor rendelnek el hőségriadót, és hogyan védekezz?
+? Mire használják a hőösszeget?
+- Hőségriadót akkor rendelnek el, ha a napi középhőmérséklet legalább három napig 25 °C vagy 27 °C fölött van.
+- Leginkább az idősek, a betegek és a csecsemők veszélyeztetettek; rosszullét, fejfájás, ájulás fenyeget.
+- Teendők: igyál sokat, maradj árnyékban, fedd be a fejed, hajnalban szellőztess. Állatot, gyereket tilos a felforrósodó autóban hagyni.
+- Emelt szint: a tenyészidőszak az év növényfejlődésre elég meleg része. Az ezalatt összeadott napi középhőmérsékletek a hőösszeg, amely megmutatja, megterem-e egy növény.
+S A levegőt a Nap melegíti, de nem közvetlenül: a sugárzást a felszín nyeli el, és onnan kap hőt a levegő. A felszín hosszúhullámú kisugárzásának nagy részét az üvegházgázok visszatartják, ez az üvegházhatás teszi lakhatóvá a Földet. A felmelegedés mértéke a hajlásszögtől, az albedótól, a felszín anyagától, a felhőzettől és a domborzattól függ. A napi maximum kb. két órával a delelés után van, a minimum napkelte körül. A hőmérsékletet középértékekkel, hőingással és izotermákkal jellemezzük.
+
+# 1103
+= A levegő vízgőztartalma
+? Mi a különbség a tényleges és a viszonylagos vízgőztartalom között?
+? Hogyan számítod ki a relatív páratartalmat?
+- A légkör a Föld összes vízkészletének alig ezred százalékát tartalmazza, de ez folyamatosan megújul, és ebből lesz minden csapadék.
+- Tényleges (abszolút) vízgőztartalom: ennyi gramm vízgőz van 1 köbméter levegőben. Mértékegysége g/m³.
+- Minél melegebb a levegő, annál több vízgőzt képes befogadni.
+- Viszonylagos (relatív) vízgőztartalom: a tényleges vízgőztartalom hány százaléka az adott hőmérsékleten lehetséges legnagyobb értéknek.
+- Példa: a 25 °C-os levegő legfeljebb kb. 23 g/m³ vízgőzt tartalmazhat. Ha 13 g/m³ van benne, a relatív érték 13 : 23 × 100, azaz kb. 57%.
+= Telítettség és harmatpont
+? Milyen két módon válhat telítetté a levegő?
+? Mi a harmatpont?
+- Telítettség: a levegő több vízgőzt már nem tud befogadni, relatív vízgőztartalma 100%.
+- A levegő telítetté válik, ha azonos hőmérsékleten további vízgőzt vesz fel, vagy ha lehűl.
+- A harmatpont az a hőmérséklet, amelyre lehűlve a levegő éppen telítetté válik. Alatta megindul a kicsapódás.
+- Lehűléskor a tényleges vízgőztartalom a harmatpontig nem változik, a viszonylagos viszont nő.
+- Túltelítettség: a levegőben a lehetségesnél több vízgőz van, mert nincs elég szemcse, amelyre kicsapódhatna.
+= A felhőképződés folyamata
+? Mi kényszerítheti felemelkedésre a levegőt?
+? Miért hűl lassabban a levegő a harmatpont elérése után?
+- Felhő- és csapadékképződés akkor indul, ha a levegő felemelkedik és a harmatpontja alá hűl.
+- A felemelkedés okai: felmelegedés, hegység, hideg és meleg légtömeg találkozása, a levegő összeáramlása.
+- Az emelkedő levegő a harmatpontig 100 méterenként 1 °C-kal hűl, utána már csak kb. 0,5 °C-kal, mert a kicsapódáskor hő szabadul fel.
+- A vízgőz apró por-, korom- vagy sószemcséken válik ki: ez a kicsapódási (kondenzációs) mag.
+- A magvakon vízcseppek, nagy magasságban jégkristályok képződnek. Lebegő tömegük a magasban a felhő, a felszín közelében a köd.
+= Felhőfajták és a csapadék kihullása
+? Miért más alakú a gomolyfelhő és a rétegfelhő?
+? Hogyan hízik meg annyira a csapadékelem, hogy lehulljon?
+- A gyors feláramlás gomolyos, a lassú emelkedés réteges felhőt hoz létre.
+- Emelt szint: a pehelyfelhő magasan, jégkristályokból áll, csapadékot nem ad. A fátyolfelhő vékony jégfelhő, amely fényudvart rajzolhat a Nap köré.
+- Emelt szint: a rétegfelhő alacsony, szürke, szitálást adhat. A gomolyfelhő alul lapos, felül kupolás. A zivatarfelhő a troposzféra tetejéig magasodik, záport és villámlást hoz.
+- A mérsékelt övezetben a csapadék többnyire vízcseppeket és jégkristályokat is tartalmazó felhőből hull: a jégkristályokra víz fagy, megnőnek, és legyőzik a feláramlást.
+= Hulló csapadék
+? Sorold fel a hulló csapadék fajtáit halmazállapot szerint!
+? Miben különbözik az eső, a zápor és a szitálás?
+- Szitálás: 0,5 mm-nél kisebb cseppek ködös, párás időben. Az eső cseppjei nagyobbak, többnyire 1–3 mm-esek; tartós, mérsékelt intenzitású.
+- Zápor: gomolyfelhőből hirtelen kezdődő, rövid, heves csapadék; cseppjei 3–6 mm-esek is lehetnek.
+- Hó: 0 °C alatt keletkező jégkristályok pelyhei. Havas eső: esőcseppek és olvadó hókristályok keveréke.
+- Jégeső: zivatarfelhő erős feláramlásában hízó jégszemek, amelyek a termést, a járműveket és az épületeket is károsítják.
+- Ónos eső: fagyott felszínre érve a túlhűlt cseppek azonnal megfagynak, és jégpáncélt képeznek.
+- Aszály: tartós csapadékhiány, amely kiszárítja a talajt és terméskiesést okoz.
+= Talaj menti csapadék
+? Mi a közös és mi a különböző a harmat, a dér és a zúzmara keletkezésében?
+- Harmat: derült, szélcsendes éjszakán a felszín menti levegő a harmatpont alá hűl, de 0 °C fölött marad, így vízcseppek ülnek ki a növényekre, tárgyakra.
+- Dér: ugyanígy keletkezik, de 0 °C alatt, ezért jégkristály formájában válik ki.
+- Zúzmara: ködös, fagyos időben a tárgyakra rakódó jég; súlya letörheti az ágakat és leszakíthatja a vezetékeket.
+= A főn
+? Miért meleg és száraz a főn?
+- Emelt szint: a főn hegységen átkelő, a szélárnyékos oldalon leszálló meleg, száraz szél, az Alpok jellegzetes szele.
+- A szél felőli oldalon a levegő emelkedik, hűl, és csapadékot ad, ezért elveszíti nedvessége nagy részét.
+- A túloldalon leszállva 100 méterenként 1 °C-kal melegszik, ezért melegebb és szárazabb lesz, mint induláskor. Hirtelen hóolvadást okozhat.
+= Időjárási veszélyhelyzetek
+? Mit tegyél, ha a szabadban ér a zivatar?
+? Milyen veszéllyel jár a hófúvás és az ónos eső?
+- Az időjárási veszélyhelyzetek közé tartozik a zivatar, a jégeső, a felhőszakadás, a hófúvás és az ónos eső.
+- Zivatarban kerüld a magányos fát, a hegygerincet, a nyílt terepet és a vizet. A zárt autó és az épület véd a villámtól.
+- Hófúvásban maradj az elakadt autóban, és kérj segítséget telefonon; gyalog viselj jól látható ruhát.
+- Ónos eső után ne indulj útnak, ha nem muszáj; leszakadt vezetékhez tilos hozzányúlni.
+S A levegő annál több vízgőzt képes befogadni, minél melegebb. Ha lehűl a harmatpontjára, telítetté válik, és a vízgőz kondenzációs magvakon kicsapódik. A felhő- és csapadékképződés feltétele a levegő felemelkedése, amelyet felmelegedés, hegység, front vagy összeáramlás okozhat. A csapadék a felhőből hullhat (eső, zápor, hó, jégeső) vagy a felszínen válhat ki (harmat, dér, zúzmara). A zivatar, a hófúvás és az ónos eső veszélyes, ezért ismerni kell a védekezés szabályait.
+
+# 1104
+= A légkörzés mozgatója
+? Miért alakul ki légnyomáskülönbség az Egyenlítő és a sarkok között?
+? Miből lesz a szelek energiája?
+- A nagy földi légkörzés más néven általános légkörzés: az egész Földet átfogó, állandó jellegű áramlási rendszer.
+- A gömb alakú Földön az Egyenlítő kapja a legtöbb, a sarkok a legkevesebb napenergiát.
+- Az Egyenlítőnél ezért alacsony, a hideg sarkoknál magas a légnyomás. Ez a különbség indítja meg az áramlást.
+- A levegő hőenergiája így mozgási energiává alakul. A légkörzés hőt szállít a sarkok, hideget az Egyenlítő felé.
+- A vízgőz is hajtja a rendszert: a kicsapódáskor felszabaduló hő erősíti a feláramlást, a felhőzet pedig módosítja a besugárzást.
+- A Coriolis-erő az északi félgömbön jobbra, a délin balra téríti el a szelet. Ha a Föld nem forogna, a felszínen egyenesen az Egyenlítő felé fújna a szél.
+= Egyenlítői cella és passzátszelek
+? Írd le az egyenlítői cella áramlási körét!
+? Merről fújnak a passzátszelek?
+- Az Egyenlítőnél a felmelegedett levegő felemelkedik, lehűl, sok csapadékot ad, majd a magasban a sarkok felé áramlik.
+- A 30. szélességi kör táján leszáll, ezért ott magas légnyomású öv alakul ki. A leszálló levegő felmelegszik és száraz, ezért itt sok a sivatag.
+- A felszínen a levegő a 30. szélességi körtől az Egyenlítő felé áramlik vissza: ezek a passzátszelek.
+- Irányuk a Coriolis-erő miatt az északi félgömbön északkeleti, a déli félgömbön délkeleti.
+- A felszálló, magassági, leszálló és felszíni ág együtt zárt kört alkot: ez a passzát szélrendszer.
+= Sarki cella és sarki szelek
+? Miért magas a légnyomás a sarkokon?
+? Milyen irányúak a sarki szelek?
+- A sarkok fölött a hideg, sűrű levegő leszáll, ezért a felszínen magas a légnyomás.
+- A felszínen az Egyenlítő felé áramló levegő a sarki szél. Az erős eltérítés miatt keleties: északon északkeleti, délen délkeleti.
+- Az útközben felmelegedő levegő a 60. szélességi kör táján felemelkedik, itt alacsony légnyomású öv van.
+- A magasban visszaáramlik a sark felé, így zárul a sarki cella. A sarki szelek hidegek és szárazak.
+= Nyugatias szelek
+? Miben más a mérsékelt övezeti áramlás, mint a másik két cella?
+? Miért fontosak a nyugatias szelek Európa számára?
+- A 30. és a 60. szélességi kör között kevésbé szabályos, nem zárt áramlási rendszer működik.
+- A leszálló ágtól a sarkok felé tartó levegőt a Coriolis-erő nyugatiassá téríti: ezek a nyugatias szelek.
+- Irányuk az északi félgömbön jellemzően délnyugati, a déli félgömbön északnyugati.
+- Európába az óceán felől nedves, enyhe levegőt hoznak, és kelet felé sodorják a mérsékelt övezeti ciklonokat.
+- Magyarország időjárását is ez a szélrendszer határozza meg.
+= Légtömegek, frontok, futóáramlás
+? Milyen légtömegeket választ el a sarki front?
+? Hol és miért alakul ki a futóáramlás?
+- Három légtömeg: az egyenlítői cellában forró övezeti, a mérsékelt övezeti cellában szubtrópusi, a sarki cellában sarki.
+- A légtömegeket választófelületek, frontok határolják: kb. a 30. szélességi körnél a szubtrópusi, az 50–60. szélesség között a sarki front.
+- Emelt szint: a futóáramlás a frontokhoz kapcsolódó, nyugatról keletre tartó, nagyon erős szél a troposzféra felső határán, ahol már nem fékezi a felszíni súrlódás.
+- Emelt szint: a sarki futóáramlás gyakran gyorsabb 200 km/h-nál, kivételesen a 400 km/h-t is eléri. Télen erősebb, mert nagyobb a hőmérséklet-különbség.
+- A futóáramlás kanyargásakor légörvények fűződnek le, belőlük ciklonok és anticiklonok alakulnak ki.
+= Hőmérsékleti egyenlítő és monszun
+? Miért tolódnak el évszakonként a szélrendszerek?
+? Miben különbözik a két monszunszélrendszer oka?
+- A hőmérsékleti (termikus) egyenlítő a legmelegebb pontokat köti össze. A Nap járását követve júliusban északra, januárban délre tolódik.
+- Vele együtt az egész légkörzés eltolódik, ezért egyes területek nyáron más szélrendszerbe kerülnek, mint télen.
+- A monszun évszakosan irányt váltó szél: nyáron a tenger felől nedves, télen a szárazföld felől száraz levegőt hoz.
+- Forró övezeti (trópusi) monszunszélrendszer: fő oka a hőmérsékleti egyenlítő eltolódása. Példa: India, Délkelet-Ázsia.
+- Mérsékelt övezeti monszunszélrendszer: fő oka a szárazföld és az óceán eltérő felmelegedése. Példa: Kelet-Kína, Japán.
+S A nagy földi légkörzést az Egyenlítő és a sarkok eltérő felmelegedése indítja el, irányát a Coriolis-erő módosítja. Félgömbönként három áramlási rendszer van: az egyenlítői cella a passzátszelekkel, a mérsékelt övezeti a nyugatias szelekkel és a sarki cella a sarki szelekkel. Az Egyenlítőnél és a 60. szélességi körnél alacsony, a 30. szélességi körnél és a sarkoknál magas a légnyomás. A cellák határán frontok, fölöttük futóáramlások húzódnak. A hőmérsékleti egyenlítő eltolódása és a tenger-szárazföld hőkülönbsége monszunt okoz.
+
+# 1105
+= A légörvények alaptípusai
+? Mi a ciklon és az anticiklon?
+? Hogyan függenek össze egymással?
+- A ciklon alacsony, az anticiklon magas légnyomású középpontú, forgó légörvény.
+- A kettő egymást kiegészíti: a ciklonban felemelkedő levegő máshol leszáll, ott anticiklon alakul ki.
+- A ciklonban az északi félgömbön az óramutató járásával ellentétesen, befelé áramlik a levegő, majd felemelkedik.
+- Az anticiklonban a levegő leszáll, és az északi félgömbön az óramutató járásával megegyezően, kifelé áramlik.
+- A déli félgömbön a Coriolis-erő ellentétes hatása miatt mindkét forgásirány fordított.
+= Mérsékelt övezeti ciklon
+? Hogyan fejlődik ki a ciklon a sarki frontból?
+? Merre mozog, és milyen időt hoz?
+- A mérsékelt övezeti ciklon kialakulását a nagy hőmérséklet- és nyomáskülönbség, a futóáramlás és a levegő nedvessége segíti.
+- Fejlődése: a sarki front hullámzani kezd, a hullám megnő, majd zárt örvénnyé alakul, amelyben meleg- és hidegfront válik szét.
+- A ciklon elülső, keleti oldalán a melegfront, mögötte a gyorsabb hidegfront halad.
+- Átmérője 1000–5000 km. A nyugatias szelek kelet felé sodorják, ezért időjárása gyorsan változó, felhős, csapadékos.
+- Emelt szint: a ciklon végső szakaszában a hidegfront utoléri a melegfrontot, okklúziós front alakul ki, és az örvény feloszlik.
+- A mediterrán ciklon a Földközi-tenger térségében, gyakran az Alpokon átkelő hideg levegő hatására születik. Hazánkba bő csapadékot, télen nagy havazást hozhat.
+= Mérsékelt övezeti anticiklon
+? Miért derült az idő az anticiklonban?
+? Milyen időt okoz nyáron és télen?
+- A mérsékelt övezeti anticiklon ciklonok szomszédságában vagy erősen lehűlt felszín fölött alakul ki.
+- A leszálló levegő felmelegszik, relatív vízgőztartalma csökken, ezért a felhők feloszlanak.
+- Nyáron napos, meleg, száraz időt hoz.
+- Télen derült időben erős a lehűlés; a medencékben gyakran napokig megmarad a köd és a hideg levegő.
+= Európa időjárását irányító központok
+? Melyik központ hoz csapadékot, és melyik száraz időt?
+? Melyik működik egész évben, és melyik csak évszakosan?
+- Emelt szint: az Izlandi minimum egész évben működő alacsony nyomású központ, tőle sok ciklon érkezik Európába.
+- Emelt szint: az Azori-maximum egész évben magas nyomású, nyáron fölénk nyúlva száraz, derült, meleg időt okoz.
+- Emelt szint: a Szibériai-maximum télen, az erősen lehűlő Ázsia fölött alakul ki; derült, száraz, nagyon hideg levegőt küld.
+- Emelt szint: az Elő-ázsiai (iráni) minimum, más néven Perzsa-öböli minimum nyári képződmény. Szívó hatására óceáni levegő áramlik be, ez magyarázza a nyár eleji esőket.
+= Népi megfigyelések magyarázata
+? Milyen légköri helyzet áll a „Medárd-nap” és a „fagyosszentek” mögött?
+- Emelt szint: „fagyosszentek” (május 12–14., Pongrác, Szervác, Bonifác): ekkoriban sarkvidéki levegő betörése késői fagyot okozhat, ami a gyümölcsösöket károsítja.
+- Emelt szint: „Medárd-nap” (június 8.): a hagyomány szerint 40 napos esőzés kezdete. Alapja az óceáni légtömegek nyár eleji beáramlása.
+- Emelt szint: „vénasszonyok nyara”: szeptember végi, október eleji napos, enyhe, száraz idő, amelyet tartós anticiklon okoz.
+= Trópusi ciklon
+? Hol és milyen feltételekkel alakul ki trópusi ciklon?
+? Miben különbözik a mérsékelt övezeti ciklontól?
+- Emelt szint: a trópusi ciklon (hurrikán, tájfun) 26–27 °C-nál melegebb óceán fölött születik. Energiáját a párolgó, majd kicsapódó víz hője adja.
+- Észak- és Közép-Amerikában hurrikán, Kelet-Ázsiában tájfun a neve; az Indiai-óceán térségében ciklonnak mondják.
+- Átmérője kb. 400–500 km, nincsenek benne frontok. Középpontja a szélcsendes, derült „szem”.
+- Rendkívül alacsony a középponti légnyomása, ezért a szél sebessége elérheti a 200–250 km/h-t.
+- Orkán erejű széllel, özönvízszerű esővel és a partokat elöntő vihardagállyal pusztít.
+- Szárazföld vagy hidegebb víz fölé érve gyengül, mert megszűnik a hő- és nedvesség-utánpótlása.
+S A ciklon alacsony, az anticiklon magas légnyomású légörvény. A mérsékelt övezeti ciklon a sarki front hullámzásából fejlődik ki, frontokat tartalmaz, kelet felé halad, és változékony, csapadékos időt hoz; az anticiklon ideje száraz és derült. Európa időjárását az Izlandi minimum, az Azori- és a Szibériai-maximum, valamint nyáron a Perzsa-öböli minimum irányítja. A trópusi ciklon meleg óceán fölött keletkezik, kisebb átmérőjű, frontok nélküli, de sokkal pusztítóbb. Amerikában hurrikánnak, Kelet-Ázsiában tájfunnak hívják.
+
+# 1150
+= A vízburok és készletei
+? Mi a vízburok, és meddig terjed?
+? Hogyan oszlik meg a Föld vízkészlete?
+- A vízburok (hidroszféra) a Föld különböző halmazállapotú természetes vizeinek összessége.
+- Nagyjából 10 km magasságig a légkörrel, kb. 5 km mélységig a szilárd kéreggel keveredik.
+- A víz folyékony, szilárd (jég, hó) és légnemű (vízgőz) formában is jelen van a Földön.
+- A vízkészlet kb. 97,5%-a sós víz, csak kb. 2,5%-a édesvíz. Az édesvíz nagyobb része jégbe fagyva található.
+- A víz az egyik legfontosabb és egyben veszélyeztetett erőforrásunk.
+= A víz körforgása
+? Mi működteti a víz körforgását?
+? Sorold fel a körforgás szakaszait!
+- A víz körforgása folyamatos: a víz helyét és halmazállapotát is változtatja. Mozgatója a napsugárzás, a visszaáramlásban a nehézségi erő is részt vesz.
+- Párolgás (párologtatás): a víz a felszínről, illetve a növényekből vízgőzként a légkörbe jut.
+- A felemelkedő vízgőz lehűl, kicsapódik, és felhő lesz belőle, majd csapadék formájában visszahull.
+- Lefolyás: a szárazföldre hullott víz a felszínen vagy a felszín alatt a tengerek felé mozog.
+- A csapadék egy része beszivárog. A vízáteresztő kőzet és az enyhe lejtő a beszivárgást, a vízzáró kőzet és a meredek lejtő a felszíni lefolyást segíti.
+= Vízháztartás
+? Mit fejez ki a vízháztartás?
+? Miben tér el a szárazföldek és az óceánok vízháztartási egyenlete?
+- A vízháztartás egy terület vízbevételének és vízkiadásának mérlege.
+- A Föld egészének vízháztartása egyensúlyban van: az évi párolgás megegyezik az évi csapadékkal.
+- Szárazföldön: csapadék = párolgás és párologtatás + lefolyás. Itt több a csapadék, mint a párolgás.
+- Óceánon: csapadék + lefolyás = párolgás. Itt a párolgás a több, a hiányt a folyók vize pótolja.
+= A világtenger tagolódása
+? Mekkora része a Földnek a világtenger?
+? Miben különbözik az óceán és a tenger?
+- A világtenger a Föld 510 millió km²-es felszínének 71%-át, 361 millió km²-t borít be.
+- Az óceán nagy kiterjedésű víztömeg, önálló medencével és önálló áramlásrendszerrel. Átlagos mélysége közel 4000 m.
+- A tenger kisebb, átlagosan kb. 1 millió km²-es; szigetek, félszigetek vagy tengerszorosok választják el az óceántól.
+- Peremtenger: széles kapukkal kapcsolódik az óceánhoz. Példa: Északi-tenger.
+- Beltenger: a szárazföldbe ékelődik, és csak keskeny tengerszoros köti az óceánhoz. Példa: Balti-tenger, Fekete-tenger.
+- Emelt szint: a földközi tenger kontinensek közé zárt, szűk kijáratú víztér; névadó példája az Európa, Afrika és Ázsia közötti Földközi-tenger.
+- Tengerszoros két tengerrészt összekötő keskeny átjáró (Gibraltári-szoros, Boszporusz). Öböl a szárazföldbe nyúló, egyik oldalán nyitott víz (Mexikói-öböl).
+= Óceánjaink
+? Sorold fel az óceánokat nagyság szerint!
+? Melyik miről nevezetes?
+- Csendes-óceán: a legnagyobb és a legmélyebb. Peremén mélytengeri árkok és vulkánok sorakoznak; itt van a Mariana-árok.
+- Atlanti-óceán: a második legnagyobb, közepén óceánközépi hátság húzódik.
+- Indiai-óceán: a harmadik, Afrika, Ázsia és Ausztrália között. Északi részén a monszun irányítja az áramlásokat.
+- Déli-óceán: az Antarktiszt övezi. Jeges-óceán (Jeges-tenger): a legkisebb és legsekélyebb, az Északi-sark körül; nagy részét tengeri jég fedi.
+= Az óceánok pereme
+? Miért fontos gazdaságilag a szárazföldi talapzat?
+- A szárazföldi talapzat (self) a kontinens víz alatti, enyhén lejtő pereme kb. 200 m mélységig.
+- Gazdag halászterület, és itt a legkönnyebb kitermelni a tenger alatti kőolajat és földgázt.
+- A kontinentális lejtő a talapzat külső szélétől meredeken ereszkedik a mélytengeri medence felé.
+= A tengervíz tulajdonságai
+? Mitől függ a tengervíz sótartalma?
+? Miért kiegyenlített a tengerek hőmérséklete?
+- A tengervíz híg sós oldat, átlagos sótartalma 35‰, vagyis kilogrammonként 35 g só. Legtöbb benne a konyhasó (nátrium-klorid).
+- A párolgás növeli, a csapadék, a folyóvíz és az olvadó jég csökkenti a sótartalmat.
+- Sósabb a tenger a száraz térítők mentén (Vörös-tenger), kevésbé sós a hűvös, sok folyóvizet kapó Balti-tengerben.
+- Nagy a víz fajlagos hőkapacitása (fajhője), ezért a tenger lassan melegszik fel és hűl le. Az óceánok évi közepes hőingása csak 2–5 °C.
+- Hűtő-fűtő hatás: a tenger nyáron hűti, télen melegíti a partvidéket.
+- Az édesvízben más sók oldódnak. A lágy víz (például esővíz) kevés, a kemény víz sok kalcium- és magnéziumsót tartalmaz.
+S A vízburok a Föld összes természetes vizét magában foglalja, és a Nap energiája tartja körforgásban. A szárazföldeken a csapadék, az óceánokon a párolgás a több, a különbséget a lefolyás egyenlíti ki. A világtenger a felszín 71%-át borítja; nagy, önálló medencéjű óceánokra és kisebb tengerekre, ezen belül perem- és beltengerekre tagolódik. A tengervíz átlagos sótartalma 35‰, a párolgás és az édesvíz-utánpótlás módosítja. Nagy hőkapacitása miatt a tenger mérsékli a partvidék hőmérsékletét.
+
+# 1151
+= Hullámzás
+? Mi okozza a hullámzást, és hogyan mozognak a vízrészecskék?
+? Mi a különbség a hullámmorajlás és a hullámtörés között?
+- A hullámzás oka a szél, illetve a vízfelszín fölötti légnyomás különbségei.
+- A vízrészecskék közel kör alakú pályán mozognak, vagyis a hullám továbbhalad, de a víz nagyjából a helyén marad.
+- Részei: a kiemelkedő hullámhegy és a besüllyedő hullámvölgy. Erős szélben a hullám taraja előrebukik.
+- Hullámmorajlás: sekély, lapos partnál a víz a fenékbe ütközik, a hullám összeomlik és kifut a partra. Itt főleg építi a partot.
+- Hullámtörés: mély vizű, meredek partnál a hullám a sziklának csapódik. Itt pusztítja a partot.
+- A hullám magassága a szél erősségétől, tartósságától és a vízfelület nagyságától függ; óceáni viharban meghaladhatja a 20 m-t.
+= A tengeráramlások kialakulása
+? Mi mozgatja, és mi téríti el a tengeráramlásokat?
+? Milyen mélyre terjednek?
+- A tengeráramlás a tengervíz tartósan egy irányba haladó mozgása.
+- A nagy földi légkörzés állandó szelei hajtják: a passzátszelek, a nyugatias és a sarki szelek.
+- Irányukat a Coriolis-erő és a szárazföldek elhelyezkedése módosítja.
+- A felszíni áramlás csak a felső néhány száz métert érinti, mert a belső súrlódás lefelé lefékezi a mozgást.
+- Emelt szint: az óceáni vízkörzés a felszíni és a mélységi áramlások összefüggő rendszere. A mélyben a hőmérséklet és a sótartalom okozta sűrűségkülönbség hajtja.
+= Az áramlások rendszere
+? Írd le egy óceáni áramlási kör útját!
+? Mi történik, ha az áramlás kontinensnek ütközik?
+- Emelt szint: a passzátszelek nyugat felé hajtják a vizet, így jön létre az Észak-egyenlítői-áramlás és a Dél-egyenlítői-áramlás.
+- Az óceán nyugati partjánál az áramlás kettéválik: egy része az Egyenlítő mentén visszatér (Egyenlítői-ellenáramlás), a másik a sarkok felé fordul.
+- A nyugati szelek övében a víz kelet felé szeli át az óceánt, majd a keleti partnál újra kettéválik: egyik ága az Egyenlítő, a másik a sarkvidék felé tart.
+- Nyugati-szél-áramlás: a déli félgömbön, az Antarktisz körül akadálytalanul körbeérő hideg áramlás, a Föld legnagyobb vízhozamú áramlása.
+= Meleg és hideg tengeráramlások
+? Mihez képest meleg vagy hideg egy áramlás?
+? Nevezz meg meleg és hideg áramlásokat az Atlanti- és a Csendes-óceánban!
+- Meleg tengeráramlás: az Egyenlítő felől a sarkok felé tart, és környezeténél melegebb. Hideg tengeráramlás: a sarkok felől érkezik, és környezeténél hidegebb.
+- A +17 °C-os Benguela-áramlás a trópusokhoz közel hideg, az 5–10 °C-os Észak-atlanti-áramlás a norvég partoknál mégis meleg áramlás.
+- Észak-Atlanti meleg áramlások: Golf-áramlás a Mexikói-öböl felől, folytatása az Észak-atlanti-áramlás Európa felé.
+- Észak-Atlanti hideg áramlások: Labrador-áramlás Kanada keleti partjánál, Kanári-áramlás Északnyugat-Afrika partjánál.
+- Emelt szint: a Dél-Atlanti-óceánban a Brazíliai-áramlás meleg, a Namib-sivatagot szárító Benguela-áramlás hideg.
+- Emelt szint: a Csendes-óceánban a Japánt melegítő Kuro-shio-áramlás meleg, az északról érkező Oja-shio-áramlás és a Dél-Amerika nyugati partján haladó Humboldt-áramlás hideg.
+= Az áramlások hatása
+? Hogyan befolyásolják az áramlások a partvidék éghajlatát?
+? Mi a hőmérsékleti anomália?
+- A meleg áramlás enyhébbé és csapadékosabbá, a hideg áramlás hűvösebbé és szárazabbá teszi a partvidéket.
+- Emelt szint: pozitív hőmérsékleti anomália az, ha egy hely melegebb a szélességi kör átlagánál. Példa: Norvégia partvidéke.
+- Emelt szint: negatív hőmérsékleti anomália esetén a hely hidegebb az átlagnál. Példa: Kanada keleti partvidéke a Labrador-áramlás miatt.
+- Európa belseje felé haladva gyengül az óceán hatása, ezért hidegebb a tél és nagyobb az évi hőingás.
+- A hideg és a meleg áramlások találkozásánál gazdag halászterületek vannak, mert a hideg víz sok oxigént és tápanyagot hoz, és ott sok a plankton.
+= Tengerjárás
+? Mi okozza a tengerjárást?
+? Mikor van szökőár, és mikor vakár?
+- A tengerjárás a tengerszint szabályos, napi kétszeri emelkedése és süllyedése, fő oka a Hold, kisebb részben a Nap vonzása.
+- Dagály idején a legmagasabb (magasvíz), apály idején a legalacsonyabb (mélyvíz) a vízszint. A kettő között kb. 6 óra telik el.
+- Emelt szint: szökőár újholdkor és teliholdkor van, amikor a Nap, a Föld és a Hold egy vonalba esik. Ilyenkor a legnagyobb a szintkülönbség.
+- Emelt szint: vakár az első és az utolsó holdnegyed idején van, mert a Nap és a Hold vonzása merőleges egymásra, és a szintkülönbség a legkisebb.
+- A szintkülönbség a kanadai Fundy-öbölben a legnagyobb, akár 15 m-nél is több. Zárt tengereken alig érezhető.
+- A szökőár nem azonos a földrengés okozta cunamival. Emelt szint: a vihardagály is más, azt erős, part felé fújó szél és alacsony légnyomás okozza.
+= Tengerjárás és folyótorkolatok
+? Hol alakul ki tölcsértorkolat, és hol delta?
+- Erős tengerjárásnál a víz kisöpri a hordalékot, és kiszélesíti a torkolatot: tölcsértorkolat alakul ki. Példa: Szajna, Le Havre-nál kb. 4 m szintkülönbséggel.
+- Gyenge tengerjárásnál a folyó lerakja a hordalékát: deltatorkolat épül. Példa: Nílus (0,2 m) és Pó (0,6 m).
+- A tölcsértorkolatba dagálykor nagy tengeri hajók is behajózhatnak, ezért itt sok fontos kikötő épült.
+S A tengervíz három mozgása a hullámzás, a tengeráramlás és a tengerjárás. A hullámzást a szél kelti, és formálja a partokat. A tengeráramlásokat az állandó szelek hajtják, a Coriolis-erő és a kontinensek térítik el; a meleg áramlás enyhébbé, a hideg hűvösebbé és szárazabbá teszi a partvidéket. A tengerjárást főleg a Hold vonzása okozza, naponta kétszer van dagály és apály. Erős tengerjárásnál tölcsértorkolat, gyengénél delta alakul ki.
+
+# 1153
+= A csapadék útja a felszín alatt
+? Mi lesz a beszivárgó csapadékkal?
+? Miben különbözik a talajnedvesség a talajvíztől?
+- A felszín alatti víz a kőzetek pórusait, repedéseit és üregeit kitöltő víz, nagyrészt beszivárgó csapadékból származik.
+- Része a víz körforgásának: lassan mozog, majd forrásként, tóba, folyóba vagy tengerbe jutva ismét a felszínre kerül.
+- Talajnedvesség: a víz csak bevonja a szemcséket, a hézagokban levegő is van. Ebből veszi fel a vizet a legtöbb növény.
+- A talajvízszint alatt a pórusokat teljesen víz tölti ki, levegő már nincs bennük: ez a telítettségi zóna.
+= Víztartó és vízfogó kőzetek
+? Mi a különbség a víztartó és a vízfogó réteg között?
+? Milyen víz a résvíz és a karsztvíz?
+- Víztartó kőzetréteg: jól tárolja és vezeti a vizet. Példa: homok, kavics, homokkő, mészkő.
+- Vízfogó kőzetréteg: nagyon lelassítja a víz mozgását. Példa: agyag, márga.
+- Résvíz: a tömör kőzetek repedéseiben mozgó víz.
+- Karsztvíz: a mészkő és a dolomit oldással kitágított járataiban, üregeiben lévő víz. Gyorsan, szűrés nélkül mozog, ezért könnyen szennyeződik.
+= Talajvíz
+? Miért ingadozik a talajvízszint?
+? Miért baj a túl magas és a túl alacsony talajvíz?
+- A talajvíz az első vízzáró réteg fölött elhelyezkedő, a pórusokat kitöltő víz.
+- Szintje csapadékos idő és hóolvadás után emelkedik, hosszú szárazságban süllyed.
+- Ha túl magas, a gyökerek nem jutnak levegőhöz; ha túl alacsony, nem érik el a vizet.
+- Az ember is módosítja: az öntözés emeli, a külszíni bányászat, a vízkivétel és az építkezés süllyesztheti.
+= Belvíz
+? Hogyan és hol alakul ki belvíz?
+? Milyen szerepe van az embernek a belvízkárokban?
+- A belvíz síkságok mélyebb részein a felszínen összegyűlő, el nem szivárgó víz.
+- Oka a magas talajvízszint, a bő csapadék vagy gyors hóolvadás, illetve a fagyott vagy vízzáró talaj.
+- Hazánkban tél végén, tavasszal a leggyakoribb, főleg az Alföld mély fekvésű területein, például a Tisza és a Körösök mentén.
+- Növeli a kárt, ha nem a táj adottságaihoz igazodva művelik vagy építik be a földet, vagy elhanyagolják a csatornákat.
+= Vízáramlás, forrás, artézi kút
+? Merre áramlik a víz a felszín alatt?
+? Miért emelkedik fel magától a víz az artézi kútban?
+- A felszín alatti víz a magasabb vízszintű utánpótlódási terület felől az alacsonyabb megcsapolódási terület felé áramlik, így távoli területek vizei is kapcsolatban állnak.
+- A forrás az a hely, ahol a felszín alatti víz természetes úton a felszínre lép.
+- Az artézi víz két vízfogó réteg között, nyomás alatt lévő víz.
+- Az artézi kút ilyen réteget megnyitó fúrás, amelyben a víz saját nyomásától emelkedik a felszín fölé.
+- Kedvező helyei az üledékes medencék: az Alföld, a Kisalföld, a Párizsi-medence és az ausztráliai Nagy-Artézi-medence.
+= Hévíz, ásványvíz, gyógyvíz
+? Mitől függ a felszín alatti víz hőmérséklete?
+? Miben különbözik az ásványvíz és a gyógyvíz?
+- Minél mélyebbről érkezik a víz, annál melegebb. Hazánkban a vékonyabb kéreg miatt a hőmérséklet lefelé az átlagosnál gyorsabban nő.
+- Hévíz (termálvíz): Magyarországon a 30 °C-nál melegebb, felszín alól érkező víz. A budai Duna-part forrásai 40–60 °C-osak.
+- Ásványvíz: védett víztartó rétegből származó, eredendően tiszta víz. Hagyományosan literenként legalább 1 g oldott ásványi anyagot vártak el tőle.
+- Gyógyvíz: olyan víz, amelynek gyógyhatását orvosi vizsgálatok igazolták.
+- Példák: Hévíz, Hajdúszoboszló és Budapest gyógyfürdői. A hévíz fűtésre is alkalmas.
+= A készletek jelentősége és védelme
+? Miért kell óvni a felszín alatti vizeket?
+- A Föld folyékony, hozzáférhető édesvízkészletének kb. 98%-a a felszín alatt van, de az évente felhasznált víznek csak mintegy ötöde-negyede származik innen.
+- Magyarországon az ivóvíz túlnyomó része felszín alatti, illetve parti szűrésű vízből származik.
+- A felszíni szennyezés a beszivárgó vízzel lejut a mélybe, és onnan nagyon nehéz eltávolítani.
+- Emelt szint: a nitrátosodás a talajvíz nitrogénvegyületekkel való dúsulása műtrágyától, trágyalétől és szennyvíztől; a nitrátos kútvíz főleg a csecsemőkre veszélyes.
+- Az éghajlatváltozás és a népességnövekedés miatt egyre fontosabb a takarékos, fenntartható vízkivétel.
+S A csapadék egy része a felszín alá szivárog, és a kőzetek pórusaiban, repedéseiben mozog tovább. A víztartó rétegek vezetik, a vízfogók visszatartják a vizet. A talajvíz szintje a csapadékkal változik, túl magas állásnál belvíz keletkezhet. A két vízfogó réteg közötti, nyomás alatti artézi víz a megfúrt kútban magától felemelkedik. Hazánk hévizekben, ásvány- és gyógyvizekben gazdag. Ivóvizünk nagyrészt a felszín alól származik, ezért a szennyezéstől óvni kell.
+
+# 1154
+= A folyók és a vízkörforgás
+? Honnan kapják a folyók a vizüket?
+? Mi a folyók szerepe a víz körforgásában?
+- A folyókban a Föld vizének csak parányi része, kb. egymilliomod része van, mégis nélkülözhetetlenek a víz körforgásában.
+- Vizüket forrásokból, a felszínen lefolyó csapadékból, illetve hó és jég olvadásából kapják.
+- A lefolyó vizet és a hordalékot a tengerek vagy zárt medencék felé szállítják.
+- Időszakos vízfolyás: csak csapadékos évszakban vagy hóolvadáskor van benne víz. Ilyenek a sivatagi vádik.
+= Vízgyűjtő terület és vízhálózat
+? Mi a vízgyűjtő terület és a vízválasztó?
+? Miben tér el a lefolyásos és a belső lefolyású terület?
+- A vízgyűjtő terület az a terület, ahonnan a víz ugyanahhoz a folyóhoz jut.
+- A vízválasztó két szomszédos vízgyűjtő határa, rendszerint hegygerincen húzódik.
+- A főfolyó gyűjti össze a folyórendszer vizét. A mellékfolyó másik folyóba ömlik: a Tisza és a Dráva a Duna mellékfolyója.
+- Lefolyásos terület: vizei eljutnak a világtengerbe. Ilyen a Duna vízgyűjtője, amely a Fekete-tengerhez kapcsolódik.
+- Belső lefolyású terület: vizei nem érik el a világtengert. Ilyen a Volga vízgyűjtője, Belső-Ázsia egy része, az Andok magas medencéi és Ausztrália belseje.
+= Vízhozam, vízállás, vízjárás
+? Hogyan számítjuk ki a vízhozamot?
+? Mi a különbség a vízállás, a vízhozam és a vízjárás között?
+- Vízhozam: a meder keresztmetszetén egy másodperc alatt átfolyó víz mennyisége. Mértékegysége m³/s.
+- Vízhozam = a meder keresztmetszete × a folyó sebessége. Példa: 200 m² × 1,5 m/s = 300 m³/s.
+- Vízállás: a víz szintje a vízmérce nullpontjához képest, centiméterben. Lehet kisvíz, középvíz, nagyvíz és árvíz.
+- Vízjárás: a vízállás és a vízhozam többé-kevésbé szabályos évi ingadozása.
+- A vízjárást az éghajlat és a vízutánpótlás módja határozza meg. A Dunán jellemzően tavasszal és kora nyáron vonul le árhullám, ősszel alacsony a víz.
+= A folyó munkája és szakaszjellegei
+? Mitől függ a folyó munkavégző képessége?
+? Mi jellemzi a három szakaszjelleget?
+- A folyó munkája három lépés: lepusztítás és mélyítés, szállítás, végül a hordalék lerakása.
+- Munkavégző képességét közvetlenül a vízhozam, az esés, a sebesség és a hordalék szabja meg; közvetve hat az éghajlat, a meder anyaga és a növényzet.
+- Felső szakaszjelleg: nagy esés, a folyó bevágódik, V alakú völgyet mélyít. Vízenergia termelésére kedvező.
+- Középszakasz jelleg: a folyó kanyarog, a kanyar külső, homorú partját pusztítja, a belső, domború partját építi.
+- Alsó szakaszjelleg: kis esés, a folyó lerakja a hordalékát, medre feltöltődik, zátonyok és szigetek épülnek.
+= Árvíz
+? Milyen természeti és emberi okai vannak az árvíznek?
+? Miért volt rendkívüli az 1970-es árvíz?
+- Árvíz idején a folyó kilép a medréből. Oka lehet gyors hóolvadás, tartós vagy heves esőzés, illetve jégtorlasz.
+- Emberi okok: az erdőirtás és a beépítés gyorsítja a lefolyást, a szűk hullámtér megemeli a vízszintet.
+- Példa: 1970 májusában a Tisza és a Szamos átázott hegyvidéki vízgyűjtőjére egy nap alatt helyenként 100 mm-nél több eső hullott, és a vízállás megdöntötte a korábbi rekordokat.
+- Emelt szint: a villámáradás heves felhőszakadás után, kis vízgyűjtőjű, meredek völgyekben percek-órák alatt alakul ki, ezért nehéz előre jelezni.
+= Árvízvédelem
+? Mi a különbség az ártér, a hullámtér és a mentesített ártér között?
+? Hogyan csökkenti a veszélyt a vésztározó?
+- Az árvízvédelem célja a veszélyes árhullámok kialakulásának megelőzése és a magas vízállás kezelése.
+- Ártér: a folyó menti sík terület, amelyet árvízkor a víz gátak nélkül elöntene.
+- Árvízvédelmi gát: a folyóval párhuzamos földtöltés. Hullámtér: a meder és a gát közötti, árvízkor elöntött sáv.
+- Ármentesített terület (mentesített ártér): a gát mögötti, elöntéstől megvédett rész, ahol szántók és települések vannak.
+- Vésztározó: ide engedik az árhullám tetejét, hogy csökkenjen a vízszint. Több ilyen épült a Tisza mentén, például Cigándnál.
+- A hullámtéri erdősáv fékezi a hullámokat, és védi a gátat; a hullámtéri üdülőket ezért is építik gyakran lábakra.
+S A folyók forrásból, csapadékból és olvadékvízből táplálkoznak, és a vízgyűjtő területük vizét vezetik el. A vízhozam a másodpercenként átfolyó víz mennyisége, a vízállás a vízszint magassága, a vízjárás ezek szabályszerű ingadozása. A folyó esésétől és vízhozamától függően bevágódik, oldalaz vagy feltölt. Árvizet hóolvadás, nagy esőzés vagy jégtorlasz okozhat, amelyet emberi beavatkozás súlyosbíthat. Ellene gátakkal, széles hullámtérrel és vésztározókkal védekezünk.
+
+# 1155
+= A tó fogalma és jelentősége
+? Mi a tó, és miben más, mint a folyó?
+? Mekkora területet borítanak a tavak?
+- Az állóvíz mélyedésben összegyűlt víz, amelynek nincs jelentős, egyirányú áramlása.
+- A tó minden oldalról zárt mélyedést kitöltő, nyílt vízfelületű állóvíz, amely nem része a világtengernek.
+- A tavak a szárazföldek kb. 1,7%-át borítják, és jóval több vizet tárolnak, mint a folyók.
+- Tómedence kétféleképpen keletkezhet: kimélyüléssel vagy elgátolással, természetes vagy mesterséges úton.
+= Belső erők alkotta tavak
+? Hogyan keletkezik a tektonikus és a vulkáni eredetű tó?
+? Miért hosszúkásak és mélyek az Afrikai-árokrendszer tavai?
+- Tektonikus eredetű tó: a földkéreg süllyedésével, árkos beszakadásával jön létre. Hazai példa a Balaton és a Velencei-tó.
+- Széthúzódó kőzetburok hasadékvölgyében fekszik a Tanganyika-tó és a Bajkál-tó, a Föld legmélyebb tava. Ezek hosszúak, keskenyek és nagyon mélyek.
+- Szerkezeti medencét tölt ki a Viktória-tó és a Csád-tó.
+- Krátertó: vulkáni kráterben összegyűlt víz. Példa: a Szent Anna-tó Erdélyben.
+- Emelt szint: a kalderató a kiürült magmakamra fölött beszakadt, nagy, kerek mélyedésben alakul ki. Példa: a Crater Lake az USA-ban.
+= Külső erők kimélyítette tavak
+? Milyen külső erők mélyíthetnek tómedencét?
+? Miért van sok tó Észak-Európában és Kanadában?
+- Kimélyített tómedence: jég, szél, folyó vagy oldódás vájja ki.
+- Jégvájta tó: a jégtakaró mélyítette a Finn-tóvidék, a Kanadai-tóvidék és az észak-amerikai Nagy-tavak medencéit, gleccser a Boden-tóét.
+- Emelt szint: a tengerszem hegyi gleccser által kivájt, kicsi, mély, hideg és tiszta vizű tó. Példa: a Poprádi-tó a Magas-Tátrában.
+- Szélvájta tó: a szél kifújja a laza homokot, és a mélyedésben víz gyűlik össze. Példa: a szegedi Fehér-tó.
+- Morotvató: a folyó lefűződött kanyarulatából lesz, patkó alakú. Példa: a Szelidi-tó és a Tisza holtágai.
+- Emelt szint: a poljetó karsztos területek nagy, zárt mélyedésében, a karsztvíz megemelkedésekor jelenik meg. Vízszintje erősen ingadozik.
+= Elgátolt és maradványtavak
+? Mi zárhatja el a víz útját?
+? Mi a maradványtó?
+- Elgátolt tómedence: természetes akadály mögött gyűlik össze a víz.
+- Moréna által elgátolt tó: a jég által lerakott törmelék zárja el. Példa: a Garda-tó, a Zürichi-tó és a Mecklenburgi-tóvidék.
+- Hegyomlás hozta létre a Gyilkos-tavat, csuszamlás az Arlói-tavat, kiváló mésztufa a Plitvicei-tavakat.
+- Maradványtó: visszahúzódó tenger helyén marad vissza. Példa: a Kaszpi-tenger és az Aral-tó.
+= Mesterséges tavak
+? Milyen céllal és hogyan hoz létre tavat az ember?
+- Mesterséges tó: emberi munkával, gátépítéssel vagy kiásással jön létre.
+- Folyó felduzzasztásával keletkezett a Tisza-tó és a Nílus vizét tároló Nasszer-tó.
+- Bányagödörben jött létre a délegyházi tavak sora és a budapesti Feneketlen-tó.
+- Célja lehet az árhullám visszatartása, öntözés, ivóvízellátás, energiatermelés, halászat és üdülés.
+= A tavak pusztulása
+? Sorold fel a feltöltődés szakaszait!
+? Mi az eutrofizáció?
+- Feltöltődés: a hordalék és az elhalt növényi maradványok fokozatosan kitöltik a medencét.
+- Szakaszai: a fertő vízfelületét a növényzet foltokra tagolja, a mocsár nagyobb részét már növényzet fedi, a láp felszínét teljesen beborítja, és tőzeg képződik benne.
+- A tó megszűnhet lecsapolódás útján is, ha a kifolyó víz bevágódik és megcsapolja, vagy kiszáradás miatt, ha több víz párolog el, mint amennyi érkezik.
+- Emelt szint: az időszakos tó vize szárazságban részben vagy teljesen eltűnik. Száraz vidéken a párolgás miatt bedúsul a só, így sós tó alakul ki.
+- Emelt szint: az eutrofizáció a tápanyagok (nitrogén, foszfor) feldúsulása. Az algák elszaporodnak, kevesebb fény jut a vízbe, és a lebomlás elfogyasztja az oxigént.
+= Az ember hatása: a Mohos-tó példája
+? Hogyan gyorsította fel az ember a kállósemjéni Mohos-tó pusztulását?
+- A Kállósemjén melletti Mohos-tó az utolsó jégkorszak végén, homokdombok között keletkezett.
+- A 18. században kivágták a környező tölgyest, ezért a szél homokot hordott a medencébe, és a tó gyorsan elmocsarasodott.
+- A vízrendezés és a lecsapolás tovább csökkentette a vízszintet; ma mesterséges vízpótlással őrzik meg a lápot.
+S A tó zárt mélyedést kitöltő állóvíz. Medencéjét belső erők (kéregsüllyedés, vulkánosság), külső erők (jég, szél, folyó, oldódás, elgátolás) vagy az ember hozza létre. A legtöbb tó földtani értelemben rövid életű: a tavak feltöltődnek, lecsapolódnak vagy kiszáradnak. A feltöltődés szakaszai a fertő, a mocsár és a láp. Az erdőirtás, a vízrendezés és a tápanyagterhelés felgyorsítja a pusztulásukat, ahogyan a Mohos-tó példája mutatja.
+
+# 1156
+= Édesvízkészlet és vízlábnyom
+? Mekkora része édesvíz a Föld vizének?
+? Mit mutat meg a vízlábnyom?
+- A Föld vízkészletének csak 2,5%-a édesvíz, és ennek nagy része jégben vagy mélyen a felszín alatt található.
+- A vízhasználat gyorsabban nő, mint a népesség, ezért egyre több térségben kevés a víz.
+- A vízlábnyom az a vízmennyiség, amelyet közvetlenül és a termékek előállításán keresztül közvetve elhasználunk.
+- Példa: egy csésze kávé előállítása kb. 140 liter, egy farmernadrágé akár 10 000 liter vizet igényel.
+= A vízgazdálkodás feladatai
+? Mi a vízgazdálkodás célja?
+? Sorold fel a fő feladatait!
+- A vízgazdálkodás a természet vízkészletének és a társadalom vízigényének tervszerű összehangolása.
+- Feladata az ivóvíz, a mezőgazdasági és az ipari víz biztosítása, valamint a vizek tisztaságának védelme.
+- Ide tartozik a szennyvíz elvezetése és tisztítása, az árvízvédelem és a belvízvédelem is.
+- A belvízvédelem csatornákkal és szivattyúkkal vezeti el a síkságon megrekedt vizet.
+- Emelt szint: a folyószabályozás a kanyarulatok átvágása, gátak építése és a partok megerősítése. A Tisza szabályozása a 19. században kezdődött Széchenyi István és Vásárhelyi Pál nevéhez kötődően.
+- Víztározó: gáttal felduzzasztott mesterséges tó, amely bő vízkor tárol, szárazságban vizet ad.
+= A víz felhasználása
+? Mire használjuk az édesvizet?
+? Melyik ágazat használja a legtöbb vizet a Földön?
+- A világ vízkivételének kb. 70%-át a mezőgazdaság használja fel, főleg öntözővíz formájában.
+- Ipari víz: hűtésre, mosásra és technológiai folyamatokhoz kell; nagy felhasználók az erőművek.
+- Emelt szint: a vízforgatás során az üzem a lehűtött, megtisztított vizet újra felhasználja, így kevesebb friss vízre van szüksége.
+- A folyó energiát ad, és olcsó szállítási út: a belvízi hajózás fontos európai útvonala a Rajna–Majna–Duna vízi út.
+- A folyók és tavak a halászat, a vízi sport és az üdülés színterei is.
+- A városok gyakran folyó mellett, átkelőhelynél alakultak ki, mert a folyó vizet, védelmet és kereskedelmi utat adott.
+= Az ivóvízellátás
+? Hogyan jut az ivóvíz a lakásba?
+? Miért tiszta a csápos kút vize?
+- Ivóvíz: egészségügyi szempontból kifogástalan, emberi fogyasztásra alkalmas víz.
+- Útja: kút vagy más vízforrás, víztisztító, víztorony vagy tározó, vezetékhálózat, lakás. A víztorony tartalékot tárol és nyomást biztosít.
+- Emelt szint: az ásott kút sekély, talajvizet ad, ezért könnyen szennyeződik. A fúrt kút mélyebb, védettebb rétegből termel.
+- Emelt szint: a csápos kút függőleges aknájából vízszintes szűrőcsövek nyúlnak a folyó menti kavicsrétegbe.
+- A kavics és a homok megszűri a folyóból odaszivárgó vizet; ezt parti szűrésnek nevezzük. A vizet klórral fertőtlenítik.
+- A parti szűrésű kutak hazánk ivóvízellátásának jelentős részét adják, Budapesten ez a fő forrás. Máshol karsztvizet és rétegvizet használnak.
+= Vízszennyezés és öntisztulás
+? Mik a legfontosabb vízszennyező források?
+? Hogyan tisztul meg magától a víz, és mi ennek a határa?
+- Vízszennyező források: a települések és üzemek szennyvize, a műtrágya és a növényvédő szer, a hulladéklerakók és a közlekedés.
+- Természetes öntisztulás: a baktériumok a szerves szennyezést egyszerű szervetlen anyagokra bontják.
+- Túl nagy szennyezéssel a baktériumok nem bírnak el, ezért az öntisztuló képesség csökken.
+- A Kis-Balaton nádasai és tőzege megszűrik a Zala vizét; nélkülük több tápanyag jutna a Keszthelyi-öbölbe, és algásodna a Balaton.
+= Szennyvíztisztítás
+? Mi történik a szennyvíztisztítás egyes fokozataiban?
+? Miért gond a közműolló?
+- A szennyvíztisztítás célja, hogy az elhasznált víz ne károsítsa az élővizeket és a talajvizet.
+- Emelt szint: a mechanikai szennyvíztisztítás ráccsal, homokfogóval és ülepítővel távolítja el a darabos szennyeződést.
+- Emelt szint: a biológiai szennyvíztisztítás során baktériumok bontják le a szerves anyagokat.
+- Emelt szint: a kémiai szennyvíztisztítás vegyszerekkel csapja ki az oldott anyagokat, főleg a foszfort.
+- Emelt szint: a közműolló a vezetékes vízzel és a csatornával ellátott lakások arányának különbsége. Ha nyitott, sok szennyvíz szivároghat a talajba.
+= Gyógyfürdők és termálturizmus
+? Miért gazdag Magyarország termálvízben?
+? Miért nevezik Budapestet fürdővárosnak?
+- Magyarország alatt a hőmérséklet lefelé az átlagosnál gyorsabban nő, és sok a vízzel telt üledékes és karsztos kőzet, ezért bőséges a hévíz.
+- Budapest fürdőváros: a budai hegyek lábánál törésvonalak mentén fakadnak a meleg, ásványi anyagokban gazdag források.
+- Ismert gyógyfürdőink: Hévíz, Hajdúszoboszló, Bük, Zalakaros, Gyula és Harkány.
+- A hévíz a gyógyászat és az idegenforgalom mellett épületek és üvegházak fűtésére is használható.
+S Az édesvíz a Föld vízkészletének csak 2,5%-a, a vízhasználat viszont gyorsan nő. A vízgazdálkodás hangolja össze a készleteket az igényekkel: ivóvizet, öntözővizet és ipari vizet biztosít, tisztítja a szennyvizet, véd az árvíz és a belvíz ellen. Hazánk ivóvizének jelentős részét folyóparti csápos kutak adják, a kavicsréteg természetes szűrőként működik. A vizek öntisztuló képessége véges, ezért a szennyezést meg kell előzni. Magyarország különleges kincse a hévíz, amelyre gyógyfürdők épültek.

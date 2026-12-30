@@ -1,0 +1,52 @@
+@ID 29a1acb9-9c09-4443-a5cb-6d5ceed23691
+@TITLE A) A felszín alatti vizek · B) Az USA gazdasági fellendülésének tényezői
+#S Bevezetés | 1 | A | | termeszet | felszín alatti víz; vízkészlet; USA; gazdasági fejlődés
+Az A részben a felszín alatti vizeket mutatom be: típusaikat, jellemzőiket és gazdasági jelentőségüket, különös tekintettel a hévizekre és az ásványvizekre. A B részben az Amerikai Egyesült Államok gazdasági fellendülésének természeti és társadalmi tényezőit ismertetem, a 19. századi terjeszkedéstől a mai világgazdasági vezető szerepig.
+? Hogyan csoportosíthatók a felszín alatti vizek? || Mi tette az USA-t a világ vezető gazdaságává?
+#S A felszín alatti vizek keletkezése és csoportjai | 1.5 | A | 1 | termeszet | beszivárgás; vízáteresztő réteg; vízzáró réteg; mélységi helyzet; kőzetek
+A felszín alatti vizek a csapadék beszivárgásából származnak. A víz a vízáteresztő rétegeken, például a homokon, kavicson, át lefelé szivárog, amíg vízzáró réteget, például agyagot nem ér, és ott felhalmozódik. A forrásként szereplő ábra szerint a felszín alatti vizeket elhelyezkedésük szerint csoportosíthatjuk: a talajnedvesség, a talajvíz, a rétegvíz, valamint a kőzetek repedéseiben elhelyezkedő résvíz és a karsztvíz különböztethető meg. Mennyiségük a csapadéktól, a párolgástól, a kőzetek áteresztőképességétől és az emberi vízkivételtől függ.
+? Hogyan keletkezik a felszín alatti víz? || Mi a vízáteresztő és a vízzáró réteg szerepe?
+#S Talajnedvesség, talajvíz, rétegvíz, résvíz | 2 | A | 2 | termeszet | talajnedvesség; talajvíz; ásott kút; rétegvíz; artézi kút; karsztvíz; forrás
+A talajnedvesség a talaj pórusaiban lévő víz, ezt hasznosítják közvetlenül a növények. A talajvíz az első vízzáró réteg fölött helyezkedik el, szintje az évszakok és a csapadék szerint ingadozik. Régen ásott kutakkal nyerték, ma öntözésre használják, de könnyen szennyeződik a műtrágyától, a szennyvíztől. Ha a talajvíz szintje túl magasra emelkedik, belvíz alakul ki, ha túl alacsonyra süllyed, a növények szenvednek, ez a homokhátságon jelentett gondot. A rétegvíz két vízzáró réteg között helyezkedik el, gyakran nyomás alatt van; fúrt kutakkal érik el, és ha a nyomás elég nagy, a víz magától feltör, ez az artézi kút. A rétegvíz tiszta, az Alföldön az ivóvízellátás fő forrása. A résvíz a kemény kőzetek repedéseiben mozog, a mészkőben oldódással üregek, barlangok jönnek létre, ez a karsztvíz. Ahol a felszín alatti víz a felszínre lép, forrás keletkezik.
+? Miért szennyeződik könnyen a talajvíz? || Mi az artézi kút?
+#S Hévizek és ásványvizek | 1.5 | A | 3 | termeszet | hévíz; 30 °C; geotermikus gradiens; Hévízi-tó; gyógyfürdők; ásványvíz; geotermikus energia
+A hévíz a felszínre 30 °C-nál melegebb hőmérséklettel érkező felszín alatti víz. Magyarország nagyon gazdag hévízben, mert a Kárpát-medencében vékonyabb a kéreg, és nagy a geotermikus gradiens, a hőmérséklet kb. 20 méterenként nő egy fokkal. A forrásként szereplő Hévízi-tó Európa legnagyobb, biológiailag aktív, természetes termáltava, vize télen sem hűl le 24 °C alá. Hévizeinkre gyógyfürdők épültek, például Budapesten, Hajdúszoboszlón, Zalakaroson, Bükfürdőn, ezek a turizmus fontos vonzerői. A hévizet fűtésre, üvegházak és lakások melegítésére is használják, ez a geotermikus energia megújuló forrás. Az ásványvizek oldott ásványianyag-tartalmuk miatt értékesek, palackozva forgalmazzák, egyes vizek gyógyvízként is minősítettek.
+? Miért gazdag Magyarország hévízben? || Hogyan hasznosítjuk a hévizeket?
+#S Az USA természeti adottságai | 1.5 | B | 6 | termeszet | nagy terület; mérsékelt öv; síkságok; nyersanyagok; szén; kőolaj; vasérc; folyók
+Az Egyesült Államok gyors gazdasági fejlődésének egyik alapja a rendkívül kedvező természeti környezet volt. Hatalmas területe nagyrészt a mérsékelt övben fekszik. A belső síkságok, a Préri és a Közép-alföld, kiváló termőföldet adtak a gabonatermesztéshez. Az ország gazdag ásványkincsekben: az Appalache-hegységben feketekőszén, a Felső-tó vidékén vasérc, Texasban, Oklahomában és Kaliforniában kőolaj és földgáz található. A nagy folyók, a Mississippi és mellékfolyói, valamint a Nagy-tavak olcsó vízi szállítást biztosítottak, két óceán határolja, ami a világkereskedelembe való bekapcsolódást segítette.
+? Milyen természeti adottságok segítették az USA fejlődését? || Hol találhatók a fő ásványkincsek?
+#S Terjeszkedés és vasútépítés | 1.5 | B | 4 | gazdasag | nyugati terjeszkedés; földfoglalás; Homestead-törvény; transzkontinentális vasút 1869; egységes piac
+A 19. században az USA nyugat felé terjeszkedett, a 13 alapító államból az óceánig jutott. A nyugati földeket a telepesek elfoglalták, az 1862-es Homestead-törvény alapján kis összegért földet kaptak, ha megművelték. Az őslakos indiánokat rezervátumokba szorították. A forrásként szereplő ábra mutatja a vasút szerepét: az 1869-ben elkészült első transzkontinentális vasútvonal összekötötte a keleti és a nyugati partot, a vasúthálózat pedig hatalmas egységes belső piacot teremtett, és maga is óriási keresletet jelentett a szén és az acél iránt.
+? Hogyan teremtett egységes piacot a vasút? || Mi volt a Homestead-törvény?
+#S Munkaerő, bevándorlás, gépesítés | 1.5 | B | 5,6 | tarsadalom | munkaerőhiány; magas bérek; gépesítés; bevándorlás; tőke; vállalkozói szellem
+Az USA-ban a hatalmas területhez képest kevés volt a munkaerő, ezért a bérek magasak voltak. Ez ösztönözte a gépesítést: a mezőgazdaságban gyorsan elterjedtek a gépek, az iparban pedig a tömeggyártás, a futószalag, amelyet Henry Ford alkalmazott az autógyártásban. A munkaerőhiányt a hatalmas bevándorlás is enyhítette: a 19. század második felétől milliók érkeztek Európából, köztük magyarok is. A bevándorlók munkaerőt, tudást és vállalkozói szellemet hoztak. Az európai, főleg angol tőke is beáramlott, a vállalkozás szabadsága és a feltalálók, például Edison, újításai tovább gyorsították a fejlődést.
+? Miért ösztönözte a munkaerőhiány a gépesítést? || Milyen szerepe volt a bevándorlásnak?
+#S A világgazdasági vezető szerep | 1.5 | B | 7 | gazdasag | 19. század vége; első ipari hatalom; világháborúk; posztindusztriális; szolgáltatások; Szilícium-völgy
+A 19. század végére az USA a világ első ipari hatalmává vált. A két világháború tovább erősítette, mert területét nem érte pusztítás, iparát pedig a hadiipari megrendelések felfuttatták; 1945 után a világgazdaság vezető hatalma lett, a dollár a világ fő pénzneme. Napjainkban posztindusztriális társadalom: a foglalkoztatottak nagy része a szolgáltatásokban dolgozik, a gazdaság motorja a tudás, a kutatás-fejlesztés, a pénzügyek és a csúcstechnológia, amelynek jelképe a kaliforniai Szilícium-völgy. Világhírű multinacionális vállalatai, például az Apple, a Microsoft és a Google, a globális gazdaságot is formálják.
+? Miért erősítették a világháborúk az USA-t? || Mit jelent a posztindusztriális társadalom?
+#S Összegzés | 1 | B | 2,7 | gazdasag | vízkészlet; természeti és társadalmi tényezők együtt
+Összegezve: a felszín alatti vizek közül a talajvíz és a rétegvíz az ivóvíz- és öntözővíz-ellátás, a hévizek a gyógyászat, a turizmus és az energiatermelés szempontjából fontosak, ezért védelmük kiemelt feladat. Az USA fellendülését a kedvező természeti adottságok és a társadalmi tényezők, a terjeszkedés, a vasút, a bevándorlás, a gépesítés és a vállalkozói szellem együtt tették lehetővé.
+? Miért kell védeni a felszín alatti vizeket? || Mely tényezők közül melyik a legfontosabb szerinted?
+@CONCEPTS
+talajvíz | Az első vízzáró réteg feletti, ingadozó szintű víz
+rétegvíz | Két vízzáró réteg közötti, gyakran nyomás alatti víz
+artézi kút | Fúrt kút, amelyből a víz nyomás hatására magától feltör
+karsztvíz | Mészkő repedéseiben, üregeiben mozgó víz
+hévíz | 30 °C-nál melegebben felszínre érkező víz
+belvíz | A talajvíz és a csapadék miatti időszakos elöntés
+Homestead-törvény | 1862, olcsó földjuttatás a telepeseknek
+posztindusztriális társadalom | A szolgáltatások és a tudás vezető szerepe
+@DATES
+1862 | Homestead-törvény
+1869 | Az első transzkontinentális vasútvonal
+19. sz. vége | Az USA a világ első ipari hatalma
+@PLACES
+Hévízi-tó | Európa legnagyobb biológiailag aktív termáltava
+Hajdúszoboszló, Zalakaros, Bükfürdő | Gyógyfürdők
+Appalache-hegység | Kőszén
+Felső-tó vidéke | Vasérc
+Szilícium-völgy | Csúcstechnológiai központ
+@TIPS
+Mélységi sorrend: talajnedvesség → talajvíz → rétegvíz (→ résvíz/karsztvíz).
+Hévíz: >30 °C; Magyarországon ~20 m-enként 1 °C.
+USA: TERÜLET + KINCS + VASÚT + BEVÁNDORLÓ + GÉP.

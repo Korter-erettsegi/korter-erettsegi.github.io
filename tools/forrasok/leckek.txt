@@ -1,0 +1,1487 @@
+// Leckék – válogatott történelmi források (a Források gyűjtemény azonosítói). A sorrend számít. Szerkesztés után: python3 tools/forrasok/build.py
+
+# bb1e1571-0544-49b9-a0d5-9bd14348a82f:1000 | 1.1.1. Az egyes civilizációk vallási és kulturális jellemzői
+3512f697-e695-4b72-9e89-e9f6559177e5 Egyiptom: a Nílus
+5bf73244-5a39-4c3d-8cb8-2fbb15b67d99 Mezopotámia: Hammurapi törvényei
+a5684f9c-4386-42ba-be58-9b4c7a7be88f Egyiptom: a többistenhitű vallás
+f72b953f-c53b-4739-bca2-1d22a556e1e3 Egyiptom: az egyistenhit felé
+57be6c2d-8213-4173-bebd-9e8f095b19d2 Mezopotámia: az írás és az oktatás
+2464cdf1-7eac-4d55-a02d-593df0d9f53e Mezopotámia: földművelés, mezőgazdaság
+b81e76e3-5f91-43ac-b836-074a44eb2c5b Egyiptom: az állam működése
+9c400bf2-e5e1-4956-82dc-1a9222286128 Egyiptom: a mumifikálás
+d486f630-4fd1-4b9f-b66a-d2ddc20409af Egyiptom: Kheopsz piramisa
+f4538153-ab28-4857-b56d-3577ffc0dacc Mezopotámia: a város és a templom/palota
+2e7eb2f6-d11e-46a5-b665-6db2d143d0cf Tízparancsolat
+b6f4ae92-47ca-4275-aadb-1e853a2e5fb8 Mózes törvényei
+5b2f74b6-8da9-4ad4-8dc5-5fbfcc54754f A zsidóság istene
+797448bd-2bdd-4e54-83a3-ba1c261ee6ab A bráhmanizmus/hinduizmus alapjai: Manu törvényei
+f0147591-2d84-491f-b233-bcdc75780d58 A konfucianizmus
+240f59d5-54f4-4631-92ae-0ca224fa5e8b A taoizmus
+d1367cdf-cf4d-4f9b-be9a-56a42cf5ccfc Földművelés az Újbirodalomban: szántás és vízemelő (saduf)
+4b376471-60ca-4837-9ac2-5450209144f5 Az egyiptomi társadalom: írnok szobra
+
+# bb1e1571-0544-49b9-a0d5-9bd14348a82f:1050 | 1.2.1. Az athéni demokrácia intézményei és működése
+3cd6f5de-b39e-4aa3-8093-9e5e481ce1ec Az athéni demokrácia dicsérete és bírálata
+c44c84f6-27b9-4347-b931-00fac05d9a03 Az athéni demokrácia fénykora Periklész korában
+43b8e298-e0c8-45fe-9563-f0d48deb1ce6 Szolón intézkedései (a timokratikus alkotmány)
+8e3477bc-ca28-40de-8742-e7a7e6cd1103 Drakón
+f2704785-dea7-40e2-b0a6-e541c76c4d2f A cserépszavazás: a politikai ellenfelek kiiktatása
+b6cd1a75-174f-4c04-acec-419f998e152b A cserépszavazás menete
+c789b883-a7ae-4f84-90ec-2be3ea5c3e76 Az athéni demokrácia kritikája
+17620d41-9a91-4b44-9889-58624790ef46 Periklész szerepe az athéni demokráciában
+0de23862-b19b-45b3-a535-6b71367fb1c5 Peiszisztratosz, a türannosz
+f937b338-7bdd-45d4-9cb0-24a23d147bd1 Arisztotelész és az államformák
+5ed0c4d6-7f6d-48b7-84ec-360a768a3e84 Periklész és a napidíjak
+1e9f67f7-836d-498b-9752-b6480ffeaa59 Szolón reformjai
+ee6c8cd6-d0be-4e08-a8ab-485810d8d5a2 A rekonstruált Akropolisz
+
+# bb1e1571-0544-49b9-a0d5-9bd14348a82f:1100 | 1.3.1. A hódító háborúk társadalmi és politikai következményei a köztársaság korában
+9cea9149-1d7e-4ea6-8d77-f75168ad2b88 A római hadsereg
+f2da0691-df70-4750-89bd-c2cda05435fb A római államberendezkedés: a consulok, a senatus és a népgyűlés
+79585d5c-0f6a-44ca-92bd-afbb2f035f76 Igazságszolgáltatás a köztársaság korában
+dc4a147f-9640-4a8d-add8-8fb38f19dd7c Mezőgazdasági termelés: a rabszolgák megítélése
+7ecad89d-de28-4a5e-8a93-1a5ef8b15e50 A köztársaság válsága
+3545ea1f-097b-4065-af5c-3c9b6c5f31f9 Spartacus felkelésének leverése
+b5a8a5db-6cdb-41c0-8ced-4a8aa6593da5 Marius hadseregreformja
+9a8993b1-7bc8-49aa-8488-a8aa0e1d20c5 Sulla egyeduralma
+e448b5e5-20cb-48b6-9df1-2467c0b442af Julius Caesar egyeduralma és megítélése
+c82ff047-4ef0-46d7-bdce-71732653d1bb Caesar halála
+d5147efe-2507-4862-8890-eb783797650b Augutus uralma: a principátus
+b96653e7-1eb3-456a-b23a-037652651a73 Julius Caesar katonai sikere: Gallia
+c1da5e6e-146d-424d-a434-0f8d341b5287 Róma társadalma
+e5621038-766c-4762-8881-6112166f7f78 A pun háborúk: Róma terjeszkedése
+1ecf1955-ec0e-41c9-9bfd-3d0cf2754233 Suetonius Caesar hatalmáról
+
+# bb1e1571-0544-49b9-a0d5-9bd14348a82f:1150 | 1.4.1. A görög hitvilág néhány jellemző vonása
+48c4bfb4-f049-41d2-8092-0622b42b1913 Az olümpiai játékok
+20f17de0-a325-4126-8460-f7bc761594b1 A marathóni csata
+ee6c8cd6-d0be-4e08-a8ab-485810d8d5a2 A rekonstruált Akropolisz
+dfdfbe4f-aac2-4b57-adf2-464c95e58b90 Pheidiasz Athéné-szobra
+
+# bb1e1571-0544-49b9-a0d5-9bd14348a82f:1151 | 1.4.2. A klasszikus kor és a hellenizmus kimagasló kulturális emlékei
+bc59d321-b5b7-4553-9ac3-b1a7a5054314 A görög filozófia: Platón
+370f3656-da82-4dc7-a808-c1afdc9039e7 A görög filozófia: Arisztotelész
+46ea7b24-1194-42aa-85a0-45b04202489d Hérodotosz, a „történetírás atyja”
+ac8c5f3e-b6eb-4427-9e3e-751531b54de4 Thuküdidész a történetírásról
+0dc3b44f-b99f-4932-86f9-a128b0299cf7 Alexandrosz jelleme
+ee6c8cd6-d0be-4e08-a8ab-485810d8d5a2 A rekonstruált Akropolisz
+90e81f53-5ca7-4e03-85d7-debe0771b1ac Alexandria és a hellenisztikus tudomány
+94bdddff-0f42-4f58-bd80-da8256e3e573 Az alexandriai könyvtár, a Muszeion
+a2b21ec9-726c-46b1-a6fa-89b710587458 A kereskedelem és a hajózás
+
+# bb1e1571-0544-49b9-a0d5-9bd14348a82f:1152 | 1.4.3. A római építészet jelentős alkotásai
+3f9d6d5c-ac59-4ff7-979e-89cd74109c9a A galdiátorküzdelmek
+13d08165-a5e4-4805-ad69-7cb501b67bb3 Augustus uralma: önjellemzés és történetírói megítélés
+c1da5e6e-146d-424d-a434-0f8d341b5287 Róma társadalma
+
+# bb1e1571-0544-49b9-a0d5-9bd14348a82f:1153 | 1.4.4. A római városépítés jellegzetességei és emlékei Pannóniában
+41742b32-495c-49d8-bc81-2874e24fb8e2 Augustus uralma: Pannónia meghódítása
+79585d5c-0f6a-44ca-92bd-afbb2f035f76 Igazságszolgáltatás a köztársaság korában
+c1da5e6e-146d-424d-a434-0f8d341b5287 Róma társadalma
+49f87a63-ee76-466d-8058-0141ea7064bc Pannónia: a balácai mozaik
+637ef716-74e0-4f3e-8cfe-e59e8c3d773b Pannónia: a brigetiói freskó
+
+# bb1e1571-0544-49b9-a0d5-9bd14348a82f:1200 | 1.5.1. A kereszténység főbb tanításai
+dc069827-bd10-4bad-ab6a-222d9d69a060 A hegyi beszéd (Máté evangéliuma)
+86a37515-99b0-4997-b1b1-dc6f4da1401d Pál apostol a hit egyenlőségéről
+9b371c7f-2de6-4243-8887-50c78174cdd2 A keresztény tanítások
+b428a274-8545-472d-8945-442b9954b8e9 Jézus a zsidó vallás megújításáról
+d66de570-d5ef-4b55-b08d-85b6bb52a834 Jézus a keresztények és az állam viszonyáról
+4a55cdc7-d110-4251-a14c-4ee5756703a1 Pál apostol az engedelmességről – a keresztények és az állam viszonya
+62aa1f28-6feb-4825-ab4b-061af33d2c26 Pál apostol hittérítése
+34b64fe3-3f59-4fd1-9756-6db1782c5797 A keresztényüldözések
+779c1d09-a291-478b-9a47-819e79bdbca7 A szabad vallásgyakorlás bevezetése
+6802b799-90bc-4f3d-9c68-c71a14974ab5 A nikaiai hitvallás
+7e8f12bf-e073-4b1c-9783-789d8a719327 A kereszténység államvallássá tétele
+512280e6-f6af-478c-8d1d-cf02106e600e Plinius levele Traianus császárnak a keresztényekről, 112
+45b7566d-00d2-419e-bc75-e622ceba18d5 A milánói edictum, 313
+c5b219a7-4d27-48ed-af47-9d0e5c8b2ba6 Theodosius rendeletei az államvallásról, 380 és 391
+d12a364f-1f81-4ff9-b797-6ed6417ed5d0 Jézus korai ábrázolásai
+
+# bb1e1571-0544-49b9-a0d5-9bd14348a82f:1250 | 1.6.1. A Nyugatrómai Birodalom bukása és a népvándorlás
+19875f94-b1c0-40f5-a49c-fd231c3c762b A birodalom válsága: Diocletianus reformkísérlete
+3c426720-33a0-48de-8b19-0e0d7968ff90 A birodalom válsága: a birodalom kettéosztása
+5872c043-a2ac-41a1-873b-1b0c7321a7d4 A birodalom válsága: a társadalmi krízis
+2a82c9a4-3fd7-417e-8907-635b90c05390 A népvándorlás: a germánok
+09d6b44a-6516-43df-9b0e-6f4112be93fb A népvándorlás: a gótok
+a9b6176b-20a3-4bf6-a9a8-9f52d5d2bedb A népvándorlás: Róma kifosztása
+3064e650-6d7e-4444-a883-373c3329659d Attila, a hunok uralkodója
+8b396ad8-aaad-42fe-9165-c1450ad84081 A hunok
+46aba253-3367-4709-8992-6e4f6cd736e1 A provinciák elvesztése: Britannia
+0e589f36-48c5-414e-9535-d21635e3b14e Mezőgazdasági termelés: a colonusok a korai császárkorban
+92aeb995-166c-4d2a-bf55-5ee5fe34da98 Jordanes a hunokról
+b8a654e5-1128-4129-8a85-ce92ea3375c1 Ammianus Marcellinus a hunokról
+d42c3fc9-e67b-4b88-9186-fdc872e42baa Constantinus és a Krisztus-monogram
+
+# 3c299fd1-e6dc-4825-b9e9-2c94f1befdcc:1000 | 2.1.1. A középkori uradalom jellemző vonásai
+74cf84e7-2cda-4b1d-aa01-14942625a056 A parasztok jogai és kötelezettségei: földhasználat és terményjáradék
+5206041b-6b45-4c89-ba80-14083d1a0c05 A parasztok kötelezettségei és élete
+00c06428-4682-4585-bbcb-3bbc4ca63128 Jobbágysorba süllyedő szabadok: földhasználat és eskü
+e207e5d8-123d-49a0-82ab-d0de59cad18c Uradalmak a Karoling-korban
+a6576213-04a8-470d-878d-2ee5654bb34d A földesúri joghatóság: az úriszék
+104878b5-41ff-4e22-9c43-cfeddc3811db A hűbériség: a hűbéri eskü
+f67b7d59-2564-43d4-8efb-af70e8ffb7b9 A hűbériség: a hűbérúr és a hűbéres viszonya
+0e16bd91-5ddb-4c96-9a9c-cd427048facb Jobbágyokk felszabadítása
+6bc9948b-a737-4d93-891f-d0bb515d4d03 A parasztok jogai: legeltetés
+9efa4f42-ca72-4faa-a414-f201909ad95e A középkori társadalom: a három rend
+
+# 3c299fd1-e6dc-4825-b9e9-2c94f1befdcc:1001 | 2.1.2. A mezőgazdasági technika fejlődésének néhány jellemző mozzanata a X-XI. században
+74cf84e7-2cda-4b1d-aa01-14942625a056 A parasztok jogai és kötelezettségei: földhasználat és terményjáradék
+4870cd47-a1c9-4b64-82db-a7cde476c7ea Falutelepítés és a német jog
+6bc9948b-a737-4d93-891f-d0bb515d4d03 A parasztok jogai: legeltetés
+e207e5d8-123d-49a0-82ab-d0de59cad18c Uradalmak a Karoling-korban
+
+# 3c299fd1-e6dc-4825-b9e9-2c94f1befdcc:1050 | 2.2.1. Az egyház politikai szerepe a nyugati kereszténységben
+908cc0d3-0ed0-4715-98d8-d86159664cc5 Az egyház: a római pápa fősége
+d50fad05-7f45-4fea-a334-170e09cf61ea A császár Canossa váránál
+a8d1bbcf-b649-4f3f-911f-49608fa9e6eb A pápa és a császár kiegyezése
+cee94b33-7cfa-48dd-9fc6-17f1a9d67334 Az egyházi és a világi hatalom viszonya
+8e702377-578e-46db-b274-1dd802bf8114 A nagy egyházszakadás
+b6e2eccf-f947-4566-96fc-faa164df4d78 A bencés rend regulája
+88fd64a8-1edf-4bc3-bd6f-28cd3131931e A ferencesek
+33416ddc-bbc2-4e3b-b8d8-dabf23466e27 A kiközösítés
+a2678b0b-714c-4a6b-9473-e3eab3ae7550 Eretnekség a középkorban
+fa3fa9fb-c460-4e48-b8d5-64ee9b95b238 Nagy Károly császárrá koronázása
+e265f2de-f99c-4edb-8163-0a53b16f7123 A kereszténység terjesztése: a szlávok
+
+# 3c299fd1-e6dc-4825-b9e9-2c94f1befdcc:1100 | 2.3.1. Az iszlám vallás kialakulása és főbb tanításai
+eb858ce9-edb1-4abf-85b4-493473d78294 Mohamed próféta élete
+d348a07f-4aec-4ccd-b9fb-cd6881a24c78 A monoteizmus az iszlámban
+cb17811c-4b87-4cf6-a0b5-fac56b1ff4a8 Az iszlám pillérei
+193b1878-7bcd-4f7b-9903-11e49dcdd30b Az iszlám szokásai
+fcece817-e1d1-476f-a6ad-21f40132f9f5 Az iszlám terjesztése
+fc3a7bdb-00b4-4a29-a6f1-e3e8d748f74a Az iszlám terjeszkedés
+947605b2-a9ee-46f7-a475-2d0e5a78e87f Az iszlám és a zsidó vallás
+37f07397-bbed-4c45-8dcb-e72b5f98bc63 Az iszlám és a kereszténység
+
+# 3c299fd1-e6dc-4825-b9e9-2c94f1befdcc:1101 | 2.3.2. A világvallások civilizációformáló szerepe
+c2a6b214-6fbc-44dc-8b80-07dccfd537ad Az iszlám és a tudományok
+7873e027-1d2d-4890-976b-e87ee11191c2 Kultúrák találkozása
+37f07397-bbed-4c45-8dcb-e72b5f98bc63 Az iszlám és a kereszténység
+947605b2-a9ee-46f7-a475-2d0e5a78e87f Az iszlám és a zsidó vallás
+2777f9b3-4021-4dce-a13d-0b2b3195ddac A keresztes hadjáratok
+d348a07f-4aec-4ccd-b9fb-cd6881a24c78 A monoteizmus az iszlámban
+b6e2eccf-f947-4566-96fc-faa164df4d78 A bencés rend regulája
+d4278d91-69fb-49b3-8b94-0e653cc7feae Az egyház és a tudományok
+e265f2de-f99c-4edb-8163-0a53b16f7123 A kereszténység terjesztése: a szlávok
+
+# 3c299fd1-e6dc-4825-b9e9-2c94f1befdcc:1150 | 2.4.1. Egy középkori város jellemzői
+b6975a47-c6dd-4336-9803-474d2d66407c „A városi levegő szabaddá tesz”
+89a95ea3-93c3-4d27-abe7-35998c373c3d Városlakók jogai
+1d7733c9-6fb7-4321-aca7-0c6240a979b4 Kiváltságlevelek
+15af1a3e-9746-4155-b406-e602d2bc816c A városi tanács
+89276fff-1e5d-42b7-933b-0a3efacdc9f9 A városok irányítása: nepotizmus és korrupció
+f25a841d-4680-4252-8193-112e3c7db23f A városi élet: a városi szabályok
+e807cef7-6f09-40c6-b83e-37d8ef3ea826 Céhes ipar: céhszabályzat Saint-Omer városából
+d98335fa-9d19-4e7d-a392-c2e9cddb2c42 Az egyösszegű adózás
+60076a73-7c50-45a1-941e-72caa39a304f A zsidó kereskedők
+723f7fb0-ecb2-4346-83cc-21229cac8952 A városi élet: a koldulás szabályozása
+
+# 3c299fd1-e6dc-4825-b9e9-2c94f1befdcc:1151 | 2.4.2. A középkori kereskedelem sajátosságai
+dda25bcd-f668-4814-98a8-a7725388ffa6 A levantei kereskedelem
+1d0423fd-def3-4517-95a7-88ec9f0e69e7 A levantei kereskedelem: Genova kiváltságai
+04539895-30ac-4961-b07d-69f319588568 A Hanza
+f1675be6-f438-4a02-a2d5-4f1d6c5094dc A németalföldi kereskedelem
+4eff7e72-de29-4912-9952-682944c039b2 Az árumegállítás
+0bc386f2-14d2-4da6-94f8-f949095cc219 Céhes ipar: a mesterré válás folyamata
+58a1ad2d-aebd-40d5-ab0d-943e2a18b8b0 A céhek mint szociális intézmény: betegek, özvegyek, árvák ellátása
+505ed1aa-b803-402f-aab1-17777262f92f Céhes ipar: céhszabályzatok Párizsból
+60076a73-7c50-45a1-941e-72caa39a304f A zsidó kereskedők
+
+# 3c299fd1-e6dc-4825-b9e9-2c94f1befdcc:1200 | 2.5.1. Az egyház szerepe a középkori művelődésben és a mindennapokban
+67040f10-8321-43a6-8146-1bd7d2aae06a Az egyetemi élet
+2ec334b6-2abb-426a-a386-279a2cd38b20 Aquinói Szent Tamás öt istenérve
+90175b4c-1fbb-4b0e-b1e2-ca66822e08a8 A tudomány és a hit viszonya
+b6e2eccf-f947-4566-96fc-faa164df4d78 A bencés rend regulája
+9aae01ad-7246-4027-a372-69ab70f08890 Nagy Károly és a középkori művelődés
+d4278d91-69fb-49b3-8b94-0e653cc7feae Az egyház és a tudományok
+92e4c387-6fce-4454-8bef-8218f261627f A középkori gondolkodás: a tudományos megismerés korlátai
+3c77ae61-f988-4757-adcc-3e10d780a55f A középkori gondolkodás: a tekintélytisztelet kritikája
+2f3a9972-72f8-490f-83d3-6080e369c3ae A kísérletek előtérbe kerülése
+721b337c-e225-42a9-8758-09821d2a6fb5 A prágai egyetem alapítása
+88fd64a8-1edf-4bc3-bd6f-28cd3131931e A ferencesek
+8de4b70f-b021-4c9f-87ae-16e9b889f743 A „fekete halál”: a nagy pestisjárvány
+
+# 3c299fd1-e6dc-4825-b9e9-2c94f1befdcc:1201 | 2.5.2. A romanika és a gótika főbb stílusjegyei
+b6e2eccf-f947-4566-96fc-faa164df4d78 A bencés rend regulája
+4483948f-dd36-4d62-a22b-c75e2747bb1d A ciszterci rend regulája
+
+# 3c299fd1-e6dc-4825-b9e9-2c94f1befdcc:1202 | 2.5.3. A lovagi kultúra és értékrend
+0a8a066f-0fc5-472e-a0a1-71396684c474 A lovagkor: eskü és értékrend
+c1dfafd6-5e47-4ded-ab89-928eab94f237 A lovagkor: a lovagi illem
+b821396b-9995-4f81-8ed4-af82ba489ce5 A lovagkor: a lovagi tornák
+c7e8a324-8029-477b-b5fe-8ba5d95d0dbe A hűbérurak háborúskodása és az „Isten békéje”
+99d1b46e-e73a-4830-be55-3752d5a2b781 A hűbéres lovagok magánháborúi
+104878b5-41ff-4e22-9c43-cfeddc3811db A hűbériség: a hűbéri eskü
+11fc82e4-b0ba-4b0c-a017-06aeaa2077b6 A lovagi hadviselés hanyatlása: a crécyi csata
+e3f74aa2-73fa-409a-b8e3-a4f99805f116 Nagy Károly mint lovag
+2777f9b3-4021-4dce-a13d-0b2b3195ddac A keresztes hadjáratok
+
+# 3c299fd1-e6dc-4825-b9e9-2c94f1befdcc:1250 | 2.6.1. A humanizmus és a reneszánsz főbb jellemzői
+aa1a8460-1a1c-4ac8-9676-e5d4251c0a37 A reneszánsz és a humanizmus
+d3c5f65e-f476-429b-a164-361e080cd05d A reneszánsz polihisztor: Leonardo da Vinci
+05918159-a626-4a16-9ac7-dcc70f1cc9ee A könyvnyomtatás
+708a4fca-bc0d-42c4-a69a-69cc6871973f A reneszánsz udvartartás
+33d06383-63ce-431d-b3f4-4ad03aebe485 A reneszánsz uralkodó
+2b1564a4-da53-4cec-aa8b-b08632e1ba19 Machiavelli királytükre
+91a6d8c7-f10c-4c06-a4de-8a520300ac61 A vallás és a tudomány viszonya
+
+# 3c299fd1-e6dc-4825-b9e9-2c94f1befdcc:1300 | 2.7.1. Az Oszmán Birodalom katonai rendszerének jellemző vonásai
+603838b1-e221-4a11-a8f1-ec9a7dac1a65 Az oszmán hadsereg
+a228c78e-f339-4cd2-ab4c-30762ff9df7d A janicsárok
+311f8f8f-1057-432c-8aac-67cc46a5d8d3 A janicsárok: a gyermekadó
+9923b5aa-939f-46b4-acd5-2047db43975c A szpáhik
+55ba55df-2f92-4bff-bf26-898fd1f090d2 A szultáni adminisztráció
+b60fd4eb-406a-43ed-b51b-2317043c629e A szultáni hatalom
+893f654c-5a49-4c3e-92e7-ce42e37c55f9 A trónöröklés
+43730f7c-9ae6-444b-a109-6ae0c0d7accf Az oszmán közigazgatás
+
+# 3c299fd1-e6dc-4825-b9e9-2c94f1befdcc:1301 | 2.7.2. Az oszmán hódítás irányai, legfontosabb állomásai a XIV-XVI. században
+9cd5407b-205e-4b27-9655-24be06f27d16 Konstantinápoly bevétele
+63803f5d-5b65-42cb-abf1-fd64919c5104 Az 1389-es rigómezei csata
+df843aff-74ab-4e0e-a5ab-e730d004cff6 A Balkán: hadjárat Moldva ellen
+5ff515e1-4f95-4e5d-852a-72a3e23330b2 A nikápolyi csata, 1396
+7d76ab52-3be8-435e-b54b-35c5c6d9ebdd A magyar–török háborúk
+811895e7-9433-43d3-85cd-5f3a41f50f4f A lepantói tengeri csata
+813151eb-4d97-4f24-9513-56f27238f734 A Szent Liga törökellenes háborúja: Bécs felmentése, 1683
+33fc69b7-2689-44e5-85b5-5c9d3db4e31c A mohácsi csata Szulejmán szultán szemszögéből
+c5045f46-94b0-465c-9c29-57803c8074ff Az ország három részre szakadása: Buda elfoglalása
+
+# 55729d7d-b862-4b90-a4de-e5c6d09e6e8b:1000 | 3.1.1. A magyar nép vándorlása
+cd5254e0-7e19-47d1-b20c-c0843bf417cc A magyarok eredete
+b9975e69-aa4e-4a87-af81-a5862ef0baf9 A kettős fejedelemség és a magyarok jellemzése
+2bd68d9d-746c-44b7-915c-2c2537a944b8 Levédia és a magyar törzsek
+4f13c60e-86e5-4743-a2ee-f84f9aaf737c A magyarok harcmodora
+386e9d25-e1e3-43e7-992a-57ab958d006a Julianus és a keleten maradt magyarok
+88d220d0-f0ac-46eb-8b7c-0d578acedad7 Álmos fejedelemmé választása: az etelközi vérszerződés
+
+# 55729d7d-b862-4b90-a4de-e5c6d09e6e8b:1050 | 3.2.1. A honfoglalás
+bf78ab56-cdbf-4413-b9f4-9861de145170 A honfoglalás
+88d220d0-f0ac-46eb-8b7c-0d578acedad7 Álmos fejedelemmé választása: az etelközi vérszerződés
+16af28b9-cdd1-434b-b6df-dd5105eff149 A honfoglalás lezárulása: a pozsonyi csata
+4f13c60e-86e5-4743-a2ee-f84f9aaf737c A magyarok harcmodora
+2bd68d9d-746c-44b7-915c-2c2537a944b8 Levédia és a magyar törzsek
+
+# 55729d7d-b862-4b90-a4de-e5c6d09e6e8b:1051 | 3.2.2. A honfoglaló magyarság társadalma és életmódja
+bd92cfd5-62ba-400a-a539-f27e2cbcad1b A magyarok életmódja és jellemzése
+337daafa-0641-4dc9-a78c-da2ae1ce31dc Az új hazából indított korai hadjáratok
+4f13c60e-86e5-4743-a2ee-f84f9aaf737c A magyarok harcmodora
+b9975e69-aa4e-4a87-af81-a5862ef0baf9 A kettős fejedelemség és a magyarok jellemzése
+7144ab76-0ae2-4be4-8e62-634e4eae27f4 Géza fejedelem jellemzése
+cd5254e0-7e19-47d1-b20c-c0843bf417cc A magyarok eredete
+
+# 55729d7d-b862-4b90-a4de-e5c6d09e6e8b:1052 | 3.2.3. Géza fejedelemsége és Szent István államszervező tevékenysége
+7144ab76-0ae2-4be4-8e62-634e4eae27f4 Géza fejedelem jellemzése
+b3b3f15e-cfd5-4ff8-b63a-67ae70ab6cc9 Trónharcok István és Koppány közt
+1e0c9b20-e42d-4962-9b4c-4d45175404c9 István megkoronázása
+f8a92b26-ec1a-40bb-b4b4-9b28cbcfb970 István megkeresztelkedése
+ee762548-8fc1-41d1-8e47-35603d2af410 A társadalom I. (Szent) István törvényeiben
+3bdc268f-c5cd-43dd-bbf1-09ad019b7b91 A tulajdonjog és megsértése
+034a884a-3d26-4845-b993-87b074e75c67 A közigazgatás megszervezése: az ispánság
+93a6c2a9-6cfd-4b06-8227-66be2c2c12c7 A közigazgatás megszervezése: az ispánok jogkörei
+8ac1c9e2-3fb2-4173-90cf-c24ee59e3422 Az egyház megerősítése: az egyházszervezet kiépítése
+d386963f-e652-4ee3-883f-362c82ed91c8 István intelmei Imre herceghez: a vendégek befogadásáról
+6a11ab14-3346-4057-bdb6-f1d361fecd82 Az egyház megerősítése: a püspöki jogok és tekintély megerősítése
+4310c775-be9f-4897-a63d-63e060744f2b Pogánylázadás István halála után
+ea05bd75-ac66-4133-bfed-7ad44f89a2a7 A koronázási ceremónia
+
+# 55729d7d-b862-4b90-a4de-e5c6d09e6e8b:1100 | 3.3.1. Az Aranybulla
+a605a5fa-34a8-4119-a758-680d3c834360 Az Aranybulla és megújítása
+43c662e0-7860-4153-b1d5-82d40399fce5 Az Aranybulla mozgalom
+a91f0cc8-41b5-4146-a503-ca9ebf5af962 Királyi vármegye átalakulása: a kehidai oklevél
+77f0bbc5-fdf9-4356-8405-4bd605bfb91b Királyi hatalom a 12. században
+1cce5a7e-213f-46a3-a6ca-8a6d8a16a9ee A nemesség kialakulása és megerősödése
+a52ac093-2464-4383-959b-b07cd6b35518 A kincstár jövedelmei
+781623c7-cdcd-48af-913b-3c3b55d88d2c Az erdélyi szászok kiváltságlevele, az Andreanum
+85e06eb8-e198-4821-b869-7cf764d7e7e7 A rendiség Angliában: a rendi jogok törvénybe foglalása
+
+# 55729d7d-b862-4b90-a4de-e5c6d09e6e8b:1101 | 3.3.2. A tatárjárás és az ország újjáépítése IV. Béla idején
+705fa5d2-f701-431c-8099-2ac0c163d85a A Julianus második útjáról szóló jelentés: a mongol harcmodor
+ca2a3e26-3271-4da9-a6a2-815db09b8ced Julianus barát híradása a mongolokról
+0d4b6ec0-b5bc-48da-8888-6e8a60e6f0ac A mongolok
+9c6bea21-8ab9-43e9-9c7c-c26daad5d196 A muhi csata
+728e6233-d0d1-42fa-b3fd-434ffe37a6c6 A mongol invázió pusztítása
+0550a81f-ac22-46aa-986b-f3ec6434ef39 Batu Kán üzenete IV. Béla királynak
+1cdae05d-9d3f-40b7-b1a3-6f24652b269c IV. Béla segítségkérése IV. Konrád német királytól
+650aa5bd-98df-4d2e-87dc-9bc0d58d8446 IV. Béla intézkedései a tatárjárás után
+05d4a91d-e12c-49d4-9ca3-30507e3f3977 IV. Béla intézkedései a tatárjárás után: a várépítés ösztönzése
+89ddfead-c6d8-42e2-9635-e3dc2ed69d2d IV. Béla intézkedései a tatárjárás után: az ország újranépesítése
+91fb9847-1e39-4e9f-b9cf-e403f96a1cad IV. Béla és a kunok kapcsolatának rendezése
+2919eb4a-f14f-477a-9fd0-572c748fef26 IV. Béla intézkedései a tatárjárás után: kiváltságok a hospeseknek és a városoknak
+35842612-015a-4737-9b91-eb6b9f76ec37 IV. Béla intézkedései a tatárjárás után: a birtokadományozás
+9622115b-5832-4d5c-8dec-2a09987e4336 IV. Béla intézkedései: a hatalom megszilárdítása
+
+# 55729d7d-b862-4b90-a4de-e5c6d09e6e8b:1150 | 3.4.1. Károly Róbert gazdasági reformjai
+d248d523-61fe-4ba4-a398-80cfb058abff A nemesfém-monopólium és a kötelező kamarai beváltás
+5e7fc321-1420-418d-b4af-bb61831b2c1e Az értékálló pénz és a bányászat
+6f044454-299d-4759-ba73-1f2e635f9743 Az értékálló pénz és az kapuadó bevezetése
+31a0a95c-16a7-491b-83ff-27fbbfae2e69 A bányászat újraszabályozása
+68e8985d-2bc0-4384-8ec5-88ca50e0dcc2 A bányászat újraszabályozása a gyakorlatban
+38ca71e0-6477-43f5-b112-7d4923f2c13a Az oligarchák uralma: Csák Máté
+0c945283-74e2-4e76-8b3c-4962520b223d Az oligarchák uralma
+ca7d9b55-9869-47f9-9a82-e73a434ebfca A visegrádi királytalálkozó
+49cec849-5693-4a96-a6d2-20c9670d0b93 Az új kereskedelmi út kijelölése
+2b1484dc-07d3-4c75-b1c6-263ba4974787 A kereskedők védelme és a harmincadvám
+
+# 55729d7d-b862-4b90-a4de-e5c6d09e6e8b:1151 | 3.4.2. A magyar városfejlődés korai szakasza
+9a84e25f-b727-46ab-bc4f-98cedf442c98 A kolozsvári polgárok kiváltságlevele
+1a16a10a-0691-4221-a473-baec5cf312df A kassai hospesek kiváltságlevele
+2db35029-c0a1-4aba-bc70-00113acde0b6 A szabad királyi városok kiváltsága
+0188ac32-def9-45fb-a20a-381ba7d72a72 A városi kiváltságok: az önkormányzás
+7b74bf08-5236-480a-b30c-6877a10dfb04 A városi kiváltságok: a mezővárosok
+48918ce5-68e2-4891-990d-aa76139f13df A városi kiváltságok: a vásárok
+267d9942-bcfc-4199-82a2-127e696a7471 A városi kiváltságok
+7c1740d3-ee7b-40b8-9c16-daa3dea60f67 A városok lakói – Buda
+2919eb4a-f14f-477a-9fd0-572c748fef26 IV. Béla intézkedései a tatárjárás után: kiváltságok a hospeseknek és a városoknak
+9ef67d9e-26dc-472b-8095-7fab93c6ac6c Céhszabályok
+d98335fa-9d19-4e7d-a392-c2e9cddb2c42 Az egyösszegű adózás
+
+# 55729d7d-b862-4b90-a4de-e5c6d09e6e8b:1200 | 3.5.1. Hunyadi János harcai a török ellen
+d3c339ed-06d0-4cf4-bdf7-ece21cfe2edb Hunyadi János katonai sikerei
+8fc4b26f-106a-4edd-a999-1443d63ab59a A nándorfehérvári diadal, 1456
+44c59959-8eaa-4fd1-ad3e-7ae807a6ba1e A várnai csata, 1444
+66e58743-c4f4-423b-a6a1-3126ad18555f Hunyadi János kormányzóvá választása
+ec2bd736-80ec-4036-a8b9-f3dcd69b2317 Kapisztrán János és a keresztesek
+3b129267-c9ce-4b8e-aa93-476e288f38fc Hunyadi János megítélése
+03d12eac-f1b7-4db0-88d9-1320ce0d9e40 Hunyadi János érdemeinek elismerése
+bcf28d95-12b6-43ef-864d-a1b77ba688c7 Az ország védelmének megszervezése
+7d76ab52-3be8-435e-b54b-35c5c6d9ebdd A magyar–török háborúk
+5ff515e1-4f95-4e5d-852a-72a3e23330b2 A nikápolyi csata, 1396
+
+# 55729d7d-b862-4b90-a4de-e5c6d09e6e8b:1201 | 3.5.2. Mátyás király uralkodói portréja, intézkedései
+e523ea47-f891-4644-84ed-9d79540c4915 Mátyás megválasztása
+ece0d86d-4c71-4295-80c2-925860bb0346 A legitimáció megerősítése: a Szent Korona visszaszerzése
+eb5e95fc-c7ce-46b9-ac25-630a81b41fc9 A gazdasági reformok: az új adórendszer (a „füstpénz” bevezetése)
+10ff7379-8ee4-410e-9880-b19a5e95a51c Az uralkodó és a rendek erőviszonya: a vármegye igazgatása
+1de42423-ea32-4708-a3a2-a1e9e783ae7f Mátyás hadserege: a zsoldosok
+bdf7369c-8129-41cf-ae79-d9056e7b7de4 A háborúk gazdasági háttere: a rendkívüli hadiadó
+33d06383-63ce-431d-b3f4-4ad03aebe485 A reneszánsz uralkodó
+708a4fca-bc0d-42c4-a69a-69cc6871973f A reneszánsz udvartartás
+e8cf8194-4510-4685-91aa-d2ee307555df Mátyás külpolitikája: Bécs bevétele
+de293bc7-5cf8-4774-b88a-74d60013fa4d Mátyás külpolitikája: a cseh királyi cím megszerzése
+d3ba7a8c-aa14-4f62-8999-c617da72e0d8 Mátyás külpolitikája: a magyar–török viszony alakulása
+89112923-292a-4bba-ab1b-78288bea62cf Elégedetlenség és összeesküvés
+b5c7563c-a5ac-4272-aac0-fdaf7ccb3a2a Mátyás megítélése
+8f7e7b6d-6d8c-44f7-897e-60c2d14a425e A trónutódlás rendezése
+4c18eeb9-5dc0-425d-832a-94f270309467 A gazdaság: Mátyás bevételei
+
+# 55729d7d-b862-4b90-a4de-e5c6d09e6e8b:1250 | 3.6.1. Jelentős Árpád- és Anjou-kori művészeti emlékek felismerése
+3d7d3c0a-fef9-40e0-8fe2-96cf2aaa4946 A tihanyi apátság alapítása
+e7423289-d49a-498a-8f3a-e9b91c2023ca A szentté avatások
+dc5057d2-496f-472a-97de-f60cfd4eacc6 A pécsi egyetem alapítása
+
+# 5358891e-8279-4de8-805d-71e058f2e5e8:1000 | 4.1.1. A nagy földrajzi felfedezések legfontosabb állomásai
+414d56c1-c7b6-412b-a0d8-0a0dd0cc8425 Kolumbusz útja
+25fe16b9-af5a-4268-85c3-3cbcfdeb97de Magellán expedíciója
+4f28d2ab-9be2-4a8a-b7bb-1250ec3e9bec A portugál–spanyol szerződés a világ felosztásáról
+36b42266-af86-4306-8540-55d7f2f7059b Az őslakosok kultúrája
+76dea7fc-b2e6-4fc0-aafd-deb6103ff533 Őslakosok és konkvisztádorok az Újvilágban
+c600bb3a-dc51-4ae8-aac5-62645667a0ea Az európai hódítók és az őslakosok az Újvilágban
+757ab694-11d7-4460-9a81-de26d3725174 Hajózás és kereskedelem: Afrika körülhajózása
+
+# 5358891e-8279-4de8-805d-71e058f2e5e8:1001 | 4.1.2. Az Európán kívüli civilizációk hatása Európára és a gyarmatosítás
+c600bb3a-dc51-4ae8-aac5-62645667a0ea Az európai hódítók és az őslakosok az Újvilágban
+76dea7fc-b2e6-4fc0-aafd-deb6103ff533 Őslakosok és konkvisztádorok az Újvilágban
+74c504a0-a67d-41d1-ad64-7bccf985a479 Spanyolország gazdasága és a rabszolgakereskedelem kezdete
+aade80a2-3687-413e-b7f0-ee9295ac4c9b A felfedezések hatása a levantei kereskedelemre
+09c34de4-0f88-4008-ba41-b5580dae7a76 A gyarmatosítások kezdete
+674cf81b-d99a-4fb5-a5c2-c7bc150bb99f A kereskedőtársaságok: a Kelet-Indiai Társaság
+0afdd1f8-7031-40b7-8c02-a55d0b3e2518 A nemzetközi kereskedelem fellendülése és a kereskedőtársaságok
+54da8747-b15e-4f96-becf-6a5fc8ddfe99 A nemzetközi kereskedelem fellendülése: a kalózkodás
+12f689ed-101d-47a7-b176-02a00f858144 A nemzetközi kereskedelem fellendülése: a nemzetközi szerződések
+ac7ef63a-d21e-46b5-a3bf-4ba33b92f3c9 A rabszolgaság a gyarmatokon
+195f9a24-766d-4e70-aa3f-6708e28c5482 A gyarmatosítás előnyei
+4a3e2ad9-4aac-4ff3-a07e-bf5ae9d165bd Antwerpen és a tőzsde
+
+# 5358891e-8279-4de8-805d-71e058f2e5e8:1050 | 4.2.1. A reformáció főbb irányzatai
+ac914cd1-cf57-4782-9c70-12f19efa105a A reformáció kezdete: Luther 95 pontja
+8809161b-007c-47ae-a590-0ea26afd30a5 A katolikus egyház működése – A pápa hatalma és a búcsúcédulák
+22e3bc47-5d24-40c4-bcf3-48b98c4820bd A búcsúcédulák
+fd51e1ca-f5cd-4aae-9def-15d0b73ae32e Luther a papságról
+373997fe-cf0a-4718-9dae-af3ff15b218e Luther a pápai hatalomról és az egyházszervezetről
+132e379f-3b49-4bf9-be34-14d7a22f4611 Luther kiátkozása
+64c7d25b-23c2-4841-bb70-c8ad0fff91dd Kálvin az eleve elrendelésről (predesztinációról)
+cfd4ba4e-d703-499b-aaaa-14ffdbf01539 Kálvin a hatalomról és a kormányzásról
+ca23a7a9-836f-4b45-b06a-5ed736ccf1df A református egyházszervezet
+e9dd3356-fb68-49e4-aaf2-9b83c5705cee Az anglikán egyház alapítása
+eafa2e8c-db62-466e-8302-646900145eca Az augsburgi vallásbéke
+003679f6-ad94-4dc2-b105-e3f6b6bc0e66 A kálvinizmus a gyakorlatban: a munkamorál
+163579cc-7b20-40ca-8deb-9b864ff5c36b Az unitáriusok
+
+# 5358891e-8279-4de8-805d-71e058f2e5e8:1051 | 4.2.2. A katolikus megújulás, az ellenreformáció kibontakozása
+d37d1234-98ca-40dd-b54a-048cdd513f2f A trienti zsinat határozatai
+8de2f240-5c50-4e43-9106-df4549cf9c12 A jezsuita rend
+73ca8859-936b-4e8b-a867-f1c827698dc5 A katolikus egyház működése – A helyi problémák
+8809161b-007c-47ae-a590-0ea26afd30a5 A katolikus egyház működése – A pápa hatalma és a búcsúcédulák
+00407c84-417e-4666-9406-11376cfc3cce Vallási konfliktusok a Francia Királyságban: enyhülés és szigorítás
+3ffb1dfc-bedd-42eb-ba85-32c3606e1807 Az ellenreformáció és a (re)katolizáció
+590d3c7e-6788-45ea-a95b-6a9a34b9c395 Pázmány: a nagyszombati egyetem alapítása
+5bd5ebef-8b10-4238-aa99-96b5b6f25e35 Pázmány és a hitviták
+
+# 5358891e-8279-4de8-805d-71e058f2e5e8:1052 | 4.2.3. A barokk stílus jellemzői
+d37d1234-98ca-40dd-b54a-048cdd513f2f A trienti zsinat határozatai
+f3c64d3d-f16c-4c3f-894c-806101e6b08d A hitviták: a képek szerepe
+576d3a56-d3de-4003-ad1f-559937e22822 A király és a királyi udvar
+8de2f240-5c50-4e43-9106-df4549cf9c12 A jezsuita rend
+
+# 5358891e-8279-4de8-805d-71e058f2e5e8:1100 | 4.3.1. A francia abszolutizmus XIV. Lajos korában
+600e3d5e-ccf4-4e50-b2c4-e229b63136bf Az abszolutizmus
+576d3a56-d3de-4003-ad1f-559937e22822 A király és a királyi udvar
+1effb6b9-43c7-4d40-a4de-ccb21248a851 A merkantilizmus és a manufaktúrák
+ae4c78bf-e06d-4785-afef-d59f68f35586 A parlament korlátozása
+e4b78e65-0f97-4a66-9b16-bcb292f8a1d9 A francia király abszolút hatalma
+00407c84-417e-4666-9406-11376cfc3cce Vallási konfliktusok a Francia Királyságban: enyhülés és szigorítás
+90ca8098-fe8d-4f5c-af26-d0e427b51163 A visszafoglaló háborúk: a Habsburg–Bourbon viszály
+093dfd05-f30f-4fb0-867f-cb4274b607f8 A spanyol örökösödési háború
+5c682925-0ac8-4d62-b8f0-1b1e357339fd Az uralkodó abszolút hatalma
+bfb31375-eee6-4144-9edf-b7edcba20dd1 A francia műveltség
+
+# 5358891e-8279-4de8-805d-71e058f2e5e8:1101 | 4.3.2. Az angol alkotmányos monarchia működése
+5d9d8345-8a59-4d94-9037-cd30196d164b Az alkotmányos monarchia születése
+fbc354f0-51c8-4ac3-a817-d8247d76cf5e A Habeas Corpus törvény
+84146291-f3dd-4282-960f-701e5ee2e3a1 A restauráció
+7a52b490-3c98-4cc3-98b0-40a100660862 Az angol polgárháború időszaka
+18663d40-0b76-4520-b6a6-b23145f99af4 Az alkotmányos monarchia működése: a politikai pártok
+0f38876d-623f-40f6-b062-50e2513571b4 Az alkotmányos monarchia működése: a hatalmi ágak
+f35ebd66-b3e0-4cff-a9d6-416db2da73e3 Az abszolutizmus: a parlament szerepe
+d17026a0-863e-4162-b16f-f81ba1e50d24 Az uralkodó és a puritánok
+0b59ce65-1335-4b6d-9e78-97ed8f9c8b58 A természetes jogok
+0e91bf47-d30a-47f5-89db-e3f2767e91b4 A brit kereskedelem
+67553af8-8220-4716-8e83-220e152aa94f Az Amerikai Egyesült Államok alkotmánya
+
+# 5358891e-8279-4de8-805d-71e058f2e5e8:1150 | 4.4.1. A felvilágosodás jelentősebb gondolatai és főbb képviselői
+6132abbc-7ba1-4326-8a7f-d70e5acae980 A hatalmi ágak és szétválasztásuk
+0bf85ffe-dc7e-4584-b72d-179cc3196a3f A társadalmi szerződés elmélete
+0b59ce65-1335-4b6d-9e78-97ed8f9c8b58 A természetes jogok
+cd08d272-c52e-42e4-b49b-fa92fda9ca09 A társadalmi szerződés és az állam
+97fa7535-13a6-499d-8272-56d1e356b935 A felvilágosodás
+c03b4c95-c97c-44be-9c98-da91f119c3c8 A magántulajdon és a társadalmi különbségek
+88667ea3-c7a3-402b-a2e8-52b873b9dabc A felvilágosodás istenképe
+471fbf0f-be51-4b3d-afef-eaa7da13da76 A felvilágosodás és a tudomány: Newton és a gravitáció
+10b09d50-b2a2-4d12-bc3a-a58fe9dc5fc4 A racionalizmus
+5ff8d5cb-f8dd-42ea-a1b4-aff6c1dfb85f Empirizmus és racionalizmus
+0a594245-902e-4fa3-ab1f-d1a38fd76467 A szabadverseny elmélete
+07bdb2a7-7639-4ef0-8e64-4b83fb04ac58 Egyházellenesség
+7deb1cd2-0ef7-47b5-a472-7cf35f62e55a A szabadkőművesség
+6cc1bf2b-3e31-46ad-88c6-768d8f524f18 A felvilágosult uralkodó önképe: a közjó szolgálata
+
+# 4739994b-8853-4262-aef2-09eedea6df58:1000 | 5.1.1. A mohácsi vész és az ország részekre szakadása
+b7f31224-721d-47db-9e96-4fac7aef5bab A mohácsi csata veszteségei: II. (Jagelló) Lajos halála
+46317be7-812d-4a16-9f44-671c61a4a0f6 A hadműveletek szervezése
+64c28e1f-8e67-4d47-83ea-4c6ba8f6edd9 A török veszélyre való felkészültség
+33fc69b7-2689-44e5-85b5-5c9d3db4e31c A mohácsi csata Szulejmán szultán szemszögéből
+330ed692-d4da-4bb1-9c71-f7c55b11ccc4 Belpolitikai viszonyok a korban
+57050d5c-c782-435a-bf02-774fcd08cbd7 A Dózsa-féle parasztfelkelés következményei
+1b2fb895-edfd-4916-9bf9-d0fe4cc6aa90 I. (Habsburg) Ferdinánd támogatói bázisa
+287286df-8076-4bd3-a1e8-f1e7b0c9ef3f I. (Szapolyai) János hatalomra jutása
+bcdeb53f-a081-49bd-8935-76a571e62610 A két király
+d4b4495b-d4dd-426e-b408-1d94694f336a Az Oszmán Birodalom és Szapolyai
+1915d7e9-3ba4-4eb0-b65c-b8ac1734c4bd A váradi béke, 1538
+c5045f46-94b0-465c-9c29-57803c8074ff Az ország három részre szakadása: Buda elfoglalása
+76f16b09-9f85-4415-867e-30d36945558b Az Erdély Fejedelemség létrejötte: a speyeri egyezmény
+
+# 4739994b-8853-4262-aef2-09eedea6df58:1001 | 5.1.2. Végvári küzdelmek
+2a40ded3-eb0b-4ffe-bb89-f318c8cfc499 Az 1552-es hadjárat: Eger sikertelen ostroma
+1a0392e0-54b0-4d91-8906-173bf20acf9c Az 1552-es hadjárat: Temesvár ostroma
+53e74549-ceca-4389-b66d-ca18b38d1d17 Kőszeg ostroma, 1532
+0ba1aee7-6814-4b50-a7ed-629e6c969e5b Szigetvár ostroma
+9481ed91-3e0d-4d40-bc69-d85117417589 A végvidéki élet: a végvári katonaság
+00562e8f-72f6-4e02-b056-fccff8a55242 A végvidéki élet: a zsold elmaradása
+d0975c62-25ef-4bc4-8333-5848a9ab08b5 A végvárrendszer fenntartása: belföldi és külföldi erőforrások
+6639ba9e-e781-4160-910d-85310e350c62 A végvárrendszer fenntartása és finanszírozása német szemmel
+0d0a0c6b-623c-49c1-840e-f4a09097ddf5 A végvidéki élet: a felbomló (jog)rend
+b7d5cadb-a393-4068-ab26-b0d4fda4af86 A végvidéki élet: a rabszolgakereskedelem
+23494bde-e709-4e87-8f73-24fcccef0d99 Az Udvari Haditanács felállítása
+a148265d-146b-4438-a853-83bf58710a0f Zrínyi és az 1664-es török hadjárat
+c7ff7888-f703-4e6a-87e3-0ebaa14bf374 A török kiűzése: Buda visszafoglalása
+2e81a4b9-854c-4436-b930-2ae0794cafa0 A török kiűzése: a karlócai béke
+
+# 4739994b-8853-4262-aef2-09eedea6df58:1050 | 5.2.1. Erdély sajátos etnikai és vallási helyzete
+0cd3a37c-91ad-4952-a7ea-28752a8251bf A vallási türelem kialakulása Erdélyben
+46241594-f9f9-4e9c-953e-bdafaf63184f Erdély nemzetei
+bc490fe3-2acc-4c97-bd57-2d6a232c19b4 János Zsigmond hatalomra jutása Erdélyben
+76f16b09-9f85-4415-867e-30d36945558b Az Erdély Fejedelemség létrejötte: a speyeri egyezmény
+481bd158-1a9c-4c07-859d-5bf9e284b115 Báthory fejedelemsége
+24d69509-f569-4ed0-92cf-82b8211c7b0c Erdély két nagyhatalom közt
+4597c5c2-8bdc-412d-9f85-d00c1e62d56c Bethlen Gábor fejedelemsége
+385e9a83-3d37-413c-8155-211443c10b15 Bethlen Gábor mint mecénás
+e20a015f-1f7c-4004-b5c7-17dd9b382a92 Erdély külpolitikai sikerei: a harmincéves háború – a nikolsburgi béke
+84fb38a6-47bb-4e17-b194-bae8e9dc6b44 Erdély külpolitikai sikerei: a harmincéves háború – a linzi béke
+770db6ec-fa46-4f32-9034-925fb8f5cfb0 Bethlen végrendelete
+1ea002cc-7730-4971-bca4-39e1200e14d1 Erdély külpolitikai sikerei: a harmincéves háború
+bfee81b5-59a5-4996-89f8-2a8cce04eb0e Bocskai István politikai végrendelete
+
+# 4739994b-8853-4262-aef2-09eedea6df58:1100 | 5.3.1-2. A Rákóczi-szabadságharc fordulópontjai és a szatmári béke
+134385a9-f3de-4f15-a501-911ca37471eb A szabadságharc elindítása: Rákóczi hazahívása
+33f72d35-b7bd-4a4d-a1f8-470fe5fdf55a A szabadságharc kitörése: az érdekegyesítés
+ebc709fa-4109-4d68-bfc9-2b06ad8985d8 A konföderáció
+a5118dcb-79ca-4991-87bb-b8aee921c08a A jobbágyfelszabadítás elutasítása
+b8ef3310-f24f-431b-b29c-43d8cfb451f6 A fejedelem és a cár szerződése
+d0fae158-45f9-4a9d-8bca-f5de2f225151 A nemzetközi támogatók megnyerése
+4af392b0-969e-4942-8720-001e140f3302 Az ónodi országgyűlés rendelkezései
+a00c42ca-4c6a-4a18-8844-2df2ed05795c A harcoló jobbágyok felszabadítása
+b739e7fd-8d88-41e7-8a16-450003e4cc39 Az államszervezet: a vezérlő fejedelem és a szenátus
+42bedcb1-926e-4802-9438-c89e755537b9 A szatmári béke
+b0cf413e-fa70-432d-a425-bdc8701a435f A szabadságharc vége
+
+# 4739994b-8853-4262-aef2-09eedea6df58:1150 | 5.4.1. Demográfiai változások, a nemzetiségi arányok alakulása
+997b7dcf-f7b1-4aa7-a5cc-1f20c574dc82 Az elnéptelenedett ország
+3625f53b-4ab4-474a-93e4-4870cc830954 Az Újszerzeményi Bizottság
+84d66e67-8ae1-4e8a-8b46-9ca93f178976 A betelepítések: a királyi udvar szempontjai
+85483cc1-d141-4526-b834-0e3e96c318f5 A betelepítések: a szerbek kiváltságlevele
+4cd2ab2e-c09a-4ced-8ac9-ca438665c8f0 A betelepítések: az arisztokrácia szerepe
+320e1c65-62fe-4311-b516-945a41df98d2 A betelepítések: a svábok
+9fe6197b-00a9-4b78-9829-382366b7ec1d A bevándorlás: a románok
+4f777b74-6e0d-4ed1-be2e-dc4946caabf7 A telepítések következménye: az etnikai arányok változása Erdélyben
+cc43735d-6529-4ee2-80b4-317994f4f493 A betelepítések: az uralkodó és a törvények szerepe
+f05f6fc4-8251-4fcc-8325-d99e46cf3514 A telepítések következménye: a demográfiai és gazdasági fellendülés
+970b24de-c46a-4105-8394-0ada806d2dbb A bevándorlás: a cigányság
+28f0029c-9a37-4aab-9d86-b7f2cb1fafd9 A népszámlálás elrendelése
+1cd055eb-2c5d-4ca9-9d39-fe60004d6b11 A belső telepítés
+
+# 4739994b-8853-4262-aef2-09eedea6df58:1151 | 5.4.2. Mária Terézia és II. József reformjai
+0fb7eec8-4a72-4212-bf5a-d49bdb0081b9 Az úrbéri rendelet (urbárium)
+805beb3d-62f0-4383-bde1-85e11f744f17 A felvilágosult uralkodás eredményei: az oktatás fejlesztése
+7315afe7-ac4c-45ad-9b32-3fe336881f1a A türelmi rendelet
+88ad1696-ef0b-4e1d-b034-d2c2cacd5238 A jobbágyrendelet
+77dd1f3c-6095-456a-a976-87b2c5baefbf A nyelvrendelet
+f2dd4d39-7395-463f-a0e8-da5b9ca31fa0 II. József hivatástudata
+28f0029c-9a37-4aab-9d86-b7f2cb1fafd9 A népszámlálás elrendelése
+7e14fcbe-25ef-4022-a41a-69b99a8ce424 A sajtórendelet
+5526fcd1-88df-4f64-bc67-10eff423b5ed A felvilágosult uralkodás eredményei: az egészségügy fejlesztése
+4013b59b-69af-4385-b199-1ef1bca4c0ac A jobbágyság panaszai
+81dd05a2-84b7-4c03-bc14-d1235bfc20a1 A „nevezetes tollvonás”
+9304e09b-8f32-42da-9df2-bba25027f885 II. József megítélése
+70dac7f3-01fe-4673-98f7-68411026a7f2 A felvilágosult uralkodás eredményei: a birtokösszeírás
+fd512fe8-da84-417d-81fb-b8a3873bd48a Mária Terézia reformjainak értékelése porosz szemmel
+
+# 4739994b-8853-4262-aef2-09eedea6df58:1200 | 5.5.1. A hazai reformáció és a barokk kulturális hatásai
+d1257f80-2e5d-4b7a-99a3-7ab6dec9bc63 A reformáció Magyarországon
+e532bca9-b827-4726-a19f-8e10fcef33a9 A reformáció a Hódoltságban
+3cdd67c0-c9ad-4d3d-8d25-b7fd69d5eaf0 Az anyanyelvi oktatás
+5bd5ebef-8b10-4238-aa99-96b5b6f25e35 Pázmány és a hitviták
+a59457aa-474b-4809-a158-824882c96978 Pázmány Péter protestáns szemmel
+3ffb1dfc-bedd-42eb-ba85-32c3606e1807 Az ellenreformáció és a (re)katolizáció
+590d3c7e-6788-45ea-a95b-6a9a34b9c395 Pázmány: a nagyszombati egyetem alapítása
+f3c64d3d-f16c-4c3f-894c-806101e6b08d A hitviták: a képek szerepe
+385e9a83-3d37-413c-8155-211443c10b15 Bethlen Gábor mint mecénás
+6b0bebe3-308b-4638-bcbf-d109cefb36bc A szabad vallásgyakorlás és az ellenreformáció
+7da687d1-b94b-44ba-9c61-4643e47568cc A vallási ellentétek kiújulása
+
+# df58b809-b365-4a86-96f1-a0133156b17d:1000 | 6.1.1. Az Emberi és Polgári Jogok Nyilatkozatának alapkérdései
+5ecf4dc0-5c48-41c8-b3e6-ab6aa97b2337 Az Emberi és polgári jogok nyilatkozata
+779a30b6-182a-480a-b3c9-3e08fb54c72a A harmadik rend
+6132abbc-7ba1-4326-8a7f-d70e5acae980 A hatalmi ágak és szétválasztásuk
+0bf85ffe-dc7e-4584-b72d-179cc3196a3f A társadalmi szerződés elmélete
+0b59ce65-1335-4b6d-9e78-97ed8f9c8b58 A természetes jogok
+fceeeb75-7405-4e6f-99b3-f4956319331e Az egyházi vagyon kisajátítása
+26dd8e86-fd57-4564-a2c1-c867f5cb91a1 A forradalom eszméi: nacionalizmus és liberalizmus – a La Marseillaise
+8afca5c4-6fcc-4b84-983c-f97a3afa27bf A Függetlenségi Nyilatkozat
+
+# df58b809-b365-4a86-96f1-a0133156b17d:1001 | 6.1.2. Az alkotmányos monarchia válsága és bukása
+9948257d-cba9-4e77-882b-05ffdd730731 Válságjelek a Francia Királyságban
+779a30b6-182a-480a-b3c9-3e08fb54c72a A harmadik rend
+83850e11-b057-44e0-935f-c6250a558176 Az alkotmányos monarchia kísérlete: a királyi hatalom korlátozása
+278d9481-ebc3-4a61-a02c-272c6f51fc8a Európai összefogás az „új rend” ellen
+50e0fcfd-0e40-4d59-909b-7400d676becf A forradalmi terror
+e33ed363-1cd9-4033-ad09-475877767b9c A „jakobinus alkotmány”
+2f3256ab-2245-4055-ad1e-ef7223ebe016 Robespierre állásfoglalásai
+c75965fe-6a57-4d3d-9c46-aab9f399fd25 A sans-culotte-ok és a magántulajdon
+c9bae7bf-a062-43e5-89f3-3ac4ee9c935b Vallásellenes megmozdulások
+a73dde79-8b6a-4091-ac9c-afacf2dc087c A forradalom eszméi: forradalmiság és liberalizmus
+
+# df58b809-b365-4a86-96f1-a0133156b17d:1050 | 6.2. A napóleoni háborúk és a Szent Szövetség Európája
+6d981e9c-3f4b-4829-b641-ec9ee16b8712 Napóleon fellépése
+fa011410-0536-4dc6-ab14-4aa3e7a845ac Napóleon császársága
+ee8008ef-4bf0-4670-b1f1-2b1ed34d8c81 A Code Civil
+cb84983c-1fa9-49d2-9e87-83bbff662f12 A kontinentális zárlat
+fa5ce471-0fda-455e-89cb-040c021fa4c5 Hadjárat az Orosz Birodalom ellen
+a6d648cf-15e2-4b11-b397-3a9b1a092da7 A Francia Császárság külpolitikája
+ea7a90d4-b1fb-47b9-8641-adb8589f9f6d A napóleoni háborúk lezárása: a béke
+0424b852-379e-4520-beff-ee9783e9bd64 A Szent Szövetség létrejötte
+bc57594d-f083-4517-8dd7-7795bed4b37a A Négyes Szövetség
+ebcf83d3-9a86-41ac-b4c9-24fecc8d749b Szent Szövetség: az egyensúlypolitika gyakorlata
+d00dd111-2732-4feb-8963-c88b73683705 Napóleon dinasztiaépítő tervei: az új házassága
+667ea6db-dba4-4e35-be94-5851ad675476 A napóleoni háborúk Magyarországon
+
+# df58b809-b365-4a86-96f1-a0133156b17d:1100 | 6.3.1. A korszak főbb eszmeáramlatainak jellemzői
+172f2a8e-829a-4be5-805a-c38ec8d4cfda A liberalizmus
+839e96df-e0c1-4700-9235-636d39bcb0b3 A konzervativizmus
+2ff0d168-caf4-4b18-b73f-f63dbc8a8b02 A nacionalizmus: német egységet követelő megmozdulások
+89cabb77-3754-487f-a200-60791bba2c77 A nacionalizmus: olasz egységtörekvések
+6aa5cbbe-2d31-4157-88fa-75353d6e984b A marxizmus: a magántulajdonról
+eb1986cd-fece-4213-a7e6-2812722a2574 A marxizmus: az osztályharc
+e75b5f59-257d-42d9-806b-fbb6df9c7b90 A marxizmus célja
+9c3b86e1-1c96-4985-a54c-fbbbea5ea71b Az utópista szocializmus: Fourier falansztere
+3d9c7965-0b53-4109-bd05-50c1ad3d0c8c Az angol munkások követelései: a chartizmus
+6f383e84-a45f-4d68-8aac-87a15cc14479 A demokrácia
+62ca2ec8-7720-42e1-a351-1427a4b5f431 A marxizmus: a verseny megítélése
+42d58b41-759d-4d1f-96a0-79c059d45774 A munkásosztály egyesítése: Internacionálé
+2a023beb-b924-4f70-8a89-6f1b62634112 A keresztényszocializmus
+
+# df58b809-b365-4a86-96f1-a0133156b17d:1101 | 6.3.2. A legfontosabb állam- és alkotmányjogi fogalmak
+6132abbc-7ba1-4326-8a7f-d70e5acae980 A hatalmi ágak és szétválasztásuk
+67553af8-8220-4716-8e83-220e152aa94f Az Amerikai Egyesült Államok alkotmánya
+5ecf4dc0-5c48-41c8-b3e6-ab6aa97b2337 Az Emberi és polgári jogok nyilatkozata
+172f2a8e-829a-4be5-805a-c38ec8d4cfda A liberalizmus
+839e96df-e0c1-4700-9235-636d39bcb0b3 A konzervativizmus
+6f383e84-a45f-4d68-8aac-87a15cc14479 A demokrácia
+0bf85ffe-dc7e-4584-b72d-179cc3196a3f A társadalmi szerződés elmélete
+f61f6467-d9c6-4ee1-8415-211c8a0db7b0 A fékek és egyensúlyok rendszere: az elnöki vétó
+e706203f-07e0-4939-8817-ce3f0512542f Társadalmi mozgalmak: a munkásság politikai törekvései
+
+# df58b809-b365-4a86-96f1-a0133156b17d:1150 | 6.4.1. Az ipari forradalom legjelentősebb területei (könnyűipar, nehézipar, közlekedés) és néhány találmánya
+d73164c3-23ad-4a96-910c-c47255e9753e A gőzgép alkalmazása
+bfcb1904-80c1-4175-b5a4-7001c4f9f02a A textilipar gépesítése
+edaadc41-6f22-4098-b389-33c4c5d2039f A szövőgép megalkotása
+a8fd68b3-dcd7-482a-90da-e7a8e5d70e7c A közlekedés forradalma: a gőzmozdony
+f40cd17d-b88b-4ba8-8ee4-1ee9bc5a9e94 A közlekedés forradalma: a vasút
+3f2003e6-8650-4a12-b2db-67e696c341d4 Nagy-Britannia nehézipara az ipari forradalom kezdetén
+09c4c9e8-dac1-4107-8e71-d321c9d1904f A közlekedés forradalma: a belföldi vízi utak
+6eb55675-cddd-489a-bb66-b6976bbc121f A vetésforgó
+f35de844-d2d6-479c-b05f-ae230d66d7e9 Új növények termesztése: a kukorica és a burgonya
+88570093-6854-4e19-806e-53b4e7ac47d7 Az angol ipar sikerének összetevői
+0a594245-902e-4fa3-ab1f-d1a38fd76467 A szabadverseny elmélete
+
+# df58b809-b365-4a86-96f1-a0133156b17d:1151 | 6.4.2. Az ipari fordalom teremtette ellentmondások
+c20ae597-98c1-47f5-a5b5-bd96f5ce0943 Gyermekmunka a bányában
+5584b8fc-435e-4956-9309-232d6acf9169 A mukakörülmények a gyárakban: végzetes munkabalesetek
+1be47ea5-ef18-4740-a6f1-019ff0e27e7f A munkások életkörülményei
+c96f46a7-4d8b-4bcd-b8e7-f87300d22cc5 Tiltakozás a gépek előtérbekerülése ellen: géprombolók
+de32a6e6-efae-4cff-bf52-15105704f838 Korabeli iparváros képe
+13da6e58-6068-4520-90e7-4d3f0b87667c Munkaadók és munkavállalók
+3d9c7965-0b53-4109-bd05-50c1ad3d0c8c Az angol munkások követelései: a chartizmus
+a8011e8d-0688-471e-af43-3be29afa06b4 Az új iparágak, a verseny és a profit
+62ca2ec8-7720-42e1-a351-1427a4b5f431 A marxizmus: a verseny megítélése
+
+# df58b809-b365-4a86-96f1-a0133156b17d:1200 | 6.5.1. Az USA kialakulása és nagyhatalommá válása
+dd6650b1-c6b9-43f0-b46d-e659e3c7b120 A Monroe-elv
+9b98bd9b-0411-4a5f-9b05-b6483350ba37 A gyarmatosítókkal szembeni fellépés: bokszerlázadás
+685daa80-e569-4efa-afca-6d988dadd319 Rabszolgakereskedelem
+d46a6f22-e619-498a-ae5d-5fa95b491657 A polgárháború előzményei: Lincoln és a rabszolgakérdés
+1dc91c46-0870-417f-91d5-2fc841bf7f46 A Republikánus Párt programja
+2aab80e2-3fff-45ee-beb1-6a80d9c21419 A rabszolgák felszabadítása
+77a4d7c8-ab33-46b7-b3a3-d2ff0c1a12cf Az abolicionista mozgalom
+c009b757-6ab3-48f1-a3d4-63552b4b714c A déliek nézete az afrikai amerikaiakról
+4704b4ee-39d9-4e59-869e-f537942eb659 A birtokbírhatási jog kiterjesztése
+45153920-f23c-4b87-8cf7-8a072b3d4073 A politikai jogok
+e06a13b0-7d2f-4839-bc43-36f57e1fbb2b Rabszolgatartás a déli államokban
+52d2861a-5726-4106-a121-73e1d6c573b5 Az USA terjeszkedése
+bd350bcf-4e17-4f0c-bffd-6f7619e0e204 A kivándorlás hatás az Egyesült Államok gazdaságára
+
+# df58b809-b365-4a86-96f1-a0133156b17d:1201 | 6.5.2. Németország nagyhatalommá válása
+202f3c5e-4664-4614-83bb-684038d023f3 Poroszország és a kisnémet egység
+ed91150e-d223-4df8-9df3-408fbe608a38 A német egység megvalósulása: a porosz–francia háború
+edb629e0-b1dd-430d-841e-fc011f41faae A német egység megvalósulása: a Német Császárság létrejötte
+e977e5db-96f7-4112-8a5a-86c62b3f8525 A Német Császárság államszervezete
+a50377da-3403-46fb-8594-9238248aadc9 A szociálpolitika
+baddf5a8-a65e-4f20-a9ab-1e02fc8e850d A polgári állam kiépülése
+3e8870f8-ef55-4238-9c27-b33ed02f5d18 A választójog a Német Császárságban
+6f15341f-aa0c-46ba-b793-5348f66a4ca5 A Német Császárság nagyhatalmi stratégiája
+c44dbb24-eb1b-4848-9aae-349628c5b8c6 A német flottafejlesztés
+7fb08021-a1c1-42b6-9f9e-6b1523a71924 A Német Császárság nagyhatalmi törekvései
+be8bf369-3ea1-4c37-9e02-7a7b4a226780 A német–osztrák kettős szövetség
+7d160f7b-176c-41ad-9ea0-17d0cd99cb2d A Német Császárság és a gyarmatosítás
+9a941227-a730-4d3d-9bab-23cdf42673ee Az olasz egység: a nagyhatalmi háttér
+
+# df58b809-b365-4a86-96f1-a0133156b17d:1202 | 6.5.3. A balkáni konfliktusok okai
+1c23dbd7-9128-468c-99f2-53009876a7a8 A krími háború vége – a párizsi béke, 1856
+1d0dcad4-e052-4e64-800c-9ce66b9c3d1a A krími háború kezdete
+af99ff75-bbc8-4cc1-a089-8ac6abd10aa6 Ellentétek a Balkánon
+692af612-56a4-42e1-9ba2-5eb7fcb47d63 A szerb Narodna Orana programja
+be8bf369-3ea1-4c37-9e02-7a7b4a226780 A német–osztrák kettős szövetség
+6285a26f-56b9-4065-8676-af9474bd1c0e A Három Császár Szövetsége
+
+# df58b809-b365-4a86-96f1-a0133156b17d:1250 | 6.6.1. A második ipari forradalom alapvető vonásai
+3e67fb9e-27d0-4c40-847b-80593f16707a A monopóliumok tiltása az Egyesült Államokban
+90b7da2e-0c54-4d39-8399-20a6cce35aab A verseny felszámolása a kapitalizmusban: a monopóliumok
+b95d915e-c872-4d24-b520-8751bd8fd749 A futószalag alkalmazása az autógyártásban
+3c1cb079-7969-4bcf-a21a-9ff5714cdd2d A Ford T-modell kidolgozása
+f881bfa2-edfb-4420-9d6b-edf416986698 A kapitalizmus: a fordizmus
+816cccbf-e9a9-4e33-a3d7-da7972e9bf04 Az elektromosság térhódítása Németországban
+43a62bd4-a30e-4451-af78-ea47562a79b9 Az áruház
+d1fd6e59-6f8c-462b-be4d-bfbba51d64b6 Az üzleti világ központja: London
+ce87a9f9-1ff2-4f8b-bc6e-4fd100226a40 A világkereskedelem: a Szuezi-csatorna
+8447c608-01cd-4b35-a1a4-c173aa13a9eb Japán és a modernizáció: a Meidzsi-reformok
+ef6411c2-a320-4ec0-9b30-58341cee417b A kereskedelem szabályozása az Egyesült Államokban
+a67ba50b-4e78-46a7-817e-e1117be6dc78 A kartellek
+
+# df58b809-b365-4a86-96f1-a0133156b17d:1251 | 6.6.2. A technikai fejlődés hatása a környezetre és az életmódra
+816cccbf-e9a9-4e33-a3d7-da7972e9bf04 Az elektromosság térhódítása Németországban
+43a62bd4-a30e-4451-af78-ea47562a79b9 Az áruház
+e0c59475-1a29-4fda-b1c4-391224e018c5 Társadalmi mozgalmak: a nők egyenjogúsítása
+a4ad61a6-1b76-41b9-ba3f-626980b9693d A polgári állam: az oktatás
+eb07330a-3fd1-4923-b56c-11f30b98c1ab Az olimpiai mozgalom
+c5655590-5642-40ab-ac4f-aae6cfcd74ae A zsidóság: a cionizmus
+54882b7e-6e26-440a-b294-ed5ebada7be5 A futurizmus
+a8fd68b3-dcd7-482a-90da-e7a8e5d70e7c A közlekedés forradalma: a gőzmozdony
+dd6650b1-c6b9-43f0-b46d-e659e3c7b120 A Monroe-elv
+
+# 9928bd40-696b-442d-b06a-37073e9448c6:1000 | 7.1.1. A reformkor fő kérdései
+d243e559-436d-4c6e-9732-8ae3863c9a7b A magyar nyelv és a magyarosítás ügye
+ac4c0300-2c71-4b6e-b2da-fd501db3f0bc A földesúr–jobbágy viszony a reformkorban
+1fa58b9e-0c2c-4dc6-8b12-894d240bdd0c Az úrbéri viszonyok felszámolása: a jobbágyfelszabadítás
+0160fcd7-8abc-460a-a23f-45bf88f736fb Az úrbéri viszonyok felszámolása: a robot
+e02d1d20-12e7-465b-b72c-000f792045dd Az úrbéri viszonyok felszámolása: az érdekegyesítés
+c37b644c-8144-4668-bc66-eb021aa1948f A soknemzetiségű ország és a nacionalizmus
+5f9ed5fb-6ed2-4048-acef-2a355d83cfa0 A nemzetiségi kérdés
+92523bef-6040-4d8f-95aa-1f0a0458497b A közteherviselés
+6ae8dc07-2271-4ac3-a525-240f6ca374f0 A társadalom a reformkorban: a nemesség
+bb22d7c2-54df-4891-a1f4-0ab6acab0423 A rendi országgyűlések a reformkorban
+f33835b1-c966-4bd1-af56-85f845e6f7b9 Művelődés a reformkorban: az olvasás és a tájékozódás
+76e46928-f9ad-4d25-9a25-b155c8d861b4 A Konzervatív Párt programja
+f5e25e1f-66a6-48d1-b487-b41373455591 Az reformellenzék programja
+0e00ab18-e0a1-45c9-930f-66039b4a2c37 A választások a reformkorban
+
+# 9928bd40-696b-442d-b06a-37073e9448c6:1001 | 7.1.2. Széchenyi és Kossuth reformprogramja
+c90c24b1-18c6-4dfc-a25c-e618ff54b3c0 Széchenyi reformprogramja: a Hitel
+da0d17dd-5ed1-4295-9f9a-02f749e20917 Széchenyi reformprogramja: a Stádium
+c622e37f-3ca8-45fa-8556-6e87cf5cdea1 Kossuth Lajos politikai programja
+fcb139fc-42b2-4b76-8ac3-d2a3ee8a84e2 A Széchenyi–Kossuth vita
+5fa87f48-7193-4827-a1d9-b5157e925839 Kossuth és a modern sajtó
+9a4615aa-d46a-49b5-ba66-aaa0eada2205 A kaszinók
+a17fee2d-2480-4c20-bddc-511dc37766b6 Az MTA alapítása
+3696a945-34e1-4bb8-a096-51c1f31e8dd8 A közlekedés fejlesztése: állandó híd Buda és Pest közt
+6eb4d958-cdd1-47ef-b8e3-00b27475858b A közlekedés fejlesztése: „Tengerhez magyar!”
+58891f58-c1b7-465e-bc3e-675449e9c421 A Védegylet
+f1a839fb-e57a-4c97-9030-bba70ca223ef A felelős kormány ügye
+0160fcd7-8abc-460a-a23f-45bf88f736fb Az úrbéri viszonyok felszámolása: a robot
+ac83fa37-e33e-48f1-8f5a-72223a276c42 Az iparfejlesztés ügye
+
+# 9928bd40-696b-442d-b06a-37073e9448c6:1050 | 7.2.1. A korszak kulturális életének főbb jellemzői
+6e98ef16-6302-4c63-8bdd-58299535ced3 Művelődés a reformkorban: a Nemzeti Színház ügye
+a17fee2d-2480-4c20-bddc-511dc37766b6 Az MTA alapítása
+f33835b1-c966-4bd1-af56-85f845e6f7b9 Művelődés a reformkorban: az olvasás és a tájékozódás
+70785a8c-f619-43a2-be02-d602738ad064 Művelődés a reformkorban: a cenzúra
+3467b486-aa9a-49fc-871a-ba15f78ad412 Művelődés a reformkorban: a nők oktatásának ügye
+d243e559-436d-4c6e-9732-8ae3863c9a7b A magyar nyelv és a magyarosítás ügye
+9a4615aa-d46a-49b5-ba66-aaa0eada2205 A kaszinók
+5fa87f48-7193-4827-a1d9-b5157e925839 Kossuth és a modern sajtó
+9f5ad8f1-b827-4f37-a98c-c41ec1e53418 A magyarok külföldi szemmel
+a6ba0ff4-de39-444d-a895-946a05c685de Az ország központja: Pest-Buda
+
+# 9928bd40-696b-442d-b06a-37073e9448c6:1100 | 7.3.1. A pesti forradalom eseményei
+4229ff0c-b320-4877-9d9b-d3aa60e4a37d A 12 pont
+d90b5a46-996a-4242-832e-977b73fd7936 A forradalom menete
+0f5d587e-301c-4687-9d45-26e9231b5d97 A tömeg a Helytartótanácsnál
+df669e57-74a9-4527-9e68-ac65697b09d8 A Habsburg uralkodó lehetséges reakciói
+668cce01-69e7-428d-a702-e73cb895f6ee A radikális ifjúság
+396a37eb-5995-4c3a-a5e7-5eb4d8c07e02 A forradalom visszhangja Erdélyben
+d7cd162c-71fe-401f-b2cd-d35ffa6d8fd2 Az alkotmányos átalakulás és a nők helyzete
+
+# 9928bd40-696b-442d-b06a-37073e9448c6:1101 | 7.3.2. Az áprilisi törvények
+b817ca3b-9fca-484d-9c3e-fd07436e5ed7 Az alkotmányos átalakulás: az április törvények – a felelős minisztérium
+f7a53195-a379-437e-8490-40f4278c8b48 Az alkotmányos átalakulás: az április törvények – az úrbéri viszonyok megszüntetése
+9f2bb680-0d3b-40ce-a334-5107cee170fb Az alkotmányos átalakulás: az április törvények – a közteherviselés
+f5bc9943-9106-4a55-b1e9-c16a324b1973 Az alkotmányos átalakulás: az április törvények – a népképviseleti országgyűlés
+5f8c7c5b-f7a8-47d1-9db2-784ebf528d35 Az alkotmányos átalakulás: az április törvények – a választójog
+e997ff61-faaa-4512-8731-927b70e44ac3 Az alkotmányos átalakulás: a Magyar Királyság és Erdély egyesítése
+3bb0e842-67f6-46ff-8876-99139ab73dbf Az egyházi tized eltörlése
+b3df4543-8c50-444e-b1b8-6314d9dab9e9 A Batthyány-kormány kinevezése
+01f27a1c-a2c1-4598-8211-6524c7ed6a19 Az alkotmányos átalakulás: a vallások helyzete
+cbc5b27c-ae36-410a-9c38-04975519db23 Az áprilisi törvények jelentősége kortárs szemmel
+06a2617e-5e69-4953-9d18-5cd801762512 Az utolsó rendi országgyűlés értékelése
+
+# 9928bd40-696b-442d-b06a-37073e9448c6:1150 | 7.4.1. A főbb hadjáratok, a katonai erőviszonyok alakulása, a vereség okai
+2fc7177d-220f-48c4-87dd-d723467a4175 A Magyar Királyság és Ausztria viszonya – a horvát támadás
+1ee78dae-3dec-465c-8da6-e7c8f021309b Az alkotmányos berendezkedés elleni támadás
+d01cc73c-2907-4529-8372-5c74661f4416 A magyar haderő felállítása: Batthyány Lajos májusi felhívása
+685ef3f9-8b26-47d7-95f4-23ecdd162d19 A magyar haderő felállítása: Kossuth Lajos toborzóútja
+60c464fd-c486-4aca-aa8c-e93c7c929899 Az új végrehajtó hatalom: az Országos Honvédelmi Bizottmány felállítása
+3db7d513-5525-4cb8-bc69-008999389d31 A tavaszi hadjárat sikerei
+96de9db8-bc0a-413f-8fe4-0bdd84e494d8 A szabadságharc nemzetközi háttere: az orosz intervenció
+c32b1aee-2ba3-43f2-9bf3-510be649d4da A szabadságharc leverése: a segesvári csata
+d9444916-e52f-4a6f-95c5-98c8985c8a95 A szabadságharc leverése: Görgei levele Rüdiger orosz tábornokhoz a fegyverletételről
+ce7e8852-173c-4f69-8c4f-4ad43f7df6ae Feszültség a hadsereg és a kormány közt: a váci nyilatkozat
+b0f180f3-9b47-4bfb-89d3-aba91a1ac4cd Feszültség a hadsereg és a kormány közt: Görgei és Kossuth konfliktusa
+91389106-0e3a-435e-b290-9fba3b76ebb2 A szabadságharc leverése: a teljes hatalom átruházása Görgeire
+dc6f5832-2521-43b3-8a93-7b9342d1fef6 A megtorlás: az aradi kivégzések
+f113dffa-8079-4956-b92d-e2a4e8897657 A megtorlás: Ferenc József és Haynau
+267330fc-c2f4-4e09-b51f-6928612abcae A szabadságharc nemzetközi háttere: az orosz cár álláspontja
+13bf52b5-6813-443c-b5b5-517fc389adb5 A nemzetiségi gyűlések az alkotmányos átalakulás után – a horvátok
+feafd5dc-a0b5-45b4-9177-78c9bc86ef3e A nemzetiségi gyűlések az alkotmányos átalakulás után – a szerbek
+
+# 9928bd40-696b-442d-b06a-37073e9448c6:1151 | 7.4.2. A Függetlenségi Nyilatkozat
+d40de9fd-fff8-4171-91d4-ad7783da50ed A Függetlenségi Nyilatkozat
+6f0e626f-ca30-44a6-8546-b4472bb86fb6 Az olmützi alkotmány
+2ff2988e-e87f-4d0e-9bb0-bd5858112f38 A független Magyarország üzenete az európai népekhez, kormányokhoz
+2facdf35-b928-4d7c-938a-b26c56cd6214 A kormányzó-elnöki tisztség
+452b7fbd-3759-472a-8338-810ef85fed35 A Magyar Királyság és Ausztria viszonya – az új uralkodó
+41d7e5f2-481c-44e8-88fa-5bbbfc27ffdc Kossuth véleménye Ausztriáról
+036e15b9-6d3a-4575-ba86-3dbd274154a2 A szabadságharc nemzetközi háttere: felhívás Európa népeihez
+
+# 9928bd40-696b-442d-b06a-37073e9448c6:1200 | 7.5.1. A kiegyezés megszületésének okai
+6350c549-f292-4947-bbe5-3bda0d63d031 A kiegyezés felé: a húsvéti cikk
+c7e5a774-dd0b-4f76-a801-d0a769941c12 Deák a követendő politikai magatartásról
+42c042b1-b082-4e72-9db0-0d0cbe75538f Deák felirati javaslata, 1861
+fff33288-961e-47fa-b0b7-a5b9907f7a2a Az októberi diploma és a februári pátens
+3e2e944f-b356-431c-90f6-a514dd4860ab A kiegyezés felé: az 1865-ös országgyűlés megnyitása
+4df8f93e-7308-4afb-aae9-ed2063b0b480 Széchenyi röpirata
+f0d878ad-45ae-4b8d-84b3-71a4ba9490c4 Deák és a kormányzat
+25fa00c0-0732-4215-bf74-fd0fda825338 Az 1853-as úrbéri pátens
+26ef9bf2-2167-42d0-b86b-4e3f71913b24 A „Dunai Szövetség” tervezete
+b2cfcfef-2647-4eab-a046-41ffa3d3e59d A bűnbakkeresés időszaka: Kossuth vidini levele
+4c9d8c22-b3fe-46aa-be82-84da437eae3e A kiegyezési törvény
+2b35f2c1-f13d-4182-b6df-a3c69b29dbd3 A kiegyezés felé: Deák Ferenc érvei
+
+# 9928bd40-696b-442d-b06a-37073e9448c6:1201 | 7.5.2. A kiegyezés tartalma és értékelése
+4c9d8c22-b3fe-46aa-be82-84da437eae3e A kiegyezési törvény
+156a41e6-5dc9-46a9-a07a-dece59370b7c A „Cassandra-levél”
+2b35f2c1-f13d-4182-b6df-a3c69b29dbd3 A kiegyezés felé: Deák Ferenc érvei
+ad96b60a-bf98-4974-b328-fc30af78b611 A kiegyezés felé: a kritikák
+15d1185c-65b2-43ec-94cd-c06b26e85b4c A kiegyezés értékelése
+f0a2cfc6-b1b6-43b3-83fd-7ca2126d014a Gazdasági kérdések
+e09b6160-0488-42d1-a9fd-1dc052bd4851 A magyar–horvát kiegyezés
+1fd3f7a5-2fc4-46f5-aba3-ea08470c9486 A kiegyezés
+c4846e68-ce2f-46ee-a3ff-284130c26ab4 Tisza István helyzetértékelése: az általános választójog
+3bbc0ff0-4427-46fb-92a1-0c3cd902bc93 Az ellenzék és a kormánypárt csatája a parlamentben: az obstrukció és letörése
+01d8e534-5421-468c-b696-af3f6d3fa886 A választójog
+eb4b7f25-7252-489e-a624-5bcac4bdc57a Tisza István helyzetértékelése: a dualista állam fenntartása
+
+# 9928bd40-696b-442d-b06a-37073e9448c6:1250 | 7.6.1–7.7.1. Kibontakozó ipar, fejlődő mezőgazdaság, közlekedés. A magyar tudomány és művészet néhány kiemelkedő személyisége
+8c4a3869-9067-4c67-b330-ee0f32745b0a Az állami ipartámogatás
+68d01bb8-f3de-40ca-80cb-a9f714166421 A vasút állami támogatása
+6bdb7cff-8843-4c49-b7bf-f8d8ddcd76f3 A tőzsde
+e58c245f-45dc-421b-be1c-fa34bad89992 A kereskedelem és a hajózás
+d6b2581e-25f4-4010-8e98-1f9baf7e78c9 A gazdasági élet felpörgése a neoabszolutizmus idején
+498667d9-6828-4961-9323-1f592957829f Az ipartörvény
+d4212edc-4762-412b-bf85-d4162d3965c1 Az állami beavatkozás
+a67ba50b-4e78-46a7-817e-e1117be6dc78 A kartellek
+4a9c4d1d-7fdd-443c-806e-f10784ae2c38 A népiskolákról szóló törvény
+48752b01-2759-4f74-adba-8fe575d4078e A középiskolákról szóló törvény
+
+# 9928bd40-696b-442d-b06a-37073e9448c6:1251 | 7.6.2. Budapest világvárossá fejlődése
+0a0c04e2-a6fd-40cc-a56f-447c8f1ba129 A város egyesítése: előzmények
+ab08bd0c-732d-4a7a-93cc-614fcf32bb27 A millennium
+bb673d8a-f6e6-44ff-b678-732b93c7dd23 A főváros mint „olvasztótégely”
+ad47c8b4-89a6-45ab-997d-d0c77718dee6 Az ellátás kérdései
+8f26ae41-8e6a-4f9b-a0d4-e11a4196ba22 A növekvő város árnyoldala
+72f34bd6-aeff-412e-b42a-bbb67e9c040c A reformkori Pest
+6ea8813c-b056-4d82-820d-cbb1719eb1c5 Buda
+a6ba0ff4-de39-444d-a895-946a05c685de Az ország központja: Pest-Buda
+3696a945-34e1-4bb8-a096-51c1f31e8dd8 A közlekedés fejlesztése: állandó híd Buda és Pest közt
+
+# 9928bd40-696b-442d-b06a-37073e9448c6:1252 | 7.6.3–7.7.2. Az átalakuló társadalom sajátosságai. Az életmód változásai a századfordulón
+37acb080-65ce-47a4-9d0d-e08afe715f49 A dzsentri
+cc837cef-0818-4a6f-98ff-20ac73309eca A nagypolgárság
+67db49b6-dcac-49ee-90d9-90775003590b A munkásság
+f599e055-7f2f-49e7-afd5-bff190777264 Az arisztokrácia
+aaf3c61e-cbd9-4cf0-9a0d-413dcb1c7c35 A középosztály
+760babbf-3a07-4111-9a8c-443fdb0aeaad A cselédek
+4dbbf055-8db5-4e3c-a21c-7c2af3921199 A napszámosok
+b78d6496-3c09-4b11-99d5-67224da2c36a A parasztság
+21b9a8e8-f545-46d7-b87c-c65c99f7b6e6 A nemesség elszegényedése és a dzsentrisedés
+510bbfb4-8ad1-4467-862c-5d12bcef32af A merev társadalmi rend
+7370a14d-af1b-434d-9cd5-f3108d5b7381 A zsidóság társadalmi megítélése
+
+# 9928bd40-696b-442d-b06a-37073e9448c6:1253 | 7.6.4. Nemzetiségek a dualizmus korában
+43166c29-de05-489d-929c-49695388612d A nemzetiségi törvény
+cf90bb32-54a8-43d2-a8c6-f6d246ccefa0 A nemzetiségek közös álláspontja
+ecac617c-7cac-448d-a17b-3c1da81d12e4 Álláspontok a nemzetiségi kérdésről
+3565e74c-eefd-48cf-9875-98534ebf4c1c A modern magyar politikai nemzet megteremtése
+60604440-5be4-4495-a73b-85053e5d267a A magyar–román viszony
+715a2392-5e92-4d9f-b535-804084a7b184 A magyar–szlovák viszony
+da9d77e5-16b6-438f-abb7-cbce947b07bd A Lex Apponyi
+afd83f92-35e4-404c-915c-47e0b7c40a0e A magyar nyelvű oktatás nemzetiségi környezetben
+d2c7d821-593d-45ff-bacb-b1c184c702b9 A kárpátaljai ruszinok
+67b3255a-093f-41b6-ad24-342bb7afd7c7 Az asszimiláció / magyarosítás
+e09b6160-0488-42d1-a9fd-1dc052bd4851 A magyar–horvát kiegyezés
+fd635635-44cd-466e-98ae-75f259bdcad7 Tisza István helyzetértékelése: a nemzetiségek és a nemzetállami igények
+
+# 9928bd40-696b-442d-b06a-37073e9448c6:1254 | 7.6.5. A cigányság helye a magyar társadalomban
+eded7903-b428-48d3-9138-1d90e2fee5ab A roma kisebbség megítélése
+970b24de-c46a-4105-8394-0ada806d2dbb A bevándorlás: a cigányság
+34a79b6c-7d26-4b61-a605-d2a53f32c2a3 Cigányellenesség a középkorban
+257aa1f1-48b7-4d15-a5c2-2e5a7f83f806 Társadalom a Kádár-korszakban: a cigányság és a „cs-lakások”
+28b0ea8a-acc0-4050-b7c2-cce22a7ff550 Társadalom a Kádár-korszakban: a cigányság helyzete
+d040857e-8c43-4bba-ad9c-54f7ea6064bd A roma holokauszt, a porrajmos
+
+# bc2c4659-bc56-4160-8380-9e0a11d9f3ab:1000 | 8.1.1. Szövetségi rendszerek, frontok, az új típusú hadviselés jellemzői
+be8bf369-3ea1-4c37-9e02-7a7b4a226780 A német–osztrák kettős szövetség
+2f86c22d-d9c0-4b1e-ab80-406c5e999b78 A német–osztrák–magyar–olasz hármas szövetség
+968ec24e-024f-4490-9c98-049eedb04e9b Az entente cordiale Nagy-Britannia és Franciaország között
+db0f1f28-50a4-4642-b131-6b357649cae9 A brit–orosz szövetség
+4befd43d-ffbb-49d7-be57-426cc31d7c43 A háború kirobbanása: a merénylet
+9f7de86f-02ff-4ed7-900f-38251cff159e A háború kirobbanása: ultimátum Szerbiának
+316bc9aa-27a9-4f13-996b-7a523adb21e6 A háború kirobbanása: Ferenc József kiáltványa
+359a6c20-f3a2-4fc4-948b-32709a04d010 A központi hatalmak: a német haditervek
+40dca87e-ab73-4638-815b-41a85da935aa A hadviselés jellege: az állásháború
+293e126d-a06e-4403-81e1-7ee9bd39bf32 A hadviselés jellege: a sorozatlövő fegyverek
+81f7e6fc-508f-47b7-b967-54d2daf0bc45 A hadviselés jellege: Verdun
+97e8af17-eba2-4275-828a-18d449eec9fd Az antant: Olaszország hadba lépése
+03480730-a6e0-45d9-a8bf-12112a7fae8a A hadviselés jellege: kórházi körkép
+ce4ab941-09d2-4b45-a371-8b2128aa3772 A németek korlátlan tengeralattjáró-háborúja
+fd9333ef-b983-4da7-a407-4807f073b869 Az antant: Az USA hadba lépése
+80d98ec9-c21f-4e8d-ba39-ae4d80d779dc A központi hatalmak veresége: a német fegyverszünet
+
+# bc2c4659-bc56-4160-8380-9e0a11d9f3ab:1001 | 8.1.2. A Párizs környéki békék területi, etnikai és gazdasági vonatkozásai
+92db2e58-4df8-472c-b610-083e3c2338ce Wilson elnök 14 pontja
+6a4dd85e-30d2-49d1-82d4-149a35693dce A békeszerződések: Németország
+3de64547-e8f5-4443-a681-a3cf62b3e1f6 A békeszerződések: a győztesek alapelvei
+5126c002-7187-46eb-8d80-3a1e9abf284d Keynes a gazdasági rendezésről
+0fbecb82-0f44-4146-96e4-e9ffa2b7e2e9 A béke víziója: a Nemzetek Szövetsége
+d9436f7c-d3a2-49bb-b778-92d5d6713d31 A Monarchia nemzetiségeinek törekvései: a csehszlovákok
+d12ef1ea-114f-4f57-8333-5d9980af45a5 A Monarchia nemzetiségeinek törekvései: a románok
+7c741f21-ab91-461d-911c-914bc3fa7a9b A Monarchia nemzetiségeinek törekvései: a szlovákok
+1c777eaa-d0d7-4420-abaa-8af71696b82c Csehszlovákia és a kisebbségvédelem
+1cf85fbe-8e53-4c22-b59e-7a0884d0b025 A délszláv népek nyilatkozata: a közös állam megteremtése
+da75fc57-2f64-478a-afdb-b25a6a24b15c A kisantant: a csehszlovák–jugoszláv szerződés
+
+# bc2c4659-bc56-4160-8380-9e0a11d9f3ab:1050 | 8.2.1. A modern életforma jellegzetességei
+b95d915e-c872-4d24-b520-8751bd8fd749 A futószalag alkalmazása az autógyártásban
+3c1cb079-7969-4bcf-a21a-9ff5714cdd2d A Ford T-modell kidolgozása
+f881bfa2-edfb-4420-9d6b-edf416986698 A kapitalizmus: a fordizmus
+435a8ac6-113c-42a9-b908-868b175759a0 A fellendülés
+a033b11d-5b11-4967-a38a-0fc8c32fc7d9 Az alkalmazott tudományok felfutása
+15c00812-00fb-43a4-92bb-12d421f33585 A sport nevelő hatása
+9ff1dace-e67f-43db-b2e2-7483f5febace Az új jelenségek kritikája: A tömegek lázadása
+f01ee8a9-3a3e-4c62-89b5-025e755edd1c A kultúra: a népi kultúra felértékelődése
+6c17cabc-308f-4095-a58d-ff9f13b57b1e A művészetek: a dadaizmus
+9a403c00-a145-4c28-9eee-6c2792cf2d62 Jólét és demokrácia
+
+# bc2c4659-bc56-4160-8380-9e0a11d9f3ab:1051 | 8.2.2. A nők szerepének változása
+63e06f05-e130-4313-8144-d1598171c13f A nők munkába állása
+dce0558e-38f7-4258-bd1b-66e47a75293f A női választójog és az emancipáció
+a13dcd27-1143-44ec-9105-dd6aa24ab6c4 A női szerepmodellek változása
+9b4e7a66-6db1-4a53-86ff-91261a7b66e4 A kommunista diktatúra társadalma: az új nőideál
+e0c59475-1a29-4fda-b1c4-391224e018c5 Társadalmi mozgalmak: a nők egyenjogúsítása
+d7cd162c-71fe-401f-b2cd-d35ffa6d8fd2 Az alkotmányos átalakulás és a nők helyzete
+9c7a3b73-34d8-451b-8351-874117da91f8 Társadalom a Kádár-korszakban: a nők helyzete
+
+# bc2c4659-bc56-4160-8380-9e0a11d9f3ab:1100 | 8.3. Tekintélyuralmi rendszerek Közép-Európában és az olasz fasizmus
+f43cb723-8835-4e41-ad5d-105600de3f4e Az olasz fasizmus: Mussolini hatalomra jutása
+0b462a1a-3ebc-4335-aded-babbc5ec5f3f Mussolini politikai alapvetései – a fasizmus
+6630602c-cdd0-45ea-8cfe-752e0089d94c A fasizmus: a Fasiszták Tízparancsolat
+a4f7f285-befc-4ef2-895b-a4c07892febb Az olasz fasizmus: a pártállam kiépítése
+f14c086a-addc-4ed4-90dc-902a83206b23 Az olasz fasizmus: a korporációk
+02c03896-761a-4a17-9ec4-505c3ec72a21 Az olasz fasizmus: kiegyezés a katolikus egyházzal
+b37515fd-486e-41da-b10f-17c4e18cfdc5 Az olasz fasizmus: a külpolitikai program
+f0605348-08a4-47e6-8d31-2e77b5b77cb1 Az olasz fasizmus: az etatizmus
+5e4afbe4-da81-4450-8c46-4c38dda5c664 Jugoszlávia: a királyi diktatúra bevezetése
+b9a69abc-7648-4a1f-b119-e95cbe781d1d Francia törekvések a térségben: a Tardieu-terv
+
+# bc2c4659-bc56-4160-8380-9e0a11d9f3ab:1150 | 8.4.1. A világválság jelenségei, gazdasági és társadalmi következményei
+fbc09c5f-e369-4284-80cf-37220b1bcee3 A válság kezelése: a New Deal
+77dfb96e-24d5-4be5-9aee-75384deb5bbc A világgazdasági válság: az állami beruházások
+616dbd45-1e94-481e-aeca-d9744959b361 Az erősödő állami beavatkozás
+435a8ac6-113c-42a9-b908-868b175759a0 A fellendülés
+a70f4da9-723b-46dc-938e-2a80b466b8b5 A német gazdaság helyreállítása: a Young-terv
+ef5ca0f9-5b66-4b7d-ad16-b7b32eae0cde A világválság magyarországi hatásai
+5126c002-7187-46eb-8d80-3a1e9abf284d Keynes a gazdasági rendezésről
+9a403c00-a145-4c28-9eee-6c2792cf2d62 Jólét és demokrácia
+
+# bc2c4659-bc56-4160-8380-9e0a11d9f3ab:1200 | 8.5.1. A náci Németország legfőbb jellemzői
+3784f9fa-2985-4edd-bfc3-212f321f9d03 A weimari köztársaság évei: a Német Birodalom alkotmánya
+d7c3d4f2-72c6-44b3-a608-243ca4e9f813 A náci diktatúra alapjai: a felhatalmazási törvény
+fc6e2dd7-0a63-4b30-9291-0e6e4934e882 A náci diktatúra alapjai: a jogkorlátozások
+4a51d4e4-8cfc-41eb-b23a-1b6270fcee29 A náci diktatúra jellemzői: leszámolás a belső ellenfelekkel – a „hosszú kések éjszakája”
+3ba17622-de28-4ede-8e53-36ded969fbcd A náci diktatúra alapjai: a náci párt saját erőszakszervezetei
+55f743e4-dc92-430f-8b35-3b4564761ba6 A nemzetiszocializmus programja
+0f5d7af3-cd55-476c-a3c9-4890e4da4b9c A nemzetiszocializmus megerősödése
+ea8271d8-8d9f-41ef-a3e5-f4a835b9a8a9 A náci diktatúra jellemzői: a birodalmi munkaszolgálat
+397ed841-93fc-4a58-95c2-cac54f963fc4 Antiszemitizmus a Harmadik Birodalomban: a nürnbergi törvények
+7e9370bc-2bf0-4c38-9bfb-24e5c31c42d2 A Harmadik Birodalom külpolitikája: kilépés a Népszövetségből
+e887acf5-3eb8-4d5a-82a1-578ebd7ac4d9 A Harmadik Birodalom külpolitikája: a fegyverkezési program és a reakciók
+3c76f103-afc0-4203-aa08-e9a1c1b7eccc A Harmadik Birodalom külpolitikája: a Rajna-vidék remilitarizálása
+a2cba1da-4c68-4d5f-aa12-ae8a4a0f70d0 A náci diktatúra jellemzői: a társadalom
+
+# bc2c4659-bc56-4160-8380-9e0a11d9f3ab:1201 | 8.5.2. A náci ideológia és propaganda
+cc2b7f81-a214-4f87-a723-144ca8e4c051 A náci diktatúra jellemzői: a fajelmélet és az árja felsőbbrendűség
+c03ee8a8-a333-4492-a572-0437806729fd A náci diktatúra jellemzői: a nacionalizmus és a Lebensraum
+5de053a9-fbd2-46da-9172-26433d078b00 A náci diktatúra jellemzői: a vezérelv
+5d7dc81d-3217-4002-bcaf-f50c9c68f737 A náci diktatúra jellemzői: a propaganda
+a07f338d-e0ef-407d-a9fd-c772e5e14467 A náci diktatúra jellemzői: az antiszemitizmus
+5652f0f7-4cbc-4141-91d9-cb085b0ddbd4 A náci diktatúra jellemzői: az indoktrináció
+4662cb3d-92a9-4ad3-878e-7d41dd44a061 A náci diktatúra jellemzői: a szimbólumok
+16e84d78-f199-4b45-9d2d-593c04d76af8 A náci diktatúra jellemzői: a demokrácia és a szabadpiac kritikája
+397ed841-93fc-4a58-95c2-cac54f963fc4 Antiszemitizmus a Harmadik Birodalomban: a nürnbergi törvények
+4f329134-0036-4155-8114-ed6cf51f1344 A náci diktatúra jellemzői: a cigányellenesség
+858ae5c3-be30-49bd-8e46-7ab94b173ad6 Antiszemitizmus a Harmadik Birodalomban: megaláztatás a mindennapokban
+
+# bc2c4659-bc56-4160-8380-9e0a11d9f3ab:1250 | 8.6.1. A bolsevik hatalomátvétel körülményei
+be50662c-8485-4c65-98f2-92df28056ab8 A bolsevik forradalom előkészítése
+350ecf00-46e6-4288-b51b-4f5534abb379 A cári Orosz Birodalom összeomlása: Lenin és a bolsevik mozgalom térnyerése
+9c6aba47-0204-41e3-8999-244396ff2cda A bolsevik mozgalom gyökerei a cári Orosz Birodalomban: a forradalmi ideológia
+0b20c6d1-e93c-4d11-af37-47cf63066b84 A bolsevik diktatúra berendezkedése
+65e209ad-3a71-40f0-b7a2-49e2af29dc17 A bolsevik diktatúra berendezkedése: a Cseka és a vörösterror
+3c6eb5c3-3133-4590-979d-3fa90deb98cb Az antant: Oroszország és a breszt-litovszki béke
+995f1bfa-3a13-4b04-ab6e-13e747c9af0d A bolsevik diktatúra ideológiája: az osztályharc
+3393d0ff-b6dc-4aba-ad8f-26dc065c93b4 A bolsevik diktatúra ideológiája: az osztályok nélküli társadalom
+c01865d8-6c48-4e6d-b578-15713676f74d A bolsevik diktatúra berendezkedése: a gazdasági átállás kihívásai
+1d5e3875-fed3-425f-8f43-28c5e214515e A Szovjetunió külpolitikája: a birodalomépítés
+
+# bc2c4659-bc56-4160-8380-9e0a11d9f3ab:1251 | 8.6.2. A sztálini diktatúra legfőbb jellemzői
+b597160d-0548-4510-9175-f220d56f7a05 A sztálinista diktatúra jellemzői: a személyi kultusz
+fed8c79c-ca37-49eb-b73d-e665e8824dbe A sztálinista diktatúra gazdasága: a tervgazdaság
+fb49081e-22f0-4853-a4f9-9d72f0499102 A sztálinista diktatúra gazdasága: az erőszakos kollektivizálás
+2bbb75d1-625e-48d4-8973-045eed7646df A sztálinista diktatúra gazdasága: az agrárium válsága
+1540da18-c054-484c-86b8-fd00d1609364 A sztálinista diktatúra gazdasága: az erőltetett iparosítás
+91bfe731-7306-484a-a7f3-9267e44c6292 A sztálinista diktatúra jellemzői: leszámolás a belső ellenfelekkel
+c375d71e-da3d-41f5-bdf9-5d0e98d74995 A sztálinista diktatúra: az egypártrendszer
+85baaacf-97f2-49d1-88c2-e27ea7e2dfe4 A bolsevik diktatúra jellemzői: a „kuláküldözés”
+da38f277-eed2-42eb-8949-4663c329e620 A sztálinista diktatúra gazdasága: a sztahanovista mozgalom
+cd76365a-94e3-4f62-94a2-4c214eda85e2 A Szovjetunió: a GULAG
+a58bef5f-9c11-4a41-8311-583b4115e70a A sztálinista diktatúra: a kommunizmus építése egy országban
+cc63086c-4c14-4aea-9b33-c12ab1d8d341 Sztálin jellemzése
+5f68ab3e-55c7-4b58-9872-3f41fe2d614a A sztálinista diktatúra mindennapjai: a megfigyelés
+
+# bc2c4659-bc56-4160-8380-9e0a11d9f3ab:1300 | 8.7.1. A világháború előzményei, katonai és politikai fordulópontjai
+2699f1d1-adbe-4c01-b2fc-afcdf5bd36f0 A Harmadik Birodalom külpolitikája: a müncheni egyezmény
+439a9d23-2db9-41a4-901e-82d8cecc4d21 A náci és a szovjet érdekszféra kijelölése: Hitler és Sztálin egyezsége
+9fcd70fa-d210-46ce-9385-30e11211623e A második világháború kirobbanása: Lengyelország német lerohanása
+e344fd65-9670-4bc0-a0fd-148f14c1f14f A második világháború kirobbanása: Lengyelország szovjet lerohanása
+1140d455-bf69-4b6c-9535-c751e3661160 A tengelyhatalmak: a háromhatalmi egyezmény
+270acea0-d30e-4df5-85c5-ee31ab8f3df5 A második világháború hadszínterei: német támadás a Szovjetunió ellen
+dd46edf0-ccd6-4a42-8adb-3a8bd2d6beab A második világháború hadszínterei: Pearl Harbor
+ab1f2b61-ea66-449e-afd8-8d654238726c A szövetségesek: az Atlanti Charta
+a3e30e64-c84d-4a5d-8243-df447b7c0c5e A második világháború hadszínterei: Sztálingrád ostroma
+64da06a3-abf2-4178-bcbf-1a6e2bfe5801 A második világháború hadszínterei: a midwayi csata
+d1ab99dd-8495-46b8-a7e5-6c8258db5fb3 A második világháború hadszínterei: a kurszki csata
+b9b47b79-682b-43a2-a087-cd45fcfd01fe A szövetségesek: a teheráni konferencia
+a12a0521-90fd-4bf9-9c5f-c8a9babb548a A második világháború hadszínterei: a normandiai partaszállás
+a2f19c2a-a5d9-4ffd-98e8-21ac354ee339 A második világháború hadszínterei: a háború vége Európában
+716dd2b5-d1d0-4175-9f4d-9d6a4a094336 A második világháború hadszínterei: a Japán elleni atomtámadások
+22cea8fa-750a-4182-b762-20ee35ac423d A második világháború hadszínterei: az angliai csata
+fbf5303f-a21b-4723-9696-aca777f57b85 A második világháború jellege: Katyń
+6b478e21-dff3-4348-921f-6720fe26c69f A Harmadik Birodalom külpolitikája: az Anschluss
+
+# bc2c4659-bc56-4160-8380-9e0a11d9f3ab:1301 | 8.7.2. A holocaust
+9a4f7192-e6fb-43c5-a78d-74421005faef A holokauszt: a wansee-i konferencia
+db86383a-b8ee-4837-a81a-da12b6aa6fd7 A holokauszt: a megkülönböztető jelzés
+819d4e66-90fa-4d10-a0cc-2c9d8bffdf5c A holokauszt: a „zsidókérdés végleges megoldása”
+806d7cd3-63f9-4844-b0de-d2e606d416d4 A holokauszt: kivégzések a keleti fronton
+1a3dd4d9-992a-4f4b-a417-17848a2c5713 Antiszemitizmus a Harmadik Birodalomban: a kristályéjszaka
+397ed841-93fc-4a58-95c2-cac54f963fc4 Antiszemitizmus a Harmadik Birodalomban: a nürnbergi törvények
+0e5c4269-22d8-4d94-88b3-4a586b8e54d7 A holokauszt: élet Auschwitzban
+6800ce13-5ef8-4203-af4c-771d12c884cb A holokauszt: az Auschwitz-jegyzőkönyv – a láger
+80f9a433-013f-4049-856f-d6a1d50d2d38 A holokauszt: az Auswchwitz-jegyzőkönyv – a krematóriumok
+bf277bbf-f16d-4566-9088-1d058d47e838 A holokauszt: élet a varsói gettóban
+1473813e-3788-41a4-9090-3d07ffc81b2c A holokauszt: a cigányság kiirtása
+f041bea1-91b2-40f9-9652-f1cb77a70007 A holokauszt: a genocídium felelőseinek vallomásai
+6f3484fc-d6bc-4982-a15a-b7d5f837123f A holokauszt: hírek a zsidóság kiirtásáról
+
+# bc2c4659-bc56-4160-8380-9e0a11d9f3ab:1350 | 8.8.1. Az ENSZ létrejötte és működése
+64d47f6a-6d79-4c8b-9ff3-e6dd4674e34e Az új világszervezet: az ENSZ megalapítása
+93c490b1-b84c-4c0b-836e-5f046712b5a7 Az ENSZ
+f4f53313-ebd2-46e5-aa47-2aef8d40210e Az emberi jogok egyetemes nyilatkozata
+72f745c8-2304-4c9a-8677-65469fdcfcd2 Az ENSZ működése: a Biztonsági Tanács
+2bc4807a-960f-4c09-9633-3ddaf4cb5f00 Az ENSZ a nemzetek szuverenitásáról és egyenlőségéről
+cf1b8b32-4a90-4c32-a4aa-722203789b22 Az új világszervezet: a Nemzetközi Bíróság
+99f4ac6d-0291-4871-8e2c-292059cfce8e A dekolonizáció: az ENSZ állásfoglalása
+13f36393-f272-42f5-9a1a-ee8111b95122 Kína: legitimáció az ENSZ-től
+54ae9ddc-aeca-4213-9f56-a009cc352ee7 Az ENSZ és a fenntarthatóság: a Kiotói Jegyzőkönyv
+
+# bc2c4659-bc56-4160-8380-9e0a11d9f3ab:1351 | 8.8.2. Nemzetközi konfliktusok a hidegháború idején
+e36555e1-13c7-4d97-a194-80cf8535e39e A szövetségesek szembefordulása: Churchill fultoni beszéde – a vasfüggöny
+7917d11d-f074-4f0c-86a2-ccc9c8700adc A szövetségesek szembefordulása: a Truman-doktrína
+f0b6075b-56b2-42de-9d35-cd51a60e6698 A szövetségesek szembefordulása: a Zsdanov-doktrína
+23fb00df-bb3a-43ab-934b-ae58a0761b82 A nyugati blokk gazdasági rekonstrukciója: a Marshall-terv
+7651a9da-68be-4885-a37a-3ce90aaa82d7 A koreai háború
+37e83cae-a093-44b3-9449-e14658a2679d A kubai rakétaválság
+e14b4896-71e3-4770-8928-532695fc0707 A szuezi válság
+c6c82c7c-a5c5-41f9-9c76-7363a09a2c35 A vietnámi háború
+79fc3f2c-ef38-4798-9705-e2b087aab610 A „békés egymás mellett élés”
+899b606d-fea0-4ce2-a79e-87ec9839dfd7 Az arab–izraeli háborúk
+7023de09-9078-422f-9bec-f57cfd930026 A Közel-Kelet: a zsidó állam és a palesztinok helyzetének rendezési terve
+07070599-29a6-42ea-b155-1a12ac196b0c Enyhülés: a helsinki folyamat és a helsinki záróokmány
+d7d0726c-1fb1-4db6-bf06-ca825a4b743c Az újabb konfliktusok: Afganisztán
+0438cee1-7e90-4883-ba27-481de65e53df A nyugati blokk katonai szövetsége: a NATO
+e05a6a36-7b84-4d0e-b78f-81780ee6b36a Az enyhülési folyamat: az atomcsend-egyezmény
+
+# bc2c4659-bc56-4160-8380-9e0a11d9f3ab:1400 | 8.9.1. A szovjet blokk kialakulása és jellemzői
+118d8004-8c82-4a33-95ba-ac818145a84f Az új európai rend: a jaltai nyilatkozat
+32199353-87df-42c3-9691-f28b16893d95 A szöveteségesek szembefordulása: a Kominform állásfoglalása
+4b7046ae-0a55-4d20-8913-9c7b7ac8b8cc A keleti blokk katonai szövetsége: a Varsói Szerződés
+4b4163c4-fd71-4fd7-89ed-26d5a3524f67 Az NDK: berlini fal
+fc0b228c-a86d-4b6f-8b91-ff10608f2487 Csehszlovákia: a „prágai tavasz”
+997c693e-d426-483b-a432-18e9a0a849d1 A különutas szocialista ország, Jugoszlávia
+725b4314-9e58-46d5-85a5-7b4d423676d5 A Gomułka-vezette „lengyel út”
+83ee9bfc-b140-4649-9b55-35ef363d7acd A berlini felkelés
+6c38013d-7f48-4d91-8523-85ed0d7f6a82 A Szovjetunió: Hruscsov és a desztalinizáció
+3f9d9d90-f5aa-40d4-9930-0a9b9787eee4 A megosztott Európa: éles választóvonalak és megosztottság
+69a1099d-765d-4fe2-a281-6d39eaf407b6 Az új európai rend: a Balkán, Közép- és Kelet-Európa felosztása
+252baf54-d7f4-405f-95b6-63cd57e73cff Az USA alapelvei a keleti blokk országaival kapcsolatban
+
+# bc2c4659-bc56-4160-8380-9e0a11d9f3ab:1401 | 8.9.2. Rendszerváltás Közép-Kelet-Európában
+f6fffe75-6b43-453f-9de0-b89dd1b868ca A Szovjetunió válsága: glasznoszty és peresztrojka
+7a446c3a-ffd1-4f95-8c67-17f070a08b3c Ellenzéki mozgalmak: a lengyel Szolidaritás
+4cad6640-684b-4aee-b93b-b2f645ee6b25 Ellenzéki mozgalmak: a csehszlovák Charta ’77
+3549eba1-bb5d-4713-ab67-f62df8bdc82c A Szovjetunió összeomlása: a diktatúra kimerülése
+5ac7263e-e8b9-4362-bca2-14d441f9deaf A Szovjetunió válsága: a külpolitikai fordulat
+dd9f88c6-3c4e-4233-b9d0-cb08bceec188 A Szovjetunió összeomlása: a diplomáciai útkeresés
+1b5c0174-bc29-427d-b8f1-9b5a24c71db5 Németország újraegyesítése
+d7df1463-7e95-4cb8-9a1d-9608a1df515f A keleti blokk széthullása és a kétpólusú világrend vége
+f2d314af-107f-4c7d-80a5-9c4c96d1ec2d A Szovjetunió összeomlása: Gorbacsov bukása
+62e88831-6fdb-419e-be0a-82a7949b0342 Csehszlovákia felbomlása
+a49d4478-6e80-49c9-8548-1b14fb431e61 A délszláv háború: Jugoszlávia széthullása
+11d8ef90-36f6-4ea1-abcb-a106fd03f2d4 A Szovjetunió összeomlása: Reagan amerikai elnök szerepe
+282b993a-a418-4b59-9584-74f90f043220 Enyhülés: II. János Pál pápa megválasztása
+
+# 216b6b1a-bb9e-430f-9914-6d99ffb748b2:1000 | 9.1.1. Az Osztrák-Magyar Monarchia felbomlása
+a6370aaf-e587-40fb-87ac-57cf9816eaa2 A Magyar Nemzeti Tanács programja
+36fa6906-fed2-4860-8d2e-73aa820b5eff A társadalmi rend bomlása
+d5be597a-4204-4640-8a1e-e132bc098d71 Az uralkodó lemondása: az eckartsaui nyilatkozat
+6955b1e9-ac07-4246-a1a3-5c42979e209f A haderő bomlása
+023d1b42-381a-4699-a59a-e89e3ed7a3eb A nemzetiségek: a románok gyulafehérvári határozata
+265d6de3-d383-47bc-88ea-6d5f47202ce5 A Népköztársaság és a demokratizálás: a választójog
+f225ea83-3c46-4b06-abbb-faa28e251c88 A Népköztársaság és a földreform
+576b64b2-21de-4168-8bed-151129bfb500 A Népköztársaság külpolitikai kudarca: a Vix-jegyzék
+cd81ac4c-5493-44cb-8fed-98d53e123855 A Népköztársaság és a polgári radikális program
+bea6f3cb-d5a7-4dc4-b08c-61200bab8d81 A Tanácsköztársaság kikiáltása
+0ac83f19-f41f-4583-8182-187098a8a2bb A Népköztársaság bukása: a kormány lemondása
+82ae5032-0ae8-46cc-8e6d-c0914cd58eaf A Tanácsköztársaság ellenségei: az egyházak
+2b9f36c2-ff05-43e1-bc7a-e9ad7a31ff8a A proletárdiktatúra működése: a főhatalom
+223bb69d-31af-4131-9811-d69dcee5a7ff A „vörösterror”
+0b680e55-af9c-407b-ad75-d73df2d7c913 A Tanácsköztársaság külpolitikája: az északi hadjárat
+bab8f9b9-3ca3-4a54-8cd3-be2b1121f9c8 Katonai vezető jelentése az összeomlás idejéből
+
+# 216b6b1a-bb9e-430f-9914-6d99ffb748b2:1001 | 9.1.2. Trianon gazdasági, társadalmi és etnikai következményei
+86aca44c-76cf-4a0e-9ddc-2a3a60ddbc81 A trianoni békeszerződés rendelkezései
+1578b173-ac08-4f25-a622-56fc636cc187 A Magyar Királyság és a békeszerződés: a magyar álláspont
+6695583e-2b17-4e87-b2b7-f124d93f5f82 A Magyar Királyság és a békeszerződés: a győztesek álláspontja
+c0b9c64c-fc3b-424d-81b5-459241cc9749 A trianoni békeszerződés aláírása
+544edabb-ab1f-4e77-a961-558bc0367b86 A trianoni békeszerződés fogadtatása
+b2542fc4-cfd1-4d35-965e-28bb2ef5bc93 A menekültek és a vagonlakók
+58669452-cdb1-45b6-9db6-90753795a30a A Magyar Királyság és a békeszerződés: a francia álláspont
+586ee0fc-ba44-4bc9-98ee-d6b4e9efbf6d A Magyar Királyság és a békeszerződés: a brit álláspont
+92db2e58-4df8-472c-b610-083e3c2338ce Wilson elnök 14 pontja
+
+# 216b6b1a-bb9e-430f-9914-6d99ffb748b2:1050 | 9.2.1. Az ellenforradalmi rendszer konszolidációjának legfontosabb lépései
+c526ed08-83a0-4b00-aa14-420da39217b5 A politikai konszolidáció: a kormányzói tisztség
+0a9ee3fe-98df-4b23-b40b-743f61b4f758 A politikai konszolidáció eredményei
+f0d1cfd8-3800-49e2-8d9d-8d06b1a24950 A politikai konszolidáció: a kormánypárt és a szociáldemokraták megegyezése
+08de01ec-ad21-456c-96fc-c83898e65459 A politikai konszolidáció: a választójog
+61c46058-2106-422f-9bb9-67e7a5ede41e A politikai konszolidáció: a Habsburg-ház trónfosztása
+d790dffa-1746-4bf2-915c-2851f3cca1e1 A politikai konszolidáció: a földosztás
+c80e9b03-01b4-43b7-926f-33c2b28c7f0d A gazdasági konszolidáció: a Népszövetség és a kölcsön
+c3b948d1-d8c9-41be-a780-17b21b5c6abf A gazdasági konszolidáció: az új pénz, a pengő
+4c101410-0507-4d17-84b1-c9e0c1775a16 A gazdasági konszolidáció: a Magyar Nemzeti Bank
+9c23b178-af95-46a5-a8a7-64f53d462c2a A politikai konszolidáció: a kétkamarás törvényhozás visszaállítása
+5c160a3a-bd14-495b-b5cb-e8fddcab56d0 Klebelsberg munkássága: a közoktatás fejlesztése
+7750a260-719b-4a6e-99e9-3f35619e18bc Klebelsberg munkássága: kultúrfölény és neonacionalizmus
+bf489cac-9ddf-41ba-bfd6-26915b667481 Az antiszemitizmus és a jogalkotás: a numerus clausus
+3382b310-d8f3-4be2-9801-63dfd6a88c5e A „fehérterror”
+884d2f45-75d2-4127-89fe-705f16595b38 A politikai konszolidáció: a király visszatérési kísérletei és a Habsburg-ház trónfosztása
+36044277-a56b-422e-b841-52e5e39de94a Horthy Miklós és a „rendteremtés”
+
+# 216b6b1a-bb9e-430f-9914-6d99ffb748b2:1100 | 9.3.1. Társadalmi rétegződés és életmód a húszas-harmincas években
+7684652b-8d3d-49b2-9ded-ee7b91844920 Társadalom a Horthy-korszakban: a „neobarokk” társadalom jellemzői
+abf87bee-79db-48af-8b48-0c389f0d4756 Társadalmi problémák: a „hárommillió koldus országa”
+50a76642-04dc-42df-86e4-49f663f541b0 Társadalom a Horthy-korszakban: a vidék társadalma
+b79c4514-981e-4c79-b1b2-4537fd2e27c0 Társadalom a Horthy-korszakban: a mezőgazdasági cselédek
+2f888797-0c2c-4a04-8f4c-2dbb41dc3d64 Társadalom a Horthy-korszakban: az arisztokrácia
+64237c83-b0cc-47a5-91b6-926971dd8625 Társadalom a Horthy-korszakban: a középosztály
+f53c1fd6-8a9d-42a3-97c8-7f1751fd5b6b Társadalmi problémák: a birtokviszonyok és hatásuk
+c9d657ae-375e-42a5-8277-c029b6845629 Társadalmi problémák: az egykézés
+7ab0ab7a-6902-4f05-8775-e6f1a39966ff Társadalom a Horthy-korszakban: a fővárosi polgárság
+82c7bed5-377c-4a6d-a393-2b6a433706a6 Társadalom a Horthy-korszakban: a „cím- és rangkórság”
+131e767b-9d53-4c02-96a8-3eae4dd5e286 Társadalmi problémák: a népi írók feltáró munkája
+bfde3f59-c925-44dd-860a-0763cd27c86d Klebelsberg munkássága: a tanyasi iskolák
+24dac414-7e34-4daa-9f1e-afe33fcef09b A média: a rádió
+6076e701-02c7-4071-b6dd-58eb245d6a4b A média: a filmhíradó
+644c2433-eea5-497c-9925-597d1900532d Társadalmi problémák: az ONCSA
+
+# 216b6b1a-bb9e-430f-9914-6d99ffb748b2:1150 | 9.4.1. A magyar külpolitika céljai és kapcsolatai a két világháború között
+e1c01174-5ba9-4e6e-b7fa-ff9184c5a318 A külpolitika: kiút a nemzetközi elszigeteltségből – az olasz–magyar barátsági szerződés
+9645b55a-f1b0-4488-bd8a-e7b08f27a056 A külpolitika: Lord Rothermere cikke
+41825647-bc53-4b41-b784-369d562e1b08 A külpolitika: Bethlen István a határrevízióról
+b353d9fb-5025-46a5-b03d-64fd79873234 A külpolitika: a hivatalos álláspont a revízióról
+b0a10bba-a842-465a-9b23-c6a9780302ec A külpolitika: Magyarország és a Népszövetség
+7612cd79-8cb3-468d-b728-8032fce3db6f A külpolitika: az elszigeteltség időszaka
+1f5f9fe0-f052-40f4-bbcb-bf73ec1fd8a2 A Gömbös-kormány külpolitikája: a magyar–német kapcsolatok erősítése
+359a94f3-de14-46c6-bc25-9fe040a52854 A Gömbös-kormány külpolitikája: a római jegyzőkönyvek
+b233c09a-bcf6-42a1-9b2d-9fa4439812cd Gömbös Gyula programja
+40948ab1-0e81-467f-9771-e27e74ac2fb8 A revíziók: az első bécsi döntés
+de76acff-592a-4b1d-b36a-7b4ee5cf38f4 A revíziók: a második bécsi döntés
+1ed8782c-2f48-4e69-8f2e-b7099c37170c A revíziók: bevonulás Kárpátaljára
+be7cf589-cb21-46c7-bd6d-6492f97c6e2b A Gömbös-kormány külpolitikája: a revízió
+4619078f-315a-44bd-8ff4-921289110611 A külpolitika: a mohácsi beszéd
+
+# 216b6b1a-bb9e-430f-9914-6d99ffb748b2:1200 | 9.5.1. Magyarország háborúba lépése és részvétele a Szovjetunió elleni harcokban
+be72c095-f5df-457b-aad7-87075b65f46b Magyarország a világháborúban: csatlakozás a háromhatalmi egyezményhez
+2558aeae-8765-4eac-9d4d-fcaf6c852345 Magyarország külpolitikája: a magyar–jugoszláv barátsági szerződés
+11364402-4644-4916-b6d5-5d840334c97e Teleki Pál búcsúlevele
+7e527b11-f261-4403-8646-7a872eb39d30 Magyarország külpolitikája: súlyos dilemma a Jugoszlávia elleni hadjárat előtt
+041c80ec-6769-4574-ba23-6c6e9774e3f7 Katonai vezetők helyzetértékelése: Werth Henrik háborúpárti érvei
+92e3a4a3-1d78-45f5-9147-9c1797081a71 Katonai vezetők helyzetértékelése: Szombathelyi Ferenc álláspontja
+be201b51-df10-41b4-bf97-ad43a0333341 Magyarország a világháborúban: Kassa bombázása
+bf8a33fa-6c39-4ac9-9752-1bcebb28a24a Magyarország a világháborúban: hadüzenet a Szovjetuniónak
+788d719a-5e19-4844-9a10-3f8de77578b9 Magyarország a világháborúban: a 2. magyar hadsereg állapota
+4332c192-da9f-4a07-8fcf-d66996f831e9 Magyarország a világháborúban: a doni katasztrófa
+7e612371-bce9-425b-ab76-fdd06695af2b Magyarország a világháborúban: a magyar haderő akciói a keleti fronton
+16a63f2f-b647-4539-8102-e4b037350e42 Magyarország a világháborúban: „hideg napok” a Délvidéken
+bfc65d1b-8f05-4a97-80bd-1ac51ae0fbc4 Magyarország külpolitikája: előzetes megállapodás a szövetséges hatalmakkal
+515d5f9d-2cc0-43ae-972a-1d9fefa8c8af Magyarország külpolitikája: Kállay Miklós dilemmája
+3c42dc20-f9b6-4856-8450-a8ff2b324ed6 Magyarország külpolitikája: a fegyveres semlegesség
+
+# 216b6b1a-bb9e-430f-9914-6d99ffb748b2:1250 | 9.6.1. Magyarország német megszállása és a nyilas hatalomátvétel
+629197e6-ed66-4fc2-ba57-62968b6b6909 Magyarország német megszállása
+aa7021eb-7982-4fef-81b1-8a512578254c A megszállt ország: a Harmadik Birodalom teljhatalmú megbízottja
+0d2f1e1b-df15-486c-8396-a316a0b7f3b9 Az ellenzékiek a német megszállás lehetőségéről
+08c7cf97-cfc6-429c-a5f1-1e49bc5ce6a4 A megszállt ország: a Sztójay-kormány elköteleződése a Harmadik Birodalom oldalán
+fbecd155-e55f-49b2-8994-a29f0db954b4 Magyarország a világháborúban: a kiugrás előkészítése
+3d05446e-5914-496a-a759-f9589af657be A kiugrási kísérlet
+fbd7dbbb-84c2-4e3b-a21e-a5533fcd1004 Szálasi hatalomszerzése: Horthy lemondása és a kinevezés
+d4990ce4-8a5c-47a2-92de-7f57ae97677f A nyilas diktatúra megteremtése: az államfői és a kormányfői hatalom egyesítése
+4622b734-0816-4a1d-aa36-41ed64b36688 A nyilas diktatúra programja: totális háború a Harmadik Birodalom oldalán
+ed38177c-140a-4bff-b090-470540b900ea A kiugrási kísérlet sikertelensége
+480031b7-56df-4072-9a3f-f2a20cbdacbe Magyarország a világháborúban: az előzetes fegyverszüneti egyezmény
+047d3751-050e-4f43-9a34-70315a5b84b5 A háború Magyarországon
+
+# 216b6b1a-bb9e-430f-9914-6d99ffb748b2:1251 | 9.6.2. A holocaust Magyarországon
+e8fd2314-0bc5-406d-8a73-2723f817338a Antiszemitizmus: az ún. első zsidótörvény
+8bd70ea6-4cc3-4db0-a09e-dbd6bc3bcd3b Antiszemitizmus: az ún. második zsidótörvény
+542c2240-6c8b-483b-be5a-da8c4a815e88 Antiszemitizmus: az ún. harmadik zsidótörvény
+b0dda53e-5074-49cd-800a-36c6ae901f78 Antiszemitizmus: értelmiségi tiltakozás az első zsidótörvény ellen
+773b1235-2922-49d2-829b-08edd348c85a Antiszemitizmus: a munkaszolgálat
+e37301e3-9cd0-486c-a8ab-374ef48d1549 A holokauszt Magyarországon: a megkülönböztető sárga csillag
+91dddbdb-deb6-4c70-90b6-1b055473ece6 A holokauszt Magyarországon: a gettósítás
+17d1489a-0a40-446a-8321-a0e4be9d0f54 A holokauszt Magyarországon: a deportálások előkészítése
+b4132b11-cc7f-4829-88c1-37d97b2584c5 A holokauszt Magyarországon: a deportálások
+67e4cb8b-f68c-43a5-bc88-b78d0350f1d6 A holokauszt Magyarországon: a deportálások leállítása
+ccf3a3e7-ad75-4de3-8eb9-eb11b876e823 A holokauszt Magyarországon: embermentés védlevéllel
+3de1fe42-63d0-4e39-b26c-069449af6c71 A holokauszt Magyarországon: embermentő diplomaták
+d040857e-8c43-4bba-ad9c-54f7ea6064bd A roma holokauszt, a porrajmos
+72909de5-9720-48fa-8019-7221e33fde24 A holokauszt Magyarországon: a magyar állam közreműködése
+2e9f5d79-f775-46f3-9fdd-5cdd381037d8 A holokauszt: a munkaszolgálatosokkal szembeni kegyetlenkedések
+8153e51b-aa6c-4c56-9dcb-5cea4d85c920 A holokauszt Magyarországon: az embermentő Salkaházi Sára halála
+c50d1dca-0cd1-4f55-9f4e-a29158ee1138 A holokauszt Magyarországon: halálmenetek a Duna-partra
+
+# a0b3d019-d854-4e0f-a4fd-bcafcae7d35c:1000 | 10.1.1. A szovjet felszabadítás és megszállás
+92bb792e-4185-4dc5-9b7a-286b9ee5b3f3 Az ország szovjet megszállása
+0830418c-e22f-4e20-bd43-bd72f1f33d87 Magyarország újjászervezése: az Ideiglenes Nemzetgyűlés
+d9bb4e25-db24-40d6-bdf7-4582884c6f0a A háború lezárása: a fegyverszüneti egyezmény
+4810e72e-e45f-418a-844b-b1b314d31c25 A politikai élet átrendeződése: a Köztársaság kikiáltása
+248f3e2e-c968-4b3c-a24e-321e378ec9d1 A szovjet megszállás jellege és a közállapotok
+9b76c327-ef5b-4c91-8039-1caadf253830 Erőszakhullám a szovjet hadsereg nyomában
+1e228d88-0b34-40ea-81c7-dac075a09875 A politikai élet átrendeződése: a földosztás
+5b25f272-c14d-44da-95fb-d1ae9962ea9c A „málenkij robot”, azaz a kényszermunka
+399a7f0f-2b9b-4649-af1c-f5346739df9b A jóvátétel és a Vörös Hadsereg ellátása
+2703a355-c6ec-4376-86e8-b5b8baf2d32b Az új európai rend: a Szövetséges Ellenőrző Bizottság
+850a07b4-193c-45a9-90ff-0e321d37c709 A politikai élet átrendeződése: a csendőrség feloszlatása
+
+# a0b3d019-d854-4e0f-a4fd-bcafcae7d35c:1001 | 10.1.2. Az ország háborús emberáldozata és anyagi vesztesége
+f79175e9-9e81-4fab-8b86-83c66093aae0 A háborút követő válságévek: az infláció
+3683d474-011b-4dd9-bbdb-90045000af4c A felszabadított budapesti gettó
+dc56cf42-1178-4b5b-9bc1-0de9ccb0de1f A hazatérő deportáltak
+399a7f0f-2b9b-4649-af1c-f5346739df9b A jóvátétel és a Vörös Hadsereg ellátása
+047d3751-050e-4f43-9a34-70315a5b84b5 A háború Magyarországon
+7d38bdb5-2960-4bdd-ac99-d5559fb916a1 A háború lezárása: a békeszerződés
+5b25f272-c14d-44da-95fb-d1ae9962ea9c A „málenkij robot”, azaz a kényszermunka
+6cc21f9a-0346-466c-a561-2337593fa56e A hazai németek kitelepítése
+
+# a0b3d019-d854-4e0f-a4fd-bcafcae7d35c:1050 | 10.2.1. A magyarság helyzetének főbb jellemzői a szomszédos országokban
+c615c0d7-b48d-40bf-a81d-33ca2d87d1ec A határon túli magyarok sorsa: a Beneš-dekrétumok
+d800c09d-988d-49a6-9aed-a6a00a298157 A határon túli magyarok sorsa: a csehszlovák–magyar lakosságcsere
+73f45c23-2f87-4f77-9bb1-efa121764011 A határon túli magyarok sorsa: a felvidéki magyarok csehországi kitelepítése
+ea907033-16bf-4e12-a4f4-dd1923f122c6 A határon túli magyarok sorsa: a felvidéki magyarok ügye a békekonferencián
+af70c8de-458a-4507-bc8b-9e92920d41a7 A határon túli magyarság sorsa: a felvidéki magyarok áttelepítése
+73226e1d-48c1-4cb8-9c61-27729bea3bc5 A határon túli magyarok sorsa: Erdély
+cfb42c87-54c1-48b3-8646-b97e83c4df77 A határon túli magyarok sorsa: magyarellenesség a Délvidéken
+185ea7a9-ba07-4fb1-9d00-c29c02de4651 A határon túli magyarsok sorsa: vérengzés Erdélyben
+d9198c17-a5e3-42b5-b6c0-60222769aa2b A határon túli magyarság sorsa: a kárpátaljai magyarok és a „málenkij robot”
+6418133e-82fb-463c-903e-0975598e3841 A határon túli magyarság sorsa: a felvidéki politikus, Esterházy János sorsa
+05a868ef-626b-4e28-bdcf-fcf06146455f A határon túli magyarok ügye: a romániai falurombolás
+461a879e-0d75-47f3-b85c-4c4895fcd3eb A határon túli magyarok ügye: Illyés Gyula cikke
+0e9c3911-b25a-4438-ae26-550e6dfe85f3 A határon túli magyarok ügye: a diszkrimináció formái
+ea098c47-86d8-418b-94f5-b0367f2ddb22 Szemléletváltás a határon túli magyarok ügyében
+424823ae-e469-416b-9422-d72cae0f2f9d A határon túli magyarság sorsa: a felvidéki magyar tömbök felszámolása
+
+# a0b3d019-d854-4e0f-a4fd-bcafcae7d35c:1100 | 10.3.1-2. Az 50-es évek jellemzői, a rendszer működése a Rákosi-korszakban. Életmód és mindennapok
+463da339-f218-46d4-833f-af5de83d9a5a A diktatúra politikai rendszere: a szovjet típusú alkotmány kiadása
+47101d70-23be-4653-8219-1b3da6ed7ca2 A kommunista diktatúra gazdasága: a tervgazdaság
+07b03915-5e85-4a35-865c-3044bfe1e0b3 A kommunista diktatúra gazdasága: erőszakos kollektivizálás vidéken
+16fc0baa-37fe-4b29-a995-85545f003265 A kommunista diktatúra gazdasága: a begyűjtés
+bc0a1a5c-b993-41bd-a9a3-47c87b4dc6c5 A kommunista diktatúra jellemzői: a személyi kultusz
+31dd9cc3-f6f9-49b0-8f35-83137af91b86 A kommunista diktatúra jellemzői: leszámolás a belső ellenfelekkel – a Rakj-per
+1dee836d-a461-4211-b309-cca14d3ed74f Az egyházak ellehetetlenítése: Mindszenty József koncepciós pere
+372d5b26-1a1d-4a9f-8b0d-8de82f608c72 A kommunista diktatúra jellemzői: a kitelepítések
+8776789e-4ca2-4e91-b25a-c26d60e675b1 A kommunista diktatúra jellemzői: „éberség” a mindennapokban
+280aab37-4169-4e22-b408-2abcd159e0ed A kommunista diktatúra jellemzői: a „kuláküldözés”
+ca067b64-5005-4c1a-bf75-c30bbe2aa449 A kommunista diktatúra gazdasága: a sztahanovista mozgalom
+ff2a2681-a733-4e5b-9582-94c958221408 A kommunista diktatúra gazdasága: az ellátás válsága
+00edc680-d89b-49c5-a5ef-39559128e987 A társadalom átalakítása: az indoktrináció és az oktatásügy
+47e7c26c-5abe-476f-b1e4-573dd0431921 A kommunista diktatúra gazdasága: iparosítás és lakáshiány – a munkásszállók
+4de84fd4-b594-4d4e-82f7-1d8c4f7eecab A kommunista diktatúra társadalma: a „Ratkó-korszak”
+31720e62-b993-4bc3-aeac-a2846cf4ecf9 A kommunista diktatúra gazdasága: a munkaverseny
+1275932f-093f-412c-9213-eddac9c86160 A politikai élet átrendeződése: a kommunisták »szalámitaktikája«
+96a21e73-9bf1-4664-8fc3-1e84c02ae427 A kommunista diktatúra gazdasága: az államosítás
+
+# a0b3d019-d854-4e0f-a4fd-bcafcae7d35c:1150 | 10.4.1. Az 1956-os forradalom kitörésének okai és főbb eseményei
+accedc16-1d03-4470-98f4-2b4aa3395927 A MEFESZ 16 pontja
+fd8ae02b-a157-4411-9d6b-395ea5ea0340 A forradalom első napja: október 23.
+54cfc501-6121-41df-a1ec-cf3cdd9138af A forradalom jelszavai
+bc686e32-b857-422b-97d0-571ffa4a4632 A forradalom első napjai: a sortűz a Kossuth téren
+f5568412-879c-4402-995d-0b3d5791bb8f A forradalom első napjai: Nagy Imre rádióbeszéde
+fed0e091-dd93-4434-9430-33eca88f80e6 A forradalom átmeneti sikerei: az egypártrendszer megszüntetése és a szovjet csapatkivonás
+fde0d131-a16d-428b-8883-33045e794434 A függetlenség kísérlete: a semlegesség kihirdetése
+82f77ba9-846c-474f-879e-946d20d9fbef A függetlenség kísérlete: nemzetközi segítségkérés az ENSZ-től
+3a7b6b7a-1624-4f73-8798-aae5672fd1fa A függetlenség kísérlete: a szovjet bevonulás
+fcf8774e-f150-46d9-864c-cae8a2c20092 A szabadságharc eltiprása: Bibó István nyilatkozata
+6a3e929b-f9f6-4647-af0c-5854c823915b A szabadságharc napjai: az utcai harcok
+d22437f2-a213-4cc5-8eee-1103eb7e7f0e Úton a forradalomhoz
+255a4a87-ffbc-4a05-8009-b1029688b0c3 Az átmeneti enyhülés: Nagy Imre programja
+8abd1a9a-b1b1-4321-8a6f-90997fd4d05f A szabadságharc eltiprása: a szovjet bevonulás sikere
+99885d67-abd1-4967-90ea-ea396bd1c9ed A forradalom nemzetközi háttere: a Szovjetunió álláspontja
+
+# a0b3d019-d854-4e0f-a4fd-bcafcae7d35c:1151 | 10.4.2. A megtorlás megnyilvánulási formái és áldozatai
+9d6e0a52-e90b-425b-a5ab-9cbb4a2d1201 A megtorlás
+f221f55a-2ac9-45dd-a865-79c1b26e0e1f A megtorlás: Nagy Imre és társainak pere
+7716c5e9-5b1e-4f98-8ba3-7c591bc20273 A megtorlás: az adminisztratív intézkedések
+06d64cf7-9098-493f-b090-c9261e8a8e56 A menekülthullám és az emigráció
+7f0293b3-f722-4a0e-bf55-6a17ba6486b1 A hatalomátvétel
+2370e1ad-6f04-4b91-bbff-49a4edc27630 A forradalom hivatalos értelmezése
+fd0c2b2e-f47f-4a67-a9d0-df118d4ef925 A Forradalmi Munkás-Paraszt Kormány programja
+12d734aa-e870-402f-8bdc-5b3ef5632a24 A megtorlás: az egyházellenesség
+dd9e36e0-dda9-4ee6-812d-d6735b230580 1956 hatása: Albert Camus szavai az első évfordulón
+984416c6-4cdc-4de3-87d2-22c1d3237eb4 A hazatérő ’56-os menekültek és a régi-új rendszer
+
+# a0b3d019-d854-4e0f-a4fd-bcafcae7d35c:1200 | 10.5.1-2. A rendszer jellemzői a Kádár-korszakban. Életmód és mindennapok
+56befdde-e271-4425-8cfc-9beabf2133b7 A konszolidáció: a kádári politika alapvetései
+017ccae4-200e-4ccb-b412-81cb65b5b213 Kultúra a Kádár-korszakban: a „három T”
+e03d807d-a491-48f9-943a-f1ef6ea9a7b1 Gazdaság a Kádár-korszakban: az „új gazdasági mechanizmus” és megítélése
+ad6c6d99-2ca8-4524-baab-55bf1a4b2dba A konszolidáció: a téeszesítés második hulláma
+de022954-bcf6-4049-b2b0-9e47bd72ab8d Gazdaság a Kádár-korszakban: a kollektivizálás és a háztáji
+21e8210d-4156-4a63-a0d9-d55a4d822492 Gazdaság a Kádár-korszakban: a „második gazdaság”
+76af7e5d-e2e8-406a-b6ae-347ac399dbda A „puha diktatúra” és a társadalom kontrollja: megfigyelés, besúgók, jelentések
+0c5fbd7d-1be6-4eaf-a16d-f110f21a57ad A kádári alku
+884fa9ff-2a27-4d58-adcb-a7b8361249fd Életmód a Kádár-korszakban: a „fridzsiderszocializmus”
+e9a6657f-56a7-415d-a95f-7a954ee1e76a Életmód a Kádár-korszakban: lakásviszonyok a lakótelepeken
+6436d7f6-2981-4258-ac42-260006e5ada9 Szociális ellátórendszer a Kádár-korszakban: a gyes
+0a3a13b2-d34b-4932-a6c9-c716ef7c40ea Gazdaság a Kádár-korszakban: teljes foglalkoztatottság – a „kapun belüli munkanélküliség” – munkamorál
+49a63fe6-363c-48fb-9196-cdbb52bc3111 Gazdaság a Kádár-korszakban: életszínvonal és eladósodás
+e6972dec-5599-4e2c-9f99-b45be3087a35 Kultúra a Kádár-korszakban: a könnyűzene
+0d0f3b3b-d7a4-4219-a81e-2c83a4f387a9 Az 1972-ben módosított alkotmány
+88d5bbbf-f4cf-4042-973d-d19d02efd415 Életmód a Kádár-korszakban: a nyaralók
+
+# a0b3d019-d854-4e0f-a4fd-bcafcae7d35c:1250 | 10.6.1. A rendszerváltás tartalma és következményei
+afb6248d-1d42-4ec1-b13a-beb40ee12a73 Nagy Imre és társai újratemetése
+2bee8006-0673-4fa1-811a-a74522011f06 Pozsgay Imre 1956-ról
+737afc19-ce98-48e6-aa8c-4153d6589a75 A Nemzeti Kerekasztal záródokumentuma
+d8921ec8-1c08-4205-9389-2a209e8cafa7 A demokratikus ellenzék szerveződése: az ellenzék 12 pontja
+0ab18428-8917-4b30-9818-31826ec1e3e9 A Független Jogász Fórum az Ellenzéki Kerekasztalról
+f979dd64-b870-4c3f-81a6-991421a2dc5d A demokratikus ellenzék szerveződése: a monori találkozó
+7f1a842a-8980-4bdd-9501-250b4fa06660 A demokratikus ellenzék szerveződése: a laktelki nyilatkozat
+60e02566-29ee-4dfc-b785-27528634d2b6 A demokratikus ellenzék szerveződése: a Társadalmi szerződés
+846451e6-ab26-4b5f-9d94-1531a398f079 Az első demokratikus kormány programja
+392ed0aa-f6c3-4b58-9b62-86114191a38f A kárpótlási törvény
+114917ad-35a7-446c-8ae2-af757f741d9c Az 1989-es alkotmány: a többpártrendszer
+22b2fbbb-4fe8-48b3-9034-844c90bf3f2b Az Alkotmánybíróság
+9b72cdcb-6417-4077-b9f0-aa48eb1bdc7c A szovjet csapatok kivonása
+0d4aab8a-e2f8-4423-a401-23956facd590 A privatizáció
+74044dbd-ca1b-40a8-bb11-229d32c547ac Kádár János utolsó nyilvános beszéde
+5d7969fc-55de-4708-8d27-1ff608882fcb Kilépés a Varsói Szerződésből
+
+# 74affe1a-b83b-4ef7-b3d2-ac156923284a:1000 | 11.1.1. A közép-európai régió sajátos problémái
+62e88831-6fdb-419e-be0a-82a7949b0342 Csehszlovákia felbomlása
+a49d4478-6e80-49c9-8548-1b14fb431e61 A délszláv háború: Jugoszlávia széthullása
+1e6887e2-a154-47ca-8417-f2fb3ad91ea1 A délszláv háborúk: a daytoni béke
+7c1fc6ff-517b-4e91-9a1c-54dfbe413d10 A délszláv háború: a horvát–szerb konfliktus
+c68569e0-6eeb-4b31-87c1-784355253611 A globalizáció kapujában: az erősödő nacionalizmusok a térségben
+d7df1463-7e95-4cb8-9a1d-9608a1df515f A keleti blokk széthullása és a kétpólusú világrend vége
+f8f1a44d-53b7-4260-b3b3-d5b1c746644b A határon túli magyarság helyzete: Románia
+782c1ecf-c5ec-4f98-afec-1a9328f76885 A határon túli magyarság helyzete: Szlovákia
+bee7d8c0-f1a1-47b7-b05d-733320a791e4 A kapitalizmus jelenségei: a szabad verseny
+8c9baca1-a45e-41a1-91af-c23bdd6c8814 A népességrobbanás: Koszovó példája
+205685de-4710-4138-8cc3-0eaaa8940202 A posztszovjet térség: Kalinyingrád
+
+# 74affe1a-b83b-4ef7-b3d2-ac156923284a:1050 | 11.2.1. Az Európai Unió legfontosabb intézményei
+c1fb781b-71b3-4194-9b5d-aecfd89e9e50 Az európai integráció alapja: a Schuman-terv
+5cc80f97-c85f-459f-926b-cbda74abe2ca Az integráció továbbfejlesztése: az EGK létrehozása
+4f7f3d4c-ffff-48f9-8b69-8dac63c39016 Az EU megalapítása: a maastrichti szerződés / Szerződés az Európai Unióról
+b11b640b-ab2d-4965-9a4e-e17be9af9768 Az EU továbbfejlesztése: az EU-s állampolgárság
+58745e6e-d424-4679-9bd5-ded164fe667a Az EU „alkotmánya”: a lisszaboni szerződés
+1ff13b79-795e-42b5-bf8e-1d3fb4f074b1 Kérdőjelek az EU továbbfejlődésével kapcsolatban
+3a40c335-95b4-4d27-86f5-1755dfb97557 Az EU gazdasága: rivalizálás az USA-val
+c2ac8227-52ee-45fb-a62b-767df1d2bdd8 Az integráció alapjai: az Európai Szén- és Acélközösség/Montánunió
+158126c7-812c-4e9d-9280-e957b058b6f6 Az EU-s csatlakozás
+4d41b9b5-32f9-41e5-83f2-3a492ba4d9a1 Az EU-s csatlakozási folyamat kezdete
+
+# 74affe1a-b83b-4ef7-b3d2-ac156923284a:1100 | 11.3.1. A fejlődő országok főbb problémái
+8fbb219f-21aa-4c35-ac14-c7ba98c64125 A népességrobbanás: regionális eltérések
+99f4ac6d-0291-4871-8e2c-292059cfce8e A dekolonizáció: az ENSZ állásfoglalása
+53f99a7e-884e-42f3-827c-3cdea4ac22c5 Az „el nem kötelezett országok” táborának gyökerei: a Tíz elv
+aa827bef-6a94-4863-923a-dbd3260833d3 A Szovjetunió befolyásának növelése: Etiópia
+1a833825-2b6e-46e2-abab-7a67d8f2920d Az ENSZ és a fenntarhatóság: a Millenniumi Fejlesztési Célok
+73471136-a971-45cd-9926-bf25abd24cc4 Az el nem kötelezett / tömbön kívüli országok
+79326ba4-587f-47b9-ada6-ae10c282345a A dekolonizáció Afrikában: Kongó
+369f755a-5b3a-44eb-96b3-11ec6dff1914 Az iszlám forradalom Iránban
+328ea802-2add-4b43-ab25-c278f4597673 A bevándorlás kihívásai Európában
+f9b1be1e-59f8-4004-b859-112ebddc891f Demográfia és migráció
+9ee14086-ea2a-4ef1-aa27-f2a1a95c249b Az arab világ: az „iszlám szocializmus”
+
+# 74affe1a-b83b-4ef7-b3d2-ac156923284a:1150 | 11.4.1. A technikai civilizáció és a gazdasági növekedés hatása a természeti környezetre
+ff165a3f-7cbe-481b-a5ca-67f327d2d091 A közgazdaság és a környezet viszonya
+85183460-00c0-45ff-8fbb-2001f8ebc61f Környezeti katasztrófák: Csernobil
+54ae9ddc-aeca-4213-9f56-a009cc352ee7 Az ENSZ és a fenntarthatóság: a Kiotói Jegyzőkönyv
+1a833825-2b6e-46e2-abab-7a67d8f2920d Az ENSZ és a fenntarhatóság: a Millenniumi Fejlesztési Célok
+
+# 74affe1a-b83b-4ef7-b3d2-ac156923284a:1200 | 11.5.1. A tömegkultúra új jelenségei
+7c5d4c9f-e5c1-4ecc-9248-e64553a98880 Identitáscsoportok a globális világban
+42100720-ac6f-44a7-8a9f-fc8139ab3220 Kultúra a Kádár-korszakban: a nyugati zene térnyerése
+e6972dec-5599-4e2c-9f99-b45be3087a35 Kultúra a Kádár-korszakban: a könnyűzene
+bf875657-2b2f-4acb-a99c-4f59535b1c7f Kultúra a Kádár-korszakban: a szocialista blokk és a nyugati kultúra
+a16afff7-3d2f-4b9b-b3c9-46d7b995448d A bevándorlás és az elkülönülés
+ca28456c-ae89-465d-bec2-c54548cdf330 Az 1968-as diákmozgalmak háttere
+5f6ebafb-ace5-4bd5-b1cf-239f32bc217a Az 1968-as diákmozgalmak
+
+# 26b86063-41af-4b01-8053-dc2a8702a9eb:1000 | 12.1.1. Az emberi jogok ismerete és a jogegyenlőség elvének bemutatása
+f4f53313-ebd2-46e5-aa47-2aef8d40210e Az emberi jogok egyetemes nyilatkozata
+d51eb79e-fd5c-437e-96ec-1b2869dbd216 A 2011-es Alaptörvény: az alapvető jogok és kötelezettségek
+913e32c4-dfe8-403a-bb16-6ac6877a4d23 Az egyenlő bánásmód és az esélyegyenlőség
+5ecf4dc0-5c48-41c8-b3e6-ab6aa97b2337 Az Emberi és polgári jogok nyilatkozata
+f8e85cdb-25ac-4552-a423-35014ce21510 A jogrend a gyakorlatban: a jogkorlátozás
+63633997-98b4-4267-9dc8-e365cdaa054e Az Európa Tanács
+b1629ed9-0a31-4f5a-a0bf-182b02fcaf63 A 2011-es Alaptörvény: az alapvetések
+
+# 26b86063-41af-4b01-8053-dc2a8702a9eb:1001 | 12.1.2. Az állampolgári jogok és kötelességek
+d51eb79e-fd5c-437e-96ec-1b2869dbd216 A 2011-es Alaptörvény: az alapvető jogok és kötelezettségek
+67aa0f8c-6cc6-45bc-bba9-6ff1920f80a4 A 2011-es Alaptörvény: a politikai jogok – a választójog
+2f8d854a-2066-4078-abaf-9d8e4a08acb9 A munka törvénykönyve
+b1629ed9-0a31-4f5a-a0bf-182b02fcaf63 A 2011-es Alaptörvény: az alapvetések
+db9cd1ea-f451-4683-870a-9786db718f1a A 2011-es Alaptörvény: a Nemzeti Hitvallás
+f8e85cdb-25ac-4552-a423-35014ce21510 A jogrend a gyakorlatban: a jogkorlátozás
+7b21b04b-a64c-4803-a457-14ecc3a286c2 Háborús felkészülés: a hadkötelezettség
+
+# 26b86063-41af-4b01-8053-dc2a8702a9eb:1050 | 12.2.1. Nemzetiségek a mai magyar társadalomban
+40e67701-2e97-4245-8e16-e8f5841c8acc A hazai nemzetiségek
+a4a66a64-4324-49ff-8cfb-60e7e21c6d41 A 2011-es Alaptörvény: a nemzetiségek és politikai jogaik
+cc37fbc2-dcd4-4be3-89c4-347080309e28 A nemzetiségi törvény
+39bc1c27-1655-413d-ab1f-1f5aef8e4e2d A nemzetiségi szószóló
+0b57fa97-52df-4144-a7b6-a57cae48168f Az 1989-es alkotmány: a nemzeti és etnikai kisebbségek
+6cc21f9a-0346-466c-a561-2337593fa56e A hazai németek kitelepítése
+
+# 26b86063-41af-4b01-8053-dc2a8702a9eb:1100 | 12.3.1. A hazai romák helyzete. A diszkrimináció fogalma
+05ea6e06-09f6-410e-b769-98446a530c5e Magyarország társadalma: a cigányság
+28b0ea8a-acc0-4050-b7c2-cce22a7ff550 Társadalom a Kádár-korszakban: a cigányság helyzete
+257aa1f1-48b7-4d15-a5c2-2e5a7f83f806 Társadalom a Kádár-korszakban: a cigányság és a „cs-lakások”
+913e32c4-dfe8-403a-bb16-6ac6877a4d23 Az egyenlő bánásmód és az esélyegyenlőség
+d040857e-8c43-4bba-ad9c-54f7ea6064bd A roma holokauszt, a porrajmos
+eded7903-b428-48d3-9138-1d90e2fee5ab A roma kisebbség megítélése
+970b24de-c46a-4105-8394-0ada806d2dbb A bevándorlás: a cigányság
+
+# 26b86063-41af-4b01-8053-dc2a8702a9eb:1150 | 12.4.1. A választási rendszer
+2973cabd-13b2-464c-b6f8-a380bb0ffbda A választójog
+67aa0f8c-6cc6-45bc-bba9-6ff1920f80a4 A 2011-es Alaptörvény: a politikai jogok – a választójog
+40ae5a16-7353-407f-854f-3ac7774a514e Az 1989-es alkotmány: a választójog
+9ac91264-f5c8-43e9-9f1f-0dad1b3a7f49 A 2011-es Alaptörvény: az államberendezkedés – az Országgyűlés
+4953e4f1-f9d7-4269-99c2-971ba8dddec4 A 2011-es Alaptörvény: az államberendezkedés – a kormány
+e4d0c861-273f-4df1-b464-1902912e472e A 2011-es Alaptörvény: az államberendezkedés – az államfő
+fa464a58-673e-4b77-ad1f-2472b86b2876 A 2011-es Alaptörvény: az államberendezkedés – a törvényalkotás
+ef24d16e-03de-4d74-b252-6b01a686e2a5 A 2011-es Alaptörvény: az államberendezkedés – népszavazás
+a45efbc1-8186-42db-aa91-b55e8ea41233 Az 1989-es alkotmány: a népszavazás
+ea78344f-ddd3-410c-bef7-c89d7a922519 A 2011-es Alaptörvény: az államberendezkedés – az Alkotmánybíróság
+
+# 26b86063-41af-4b01-8053-dc2a8702a9eb:1151 | 12.4.2. A helyi önkormányzatok feladatai, szervezetei és működésük
+e9b9ccde-34ed-4eb2-b82e-7085956ec870 Az 1989-es alkotmány: a helyi önkormányzatok
+2bcc843b-9263-441f-8045-5fadc7ade093 A jogrend a gyakorlatban: önállósuló települések
+714d3ed9-d9ae-4055-a767-f7a496c17322 Az 1989-es alkotmány: a főváros és a nemzeti jelképek
+5dbcef0a-e2c1-4076-92fb-75fad5c51b06 A 2011-es Alaptörvény: az államberendezkedés – bíróságok
+
+# 26b86063-41af-4b01-8053-dc2a8702a9eb:1200 | 12.5.1. Demográfiai változások Magyarországon az elmúlt fél évszázadban
+c3198952-7e64-4573-911f-47bbb5ea7c99 Magyarország társadalma: a demográfiai helyzet
+4de84fd4-b594-4d4e-82f7-1d8c4f7eecab A kommunista diktatúra társadalma: a „Ratkó-korszak”
+6436d7f6-2981-4258-ac42-260006e5ada9 Szociális ellátórendszer a Kádár-korszakban: a gyes
+17644500-abc6-4fab-9905-4f2c7328a900 Szociális ellátórendszer a Kádár-korszakban: a családtámogatás
+06d64cf7-9098-493f-b090-c9261e8a8e56 A menekülthullám és az emigráció
+40e67701-2e97-4245-8e16-e8f5841c8acc A hazai nemzetiségek

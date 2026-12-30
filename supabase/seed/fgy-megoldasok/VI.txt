@@ -1,0 +1,258 @@
+@VI-6.1-1
+txt|a) A totalitárius állam|Szovjetunió|SZU;szovjet
+txt|b) Az eszme, amelynek terjedésétől Truman tart|kommunizmus|kommunista eszme;totalitarizmus;szocializmus;bolsevizmus
+set|c) A szovjet kritika háttere (sorszám)|5
+txt|d) A gazdasági szervezet betűszava|KGST|Comecon;KGST (Kölcsönös Gazdasági Segítség Tanácsa);OEEC||A Marshall-tervvel szemben a szovjet blokk 1949-ben létrehozta a KGST-t.
+@VI-6.1-2
+txt|a) Vesztes állam, mindvégig a legalacsonyabb kiadások|Japán|
+txt|b) 1962-re a legkisebb kiadás a szövetségesek közül|Nagy-Britannia|Anglia;Egyesült Királyság
+txt|c) 1955-ben lett NATO-tag|NSZK|Német Szövetségi Köztársaság;Nyugat-Németország
+txt|d) Szocialista ország, a nyugat-európaiak összegéhez közel|Kína|Kínai Népköztársaság
+@VI-6.1-3
+set|a) Mire utal a szuperhatalom kifejezés? (sorszám)|3
+txt|b) Az USA által létrehozott katonai tömb|NATO|Észak-atlanti Szerződés Szervezete
+txt|c) A Szovjetunió vezette katonai szervezet|Varsói Szerződés|Varsói Szerződés Szervezete;VSZ
+txt|d) Az USA gazdasági fölényére utaló forrás|B
+@VI-6.1-4
+txt|a) 1.|többpártrendszer
+txt|a) 2.|politikai pártok megszüntetése|pártok megszüntetése;pártok betiltása
+txt|a) 3.|egypártrendszer
+txt|a) 4.|egyszemélyi diktatúra|személyi kultusz
+set|b) Miért nem tartozott Jugoszlávia a „családba”? (sorszám)|2
+@VI-6.1-5
+set|a) Következtetés Churchill szavaiból (sorszám)|2
+txt|b) A kölcsönös elrettentés alapja|az atomfegyverek|atomfegyverek;atomfegyver
+txt|c) A feltartóztatás politikáját meghirdette|Truman|
+txt|d) A feltartóztatás egyik eszköze|Marshall-segély|Marshall-terv;Marshall segély
+txt|e) Fegyveres konfliktusok helye|Európán kívül|
+txt|f) Melyik szuperhatalom térnyerésében volt szerepe a fejletlen ország erőforrásai koncentrálásának?|Szovjetunió|
+@VI-6.1-6
+txt|a) Szovjetunió foglalta el, nagyobb része Lengyelországhoz került (sorszám)|3||Kelet-Poroszország.
+txt|b) Ide telepítették a lengyel lakosságot (sorszám)|4||Az Odera–Neisse-vonaltól keletre eső volt német területek.
+txt|c) Több mint 3 millió német kitelepítése (sorszám)|6||A Szudéta-vidék (Csehszlovákia).
+txt|d) Kelet-Berlin fővárossá vált zóna (sorszám)|2||Szovjet megszállási övezet – NDK.
+@VI-6.1-7
+set|a) A határvonal elsődleges célja (sorszám)|3
+txt|b) Az övezethatárok megszűnése Nyugat-Berlinben|1949|
+txt|c) Berlin melyik felében készült a fotó?|Kelet-Berlin|keleti;Kelet-Berlinben;kelet||Az épületen az NDK címere látható (Köztársaság Palotája).
+txt|d) Melyik országhoz tartozott Nyugat-Berlin?|NSZK|Német Szövetségi Köztársaság;Nyugat-Németország
+txt|e) A berlini fal lebontása|1989|1989. november 9.
+@VI-6.1-8
+txt|a) Melyik nagyhatalom érdekei érvényesültek?|Szovjetunió|SZU;szovjet
+txt|b) A véglegesítő béketárgyalás|1945|potsdami konferencia;Potsdam;1945. július–augusztus
+txt|c) Sztálin támogatott politikai erői|lengyel kommunisták|kommunisták;lublini kormány;kommunista párt;Népi Hadsereg
+txt|d) A hatalomért folytatott fegyveres konfliktus|polgárháború|lengyel polgárháború
+txt|e) A meg nem valósult brit elvárás|erős, független Lengyelország|független Lengyelország;Lengyelország függetlensége;szabad választások
+@VI-6.2-9
+txt|a) Az 1949-ben létrejött állapot|C||Két német állam: NSZK és NDK.
+txt|b) A berlini fal lebontása előtt készült|D
+txt|c) 1961-ben készült|E||A fal építése.
+txt|d) A két országrész újbóli egysége|B
+txt|e) A berlini fal lebontása|A
+@VI-6.2-10
+txt|A) forrás → fogalom sorszáma|3|6||A „vétkes nemzetiségek” tömeges kitelepítése (deportálása) Szibériába, Közép-Ázsiába.
+txt|B) forrás → fogalom sorszáma|5
+txt|C) forrás → fogalom sorszáma|2
+txt|D) forrás → fogalom sorszáma|1
+txt|E) forrás → fogalom sorszáma|6|3||Hortobágyi kényszermunkatáborok – a kitelepítettek internálása.
+txt|F) forrás → fogalom sorszáma|4
+@VI-6.2-11
+txt|a) Új iparágak gyors fejlődése|A||Számítástechnika.
+txt|b) Az olajárak változása kedvezőtlenül hatott a szovjet bevételekre|D||Az 1980-as évek közepén az olajár zuhant.
+txt|c) A szénhidrogén-bevételek szuperhatalmi célokra|G||Afganisztán megszállása (1979).
+txt|d) Drágább olaj, mégis kevesebb importáru|C
+txt|e) Földgázexport: KGST-függőség, nyugat-európai befolyás|F
+txt|f) Az olajembargó után több nyugati áru vásárlása|E
+@VI-6.2-12
+set|a) Az A) forrás közvetett célja (sorszám)|2||A „kezdeményezés”, „hatékonyság” a piaci elemek bevezetését jelezte (peresztrojka).
+set|b) A B) forrás közvetett célja (sorszám)|1||A demokratizmus és a nyilvánosság (glasznoszty) a többpártrendszer felé vezetett.
+txt|c) A balti államok célja|függetlenség|elszakadás a Szovjetuniótól;önálló állam;függetlenség visszaszerzése;kiválás a Szovjetunióból
+txt|d) A cél megvalósulásának éve|1991|
+@VI-6.2-13
+open|a) Miből adódott a külkereskedelmi hiány?|Abból, hogy a KGST-országok jóval több árut importáltak nyugatról, mint amennyit oda exportálni tudtak (az import gyorsabban nőtt az exportnál).
+txt|b) A világpiacot megrendítő esemény|olajválság|1973-as olajválság;olajárrobbanás;első olajválság;energiaválság
+set|c) Miért élénkült a nyugati kereskedelem? (sorszám)|3
+txt|d) A behozatal finanszírozásának forrása|nyugati hitelek|hitelek;kölcsönök;nyugati kölcsönök;eladósodás;hitelfelvétel
+@VI-6.2-14
+txt|a) Páneurópai Piknik (sorszám)|3||NDK.
+txt|b) Szolidaritás (sorszám)|2||Lengyelország.
+txt|c) Fegyveres puccs (sorszám)|4||Románia, 1989 (Ceaușescu).
+txt|d) Bársonyos forradalom, 1992-es kettéválás (sorszám)|1||Csehszlovákia.
+txt|e) Háromoldalú kerekasztal-tárgyalások (sorszám)|5||Magyarország (Nemzeti Kerekasztal).
+@VI-6.3-15
+txt|a) A szavazólapon látható választási rendszer|listás|lajstromos;pártlistás;listás választási rendszer;arányos listás
+txt|b) A legtöbb szavazatot vesztett koalíciós párt|Független Kisgazdapárt|FKGP;Kisgazdapárt;kisgazdák||57%-ról 15,4%-ra esett.
+txt|c) Kinek állt érdekében a győztes párt gyengítése?|Magyar Kommunista Párt|MKP;kommunisták;kommunista párt
+set|d) Miért kellett a Kisgazdapárt a kormányba? (sorszám)|3||A Baloldali Blokk (MKP, SZDP, NPP) együtt is csak 45,5%-ot ért el.
+txt|e) Az 1947-es választás elnevezése|kékcédulás választás|kékcédulás;kékcédulás választások
+@VI-6.3-16
+txt|a) Az egyik párt|Magyar Kommunista Párt|MKP;kommunista párt;Szociáldemokrata Párt;SZDP
+txt|b) A másik párt|Szociáldemokrata Párt|SZDP;Magyarországi Szociáldemokrata Párt;MKP;Magyar Kommunista Párt
+txt|c) A kezdődő politikai berendezkedés|egypártrendszer|kommunista diktatúra;proletárdiktatúra;Rákosi-diktatúra;pártállam;szovjet típusú diktatúra
+txt|d) Az egyesült párt teljes neve|Magyar Dolgozók Pártja|MDP
+txt|e) A párt főtitkára|Rákosi Mátyás|Rákosi
+@VI-6.3-17
+txt|a) A gazdaságpolitikai folyamat|államosítás|államosítások;az ipar államosítása;szocialista tulajdon kialakítása
+txt|b) A földreform legnagyobb nyertese|5–10 holdas birtokosok|5-10 holdas;5–10 hold;kisbirtokosok;5-10 holdas kisbirtokosok||Számuk 84,9%-kal, területük 122,6%-kal nőtt.
+txt|c) Az állattenyésztésnek komoly kárt okozó visszaesés|takarmányrépa|
+txt|d) Az élelmiszer-alapellátást veszélyeztető visszaesés|burgonya|búza;cukorrépa
+set|e) A B) és C) táblázat összefüggése (sorszám)|2
+@VI-6.3-18
+set|a) A) idézet – megsértett jog (sorszám)|5
+set|b) B) idézet – megsértett jog (sorszám)|3
+set|c) C) idézet – megsértett jog (sorszám)|1
+txt|d) A magyar Gulag helye|Recsk|recski kényszermunkatábor;recski tábor
+txt|e) A manipulált büntetőeljárás|koncepciós per|koncepciós perek;kirakatper;konstruált per
+@VI-6.3-19
+txt|a) Új munkaerő bevonása az iparba|D
+txt|b) A nehézipar erőltetett fejlesztése|A
+txt|c) Az emberi teljesítőképesség határainak igénybevétele|F
+txt|d) Önellátás az ország adottságainak figyelmen kívül hagyásával|B||A gyapottermesztés Magyarország éghajlatán nem volt gazdaságos.
+txt|e) A parasztságra kirótt kötelezettségek növelése|E||Beadási kötelezettség (beszolgáltatás).
+@VI-6.3-20
+set|a) A helyes állítások (sorszámok)|1, 2, 4||Augusztus 20. az Alkotmány ünnepe lett, a karácsony a „Fenyőfa ünnepe”.
+txt|b) Kikre utal Rákosi?|egyházak|egyház;katolikus egyház;egyházi iskolák;papok;felekezetek
+open|c) Mit értettek az iskolák „demokratizálásán”?|Az egyházi iskolák államosítását (1948), vagyis azt, hogy az oktatás a kommunista párt ideológiai ellenőrzése alá kerüljön.
+txt|d) A Mindszentyre vonatkozó hamis vád|hazaárulás|összeesküvés;kémkedés;valutaüzérkedés;dollárcsempészés;a köztársaság megdöntésére irányuló szervezkedés;államellenes összeesküvés
+@VI-6.3-21
+txt|a) A labdarúgó-válogatott neve|Aranycsapat|aranycsapat
+set|b) A sport kiemelt támogatásának célja (sorszám)|2
+open|c) Mire használták fel a tudósítást?|Politikai propagandára: a sportsikert a párt (az MDP III. kongresszusa) és a szocialista rendszer dicsőségeként tüntették fel.
+set|d) A miniszterelnök 1954 májusában (sorszám)|2
+@VI-6.4-22
+txt|a) A szovjet politikus|Hruscsov|Nyikita Hruscsov;N. Sz. Hruscsov
+open|b) A következmény Rákosi számára|1956 júliusában Moszkva nyomására leváltották a párt éléről (első titkári posztjáról), és a Szovjetunióba távozott; helyére Gerő Ernő került.
+set|c) Az október 23-i megmozdulás közvetlen előzményei (két sorszám)|3, 4
+@VI-6.4-23
+txt|a) B) forrás – Rádió (sorszám)|5||A Magyar Rádió a Bródy Sándor utcában.
+txt|b) C) forrás (sorszám)|6||A Sztálin-szobor ledöntése a Városliget szélén (Felvonulási tér).
+txt|c) D) forrás – Nagy Imre beszéde (sorszám)|2|1||A Parlament előtti Kossuth téren, október 23-án este.
+txt|d) E) forrás – az egyetemisták menete (sorszám)|1|3||A diákok a Margit hídon át a budai Bem térre vonultak.
+txt|e) F) forrás – Corvin köz (sorszám)|4||A Corvin mozi és a Kilián laktanya környéke, a fegyveres ellenállás központja.
+@VI-6.4-24
+txt|a) Az egypártrendszer működési elveinek megváltoztatása (sorszám)|2
+txt|b) Igazságtétel a háborús bűnösökkel szembeni eljárással (sorszám)|4
+txt|c) A szociáldemokrácia elveivel rokonítható (sorszám)|5
+txt|d) A szovjetizálás gazdasági modelljének bírálata (sorszám)|7
+txt|e) A Sztálin-szobor ledöntésének napja|október 23.|október 23;1956. október 23.
+set|f) A „magyar néptől idegen” címer (sorszám)|1||A Rákosi-címer (1949), amelyet a Kossuth-címerrel akartak felváltani.
+set|g) A MEFESZ jelentése (sorszám)|1
+@VI-6.4-25
+open|a) Következmény Magyarország közjogi helyzetére|Magyarország szuverenitása korlátozott maradt: a szovjet csapatok tartósan az országban állomásozhattak (a Varsói Szerződés után is), vagyis az ország szovjet katonai megszállás alatt maradt.
+open|b) Mitől tartott a szovjet pártvezetés?|Egy esetleges magyarországi felkeléstől (a kommunista hatalom összeomlásától), amelyet katonai erővel kellett volna leverni.
+txt|c) A „fegyver” közismert neve|Molotov-koktél|molotovkoktél;Molotov koktél;benzines palack
+txt|d) A fiatal felkelők elnevezése|pesti srácok|pesti srác;felkelők;szabadságharcosok
+@VI-6.4-26
+txt|a) A forradalom melyik napján?|október 25.|október 25;1956. október 25.;harmadik nap
+txt|b) A kormány vezetője|Nagy Imre|
+txt|c) A katonai eljárás neve|sortűz|sortüzek
+open|d) A felvonulók békés szándékának bizonyítéka|Fegyvertelenek voltak (a tömegben senki sem viselt fegyvert); asszonyok, gyerekek, idősek is ott voltak, énekeltek, küldöttséget választottak.
+txt|e) A B) forrás színhelye (sorszám)|3||Mosonmagyaróvár, 1956. október 26.
+@VI-6.4-27
+txt|a)|forradalomnak|forradalom
+txt|b)|egypártrendszert|egypártrendszer
+txt|c)|koalíciós|koalíció
+txt|d)|magántulajdont|magántulajdon
+txt|e)|önkormányzatokat|önkormányzat;önkormányzatot
+txt|f)|sztálinizmussal|sztálinizmus
+txt|g)|nemzeti|
+txt|h)|a Vörös Hadsereg|Vörös Hadsereg;Vörös Hadsereget
+@VI-6.4-28
+txt|a) Az A) forrás minősítése|felkelés|forradalom;népfelkelés;dicsőséges felkelés
+txt|b) A B) forrás minősítése|ellenforradalom|
+txt|c) A felelős az A) forrás szerint|Rákosi|Rákosi-uralom;Rákosi-klikk;Rákosi Mátyás
+txt|d) A felelős a B) forrás szerint|Nagy Imre|Nagy Imre és társai;pártellenzék;revizionisták
+open|e) Viszony a szovjet erőkhöz az A) forrás szerint|Támogatta a szovjet csapatok teljes kivonását („Nem akarunk tovább függőséget!”).
+open|f) Viszony a szovjet erőkhöz a B) forrás szerint|A szovjet csapatokat az „ellenforradalom” leverésére hívott segítőknek tekintette, jelenlétüket helyeselte.
+@VI-6.4-29
+txt|a) A munkások kollektív jogának érvényesítése (kifejezés)|sztrájkjogukkal élnek|sztrájkjog;általános sztrájk;sztrájk
+txt|b) A dolgozók gazdasági érdekeinek képviselete (kifejezés)|igazságos bérrendszert|igazságos bérrendszer;bérrendszer
+txt|c) A gyakorolt hatalmi ág|végrehajtó hatalom|végrehajtó;közigazgatás
+txt|d) A helyi karhatalmi feladatokra utaló forrás|C||„Ügyeljen a rendre, segítse a belügyi szerveket…”
+txt|e) A nem törvényesnek tekintett kormány|Kádár-kormány|Kádár-féle ideiglenes kormány;Kádár János kormánya;Forradalmi Munkás-Paraszt Kormány
+txt|f) A címerválasztás által felelevenített kor|1848–49|1848–49-es forradalom és szabadságharc;Kossuth-kor;1848;reformkor és szabadságharc||A Kossuth-címer.
+@VI-6.4-30
+txt|a) A másnapra tervezett szovjet akció|november 4-i szovjet támadás|a forradalom leverése;szovjet katonai beavatkozás;Forgószél hadművelet;Budapest megtámadása;második szovjet intervenció
+open|b) A közös bűnük|A fegyveres felkelés szervezése, vezetése (részvétel a szabadságharcban a szovjet csapatok ellen).
+open|c) Mit ért a felhívás a november 4-i eseményen?|A szovjet csapatok támadását, a forradalom fegyveres leverését.
+open|d) A város tömeges elhagyásának célja|Emigráció: a megtorlás elől Ausztriába, nyugatra menekültek (disszidáltak).
+@VI-6.5-31
+set|a) Életkor (sorszám)|3||A kivégzettek háromnegyede 15–34 éves volt.
+set|b) Társadalmi réteg (sorszám)|2||Földművesek 27,8% + munkások 23,7%.
+txt|c) Az erőszakra, megfélemlítésre épülő hatalomgyakorlás|terror|megtorlás;diktatúra;terroruralom
+txt|d) A párthadsereg neve|karhatalom|pufajkások;munkásőrség;karhatalmisták
+@VI-6.5-32
+txt|a) Hogyan titkosították a résztvevőket?|fedőnevekkel|fedőnév;fedőnevek;álnevekkel
+set|b) Mi késztette az ügynökségre? (sorszám)|3
+txt|c) A veszélyesnek tartott felekezet|katolikus|római katolikus egyház;katolikus egyház
+open|d) Miért voltak a legveszélyesebbek?|Mert az egyház utánpótlását (új papok, hívő fiatalok nevelését) biztosították, így az egyház hosszú távon fennmaradhatott, a hatalom pedig ezt akarta korlátozni.
+@VI-6.5-33
+txt|Rákosi-diktatúra – képi forrás|B
+txt|Rákosi-diktatúra – szöveges forrás|D
+txt|Kádári diktatúra – képi forrás|A
+txt|Kádári diktatúra – szöveges forrás|C||Az 1959–61-es téeszszervezés.
+@VI-6.5-34
+txt|a) A társadalom többsége kiegyezett a hatalommal|6
+txt|b) Független Magyarország|1
+txt|c) A vezetők és a nép eltávolodása|5
+txt|d) Sérül a demokrácia elve|2
+open|e) A Kádár-rendszer számára tabunak számító állítás|Hogy Magyarország a szovjetek által megszállt ország (az 1. pont).
+@VI-6.5-35
+txt|a) „Magyar Dolgozók Pártja” helyesen|Magyar Szocialista Munkáspárt|MSZMP
+txt|b) „aki nincs velünk, az ellenünk van” helyesen|aki nincs ellenünk, az velünk van|aki nincs ellenünk velünk van
+txt|c) „Megszűnt a földek államosítása” helyesen|befejeződött a mezőgazdaság kollektivizálása|téeszesítés;kollektivizálás;a téeszszervezés befejeződött;termelőszövetkezetek szervezése
+txt|d) „ÁVH” helyesen|III/III-as ügyosztály|III/III;állambiztonság;Belügyminisztérium III. főcsoportfőnöksége
+txt|e) „piacgazdaság rendszere megszilárdult” helyesen|új gazdasági mechanizmus|reformok a tervgazdaságban;a tervgazdaság reformja;új gazdasági mechanizmus (1968);gulyáskommunizmus
+txt|f) „Népköztársaság kikiáltása” helyesen|köztársaság kikiáltása|Magyar Köztársaság kikiáltása;köztársaság
+@VI-6.5-36
+txt|a) Közszükségleti cikkek miatt engedélyezett tevékenység|C||A kisiparosok („maszekok”).
+txt|b) Enyhítette az élelmiszerhiányt|A||A háztáji gazdaság.
+txt|c) A személyes érdekeltség hiánya miatti alacsony hatékonyság|B
+txt|d) A „fusizás”|E
+@VI-6.5-37
+set|a) A reform legfőbb politikai célja (sorszám)|3
+set|b) Miért volt szükség a reformra? (sorszám)|2
+set|c) Az intenzív fejlődés értelmezése (sorszám)|1
+set|d) A piacgazdaság elve a tervezetben (sorszám)|2
+set|e) A teljes foglalkoztatottság mögötti jelenség (sorszám)|3
+txt|f) 1. aláhúzandó kifejezés|második|második gazdaságban
+txt|f) 2. aláhúzandó kifejezés|bérek|bérek emelésével
+@VI-6.5-38
+txt|a) A versben elrejtett név|Nagy Imre|
+set|b) A „három T” (sorszám)|3
+set|c) A „három T” irányítója (sorszám)|2
+set|d) A nem igaz állítás (sorszám)|2
+@VI-6.6-39
+txt|a) A korrupció növelte az államháztartási hiányt|A
+txt|b) A devizahitel árfolyamváltozása|D
+txt|c) Egyre több hitel a válságkezeléshez|C
+txt|d) Megjelent az infláció|B
+@VI-6.6-40
+set|a) A „világmegváltók” (sorszám)|1
+txt|b) A „mai” politikai intézményrendszer|egypártrendszer|pártállam;a párt vezető szerepe;MSZMP egyeduralma;szocialista egypártrendszer
+set|c) A „szabadabb légkör” (sorszám)|3
+open|d) Az aláhúzandó mondat|„A fegyverkezési verseny állandó fokozását a Szovjetunió nem vállalhatja.”
+@VI-6.6-41
+txt|A) forrás – logó/plakát sorszáma|4||Magyar Demokrata Fórum.
+txt|B) forrás – logó/plakát sorszáma|2||Szabad Demokraták Szövetsége.
+txt|C) forrás – logó/plakát sorszáma|5||Független Kisgazdapárt.
+txt|D) forrás – logó/plakát sorszáma|3||Fidesz.
+txt|e) Az állampárt a Kerekasztalnál|MSZMP|Magyar Szocialista Munkáspárt
+@VI-6.6-42
+set|Németh Miklós (betűjelek)|A, D, E||Átalakulási törvény (1989), Páneurópai Piknik (1989), a köztársaság kikiáltása (1989. október 23.).
+set|Antall József (betűjelek)|B, C, F, H||Taxisblokád (1990), a szovjet csapatok kivonulása (1991), a koronás címer (1990), kárpótlási törvény (1991).
+@VI-6.6-43
+open|a) Mi okozta a cukoripar kapacitásának megszűnését?|A nyugati befektetők felvásárolták a cukorgyárakat, majd nem korszerűsítették, hanem leállították őket, termelési kvótájukat pedig eladták.
+open|b) A kormányok szándéka a privatizációval|Tőkebevonás, az ipar modernizálása, a piacgazdaságra való áttérés, valamint bevételszerzés az ország adósságának csökkentésére.
+open|c) Következmények a modernizációra|Elmaradt a modernizáció: a felvásárolt üzemeket gyakran bezárták, a hazai termelőkapacitás megszűnt.
+open|d) A külföldi cég valódi célja|Piacszerzés: a konkurencia felszámolása és a termelési kvóták megszerzése.
+txt|e) Az állami ellenőrzés nélküli magánosítás|spontán privatizáció|spontán privatizálás;vadprivatizáció
+open|f) Miért a cigányságot sújtotta legsúlyosabban?|Mert körükben volt a legmagasabb az alacsony iskolai végzettségűek (8 osztálynál kevesebb) aránya, akik a leginkább kiszorultak a munkaerőpiacról (a megszűnő nehézipari és mezőgazdasági munkahelyekről).
+@VI-E-44
+essay|Szempontok a rövid esszéhez|• Kialakulás: Németország négy megszállási övezete (1945), a szovjet övezetben a kommunista hatalomátvétel (SED, 1946 – a KPD és SPD egyesítése), a hidegháború kiéleződése, berlini blokád (1948–49); az NSZK megalakulására válaszul 1949. október 7-én létrejött a Német Demokratikus Köztársaság, szovjet típusú pártállam (Walter Ulbricht, később Erich Honecker); Stasi.\n• 1953: munkásfelkelés, amelyet szovjet tankok vertek le.\n• Az elvándorlás: az életszínvonal-különbség és a diktatúra miatt milliók (kb. 3 millió) menekültek Nyugat-Berlinen keresztül az NSZK-ba, főleg fiatal szakemberek – a gazdaság kivérzésének veszélye.\n• A berlini fal (1961. augusztus 13.): a menekülés megakadályozása, a megosztott Európa és a „vasfüggöny” jelképe; a határon lelőtt menekülők; a hidegháború egyik legfőbb szimbóluma.\n• A fal leomlása (1989. november 9.): a keleti blokk válsága, tömeges menekülés Magyarországon át (Páneurópai Piknik, határnyitás), tüntetések; Németország újraegyesítése (1990. október 3.).\n• Fogalmak: NDK, NSZK, berlini fal, vasfüggöny, hidegháború, Stasi, újraegyesítés.
+@VI-E-45
+essay|Szempontok a rövid esszéhez|• A gazdasági válság okai: a tervgazdaság merevsége, alacsony hatékonyság, a műszaki fejlődés lemaradása (számítástechnika), extenzív iparosítás kimerülése, a KGST zárt piaca, a fegyverkezési verseny terhei.\n• Az 1970-es évek olajválságai: a cserearányromlás, a nyugati hitelek felvétele, eladósodás (az ábra: a KGST-országok nyugati kereskedelmi hiánya); a 80-as évekre adósságválság, stagnálás, infláció, hiánygazdaság, az életszínvonal csökkenése.\n• Társadalmi következmények: elégedetlenség, a „társadalmi szerződés” (életszínvonal a hallgatásért) felbomlása; ellenzéki mozgalmak (lengyel Szolidaritás 1980, Charta '77, magyar demokratikus ellenzék), egyházak szerepe; menekülés, tüntetések.\n• Az összeomlás: a Szovjetunió reformpolitikája (Gorbacsov – peresztrojka, glasznoszty), a Brezsnyev-doktrína feladása; 1989: lengyel kerekasztal és választás, magyar Nemzeti Kerekasztal, a berlini fal leomlása, csehszlovák bársonyos forradalom, román fegyveres felkelés; KGST és Varsói Szerződés megszűnése (1991), a Szovjetunió felbomlása.\n• Fogalmak: tervgazdaság, eladósodás, rendszerváltoztatás, peresztrojka, ellenzék.
+@VI-E-46
+essay|Szempontok a hosszú esszéhez|• A hatalom megszilárdítása (1956–1962): a forradalom „ellenforradalommá” minősítése, Kádár János és az MSZMP; megtorlás – perek, kivégzések (Nagy Imre, 1958), internálás, börtön; a munkástanácsok felszámolása; a téeszesítés befejezése (1959–61).\n• Az erőszakszervezetek: karhatalom, majd Munkásőrség (1957), a BM politikai rendőrsége, később III/III-as csoportfőnökség (forrás: egyházi vonal, ifjúsági vonal, polgári pártok és emigráció, értelmiség megfigyelése), ügynökhálózat, a szovjet csapatok jelenléte.\n• Társadalmi szervezetek a pártállam szolgálatában: KISZ, úttörőmozgalom, SZOT (szakszervezetek), Hazafias Népfront, Békevilágtanács; tömegszervezetek mint „transzmissziós szíjak”.\n• Politikai változás az 1960-as években: amnesztia (1963), „aki nincs ellenünk, az velünk van”, a konszolidáció, kompromisszum a társadalommal: életszínvonal-politika, háztáji, a „három T” kultúrpolitika, a vallásszabadság korlátozott elismerése (megállapodás a Vatikánnal, 1964); az új gazdasági mechanizmus előkészítése (1968).\n• Fogalmak: megtorlás, konszolidáció, pártállam, MSZMP, Munkásőrség, III/III, KISZ, „gulyáskommunizmus”.
+@VI-E-47
+essay|Szempontok a hosszú esszéhez|• Háttér: az első szabad választás (1990), az MDF–FKGP–KDNP koalíció, Antall József miniszterelnök; az MDF–SZDSZ paktum (a kormányozhatóság érdekében: kétharmados törvények szűkítése, konstruktív bizalmatlansági indítvány, köztársasági elnök: Göncz Árpád).\n• Pártpolitikai konfliktusok: a kormány és az ellenzék (SZDSZ, Fidesz) éles vitái; a taxisblokád (1990. október); a médiaháború; a koalíción belüli konfliktusok (a kisgazdák kilépése, Torgyán József); MDF-en belüli megosztottság (Csurka István); az igazságtétel (Zétényi–Takács-törvény), kárpótlás (1991–92).\n• A piacgazdaságra való áttérés: privatizáció (spontán privatizáció, külföldi tőke), a KGST-piacok elvesztése, csődtörvény, szövetkezetek átalakítása; a nagy ipari üzemek összeomlása.\n• Társadalmi következmények: tömeges munkanélküliség (a teljes foglalkoztatás megszűnése), magas infláció, elszegényedés, a középosztály nehézségei, regionális különbségek, a cigányság különösen súlyos helyzete; a jóléti állam elvárásainak kudarca.\n• Politikai következmények: a kiábrándultság, a kormánypártok népszerűségvesztése, az MSZP győzelme 1994-ben (Horn Gyula), Bokros-csomag (1995).\n• Fogalmak: rendszerváltoztatás, koalíció, privatizáció, kárpótlás, munkanélküliség, piacgazdaság.

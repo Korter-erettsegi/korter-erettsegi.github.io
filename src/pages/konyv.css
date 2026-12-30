@@ -1,0 +1,87 @@
+/* KorTér digitális könyv, lapozható oldal telefonon és gépen, nyomtatásban A4 */
+.konyv-lap { max-width: 50rem; margin: 0 auto; background: var(--card, #fffdf7); color: var(--fg); border: 1px solid var(--border, #e5e0d5); border-radius: 18px; padding: 28px 22px 18px; box-shadow: 0 10px 30px rgba(60, 45, 20, .12); outline: none; overflow-wrap: anywhere; }
+.konyv-lap section > h1 { margin-top: 6px; }
+.konyv-borito { text-align: center; padding: 48px 10px; display: grid; gap: 12px; justify-items: center; }
+.konyv-borito h1 { font-size: 3rem; margin: 10px 0; }
+.konyv-kicker { text-transform: uppercase; letter-spacing: .06em; font-size: .82rem; font-weight: 700; color: var(--muted, #6b6252); }
+.konyv-kicker + .konyv-kicker { margin-top: -6px; }
+.konyv-alcim { font-size: 1.25rem; font-weight: 700; }
+.konyv-toc-tema { margin: 22px 0; }
+.konyv-toc-tema h3 { font-size: 1rem; margin: 14px 0 2px; }
+.konyv-toc-tema ul { list-style: none; padding: 0; margin: 0; }
+.konyv-toc-link { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; background: none; border: 0; border-bottom: 1px dotted var(--border, #ccc); color: inherit; font: inherit; text-align: left; cursor: pointer; padding: 8px 4px; min-height: 44px; }
+.konyv-toc-link:hover { text-decoration: underline; }
+.konyv-toc-szam { font-variant-numeric: tabular-nums; color: var(--muted, #6b6252); overflow-wrap: normal; }
+.konyv-toc-cim { display: block; width: 100%; background: none; border: 0; padding: 8px 0; min-height: 44px; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.konyv-toc-cim:hover { text-decoration: underline; }
+/* a lap fordul: a másolat a képernyőhöz rögzített, csak a látható rész */
+.konyv { position: relative; }
+.konyv > .konyv-lap { position: relative; z-index: 2; backface-visibility: hidden; }
+.konyv-fordulo { position: fixed; overflow: hidden; pointer-events: none; transform-origin: 0 50%; border-radius: 18px; box-shadow: 0 10px 40px rgba(40, 28, 10, .35); }
+.konyv-fordulo.elore { z-index: 3; }
+.konyv-fordulo.vissza { z-index: 1; }
+.konyv-fordulo > .konyv-lap { max-width: none; height: auto; }
+.konyv-oldalszam { text-align: center; color: var(--muted, #6b6252); margin: 26px 0 0; font-size: .92rem; }
+.konyv-abrak { margin: 18px 0; }
+.konyv-abrak summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
+.konyv .atlas-grid img { max-width: 100%; height: auto; }
+.konyv-gombok { max-width: 50rem; margin: 14px auto 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.konyv-gombok .btn { min-height: 44px; }
+@media (max-width: 640px) {
+  .konyv-lap { padding: 20px 14px 14px; border-radius: 14px; }
+  .konyv-borito h1 { font-size: 2.3rem; }
+  .konyv-gombok .btn { flex: 1 1 40%; }
+}
+.konyv-jegyzet { margin: 30px 0; }
+.konyv-jegyzet > h2, .kfs > h2 { font-size: 1.3rem; margin: 0 0 10px; }
+.konyv-jegyzet .cn2-top { padding: 0; }
+@media (max-width: 480px) { .cn2-modes { display: grid !important; grid-template-columns: 1fr 1fr; } }
+/* gyakorló feladatok */
+.kfs { margin: 30px 0 10px; }
+.kf { margin: 18px 0 26px; }
+.kf h4 { margin: 0 0 8px; font-size: 1.02rem; }
+.kf-szint { font-weight: 400; color: var(--muted, #6b6252); }
+.kf > img, .kf-meg img { display: block; width: 100%; height: auto; margin: 0 0 6px; background: #fff; border: 1px solid var(--border, #ccc); }
+.kf-meg { margin: 6px 0; }
+.kf-meg > summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+.kf-valasz p { margin: 2px 0; white-space: pre-line; }
+.kf-par { display: grid; grid-template-columns: minmax(0, 34%) minmax(0, 1fr); gap: 8px 20px; }
+.kf-par li { margin: 6px 0; }
+@media (max-width: 640px) { .kf-par { grid-template-columns: 1fr; } }
+/* névvel ellátott lap: a többi oldal (jegyzet, vázlat) nyomtatását nem módosítja */
+@page konyv { size: A4; margin: 18mm 16mm; @bottom-center { content: counter(page); } }
+@media print {
+  .konyv-lap { page: konyv; }
+  body:has(.konyv) :is(.konyv-noprint, header, footer, nav, .tt-level) { display: none !important; }
+  body:has(.konyv) :is(#root, main) > *:not(:has(.konyv)):not(.konyv):not(main) { display: none !important; }
+  body:has(.konyv), html:has(.konyv) { background: #fff !important; color-scheme: light; }
+  .konyv-abrak:not([open]), .konyv-fordulo { display: none; }
+  .konyv-lap { --fg: #111; --muted: #444; --card: #fff; --border: #bbb; --soft: #f4f4f4; color: #111; background: none; box-shadow: none; border: 0; max-width: none; padding: 0; }
+  .konyv-oldalszam { display: none; }
+  .konyv .no-print { display: none !important; }
+  .cornell-row { break-inside: avoid; }
+  .konyv .cn2-bar, .konyv .cn2-bar * { background: none; color: #000; }
+  .konyv .tt-grid { display: block; }
+  .konyv .tt-card { margin-bottom: 4mm; }
+  .konyv .tt-card ul { columns: 2; column-gap: 8mm; }
+  body.printing-cornell .konyv-szoveg > *:not(.konyv-jegyzet) { display: none !important; }
+  .kf > img { max-height: 235mm; width: auto; margin-inline: auto; }
+  .kf-meg:not([open]) { display: none; } /* a megoldás csak akkor kerül papírra, ha le van nyitva */
+  .konyv :is(img, .tt-card li, tr, .atlas-card) { max-width: 100%; break-inside: avoid; }
+  .konyv :is(h1, h2, h3, h4) { break-after: avoid; }
+  .konyv .atlas-grid { display: block; }
+  .konyv .atlas-card { display: block; width: 100%; margin-bottom: 6mm; background: #fff; color: #111; }
+  .konyv .atlas-card img { width: auto; height: auto; max-height: 215mm; aspect-ratio: auto; object-fit: contain; margin: 0 auto; }
+}
+/* egérrel a mutató jelzi, hogy a lap kattintható */
+@media (hover: hover) and (pointer: fine) and (min-width: 1000px) {
+  .konyv > .konyv-lap::before, .konyv > .konyv-lap::after { position: absolute; top: min(38vh, 45%); font-size: 2.4rem; line-height: 1; color: var(--muted, #6b6252); opacity: .45; pointer-events: none; }
+  .konyv > .konyv-lap::before { content: '‹'; left: 8px; }
+  .konyv > .konyv-lap::after { content: '›'; right: 8px; }
+}
+@media print { .konyv > .konyv-lap::before, .konyv > .konyv-lap::after { content: none; } }
+
+/* nagyítóban a lap mása: nyilak nélkül, a saját szélességében */
+.pz .konyv > .konyv-lap { max-width: none; margin: 0; padding: 28px 22px; }
+.pz .konyv > .konyv-lap::before, .pz .konyv > .konyv-lap::after { content: none !important; }
+.konyv-valto { display: flex; flex-wrap: wrap; gap: 8px; }
