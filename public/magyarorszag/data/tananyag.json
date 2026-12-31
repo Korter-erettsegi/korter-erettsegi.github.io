@@ -1,0 +1,5188 @@
+{
+"topo": [
+{
+"n": "Alföld",
+"k": "nagytáj",
+"x": "Magyarország legnagyobb kiterjedésű, túlnyomórészt síkvidéki nagytája a Duna és a Tisza mentén, az ország keleti és középső részén. Mezőgazdasági szempontból kiemelkedő, jelentős a gabona-, zöldség- és gyümölcstermesztés, valamint az állattartás.",
+"g": {
+"a": [
+"Alföld"
+]
+}
+},
+{
+"n": "Alpokalja",
+"k": "nagytáj",
+"x": "Az ország nyugati peremén, az Alpok lábánál fekvő hegy- és dombvidék. Két kristályos hegysége a Soproni- és a Kőszegi-hegység. Hűvös, csapadékos, kiegyenlített éghajlatú táj.",
+"g": {
+"a": [
+"Alpokalja"
+]
+}
+},
+{
+"n": "Dunántúli-dombvidék",
+"k": "nagytáj",
+"x": "A Balatontól délre és a Zala mentén elterülő dombvidék: Zalai-, Somogyi-, Tolnai- és Baranyai-dombság. Lösszel, helyenként homokkal fedett dombjaiból két szigethegység, a Mecsek és a Villányi-hegység emelkedik ki.",
+"g": {
+"a": [
+"Dunántúli-dombvidék"
+]
+}
+},
+{
+"n": "Dunántúli-középhegység",
+"k": "nagytáj",
+"x": "A Dunántúlon délnyugat–északkeleti irányban húzódó, jellemzően közepes magasságú röghegységekből álló tájcsoport a Balaton és a Dunakanyar között. Idetartozik a Bakony, a Vértes, a Gerecse, a Pilis és a Budai-hegység, ezek mészkő- és dolomitterületek, ismert a bauxit- és szénbányászat.",
+"g": {
+"a": [
+"Dunántúli-középhegység"
+]
+}
+},
+{
+"n": "Északi-középhegység",
+"k": "nagytáj",
+"x": "A Dunától keletre, az ország északi részén húzódó, a Kárpátok nyugati előterébe tartozó hegyvidéki tájcsoport, amelyhez a Börzsöny, a Mátra, a Bükk és a Zempléni-hegység tartozik. Itt található Magyarország legmagasabb pontja, a Kékes, és sok vulkáni eredetű hegység van benne.",
+"g": {
+"a": [
+"Északi-középhegység"
+]
+}
+},
+{
+"n": "Kisalföld",
+"k": "nagytáj",
+"x": "Az ország északnyugati síksága. A Duna, a Rába és mellékvizeik töltötték fel hordalékkal. Részei a Győri-medence és a Marcal-medence. Jó szántóföldjei és fejlett ipara van, központja Győr.",
+"g": {
+"a": [
+"Kisalföld"
+]
+}
+},
+{
+"n": "Aggteleki-karszt",
+"k": "táj",
+"x": "Az Északi-középhegységben, a szlovák határ mentén fekvő mészkőhegység, felszíne és alatta húzódó üregrendszere látványos oldódásos formákban gazdag. Az Aggteleki Nemzeti Park területe, a világörökség része.",
+"g": {
+"k": [
+"Aggteleki-karszt"
+]
+}
+},
+{
+"n": "Badacsony",
+"k": "táj",
+"x": "A Balaton északi partján emelkedő, bazaltsapkás tanúhegy, egykori vulkáni működés maradványa. Lejtőin híres borvidék található.",
+"g": {
+"p": [
+17.497,
+46.803,
+4.0
+]
+}
+},
+{
+"n": "Bakony",
+"k": "táj",
+"x": "A Dunántúli-középhegység legnagyobb tagja a Kisalföld és a Balaton-felvidék között. Főként mészkő és dolomit építi fel, délen bazaltvulkánokkal. Bauxitot, mangánércet és barnakőszenet bányásztak benne. Legmagasabb pontja a Kőris-hegy (709 m).",
+"g": {
+"m": [
+"Bakony"
+]
+}
+},
+{
+"n": "Balaton-felvidék",
+"k": "táj",
+"x": "A Balaton északi partja mentén húzódó táj Balatonalmáditól a Tapolcai-medencéig. Perm vörös homokkő és triász mészkő, dolomit építi fel, nyugaton bazaltos tanúhegyekkel. Borvidékek és a Káli-medence jellemzik.",
+"g": {
+"m": [
+"Balaton-felvidék"
+]
+}
+},
+{
+"n": "Baradla-barlang",
+"k": "táj",
+"x": "Az Aggteleki-hegységben nyíló, a szlovákiai részen is folytatódó Európa-szerte híres cseppkőbarlang, Magyarország leghosszabb ilyen üregrendszere. Része a világörökségnek, idegenforgalmi látványosság.",
+"g": {
+"p": [
+20.505,
+48.475,
+5.0
+]
+}
+},
+{
+"n": "Baranyai-dombság",
+"k": "táj",
+"x": "A Mecsek és a Villányi-hegység környezetében húzódó, lösszel borított, völgyekkel tagolt dombvidék Baranya megyében. Szántóföldi művelés és aprófalvak jellemzik.",
+"g": {
+"k": [
+"Baranyai-dombság"
+]
+}
+},
+{
+"n": "Belső-Somogy",
+"k": "táj",
+"x": "A Somogyi-dombság Balatontól távolabbi, déli, erdős-homokos, szétszabdalt felszínű része. Kevésbé sűrűn lakott, ritkás településhálózatú táj.",
+"g": {
+"m": [
+"Belső-Somogy"
+]
+}
+},
+{
+"n": "Bodrogköz",
+"k": "táj",
+"x": "A Tisza és a Bodrog között fekvő, részben Szlovákiába nyúló alacsony fekvésű, árvizektől veszélyeztetett síkság Északkelet-Magyarországon. Hazánk egyik legkeletibb, elmaradott, vizenyős területe.",
+"g": {
+"k": [
+"Bodrogköz"
+]
+}
+},
+{
+"n": "Borsodi-medence",
+"k": "táj",
+"x": "Az Északi-középhegység medencéje a Sajó és mellékvizei mentén, Ózd és Kazincbarcika környékén. Barnakőszenére épült az északi iparvidék nehézipara.",
+"g": {
+"m": [
+"Borsodi-medence"
+]
+}
+},
+{
+"n": "Börzsöny",
+"k": "táj",
+"x": "A Dunakanyartól északra fekvő, andezitből és andezittufából álló vulkáni hegység. Legmagasabb csúcsa a Csóványos (938 m). Erdős, a Duna–Ipoly Nemzeti Park része.",
+"g": {
+"m": [
+"Börzsöny"
+]
+}
+},
+{
+"n": "Budai-hegység",
+"k": "táj",
+"x": "Budapest nyugati oldalán fekvő, mészkőből és dolomitból álló hegység a Dunántúli-középhegység keleti vége. Fő csúcsa a János-hegy, a főváros kedvelt kirándulóterülete.",
+"g": {
+"k": [
+"Budai-hegység"
+]
+}
+},
+{
+"n": "Bükk",
+"k": "táj",
+"x": "Az Északi-középhegység nagyrészt mészkőből álló, fennsíkos hegysége Eger és Miskolc között. Nemzeti park, a magyar karsztterületek egyik legnagyobbika, gazdag barlangokban és forrásokban.",
+"g": {
+"m": [
+"Bükk"
+]
+}
+},
+{
+"n": "Bükk-fennsík",
+"k": "táj",
+"x": "Az Északi-középhegység legnagyobb hegységének központi, mészkőből álló magasföldje, 700-900 m magasságban. Felszínét töbrök és víznyelők tarkítják.",
+"g": {
+"k": [
+"Bükk-fennsík"
+]
+}
+},
+{
+"n": "Csepel-sziget",
+"k": "táj",
+"x": "Magyarország legnagyobb dunai szigeteinek egyike Budapesttől délre. Északi vége a főváros régi iparterülete, déli része mezőgazdasági és üdülőterület. Kelet felől a Ráckevei-Duna határolja.",
+"g": {
+"p": [
+18.98,
+47.27,
+17.0
+]
+}
+},
+{
+"n": "Cserehát",
+"k": "táj",
+"x": "A Sajó és a Hernád között elterülő, szabdalt felszínű, aprófalvas északkelet-magyarországi dombvidék. Gazdaságilag elmaradott, hátrányos helyzetű térség.",
+"g": {
+"k": [
+"Cserehát"
+]
+}
+},
+{
+"n": "Cserhát",
+"k": "táj",
+"x": "Az Északi-középhegység alacsony, jórészt vulkáni eredetű, lösszel takart tagja a Börzsöny és a Mátra között. Legmagasabb pontja a Naszály (652 m), nagyobb része 300–500 m magas.",
+"g": {
+"m": [
+"Cserhát"
+]
+}
+},
+{
+"n": "Dráva menti síkság (Dráva-mellék)",
+"k": "táj",
+"x": "A Dráva folyó mentén, a magyar-horvát határon húzódó alacsony síkság, részben ártér. Ide tartozik az Ormánság, ahol sok a vizenyős terület.",
+"g": {
+"m": [
+"Dráva menti síkság"
+]
+}
+},
+{
+"n": "Duna menti síkság",
+"k": "táj",
+"x": "A Duna két oldalán, a Dunától keletre és nyugatra elterülő alföldi sáv a Mezőföld és a Duna–Tisza köze között. Folyóvízi hordalék építette, termékeny, alacsony fekvésű terület.",
+"g": {
+"m": [
+"Duna menti síkság"
+]
+}
+},
+{
+"n": "Duna–Tisza köze",
+"k": "táj",
+"x": "A két nagy folyó közötti homokhátság, az egykori Duna-hordalékkúp futóhomokja. Jellemzők a homokbuckák, a szikes tavak, a szőlő- és gyümölcstermesztés. Talajvize évtizedek óta süllyed, a táj szárazodik.",
+"g": {
+"m": [
+"Duna–Tisza köze"
+]
+}
+},
+{
+"n": "Dunakanyar",
+"k": "táj",
+"x": "A Duna Visegrád és Nagymaros közötti, a Börzsöny és a Visegrádi-hegység között átvágó, S-alakú szakasza. Kiemelkedő természeti szépségű és idegenforgalmi térség.",
+"g": {
+"p": [
+18.95,
+47.79,
+11.0
+]
+}
+},
+{
+"n": "Dunazug-hegység",
+"k": "táj",
+"x": "A Dunántúli-középhegység keleti, a Duna által megkerült tagja, Budapesttől északra, a Dunakanyarig. Tagjai a Visegrádi-hegység, a Pilis és a Budai-hegység.",
+"g": {
+"m": [
+"Dunazug-hegység"
+]
+}
+},
+{
+"n": "Gerecse",
+"k": "táj",
+"x": "A Dunántúli-középhegység északkeleti tagja Tatabánya és Dorog között. Mészkő épíi fel, ismert a kőbányászata, a vörösmárvány és a Vértes közelsége.",
+"g": {
+"m": [
+"Gerecse"
+]
+}
+},
+{
+"n": "Gödöllői-dombság",
+"k": "táj",
+"x": "Budapesttől keletre, az Északi-középhegység és az Alföld között húzódó, löszös-homokos dombvidék. A főváros agglomerációjának része, központja Gödöllő.",
+"g": {
+"m": [
+"Gödöllői-dombság"
+]
+}
+},
+{
+"n": "Győri-medence",
+"k": "táj",
+"x": "A Kisalföld központi medencéje a Duna, a Rába és a Rábca hordalékán. Része a Szigetköz, a Mosoni-sík és a Hanság. Aljzata több ezer méter mélyre süllyedt. Szántóföldi művelés és járműipar jellemzi.",
+"g": {
+"m": [
+"Győri-medence"
+]
+}
+},
+{
+"n": "Hajdúság",
+"k": "táj",
+"x": "Az Alföld északkeleti része Debrecen környékén, löszös hátság. Termékeny, mezőgazdasági terület, nevét az egykori hajdútelepesekről kapta.",
+"g": {
+"m": [
+"Hajdúság"
+]
+}
+},
+{
+"n": "Hortobágy",
+"k": "táj",
+"x": "Közép-Európa legnagyobb összefüggő füves pusztája Debrecen és a Tisza között. Szikes talaját külterjes állattartás hasznosítja. Nemzeti park (1973) és világörökség (1999).",
+"g": {
+"k": [
+"Hortobágy"
+]
+}
+},
+{
+"n": "Írott-kő",
+"k": "táj",
+"x": "A Kőszegi-hegység csúcsa az osztrák határon, 882 m magasan. Nyugat-Magyarország legmagasabb pontja, a Dunántúl legmagasabb csúcsa az Alpokalján.",
+"g": {
+"p": [
+16.434,
+47.352,
+5.0
+]
+}
+},
+{
+"n": "Jászság",
+"k": "táj",
+"x": "Az Alföld északi részén, a Zagyva és a Tisza között, Jászberény környékén fekvő tájegység. Lakói hagyományosan a jászok, a mezőgazdaság és ipar jellemzi.",
+"g": {
+"k": [
+"Jászság"
+]
+}
+},
+{
+"n": "Keszthelyi-hegység",
+"k": "táj",
+"x": "A Dunántúli-középhegység legnyugatibb tagja a Balaton nyugati csücskénél. Mészkő és dolomit építi fel, Keszthely és Hévíz közelében találhatók.",
+"g": {
+"m": [
+"Keszthelyi-hegység"
+]
+}
+},
+{
+"n": "Kékes",
+"k": "táj",
+"x": "Magyarország legmagasabb csúcsa, 1014 m, a Mátrában. Vulkáni eredetű, a környéke üdülő- és sípálya-terület.",
+"g": {
+"p": [
+20.008,
+47.872,
+5.0
+]
+}
+},
+{
+"n": "Kiskunság",
+"k": "táj",
+"x": "A Duna–Tisza köze középső és déli része Kecskeméttől délre: futóhomok, homokbuckák, szikes tavak. Szőlő- és gyümölcstermesztés, valamint a Kiskunsági Nemzeti Park jellemzi. Talajvize süllyed, a táj szárazodik.",
+"g": {
+"k": [
+"Kiskunsági-homokhát",
+"Bugaci-homokhát",
+"Kiskunsági-löszöshát",
+"Dorozsma–Majsai-homokhát"
+]
+}
+},
+{
+"n": "Körös–Maros köze",
+"k": "táj",
+"x": "Az Alföld délkeleti részén, a Maros egykori hordalékkúpján kialakult, lösszel fedett síkság. Csernozjom talaja az ország legjobbjai közé tartozik, búzát és kukoricát termesztenek. Városai Békéscsaba, Orosháza és Hódmezővásárhely.",
+"g": {
+"m": [
+"Körös–Maros köze"
+]
+}
+},
+{
+"n": "Kőszegi-hegység",
+"k": "táj",
+"x": "Az Alpokalja nyugati része az osztrák határ mentén, kristályos kőzetekből áll. Itt emelkedik az ország legmagasabb dunántúli csúcsa, az Írott-kő.",
+"g": {
+"k": [
+"Kőszegi-hegység"
+]
+}
+},
+{
+"n": "Külső-Somogy",
+"k": "táj",
+"x": "A Somogyi-dombság Balaton felőli, északi, mélyebben szabdalt, löszös része. Erdők, szőlők és üdülőtelepülések jellemzik.",
+"g": {
+"m": [
+"Külső-Somogy"
+]
+}
+},
+{
+"n": "Marcal-medence",
+"k": "táj",
+"x": "A Kisalföld délkeleti medencéje a Bakony és a Kemeneshát között, a Marcal mentén. Belőle bazaltos tanúhegyek (Somló, Ság-hegy) emelkednek ki.",
+"g": {
+"m": [
+"Marcal-medence"
+]
+}
+},
+{
+"n": "Mátra",
+"k": "táj",
+"x": "Az Északi-középhegység legmagasabb tagja, miocén vulkánosság építette andezitből és tufából. Itt van az ország legmagasabb pontja, a Kékes (1014 m). Déli lábánál lignitet fejtenek, lejtőin szőlőt termesztenek.",
+"g": {
+"m": [
+"Mátra"
+]
+}
+},
+{
+"n": "Mecsek",
+"k": "táj",
+"x": "Dél-dunántúli szigethegység Pécs fölött, legmagasabb pontja a Zengő (682 m). Perm homokkő, triász mészkő és jura feketekőszén-rétegek alkotják. Feketekőszén- és uránbányái bezártak.",
+"g": {
+"k": [
+"Mecsek-hegység"
+]
+}
+},
+{
+"n": "Mezőföld",
+"k": "táj",
+"x": "A Dunántúl keleti részén, a Dunántúli-középhegység és a Duna között elterülő, vastag lösszel borított síkság. Termékeny csernozjom talaja miatt kiváló gabonatermő vidék.",
+"g": {
+"m": [
+"Mezőföld"
+]
+}
+},
+{
+"n": "Mohácsi-sziget",
+"k": "táj",
+"x": "A Duna déli, magyarországi szakaszán, a folyó és mellékágai által közrefogott ártéri terület Baranya megyében. Ligeterdői és holtágai a Duna–Dráva Nemzeti Park értékes élőhelyei.",
+"g": {
+"k": [
+"Mohácsi-sziget"
+]
+}
+},
+{
+"n": "Móri-árok",
+"k": "táj",
+"x": "A Vértes és a Bakony között húzódó, tektonikus eredetű, északnyugat–délkeleti irányú árokszerű süllyedék a Dunántúli-középhegységben. Fontos természetes folyosó, borvidéke az ezerjó szőlőfajtáról ismert.",
+"g": {
+"k": [
+"Móri-árok"
+]
+}
+},
+{
+"n": "Nagykunság",
+"k": "táj",
+"x": "A Tisza bal partján, Karcag és Kisújszállás környékén fekvő löszös síkság. Csernozjom és szikes talajok váltakoznak, a rizstermesztés hagyományos területe. Nevét a betelepített kunokról kapta.",
+"g": {
+"k": [
+"Szolnok–Túri-sík",
+"Tiszafüred–Kunhegyesi-sík"
+]
+}
+},
+{
+"n": "Nógrádi-medence",
+"k": "táj",
+"x": "Az Északi-középhegység medencéje az Ipoly és a Zagyva felső szakasza mentén, Balassagyarmat, Szécsény és Salgótarján környékén. Barnakőszenére épült Salgótarján nehézipara.",
+"g": {
+"m": [
+"Nógrádi-medence"
+]
+}
+},
+{
+"n": "Nyírség",
+"k": "táj",
+"x": "Az Alföld északkeleti részén a folyók egykori hordalékkúpja, amelyet a szél futóhomokbuckákká alakított. Központja Nyíregyháza. Fő terményei az alma, a burgonya, a dohány és a rozs. Legmagasabb pontja a Hoportyó (183 m).",
+"g": {
+"m": [
+"Nyírség"
+]
+}
+},
+{
+"n": "Őrség",
+"k": "táj",
+"x": "Magyarország nyugati szélén, az Alpokalja déli részén, az osztrák és szlovén határ mentén fekvő dombos, erdős tájegység. Jellegzetes a szórt, szeres településszerkezet, területén nemzeti park működik.",
+"g": {
+"k": [
+"Őrség és Vendvidék"
+]
+}
+},
+{
+"n": "Pesti-síkság",
+"k": "táj",
+"x": "A Duna bal partján, a fővárostól keletre elterülő hordalékkúp-síkság az Alföld északnyugati peremén. Löszös, homokos felszínű, sűrűn lakott és a főváros agglomerációja miatt erősen urbanizált.",
+"g": {
+"k": [
+"Pesti hordalékkúp-síkság"
+]
+}
+},
+{
+"n": "Pilis",
+"k": "táj",
+"x": "A Dunazug-hegységhez tartozó, főként mészkőből és dolomitból álló hegy a Duna-kanyartól délre. Legmagasabb pontja a Pilis-tető, népszerű kirándulóhely a Dobogókő.",
+"g": {
+"k": [
+"Pilis"
+]
+}
+},
+{
+"n": "Somogyi-dombság",
+"k": "táj",
+"x": "A Balatontól délre, a Dráva-mellékig húzódó dombvidék: északkeleten a löszös Külső-Somogy, délnyugaton a homokos Belső-Somogy. Központja Kaposvár.",
+"g": {
+"m": [
+"Külső-Somogy",
+"Belső-Somogy",
+"Zselic"
+]
+}
+},
+{
+"n": "Soproni-hegység",
+"k": "táj",
+"x": "Az Alpokalja tagja az osztrák határon, kristályos kőzetekből (gneisz, csillámpala) áll. Az Alpok keleti nyúlványa, hűvös, csapadékos, erdős. Brennbergbányán kezdődött a hazai szénbányászat.",
+"g": {
+"k": [
+"Soproni-hegység"
+]
+}
+},
+{
+"n": "Szekszárdi-dombság",
+"k": "táj",
+"x": "A Tolnai-dombság délkeleti pereme a Sárköz fölött, vastag löszborítással, mély löszvölgyekkel. Kedvező éghajlata miatt híres vörösborvidék (kadarka, kékfrankos, bikavér).",
+"g": {
+"k": [
+"Szekszárdi-dombság"
+]
+}
+},
+{
+"n": "Szentendrei-sziget",
+"k": "táj",
+"x": "A Duna folyó szigete a Dunakanyartól délre, Budapesttől északra, a folyó két ága között. Kavicsos hordalékán parti szűrésű kutak biztosítják a főváros ivóvizének jelentős részét.",
+"g": {
+"p": [
+19.09,
+47.74,
+11.0
+]
+}
+},
+{
+"n": "Szigetköz",
+"k": "táj",
+"x": "A Duna és a Mosoni-Duna közötti hordalékkúp-síkság Rajka és Győr között, sűrű mellékágrendszerrel. A bősi erőmű 1992-ben elterelte a Duna vizének nagy részét, ezért vízpótlásra szorul.",
+"g": {
+"k": [
+"Szigetköz"
+]
+}
+},
+{
+"n": "Tapolcai-medence",
+"k": "táj",
+"x": "A Balaton-felvidék és a Keszthelyi-hegység közötti medence, amelyből bazaltsapkás tanúhegyek (Badacsony, Szent György-hegy) emelkednek ki. A bazalt megvédte a laza üledéket a lepusztulástól.",
+"g": {
+"k": [
+"Tapolcai-medence"
+]
+}
+},
+{
+"n": "Tihanyi-félsziget",
+"k": "táj",
+"x": "A Balaton északi partjáról benyúló félsziget, a tó legszűkebb részénél. Pliocén vulkánosság és utóvulkáni hévforrások alakították, forráskúpjai (gejzirit) és két tava híresek. 1952 óta védett, az első hazai tájvédelmi körzet.",
+"g": {
+"p": [
+17.87,
+46.9,
+5.0
+]
+}
+},
+{
+"n": "Tiszántúl",
+"k": "táj",
+"x": "Az Alföldnek a Tiszától keletre fekvő része. Hozzá tartozik a Nyírség, a Hajdúság, a Hortobágy, a Nagykunság, a Körösök vidéke és a Körös–Maros köze.",
+"g": {
+"k": [
+"Hortobágy",
+"Szolnok–Túri-sík",
+"Tiszafüred–Kunhegyesi-sík"
+],
+"m": [
+"Nyírség",
+"Hajdúság",
+"Berettyó–Körös-vidék",
+"Körös–Maros köze"
+]
+}
+},
+{
+"n": "Tokaji (Zempléni)-hegység",
+"k": "táj",
+"x": "Északkelet-Magyarország vulkáni eredetű hegysége, amely riolit- és andezitkúpokból épül fel, a Kárpátok belső vulkáni vonulatának nyúlványa. Déli lábánál terül el az aszújáról híres, világörökségi borvidék.",
+"g": {
+"m": [
+"Tokaji (Zempléni)-hegység"
+]
+}
+},
+{
+"n": "Tolnai-dombság",
+"k": "táj",
+"x": "A Dunántúl déli részén, a Sió és a Duna között fekvő, löszös, völgyekkel tagolt dombvidék. Jellemző a mezőgazdasági hasznosítása és az aprófalvas településszerkezet.",
+"g": {
+"m": [
+"Tolnai-dombság"
+]
+}
+},
+{
+"n": "Velencei-hegység",
+"k": "táj",
+"x": "A Velencei-tó fölött emelkedő, gránitból álló alacsony hegység. A karbon időszaki gránit az ország legidősebb felszíni kőzetei közé tartozik, a mállás gömbölyű ingóköveket formált belőle (Pákozd).",
+"g": {
+"k": [
+"Velencei-hegység"
+]
+}
+},
+{
+"n": "Vértes",
+"k": "táj",
+"x": "A Dunántúli-középhegység északkeleti részén, a Móri-árok és a Gerecse között húzódó mészkő- és dolomit röghegység. Peremén barnaszén-bányászat folyt, ma erdős, védett kirándulóvidék.",
+"g": {
+"k": [
+"Vértes-fennsík"
+]
+}
+},
+{
+"n": "Villányi-hegység",
+"k": "táj",
+"x": "A Dél-Dunántúlon, Baranya déli részén emelkedő, mészkőből álló, alacsony röghegység. Mediterrán jellegű éghajlata miatt híres vörösbortermő vidék.",
+"g": {
+"k": [
+"Villányi-hegység"
+]
+}
+},
+{
+"n": "Visegrádi-hegység",
+"k": "táj",
+"x": "A Dunakanyar déli oldalán fekvő, andezitből és tufából álló vulkáni hegység. A Dunazug-hegység tagjaként tanuljuk, kőzete és kora alapján viszont az Északi-középhegység vulkáni vonulatához tartozik. Legmagasabb pontja a Dobogó-kő (700 m).",
+"g": {
+"k": [
+"Visegrádi-hegység"
+]
+}
+},
+{
+"n": "Zalai-dombság",
+"k": "táj",
+"x": "A Dunántúl délnyugati, észak–déli völgyekkel tagolt dombvidéke. Csapadékos, erdős. A 20. században itt indult meg a hazai kőolajbányászat (Lovászi, Nagylengyel).",
+"g": {
+"m": [
+"Zalai-dombság"
+]
+}
+},
+{
+"n": "Balaton",
+"k": "víz",
+"x": "Közép-Európa legnagyobb tava (594 km²), átlagos mélysége csak 3–3,5 m. Árkos süllyedékben alakult ki. Fő táplálója a Zala, vizét a Sió vezeti le. Az ország második legfontosabb turisztikai térsége Budapest után.",
+"g": {
+"k": [
+"Balaton"
+]
+}
+},
+{
+"n": "Bodrog",
+"k": "víz",
+"x": "A Tisza jobb oldali mellékfolyója, amely Szlovákiából érkezik, és Tokajnál torkollik a Tiszába. Vízgyűjtője a Zempléni-hegység környéke, és gyakran árad.",
+"g": {
+"f": [
+"Bodrog"
+]
+}
+},
+{
+"n": "Dráva",
+"k": "víz",
+"x": "Az Alpokban ered, bővizű. A horvát–magyar határ nagy részét alkotja, majd Horvátországban ömlik a Dunába. Kevéssé szabályozott, árterét a Duna–Dráva Nemzeti Park védi.",
+"g": {
+"f": [
+"Dráva"
+]
+}
+},
+{
+"n": "Fertő",
+"k": "víz",
+"x": "Ausztria és Magyarország határán fekvő, sekély, nádasokkal övezett, szikes vizű tó, amelynek nincs természetes lefolyása. Nemzeti park és világörökségi terület, nemzetközi jelentőségű madárélőhely.",
+"g": {
+"p": [
+16.75,
+47.7,
+8.0
+]
+}
+},
+{
+"n": "Hernád",
+"k": "víz",
+"x": "Szlovákiából érkező folyó, amely Észak-Magyarországon halad át, és a Sajóba torkollik. Völgye fontos észak–déli közlekedési folyosó (Kassa–Miskolc irány).",
+"g": {
+"f": [
+"Hernád"
+]
+}
+},
+{
+"n": "Hévízi-tó",
+"k": "víz",
+"x": "A Keszthelyi-hegység közelében, Zala megyében fekvő, forrásokból táplált tó, Európa legnagyobb természetes termáltava. Vize gyógyhatású, ezért világhírű gyógyfürdőhely.",
+"g": {
+"p": [
+17.243,
+46.786,
+4.0
+]
+}
+},
+{
+"n": "Ipoly",
+"k": "víz",
+"x": "Szlovákiából eredő folyó, amely hazánk északi határának nagy részét alkotja Szlovákiával. Szobnál torkollik a Dunába, völgye a Börzsöny és a Cserhát között húzódik.",
+"g": {
+"f": [
+"Ipoly"
+]
+}
+},
+{
+"n": "Kis-Balaton",
+"k": "víz",
+"x": "A Zala torkolatánál fekvő vizes élőhely. Lecsapolták, majd az 1980-as évektől vízvédelmi rendszerként újra elárasztották: visszatartja a hordalékot és a tápanyagot. Fontos madárélőhely.",
+"g": {
+"p": [
+17.18,
+46.65,
+8.0
+]
+}
+},
+{
+"n": "Körös",
+"k": "víz",
+"x": "A Fehér-, a Fekete- és a Sebes-Körös egyesüléséből létrejött Hármas-Körös Csongrádnál ömlik a Tiszába. Mindhárom ág Erdélyben ered. Vízjárása szélsőséges, vizét öntözésre is használják.",
+"g": {
+"f": [
+"Körös"
+]
+}
+},
+{
+"n": "Maros",
+"k": "víz",
+"x": "Erdélyből érkező folyó, amely Románián át jut hazánkba, és Szegednél a Tisza bal oldali mellékfolyójaként torkollik bele. Nagy hordalékával kialakította az Alföld déli részének hordalékkúp-síkságát.",
+"g": {
+"f": [
+"Maros"
+]
+}
+},
+{
+"n": "Mura",
+"k": "víz",
+"x": "Az Alpokból eredő folyó, amely Zala megye délnyugati részén Horvátország és Szlovénia felé határfolyó, majd a Drávába torkollik. Árterén fontos természeti értékek találhatók.",
+"g": {
+"f": [
+"Mura"
+]
+}
+},
+{
+"n": "Rába",
+"k": "víz",
+"x": "Ausztriából érkező Dunántúli folyó, amely a Kisalföldön át halad, és Győrnél a Mosoni-Dunába ömlik. Vízjárása szeszélyes, a Kisalföld egyik fő vízfolyása.",
+"g": {
+"f": [
+"Rába"
+]
+}
+},
+{
+"n": "Sajó",
+"k": "víz",
+"x": "Szlovákiából érkező folyó, amely Borsod-Abaúj-Zemplén megyén keresztül halad, és a Tisza jobb oldali mellékfolyója. Völgye iparvidék, a vízminőséget a bányászat és az ipar terhelte.",
+"g": {
+"f": [
+"Sajó"
+]
+}
+},
+{
+"n": "Sió",
+"k": "víz",
+"x": "A legnagyobb dunántúli tó egyetlen lefolyása, amely a tó vizét a Dunába vezeti. Zsilippel szabályozzák, így a tó vízszintjét is befolyásolja.",
+"g": {
+"f": [
+"Sió"
+]
+}
+},
+{
+"n": "Szamos",
+"k": "víz",
+"x": "Erdélyből érkező folyó, amely Északkelet-Magyarországon a Tisza bal oldali mellékfolyója. Vízjárása szélsőséges, árvizei korábban nagy károkat okoztak a Szatmár-Beregi-síkságon.",
+"g": {
+"f": [
+"Szamos"
+]
+}
+},
+{
+"n": "szegedi Fehér-tó",
+"k": "víz",
+"x": "A Dél-Alföldön, a Tisza közelében fekvő sekély, szikes állóvíz. Védett természeti terület és nemzetközi jelentőségű vizes élőhely, a madárvonulás fontos állomása.",
+"g": {
+"p": [
+20.09,
+46.335,
+6.0
+]
+}
+},
+{
+"n": "Szelidi-tó",
+"k": "víz",
+"x": "A Duna–Tisza közén, Kalocsa közelében, Dunapataj határában fekvő, egykori folyómederben kialakult tó. Szikes jellegű, horgászatra és üdülésre használják.",
+"g": {
+"p": [
+19.04,
+46.625,
+5.0
+]
+}
+},
+{
+"n": "Tisza",
+"k": "víz",
+"x": "Az Északkeleti-Kárpátokban ered, és az Alföldön át dél felé folyik, a torkolata Szerbiában van. Kis esésű, kanyargós, szélsőséges vízjárású. A 19. században Széchenyi és Vásárhelyi Pál kezdeményezésére szabályozták.",
+"g": {
+"f": [
+"Tisza"
+]
+}
+},
+{
+"n": "Tisza-tó",
+"k": "víz",
+"x": "A kiskörei vízlépcső duzzasztása hozta létre, hazánk legnagyobb mesterséges tava. Víztározó, árvízvédelmi és öntözési szerepe van, emellett turisztikai és természetvédelmi jelentőségű.",
+"g": {
+"p": [
+20.65,
+47.58,
+13.0
+]
+}
+},
+{
+"n": "Velencei-tó",
+"k": "víz",
+"x": "Fejér megyében, a Mezőföld és a Velencei-hegység között fekvő sekély, nádas tó. Hazánk egyik legjelentősebb üdülőtava, vízszintje érzékeny a csapadékra.",
+"g": {
+"p": [
+18.6,
+47.21,
+7.0
+]
+}
+},
+{
+"n": "Zagyva",
+"k": "víz",
+"x": "A Mátra és a Cserhát környékén ered, az Alföldön a Tisza jobb oldali mellékfolyója, és Szolnoknál torkollik bele. Vízgyűjtője iparosodott, ezért a szennyezése volt jelentős probléma.",
+"g": {
+"f": [
+"Zagyva"
+]
+}
+},
+{
+"n": "Zala",
+"k": "víz",
+"x": "A Zalai-dombság térségében ered, és a legnagyobb dunántúli tóba torkollik, annak legnagyobb vízfolyása. Torkolati szakaszát a Kis-Balaton vízvisszatartó rendszere szűri.",
+"g": {
+"f": [
+"Zala"
+]
+}
+},
+{
+"n": "Ajka",
+"k": "település",
+"x": "Város Veszprém megyében, a Bakony északnyugati peremén. Bauxitbányászatáról, timföldgyártásáról, üveggyártásáról és az 2010-es vörösiszap-katasztrófáról ismert.",
+"g": {
+"c": [
+17.559,
+47.106
+]
+}
+},
+{
+"n": "Algyő",
+"k": "település",
+"x": "Község Szeged mellett, a Tisza partján. Itt található Magyarország legnagyobb szénhidrogén-(kőolaj- és földgáz-)mezője, valamint hőerőmű.",
+"g": {
+"c": [
+20.208,
+46.335
+]
+}
+},
+{
+"n": "Baja",
+"k": "település",
+"x": "Város a Duna bal partján, Bács-Kiskun megye déli részén. Fontos dunai átkelőhely és kikötő, a Sugovica-ág mellett fekszik.",
+"g": {
+"c": [
+18.952,
+46.179
+]
+}
+},
+{
+"n": "Balassagyarmat",
+"k": "település",
+"x": "Nógrád megyei város az Ipoly partján, közvetlenül a szlovák határnál. A Nógrádi-medence és az északi határvidék kisvárosi központja, a megye egykori és történelmi központja.",
+"g": {
+"c": [
+19.293,
+48.077
+]
+}
+},
+{
+"n": "Balatonfüred",
+"k": "település",
+"x": "Város a tó északi partján, a Tihanyi-félsziget közelében. Szívgyógyászati központ, savanyúvizű gyógyforrásairól, kikötőjéről és a vitorlázásról ismert üdülőhely.",
+"g": {
+"c": [
+17.889,
+46.957
+]
+}
+},
+{
+"n": "Berente",
+"k": "település",
+"x": "Község a Sajó völgyében, Kazincbarcika mellett. A borsodi szénre és hőerőműre épült iparvidék része, ma vegyipari környezetben.",
+"g": {
+"c": [
+20.665,
+48.232
+]
+}
+},
+{
+"n": "Békéscsaba",
+"k": "település",
+"x": "Megyeszékhely a Dél-Alföldön, a Körösök vidékén, a román határ közelében. Élelmiszeripara (konzerv, kolbász) és szlovák nemzetiségi hagyományai miatt jelentős.",
+"g": {
+"c": [
+21.099,
+46.68
+]
+}
+},
+{
+"n": "Budapest",
+"k": "település",
+"x": "Magyarország fővárosa a Duna két partján, a Dunakanyar alatt. Az ország politikai, gazdasági, kulturális és közlekedési központja, három város 1873-as egyesítésével jött létre.",
+"g": {
+"c": [
+19.04,
+47.498
+]
+}
+},
+{
+"n": "Bük",
+"k": "település",
+"x": "Város Vas megyében, az osztrák határ közelében. Termálvizére épülő gyógy- és wellnessturizmusáról (fürdő, golfpálya) ismert.",
+"g": {
+"c": [
+16.753,
+47.383
+]
+}
+},
+{
+"n": "Debrecen",
+"k": "település",
+"x": "Az ország második legnépesebb városa, Hajdú-Bihar megye székhelye, az Észak-Alföld központja. Egyetemi város, a reformátusság központja. Gyógyszer-, autó- (BMW) és akkumulátoripara van.",
+"g": {
+"c": [
+21.626,
+47.531
+]
+}
+},
+{
+"n": "Dunaújváros",
+"k": "település",
+"x": "Fejér megyei város a Duna jobb partján. Az 1950-es években a vasmű köré épített szocialista iparváros. Kohászata a 2020-as évekre válságba jutott, a közelben gumigyár működik.",
+"g": {
+"c": [
+18.941,
+46.965
+]
+}
+},
+{
+"n": "Eger",
+"k": "település",
+"x": "Heves megye székhelye a Bükk déli lábánál. Az 1552-es várvédelem emlékét őrzi, híres bortermelő központ (bikavér, Szépasszony-völgy), barokk városkép és termálfürdő jellemzi.",
+"g": {
+"c": [
+20.374,
+47.899
+]
+}
+},
+{
+"n": "Esztergom",
+"k": "település",
+"x": "Város a Duna jobb partján, a szlovák határnál, a Dunakanyar nyugati kapujában. Első magyar királyi székhely, a katolikus főegyházmegye központja, bazilikájáról és gépjárműgyártásáról ismert.",
+"g": {
+"c": [
+18.74,
+47.785
+]
+}
+},
+{
+"n": "Gödöllő",
+"k": "település",
+"x": "Város a fővároshoz közeli Gödöllői-dombságon. Királyi kastélyáról, mezőgazdasági egyeteméről és a fővárosi agglomerációhoz tartozó szerepéről ismert.",
+"g": {
+"c": [
+19.348,
+47.602
+]
+}
+},
+{
+"n": "Gyöngyös",
+"k": "település",
+"x": "Város a Mátra déli lábánál, Heves megyében. A Mátrai borvidék központja, a hegység turisztikai kapuja. Közelében, Visontán lignitet fejtenek.",
+"g": {
+"c": [
+19.929,
+47.78
+]
+}
+},
+{
+"n": "Győr",
+"k": "település",
+"x": "Kisalföldi nagyváros a Duna, a Rába és a Rábca összefolyásánál, Bécs és Budapest között. Nyugat-Dunántúl gazdasági központja, kiemelkedő autóipari (Audi) központ.",
+"g": {
+"c": [
+17.634,
+47.684
+]
+}
+},
+{
+"n": "Gyula",
+"k": "település",
+"x": "Város a Dél-Alföldön, a román határ közelében. Téglavára és gyógyfürdője révén jelentős turisztikai központ, kolbászáról is híres.",
+"g": {
+"c": [
+21.275,
+46.644
+]
+}
+},
+{
+"n": "Hajdúszoboszló",
+"k": "település",
+"x": "Alföldi város Debrecentől délnyugatra. Kiváló gyógy- és élményfürdője (jódos, sós hévíz) révén Magyarország egyik legnagyobb vendégforgalmú üdülőhelye.",
+"g": {
+"c": [
+21.39,
+47.443
+]
+}
+},
+{
+"n": "Harkány",
+"k": "település",
+"x": "Baranyai település a Villányi-hegység déli lábánál. Kénes gyógyvizéről ismert, mozgásszervi és bőrbetegségek kezelésére alkalmas fürdőhely.",
+"g": {
+"c": [
+18.236,
+45.848
+]
+}
+},
+{
+"n": "Hatvan",
+"k": "település",
+"x": "Heves megyei város a Zagyva mentén, az Alföld és a Mátra–Gödöllői-dombság találkozásánál. Fontos közúti és vasúti csomópont, élelmiszeriparáról (cukorgyár) ismert.",
+"g": {
+"c": [
+19.674,
+47.668
+]
+}
+},
+{
+"n": "Hegyeshalom",
+"k": "település",
+"x": "Nyugati határátkelő Győr-Moson-Sopron megyében, az osztrák határnál. A Budapest–Bécs vasúti és autópályás fővonal legforgalmasabb magyarországi határállomása.",
+"g": {
+"c": [
+17.156,
+47.914
+]
+}
+},
+{
+"n": "Hévíz",
+"k": "település",
+"x": "Zala megyei város a Balaton nyugati végénél. Itt található Európa legnagyobb természetes, termálvizű tava, gyógyfürdője világhírű.",
+"g": {
+"c": [
+17.183,
+46.791
+]
+}
+},
+{
+"n": "Hódmezővásárhely",
+"k": "település",
+"x": "Csongrád-Csanád megyei város a Dél-Alföldön, Szegedtől északkeletre. Nagy kiterjedésű, agrárjellegű határa és fazekas népművészete jellemzi.",
+"g": {
+"c": [
+20.32,
+46.417
+]
+}
+},
+{
+"n": "Jászberény",
+"k": "település",
+"x": "Város a Zagyva partján, az Alföld északi peremén, egy történeti kisrégió központja. Hűtőgépgyártásáról és a Lehel-hagyományról ismert.",
+"g": {
+"c": [
+19.912,
+47.503
+]
+}
+},
+{
+"n": "Jászfényszaru",
+"k": "település",
+"x": "Alföldi kisváros Hatvan és Jászberény között. Nagy elektronikai üzeme (Samsung) a külföldi működőtőke megtelepedésének példája.",
+"g": {
+"c": [
+19.717,
+47.569
+]
+}
+},
+{
+"n": "Kalocsa",
+"k": "település",
+"x": "Város a Duna bal partja közelében, Bács-Kiskun megyében. Érsekség központja, a fűszerpaprika-termesztés és a népi hímzés (kalocsai minták) hagyományáról ismert.",
+"g": {
+"c": [
+18.983,
+46.523
+]
+}
+},
+{
+"n": "Kaposvár",
+"k": "település",
+"x": "Somogy megye székhelye a Kapos völgyében. Itt működik az ország egyetlen cukorgyára, húsipara is jelentős. Egyetemi város.",
+"g": {
+"c": [
+17.789,
+46.356
+]
+}
+},
+{
+"n": "Kecskemét",
+"k": "település",
+"x": "Bács-Kiskun megye székhelye a Duna–Tisza közi homokhátságon. Gyümölcstermesztéséről (kajszibarack), pálinkájáról és autóipari (Mercedes) üzeméről ismert.",
+"g": {
+"c": [
+19.692,
+46.908
+]
+}
+},
+{
+"n": "Keszthely",
+"k": "település",
+"x": "Város a tó nyugati végében. Festetics-kastélyáról, a Georgikon agrárképzési hagyományáról és üdülőéletéről ismert.",
+"g": {
+"c": [
+17.246,
+46.768
+]
+}
+},
+{
+"n": "Komárom",
+"k": "település",
+"x": "Város a Duna jobb partján, a szlovák határnál, szemben a folyó túlsó partján fekvő ikervárosával. Az erődrendszer és a hajógyártás hagyománya miatt jelentős, közúti és vasúti híd köti össze a szlovák várossal.",
+"g": {
+"c": [
+18.122,
+47.742
+]
+}
+},
+{
+"n": "Kőszeg",
+"k": "település",
+"x": "Vas megyei város az osztrák határnál, az Írott-kő hegyvidékének lábánál. 1532-es sikeres várvédelméről és épen maradt történelmi belvárosáról ismert.",
+"g": {
+"c": [
+16.541,
+47.389
+]
+}
+},
+{
+"n": "Makó",
+"k": "település",
+"x": "Csongrád-Csanád megyei város a Maros partján. Hagymája hungarikum, termálfürdője is ismert. A mély Makói-árok fölött fekszik.",
+"g": {
+"c": [
+20.475,
+46.215
+]
+}
+},
+{
+"n": "Miskolc",
+"k": "település",
+"x": "Borsod-Abaúj-Zemplén megye székhelye, Észak-Magyarország legnagyobb városa a Bükk lábánál, a Sajó völgyében. Diósgyőri nehézipara (vas- és acélgyártás) miatt az iparvidék központja, egyeteme és barlangfürdője is ismert.",
+"g": {
+"c": [
+20.79,
+48.103
+]
+}
+},
+{
+"n": "Mohács",
+"k": "település",
+"x": "Baranyai város a Duna jobb partján, a déli határ közelében. 1526-os csata színhelye, népszokása a busójárás, kikötő és dunai átkelőhely.",
+"g": {
+"c": [
+18.682,
+45.993
+]
+}
+},
+{
+"n": "Nagykanizsa",
+"k": "település",
+"x": "Zala megyei város a Dél-Zalában, a szlovén és horvát határ közelében. A Zalai-dombság olajmezőinek (kőolaj- és földgázkitermelés) központja, közlekedési csomópont.",
+"g": {
+"c": [
+16.992,
+46.455
+]
+}
+},
+{
+"n": "Nyíregyháza",
+"k": "település",
+"x": "Szabolcs-Szatmár-Bereg megye székhelye az Északkeleti-Alföld homokos tájának közepén, megyei jogú város. Az ország északkeleti részének egyik legnagyobb központja, jelentős az élelmiszeripara, a kereskedelme és az oktatása.",
+"g": {
+"c": [
+21.717,
+47.956
+]
+}
+},
+{
+"n": "Orosháza",
+"k": "település",
+"x": "Békés megyei város az Alföld déli részén, a Körös–Maros köze térségében. Mezőgazdasági környezetben fekszik, ismert az üveggyártása és a gyógyfürdője.",
+"g": {
+"c": [
+20.672,
+46.558
+]
+}
+},
+{
+"n": "Ózd",
+"k": "település",
+"x": "Borsod-Abaúj-Zemplén megyei város az Északi-középhegység peremén, a Sajó mellékén. Egykor a vaskohászat és a nehézipar központja volt, a rendszerváltás utáni iparválság miatt ma tartósan magas a munkanélküliség.",
+"g": {
+"c": [
+20.281,
+48.219
+]
+}
+},
+{
+"n": "Paks",
+"k": "település",
+"x": "Tolna megyei város a Duna jobb partján. Itt működik Magyarország egyetlen atomerőműve, amely az ország villamosenergia-termelésének jelentős részét adja.",
+"g": {
+"c": [
+18.859,
+46.623
+]
+}
+},
+{
+"n": "Pápa",
+"k": "település",
+"x": "Veszprém megyei város a Bakonyalján, a Kisalföld déli peremén. Hagyományos a textil- és könnyűipara (kékfestés), valamint iskolavárosi múltja.",
+"g": {
+"c": [
+17.471,
+47.326
+]
+}
+},
+{
+"n": "Pécs",
+"k": "település",
+"x": "Baranya megye székhelye a Mecsek déli lábánál, a dél-dunántúli régió központja. Egykori szén- és uránbányászata, porcelángyártása és egyeteme miatt ismert, ókeresztény sírkamrái a világörökség részei, 2010-ben Európa kulturális fővárosa volt.",
+"g": {
+"c": [
+18.228,
+46.077
+]
+}
+},
+{
+"n": "Salgótarján",
+"k": "település",
+"x": "Nógrád megye székhelye az Északi-középhegységben. Egykor szénbányászati, kohászati és üveggyártó iparváros volt, az iparválság után hátrányos helyzetű térség központja lett.",
+"g": {
+"c": [
+19.801,
+48.096
+]
+}
+},
+{
+"n": "Sárospatak",
+"k": "település",
+"x": "Borsod-Abaúj-Zemplén megyei város a Bodrog partján, a Zempléni-hegység lábánál. Híres a Rákóczi-várról és a református kollégiumról, itt működött Comenius is.",
+"g": {
+"c": [
+21.566,
+48.322
+]
+}
+},
+{
+"n": "Siófok",
+"k": "település",
+"x": "Somogy megyei város a Balaton déli partján, a Sió-csatorna kifolyásánál. A tó legnagyobb üdülőközpontja, a nyári idegenforgalom meghatározó.",
+"g": {
+"c": [
+18.054,
+46.907
+]
+}
+},
+{
+"n": "Sopron",
+"k": "település",
+"x": "Győr-Moson-Sopron megyei város az ország nyugati szélén, az osztrák határ mellett. Műemlékekben gazdag középkori belvárosa van, 1921-ben népszavazással maradt Magyarországnál, ezért a „leghűségesebb város”.",
+"g": {
+"c": [
+16.598,
+47.68
+]
+}
+},
+{
+"n": "Százhalombatta",
+"k": "település",
+"x": "Pest megyei iparváros a Duna jobb partján. Itt működik a kőolaj-feldolgozó (finomító), valamint egy hőerőmű, a város nevét a közeli őskori halmok adták.",
+"g": {
+"c": [
+18.912,
+47.317
+]
+}
+},
+{
+"n": "Szeged",
+"k": "település",
+"x": "Csongrád-Csanád megye székhelye a Tisza és a Maros találkozásánál, a Dél-Alföld központja. Egyeteméről, szabadtéri játékairól, a paprika- és szalámiiparáról, valamint az 1879-es nagy árvízről ismert.",
+"g": {
+"c": [
+20.149,
+46.255
+]
+}
+},
+{
+"n": "Székesfehérvár",
+"k": "település",
+"x": "Fejér megye székhelye a Mezőföld és a Bakony közötti térségben. Középkori királyi székhely és koronázóváros volt, ma jelentős az autó-, elektronikai és könnyűipara.",
+"g": {
+"c": [
+18.411,
+47.191
+]
+}
+},
+{
+"n": "Szekszárd",
+"k": "település",
+"x": "Tolna megye székhelye a Duna közelében, dombvidéken. Borvidékének központja, a kadarka és a bikavér előállítása miatt ismert.",
+"g": {
+"c": [
+18.702,
+46.348
+]
+}
+},
+{
+"n": "Szentendre",
+"k": "település",
+"x": "Pest megyei város a Duna jobb partján, a főváros északi szomszédságában. Barokk műemléki belvárosa, múzeumai és művésztelepe miatt kiemelt turisztikai célpont, HÉV-vel is elérhető.",
+"g": {
+"c": [
+19.076,
+47.668
+]
+}
+},
+{
+"n": "Szentgotthárd",
+"k": "település",
+"x": "Vas megyei város az ország nyugati csücskében, a Rába mentén, az osztrák és a szlovén határ közelében. Jelentős a gépjárműmotor-gyártása, 1664-ben a közelében vívták a törökök elleni csatát.",
+"g": {
+"c": [
+16.275,
+46.953
+]
+}
+},
+{
+"n": "Szolnok",
+"k": "település",
+"x": "Jász-Nagykun-Szolnok megye székhelye a Tisza és a Zagyva találkozásánál. Fontos vasúti és közúti csomópont az Alföldön, hagyományos a papír- és élelmiszeripara.",
+"g": {
+"c": [
+20.195,
+47.175
+]
+}
+},
+{
+"n": "Szombathely",
+"k": "település",
+"x": "Vas megye székhelye az ország nyugati részén. Római kori alapítású település, Savaria néven a Borostyánút egyik állomása volt, ma gépipari és oktatási központ.",
+"g": {
+"c": [
+16.619,
+47.229
+]
+}
+},
+{
+"n": "Tata",
+"k": "település",
+"x": "Komárom-Esztergom megyei város az Által-ér mentén, kisebb tavakkal és forrásokkal. Vára, vízimalmai és angolparkja miatt a „vizek városa”, sportedzőközpontja is ismert.",
+"g": {
+"c": [
+18.328,
+47.652
+]
+}
+},
+{
+"n": "Tatabánya",
+"k": "település",
+"x": "Komárom-Esztergom megye székhelye a Gerecse és a Vértes között. A 20. században a szénbányászatra épült szocialista iparváros lett, később a bányák bezárásával szerkezetátalakítás következett.",
+"g": {
+"c": [
+18.398,
+47.584
+]
+}
+},
+{
+"n": "Tihany",
+"k": "település",
+"x": "Község a Balaton északi partján, a nyúlványként benyúló félszigeten. Bencés apátsága, visszhangja, levendulása és gejzírkúpjai miatt a Balaton egyik legnépszerűbb látnivalója.",
+"g": {
+"c": [
+17.887,
+46.914
+]
+}
+},
+{
+"n": "Tiszaújváros",
+"k": "település",
+"x": "Borsod-Abaúj-Zemplén megyei város a Tisza mellett, az 1950-es években alapított szocialista iparváros. Nevezetes a vegyipari kombinátja és a petrolkémiai üzemei.",
+"g": {
+"c": [
+21.047,
+47.928
+]
+}
+},
+{
+"n": "Tokaj",
+"k": "település",
+"x": "Borsod-Abaúj-Zemplén megyei kisváros a Bodrog és a Tisza összefolyásánál. A Hegyalja híres borvidékének központja, az aszúbor hazája, kultúrtájként a világörökség része.",
+"g": {
+"c": [
+21.411,
+48.124
+]
+}
+},
+{
+"n": "Vác",
+"k": "település",
+"x": "Pest megyei város a Duna bal partján, a Dunakanyar déli kapujában. Püspöki székhely, barokk belvárosa és diadalíve híres.",
+"g": {
+"c": [
+19.128,
+47.778
+]
+}
+},
+{
+"n": "Várpalota",
+"k": "település",
+"x": "Veszprém megyei város a Bakony keleti lábánál. Egykor a barnaszén-bányászat, a hőerőmű és a vegyipar központja volt, várkastélya is ismert.",
+"g": {
+"c": [
+18.14,
+47.201
+]
+}
+},
+{
+"n": "Veresegyház",
+"k": "település",
+"x": "Pest megyei város a főváros északi határánál, a Gödöllői-dombság peremén. A szuburbanizáció tipikus példája: népessége a betelepülők miatt gyorsan nőtt, híres a medvéiről.",
+"g": {
+"c": [
+19.287,
+47.655
+]
+}
+},
+{
+"n": "Veszprém",
+"k": "település",
+"x": "Megyei székhely a Bakony és a Balaton-felvidék találkozásánál. Püspöki és egyetemi város, a „királynék városa”, 2023-ban Európa kulturális fővárosa volt a Balaton-térséggel.",
+"g": {
+"c": [
+17.908,
+47.093
+]
+}
+},
+{
+"n": "Visegrád",
+"k": "település",
+"x": "Pest megyei kisváros a Dunakanyarban, a Duna jobb partján. Középkori királyi palotájáról és fellegvárairól ismert, 1335-ben itt találkoztak a közép-európai uralkodók.",
+"g": {
+"c": [
+18.97,
+47.785
+]
+}
+},
+{
+"n": "Visonta",
+"k": "település",
+"x": "Heves megyei község a Mátra déli lábánál, Gyöngyös közelében. A környéken külszíni lignitbányászat folyik, a lignitre épült hőerőmű az ország egyik jelentős villamosenergia-termelője.",
+"g": {
+"c": [
+20.027,
+47.78
+]
+}
+},
+{
+"n": "Zalaegerszeg",
+"k": "település",
+"x": "Megyei székhely a Göcsej és a Hetés térségében, a Dunántúl délnyugati részén. Jelentős a kőolaj- és földgázkitermelés, a gépipar és az autóipari tesztpálya.",
+"g": {
+"c": [
+16.846,
+46.842
+]
+}
+},
+{
+"n": "Zalakaros",
+"k": "település",
+"x": "Nagykanizsa közelében fekvő dunántúli fürdőváros. Termálvizét a kőolajkutatás során tárták fel, ma gyógy- és wellnessturizmusáról ismert.",
+"g": {
+"c": [
+17.122,
+46.561
+]
+}
+},
+{
+"n": "Záhony",
+"k": "település",
+"x": "Szabolcs-Szatmár-Bereg megyei város az ország északkeleti szélén, az ukrán határnál. Fontos vasúti határállomás és átrakóközpont, ahol az eltérő nyomtáv miatt át kell rakodni az árut.",
+"g": {
+"c": [
+22.179,
+48.403
+]
+}
+},
+{
+"n": "Budapesti agglomeráció",
+"k": "település",
+"x": "A fővárost övező, vele szoros gazdasági és társadalmi kapcsolatban álló településgyűrű. A szuburbanizáció során gyorsan nőtt a népessége, sokan innen ingáznak a központba dolgozni.",
+"g": {
+"p": [
+19.06,
+47.5,
+32.0
+]
+}
+},
+{
+"n": "Aggteleki Nemzeti Park",
+"k": "érték",
+"x": "Az ország északkeleti részén, a szlovák határ mentén fekvő, 1985-ben alapított védett terület. Mészkőbarlangjairól, köztük a Baradla-barlangról híres, és a világörökség része.",
+"g": {
+"p": [
+20.55,
+48.5,
+12.0
+]
+}
+},
+{
+"n": "Balaton-felvidéki Nemzeti Park",
+"k": "érték",
+"x": "A tó északi partvidékén, a Tapolcai-medence, a Káli-medence és a Tihanyi-félsziget környékén fekvő védett terület. Vulkáni tanúhegyeit, forrásait, gyepeit és szürkemarha-állományát óvja.",
+"g": {
+"p": [
+17.6,
+46.88,
+22.0
+]
+}
+},
+{
+"n": "Bükki Nemzeti Park",
+"k": "érték",
+"x": "Az Északi-középhegység legnagyobb összefüggő lomberdeit és fennsíki mészkőterületét védi Miskolc és Eger között. Barlangjai és gazdag növény- és állatvilága miatt jelentős.",
+"g": {
+"p": [
+20.52,
+48.07,
+16.0
+]
+}
+},
+{
+"n": "Duna–Dráva Nemzeti Park",
+"k": "érték",
+"x": "Az ország déli részén, a horvát határ mentén fekvő védett terület. Folyóvölgyi ártéri erdőket, holtágakat és vizes élőhelyeket őriz, például Gemencet és a Béda-Karapancsa területét.",
+"g": {
+"p": [
+18.83,
+46.22,
+22.0
+]
+}
+},
+{
+"n": "Duna–Ipoly Nemzeti Park",
+"k": "érték",
+"x": "Budapesttől északra, a Börzsöny, a Visegrádi-hegység, a Pilis és a Cserhát egyes részein, valamint a Szentendrei-szigeten létesült védett terület. Hegyvidéki erdőket, ártéri élőhelyeket és a folyóvölgyek természeti értékeit óvja.",
+"g": {
+"p": [
+18.92,
+47.82,
+22.0
+]
+}
+},
+{
+"n": "Fertő–Hanság Nemzeti Park",
+"k": "érték",
+"x": "Az ország északnyugati csücskében, az osztrák határnál fekvő védett terület. Ausztriával közös szikes tavat, annak hatalmas nádasát és a Kisalföld egykori mocsarait óvja, madárvilága kiemelkedő.",
+"g": {
+"p": [
+16.85,
+47.7,
+22.0
+]
+}
+},
+{
+"n": "Hortobágyi Nemzeti Park",
+"k": "érték",
+"x": "Az ország első, 1973-ban alapított védett területe az Alföld keleti részén, Debrecen közelében. Közép-Európa legnagyobb összefüggő füves pusztáját, szikes élőhelyeit és a vonuló darvakat védi.",
+"g": {
+"p": [
+21.1,
+47.58,
+24.0
+]
+}
+},
+{
+"n": "Kiskunsági Nemzeti Park",
+"k": "érték",
+"x": "A Duna–Tisza közi homokhátságon, Kecskemét és Szeged környékén fekvő védett terület. Homokbuckák, szikes tavak, pusztai gyepek (például Bugac) és a pásztorhagyományok jellemzik.",
+"g": {
+"p": [
+19.5,
+46.75,
+32.0
+]
+}
+},
+{
+"n": "Körös–Maros Nemzeti Park",
+"k": "érték",
+"x": "Az Alföld délkeleti részén, Békés és Csongrád-Csanád megyében fekvő védett terület. Ártéri erdőket, szikes és löszgyepes élőhelyeket, valamint jelentős túzok- és madárállományt óv.",
+"g": {
+"p": [
+20.75,
+46.85,
+32.0
+]
+}
+},
+{
+"n": "Őrségi Nemzeti Park",
+"k": "érték",
+"x": "Az ország nyugati szélén, az osztrák és a szlovén határ közelében fekvő védett terület. Erdős, dombos, patakvölgyes táját a szórványos, szeres településszerkezet és a hagyományos tájhasználat jellemzi.",
+"g": {
+"p": [
+16.4,
+46.87,
+16.0
+]
+}
+},
+{
+"n": "Aggteleki- és Szlovák-karsztvidék",
+"k": "érték",
+"x": "A magyar–szlovák határon átnyúló, mészkőből álló terület, amelyet 1995-ben nyilvánítottak világörökséggé. Mérsékelt övi cseppkőbarlangjai, például a Baradla–Domica rendszer, a földtörténet és a barlangfejlődés kiemelkedő példái.",
+"g": {
+"p": [
+20.52,
+48.49,
+12.0
+]
+}
+},
+{
+"n": "Budapest Andrássy út a Millenniumi földalattival",
+"k": "érték",
+"x": "A fővárosban a belvárost a nagy közparkkal összekötő, 19. század végi díszes sugárút, a kontinentális Európa első metróvonalával (1896). A városépítészet és a honfoglalási millenniumi ünnepségek emléke, világörökség 2002 óta.",
+"g": {
+"p": [
+19.067,
+47.508,
+6.0
+]
+}
+},
+{
+"n": "Budapest Várnegyed és a pesti Duna-part",
+"k": "érték",
+"x": "A főváros folyóparti látképe a budai oldalon a Királyi Palotával és a középkori negyeddel, a túlparton az Országházzal és a rakpartokkal. Az európai városfejlődés és a történelmi fővárosi kultúra emléke, 1987 óta a világörökség része.",
+"g": {
+"p": [
+19.04,
+47.5,
+6.0
+]
+}
+},
+{
+"n": "Hollókő",
+"k": "érték",
+"x": "A Cserhát lábánál, Nógrád megyében fekvő palóc falu, amelynek hagyományos építészete és élő népi kultúrája miatt 1987-ben lett világörökség. Az első olyan magyar helyszín, ahol egy lakott település került a listára.",
+"g": {
+"p": [
+19.59,
+47.998,
+6.0
+]
+}
+},
+{
+"n": "Pannonhalmi Főapátság",
+"k": "érték",
+"x": "Győr közelében, a Szent Márton-hegyen álló, 996 körül alapított bencés kolostor, Magyarország egyik legrégebbi és legjelentősebb egyházi központja. Műemlék épületei, könyvtára és iskolája miatt 1996 óta a világörökség része.",
+"g": {
+"p": [
+17.76,
+47.553,
+6.0
+]
+}
+},
+{
+"n": "Pécsi ókeresztény sírkamrák",
+"k": "érték",
+"x": "A római Sopianae temetőjében, a mai Baranya megye székhelyén található, 4. századi, freskókkal díszített temetkezési építmények. A birodalom késő antik, bibliai jelenetekkel díszített sírművészetének kiemelkedő emlékei, világörökség 2000 óta.",
+"g": {
+"p": [
+18.225,
+46.078,
+6.0
+]
+}
+},
+{
+"n": "Tokaj-Hegyalja borvidéke",
+"k": "érték",
+"x": "Északkelet-Magyarországon, a Zempléni-hegység déli lábánál fekvő, vulkanikus talajú történelmi kultúrtáj, amely 2002 óta világörökség. Az aszúról híres, évszázados szőlőművelő hagyományai és pincerendszerei jellegzetesek.",
+"g": {
+"k": [
+"Hegyalja"
+]
+}
+},
+{
+"n": "Baranya megye",
+"k": "megye",
+"x": "Dél-Dunántúli terület a Dráva mentén, a horvát határ mellett, székhelye Pécs. Itt található a Mecsek és a Villányi-hegység, ezért a szőlő- és bortermelés, valamint a hajdani szén- és uránbányászat miatt is jelentős.",
+"g": {
+"v": [
+"Baranya"
+]
+}
+},
+{
+"n": "Bács-Kiskun megye",
+"k": "megye",
+"x": "Dél-Alföldi terület a Duna–Tisza közén, székhelye Kecskemét, és Magyarország területre legnagyobb közigazgatási egysége. A Duna–Tisza közi homokhátság miatt jellemző a szőlő-, gyümölcs- (kajszibarack) és zöldségtermesztés.",
+"g": {
+"v": [
+"Bács-Kiskun"
+]
+}
+},
+{
+"n": "Békés megye",
+"k": "megye",
+"x": "Dél-alföldi megye a román határ mellett, székhelye Békéscsaba. Csernozjom talaján gabonát termesztenek, élelmiszeripara jelentős. Kevés, de nagy határú település és tanyavilág jellemzi. Népessége gyorsan fogy és öregszik.",
+"g": {
+"v": [
+"Békés"
+]
+}
+},
+{
+"n": "Borsod-Abaúj-Zemplén megye",
+"k": "megye",
+"x": "Északkelet-Magyarországi, a szlovák határ menti terület, székhelye Miskolc. A Bükk, az Aggteleki-karszt és a Tokaj-hegyalja révén természeti és borászati értékekben gazdag, a nehézipar (Ózd, Kazincbarcika) hanyatlása miatt viszont súlyos strukturális gondokkal küzd.",
+"g": {
+"v": [
+"Borsod-Abaúj-Zemplén"
+]
+}
+},
+{
+"n": "Csongrád-Csanád megye",
+"k": "megye",
+"x": "Dél-alföldi terület a szerb és a román határ mellett, a Tisza–Maros találkozásánál, székhelye Szeged. A napsütés, a paprika- és zöldségtermesztés (fóliasátrak), valamint az algyői szénhidrogénmezők teszik ismertté.",
+"g": {
+"v": [
+"Csongrád-Csanád"
+]
+}
+},
+{
+"n": "Fejér megye",
+"k": "megye",
+"x": "Közép-Dunántúli terület a Mezőföld, a Vértes és a Velencei-tó térségében, székhelye Székesfehérvár. Gyorsan fejlődő iparú terület (Dunaújváros vasmű, székesfehérvári járműipar és elektronika), jó közlekedési fekvéssel.",
+"g": {
+"v": [
+"Fejér"
+]
+}
+},
+{
+"n": "Győr-Moson-Sopron megye",
+"k": "megye",
+"x": "Nyugat-Dunántúli terület az osztrák és a szlovák határ mellett, a Kisalföldön, székhelye Győr. Gazdasága fejlett (járműipar, Audi), természeti értéke a Fertő-tó és a Szigetköz.",
+"g": {
+"v": [
+"Győr-Moson-Sopron"
+]
+}
+},
+{
+"n": "Hajdú-Bihar megye",
+"k": "megye",
+"x": "Észak-alföldi terület a román határ mellett, székhelye Debrecen. Itt található a Hortobágy és a Hajdúság, a termálvízkincs (Hajdúszoboszló) pedig a gyógyturizmus alapja.",
+"g": {
+"v": [
+"Hajdú-Bihar"
+]
+}
+},
+{
+"n": "Heves megye",
+"k": "megye",
+"x": "Észak-magyarországi terület a Mátra és a Bükk lábánál, székhelye Eger. Itt van az ország legmagasabb csúcsa, a Kékes, a visontai külfejtéses lignitbánya és hőerőmű, valamint az egri borvidék.",
+"g": {
+"v": [
+"Heves"
+]
+}
+},
+{
+"n": "Jász-Nagykun-Szolnok megye",
+"k": "megye",
+"x": "Észak-alföldi terület a Tisza középső szakaszán, székhelye Szolnok, mely fontos közlekedési csomópont. Az Alföld mezőgazdasági, jellemzően gabona- és állattenyésztő vidéke, a Tisza-tó egy része is ide tartozik.",
+"g": {
+"v": [
+"Jász-Nagykun-Szolnok"
+]
+}
+},
+{
+"n": "Komárom-Esztergom megye",
+"k": "megye",
+"x": "Közép-dunántúli megye a Duna jobb partján, székhelye Tatabánya. Az ország legkisebb területű megyéje. A szénbányászat helyét a járműipar (Esztergom) és az akkumulátorgyártás (Komárom) vette át.",
+"g": {
+"v": [
+"Komárom-Esztergom"
+]
+}
+},
+{
+"n": "Nógrád megye",
+"k": "megye",
+"x": "Észak-magyarországi terület a szlovák határ mellett, a Cserhát és a Medves vidékén, székhelye Salgótarján. Az ország legkisebb lélekszámú közigazgatási egysége, korábbi bányászati és nehézipari központja válságba került.",
+"g": {
+"v": [
+"Nógrád"
+]
+}
+},
+{
+"n": "Pest megye",
+"k": "megye",
+"x": "Közép-magyarországi terület, amely körülöleli a fővárost, és annak agglomerációját alkotja, székhelye is a fővárosban van. Az ország legnépesebb közigazgatási egysége, ide tartozik például Szentendre, Gödöllő, Vác és Cegléd.",
+"g": {
+"v": [
+"Pest"
+]
+}
+},
+{
+"n": "Somogy megye",
+"k": "megye",
+"x": "Dél-Dunántúli terület a Balaton déli partjától a Drávéig, a horvát határ mellett, székhelye Kaposvár. Jellemző a Zselic, az idegenforgalom (balatoni üdülőövezet) és a mezőgazdaság.",
+"g": {
+"v": [
+"Somogy"
+]
+}
+},
+{
+"n": "Szabolcs-Szatmár-Bereg megye",
+"k": "megye",
+"x": "Az ország északkeleti csücskében fekvő, az ukrán és a román határ mentén elhelyezkedő terület, székhelye Nyíregyháza. A Nyírség és a Tisza menti síkságok jellemzik, híres az almatermesztésről, de gazdaságilag hátrányos helyzetű.",
+"g": {
+"v": [
+"Szabolcs-Szatmár-Bereg"
+]
+}
+},
+{
+"n": "Tolna megye",
+"k": "megye",
+"x": "Dél-Dunántúli terület a Duna mentén, székhelye Szekszárd. Itt működik az ország egyetlen atomerőműve (Paks), és híres a szekszárdi borvidék.",
+"g": {
+"v": [
+"Tolna"
+]
+}
+},
+{
+"n": "Vas megye",
+"k": "megye",
+"x": "Nyugat-Dunántúli terület az osztrák és a szlovén határ mellett, székhelye Szombathely. Jellemző táj az Őrség, a Kőszegi-hegység (Írott-kő) és a Rába völgye, gazdaságában a gépipar és a turizmus jelentős.",
+"g": {
+"v": [
+"Vas"
+]
+}
+},
+{
+"n": "Veszprém megye",
+"k": "megye",
+"x": "Közép-Dunántúli terület a Bakony és a Balaton északi partja mentén. Itt található a Balaton-felvidék és Tihany, hagyományos iparága a bauxitbányászat és az alumíniumgyártás (Ajka), valamint a vegyipar.",
+"g": {
+"v": [
+"Veszprém"
+]
+}
+},
+{
+"n": "Zala megye",
+"k": "megye",
+"x": "Nyugat-Dunántúli terület a szlovén és a horvát határ mellett, székhelye Zalaegerszeg. Itt van Hévíz gyógytava és a Kis-Balaton, a Zalai-dombság pedig kőolaj- és földgázkincséről ismert.",
+"g": {
+"v": [
+"Zala"
+]
+}
+},
+{
+"n": "Alföld és Észak nagyrégió",
+"k": "régió",
+"x": "Az ország keleti, északi és déli síksági-hegyvidéki részét magában foglaló legnagyobb területű NUTS 1 szintű egység, amely három tervezési-statisztikai térségre oszlik. Területe az országénak nagyobb részét teszi ki, fejlettsége azonban elmarad a nyugati országrészétől.",
+"g": {
+"r": [
+"Alföld és Észak nagyrégió"
+]
+}
+},
+{
+"n": "Dunántúl nagyrégió",
+"k": "régió",
+"x": "Az ország nyugati és délnyugati részén, a Duna vonalától nyugatra elterülő NUTS 1 szintű egység, amely három tervezési-statisztikai térségből áll. Gazdaságilag fejlettebb, mint a keleti országrész, főleg az osztrák határ közelében.",
+"g": {
+"r": [
+"Dunántúl nagyrégió"
+]
+}
+},
+{
+"n": "Közép-Magyarország nagyrégió",
+"k": "régió",
+"x": "A fővárost és a körülötte elterülő megyét magában foglaló NUTS 1 szintű egység, amely az ország legkisebb területű, de legnépesebb és gazdaságilag legerősebb része. Itt koncentrálódik a tőke, a szolgáltatás, a kutatás és a közlekedési hálózat központja.",
+"g": {
+"r": [
+"Közép-Magyarország nagyrégió"
+]
+}
+},
+{
+"n": "Budapest régió",
+"k": "régió",
+"x": "Az ország fővárosa, amely 2018 óta önálló NUTS 2 szintű tervezési-statisztikai egység. Az ország gazdasági, politikai, kulturális és közlekedési központja, lakossága mintegy 1,7 millió fő.",
+"g": {
+"r": [
+"Budapest régió"
+]
+}
+},
+{
+"n": "Dél-Alföld régió",
+"k": "régió",
+"x": "Bács-Kiskun, Békés és Csongrád-Csanád megyét magában foglaló NUTS 2 szintű térség, központja Szeged. Gazdaságában a mezőgazdaság (paprika, hagyma, gyümölcs, szőlő) és az arra épülő élelmiszeripar meghatározó.",
+"g": {
+"r": [
+"Dél-Alföld régió"
+]
+}
+},
+{
+"n": "Dél-Dunántúl régió",
+"k": "régió",
+"x": "Baranya, Somogy és Tolna megyét magában foglaló NUTS 2 szintű térség, legnagyobb városa és központja Pécs. Aprófalvas településszerkezet, a bányászat hanyatlása és a gazdasági elmaradottság jellemzi, nagy része periférikus helyzetű.",
+"g": {
+"r": [
+"Dél-Dunántúl régió"
+]
+}
+},
+{
+"n": "Észak-Alföld régió",
+"k": "régió",
+"x": "Hajdú-Bihar, Jász-Nagykun-Szolnok és Szabolcs-Szatmár-Bereg megyét magában foglaló NUTS 2 szintű térség, központja Debrecen. Az agrárium mellett az ipar és a szolgáltatások is fontosak, a keleti határ menti területek elmaradottabbak.",
+"g": {
+"r": [
+"Észak-Alföld régió"
+]
+}
+},
+{
+"n": "Észak-Magyarország régió",
+"k": "régió",
+"x": "Borsod-Abaúj-Zemplén, Heves és Nógrád megyét magában foglaló NUTS 2 szintű térség az ország északi részén, központja Miskolc. A nehézipar (bányászat, kohászat) átalakulása miatt magas a munkanélküliség, ugyanakkor itt található a tokaji és az egri borvidék is.",
+"g": {
+"r": [
+"Észak-Magyarország régió"
+]
+}
+},
+{
+"n": "Közép-Dunántúl régió",
+"k": "régió",
+"x": "Fejér, Komárom-Esztergom és Veszprém megyét magában foglaló NUTS 2 szintű térség, központja Székesfehérvár. Fejlett iparú terület (járműipar, timföld- és alumíniumgyártás, vaskohászat Dunaújvárosban), része a Balaton északi partja is.",
+"g": {
+"r": [
+"Közép-Dunántúl régió"
+]
+}
+},
+{
+"n": "Nyugat-Dunántúl régió",
+"k": "régió",
+"x": "Győr-Moson-Sopron, Vas és Zala megyét magában foglaló NUTS 2 szintű térség az osztrák határ mentén, központja Győr. Az országos átlagnál fejlettebb, a külföldi működő tőke és a járműipar (pl. Győr, Szombathely) jelentős.",
+"g": {
+"r": [
+"Nyugat-Dunántúl régió"
+]
+}
+},
+{
+"n": "Pest régió",
+"k": "régió",
+"x": "A fővárost övező agglomerációs megye, amely 2018 óta önálló NUTS 2 szintű tervezési-statisztikai egység. Gyorsan növekvő népességű, a főváros gazdaságához szorosan kapcsolódó terület, ahol sok az ingázó és a logisztikai, ipari beruházás.",
+"g": {
+"r": [
+"Pest régió"
+]
+}
+},
+{
+"n": "Fertő (kultúrtáj)",
+"k": "érték",
+"x": "Ausztriával közös, sekély, szikes tó és környezete. A Fertő/Neusiedlersee kultúrtáj 2001 óta világörökség.",
+"g": {
+"p": [
+16.75,
+47.7,
+8
+]
+}
+},
+{
+"n": "Hortobágy (puszta)",
+"k": "érték",
+"x": "A pusztai pásztorkodás élő kultúrtája, 1999 óta világörökség.",
+"g": {
+"k": [
+"Hortobágy"
+]
+}
+}
+],
+"pont": [
+[
+"asvany",
+"Kőolaj és földgáz",
+"Algyő",
+20.208,
+46.335,
+"A legnagyobb hazai szénhidrogénmező."
+],
+[
+"asvany",
+"Kőolaj és földgáz",
+"Hajdúszoboszló",
+21.39,
+47.443,
+"Földgázmező, ma gáztároló is; a fúrások tárták fel a gyógyvizet."
+],
+[
+"asvany",
+"Kőolaj és földgáz",
+"Nagylengyel",
+16.763,
+46.779,
+"Zalai kőolajmező mészkőtárolóban."
+],
+[
+"asvany",
+"Kőolaj és földgáz",
+"Lovászi",
+16.556,
+46.556,
+"A zalai olajbányászat egyik első mezője."
+],
+[
+"asvany",
+"Kőolaj és földgáz",
+"Orosháza",
+20.672,
+46.558,
+"Dél-alföldi földgázmezők."
+],
+[
+"asvany",
+"Lignit",
+"Visonta",
+20.027,
+47.78,
+"Külszíni fejtés a Mátraalján, a Mátrai Erőmű tüzelőanyaga."
+],
+[
+"asvany",
+"Lignit",
+"Bükkábrány",
+20.683,
+47.888,
+"Külszíni lignitfejtés a Bükkalján."
+],
+[
+"asvany",
+"Barnakőszén (bezárt bányák)",
+"Tatabánya",
+18.398,
+47.584,
+"Egykori eocén barnakőszén-bányászat."
+],
+[
+"asvany",
+"Barnakőszén (bezárt bányák)",
+"Dorog",
+18.731,
+47.722,
+"A legrégebbi hazai szénbányavidékek egyike."
+],
+[
+"asvany",
+"Barnakőszén (bezárt bányák)",
+"Salgótarján",
+19.801,
+48.096,
+"Miocén barnakőszén, erre épült a nógrádi nehézipar."
+],
+[
+"asvany",
+"Barnakőszén (bezárt bányák)",
+"Ózd",
+20.281,
+48.219,
+"Borsodi barnakőszén és kohászat."
+],
+[
+"asvany",
+"Barnakőszén (bezárt bányák)",
+"Várpalota",
+18.14,
+47.201,
+"Szén, erőmű, vegyipar."
+],
+[
+"asvany",
+"Barnakőszén (bezárt bányák)",
+"Ajka",
+17.559,
+47.106,
+"Kréta időszaki barnakőszén."
+],
+[
+"asvany",
+"Feketekőszén (bezárt bányák)",
+"Komló",
+18.261,
+46.191,
+"Jura időszaki feketekőszén, az egyetlen hazai előfordulás a Mecsek."
+],
+[
+"asvany",
+"Uránérc (bezárt bánya)",
+"Kővágószőlős",
+18.125,
+46.083,
+"A perm homokkőben fejtették 1997-ig."
+],
+[
+"asvany",
+"Bauxit",
+"Halimba",
+17.536,
+47.033,
+"A trópusi mállás kréta kori terméke, dolomit mélyedéseiben."
+],
+[
+"asvany",
+"Bauxit",
+"Gánt",
+18.388,
+47.391,
+"Egykori külfejtés, ma földtani bemutatóhely."
+],
+[
+"asvany",
+"Bauxit",
+"Nyirád",
+17.455,
+47.006,
+"Egykori bánya; a karsztvíz kiemelése a Hévízi-tavat is veszélyeztette."
+],
+[
+"asvany",
+"Mangánérc",
+"Úrkút",
+17.644,
+47.082,
+"Jura időszaki mangánérc a Bakonyban."
+],
+[
+"asvany",
+"Réz- és színesfémérc",
+"Recsk",
+20.11,
+47.936,
+"Mélyszinti rézérc az andezitvulkánosság nyomán, nem bányásszák."
+],
+[
+"asvany",
+"Vasérc (bezárt bánya)",
+"Rudabánya",
+20.622,
+48.374,
+"Vasérc; itt került elő a Rudapithecus lelete."
+],
+[
+"asvany",
+"Kaolin, perlit, zeolit",
+"Pálháza",
+21.511,
+48.472,
+"Perlitbányászat, vulkáni kőzet."
+],
+[
+"asvany",
+"Kaolin, perlit, zeolit",
+"Mád",
+21.274,
+48.192,
+"Zeolit és kaolin a riolittufa mállásából."
+],
+[
+"asvany",
+"Mészkő, márga",
+"Beremend",
+18.435,
+45.785,
+"Cementgyártás alapanyaga."
+],
+[
+"asvany",
+"Mészkő, márga",
+"Vác",
+19.128,
+47.778,
+"A Naszály mészköve, cementgyár."
+],
+[
+"asvany",
+"Mészkő, márga",
+"Tardos",
+18.445,
+47.663,
+"Vörös, tömött jura mészkő („tardosi vörösmárvány”)."
+],
+[
+"asvany",
+"Homok, kavics",
+"Fehérvárcsurgó",
+18.266,
+47.291,
+"Üvegipari kvarchomok."
+],
+[
+"asvany",
+"Homok, kavics",
+"Hegyeshalom",
+17.156,
+47.914,
+"Kavicsbányászat a Duna hordalékkúpján."
+],
+[
+"energia",
+"Atomerőmű",
+"Paks",
+18.859,
+46.623,
+"Az ország egyetlen atomerőműve, a hazai áramtermelés közel felét adja. Hűtővize a Duna."
+],
+[
+"energia",
+"Hőerőmű",
+"Visonta",
+20.027,
+47.78,
+"Mátrai Erőmű: lignittüzelés."
+],
+[
+"energia",
+"Hőerőmű",
+"Százhalombatta",
+18.912,
+47.317,
+"Dunamenti Erőmű: földgáz."
+],
+[
+"energia",
+"Hőerőmű",
+"Gönyű",
+17.828,
+47.733,
+"Korszerű földgáztüzelésű erőmű a Duna mellett."
+],
+[
+"energia",
+"Hőerőmű",
+"Berente",
+20.665,
+48.232,
+"Egykori borsodi szén- és biomassza-erőmű."
+],
+[
+"energia",
+"Hőerőmű",
+"Pécs",
+18.228,
+46.077,
+"Biomassza-tüzelésű erőmű (faapríték, szalma)."
+],
+[
+"energia",
+"Kőolaj-finomító",
+"Százhalombatta",
+18.912,
+47.317,
+"Dunai Finomító, a Barátság és az Adria kőolajvezeték végpontja."
+],
+[
+"energia",
+"Vízerőmű",
+"Tiszalök",
+21.375,
+48.017,
+"Vízlépcső (1954): a Keleti- és Nyugati-főcsatornát táplálja."
+],
+[
+"energia",
+"Vízerőmű",
+"Kisköre",
+20.492,
+47.499,
+"A legnagyobb hazai vízerőmű, a Tisza-tavat duzzasztja."
+],
+[
+"energia",
+"Szélerőművek",
+"Mosonmagyaróvár",
+17.272,
+47.873,
+"A Kisalföld az ország legszelesebb síksága."
+],
+[
+"energia",
+"Szélerőművek",
+"Kulcs",
+18.916,
+47.053,
+"Az első hálózatra termelő hazai szélerőmű helye (2001)."
+],
+[
+"energia",
+"Naperőmű",
+"Mezőcsát",
+20.903,
+47.818,
+"Nagy naperőmű. A napenergia az utóbbi években a leggyorsabban növő áramforrás."
+],
+[
+"energia",
+"Naperőmű",
+"Kaposvár",
+17.789,
+46.356,
+"100 MW-os naperőmű."
+],
+[
+"energia",
+"Geotermikus energia",
+"Szeged",
+20.149,
+46.255,
+"Távfűtés termálvízzel."
+],
+[
+"energia",
+"Geotermikus energia",
+"Hódmezővásárhely",
+20.32,
+46.417,
+"Termálvizes városfűtés."
+],
+[
+"energia",
+"Földgáztároló",
+"Zsana",
+19.663,
+46.38,
+"A legnagyobb hazai földgáztároló."
+],
+[
+"ipar",
+"Járműgyártás",
+"Győr",
+17.634,
+47.684,
+"Audi: motor- és autógyártás."
+],
+[
+"ipar",
+"Járműgyártás",
+"Kecskemét",
+19.692,
+46.908,
+"Mercedes-Benz-autógyár (2012)."
+],
+[
+"ipar",
+"Járműgyártás",
+"Esztergom",
+18.74,
+47.785,
+"Suzuki-autógyár (1991)."
+],
+[
+"ipar",
+"Járműgyártás",
+"Debrecen",
+21.626,
+47.531,
+"BMW-autógyár és akkumulátoripar."
+],
+[
+"ipar",
+"Járműgyártás",
+"Szentgotthárd",
+16.275,
+46.953,
+"Motorgyártás (Opel, ma Stellantis)."
+],
+[
+"ipar",
+"Járműgyártás",
+"Szeged",
+20.149,
+46.255,
+"BYD-autógyár."
+],
+[
+"ipar",
+"Akkumulátoripar",
+"Göd",
+19.134,
+47.683,
+"Samsung SDI akkumulátorgyár."
+],
+[
+"ipar",
+"Akkumulátoripar",
+"Komárom",
+18.122,
+47.742,
+"SK akkumulátorgyár."
+],
+[
+"ipar",
+"Vegyipar",
+"Tiszaújváros",
+21.047,
+47.928,
+"Petrolkémia: műanyag-alapanyag."
+],
+[
+"ipar",
+"Vegyipar",
+"Kazincbarcika",
+20.622,
+48.254,
+"BorsodChem: műanyaggyártás."
+],
+[
+"ipar",
+"Vegyipar",
+"Pétfürdő",
+18.121,
+47.16,
+"Műtrágyagyártás földgázból."
+],
+[
+"ipar",
+"Gyógyszeripar",
+"Budapest",
+19.04,
+47.498,
+"Richter, Egis és más gyárak."
+],
+[
+"ipar",
+"Gyógyszeripar",
+"Debrecen",
+21.626,
+47.531,
+"Gyógyszergyártás (Teva)."
+],
+[
+"ipar",
+"Gyógyszeripar",
+"Tiszavasvári",
+21.368,
+47.957,
+"Gyógyszeralapanyag-gyártás (Alkaloida)."
+],
+[
+"ipar",
+"Kohászat",
+"Dunaújváros",
+18.941,
+46.965,
+"Az 1950-es években épült vasmű városa, a kohászat ma válságban van."
+],
+[
+"ipar",
+"Kohászat",
+"Miskolc",
+20.79,
+48.103,
+"Diósgyőr: egykori vas- és acélgyártás."
+],
+[
+"ipar",
+"Kohászat",
+"Ózd",
+20.281,
+48.219,
+"Egykori vaskohászat, ma szerkezetváltó térség."
+],
+[
+"ipar",
+"Alumíniumipar",
+"Székesfehérvár",
+18.411,
+47.191,
+"Alumíniumhengermű, elektronika, járműalkatrész."
+],
+[
+"ipar",
+"Alumíniumipar",
+"Ajka",
+17.559,
+47.106,
+"Timföldgyár; 2010-ben itt szakadt át a vörösiszap-tározó gátja."
+],
+[
+"ipar",
+"Elektronika",
+"Jászfényszaru",
+19.717,
+47.569,
+"Samsung elektronikai gyár."
+],
+[
+"ipar",
+"Elektronika",
+"Jászberény",
+19.912,
+47.503,
+"Hűtőgépgyártás (Electrolux)."
+],
+[
+"ipar",
+"Gumiipar",
+"Nyíregyháza",
+21.717,
+47.956,
+"Michelin és LEGO üzem."
+],
+[
+"ipar",
+"Gumiipar",
+"Rácalmás",
+18.939,
+47.026,
+"Hankook gumigyár Dunaújváros mellett."
+],
+[
+"ipar",
+"Élelmiszeripar",
+"Kaposvár",
+17.789,
+46.356,
+"Az ország egyetlen működő cukorgyára, húsipar."
+],
+[
+"ipar",
+"Élelmiszeripar",
+"Békéscsaba",
+21.099,
+46.68,
+"Kolbász, konzerv, malomipar."
+],
+[
+"ipar",
+"Élelmiszeripar",
+"Szeged",
+20.149,
+46.255,
+"Szalámi, fűszerpaprika."
+],
+[
+"ipar",
+"Élelmiszeripar",
+"Kalocsa",
+18.983,
+46.523,
+"Fűszerpaprika."
+],
+[
+"ipar",
+"Élelmiszeripar",
+"Szerencs",
+21.201,
+48.163,
+"Csokoládégyártás, egykori cukorgyár."
+],
+[
+"ipar",
+"Üveg- és kerámiaipar",
+"Orosháza",
+20.672,
+46.558,
+"Síküveggyártás."
+],
+[
+"ipar",
+"Üveg- és kerámiaipar",
+"Herend",
+17.752,
+47.133,
+"Porcelánmanufaktúra, hungarikum."
+],
+[
+"ipar",
+"Üveg- és kerámiaipar",
+"Pécs",
+18.228,
+46.077,
+"Zsolnay-porcelán."
+],
+[
+"ipar",
+"Üveg- és kerámiaipar",
+"Hódmezővásárhely",
+20.32,
+46.417,
+"Kerámiaipar, fazekasság."
+],
+[
+"ipar",
+"Logisztika",
+"Budaörs",
+18.961,
+47.461,
+"A főváros körgyűrűjén, autópályák találkozásánál."
+],
+[
+"ipar",
+"Logisztika",
+"Záhony",
+22.179,
+48.403,
+"Átrakóközpont a széles és a normál nyomtáv határán."
+],
+[
+"agrar",
+"Búza és kukorica",
+"Mezőhegyes",
+20.819,
+46.314,
+"Csernozjom talajú, a legjobb szántóföldek közé tartozó Körös–Maros köze."
+],
+[
+"agrar",
+"Búza és kukorica",
+"Hajdúböszörmény",
+21.508,
+47.672,
+"Hajdúsági löszhát, csernozjom."
+],
+[
+"agrar",
+"Búza és kukorica",
+"Sárbogárd",
+18.62,
+46.887,
+"Mezőföldi csernozjom, nagyüzemi gabonatermesztés."
+],
+[
+"agrar",
+"Alma",
+"Nyírbátor",
+22.132,
+47.84,
+"A Nyírség savanyú homokja kedvez az almának, burgonyának, dohánynak."
+],
+[
+"agrar",
+"Burgonya",
+"Demecser",
+21.925,
+48.114,
+"A Nyírség hagyományos terménye."
+],
+[
+"agrar",
+"Kajszibarack",
+"Kecskemét",
+19.692,
+46.908,
+"A Duna–Tisza közi homokhátság gyümölcse."
+],
+[
+"agrar",
+"Meggy",
+"Újfehértó",
+21.683,
+47.801,
+"Fajtanemesítés és termesztés."
+],
+[
+"agrar",
+"Őszibarack",
+"Sióagárd",
+18.654,
+46.391,
+"Dombvidéki gyümölcsösök."
+],
+[
+"agrar",
+"Fűszerpaprika",
+"Szeged",
+20.149,
+46.255,
+"Meleg, napfényes dél-alföldi termesztés."
+],
+[
+"agrar",
+"Fűszerpaprika",
+"Kalocsa",
+18.983,
+46.523,
+"A Duna menti másik paprikakörzet."
+],
+[
+"agrar",
+"Vöröshagyma",
+"Makó",
+20.475,
+46.215,
+"A Maros hordaléktalaján, hungarikum."
+],
+[
+"agrar",
+"Zöldség fólia alatt",
+"Szentes",
+20.257,
+46.652,
+"Termálvízzel fűtött fólia- és üvegházak."
+],
+[
+"agrar",
+"Rizs",
+"Mezőtúr",
+20.63,
+47.0,
+"Öntözött, vízzáró réti és szikes talajokon."
+],
+[
+"agrar",
+"Cukorrépa",
+"Kaposvár",
+17.789,
+46.356,
+"Az egyetlen működő cukorgyár körzete."
+],
+[
+"agrar",
+"Napraforgó",
+"Orosháza",
+20.672,
+46.558,
+"Az ország egyik vezető olajnövénye."
+],
+[
+"agrar",
+"Torma",
+"Létavértes",
+21.876,
+47.385,
+"Az ország fő tormatermő vidéke."
+],
+[
+"agrar",
+"Dinnye",
+"Medgyesegyháza",
+21.028,
+46.498,
+"Napfényes, meleg tenyészidőszak."
+],
+[
+"agrar",
+"Szürke marha, racka juh",
+"Hortobágy",
+21.153,
+47.583,
+"Külterjes állattartás szikes legelőn."
+],
+[
+"agrar",
+"Libatartás",
+"Orosháza",
+20.672,
+46.558,
+"Békési víziszárnyas-tenyésztés, májfeldolgozás."
+],
+[
+"agrar",
+"Halgazdálkodás",
+"Hortobágy",
+21.153,
+47.583,
+"Mesterséges halastavak."
+],
+[
+"bor",
+"Történelmi borvidék",
+"Tokaj",
+21.411,
+48.124,
+"Tokaji borvidék: aszú, vulkáni talaj, őszi párás idő, nemesrothadás."
+],
+[
+"bor",
+"Történelmi borvidék",
+"Eger",
+20.374,
+47.899,
+"Egri borvidék: bikavér, riolittufa-pincék."
+],
+[
+"bor",
+"Történelmi borvidék",
+"Villány",
+18.456,
+45.87,
+"Villányi borvidék: mészkőlejtők, melegkedvelő vörösbor-szőlők."
+],
+[
+"bor",
+"Történelmi borvidék",
+"Szekszárd",
+18.702,
+46.348,
+"Szekszárdi borvidék: lösz, kadarka, bikavér."
+],
+[
+"bor",
+"Történelmi borvidék",
+"Badacsonytomaj",
+17.515,
+46.806,
+"Badacsonyi borvidék: bazaltos tanúhegyek."
+],
+[
+"bor",
+"Történelmi borvidék",
+"Sopron",
+16.598,
+47.68,
+"Soproni borvidék: kékfrankos."
+],
+[
+"bor",
+"Borvidék",
+"Balatonfüred",
+17.889,
+46.957,
+"Balatonfüred–Csopaki borvidék."
+],
+[
+"bor",
+"Borvidék",
+"Kővágóörs",
+17.602,
+46.849,
+"Balaton-felvidéki borvidék."
+],
+[
+"bor",
+"Borvidék",
+"Balatonboglár",
+17.655,
+46.779,
+"Balatonboglári borvidék."
+],
+[
+"bor",
+"Borvidék",
+"Somlóvásárhely",
+17.376,
+47.121,
+"Nagy-Somlói borvidék: bazalt, juhfark."
+],
+[
+"bor",
+"Borvidék",
+"Mór",
+18.209,
+47.372,
+"Móri borvidék: ezerjó."
+],
+[
+"bor",
+"Borvidék",
+"Pannonhalma",
+17.754,
+47.55,
+"Pannonhalmi borvidék, bencés hagyomány."
+],
+[
+"bor",
+"Borvidék",
+"Neszmély",
+18.359,
+47.736,
+"Neszmélyi borvidék."
+],
+[
+"bor",
+"Borvidék",
+"Etyek",
+18.75,
+47.445,
+"Etyek–Budai borvidék: pezsgőalapbor."
+],
+[
+"bor",
+"Borvidék",
+"Gyöngyös",
+19.929,
+47.78,
+"Mátrai borvidék."
+],
+[
+"bor",
+"Borvidék",
+"Bogács",
+20.531,
+47.904,
+"Bükki borvidék."
+],
+[
+"bor",
+"Borvidék",
+"Pécs",
+18.228,
+46.077,
+"Pécsi borvidék: cirfandli."
+],
+[
+"bor",
+"Borvidék",
+"Bonyhád",
+18.532,
+46.298,
+"Tolnai borvidék."
+],
+[
+"bor",
+"Borvidék",
+"Zalaszentgrót",
+17.079,
+46.944,
+"Zalai borvidék."
+],
+[
+"bor",
+"Borvidék",
+"Kiskőrös",
+19.284,
+46.621,
+"Kunsági borvidék: a legnagyobb területű, homoki szőlők."
+],
+[
+"bor",
+"Borvidék",
+"Csongrád",
+20.154,
+46.71,
+"Csongrádi borvidék."
+],
+[
+"bor",
+"Borvidék",
+"Hajós",
+19.117,
+46.398,
+"Hajós–Bajai borvidék, pincefalu."
+],
+[
+"turizmus",
+"Gyógyfürdő",
+"Hévíz",
+17.183,
+46.791,
+"Természetes meleg vizű gyógytó."
+],
+[
+"turizmus",
+"Gyógyfürdő",
+"Hajdúszoboszló",
+21.39,
+47.443,
+"Az Alföld leglátogatottabb fürdővárosa."
+],
+[
+"turizmus",
+"Gyógyfürdő",
+"Bük",
+16.753,
+47.383,
+"Gyógy- és élményfürdő."
+],
+[
+"turizmus",
+"Gyógyfürdő",
+"Sárvár",
+16.934,
+47.252,
+"Gyógy- és arborétumfürdő."
+],
+[
+"turizmus",
+"Gyógyfürdő",
+"Zalakaros",
+17.122,
+46.561,
+"Kőolajkutatás közben talált hévíz."
+],
+[
+"turizmus",
+"Gyógyfürdő",
+"Harkány",
+18.236,
+45.848,
+"Kénes gyógyvíz."
+],
+[
+"turizmus",
+"Gyógyfürdő",
+"Gyula",
+21.275,
+46.644,
+"Várfürdő."
+],
+[
+"turizmus",
+"Gyógyfürdő",
+"Eger",
+20.374,
+47.899,
+"Török és termálfürdő."
+],
+[
+"turizmus",
+"Gyógyfürdő",
+"Budapest",
+19.04,
+47.498,
+"Gyógyfürdőváros: hévforrások a Budai-hegység lábánál."
+],
+[
+"turizmus",
+"Vízpart",
+"Siófok",
+18.054,
+46.907,
+"A Balaton déli partjának központja: sekély, melegebb víz."
+],
+[
+"turizmus",
+"Vízpart",
+"Balatonfüred",
+17.889,
+46.957,
+"Az északi part szívgyógyászati üdülővárosa."
+],
+[
+"turizmus",
+"Vízpart",
+"Tiszafüred",
+20.75,
+47.613,
+"A Tisza-tó öko- és horgászturizmusa."
+],
+[
+"turizmus",
+"Vízpart",
+"Gárdony",
+18.626,
+47.203,
+"A Velencei-tó üdülőközpontja."
+],
+[
+"turizmus",
+"Kulturális turizmus",
+"Szentendre",
+19.076,
+47.668,
+"Barokk kisváros, múzeumok."
+],
+[
+"turizmus",
+"Kulturális turizmus",
+"Visegrád",
+18.97,
+47.785,
+"Királyi palota és fellegvár."
+],
+[
+"turizmus",
+"Kulturális turizmus",
+"Sopron",
+16.598,
+47.68,
+"Középkori belváros."
+],
+[
+"turizmus",
+"Kulturális turizmus",
+"Kőszeg",
+16.541,
+47.389,
+"Vár és történelmi belváros."
+],
+[
+"turizmus",
+"Kulturális turizmus",
+"Gödöllő",
+19.348,
+47.602,
+"Királyi kastély."
+],
+[
+"turizmus",
+"Kulturális turizmus",
+"Keszthely",
+17.246,
+46.768,
+"Festetics-kastély."
+],
+[
+"turizmus",
+"Kulturális turizmus",
+"Mohács",
+18.682,
+45.993,
+"Busójárás, UNESCO szellemi örökség."
+],
+[
+"turizmus",
+"Aktív és hegyvidéki turizmus",
+"Mátraszentimre",
+19.88,
+47.91,
+"Síelés, a legmagasabban fekvő község."
+],
+[
+"turizmus",
+"Aktív és hegyvidéki turizmus",
+"Szilvásvárad",
+20.387,
+48.103,
+"Szalajka-völgy, lipicai ménes."
+],
+[
+"turizmus",
+"Aktív és hegyvidéki turizmus",
+"Aggtelek",
+20.505,
+48.468,
+"Barlangturizmus."
+],
+[
+"np",
+"Nemzeti park",
+"Hortobágy",
+21.153,
+47.583,
+"Hortobágyi Nemzeti Park (1973): az első hazai; szikes puszta, daruvonulás."
+],
+[
+"np",
+"Nemzeti park",
+"Bugac",
+19.682,
+46.689,
+"Kiskunsági Nemzeti Park (1975): homokbuckák, szikes tavak."
+],
+[
+"np",
+"Nemzeti park",
+"Répáshuta",
+20.527,
+48.049,
+"Bükki Nemzeti Park (1977): karsztfennsík, barlangok, erdők."
+],
+[
+"np",
+"Nemzeti park",
+"Jósvafő",
+20.553,
+48.482,
+"Aggteleki Nemzeti Park (1985): cseppkőbarlangok."
+],
+[
+"np",
+"Nemzeti park",
+"Sarród",
+16.861,
+47.634,
+"Fertő–Hanság Nemzeti Park (1991): szikes tó, nádas, láp."
+],
+[
+"np",
+"Nemzeti park",
+"Decs",
+18.76,
+46.284,
+"Duna–Dráva Nemzeti Park (1996): Gemenc ártéri erdői."
+],
+[
+"np",
+"Nemzeti park",
+"Szarvas",
+20.552,
+46.862,
+"Körös–Maros Nemzeti Park (1997): túzok, szikesek, löszgyep."
+],
+[
+"np",
+"Nemzeti park",
+"Köveskál",
+17.606,
+46.881,
+"Balaton-felvidéki Nemzeti Park (1997): tanúhegyek, Káli-medence, Tihany."
+],
+[
+"np",
+"Nemzeti park",
+"Szokolya",
+19.006,
+47.868,
+"Duna–Ipoly Nemzeti Park (1997): Börzsöny, Pilis, Dunakanyar."
+],
+[
+"np",
+"Nemzeti park",
+"Őriszentpéter",
+16.418,
+46.842,
+"Őrségi Nemzeti Park (2002): szeres falvak, erdők."
+],
+[
+"vo",
+"Világörökség",
+"Budapest",
+19.04,
+47.498,
+"Duna-part, Várnegyed (1987), Andrássy út és a Millenniumi földalatti (2002)."
+],
+[
+"vo",
+"Világörökség",
+"Hollókő",
+19.592,
+47.997,
+"Ófalu, palóc építészet (1987)."
+],
+[
+"vo",
+"Világörökség",
+"Aggtelek",
+20.505,
+48.468,
+"Az Aggteleki- és a Szlovák-karszt barlangjai (1995), természeti világörökség."
+],
+[
+"vo",
+"Világörökség",
+"Pannonhalma",
+17.754,
+47.55,
+"Ezeréves bencés főapátság (1996)."
+],
+[
+"vo",
+"Világörökség",
+"Hortobágy",
+21.153,
+47.583,
+"Puszta, kultúrtáj (1999)."
+],
+[
+"vo",
+"Világörökség",
+"Pécs",
+18.228,
+46.077,
+"Ókeresztény sírkamrák (2000)."
+],
+[
+"vo",
+"Világörökség",
+"Fertőrákos",
+16.653,
+47.716,
+"Fertő kultúrtáj, Ausztriával közös (2001)."
+],
+[
+"vo",
+"Világörökség",
+"Tokaj",
+21.411,
+48.124,
+"Tokaj-hegyaljai történelmi borvidék (2002)."
+],
+[
+"kozl",
+"Nemzetközi repülőtér",
+"Vecsés",
+19.264,
+47.407,
+"Budapest Liszt Ferenc repülőtér."
+],
+[
+"kozl",
+"Nemzetközi repülőtér",
+"Debrecen",
+21.626,
+47.531,
+"Debreceni nemzetközi repülőtér."
+],
+[
+"kozl",
+"Nemzetközi repülőtér",
+"Sármellék",
+17.168,
+46.708,
+"Hévíz–Balaton repülőtér."
+],
+[
+"kozl",
+"Dunai kikötő",
+"Győr",
+17.634,
+47.684,
+"Győr–Gönyű kikötő, a Duna–Majna–Rajna víziút része."
+],
+[
+"kozl",
+"Dunai kikötő",
+"Budapest",
+19.04,
+47.498,
+"Csepeli szabadkikötő."
+],
+[
+"kozl",
+"Dunai kikötő",
+"Dunaújváros",
+18.941,
+46.965,
+"Ipari kikötő."
+],
+[
+"kozl",
+"Dunai kikötő",
+"Baja",
+18.952,
+46.179,
+"Gabonakikötő."
+],
+[
+"kozl",
+"Dunai kikötő",
+"Mohács",
+18.682,
+45.993,
+"Határkikötő."
+],
+[
+"kozl",
+"Határátkelő, tranzit",
+"Hegyeshalom",
+17.156,
+47.914,
+"A Bécs–Budapest tengely kapuja."
+],
+[
+"kozl",
+"Határátkelő, tranzit",
+"Záhony",
+22.179,
+48.403,
+"Ukrán határ, nyomtávváltás."
+],
+[
+"kozl",
+"Határátkelő, tranzit",
+"Röszke",
+20.035,
+46.187,
+"M5, szerb határ."
+],
+[
+"kozl",
+"Határátkelő, tranzit",
+"Ártánd",
+21.757,
+47.125,
+"Román határ, Nagyvárad felé."
+],
+[
+"kozl",
+"Határátkelő, tranzit",
+"Letenye",
+16.723,
+46.433,
+"M7, horvát határ, az Adria felé."
+],
+[
+"kozl",
+"Vasúti csomópont",
+"Szolnok",
+20.195,
+47.175,
+"Az Alföld legfontosabb vasúti csomópontja."
+],
+[
+"kozl",
+"Vasúti csomópont",
+"Hatvan",
+19.674,
+47.668,
+"Miskolc és Salgótarján felé ágazó vonalak."
+],
+[
+"kozl",
+"Vasúti csomópont",
+"Székesfehérvár",
+18.411,
+47.191,
+"Dunántúli vasúti csomópont."
+],
+[
+"kozl",
+"Vasúti csomópont",
+"Celldömölk",
+17.152,
+47.258,
+"Nyugat-dunántúli csomópont."
+],
+[
+"kozl",
+"Vasúti csomópont",
+"Dombóvár",
+18.133,
+46.378,
+"Dél-dunántúli csomópont."
+],
+[
+"neprajz",
+"Néprajzi csoport",
+"Hollókő",
+19.592,
+47.997,
+"Palócok: Nógrád, Heves."
+],
+[
+"neprajz",
+"Néprajzi csoport",
+"Mezőkövesd",
+20.566,
+47.81,
+"Matyók: hímzés, UNESCO szellemi örökség."
+],
+[
+"neprajz",
+"Néprajzi csoport",
+"Kalocsa",
+18.983,
+46.523,
+"Kalocsai Sárköz: hímzés, pingálás."
+],
+[
+"neprajz",
+"Néprajzi csoport",
+"Decs",
+18.76,
+46.284,
+"Tolnai Sárköz: szőttes."
+],
+[
+"neprajz",
+"Néprajzi csoport",
+"Jászberény",
+19.912,
+47.503,
+"Jászok."
+],
+[
+"neprajz",
+"Néprajzi csoport",
+"Karcag",
+20.924,
+47.315,
+"Kunok (Nagykunság)."
+],
+[
+"neprajz",
+"Néprajzi csoport",
+"Hajdúböszörmény",
+21.508,
+47.672,
+"Hajdúk: félkör alakú, kétbeltelkes településszerkezet."
+],
+[
+"neprajz",
+"Néprajzi csoport",
+"Őriszentpéter",
+16.418,
+46.842,
+"Őrség: szeres települések."
+],
+[
+"neprajz",
+"Néprajzi csoport",
+"Zalalövő",
+16.585,
+46.846,
+"Göcsej és Hetés."
+],
+[
+"neprajz",
+"Néprajzi csoport",
+"Mohács",
+18.682,
+45.993,
+"Sokacok, busójárás."
+],
+[
+"neprajz",
+"Nemzetiség",
+"Békéscsaba",
+21.099,
+46.68,
+"Szlovákok (Tótkomlós, Szarvas is)."
+],
+[
+"neprajz",
+"Nemzetiség",
+"Bóly",
+18.516,
+45.969,
+"Németek: Tolna, Baranya, Budapest környéke, Bakony."
+],
+[
+"neprajz",
+"Nemzetiség",
+"Gyula",
+21.275,
+46.644,
+"Románok a keleti határsávban."
+],
+[
+"neprajz",
+"Nemzetiség",
+"Szentpéterfa",
+16.479,
+47.094,
+"Horvátok a nyugati és déli határ mentén."
+],
+[
+"neprajz",
+"Nemzetiség",
+"Felsőszölnök",
+16.165,
+46.878,
+"Szlovének a Vendvidéken."
+],
+[
+"neprajz",
+"Nemzetiség",
+"Lórév",
+18.897,
+47.116,
+"Szerbek a Csepel-szigeten."
+],
+[
+"kornyezet",
+"Környezeti probléma",
+"Kolontár",
+17.474,
+47.087,
+"Vörösiszap-katasztrófa (2010): 10 halott, súlyos talaj- és vízszennyezés."
+],
+[
+"kornyezet",
+"Környezeti probléma",
+"Tiszalök",
+21.375,
+48.017,
+"Tiszai ciánszennyezés (2000), amely Romániából érkezett: a folyó több országot köt össze."
+],
+[
+"kornyezet",
+"Környezeti probléma",
+"Bugac",
+19.682,
+46.689,
+"A Homokhátság kiszáradása: süllyedő talajvíz, aszály."
+],
+[
+"kornyezet",
+"Környezeti probléma",
+"Dunasziget",
+17.355,
+47.942,
+"A Szigetköz vízhiánya a bősi erőmű vízelterelése óta (1992)."
+],
+[
+"kornyezet",
+"Környezeti probléma",
+"Budapest",
+19.04,
+47.498,
+"Közlekedési légszennyezés, zaj, téli szmog."
+],
+[
+"kornyezet",
+"Környezeti probléma",
+"Miskolc",
+20.79,
+48.103,
+"Szálló por a Sajó völgyében: lakossági szilárd tüzelés, medencehelyzet."
+],
+[
+"kornyezet",
+"Környezeti probléma",
+"Zalavár",
+17.157,
+46.67,
+"Kis-Balaton: a Zala tápanyagterhelésének kiszűrése."
+],
+[
+"kornyezet",
+"Környezeti probléma",
+"Gyomaendrőd",
+20.826,
+46.936,
+"Belvíz és aszály ugyanazon a vidéken."
+],
+[
+"hegy",
+"Csúcs",
+"Kékes",
+20.0083,
+47.8722,
+"Kékes, 1014 m, Mátra: az ország legmagasabb pontja."
+],
+[
+"hegy",
+"Csúcs",
+"Galya-tető",
+19.921,
+47.916,
+"Galya-tető, 964 m, Mátra."
+],
+[
+"hegy",
+"Csúcs",
+"Istállós-kő",
+20.43,
+48.07,
+"Istállós-kő, 959 m, Bükk."
+],
+[
+"hegy",
+"Csúcs",
+"Csóványos",
+18.898,
+47.943,
+"Csóványos, 938 m, Börzsöny."
+],
+[
+"hegy",
+"Csúcs",
+"Nagy-Milic",
+21.445,
+48.575,
+"Nagy-Milic, 895 m, Zempléni-hegység."
+],
+[
+"hegy",
+"Csúcs",
+"Írott-kő",
+16.434,
+47.352,
+"Írott-kő, 882 m, Kőszegi-hegység: a Dunántúl legmagasabb pontja."
+],
+[
+"hegy",
+"Csúcs",
+"Pilis-tető",
+18.872,
+47.69,
+"Pilis-tető, 756 m, Pilis."
+],
+[
+"hegy",
+"Csúcs",
+"Kőris-hegy",
+17.755,
+47.294,
+"Kőris-hegy, 709 m, Bakony."
+],
+[
+"hegy",
+"Csúcs",
+"Dobogó-kő",
+18.897,
+47.722,
+"Dobogó-kő, 700 m, Visegrádi-hegység."
+],
+[
+"hegy",
+"Csúcs",
+"Zengő",
+18.366,
+46.181,
+"Zengő, 682 m, Mecsek."
+],
+[
+"hegy",
+"Csúcs",
+"Naszály",
+19.147,
+47.838,
+"Naszály, 652 m, Cserhát."
+],
+[
+"hegy",
+"Csúcs",
+"Gerecse",
+18.485,
+47.688,
+"Gerecse, 634 m, Gerecse."
+],
+[
+"hegy",
+"Csúcs",
+"János-hegy",
+18.959,
+47.518,
+"János-hegy, 527 m, Budai-hegység."
+],
+[
+"hegy",
+"Csúcs",
+"Tokaji-hegy (Kopasz-hegy)",
+21.38,
+48.121,
+"Tokaji-hegy (Kopasz-hegy), 512 m."
+],
+[
+"hegy",
+"Csúcs",
+"Nagy-Csákány",
+18.396,
+47.413,
+"Nagy-Csákány, 487 m, Vértes."
+],
+[
+"hegy",
+"Csúcs",
+"Szársomlyó",
+18.41,
+45.853,
+"Szársomlyó, 442 m, Villányi-hegység."
+],
+[
+"hegy",
+"Csúcs",
+"Badacsony",
+17.497,
+46.803,
+"Badacsony, 437 m, bazaltsapkás tanúhegy."
+],
+[
+"hegy",
+"Legalacsonyabb pont",
+"Gyálarét (Szeged)",
+20.11,
+46.19,
+"Gyálarét (Szeged), 75,8 m: az ország legmélyebb pontja."
+],
+[
+"antropo",
+"Külszíni bánya",
+"Visontai külfejtés",
+20.027,
+47.78,
+"Több négyzetkilométeres lignitgödör és mellette magasra feltöltött meddőhányó. A bánya a talajvizet is elszívja, utána rekultiválják: erdő, tó, naperőmű kerül a helyére."
+],
+[
+"antropo",
+"Külszíni bánya",
+"Bükkábrányi külfejtés",
+20.683,
+47.888,
+"Lignitbánya. 2007-ben kb. 7 millió éves mocsárciprusok törzsei kerültek elő belőle."
+],
+[
+"antropo",
+"Külszíni bánya",
+"Gánti bauxitbánya",
+18.388,
+47.391,
+"Felhagyott külfejtés, ma földtani park: holdbéli, vörös táj."
+],
+[
+"antropo",
+"Külszíni bánya",
+"Naszály kőbányája",
+19.13,
+47.83,
+"A cementgyártás mészkőbányája szinte levágta a hegy oldalát."
+],
+[
+"antropo",
+"Külszíni bánya",
+"Szársomlyó",
+18.41,
+45.855,
+"Mészkőbánya az egyik legértékesebb védett hegyen."
+],
+[
+"antropo",
+"Külszíni bánya",
+"Recski mélyszint",
+20.11,
+47.936,
+"Rézérc-kutatás aknái és meddője a Mátra lábánál."
+],
+[
+"antropo",
+"Meddőhányó, zagytér",
+"Salgótarján környéki meddőhányók",
+19.801,
+48.096,
+"Szénbányászat kúp alakú hányói a völgyekben."
+],
+[
+"antropo",
+"Meddőhányó, zagytér",
+"Pécsi uránbánya hányói",
+18.125,
+46.083,
+"Az uránbányászat zagytározóit lefedték, a környezetüket ma is figyelik."
+],
+[
+"antropo",
+"Meddőhányó, zagytér",
+"Ajkai vörösiszap-tározók",
+17.559,
+47.106,
+"A timföldgyártás lúgos hulladéka. 2010-ben az egyik kazetta gátja átszakadt."
+],
+[
+"antropo",
+"Meddőhányó, zagytér",
+"Tatabányai meddők",
+18.398,
+47.584,
+"Szénbányászati hányók, süllyedések, karsztvízszint-csökkenés."
+],
+[
+"antropo",
+"Folyószabályozás",
+"Tisza-szabályozás",
+20.35,
+47.05,
+"A 19. században több mint 100 kanyart vágtak át, a folyó kb. 400 km-rel rövidebb lett. Az ártér összeszűkült, holtágak, gátak, gyorsabb árhullám és mélyülő meder maradt utána."
+],
+[
+"antropo",
+"Folyószabályozás",
+"Körösök szabályozása",
+20.95,
+46.93,
+"Átvágott kanyarok, csatornák, duzzasztók (Békésszentandrás)."
+],
+[
+"antropo",
+"Folyószabályozás",
+"Szigetköz, bősi vízelterelés",
+17.355,
+47.942,
+"1992 óta a Duna vizének nagy része a szlovák üzemvízcsatornán folyik. A mellékágakat mesterségesen kell vízzel pótolni."
+],
+[
+"antropo",
+"Folyószabályozás",
+"Rába-szabályozás",
+17.2,
+47.5,
+"Egyenesre vágott alsó szakasz, töltések a Kisalföldön."
+],
+[
+"antropo",
+"Lecsapolás",
+"Ecsedi-láp",
+22.384,
+47.862,
+"Európa egyik legnagyobb lápja volt, az 1890-es években csapolták le. Ma szántó."
+],
+[
+"antropo",
+"Lecsapolás",
+"Hanság",
+17.249,
+47.69,
+"Lecsapolt láp a Fertő mellett, egy részét újra elárasztják."
+],
+[
+"antropo",
+"Lecsapolás",
+"Nagy- és Kis-Sárrét",
+21.212,
+47.108,
+"A Berettyó és a Körösök mocsárvilága volt."
+],
+[
+"antropo",
+"Lecsapolás",
+"Nagyberek",
+17.495,
+46.718,
+"A Balaton egykori öble, lecsapolt berek."
+],
+[
+"antropo",
+"Víztározó, mesterséges tó",
+"Tisza-tó",
+20.66,
+47.6,
+"A kiskörei vízlépcső hozta létre 1973 után, 127 km²."
+],
+[
+"antropo",
+"Víztározó, mesterséges tó",
+"Lázbérci-víztározó",
+20.484,
+48.181,
+"Ivóvíztározó a Bükkben."
+],
+[
+"antropo",
+"Víztározó, mesterséges tó",
+"Deseda",
+17.789,
+46.356,
+"Duzzasztott üdülőtó Kaposvár mellett."
+],
+[
+"antropo",
+"Víztározó, mesterséges tó",
+"Orfűi-tavak",
+18.155,
+46.138,
+"Völgyzáró gátakkal felduzzasztott tósor a Mecsekben."
+],
+[
+"antropo",
+"Csatorna",
+"Keleti-főcsatorna",
+21.35,
+47.75,
+"98 km hosszú öntözőcsatorna Tiszalöktől a Berettyóig."
+],
+[
+"antropo",
+"Csatorna",
+"Sió-csatorna",
+18.35,
+46.65,
+"A Balaton vizét a Dunába vezeti. Zsilipje 1863 óta szabályozza a tó vízszintjét."
+],
+[
+"antropo",
+"Csatorna",
+"Duna-völgyi-főcsatorna",
+19.1,
+46.75,
+"Belvízelvezető csatorna: a táj kiszárításában is szerepet kapott."
+],
+[
+"antropo",
+"Beépítés, teraszok",
+"Budapesti agglomeráció",
+19.04,
+47.498,
+"Összefüggő beépítés, burkolt felszín, városi hősziget."
+],
+[
+"antropo",
+"Beépítés, teraszok",
+"Tokaj-hegyaljai szőlőteraszok",
+21.346,
+48.13,
+"Kőfalakkal támasztott teraszok a lejtőkön."
+],
+[
+"antropo",
+"Beépítés, teraszok",
+"Kunhalmok",
+20.924,
+47.315,
+"Rézkori–középkori sírdombok, a legrégebbi mesterséges domborzati formák az Alföldön. Törvény védi őket."
+],
+[
+"vulkan",
+"Miocén andezit- és riolitvulkán",
+"Börzsöny",
+18.9,
+47.94,
+"Kb. 15–16 millió éves andezites vulkán, közepén a lepusztult kaldera pereme (Csóványos)."
+],
+[
+"vulkan",
+"Miocén andezit- és riolitvulkán",
+"Visegrádi-hegység (Keserűs-hegy)",
+18.93,
+47.735,
+"Kb. 15–16 millió éves, patkó alakban beszakadt vulkán. A Dunakanyar formáját is ez alakította."
+],
+[
+"vulkan",
+"Miocén andezit- és riolitvulkán",
+"Mátra",
+20.0,
+47.88,
+"Rétegvulkáni hegység, fő működése kb. 16–14 millió éve zajlott."
+],
+[
+"vulkan",
+"Miocén andezit- és riolitvulkán",
+"Cserhát",
+19.6,
+47.98,
+"Andezitlávák és telérek, kb. 15 millió évesek."
+],
+[
+"vulkan",
+"Miocén andezit- és riolitvulkán",
+"Tokaji-hegység",
+21.4,
+48.38,
+"Kb. 15–9 millió éves riolit és andezit. Málladékán terem a tokaji szőlő."
+],
+[
+"vulkan",
+"Miocén andezit- és riolitvulkán",
+"Tokaji Nagy-hegy",
+21.38,
+48.12,
+"Dácitvulkán a Tisza és a Bodrog összefolyásánál."
+],
+[
+"vulkan",
+"Miocén andezit- és riolitvulkán",
+"Bükkalja (tufák)",
+20.55,
+47.93,
+"Kb. 18–14 millió éve óriási robbanásos kitörések ignimbritje borította be. Kaptárkövek, barlanglakások, borospincék készültek belőle."
+],
+[
+"vulkan",
+"Pliocén–pleisztocén bazaltvulkán",
+"Badacsony",
+17.497,
+46.803,
+"Kb. 3–4 millió éves bazalt. Tanúhegy: a lávasapka megvédte a laza üledéket."
+],
+[
+"vulkan",
+"Pliocén–pleisztocén bazaltvulkán",
+"Szent György-hegy",
+17.45,
+46.84,
+"Bazaltorgonák, tanúhegy."
+],
+[
+"vulkan",
+"Pliocén–pleisztocén bazaltvulkán",
+"Tihany",
+17.88,
+46.91,
+"A legidősebb itteni bazaltvulkán, kb. 8 millió éves. Víz és magma találkozása robbantotta ki, utána hévforrások kúpjai épültek."
+],
+[
+"vulkan",
+"Pliocén–pleisztocén bazaltvulkán",
+"Kab-hegy",
+17.655,
+47.045,
+"A Bakony nagy bazaltpajzsa, 599 m."
+],
+[
+"vulkan",
+"Pliocén–pleisztocén bazaltvulkán",
+"Hegyes-tű",
+17.647,
+46.887,
+"Kb. 8 millió éves vulkáni kürtő kitöltése, oszlopos bazalt."
+],
+[
+"vulkan",
+"Pliocén–pleisztocén bazaltvulkán",
+"Tátika",
+17.27,
+46.92,
+"Bazaltkúp a Keszthelyi-hegység mellett."
+],
+[
+"vulkan",
+"Pliocén–pleisztocén bazaltvulkán",
+"Somló",
+17.37,
+47.145,
+"Tanúhegy a Marcal-medence peremén, 431 m."
+],
+[
+"vulkan",
+"Pliocén–pleisztocén bazaltvulkán",
+"Ság-hegy",
+17.115,
+47.232,
+"Celldömölk mellett, bányászat tárta fel a kráter belsejét. Kb. 5 millió éves."
+],
+[
+"vulkan",
+"Pliocén–pleisztocén bazaltvulkán",
+"Medves",
+19.85,
+48.17,
+"Közép-Európa egyik legnagyobb bazaltfennsíkja Salgótarjánnál."
+],
+[
+"vulkan",
+"Pliocén–pleisztocén bazaltvulkán",
+"Salgó és Somoskő",
+19.855,
+48.155,
+"Kürtőkitöltések, Somoskőn hajlott bazaltoszlopok."
+],
+[
+"vulkan",
+"Idősebb vulkán",
+"Recsk (Lahóca)",
+20.09,
+47.93,
+"Kb. 30–35 millió éves andezit, rézérccel."
+],
+[
+"vulkan",
+"Idősebb vulkán",
+"Velencei-hegység (Nadap)",
+18.62,
+47.26,
+"Eocén andezitvulkán maradványa a gránit szomszédságában."
+],
+[
+"vulkan",
+"Idősebb vulkán",
+"Komló",
+18.26,
+46.19,
+"Andezit és kréta kori bazalt a Mecsekben."
+],
+[
+"vulkan",
+"Eltemetett vulkán",
+"Nyírség alatt",
+21.9,
+47.9,
+"Fiatal üledék alá temetett miocén vulkánsor, csak fúrásokból ismerjük."
+],
+[
+"vulkan",
+"Eltemetett vulkán",
+"Pásztori",
+17.27,
+47.56,
+"A Kisalföld üledékei alá temetett nagy vulkán."
+],
+[
+"vulkan",
+"Eltemetett vulkán",
+"Kecel",
+19.25,
+46.53,
+"Bazaltvulkán a Duna–Tisza köze mélyén."
+],
+[
+"karszt",
+"Barlang, karsztforma",
+"Baradla-barlang",
+20.505,
+48.475,
+"Az ország leghosszabb cseppkőbarlangja, Szlovákiában Domica néven folytatódik."
+],
+[
+"karszt",
+"Barlang, karsztforma",
+"Bükk-fennsík",
+20.5,
+48.08,
+"Töbrök, víznyelők, zsombolyok 700–900 m magasan."
+],
+[
+"karszt",
+"Barlang, karsztforma",
+"István-lápa",
+20.63,
+48.07,
+"Az egyik legmélyebb hazai barlang a Bükkben."
+],
+[
+"karszt",
+"Barlang, karsztforma",
+"Pál-völgyi-barlang",
+19.016,
+47.533,
+"Hévizek oldotta labirintus Budapest alatt."
+],
+[
+"karszt",
+"Barlang, karsztforma",
+"Szemlő-hegyi-barlang",
+19.024,
+47.529,
+"Borsókövek, gipszkristályok: termálkarsztos barlang."
+],
+[
+"karszt",
+"Barlang, karsztforma",
+"Tapolcai-tavasbarlang",
+17.44,
+46.883,
+"Csónakázható karsztvíz szintjén kialakult barlang."
+],
+[
+"karszt",
+"Barlang, karsztforma",
+"Abaligeti-barlang",
+18.115,
+46.137,
+"Patakos barlang a Mecsekben."
+],
+[
+"karszt",
+"Barlang, karsztforma",
+"Tatai források",
+18.328,
+47.652,
+"Karsztforrások. A szénbányák vízkiemelése miatt elapadtak, ma visszatérnek."
+],
+[
+"karszt",
+"Barlang, karsztforma",
+"Miskolctapolca",
+20.75,
+48.06,
+"Melegvizes barlangfürdő a Bükk peremén."
+]
+],
+"makro": {
+"Alföld": {
+"Felszín": "Tökéletes és hullámos síkság. Medencealjzata mélyre süllyedt, a Pannon-tenger, majd a folyók töltötték fel. Futóhomokos, löszös és ártéri síkságok váltakoznak.",
+"Éghajlat": "A legmelegebb, legnaposabb, legszárazabb nagytáj, nagy hőingással. A Tisza mentén évi 500–550 mm csapadék hullik.",
+"Vízrajz": "Duna, Tisza és mellékfolyóik; szikes tavak, Tisza-tó. Gyakori a belvíz és az aszály is. Bőséges rétegvíz és termálvíz.",
+"Talaj": "Csernozjom a löszön, homoktalaj a homokhátságon és a Nyírségben, szikes a Hortobágyon, öntés- és réti talaj az ártereken.",
+"Ásványkincs": "Kőolaj, földgáz (Algyő, Hajdúszoboszló), termálvíz.",
+"Gazdaság": "Az ország éléskamrája: búza, kukorica, napraforgó, paprika, gyümölcs. Élelmiszeripar, járműipar (Kecskemét, Debrecen), gyógyfürdők.",
+"Települések": "Kevés, nagy határú mezőváros, tanyák, szabályos hajdúvárosok. Debrecen, Szeged, Kecskemét, Nyíregyháza.",
+"Környezeti gond": "Homokhátság kiszáradása, aszály, belvíz, szikesedés."
+},
+"Kisalföld": {
+"Felszín": "Feltöltött medence: hordalékkúp-síkság (Győri-medence, Marcal-medence), peremein kavicstakaró, délen bazaltos tanúhegyek.",
+"Éghajlat": "Mérsékelten meleg, szeles, az Alföldnél kiegyenlítettebb. Évi 530–600 mm csapadék.",
+"Vízrajz": "Duna, Mosoni-Duna, Rába, Rábca, Marcal; Fertő, Hanság. A Szigetköz kavicsa óriási ivóvízkészletet rejt.",
+"Talaj": "Öntés- és réti talaj, csernozjom, a Hanságban láptalaj.",
+"Ásványkincs": "Kavics, tőzeg, termálvíz.",
+"Gazdaság": "Fejlett gabona- és cukorrépa-termesztés, tejelő szarvasmarha. Győr: járműipar (Audi). Szélerőművek.",
+"Települések": "Győr, Mosonmagyaróvár, Pápa. A Bécs–Budapest tengely mentén fekszik.",
+"Környezeti gond": "A Szigetköz vízhiánya a bősi erőmű óta."
+},
+"Alpokalja": {
+"Felszín": "Az Alpok keleti nyúlványa: kristályos pala és gneisz a Soproni- és a Kőszegi-hegységben, kavicstakarós dombok, fennsíkok a Vasi-dombvidéken.",
+"Éghajlat": "Hűvös nyár, enyhébb tél, évi 650–800 mm csapadék, a legkiegyenlítettebb éghajlat.",
+"Vízrajz": "Rába, Répce, Gyöngyös. Sűrű patakhálózat.",
+"Talaj": "Savanyú, agyagbemosódásos barna erdőtalaj.",
+"Ásványkincs": "Szegényes; egykori barnakőszén (Brennbergbánya), termálvíz (Bük, Sárvár).",
+"Gazdaság": "Erdőgazdálkodás, állattartás, járműipar (Szentgotthárd, Szombathely), gyógy- és bevásárlóturizmus, osztrák munkavállalás.",
+"Települések": "Aprófalvak, az Őrségben szeres települések. Sopron, Szombathely, Kőszeg.",
+"Környezeti gond": "A Rába határon túlról érkező szennyezése, a Fertő vízszintje."
+},
+"Dunántúli-dombvidék": {
+"Felszín": "Lösszel, homokkal fedett, völgyekkel szabdalt dombság, benne két szigethegység: a Mecsek és a Villányi-hegység.",
+"Éghajlat": "Nyugaton csapadékos (700 mm fölött), délen enyhe, mediterrán hatású.",
+"Vízrajz": "Balaton, Zala, Kapos, Sió, a peremen Dráva és Mura.",
+"Talaj": "Barna erdőtalaj, keleten csernozjom, Belső-Somogyban homok.",
+"Ásványkincs": "Zalai kőolaj, mecseki feketekőszén és urán (bezárt bányák).",
+"Gazdaság": "Vegyes mezőgazdaság, szőlő (Villány, Szekszárd, Balatonboglár), erdők, élelmiszeripar (Kaposvár), balatoni turizmus, Hévíz a peremen.",
+"Települések": "Az ország legjellegzetesebb aprófalvas vidéke. Pécs, Kaposvár, Zalaegerszeg, Szekszárd.",
+"Környezeti gond": "Talajerózió, a Balaton tápanyagterhelése, fogyó aprófalvak."
+},
+"Dunántúli-középhegység": {
+"Felszín": "Töréses röghegységek sora a Keszthelyi-hegységtől a Dunakanyarig: triász dolomit és mészkő, bazaltvulkánok, gránit a Velencei-hegységben. Tagjait árkok választják el (Móri-árok).",
+"Éghajlat": "A síkságnál hűvösebb; a Bakony csapadékos (700–800 mm).",
+"Vízrajz": "Kevés felszíni víz, bő karsztvíz, karsztforrások (Tata, Tapolca).",
+"Talaj": "Rendzina (mészkőn), barna erdőtalaj.",
+"Ásványkincs": "Bauxit, mangánérc (Úrkút), barnakőszén (Tatabánya, Dorog, Ajka), mészkő, dolomit.",
+"Gazdaság": "A bányászat helyét jármű-, elektronikai és alumíniumipar vette át. Borvidékek, balatoni turizmus.",
+"Települések": "Veszprém, Tatabánya, Ajka, Várpalota.",
+"Környezeti gond": "Bányászati karsztvízsüllyesztés öröksége, vörösiszap (Kolontár, 2010)."
+},
+"Északi-középhegység": {
+"Felszín": "Vulkáni hegységek (Visegrádi-hegység*, Börzsöny, Cserhát, Mátra, Tokaji-hegység) és mészkőhegységek (Bükk, Aggteleki-karszt), közöttük medencék.",
+"Éghajlat": "A leghűvösebb nagytáj, a Kékesen 6–7 °C az évi középhőmérséklet. A csúcsokon 750–800 mm csapadék.",
+"Vízrajz": "Ipoly, Zagyva, Sajó, Hernád, Bodrog. Karsztforrások, barlangok (Baradla).",
+"Talaj": "Barna erdőtalaj, vulkáni kőzeteken termékeny szőlőtalaj, mészkövön rendzina.",
+"Ásványkincs": "Lignit (Visonta, Bükkábrány), barnakőszén (bezárt), recski rézérc, perlit, zeolit, építőkő.",
+"Gazdaság": "A régi északi iparvidék válsága után vegyipar (Tiszaújváros, Kazincbarcika), járműalkatrész, borászat (Eger, Tokaj), turizmus.",
+"Települések": "Miskolc, Eger, Salgótarján, Ózd. A Csereháton aprófalvak.",
+"Környezeti gond": "Ipari örökség, szálló por a Sajó völgyében, tartós munkanélküliség."
+}
+},
+"tema": [
+{
+"c": "7.1. A Kárpát-medencében",
+"r": "nagytaj",
+"p": [
+[
+"Á",
+"Magyarország Közép-Európában, a Kárpát-medence közepén fekszik, tengerpartja nincs. Területe 93 023 km².",
+""
+],
+[
+"Á",
+"Hét szomszédja: Szlovákia, Ukrajna, Románia, Szerbia, Horvátország, Szlovénia, Ausztria. A leghosszabb határszakasz a szlovák, a legrövidebb a szlovén.",
+""
+],
+[
+"K",
+"Földrajzi helyzete: északi szélesség 45,7°–48,6°, keleti hosszúság 16°–23°.",
+""
+],
+[
+"K",
+"A medencejelleg következményei: összefutó folyók, árvízveszély, sok hévíz, hőmérsékleti fordulat (inverzió), megrekedő légszennyezés.",
+"aljzat"
+],
+[
+"K",
+"Folyóink zöme határon túlról érkezik, ezért vízmennyiségünk és vízminőségünk a szomszédoktól is függ.",
+"viz"
+],
+[
+"E",
+"A Kárpát-medence nemzetiségi összetétele a török kor utáni betelepítésekkel, majd a trianoni határokkal alakult ki. A legnagyobb határon túli magyar közösség Erdélyben él.",
+"neprajz"
+],
+[
+"E",
+"Nyitott határ: a sík, folyómenti határszakaszok kedveznek a tranzitforgalomnak és a határ menti együttműködésnek, de a szennyezés terjedésének is.",
+"kozl"
+]
+]
+},
+{
+"c": "7.2. Természeti adottságok",
+"r": "kozet",
+"p": [
+[
+"Á",
+"Felszínünk túlnyomó része 200 m alatti síkság. A legmagasabb pont a Kékes (1014 m), a legalacsonyabb Gyálarét (75,8 m).",
+"domborzat"
+],
+[
+"K",
+"Földtörténet: óidő – gránit (Velencei-hegység, Mórágy), perm homokkő; középidő – mészkő, dolomit, bauxit; újidő – vulkánosság, Pannon-tenger, lösz, futóhomok.",
+"kozet"
+],
+[
+"K",
+"A medence a kéreg elvékonyodása miatt süllyedt be. Az aljzat a Makói-árokban 6000 m-nél is mélyebben van, a feltöltést a Pannon-tenger és a folyók végezték.",
+"aljzat"
+],
+[
+"K",
+"Az elvékonyodott kéreg miatt a geotermikus gradiens nagy: nálunk 100 méterenként kb. 5 °C, a világátlag 3 °C. Ezért sok a hévizünk.",
+"energia"
+],
+[
+"K",
+"Éghajlatunk nedves kontinentális, óceáni, szárazföldi és mediterrán hatások találkoznak. Az évi középhőmérséklet 10–12 °C.",
+"ho"
+],
+[
+"K",
+"A csapadék délnyugatról északkelet felé csökken, a hegységekben nő. A legszárazabb a Közép-Tisza-vidék.",
+"csapadek"
+],
+[
+"K",
+"A nyári félév csapadékosabb, a júniusi csúcs után augusztusban gyakori az aszály.",
+"csapadek"
+],
+[
+"Á",
+"Uralkodó szelünk északnyugati, a Tiszántúlon északkeleti is gyakori.",
+"szel"
+],
+[
+"K",
+"Felszín alatti vizek: talajvíz, rétegvíz, hévíz, karsztvíz. Az ivóvíz több mint 90%-a felszín alatti eredetű.",
+""
+],
+[
+"K",
+"Talaj és növényzet: a síkság csernozjomján erdős puszta, a hegységek barna erdőtalaján tölgyes, gyertyános, bükkös.",
+"talaj"
+],
+[
+"E",
+"Az aljzat két kőzetlemezdarabból állt össze: az afrikai eredetű ALCAPA és az európai eredetű Tisza-egység a Közép-magyarországi vonal mentén kapcsolódik össze.",
+"aljzat"
+],
+[
+"E",
+"A miocén vulkánosság a Kárpátok előtti alábukáshoz (szubdukció), a pliocén bazaltvulkánosság a kéreg megnyúlásához kapcsolódik.",
+"kozet"
+],
+[
+"K",
+"Pannon-tenger (Pannon-tó): kb. 11,6 millió éve vált külön, 9,5 millió éve volt a legnagyobb, majd a folyók északnyugat felől feltöltötték, és kb. 4 millió éve eltűnt. Üledéke az agyag, a homok és a lignit.",
+"pannon"
+],
+[
+"K",
+"Vulkánjaink: miocén andezit- és riolitvulkánok az Északi-középhegységben, fiatalabb bazaltvulkánok a Balaton-felvidéken, a Kisalföld peremén és Nógrádban. Ma egyik sem működik.",
+"vulkan"
+],
+[
+"Á",
+"Mészkőhegységeink: Bükk, Aggteleki-karszt, Bakony, Vértes, Gerecse, Pilis, Budai-hegység, Keszthelyi-, Mecsek és Villányi-hegység.",
+"karszt"
+],
+[
+"E",
+"Éghajlati körzetek: az Alföld meleg–száraz, a Dunántúl nagy része mérsékelten nedvesebb, a Bükk-fennsík hűvös–nedves.",
+"eghajlat"
+],
+[
+"K",
+"Éghajlatunkat óceáni, szárazföldi és mediterrán hatás alakítja. Nyugatról keletre gyengül az óceáni hatás.",
+"hatas"
+],
+[
+"K",
+"Vizeink szennyezettsége: a folyók csak 11%-a éri el a jó ökológiai állapotot. Gond a tápanyag, a szennyvíz és a határon túlról érkező nehézfém.",
+"vizmin"
+]
+]
+},
+{
+"c": "7.3. Népesség, település",
+"r": "suruseg",
+"p": [
+[
+"Á",
+"Népességünk 1980 táján volt a legnagyobb (10,7 millió), azóta fogy. 2026. január 1-jén 9,49 millió.",
+"suruseg"
+],
+[
+"K",
+"A természetes fogyás oka az alacsony születésszám és a magas halálozás. A korfa urna alakú, öregedő társadalmat mutat.",
+"term"
+],
+[
+"K",
+"Öregedési index: a 100 gyermekkorúra (0–14 év) jutó 65 év felettiek száma. Zalában a legmagasabb, Pest megyében a legalacsonyabb.",
+"oreg"
+],
+[
+"K",
+"A legsűrűbben lakott térség Budapest és agglomerációja, a legritkábban a dél-dunántúli és a tiszántúli határvidék.",
+"suruseg"
+],
+[
+"K",
+"Foglalkozási szerkezet: a dolgozók kb. kétharmada a szolgáltatásokban, közel harmada az iparban, néhány százaléka a mezőgazdaságban dolgozik.",
+"munka"
+],
+[
+"K",
+"Egyközpontú (monocentrikus) településhálózat: Budapest népessége több mint nyolcszorosa Debrecenének.",
+"telepules"
+],
+[
+"K",
+"Aprófalvas térségek: Baranya, Zala, Vas, Cserehát. Az Alföldre nagy határú mezővárosok és tanyák jellemzők.",
+"aprofalu"
+],
+[
+"K",
+"Szuburbanizáció: a városból az agglomerációba költözés, például Veresegyház, Érd, Dunakeszi.",
+"telepules"
+],
+[
+"E",
+"A falusias térségek válsága: elvándorlás, elöregedés, munkahely- és szolgáltatáshiány. Felzárkózás: közlekedés, helyi gazdaság, falusi turizmus, oktatás.",
+"aprofalu"
+],
+[
+"K",
+"2026-ban a 3155 településből 1855-ben 1000 főnél kevesebben élnek, de ott lakik a népességnek csak kb. 8%-a. A 8 legnagyobb városban él a népesség 28%-a.",
+"aprofalu"
+],
+[
+"K",
+"2011 és 2026 között csak Pest és Győr-Moson-Sopron megye népessége nőtt. A legnagyobb veszteség Békésben volt.",
+"valt"
+]
+]
+},
+{
+"c": "7.4. Gazdaság",
+"r": "gdp",
+"p": [
+[
+"K",
+"A rendszerváltás után: piacgazdaság, privatizáció, külföldi működőtőke, a nehézipar és a mezőgazdaság visszaesése, a szolgáltatások növekedése.",
+"ipar"
+],
+[
+"K",
+"Területi különbségek: Budapest egy főre jutó GDP-je az országos átlag több mint kétszerese, Nógrádé a fele sincs.",
+"gdp"
+],
+[
+"K",
+"Húzóágazat a járműgyártás (Győr, Kecskemét, Esztergom, Debrecen) és az elektronika. A gazdaság exportfüggő, duális szerkezetű.",
+"ipar"
+],
+[
+"Á",
+"Mezőgazdaság: jó talaj, sík felszín. Fő növényeink a kukorica, a búza és a napraforgó.",
+"agrar"
+],
+[
+"K",
+"22 borvidékünk van, a legismertebbek: tokaji, egri, villányi, szekszárdi, badacsonyi, soproni.",
+"bor"
+],
+[
+"K",
+"Energiagazdaság: a kőolaj és a földgáz zömét importáljuk. Paks az áramtermelés közel felét adja, gyorsan nő a napenergia aránya.",
+"energia"
+],
+[
+"K",
+"Ásványkincseink közül ma főleg a lignit, a szénhidrogén és az építőanyag-ipari nyersanyagok jelentősek.",
+"asvany"
+],
+[
+"K",
+"Közlekedés: Budapest-központú, sugaras hálózat, kevés haránt irányú kapcsolat. Tranzitország vagyunk.",
+"kozl"
+],
+[
+"K",
+"Idegenforgalom: Budapest és a Balaton vezet, fontos a gyógy- és a borturizmus.",
+"vend"
+],
+[
+"E",
+"Ipari park, infopark, zöld- és barnamezős beruházás: közművesített telephely, tudásipar, új területre, illetve felhagyott ipari területre telepítés.",
+"ipar"
+],
+[
+"E",
+"A működőtőke az autópályák mentén, a nyugati határhoz és Budapesthez közel telepedett meg először.",
+"kozl"
+]
+]
+},
+{
+"c": "7.5. Nagytájak",
+"r": "nagytaj",
+"p": [
+[
+"Á",
+"Hat nagytáj: Alföld, Kisalföld, Alpokalja, Dunántúli-dombvidék, Dunántúli-középhegység, Északi-középhegység.",
+"nagytaj"
+],
+[
+"K",
+"A tájbeosztás szintjei: nagytáj (makrotáj), középtáj (mezotáj), kistáj (mikrotáj). Kattints a terepasztalra, és mindhárom szintet látod.",
+"kozeptaj"
+],
+[
+"K",
+"A külső erők munkája: folyóvízi feltöltés (Alföld), szél (Nyírség, Duna–Tisza köze), karsztosodás (Aggtelek, Bükk).",
+"kozet"
+],
+[
+"K",
+"A tájak kőzete és talaja meghatározza a termesztett növényt: Nyírség – alma, Mezőföld – búza, Villány – szőlő.",
+"talaj"
+],
+[
+"E",
+"Tanúhegy: a bazalttakaró megvédte a laza üledéket, a környezete lepusztult (Badacsony, Somló, Ság-hegy).",
+"hegy"
+]
+]
+},
+{
+"c": "7.6. Régiók",
+"r": "regio",
+"p": [
+[
+"K",
+"Három nagyrégió (NUTS 1), nyolc régió (NUTS 2), 19 megye és a főváros (NUTS 3), 174 járás.",
+"regio"
+],
+[
+"K",
+"Budapest és Pest megye 2018 óta külön régió, mert fejlettségük és uniós támogathatóságuk eltér.",
+"regio"
+],
+[
+"K",
+"Közép-Magyarország: tőke, szolgáltatás, kutatás, központi szerepkör. Nyugat-Dunántúl: járműipar, osztrák kapcsolatok.",
+"gdp"
+],
+[
+"K",
+"Észak-Magyarország: a nehézipar válsága, vegyipar. Dél-Dunántúl: bányabezárások, aprófalvak, gyenge tőkevonzás.",
+"munka"
+],
+[
+"K",
+"Észak-Alföld: Debrecen fejlődik, a határ menti járások elmaradottak. Dél-Alföld: agrárium, Kecskemét és Szeged járműipara.",
+"gdp"
+],
+[
+"K",
+"A járások a hatósági ügyintézés területi egységei, 2013 óta működnek.",
+"jaras"
+],
+[
+"E",
+"Budapest szerkezete: city (Belváros), lakó- és átalakuló iparterületek (rozsdaövezet), kertvárosi öv, agglomeráció.",
+"telepules"
+]
+]
+},
+{
+"c": "7.7. Értékeink",
+"r": "domborzat",
+"l": [
+"np",
+"vo"
+],
+"p": [
+[
+"Á",
+"Tíz nemzeti parkunk van. Az első a Hortobágyi (1973).",
+"np"
+],
+[
+"K",
+"Világörökségi helyszíneink: Budapest, Hollókő, Aggteleki- és Szlovák-karszt, Pannonhalma, Hortobágy, Pécs, Fertő, Tokaj.",
+"vo"
+],
+[
+"K",
+"Hungarikum: a magyarságra jellemző kiemelkedő érték, például tokaji aszú, makói hagyma, szegedi és kalocsai paprika, herendi porcelán.",
+"agrar"
+],
+[
+"K",
+"Néprajzi csoportjaink: palócok, matyók, jászok, kunok, hajdúk, sárköziek, őrségiek.",
+"neprajz"
+],
+[
+"E",
+"Védettségi fokozatok: nemzeti park, tájvédelmi körzet, természetvédelmi terület, természeti emlék; nemzetközi: bioszféra-rezervátum, Natura 2000, ramsari terület.",
+"np"
+]
+]
+},
+{
+"c": "7.8. Környezeti állapot",
+"r": "domborzat",
+"l": [
+"kornyezet"
+],
+"p": [
+[
+"K",
+"A medencefekvés miatt télen megreked a szennyezett levegő, szmog alakulhat ki. A szálló por fő forrása a lakossági szilárd tüzelés.",
+"kornyezet"
+],
+[
+"K",
+"A tranzitforgalom és az átfolyó folyók miatt határon átnyúló szennyezés is ér minket: tiszai ciánszennyezés (2000).",
+"kornyezet"
+],
+[
+"K",
+"Vörösiszap-katasztrófa (2010, Kolontár, Devecser): ipari hulladéktárolás veszélyei.",
+"kornyezet"
+],
+[
+"K",
+"Az éghajlatváltozás hatása: több hőhullám, aszály, hirtelen felhőszakadás. A legmelegebb évek szinte mind 2000 utániak.",
+"ho"
+],
+[
+"E",
+"Vízgazdálkodás: vízvisszatartás, a Homokhátság vízpótlása, árvízi tározók (Vásárhelyi-terv).",
+"viz"
+],
+[
+"K",
+"Antropogén tájformálás: az ember bányákkal, meddőhányókkal, folyószabályozással, lecsapolással, víztározókkal és beépítéssel alakítja a felszínt.",
+"antropo"
+],
+[
+"K",
+"Vízhiány: az Alföldön egyre gyakoribb az aszály. 2019 és 2024 között a Homokhátság magasabb részein kb. 2 méterrel süllyedt a talajvíz.",
+"vizhiany"
+],
+[
+"E",
+"Elsivatagosodás: a Duna–Tisza közi Homokhátságot a FAO 2020-ban félsivatagi területnek minősítette. Okai: felmelegedés, vízelvezetés, vízkivétel, kiszáradó talaj.",
+"sivatag"
+]
+]
+},
+{
+"c": "7.9. Határon átnyúló kapcsolatok",
+"r": "domborzat",
+"l": [
+"kozl"
+],
+"p": [
+[
+"K",
+"2004 óta EU-tag, 2007 óta schengeni ország. Külkereskedelmünk nagy része az EU-val zajlik, első partnerünk Németország.",
+"kozl"
+],
+[
+"K",
+"Eurorégió: határ menti térségek együttműködése, például Kárpátok Eurorégió, Duna–Körös–Maros–Tisza Eurorégió.",
+"kozl"
+],
+[
+"K",
+"Kivitelünkben a gépek és járművek vezetnek, behozatalunkban a gépi alkatrészek és az energiahordozók.",
+"ipar"
+],
+[
+"E",
+"Páneurópai közlekedési folyosók: a Bécs–Budapest tengely, a Duna vízi útja, az M5 és M43 a Balkán és Románia, az M7 az Adria felé.",
+"kozl"
+]
+]
+},
+{
+"c": "Légkör és időjárás",
+"r": "ho",
+"p": [
+[
+"Á",
+"Az időjárás elemei: napsugárzás, hőmérséklet, légnyomás, szél, felhőzet, csapadék.",
+"elo"
+],
+[
+"K",
+"Hidegfront: a hideg levegő gyorsan a meleg alá nyomul. Zivatarfelhő, heves zápor, élénk szél, lehűlés, a front után gyors tisztulás.",
+"m_hideg"
+],
+[
+"K",
+"Melegfront: a meleg levegő lassan a hidegre siklik. Réteges felhőzet, tartós, csendes eső, majd felmelegedés.",
+"m_meleg"
+],
+[
+"K",
+"Ciklon: alacsony légnyomású képződmény. A levegő az óramutató járásával ellentétesen, befelé áramlik (északi félgömb), középen felszáll: felhő, csapadék.",
+"m_ciklon"
+],
+[
+"K",
+"Anticiklon: magas légnyomás. A levegő leszáll és kifelé áramlik, az óramutató járásával egyezően. Nyáron derült, forró, télen hideg, ködös idő.",
+"m_anti"
+],
+[
+"K",
+"Napfénytartam: országos átlag kb. 2140 óra, délen több mint 2200, az Aggteleki-karszton és a Zemplénben 2000 alatt.",
+"nap"
+],
+[
+"E",
+"A mediterrán ciklonok délnyugatról érkeznek, ősszel és télen sok csapadékot hoznak a Dél-Dunántúlra.",
+"m_ciklon"
+]
+]
+}
+],
+"ksh": {
+"gdp": {
+"Budapest": 219.2,
+"Pest": 85.2,
+"Fejér": 83.8,
+"Komárom-Esztergom": 92.8,
+"Veszprém": 76.0,
+"Győr-Moson-Sopron": 98.6,
+"Vas": 78.3,
+"Zala": 70.3,
+"Baranya": 67.4,
+"Somogy": 62.6,
+"Tolna": 70.7,
+"Borsod-Abaúj-Zemplén": 61.5,
+"Heves": 71.9,
+"Nógrád": 47.8,
+"Hajdú-Bihar": 75.8,
+"Jász-Nagykun-Szolnok": 62.6,
+"Szabolcs-Szatmár-Bereg": 59.1,
+"Bács-Kiskun": 73.7,
+"Békés": 56.9,
+"Csongrád-Csanád": 77.8
+},
+"gdpft": {
+"Budapest": 20119.0,
+"Pest": 7817.0,
+"Fejér": 7686.0,
+"Komárom-Esztergom": 8520.0,
+"Veszprém": 6973.0,
+"Győr-Moson-Sopron": 9053.0,
+"Vas": 7189.0,
+"Zala": 6448.0,
+"Baranya": 6187.0,
+"Somogy": 5743.0,
+"Tolna": 6490.0,
+"Borsod-Abaúj-Zemplén": 5643.0,
+"Heves": 6601.0,
+"Nógrád": 4388.0,
+"Hajdú-Bihar": 6957.0,
+"Jász-Nagykun-Szolnok": 5749.0,
+"Szabolcs-Szatmár-Bereg": 5421.0,
+"Bács-Kiskun": 6764.0,
+"Békés": 5222.0,
+"Csongrád-Csanád": 7139.0
+},
+"mun": {
+"Budapest": 3.8,
+"Pest": 4.0,
+"Fejér": 4.1,
+"Komárom-Esztergom": 2.3,
+"Veszprém": 2.7,
+"Győr-Moson-Sopron": 2.7,
+"Vas": 2.2,
+"Zala": 2.8,
+"Baranya": 6.9,
+"Somogy": 8.1,
+"Tolna": 4.7,
+"Borsod-Abaúj-Zemplén": 7.6,
+"Heves": 3.7,
+"Nógrád": 8.5,
+"Hajdú-Bihar": 4.8,
+"Jász-Nagykun-Szolnok": 6.9,
+"Szabolcs-Szatmár-Bereg": 7.2,
+"Bács-Kiskun": 3.5,
+"Békés": 6.0,
+"Csongrád-Csanád": 3.3
+},
+"ber": {
+"Budapest": 641.0,
+"Pest": 487.0,
+"Fejér": 509.0,
+"Komárom-Esztergom": 520.0,
+"Veszprém": 479.0,
+"Győr-Moson-Sopron": 542.0,
+"Vas": 486.0,
+"Zala": 436.0,
+"Baranya": 463.0,
+"Somogy": 443.0,
+"Tolna": 506.0,
+"Borsod-Abaúj-Zemplén": 446.0,
+"Heves": 489.0,
+"Nógrád": 431.0,
+"Hajdú-Bihar": 473.0,
+"Jász-Nagykun-Szolnok": 446.0,
+"Szabolcs-Szatmár-Bereg": 412.0,
+"Bács-Kiskun": 463.0,
+"Békés": 414.0,
+"Csongrád-Csanád": 468.0
+},
+"term": {
+"Budapest": -5.0,
+"Pest": -2.8,
+"Fejér": -5.0,
+"Komárom-Esztergom": -6.0,
+"Veszprém": -6.9,
+"Győr-Moson-Sopron": -4.1,
+"Vas": -7.0,
+"Zala": -8.8,
+"Baranya": -7.3,
+"Somogy": -9.0,
+"Tolna": -7.8,
+"Borsod-Abaúj-Zemplén": -5.2,
+"Heves": -7.3,
+"Nógrád": -7.5,
+"Hajdú-Bihar": -3.7,
+"Jász-Nagykun-Szolnok": -7.5,
+"Szabolcs-Szatmár-Bereg": -2.9,
+"Bács-Kiskun": -6.6,
+"Békés": -9.8,
+"Csongrád-Csanád": -5.6
+},
+"oreg": {
+"Budapest": 172.9,
+"Pest": 111.5,
+"Fejér": 142.4,
+"Komárom-Esztergom": 141.5,
+"Veszprém": 171.0,
+"Győr-Moson-Sopron": 134.3,
+"Vas": 167.3,
+"Zala": 211.2,
+"Baranya": 180.5,
+"Somogy": 184.9,
+"Tolna": 170.3,
+"Borsod-Abaúj-Zemplén": 124.4,
+"Heves": 155.0,
+"Nógrád": 156.1,
+"Hajdú-Bihar": 132.6,
+"Jász-Nagykun-Szolnok": 147.2,
+"Szabolcs-Szatmár-Bereg": 115.6,
+"Bács-Kiskun": 153.2,
+"Békés": 185.3,
+"Csongrád-Csanád": 170.4
+},
+"vend": {
+"Budapest": 18251.0,
+"Pest": 2013.0,
+"Fejér": 764.0,
+"Komárom-Esztergom": 677.0,
+"Veszprém": 3521.0,
+"Győr-Moson-Sopron": 1710.0,
+"Vas": 1959.0,
+"Zala": 3395.0,
+"Baranya": 1065.0,
+"Somogy": 3217.0,
+"Tolna": 232.0,
+"Borsod-Abaúj-Zemplén": 1597.0,
+"Heves": 1994.0,
+"Nógrád": 236.0,
+"Hajdú-Bihar": 2077.0,
+"Jász-Nagykun-Szolnok": 747.0,
+"Szabolcs-Szatmár-Bereg": 597.0,
+"Bács-Kiskun": 845.0,
+"Békés": 1157.0,
+"Csongrád-Csanád": 1120.0
+},
+"valt": {
+"Budapest": -3.3,
+"Pest": 8.2,
+"Fejér": -2.1,
+"Komárom-Esztergom": -4.4,
+"Veszprém": -7.3,
+"Győr-Moson-Sopron": 4.5,
+"Vas": -5.4,
+"Zala": -10.9,
+"Baranya": -10.9,
+"Somogy": -9.8,
+"Tolna": -12.6,
+"Borsod-Abaúj-Zemplén": -11.7,
+"Heves": -9.0,
+"Nógrád": -12.4,
+"Hajdú-Bihar": -3.7,
+"Jász-Nagykun-Szolnok": -10.4,
+"Szabolcs-Szatmár-Bereg": -7.0,
+"Bács-Kiskun": -7.5,
+"Békés": -16.2,
+"Csongrád-Csanád": -7.9
+}
+}
+}

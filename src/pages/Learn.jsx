@@ -73,7 +73,7 @@ export default function Learn() {
     ['Tananyag', [g('/tanulas', geo ? 'Leckék témakörönként' : 'Leckék időrendben'), g('/konyv', 'Könyv'), g('/tananyagok', 'Tankönyvek'), g('/vazlat', 'Vázlatok'), g('/diasorok', 'Diasorok'), g('/tanulasi-ut', 'Tanulási út')]],
     ...(!geo && emeltOk ? [['Emelt szint', [g('/szobeli-emelt', 'Emelt szóbeli, 30 témakör')]]] : []),
     ['Jegyzet, fogalom', [g('/tanulas', 'Cornell-jegyzetek', 'cornell'), g('/tanulas', 'Gondolattérképek', 'terkep'), g('/tanulas', 'Tanulókártyák', 'fogalmak'), g('/kovetelmenyek', 'Fogalomtár'), !geo && g('/fogalomfejto', 'Fogalomfejtő'), !geo && g('/folyamatok', 'Nagy ívek')]],
-    ['Térkép, forrás', [g(geo ? '/foldtortenet' : '/foldgomb', 'Földgömb'), geo ? g('/abratar', 'Ábratár') : g('/forrasok', 'Forrásgyűjtemény'), geo && g('/geoflow', 'GeoFlow Földlabor'), geo && g('/modellek', 'Labor')]],
+    ['Térkép, forrás', [g(geo ? '/foldtortenet' : '/foldgomb', 'Földgömb'), geo ? g('/abratar', 'Ábratár') : g('/forrasok', 'Forrásgyűjtemény'), geo && g('/geoflow', 'GeoFlow Földlabor'), geo && g('/magyarorszag', 'Magyarország terepasztal'), geo && g('/modellek', 'Labor')]],
     ['Felfedezés', [g('/csarnokok', 'Korszakok csarnokai'), g('/tanulj-tanulni', 'Tanulj tanulni'), !geo && savariaOk && g('/savaria', 'Savaria felkészülés')]],
     ['Témakör', topics.map((t) => g(`/temakor/${t.key}`, t.title))],
   ];
@@ -97,6 +97,8 @@ export default function Learn() {
             desc="Lapozható könyv a leckékből, atlaszoldalakkal és gyakorló feladatokkal, nyomtatható." />
           {geo && <LearningCard featured to="/geoflow" img="./geoflow/ikon.webp" title="GeoFlow Földlabor"
             desc="Domborzati terepasztal és forgatható földgömb a 9–11. évfolyam leckéihez: népesség, éghajlat, lemezek, csillagászat." />}
+          {geo && <LearningCard featured to="/magyarorszag" img="./magyarorszag/ikon.webp" title="Magyarország terepasztal"
+            desc="Magyarország domborzata, földtana, éghajlata, népessége és gazdasága egy kiemelhető terepasztalon, élő időképpel." />}
           {!geo && savariaOk && <LearningCard featured to="/savaria" icon="iskola" title="Savaria felkészülés"
             desc="XXVIII. Savaria történelemverseny, január 7. Két kategória leckékkel, gyakorló feladatokkal és 120 perces próbával." />}
           {!geo && emeltOk && <LearningCard featured to="/szobeli-emelt" icon="iskola" title="Emelt szóbeli, 30 témakör"
