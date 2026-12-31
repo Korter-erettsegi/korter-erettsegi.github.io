@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<title>Magyarország terepasztal</title>
+<meta name="claude:search" content="Magyarország interaktív 3D domborzati terepasztala földrajzórára és érettségire. Kattintásra az ország kiemelkedik, alatta látszik a medencealjzat. Tájak, földtani szelvény, Pannon-tenger, vulkánok, megyék, járások, népesség, gazdaság, borvidékek, nemzeti parkok, vízszennyezés, elsivatagosodás, éghajlat, frontok, hologram nézet és topográfiai gyakorló. Digitális atlasz, virtuális falitérkép.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="./font/font.css">
+<style>
+:root{color-scheme:dark;--deep:#0c2229;--pan:#12303a;--pan2:#1a3e4a;--line:#2d5664;--ink:#eef4ef;--soft:#b4c9ca;--mag:#f2689f;--buff:#f1dca4;--cond:'Sofia Sans Condensed','Arial Narrow',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.45 'Sofia Sans',system-ui,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:0;text-align:left}
+:focus-visible{outline:3px solid var(--buff);outline-offset:2px;border-radius:4px}
+h1,h2,h3,p{margin:0}h2{font:800 23px/1.1 var(--cond)}h3{font:600 17px/1.2 var(--cond);color:var(--buff)}a{color:var(--buff)}
+[hidden]{display:none!important}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#lab{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.l{position:absolute;left:0;top:0;white-space:nowrap;font:600 14px/1 var(--cond);color:#fff;text-shadow:0 0 3px #04141a,0 0 3px #04141a,0 1px 4px #04141a;will-change:transform}
+.l.nagytaj{font:800 22px/1 var(--cond);color:var(--buff)}.l.taj{font-size:15px;color:#f6ead0}.l.viz{color:#a9e2ff;font-style:italic}.l.hegy{color:#ffe3c4}
+button.l{pointer-events:auto;display:flex;align-items:center;gap:5px;padding:7px 4px}
+button.l i{width:12px;height:12px;border-radius:50%;background:var(--k);border:2px solid #fff;flex:none}
+button.l.on{color:var(--buff);font-size:17px}
+.top{position:fixed;inset:0 0 auto;height:58px;display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--pan);z-index:5}
+.top h1{font:800 25px/1 var(--cond);margin-right:auto;white-space:nowrap}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 13px;border-radius:5px;font-weight:600;white-space:nowrap}
+.b:hover{background:var(--pan2)}.b[aria-pressed=true]{background:var(--mag);color:#2a0716}.b.fo{background:var(--buff);color:#22200f}
+#ker{width:210px;height:44px;border-radius:5px;border:1px solid var(--line);background:var(--deep);padding:0 12px;font-size:16px}
+#tal{position:fixed;top:60px;right:12px;width:310px;max-height:60vh;overflow:auto;background:var(--pan2);z-index:9;border-radius:6px}
+#tal button{display:block;width:100%;padding:10px 14px;min-height:44px}#tal button:hover{background:var(--line)}#tal small{color:var(--soft)}
+.p{position:fixed;top:70px;bottom:14px;width:276px;background:var(--pan);border-radius:8px;overflow:auto;padding:14px 16px 20px;z-index:4;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#bal{left:12px}#jobb{right:12px;width:312px}
+.g{margin-top:16px}.g:first-child{margin-top:0}.g div{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.cs{min-height:36px;padding:5px 10px;border-radius:4px;background:var(--pan2);font-size:15px}.cs:hover{background:var(--line)}
+.cs[aria-pressed=true]{background:var(--buff);color:#22200f;font-weight:600}
+.cs i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--k)}
+label.cs{display:flex;align-items:center;gap:8px;width:100%}input[type=range]{accent-color:var(--mag);flex:1;height:30px}
+#jobb p{margin-top:8px}.sor{display:grid;grid-template-columns:118px 1fr;gap:4px 10px;margin-top:12px;font-size:15px}.sor dt{color:var(--soft)}.sor dd{margin:0}
+dl{margin:0}.sz{font-size:14px;color:var(--soft)}
+.pt{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line);width:100%}.pt:hover b{color:#fff}
+.pt b{width:26px;height:24px;border-radius:4px;background:var(--pan2);text-align:center;line-height:24px;font-size:14px;color:var(--buff)}
+.pt.nyil span::after{content:' Megmutat';color:var(--mag);font-weight:600;white-space:nowrap}
+details{border-top:1px solid var(--line)}summary{padding:12px 0;cursor:pointer;font:600 18px/1.2 var(--cond)}
+#jel{position:fixed;left:300px;bottom:14px;max-width:min(560px,calc(100vw - 640px));background:rgba(12,34,41,.88);border-radius:6px;padding:9px 13px;z-index:3;font-size:14px}
+#jel b{display:block;font:600 16px/1.2 var(--cond);margin-bottom:5px}#jel div{display:flex;flex-wrap:wrap;gap:4px 12px}#jel span{display:inline-flex;align-items:center;gap:6px}#jel i{width:16px;height:12px;border-radius:2px;flex:none}
+#jel p{color:var(--soft);margin-top:5px;font-size:13px}
+#szel,#foly{position:fixed;left:300px;right:336px;bottom:14px;height:min(330px,44vh);background:var(--pan);border-radius:8px;padding:10px 14px;z-index:5;display:flex;flex-direction:column}
+#szel canvas,#foly canvas{flex:1;width:100%;min-height:0;margin-top:6px}.fej{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fej h2{margin-right:auto}
+#uz{position:fixed;top:72px;left:50%;transform:translateX(-50%);max-width:min(560px,calc(100vw - 24px));background:var(--buff);color:#22200f;border-radius:6px;padding:10px 16px;font-weight:600;z-index:6;text-align:center}
+#ido{position:fixed;left:300px;right:336px;top:72px;background:var(--pan);border-radius:8px;padding:8px 14px;z-index:4;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#ido p{flex:1 1 200px;font-size:14px;color:var(--soft)}#ido input{min-width:160px}
+#boot{position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:var(--deep);z-index:20}#boot progress{width:min(300px,70vw);accent-color:var(--mag)}
+.mob{display:none}
+.valasz{display:grid;gap:6px;margin-top:12px}.valasz .cs{min-height:44px}.jo{background:#2f8f5b!important;color:#fff!important}.nemjo{background:#b3364f!important;color:#fff!important}
+@media(max-width:1100px){#ker{width:130px}.top .asz{display:none}#jobb{width:260px}#bal{width:226px}#jel,#szel,#foly,#ido{left:250px}#szel,#foly,#ido{right:284px}#jel{max-width:calc(100vw - 540px)}}
+@media(max-width:820px){.top h1{font-size:20px}.top h1 span{display:none}.top{padding:0 8px;gap:2px}#ker{width:104px}.top>.b:not(#kiem){display:none}
+.mob{position:fixed;inset:auto 0 0;height:58px;display:flex;justify-content:space-around;background:var(--pan);z-index:8}.mob .b{padding:0 7px;font-size:15px;margin:7px 0}
+.p,#bal,#jobb{left:0;right:0;width:auto;top:auto;bottom:58px;height:46vh;border-radius:12px 12px 0 0}
+body:not(.m-bal) #bal,body:not(.m-jobb) #jobb{display:none}
+#jel,#szel,#foly,#ido{left:8px;right:8px;max-width:none}#jel{bottom:66px}body.m-bal #jel,body.m-jobb #jel{display:none}#szel,#foly{bottom:66px;height:42vh}#foly p{font-size:14px;min-height:60px}#ido{top:64px}.l{font-size:13px}.l.nagytaj{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#foly p{font-size:15px;min-height:44px;margin-top:6px}#fcs{display:flex;gap:8px;align-items:center}@media(max-width:820px){body.m-bal #foly,body.m-jobb #foly{display:none}}
+</style></head><body>
+<div id="boot" role="status"><h1 style="font:800 34px/1 var(--cond)">Magyarország terepasztal</h1><span id="bm">A domborzat betöltése</span><progress id="bp" max="10" value="0"></progress></div>
+<canvas id="c" aria-label="Magyarország 3D terepasztala. Kattintásra az ország kiemelkedik."></canvas><div id="lab"></div>
+<header class="top"><h1>Magyarország <span>terepasztal</span></h1>
+<input id="ker" type="search" placeholder="Keresés" aria-label="Hely keresése" autocomplete="off">
+<button class="b fo" id="kiem" aria-pressed="false">Kiemelés</button>
+<button class="b" data-m="holo" aria-pressed="false">Hologram</button>
+<button class="b" data-m="metszet" aria-pressed="false">Metszet</button>
+<button class="b" data-m="tan">Tananyag</button>
+<button class="b" data-m="gyak">Gyakorló</button></header>
+<div id="tal" hidden></div>
+<nav class="p" id="bal" aria-label="Rétegek"></nav>
+<aside class="p" id="jobb" aria-live="polite"></aside>
+<div id="jel"></div><div id="ido" hidden></div><div id="uz" role="status" hidden></div>
+<section id="szel" hidden><div class="fej"><h2>Földtani szelvény</h2><select id="szv" class="cs" aria-label="Kész szelvények" style="border:0"></select><button class="cs" id="szu">Új vonal</button><button class="cs" id="szb">Bezárás</button></div><canvas id="szc"></canvas></section>
+<section id="foly" hidden><div class="fej"><h2 id="ft"></h2><div id="fcs"><button class="cs" id="fp">Szünet</button><input type="range" id="fr" aria-label="Folyamat állása"></div></div><canvas id="fc"></canvas><p id="fs"></p></section>
+<nav class="mob" aria-label="Menü"><button class="b" data-m="retegek">Rétegek</button><button class="b" data-m="tan">Tananyag</button><button class="b" data-m="gyak">Gyakorló</button><button class="b" data-m="metszet" aria-pressed="false">Metszet</button><button class="b" data-m="holo" aria-pressed="false">Hologram</button></nav>
+<script src="./lib/three.min.js"></script>
+<script src="./lib/OrbitControls.js"></script>
+<script src="./app.js"></script>
+</body></html>
