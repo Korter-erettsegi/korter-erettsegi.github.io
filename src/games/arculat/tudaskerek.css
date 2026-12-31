@@ -1,13 +1,24 @@
-/* Korpörgető, Tudáskerék arculat: csak kinézet, a forgást és a szögeket a Porgeto.jsx adja */
-.kerek-ter { padding: 30px 14px 22px; border: 2px solid #c99c53; border-radius: 20px; color: #fff0d6; background: #101e31 url('./tudaskerek_hatter.webp') center / cover no-repeat; }
-.kerek-ter .wheel-wrap { width: min(440px, 80vw); aspect-ratio: 1; margin: 18px auto 14px; }
+/* Korpörgető, Tudáskerék arculat a látványterv szerint. Csak kinézet, a forgást és a szögeket a Porgeto.jsx adja.
+   Széles képernyőn a jelenet a terv 1672×941-es rácsát követi: --u a terv egy képpontja. */
+.kerek-ter { padding: 26px 12px 20px; border: 2px solid #c99c53; border-radius: 20px; color: #fbe9c6; background: #101e31 url('./tudaskerek_hatter.webp') center / cover no-repeat; }
+.kerek-ter .wheel-wrap { width: min(440px, 80vw); aspect-ratio: 1; margin: 20px auto 14px; }
 .kerek-ter .wheel { position: absolute; inset: 3.7%; width: 92.6%; height: 92.6%; filter: none; }
-.kerek-ter .wheel text { paint-order: stroke; stroke: rgb(0 0 0 / .45); stroke-width: 2.5px; }
+.kerek-ter .wheel text { font-family: var(--serif); font-size: 19px; paint-order: stroke; stroke: rgb(20 10 0 / .55); stroke-width: 2.4px; }
 .kerek-gyuru, .kerek-tengely, .kerek-mutato { position: absolute; display: block; pointer-events: none; user-select: none; }
-.kerek-gyuru { inset: 0; width: 100%; height: 100%; }
-.kerek-tengely { left: 38.5%; top: 38.5%; width: 23%; height: 23%; }
+.kerek-gyuru { inset: 0; width: 100%; height: 100%; } .kerek-tengely { left: 38.5%; top: 38.5%; width: 23%; height: 23%; }
 /* a mutató csúcsa a kerék tetején, pontosan középen áll */
-.kerek-mutato { left: 42.1%; top: -7%; width: 16%; height: 16%; filter: drop-shadow(0 3px 4px rgb(0 0 0 / .5)); }
-.kerek-ter .spin-msg { display: inline-block; margin: 6px auto 0; padding: 9px 22px; color: #fff0d6; font-family: var(--serif); background: #102136ee; border: 1.5px solid #c99c53; border-radius: 14px; }
+.kerek-mutato { left: 43.2%; top: -3%; width: 13.8%; height: 13.8%; filter: drop-shadow(0 3px 4px rgb(0 0 0 / .5)); }
+.kerek-ter .kerek-cim { margin: 0 auto; font: 700 1.7rem/1.2 var(--serif); color: #f8dfae; text-shadow: 0 2px 4px #000; }
+.kerek-ter .spin-msg { display: inline-block; margin: 6px auto 0; padding: 9px 26px; color: #fbe9c6; font: 700 1.2rem/1.3 var(--serif); background: #102136ee; border: 2px solid #c99c53; border-radius: 99px; }
 .kerek-ter .btn-primary { background: #7d1f2c; border-color: #e7b96a; color: #fff4df; }
 @media (max-width: 760px) { html.jatekter main .kerek-ter .wheel-wrap { width: min(78vw, 46vh); } }
+@media (min-width: 761px) {
+  .container.kerek-lap { box-sizing: border-box; max-width: max(740px, min(1400px, calc((100vh - 230px) * 1.777 + 40px))); } .kerek-lap > :not(.kerek-tarto) { box-sizing: border-box; max-width: 760px; margin-inline: auto; }
+  .kerek-tarto { container-type: inline-size; }
+  .kerek-lap .kerek-ter { --u: calc(100cqw / 1672); position: relative; box-sizing: border-box; width: 100%; aspect-ratio: 1672 / 941; margin: 0; padding: 0; border: 0; border-radius: calc(20 * var(--u)); overflow: hidden; background: #101e31 url('./tudaskerek_jelenet.webp') center / 100% 100% no-repeat; }
+  .kerek-lap .kerek-ter > * { position: absolute; box-sizing: border-box; margin: 0; }
+  html .kerek-lap .kerek-ter .wheel-wrap { left: calc(477.5 * var(--u)); top: calc(90.5 * var(--u)); width: calc(707 * var(--u)); max-width: none; margin: 0; }
+  .kerek-lap .kerek-ter .kerek-cim { left: calc(630 * var(--u)); top: calc(14 * var(--u)); width: calc(412 * var(--u)); height: calc(62 * var(--u)); display: grid; place-items: center; font-size: calc(44 * var(--u)); line-height: 1; }
+  .kerek-lap .kerek-ter .spin-msg { left: calc(606 * var(--u)); top: calc(818 * var(--u)); width: calc(462 * var(--u)); height: calc(70 * var(--u)); min-height: 0; display: flex; align-items: center; justify-content: center; gap: .3em; padding: 0; background: none; border: 0; font-size: calc(31 * var(--u)); line-height: 1; white-space: nowrap; }
+  .kerek-lap .kerek-ter .btn { left: calc(1180 * var(--u)); top: calc(806 * var(--u)); z-index: 2; }
+}

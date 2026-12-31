@@ -1,11 +1,22 @@
-/* Várfoglaló, Atlasz arculat a térképválasztón: csak kinézet, a térképek a játék saját adatai */
-.atlasz-ter { margin-top: 14px; padding: 16px clamp(12px, 3vw, 28px) clamp(16px, 4vw, 40px); border: 2px solid #c99c53; border-radius: 18px; background: #072e37 url('./atlasz_hatter.webp') center / cover no-repeat; }
-.atlasz-ter .vf-h { margin: 0 0 14px; color: #fff1cf; font-family: var(--serif); text-shadow: 0 2px 5px rgb(0 0 0 / .7); }
-.atlasz-ter .vf-terkepek { gap: clamp(8px, 2vw, 22px); }
-.atlasz-ter .vf-terkepek button { padding: 0 0 12px; overflow: hidden; border: 2px solid #e4b56d; border-radius: 16px; background: linear-gradient(180deg, #111f32, #071624); color: #fff1cf; box-shadow: 0 8px 20px rgb(0 0 0 / .4); }
-.atlasz-ter .vf-terkepek button:hover { border-color: #ffe6ad; } .atlasz-ter .vf-terkepek button:focus-visible { outline: 3px solid #fff3a7; outline-offset: 3px; }
-.atlasz-ter .vf-terkepek button.on { border-color: #ffdb91; box-shadow: 0 0 0 3px #8e3c3a, 0 8px 20px rgb(0 0 0 / .4); background: linear-gradient(180deg, #651e2c, #240e1a); }
-.atlasz-ter .vf-terkepek button.on b::before { content: '✓ '; }
-.atlasz-ter .vf-mini { height: clamp(64px, 15vw, 170px); border-radius: 0; border-bottom: 1px solid #e4b56d; }
-.atlasz-ter .vf-terkepek b { font-family: var(--serif); font-size: clamp(.98rem, 2vw, 1.4rem); } .atlasz-ter .vf-terkepek small { padding: 0 6px; color: #e9d8b2; }
-@media (max-width: 480px) { .atlasz-ter { padding: 12px 8px 14px; } .atlasz-ter .vf-terkepek b { font-size: .86rem; } }
+/* Várfoglaló, Atlasz arculat a látványterv szerint. Csak kinézet: a kártyák domborzati képe díszítés, a játék térképei a saját adataiból épülnek. */
+.atlasz-ter { margin-top: 14px; padding: 12px 10px 16px; border: 2px solid #c99c53; border-radius: 18px; background: #072e37 url('./atlasz_hatter.webp') center / cover no-repeat; }
+.atlasz-ter .vf-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 2px 4px 12px; color: #fff1cf; font-size: 1.1rem; text-shadow: 0 2px 5px rgb(0 0 0 / .7); } .atlasz-ter .vf-h b { font-family: var(--serif); letter-spacing: .12em; text-transform: uppercase; color: #f3dba9; } .atlasz-ter .vf-h span { padding-left: 14px; border-left: 1px solid #d9b779; }
+.atlasz-ter .vf-terkepek { gap: 8px; }
+.atlasz-ter .vf-terkepek button { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden; text-align: center; border: 2px solid #e4b56d; border-radius: 16px; background: #0c1d33; color: #fff3d6; box-shadow: 0 8px 20px rgb(0 0 0 / .45); }
+.atlasz-ter .vf-terkepek button:hover { border-color: #ffe6ad; } .atlasz-ter .vf-terkepek button:focus-visible { outline: 3px solid #fff3a7; outline-offset: 4px; }
+.atlasz-ter .vf-terkepek button.on { border-color: #ffdb91; box-shadow: 0 0 0 6px #5b1021, 0 0 0 7px #8e3c3a, 0 8px 20px rgb(0 0 0 / .45); }
+.atlasz-kep { display: block; width: 100%; aspect-ratio: 484 / 362; object-fit: cover; }
+.atlasz-felir { flex: 1; display: grid; align-content: center; justify-items: center; gap: 5px; padding: 8px 4px 10px; border-top: 2px solid #e4b56d; border-radius: 14px 14px 0 0; margin-top: -10px; position: relative; background: linear-gradient(180deg, #122844, #0a1728); } .atlasz-ter button.on .atlasz-felir { background: linear-gradient(180deg, #4d0f20, #2a0812); }
+.atlasz-ter .atlasz-felir b { font-family: var(--serif); font-size: clamp(.86rem, 3.2vw, 1.3rem); line-height: 1.15; } .atlasz-ter .atlasz-felir small { color: #f1dfb4; }
+.atlasz-ter .atlasz-felir i { width: 74%; height: 7px; background: linear-gradient(90deg, transparent, #d9a35c 42%, transparent 46%, transparent 54%, #d9a35c 58%, transparent) center / 100% 1px no-repeat; position: relative; } .atlasz-ter .atlasz-felir i::after { content: ''; position: absolute; left: calc(50% - 4px); top: 0; width: 7px; height: 7px; transform: rotate(45deg); background: #e4b56d; }
+@media (min-width: 761px) {
+  .atlasz-tarto { container-type: inline-size; margin-top: 14px; }
+  .atlasz-tarto .atlasz-ter { --u: calc(100cqw / 1672); position: relative; box-sizing: border-box; width: 100%; aspect-ratio: 1672 / 941; margin: 0; padding: 0; border: 0; border-radius: calc(20 * var(--u)); overflow: hidden; background: #072e37 url('./atlasz_jelenet.webp') center / 100% 100% no-repeat; }
+  .atlasz-tarto .atlasz-ter .vf-h { position: absolute; left: calc(174 * var(--u)); top: calc(14 * var(--u)); height: calc(56 * var(--u)); margin: 0; flex-wrap: nowrap; gap: calc(40 * var(--u)); font: 600 calc(36 * var(--u))/1 var(--sans); white-space: nowrap; } .atlasz-tarto .atlasz-ter .vf-h span { padding-left: calc(40 * var(--u)); line-height: calc(50 * var(--u)); }
+  .atlasz-tarto .atlasz-ter .vf-terkepek { position: absolute; left: calc(88 * var(--u)); top: calc(175 * var(--u)); width: calc(1494 * var(--u)); height: calc(545 * var(--u)); gap: calc(24 * var(--u)); }
+  .atlasz-tarto .atlasz-ter .vf-terkepek button { height: 100%; border-width: max(2px, calc(4 * var(--u))); border-radius: calc(32 * var(--u)); } .atlasz-tarto .atlasz-kep { height: calc(372 * var(--u)); aspect-ratio: auto; flex: none; }
+  .atlasz-tarto .atlasz-felir { margin-top: calc(-14 * var(--u)); gap: calc(13 * var(--u)); padding: 0; border-radius: calc(30 * var(--u)) calc(30 * var(--u)) 0 0; } .atlasz-tarto .atlasz-ter .atlasz-felir b { font-size: calc(44 * var(--u)); line-height: 1; } .atlasz-tarto .atlasz-ter .atlasz-felir small { font-size: max(12px, calc(29 * var(--u))); }
+}
+/* játék közben a térkép az atlaszasztalon fekszik, arany keretben */
+.vf-jatek .vf-tkeret, .vf-host .vf-tkeret { border: 12px solid transparent; border-radius: 18px; background: #072e37 url('./atlasz_hatter.webp') center / cover no-repeat border-box; box-shadow: 0 0 0 2px #c99c53; } .vf-jatek .vf-terkep, .vf-host .vf-terkep { border-color: #d9a35c; box-shadow: 0 6px 18px rgb(0 0 0 / .5); }
+@media (max-width: 760px) { .vf-jatek .vf-tkeret, .vf-host .vf-tkeret { border-width: 5px; } }
