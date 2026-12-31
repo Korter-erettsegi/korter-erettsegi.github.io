@@ -41,7 +41,7 @@ body.fek :is(#szel,#foly,#abra){left:0!important;right:0!important;bottom:0!impo
 body.fek #uz{top:calc(var(--top) + 6px)}body.fek.m-ker #ker{top:46px}body.fek #tal{top:44px}
 /* GeoFlow */
 body.gl.allo.osztaly #app{grid-template-rows:98px 1fr auto}body.gl.allo.osztaly #app #top{height:52px;align-self:start}
-body.gl.allo.gf.lb-panel.osztaly #app{height:calc(100% - var(--lb-panelh,0px))}
+body.gl.allo.gf.lb-panel #app{height:calc(100% - var(--lb-panelh,0px))}body.gl.allo.gf.lb-panel.lb-be #app{height:calc(100% - var(--lb-panelh,0px) - 46px)}
 body.gl.fek #app{grid-template:"top" 40px "map" 1fr "time" / 1fr!important}body.gl.fek.osztaly #app{grid-template-rows:86px 1fr auto!important}body.gl.fek #app #top{height:40px;align-self:start}body.gl.fek #app #top .btn{min-height:34px}
 body.gl.fek.lb-panel #app{width:calc(100% - var(--pw))}body.gl.fek #app :is(#left,#right).open{display:block;left:auto;right:0;top:0;bottom:0;width:var(--pw);max-height:none;border-radius:12px 0 0 0}
 body.gl.gf:is(.allo,.fek).lb-panel #time{display:none}body.gf.fek #tn{top:0!important}body.gl.fek #app #time{margin:0 6px 4px;padding:0 8px;min-height:0}
