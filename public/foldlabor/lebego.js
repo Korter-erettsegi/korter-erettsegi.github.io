@@ -14,6 +14,7 @@ function indul() {
   const kat = (q) => document.querySelector(q)?.click();
   const E = { alap: () => (TT ? (TT.st.orsz ? TT.kozelit(TT.st.orsz.g) : TT.alapnez()) : HU ? kat('#nesz') : kat('#tools [title^="Alapnézet"]')), sik: () => (TT ? TT.sikba() : HU ? kat('#nsik') : kat('#tools [title^="Felülnézet"]')) };
   if (GF && !TT && !HU) O.eszk = ['Térkép eszközei: földgömb, metszet, nevek, színezés', sv('M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6')], E.eszk = () => b.classList.toggle('lb-eszk');
+  if (!TT) O.abr = ['Tankönyvi ábrák, atlaszlapok', sv('M4 5h7v14H4zM13 5h7v14h-7zM6 9h3M15 9h3M15 13h3')], E.abr = () => window.ABRAK?.();
   const doboz = (cls, l, n) => { const d = Object.assign(document.createElement('div'), { className: cls }); d.setAttribute('role', 'group'); d.setAttribute('aria-label', n); d.innerHTML = Object.entries(l).map(([k, [c, i]]) => `<button type="button" data-g="${k}" aria-label="${c}" title="${c}">${i}</button>`).join(''); b.append(d); return d; };
   const pad = doboz('lb-pad', G, 'A térkép mozgatása'), osz = doboz('lb-osz', O, 'Nagyítás és forgatás');
   const fo = Object.assign(document.createElement('button'), { type: 'button', className: 'lb-fo' }); b.append(fo);

@@ -58,7 +58,7 @@ export default function Geoflow({ alap = '' }) {
             {TANMENET.map((e) => (
               <div key={e.evf}><h3>{e.evf}</h3>
                 {e.sor.map(([o, t, l]) => (
-                  <div className="gf-ora" key={t}><b>{o}. óra</b><span>{t}</span>
+                  <div className="gf-ora" key={t}><b>{!o ? '' : o.endsWith('.') ? `${o} évf.` : `${o}. óra`}</b><span>{t}</span>
                     <p>{l.map(([n, c]) => <button key={c} type="button" onClick={() => megnyit(c)}>{n}</button>)}</p>
                   </div>
                 ))}

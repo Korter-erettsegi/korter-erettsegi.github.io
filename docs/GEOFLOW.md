@@ -21,3 +21,11 @@ Kivétel: a fenti fájlok és a két útvonal és a menüpontok (`src/App.jsx`),
 - A követelmények a `public/data/lexika.json` földrajzi elemeiből jönnek (`l`: K közép-, E emelt szint, `data/fogalmak.json`). Ha a lista változik, az `epit.py` újra futtatandó, a teszt jelzi az eltérést.
 - Országnézet: `/geoflow/eu~o:POL`. A tananyagot a 9–11. évfolyam összes leckéjéből gyűjti.
 - `public/foldlabor/lebego.js`: lebegő irányítógombok érintőképernyőre, mindhárom térképmotorhoz.
+
+## Atlasz, ábrák, történelem, földtörténet
+
+- `tools/terepasztalok/atlasz-epit.mjs` a KorTér meglévő anyagaiból készíti: `public/foldlabor/abrak.json` (tankönyvi ábrák és atlaszlapok leckénként), `public/terepasztalok/data/tortenelem.json`, `foldtort.json`, `hely2.json`. Ha a lexika, a `diakepek.json` vagy a `src/globe` adatai változnak, újra kell futtatni.
+- `public/foldlabor/abrak.js` a képnéző. A képek a védett tárhelyről jönnek, a belépéskor kapott `korter-fajljegy` jeggyel. Jegy nélkül szöveges tájékoztató látszik.
+- `public/terepasztalok/idok.js`: határtérképek, földtörténeti képek, éghajlati övek, csapadék, lemezhatárok, tűzhányók, hajóutak.
+- `public/terepasztalok/vilagasztalok.js`: a Természetföldrajz (9.) és a Globális kihívások (11.) térkép tartalma.
+- Történelmi cél megadása: `eu~tort1914`, `szomszedok~tort1000`, Kr. e. évnél `eu~tortm323`. A `MEGJ` lista jelzi, hol pontatlan a határforrás a Kárpát-medencében.

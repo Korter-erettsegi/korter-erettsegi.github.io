@@ -1,7 +1,7 @@
-// A Földlabor térképei és a 10–11. évfolyamos tanmenet kapcsolata (Geoflow.jsx).
+// A Földlabor térképei és a tanmenet, a tankönyv és a történelem kapcsolata (Geoflow.jsx).
 // Térkép: [azonosító, felirat]. A '' a GeoFlow világtérkép, a többi a public/magyarorszag és a public/terepasztalok alkalmazása.
 export const TERKEPEK = [
-  ['', 'Világtérkép'], ['magyarorszag', 'Magyarország'], ['felmelegedes', 'Felmelegedés'], ['vilag', 'Világgazdaság'], ['eu', 'Európai Unió'], ['szomszedok', 'Szomszédaink'],
+  ['', 'Világtérkép'], ['magyarorszag', 'Magyarország'], ['termeszet', 'Természetföldrajz'], ['kihivas', 'Globális kihívások'], ['felmelegedes', 'Felmelegedés'], ['vilag', 'Világgazdaság'], ['eu', 'Európai Unió'], ['szomszedok', 'Szomszédaink'],
   ['japan', 'Japán'], ['kina', 'Kína'], ['tigrisek', 'Kistigrisek'], ['usa', 'USA'], ['latin', 'Latin-Amerika'], ['arab', 'Arab térség'], ['afrika', 'Fekete-Afrika'],
 ];
 const LECKE = /^(ora-\d{1,2}-\d{4}|csillagaszat)$/;
@@ -40,4 +40,14 @@ export const TANMENET = [
     ['24–25', 'Magyarország közlekedésföldrajza', [['Közlekedés', 'magyarorszag~kozl'], ['Megyék', 'magyarorszag~megye']]],
     ['27–30', 'Turisztikai régiók', [['Turizmus', 'magyarorszag~turizmus'], ['Vendégéjszakák', 'magyarorszag~vend']]],
     ['32–34', 'Idegenforgalmi célpontok, látnivalók', [['Világörökség', 'magyarorszag~vo'], ['Nemzeti parkok', 'magyarorszag~np'], ['Borvidékek', 'magyarorszag~bor']]] ] },
+  { evf: '9. és 11. évfolyam, OH-tankönyv', sor: [
+    ['9.', 'A Föld mint kőzetbolygó', [['Kőzetlemezek', 'termeszet~r:lemez'], ['Tűzhányók', 'termeszet~r:vulkan'], ['Hegységrendszerek', 'termeszet~r:hegyseg'], ['Földtörténet', 'termeszet~foldtort']]],
+    ['9.', 'Légkör, vízburok, övezetesség', [['Tengeráramlások', 'termeszet~r:meleg'], ['Állandó szelek', 'termeszet~r:szel'], ['Éghajlati övek', 'termeszet~koppen'], ['Évi csapadék', 'termeszet~csapadek']]],
+    ['11.', 'Energia, nyersanyag, élelem', [['Energia', 'kihivas~r:eromu'], ['Nyersanyagok', 'kihivas~r:banya'], ['Éhezés', 'kihivas~r:elelem']]],
+    ['11.', 'Népesség, szolgáltatások', [['Vándorlás', 'kihivas~r:vandor'], ['Népességgondok', 'kihivas~r:nepes'], ['Hajóutak', 'kihivas~r:hajo'], ['Turizmus', 'kihivas~r:turizmus']]],
+    ['11.', 'Víz, hulladék, katasztrófák', [['Vízhiány', 'kihivas~r:viz'], ['Hulladék', 'kihivas~r:hulladek'], ['Katasztrófák', 'kihivas~r:katasztrofa'], ['Trópusi ciklonok', 'kihivas~r:ciklon']]] ] },
+  { evf: 'Történelem', sor: [
+    ['', 'Európa határai', [['100: Római Birodalom', 'eu~tort100'], ['800: Nagy Károly', 'eu~tort800'], ['1650: a vesztfáliai béke után', 'eu~tort1650'], ['1815: bécsi kongresszus', 'eu~tort1815'], ['1914', 'eu~tort1914'], ['1920', 'eu~tort1920'], ['1945', 'eu~tort1945']]],
+    ['', 'A Kárpát-medence', [['1000', 'szomszedok~tort1000'], ['1492: Mátyás halála után', 'szomszedok~tort1492'], ['1880: a Monarchia', 'szomszedok~tort1880'], ['1920: Trianon', 'szomszedok~tort1920'], ['1938', 'szomszedok~tort1938']]],
+    ['', 'A világ', [['1492: felfedezések', 'vilag~tort1492'], ['1880: gyarmatbirodalmak', 'vilag~tort1880'], ['1960: gyarmatok felszabadulása', 'vilag~tort1960']]] ] },
 ];
