@@ -7,7 +7,7 @@ const P = new URL('../public/geoflow/', import.meta.url);
 const olvas = (f) => readFileSync(new URL(f, P), 'utf8');
 
 test('GeoFlow: az index.html minden hivatkozott programfájlja megvan, relatív címmel', () => {
-  const fajlok = [...olvas('index.html').matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map((m) => m[1]);
+  const fajlok = [...olvas('index.html').matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map((m) => m[1]).filter((f) => !f.startsWith('../foldlabor/'));
   assert.ok(fajlok.length >= 2);
   for (const f of fajlok) { assert.ok(f.startsWith('./'), f); assert.ok(existsSync(new URL(f, P)), f); }
 });

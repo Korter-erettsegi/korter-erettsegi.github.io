@@ -1,8 +1,41 @@
-.gf-lap { position: fixed; inset: 0; z-index: 4600; display: flex; flex-direction: column; background: #030709; }
-.gf-sav { display: flex; align-items: center; gap: 16px; min-height: 40px; padding: 0 14px; padding-top: env(safe-area-inset-top); background: #0b1519; color: #eef4ef; }
-.gf-sav a { display: inline-flex; align-items: center; min-height: 40px; color: #f2dc9a; font-weight: 600; text-decoration: none; }
+.gf-lap { position: fixed; inset: 0; z-index: 4600; display: flex; flex-direction: column; background: #08131d; }
+.gf-sav { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px; padding-top: env(safe-area-inset-top); background: #050d14; color: #e6f4fb; border-bottom: 1px solid #1d303a; }
+.gf-sav a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding-right: 6px; color: #6de1c1; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .gf-sav a:hover { text-decoration: underline; }
-.gf-sav a:focus-visible { outline: 2px solid #f2dc9a; outline-offset: -4px; }
+.gf-lap :focus-visible { outline: 2px solid #6de1c1; outline-offset: -2px; border-radius: 8px; }
+.gf-sav button { min-height: 36px; padding: 0 12px; border: 1px solid transparent; border-radius: 8px; background: none; color: #c4d6de; font: inherit; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.gf-sav button:hover { border-color: #2a404b; color: #fff; }
+.gf-sav button[aria-current] { background: #193a38; border-color: #6de1c1; color: #6de1c1; }
+.gf-sav .gf-tm { border-color: #2a404b; background: #10212c; color: #f2ca7b; }
+.gf-sav .gf-tm[aria-expanded='true'] { border-color: #f2ca7b; background: #493f2c; }
+.gf-sav nav { display: flex; gap: 3px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.gf-sav nav::-webkit-scrollbar { display: none; }
 /* a cím a térkép saját fejlécében látszik; ez a képernyőolvasónak és a tevékenységnaplónak szól */
 .gf-sav h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
-.gf-lap iframe { flex: 1; width: 100%; min-height: 0; border: 0; }
+.gf-keret { position: relative; flex: 1; min-height: 0; }
+.gf-keret iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.gf-keret iframe[hidden] { display: none; }
+.gf-tanmenet { position: absolute; inset: 10px auto 10px 10px; width: min(780px, calc(100vw - 20px)); overflow: auto; padding: 0 20px 20px; border: 1px solid #3d535e; border-radius: 14px; background: #14232e; color: #e6f4fb; box-shadow: 0 18px 60px #000a; }
+.gf-tanmenet header { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 14px 0 8px; background: #14232e; }
+.gf-tanmenet :is(h2, h3) { font-family: inherit; }
+.gf-tanmenet h2 { margin: 0; color: inherit; font-size: 23px; }
+.gf-tanmenet h3 { margin: 16px 0 6px; color: #f2ca7b; font-size: 18px; }
+.gf-tanmenet button { min-height: 36px; padding: 4px 12px; border: 1px solid #3d535e; border-radius: 8px; background: #0d1b25; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
+.gf-tanmenet button:hover { border-color: #f2ca7b; }
+.gf-ora { display: grid; grid-template-columns: 92px 1fr; gap: 2px 12px; padding: 9px 0; border-top: 1px solid #2b414d; }
+.gf-ora b { color: #b9cdd6; font-weight: 600; }
+.gf-ora p { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; }
+@media (max-width: 1500px) {
+  .gf-sav { gap: 5px; }
+  .gf-sav nav { gap: 1px; }
+  .gf-sav button { padding: 0 8px; font-size: 14px; }
+}
+/* ha nem fér ki minden fül, a halványuló szél jelzi, hogy görgethető */
+@media (max-width: 1240px) { .gf-sav nav { padding-right: 28px; mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); } }
+@media (max-width: 700px) {
+  .gf-sav { gap: 4px; padding-inline: 8px; }
+  .gf-sav a span { display: none; }
+  .gf-sav a { min-width: 34px; font-size: 20px; }
+  .gf-ora { grid-template-columns: 1fr; }
+  .gf-ora p { grid-column: 1; }
+}

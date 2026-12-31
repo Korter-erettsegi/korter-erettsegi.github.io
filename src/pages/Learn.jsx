@@ -96,7 +96,7 @@ export default function Learn() {
           <LearningCard to="/konyv" icon="tankonyvek" title="Könyv"
             desc="Lapozható könyv a leckékből, atlaszoldalakkal és gyakorló feladatokkal, nyomtatható." />
           {geo && <LearningCard featured to="/geoflow" img="./geoflow/ikon.webp" title="GeoFlow Földlabor"
-            desc="Domborzati terepasztal és forgatható földgömb a 9–11. évfolyam leckéihez: népesség, éghajlat, lemezek, csillagászat." />}
+            desc="Világtérkép, Magyarország, az EU, Kína, az USA és más térségek terepasztala, globális felmelegedés, tanmenet szerint." />}
           {geo && <LearningCard featured to="/magyarorszag" img="./magyarorszag/ikon.webp" title="Magyarország terepasztal"
             desc="Magyarország domborzata, földtana, éghajlata, népessége és gazdasága egy kiemelhető terepasztalon, élő időképpel." />}
           {!geo && savariaOk && <LearningCard featured to="/savaria" icon="iskola" title="Savaria felkészülés"
