@@ -12,6 +12,10 @@ import KorValaszto, { useKor } from '../KorValaszto.jsx';
 import { KOR_URES } from '../kerdesKor.js';
 import { alapSzint, BotPicker } from '../games/ui.jsx';
 import { botHit, botName } from '../games/bots.js';
+import gyuru from '../games/arculat/tudaskerek_bronz_gyuru.webp';
+import tengely from '../games/arculat/tudaskerek_tengely.webp';
+import mutato from '../games/arculat/tudaskerek_mutato.webp';
+import '../games/arculat/tudaskerek.css';
 
 const SKILL_OF = { fogalom: 'fogalom', 'évszám': 'kronologia', 'személy': 'ismeret', 'topográfia': 'topografia' };
 
@@ -173,7 +177,7 @@ export default function Porgeto({ szett = null }) {
   );
 }
 
-const WHEEL_COLORS = { fogalom: '#2f5d9b', 'évszám': '#d99a1e', 'személy': '#3f8f5a', 'topográfia': '#b9473a' };
+const WHEEL_COLORS = { fogalom: '#16477b', 'évszám': '#b07f12', 'személy': '#1d6e47', 'topográfia': '#a83337' };
 
 // A kerék szeletei: a választott kategóriák ismételve, hogy legalább 8 szelet legyen
 function wheelSlices(cats) {
@@ -189,7 +193,6 @@ function Wheel({ cats, rot, spinning, landed, mp = 2.6 }) {
   const seg = (2 * Math.PI) / n;
   return (
     <div className="wheel-wrap">
-      <div className="wheel-pointer">▼</div>
       <svg viewBox="-150 -150 300 300" className="wheel" style={{ transform: `rotate(${rot}deg)`, transition: spinning ? `transform ${mp}s cubic-bezier(.17,.67,.2,1)` : 'none' }}>
         {slices.map((c, k) => {
           const a0 = k * seg - Math.PI / 2;
@@ -203,15 +206,14 @@ function Wheel({ cats, rot, spinning, landed, mp = 2.6 }) {
           if (deg > 90 && deg < 270) deg += 180; // a bal oldali feliratok ne álljanak fejjel lefelé
           return (
             <g key={k}>
-              <path d={d} fill={WHEEL_COLORS[c]} stroke="#fff" strokeWidth="2" opacity={landed && !spinning && landed.k !== k ? 0.45 : 1} />
+              <path d={d} fill={WHEEL_COLORS[c]} stroke="#f0cf8a" strokeWidth="2" opacity={landed && !spinning && landed.k !== k ? 0.45 : 1} />
               <text x={tx} y={ty} fill="#fff" fontSize="15" fontWeight="700" textAnchor="middle" dominantBaseline="middle"
                 transform={`rotate(${deg} ${tx} ${ty})`}>{CAT_LABEL[c]}</text>
             </g>
           );
         })}
-        <circle r="22" fill="#fff" stroke="#ddd" strokeWidth="2" />
-        <text y="1" textAnchor="middle" dominantBaseline="middle" fontSize="18">🎯</text>
       </svg>
+      <img className="kerek-gyuru" src={gyuru} alt="" aria-hidden="true" /><img className="kerek-tengely" src={tengely} alt="" aria-hidden="true" /><img className="kerek-mutato" src={mutato} alt="" aria-hidden="true" />
     </div>
   );
 }
@@ -338,7 +340,7 @@ function Game({ game, setGame, onRestart, onVege, onLog }) {
       {game.rival && <p className="small muted">{botName(0, game.rival.lv)}: <b>{game.rival.score}</b> pont · {game.rival.right} helyes</p>}
 
       {game.phase === 'spin' && (
-        <div className="quiz-card center">
+        <div className="quiz-card center kerek-ter">
           <Wheel cats={game.cats} mp={mp} rot={game.rot} spinning={game.spinning} landed={game.landed} />
           {game.spinning ? (
             <p className="spin-msg">Pörög a kerék…</p>

@@ -16,6 +16,7 @@ import { grafika } from '../grafika/index.js';
 import KorValaszto, { useKor } from '../KorValaszto.jsx';
 import { KOR_URES, korJel, korJelbol } from '../kerdesKor.js';
 import './varfoglalo.css';
+import '../games/arculat/atlasz.css';
 
 export const KORSZAKOK = ['1. Az ókor', '2. A középkor', '3. A kora újkor', '4. Az újkor', '5. A világháborúk kora', '6. A hidegháború kora', '7. A jelenkor'];
 export const KOR_MIN = 8; // ennyi kérdés kell legalább egy választott körben
@@ -40,8 +41,8 @@ export default function Varfoglalo() {
   return (
     <div className="container page vf">
       <Fejlec><div><h1>Várfoglaló</h1><p className="lead">Terjeszd ki a birodalmadat a térképen! Minden ostromot egy történelmi kérdés dönt el: nincs dobókocka, a tudásod a sereged.</p></div></Fejlec>
-      <h2 className="vf-h">Válassz térképet!</h2>
-      <div className="vf-terkepek" role="group" aria-label="Térkép">{TERKEPEK.map(([id, n, d]) => <button key={id} type="button" className={b.terkep === id ? 'on' : ''} aria-pressed={b.terkep === id} onClick={() => mod({ terkep: id })}><Mini id={id} /><b>{n}</b><small>{d}</small></button>)}</div>
+      <div className="atlasz-ter"><h2 className="vf-h">Válassz térképet!</h2>
+      <div className="vf-terkepek" role="group" aria-label="Térkép">{TERKEPEK.map(([id, n, d]) => <button key={id} type="button" className={b.terkep === id ? 'on' : ''} aria-pressed={b.terkep === id} onClick={() => mod({ terkep: id })}><Mini id={id} /><b>{n}</b><small>{d}</small></button>)}</div></div>
       <div className="row gap wrap mt"><button type="button" className="btn btn-primary btn-lg" disabled={!M || !lex.data || el0 < KOR_MIN} onClick={indit}>⚔️ Indul a hadjárat</button><Link className="btn btn-lg" to="/varfoglalo/osztaly">🏫 Osztálymód, QR-kóddal</Link></div>
       <details className="panel mt" open={!gyors}><summary><b>Beállítások</b> <span className="muted small">{HOSSZ.find(([k]) => k === b.hossz)?.[3]}, {b.gep} gépi birodalom</span></summary>
         <label className="field-label">Hány játékos ül a gépnél?</label><div className="seg wrap">{[1, 2, 3, 4].map((n) => <button key={n} type="button" className={b.en === n ? 'on' : ''} onClick={() => mod({ en: n, gep: n === 1 ? Math.max(1, b.gep) : Math.min(b.gep, 6 - n) })}>{n === 1 ? 'Egyedül' : `${n} csapat`}</button>)}</div>

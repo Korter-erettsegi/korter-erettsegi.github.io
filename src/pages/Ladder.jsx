@@ -19,6 +19,7 @@ import { UNIVERSAL } from '../studyEras.js';
 import { useSubject, SubjectTabs, subjOf, isDemikMat } from '../subject.jsx';
 import { geoTitle } from './Study.jsx';
 import { loadLexikaAll, uniqueInOrder } from '../data.js';
+import '../games/arculat/vartorony.css';
 
 const ERAS = UNIVERSAL.map((e, i) => [i + 1, e.name.replace(/ \(.*\)| „.*”/, '')]);
 const GEO_CATS = ['fogalom', 'topografia', 'egyeb'];
@@ -280,7 +281,7 @@ function Play({ game, setGame, rpc, isTeacher, onUj }) {
   const userK = res ? (res.status === 'won' ? 15 : res.ok ? (res.k ?? game.k + 1) : game.k) : game.k;
   return (
     <div className="container page ladder-page">
-      <div className="ladder-play">
+      <div className="ladder-play torony-ter">
         <div className="ladder-stage">
           <div className="row space center-v">
             <span className="ladder-step">{game.k + 1}. emelet{game.gyors && !game.tovabb ? ` / ${GYORS_EMELET}` : ''} · {vals[Math.min(game.k, 14)]} pont</span>

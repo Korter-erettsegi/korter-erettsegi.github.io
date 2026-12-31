@@ -1,0 +1,13 @@
+/* Korpörgető, Tudáskerék arculat: csak kinézet, a forgást és a szögeket a Porgeto.jsx adja */
+.kerek-ter { padding: 30px 14px 22px; border: 2px solid #c99c53; border-radius: 20px; color: #fff0d6; background: #101e31 url('./tudaskerek_hatter.webp') center / cover no-repeat; }
+.kerek-ter .wheel-wrap { width: min(440px, 80vw); aspect-ratio: 1; margin: 18px auto 14px; }
+.kerek-ter .wheel { position: absolute; inset: 3.7%; width: 92.6%; height: 92.6%; filter: none; }
+.kerek-ter .wheel text { paint-order: stroke; stroke: rgb(0 0 0 / .45); stroke-width: 2.5px; }
+.kerek-gyuru, .kerek-tengely, .kerek-mutato { position: absolute; display: block; pointer-events: none; user-select: none; }
+.kerek-gyuru { inset: 0; width: 100%; height: 100%; }
+.kerek-tengely { left: 38.5%; top: 38.5%; width: 23%; height: 23%; }
+/* a mutató csúcsa a kerék tetején, pontosan középen áll */
+.kerek-mutato { left: 42.1%; top: -7%; width: 16%; height: 16%; filter: drop-shadow(0 3px 4px rgb(0 0 0 / .5)); }
+.kerek-ter .spin-msg { display: inline-block; margin: 6px auto 0; padding: 9px 22px; color: #fff0d6; font-family: var(--serif); background: #102136ee; border: 1.5px solid #c99c53; border-radius: 14px; }
+.kerek-ter .btn-primary { background: #7d1f2c; border-color: #e7b96a; color: #fff4df; }
+@media (max-width: 760px) { html.jatekter main .kerek-ter .wheel-wrap { width: min(78vw, 46vh); } }
