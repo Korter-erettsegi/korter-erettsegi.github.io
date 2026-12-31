@@ -1,9 +1,17 @@
 # GeoFlow Földlabor a KorTérben
 
-- `public/geoflow/`: az önálló GeoFlow alkalmazás lefordított változata (a saját `dist` mappája) és az `ikon.webp`. Kézzel ne szerkeszd.
-- `src/pages/Geoflow.jsx`: a `/geoflow` oldal, keretben nyitja meg. Lecke is megadható: `/geoflow/ora-<évfolyam>-<lecke>`, csillagászat: `/geoflow/csillagaszat`.
+- `public/geoflow/`: az önálló GeoFlow alkalmazás lefordított változata (a saját `dist` mappája) és az `ikon.webp`. Kézzel ne szerkeszd, egy kivétellel: az `index.html` `<body class="gl">` osztálya és a `../foldlabor/` két hivatkozása (arculat, tanári mód) a KorTér kiegészítése, frissítés után vissza kell tenni. Teszt ellenőrzi.
+- `src/pages/Geoflow.jsx` és `src/foldlabor.js`: a `/geoflow` oldal, a térképek füleivel és a Tanmenet panellel. Cél: `/geoflow/<térkép>~<réteg>`, például `/geoflow/kina~r:ovezet`. Lecke is megadható: `/geoflow/ora-<évfolyam>-<lecke>`, csillagászat: `/geoflow/csillagaszat`.
 - Belépési pont: a felső menü és a Profil menü (`src/App.jsx`, annak látszik, akinek a földrajz engedélyezett), valamint Tanulok → Földrajz (kártya és gombsor, `src/pages/Learn.jsx`).
 
 Frissítés: a GeoFlow projektben `npm run build`, majd a `dist` tartalma kerüljön a `public/geoflow/` mappába (az `ikon.webp` maradjon meg, a régi `assets/index-*` fájlok törlendők).
 
 Kivétel: a fenti fájlok és a két útvonal és a menüpontok (`src/App.jsx`), valamint a két hivatkozás (`src/pages/Learn.jsx`) törlése. A KorTér adataihoz nem nyúl; a böngészőben csak a `geoflow.scenes` kulcsot használja.
+
+## Terepasztalok (országok, térségek, felmelegedés)
+
+- `public/terepasztalok/`: saját motor (`app.js`), tartalom (`asztalok.js`), adatok (`data/`). A three.js és a betűk a `public/magyarorszag/` mappából, a tananyagszöveg a `public/geoflow/data/lessons/` jegyzeteiből jön.
+- Új térség: egy bejegyzés az `asztalok.js`-ben és a `tools/terepasztalok/epit.py` `A` listájában, majd `python tools/terepasztalok/epit.py <nyers-mappa>` (a letöltendő fájlok a szkript elején).
+- `public/foldlabor/`: a GeoLab Pro arculat (`geolab.css`) és a GeoClass tanári mód feladatai (`tanora.js`) a világtérképhez és a Magyarország terepasztalhoz.
+- Források: NOAA ETOPO5 domborzat (kb. 9 km), Natural Earth (közkincs), Világbank, UNDP, ENSZ, Our World in Data (CC BY), NASA GISTEMP v4, NOAA Mauna Loa, Global Carbon Budget 2026, kínai, amerikai és japán népszámlálás (2020).
+- Szerkesztői besorolás (nem hivatalos adat): centrum–periféria, fejlődési utak, a rajzolt övezetek határai.

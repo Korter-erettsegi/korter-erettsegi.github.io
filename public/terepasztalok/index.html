@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<title>Földlabor: terepasztalok</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../magyarorszag/font/font.css"><link rel="stylesheet" href="./app.css">
+</head><body>
+<div id="boot" role="status"><b id="bc">Terepasztal</b><span id="bm">A domborzat betöltése</span><progress id="bp" max="4" value="0"></progress></div>
+<canvas id="c" aria-label="3D domborzati terepasztal"></canvas><div id="lab"></div>
+<header class="top"><div class="cim"><h1 id="cim"></h1><small id="alcim"></small></div>
+<input id="ker" type="search" placeholder="Hely keresése" aria-label="Hely keresése" autocomplete="off">
+<button class="b fo" id="kiem" aria-pressed="false">Kiemelés</button><button class="b" id="holo" aria-pressed="false">Hologram</button><button class="b" id="metszet" aria-pressed="false">Metszet</button><button class="b" id="tan" aria-pressed="false">Tananyag</button><button class="b" id="gyak" aria-pressed="false">Gyakorló</button><button class="b ker" id="tanari" aria-pressed="false">Tanári mód</button></header>
+<nav id="temak" aria-label="Tanórai témakörök"></nav>
+<div id="tal" hidden></div>
+<nav class="p" id="bal" aria-label="Rétegtár"></nav><aside class="p" id="jobb" aria-live="polite"></aside>
+<div id="also"><div id="aktiv"></div><div id="jel"></div></div>
+<section id="ido" hidden></section>
+<div id="uz" role="status" hidden></div>
+<div id="nez" role="toolbar" aria-label="A térkép kezelése"></div>
+<section id="abra" hidden><div class="fej"><h2 id="ac"></h2><div id="ag"></div><button class="cs" id="ab">Bezárás</button></div><canvas id="av"></canvas><p id="as"></p></section>
+<nav class="mob" aria-label="Menü"><button class="b" data-k="bal">Rétegek</button><button class="b" data-k="tan">Tananyag</button><button class="b" data-k="gyak">Gyakorló</button><button class="b" data-k="tanari">Tanári mód</button></nav>
+<script src="../magyarorszag/lib/three.min.js"></script><script src="../magyarorszag/lib/OrbitControls.js"></script>
+<script type="module" src="./app.js"></script>
+</body></html>

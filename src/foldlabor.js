@@ -1,0 +1,43 @@
+// A Földlabor térképei és a 10–11. évfolyamos tanmenet kapcsolata (Geoflow.jsx).
+// Térkép: [azonosító, felirat]. A '' a GeoFlow világtérkép, a többi a public/magyarorszag és a public/terepasztalok alkalmazása.
+export const TERKEPEK = [
+  ['', 'Világtérkép'], ['magyarorszag', 'Magyarország'], ['felmelegedes', 'Felmelegedés'], ['vilag', 'Világgazdaság'], ['eu', 'Európai Unió'], ['szomszedok', 'Szomszédaink'],
+  ['japan', 'Japán'], ['kina', 'Kína'], ['tigrisek', 'Kistigrisek'], ['usa', 'USA'], ['latin', 'Latin-Amerika'], ['arab', 'Arab térség'], ['afrika', 'Fekete-Afrika'],
+];
+const LECKE = /^(ora-\d{1,2}-\d{4}|csillagaszat)$/;
+// cél: 'kina', 'kina~r:ovezet' (térkép és réteg), 'ora-9-1054', 'csillagaszat'; ismeretlen célnál a világtérkép nyílik
+export function celBont(cel = '') {
+  if (LECKE.test(cel)) return { id: '', src: `./geoflow/index.html#${cel}` };
+  const [id, reteg = ''] = cel.split('~'); const jo = /^(r:|e:)?[a-z0-9_]{1,20}$/.test(reteg) ? reteg : '';
+  if (!id || !TERKEPEK.some((t) => t[0] === id)) return { id: '', src: './geoflow/index.html' };
+  const r = jo ? encodeURIComponent(jo) : '';
+  return id === 'magyarorszag' ? { id, src: `./magyarorszag/index.html${r ? `?r=${r}` : ''}` } : { id, src: `./terepasztalok/index.html?t=${id}${r ? `&r=${r}` : ''}` };
+}
+// [óraszámok, téma, [[felirat, cél], ...]]
+export const TANMENET = [
+  { evf: '10. évfolyam', sor: [
+    ['2–3', 'A világgazdaság folyamatai, jelenségei', [['Centrum és periféria', 'vilag~centrum'], ['Három erőtér', 'vilag~r:eroter'], ['Fejlettség', 'vilag~gdpppp']]],
+    ['4–5', 'A nemzetgazdaságtól a globális világgazdaságig', [['Integrációk', 'vilag~integ'], ['BRICS', 'vilag~brics'], ['Pénzügyi központok', 'vilag~r:tozsde']]],
+    ['8', 'Az európai gazdasági erőtér', [['Globális városok', 'eu~r:varosok'], ['Iparvidékek', 'eu~r:ipar'], ['Kikötők', 'eu~r:kikoto']]],
+    ['9', 'Kék banántól a félperifériák felé', [['Kék banán', 'eu~r:magter'], ['Fejlettség', 'eu~gdpppp']]],
+    ['10–13', 'Kulturális és gazdasági szomszédaink Európában', [['Szomszédaink', 'szomszedok'], ['Magyar vonatkozás', 'szomszedok~r:magyar'], ['Turizmus', 'szomszedok~r:turizmus']]],
+    ['14', 'Tények az EU-ról', [['Bővülés', 'eu~bovules'], ['Euróövezet', 'eu~euro'], ['Schengen', 'eu~schengen']]],
+    ['15', 'Ázsia centrumországa, Japán', [['Japán', 'japan'], ['Tűzhányók, rengések', 'japan~r:veszely'], ['Kistigrisek', 'tigrisek~hullam']]],
+    ['16', 'Az új világgazdasági hatalom: Kína', [['Gazdasági övezetek', 'kina~r:ovezet'], ['Népsűrűség', 'kina~e:nep'], ['Új selyemút', 'kina~r:vilag']]],
+    ['17–18', 'Amerikai gazdasági erőtér', [['Ipari övezetek', 'usa~r:ipar'], ['Mezőgazdasági övek', 'usa~r:agrar'], ['Latin-Amerika', 'latin']]],
+    ['21–22', 'Arab térség, Délnyugat-Ázsia', [['Kőolaj', 'arab~r:olaj'], ['Fejlődési utak', 'arab~ut'], ['Szorosok', 'arab~r:szoros']]],
+    ['25–26', 'Fekete-Afrika jelene és jövője', [['Nyersanyagok', 'afrika~r:nyers'], ['Népességnövekedés', 'afrika~popgrowth'], ['Egykori gyarmatok', 'afrika~gyarmat']]],
+    ['29–32', 'Helyi problémák, globális kihívások', [['Mért felmelegedés', 'felmelegedes~meleg'], ['Tengerszint', 'felmelegedes~tenger'], ['Következmények', 'felmelegedes~r:hatas']]],
+    ['33', 'Fenntarthatóság', [['Forgatókönyvek', 'felmelegedes~gorbe'], ['CO₂ egy főre', 'felmelegedes~co2pc'], ['Megújuló áram', 'felmelegedes~renelec']]] ] },
+  { evf: '11. évfolyam', sor: [
+    ['2', 'Magyarország földrajzi helyzete', [['Magyarország', 'magyarorszag'], ['Szomszédaink', 'szomszedok']]],
+    ['3', 'Magyarország domborzata', [['Nagytájak', 'magyarorszag~nagytaj'], ['Középtájak', 'magyarorszag~kozeptaj'], ['Kőzetek', 'magyarorszag~kozet']]],
+    ['4', 'Magyarország vízrajza', [['Folyók, tavak terhelése', 'magyarorszag~vizmin'], ['Vízhiány', 'magyarorszag~vizhiany']]],
+    ['5', 'Éghajlati adottságok', [['Éghajlati hatások', 'magyarorszag~hatas'], ['Hőmérséklet', 'magyarorszag~ho'], ['Csapadék', 'magyarorszag~csapadek']]],
+    ['8–11', 'Energiai adottságok, bányászat', [['Energia', 'magyarorszag~energia'], ['Ásványkincsek', 'magyarorszag~asvany'], ['Medencealjzat', 'magyarorszag~aljzat']]],
+    ['14–16', 'A gazdaság szerkezetének változása', [['Ipar', 'magyarorszag~ipar'], ['Mezőgazdaság', 'magyarorszag~agrar'], ['GDP egy főre', 'magyarorszag~gdp']]],
+    ['19–21', 'Az Észak-Alföldi régió gazdasága', [['Régiók', 'magyarorszag~regio'], ['Munkanélküliség', 'magyarorszag~munka'], ['Átlagkereset', 'magyarorszag~ber']]],
+    ['24–25', 'Magyarország közlekedésföldrajza', [['Közlekedés', 'magyarorszag~kozl'], ['Megyék', 'magyarorszag~megye']]],
+    ['27–30', 'Turisztikai régiók', [['Turizmus', 'magyarorszag~turizmus'], ['Vendégéjszakák', 'magyarorszag~vend']]],
+    ['32–34', 'Idegenforgalmi célpontok, látnivalók', [['Világörökség', 'magyarorszag~vo'], ['Nemzeti parkok', 'magyarorszag~np'], ['Borvidékek', 'magyarorszag~bor']]] ] },
+];
