@@ -30,6 +30,12 @@ export default function Geoflow({ alap = '' }) {
     addEventListener('keydown', esc);
     return () => { document.body.style.overflow = regi; removeEventListener('keydown', esc); };
   }, []);
+  // a terepasztal „Részletes térkép” gombja kéri a váltást
+  useEffect(() => {
+    const uz = (e) => { const c = e.origin === location.origin && e.data?.foldlabor; if (typeof c === 'string' && celBont(c).id) nav(`/geoflow/${c}`); };
+    addEventListener('message', uz);
+    return () => removeEventListener('message', uz);
+  }, [nav]);
   const megnyit = (c) => { setPanel(false); nav(c ? `/geoflow/${c}` : '/geoflow'); };
   const cim = TERKEPEK.find((t) => t[0] === id)[1];
   return createPortal(
