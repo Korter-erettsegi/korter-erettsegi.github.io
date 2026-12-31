@@ -29,6 +29,7 @@ krim = unary_union([make_valid(shape(f['geometry'])) for f in J(R / 'a1.json')['
 # a Krím a nemzetközi jog szerint Ukrajna része, ahogy a GeoFlow térképén is
 forr['10'] = [(a, unary_union([g, krim]) if a == 'UKR' else g.difference(krim) if a == 'RUS' else g) for a, g in forr['10']]
 TER = dict(CHN=9597000, USA=9834000, RUS=17098000, CAN=9985000, IND=3287000)
+LEX = [x for x in J(T / 'data/lexika.json') if x['s'] == 'foldrajz']; SZINT = {x['t']: ('E' if x['l'] == 'emelt' else 'K') for x in LEX if x['c'] == 'topográfia'}
 riv = J(R / 'riv.json')['features']; lak = J(R / 'lak.json')['features']; pp = J(R / 'ppf.json')['features']; a1 = J(R / 'a1.json')['features']; helyek = J(G / 'places.json')
 MUT = ['gdpppp', 'hdi', 'urban', 'agriwork', 'indwork', 'servwork', 'agrigdp', 'indgdp', 'servgdp', 'exports', 'tradebal', 'popgrowth', 'natgrowth', 'fertility', 'medage', 'old', 'youth', 'migration', 'internet', 'gini', 'poverty', 'renelec', 'nucelec', 'fossil', 'energypc', 'co2pc', 'co2cum', 'waterres', 'agriwater', 'sanitation', 'tourism', 'cereal', 'pm25']
 adat = {k: J(G / f'stats/i/{k}.json') for k in MUT}; gdp, pop = J(G / 'stats/gdp.json'), J(G / 'stats/pop.json')
@@ -63,7 +64,7 @@ def dem(b, nev):
     im = Image.open(G / 'fields/dem_5m.png'); s = 12
     w, d, k, e = b; im.crop((round((w + 180) * s), round((90 - e) * s), round((k + 180) * s), round((90 - d) * s))).save(O / f'{nev}.png', optimize=True)
 def ment(n, d):
-    (O / f'{n}.json').write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')), 'utf-8'); print(n, (O / f'{n}.json').stat().st_size // 1024, 'kB', {k: len(v) for k, v in d.items() if hasattr(v, '__len__')})
+    (O / f'{n}.json').write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')), 'utf-8'); print(n, (O / f'{n}.json').stat().st_size // 1024, 'kB', {k: len(v) for k, v in d.items() if hasattr(v, '__len__')} if isinstance(d, dict) else len(d))
 NEVFIX = {'CN-XZ': 'Tibet', 'CN-XJ': 'Hszincsiang (Ujgurföld)', 'CN-NM': 'Belső-Mongólia', 'CN-GX': 'Kuanghszi', 'CN-NX': 'Ninghszia'}
 JPR = {'Hokkaido': 'Hokkaidó', 'Tohoku': 'Tóhoku', 'Kanto': 'Kantó', 'Chubu': 'Csúbu', 'Kinki': 'Kinki (Kanszai)', 'Chugoku': 'Csúgoku', 'Shikoku': 'Sikoku', 'Kyushu': 'Kjúsú', 'Okinawa': 'Kjúsú'}
 def helylista(bb, asz):
@@ -71,7 +72,7 @@ def helylista(bb, asz):
     for p in helyek:
         q = Point(p['p'])
         if p['k'] == 'földrész' or not bb.contains(q): continue
-        ki.append({k: p[k] for k in ('n', 'x', 'k', 'p', 'r', 'f') if p.get(k)})
+        ki.append({k: p[k] for k in ('n', 'x', 'k', 'p', 'r', 'f') if p.get(k)} | {'l': SZINT.get(p['n'], 'K')})
     return ki
 for nev, (b, t, rang, f, adm) in A.items():
     bb = box(*b); dem(b, nev); o = []
@@ -123,7 +124,9 @@ for x in J(G / 'vector/countries.json')['features']:
 fl = [[int(x['properties']['scalerank']), vo(shape(x['geometry']), .1, 2)] for x in riv if x['geometry'] and (x['properties']['scalerank'] or 99) <= 2]
 tv = [q for x in lak if x['geometry'] and x['properties']['scalerank'] <= 1 for q in gy(make_valid(shape(x['geometry'])), .08, 2)]
 vr = [[p.get('NAME_HU') or p['NAME'], round(p['LONGITUDE'], 1), round(p['LATITUDE'], 1), int(p['POP_MAX']), int(p['ADM0CAP'] == 1), p['ADM0_A3']] for p in (x['properties'] for x in pp) if p['SCALERANK'] <= 1]
-ment('vilag', dict(box=(-180, -90, 180, 90), orszag=o, folyo=fl, to=tv, varos=vr, hely=[]))
+ment('vilag', dict(box=(-180, -90, 180, 90), orszag=o, folyo=fl, to=tv, varos=vr, hely=helylista(box(-180, -90, 180, 90), 'vilag')))
+# érettségi fogalmak (részletes vizsgakövetelmény), témakör szerint
+ment('fogalmak', [dict(t=x['t'], x=x['x'], l='E' if x['l'] == 'emelt' else 'K', m=x['tm']) for x in LEX if x['c'] == 'fogalom' and x['tm'].startswith(('5.', 'Az 5.', '6.', 'A 6.', 'A 10.', 'Globális', '3.2.2', '3.2.6'))])
 n = netCDF4.Dataset(R / 'gt.nc'); ev = [int(v) for v in n['time'][:]]; t = np.ma.filled(n['tempanomaly'][:], np.nan)
 # 3 éves mozgóátlag nélkül, évenként egy 180x90-es kép, 12 oszlopos íven; érték = (px-1)*0.05-6, 0 = nincs adat
 q = np.where(np.isnan(t), 0, np.clip(np.round((t + 6) / .05) + 1, 1, 255)).astype('uint8')[:, ::-1, :]

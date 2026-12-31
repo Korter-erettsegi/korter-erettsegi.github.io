@@ -15,3 +15,9 @@ Kivétel: a fenti fájlok és a két útvonal és a menüpontok (`src/App.jsx`),
 - `public/foldlabor/`: a GeoLab Pro arculat (`geolab.css`) és a GeoClass tanári mód feladatai (`tanora.js`) a világtérképhez és a Magyarország terepasztalhoz.
 - Források: NOAA ETOPO5 domborzat (kb. 9 km), Natural Earth (közkincs), Világbank, UNDP, ENSZ, Our World in Data (CC BY), NASA GISTEMP v4, NOAA Mauna Loa, Global Carbon Budget 2026, kínai, amerikai és japán népszámlálás (2020).
 - Szerkesztői besorolás (nem hivatalos adat): centrum–periféria, fejlődési utak, a rajzolt övezetek határai.
+
+### Tananyag, követelmény és országnézet a térképen
+- `public/terepasztalok/tananyag.js`: a leckejegyzetek szövegében felismeri az országokat, helyeket (`nevek`, `keres`), és kulcsszavakból réteget választ (`retegHozza`). A leckék módosítása után nem kell külön térképet rajzolni hozzá.
+- A követelmények a `public/data/lexika.json` földrajzi elemeiből jönnek (`l`: K közép-, E emelt szint, `data/fogalmak.json`). Ha a lista változik, az `epit.py` újra futtatandó, a teszt jelzi az eltérést.
+- Országnézet: `/geoflow/eu~o:POL`. A tananyagot a 9–11. évfolyam összes leckéjéből gyűjti.
+- `public/foldlabor/lebego.js`: lebegő irányítógombok érintőképernyőre, mindhárom térképmotorhoz.

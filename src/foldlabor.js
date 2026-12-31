@@ -5,10 +5,10 @@ export const TERKEPEK = [
   ['japan', 'Japán'], ['kina', 'Kína'], ['tigrisek', 'Kistigrisek'], ['usa', 'USA'], ['latin', 'Latin-Amerika'], ['arab', 'Arab térség'], ['afrika', 'Fekete-Afrika'],
 ];
 const LECKE = /^(ora-\d{1,2}-\d{4}|csillagaszat)$/;
-// cél: 'kina', 'kina~r:ovezet' (térkép és réteg), 'ora-9-1054', 'csillagaszat'; ismeretlen célnál a világtérkép nyílik
+// cél: 'kina', 'kina~r:ovezet' (térkép és réteg), 'eu~o:POL' (országnézet), 'ora-9-1054', 'csillagaszat'; ismeretlen célnál a világtérkép nyílik
 export function celBont(cel = '') {
   if (LECKE.test(cel)) return { id: '', src: `./geoflow/index.html#${cel}` };
-  const [id, reteg = ''] = cel.split('~'); const jo = /^(r:|e:)?[a-z0-9_]{1,20}$/.test(reteg) ? reteg : '';
+  const [id, reteg = ''] = cel.split('~'); const jo = /^((r:|e:)?[a-z0-9_]{1,20}|o:[A-Z]{3})$/.test(reteg) ? reteg : '';
   if (!id || !TERKEPEK.some((t) => t[0] === id)) return { id: '', src: './geoflow/index.html' };
   const r = jo ? encodeURIComponent(jo) : '';
   return id === 'magyarorszag' ? { id, src: `./magyarorszag/index.html${r ? `?r=${r}` : ''}` } : { id, src: `./terepasztalok/index.html?t=${id}${r ? `&r=${r}` : ''}` };

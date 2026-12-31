@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { ASZTALOK, MUTATOK, SKALA } from '../public/terepasztalok/asztalok.js';
+import { FOGALOM, keres, nevek, retegHozza } from '../public/terepasztalok/tananyag.js';
 import { TANMENET, TERKEPEK, celBont } from '../src/foldlabor.js';
 
 const P = new URL('../public/', import.meta.url), van = (f) => existsSync(new URL(f, P)), olvas = (f) => readFileSync(new URL(f, P), 'utf8'), json = (f) => JSON.parse(olvas(f));
@@ -37,6 +38,7 @@ test('Tanmenet: minden gomb létező térképre és rétegre mutat', () => {
   }
   assert.equal(celBont('ora-9-1054').src, './geoflow/index.html#ora-9-1054');
   assert.equal(celBont('"><script>').src, './geoflow/index.html');
+  assert.equal(celBont('eu~o:POL').src, './terepasztalok/index.html?t=eu&r=o%3APOL');
   assert.equal(celBont('kina~"onload=').src, './terepasztalok/index.html?t=kina');
 });
 
@@ -44,4 +46,29 @@ test('Földlabor: a közös arculat és a tanári mód mindkét régi térképbe
   for (const f of ['geoflow', 'magyarorszag']) { const h = olvas(`${f}/index.html`); assert.match(h, /\.\.\/foldlabor\/geolab\.css/); assert.match(h, /\.\.\/foldlabor\/tanora\.js/); }
   for (const f of ['foldlabor/geolab.css', 'foldlabor/tanora.js', 'terepasztalok/index.html', 'terepasztalok/app.js', 'terepasztalok/app.css', 'terepasztalok/data/melegedes.png']) assert.ok(van(f), f);
   assert.doesNotMatch(olvas('terepasztalok/asztalok.js') + olvas('foldlabor/tanora.js'), /vármegy/i);
+});
+
+test('Térképes tananyag: a leckék szövegéből felismeri a helyeket és a hozzá illő réteget', () => {
+  const d = json('terepasztalok/data/eu.json'), l = nevek(d, ASZTALOK.eu), n = (s) => keres(l, s).map((m) => m.ref.n);
+  assert.deepEqual(n('Németországban a Ruhr-vidék, a Rajna mentén Köln.'), ['Németország', 'Ruhr-vidék', 'Rajna', 'Köln']);
+  assert.deepEqual(n('Az oroszlánok és az Indiai-óceán nem országnevek, java részük lett volna.'), []);
+  const van = (k) => (k.startsWith('r:') ? ASZTALOK.eu.r[k.slice(2)] : ASZTALOK.eu.cs[k]);
+  assert.equal(retegHozza('Schengen és az euró', van), 'schengen');
+  assert.equal(retegHozza('Kék banán és az új tengelyek', van), 'r:magter');
+  // minden térképen a tananyag nagy része helyhez vagy réteghez köthető
+  for (const [id, a] of Object.entries(ASZTALOK)) {
+    const D = json(`terepasztalok/data/${a.adat || id}.json`), L = nevek(D, a), v = (k) => !!reteg(a, k); let jo = 0, ossz = 0;
+    for (const o of a.orak) for (const t of jegyzet[o.split('-')[0]][o].t) if (!a.szur?.[o] || a.szur[o].test(t.k)) { ossz++; const s = [t.k, ...t.p].join('. '); if (keres(L, s).length || retegHozza(s, v)) jo++; }
+    assert.ok(jo / ossz > .7, `${id}: ${jo}/${ossz}`);
+  }
+});
+
+test('Követelmények: minden topográfiai név szintje a követelménylistából jön, a fogalmak megvannak', () => {
+  const lex = json('data/lexika.json').filter((x) => x.s === 'foldrajz'), sz = new Map(lex.filter((x) => x.c === 'topográfia').map((x) => [x.t, x.l === 'emelt' ? 'E' : 'K'])), f = json('terepasztalok/data/fogalmak.json');
+  for (const id of Object.keys(ASZTALOK).filter((k) => k !== 'felmelegedes')) for (const h of json(`terepasztalok/data/${id}.json`).hely) assert.equal(h.l, sz.get(h.n), `${id}: ${h.n}`);
+  for (const [id, p] of Object.entries(FOGALOM)) { assert.ok(ASZTALOK[id], id); for (const m of p) assert.ok(f.some((x) => x.m.startsWith(m)), `${id}: ${m}`); }
+});
+
+test('Lebegő gombok: mindhárom térképbe be vannak kötve', () => {
+  for (const x of ['geoflow', 'magyarorszag', 'terepasztalok']) assert.match(olvas(`${x}/index.html`), /\.\.\/foldlabor\/lebego\.js/);
 });
