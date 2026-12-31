@@ -42,7 +42,7 @@ body.osztaly #bal{display:none}body.osztaly.fiok #bal{display:block;box-shadow:0
 body.teljes{--jobb:-12px;--bal:-12px}body.teljes :is(#bal,#jobb){display:none}
 @media(max-width:1280px){.cim small{display:none}#ker{width:140px}:root{--bal:244px;--jobb:290px}.b{padding:0 10px}}
 @media(max-width:1000px){.top .b:not(#kiem),.cim small{display:none}}
-@media(max-width:820px){:root,body.osztaly{--bal:-16px;--jobb:-16px}.top{padding:0 10px}.top h1{font-size:20px;white-space:normal}#ker{width:118px}
+@media(max-width:820px),(max-height:520px) and (orientation:landscape){:root,body.osztaly{--bal:-16px;--jobb:-16px}.top{padding:0 10px}.top h1{font-size:20px;white-space:normal}#ker{width:118px}
 .mob{position:fixed;inset:auto 0 0;height:56px;display:flex;justify-content:space-around;background:var(--pan2);border-top:1px solid var(--line);z-index:8}.mob .b{padding:0 8px;font-size:15px;margin:6px 0}
 #bal,#jobb,body.osztaly #bal{display:none;left:0;right:0;width:auto;top:auto;bottom:56px;height:48vh;border-radius:14px 14px 0 0}body.m-bal #bal,body.m-jobb #jobb{display:block!important}#also,#abra{bottom:64px}body.m-bal #also,body.m-jobb #also,body.m-jobb #abra,body.m-bal #abra{display:none}#abra{height:44vh}#as{font-size:13.5px}
 #aktiv{display:none!important}#nez{top:calc(var(--top) + 8px);right:8px;transform:none}#nez button{width:38px;height:38px}#ido{right:62px;top:calc(var(--top) + 8px);padding:6px 10px}#ido strong{font-size:22px;min-width:60px}#ido p{font-size:12.5px}.l{font-size:12.5px}body.osztaly .l{font-size:14px}#temak button{font-size:14px;padding:0 10px}}
@@ -63,5 +63,5 @@ button.l.t{font-size:15px;color:#ffe9a8;z-index:2}button.l.ko{color:#d6fff3}butt
 @media(max-width:1360px){#ker{width:120px}#orsz{max-width:140px}.top .b{padding:0 8px;font-size:15px}}
 @media(max-width:1130px){#holo,#metszet{display:none}}
 @media(max-width:1000px){.top .b:not(#kiem){display:none}}
-@media(max-width:820px){.top h1{font-size:19px;line-height:1.05}#ker{display:none}body.m-ker #ker{display:block;position:fixed;left:8px;right:8px;top:64px;width:auto;z-index:9;box-shadow:0 6px 24px #000a}body.m-ker #tal{left:8px;right:8px;width:auto;top:110px}#orsz{flex:0 1 150px;max-width:44vw}
+@media(max-width:820px),(max-height:520px) and (orientation:landscape){.top h1{font-size:19px;line-height:1.05}#ker{display:none}body.m-ker #ker{display:block;position:fixed;left:8px;right:8px;top:64px;width:auto;z-index:9;box-shadow:0 6px 24px #000a}body.m-ker #tal{left:8px;right:8px;width:auto;top:110px}#orsz{flex:0 1 150px;max-width:44vw}
 #nez{display:none}#also{display:none}body.m-jel #also{display:grid}.mob .b[data-k]{font-size:15px;padding:0 6px}#lepes{transform:none;left:8px;right:8px;top:auto;bottom:64px;max-width:none}body.m-jobb #lepes{bottom:calc(48vh + 62px)}#jobb{padding-bottom:30px}.cs{min-height:42px}.hl{padding:3px 0}#ido{right:8px}}

@@ -39,3 +39,9 @@
   .gf-ora { grid-template-columns: 1fr; }
   .gf-ora p { grid-column: 1; }
 }
+/* fekvő telefon: alacsonyabb sáv, hogy a térképnek több hely jusson */
+@media (max-height: 600px) and (orientation: landscape) {
+  .gf-sav { min-height: 36px; }
+  .gf-sav a { min-height: 34px; }
+  .gf-sav button { min-height: 30px; }
+}

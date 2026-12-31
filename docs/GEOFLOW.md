@@ -29,3 +29,7 @@ Kivétel: a fenti fájlok és a két útvonal és a menüpontok (`src/App.jsx`),
 - `public/terepasztalok/idok.js`: határtérképek, földtörténeti képek, éghajlati övek, csapadék, lemezhatárok, tűzhányók, hajóutak.
 - `public/terepasztalok/vilagasztalok.js`: a Természetföldrajz (9.) és a Globális kihívások (11.) térkép tartalma.
 - Történelmi cél megadása: `eu~tort1914`, `szomszedok~tort1000`, Kr. e. évnél `eu~tortm323`. A `MEGJ` lista jelzi, hol pontatlan a határforrás a Kárpát-medencében.
+
+## Telefon
+
+`public/foldlabor/telefon.css` és a `lebego.js` közösen adják a telefonos elrendezést. `body.allo`: álló (panel alul, gombok sorban), `body.fek`: fekvő (panel jobb oldalt, menü a fejlécben), `body.szeles`: tábla, táblagép. A térképmotorok a `window.SZABAD()` hívással kérdezik le a panelek és sávok közti szabad területet.

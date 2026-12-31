@@ -109,3 +109,8 @@ test('Tankönyvi ábrák, atlaszlapok: minden leckéhez, létező tételekre mut
   assert.ok(js.includes(cfg.match(/https:\/\/\w+\.supabase\.co/)[0])); for (const k of [...Object.keys(ASZTALOK), 'magyarorszag']) assert.match(js, new RegExp(`[{ ]${k}: \\[`));
   for (const x of ['geoflow', 'magyarorszag']) assert.match(olvas(`${x}/index.html`), /\.\.\/foldlabor\/abragomb\.js/);
 });
+
+test('Telefon: a közös álló és fekvő elrendezés mindhárom térképbe be van kötve, a motorok a szabad területhez igazodnak', () => {
+  for (const x of ['geoflow', 'magyarorszag', 'terepasztalok']) assert.match(olvas(`${x}/index.html`), /\.\.\/foldlabor\/telefon\.css/);
+  assert.match(olvas('foldlabor/lebego.js'), /window\.SZABAD = /); for (const x of ['magyarorszag', 'terepasztalok']) assert.match(olvas(`${x}/app.js`), /window\.SZABAD\(\)/);
+});
