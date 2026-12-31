@@ -1,0 +1,55 @@
+/* Földlabor telefonon. body.allo: álló, body.fek: fekvő telefon (az osztályt a lebego.js teszi rá).
+   Álló nézetben a panel alul, a gombok két sorban a menü fölött; fekvőben a panel jobb oldalt, a menü a fejlécben van. */
+body:is(.allo,.fek){--pw:min(46vw,360px);--g:38px;overscroll-behavior:none}
+/* lebegő gombok */
+body.allo .lb-pad,body.allo .lb-osz{gap:3px;bottom:var(--lb-also,64px)}
+body.allo{--g:min(46px,calc((100vw - 38px)/9))}
+body.allo .lb-pad{left:7px;grid-template-columns:repeat(5,var(--g));grid-template-rows:auto}body.allo .lb-pad button{grid-area:auto!important;grid-row:1!important}
+body.allo .lb-osz{right:7px;grid-template-columns:repeat(4,var(--g));direction:ltr}body.allo .lb-osz :is([data-g=plusz],[data-g=minusz],[data-g=fb],[data-g=fj]){grid-row:2}
+body:is(.allo,.fek) :is(.lb-pad,.lb-osz) button{width:var(--g);height:42px;border-radius:11px}
+body.allo .lb-fo{left:7px;right:auto;bottom:calc(var(--lb-also,64px) + 45px);width:auto;padding:0 16px;height:42px;font-size:15px}body.allo:not(.lb-be) .lb-fo{bottom:var(--lb-also,64px)}
+body.fek .lb-pad{left:8px;bottom:var(--lb-also,8px);gap:3px;grid-template-columns:repeat(3,var(--g))}body.fek .lb-osz{right:calc(var(--lb-jobb,0px) + 8px);bottom:calc(var(--lb-also,8px) + 41px);gap:3px;grid-template-columns:repeat(var(--lb-k,3),var(--g))}body.fek :is(.lb-pad,.lb-osz) button{height:38px}
+body.fek .lb-fo{right:calc(var(--lb-jobb,0px) + 8px);bottom:var(--lb-also,8px);width:auto;padding:0 14px;height:38px;font-size:15px}
+/* fekvő nézetben nyitott panel mellett egy sor gomb */
+body.fek.lb-panel{--g:min(38px,calc((100vw - var(--pw) - 40px)/9))}body.fek.lb-panel .lb-pad{grid-template-columns:repeat(5,var(--g))}body.fek.lb-panel .lb-pad button{grid-area:auto!important;grid-row:1!important}body.fek.lb-panel .lb-osz{grid-template-columns:repeat(4,var(--g));bottom:var(--lb-also,8px)}
+/* nyitott panelnél is maradnak a gombok, álló nézetben egy sorban */
+body.lebeg:is(.allo,.fek).lb-be:is(.m-jobb,.m-bal) :is(.lb-pad,.lb-osz){display:grid}
+body:is(.allo,.fek).lb-panel .lb-osz button:not([data-g=plusz]):not([data-g=minusz]):not([data-g=fb]):not([data-g=fj]),body:is(.allo,.fek).lb-panel .lb-fo{display:none!important}body:is(.allo,.fek).lb-panel .lb-osz [data-g]{grid-row:1}
+body.lebeg:is(.allo,.fek).lb-szuk :is(.lb-pad,.lb-osz,.lb-fo){display:none!important}
+/* panel bezárása és a tanári feladat visszahozása */
+body:is(.allo,.fek) .lb-zar{display:none!important}body.lebeg:is(.allo,.fek).lb-csuk .lb-zar{display:grid!important;place-items:center;width:42px;min-height:42px;padding:0;border-radius:50%;font-size:0;z-index:12;box-shadow:0 2px 10px #0007}.lb-zar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;pointer-events:none}
+body:is(.allo,.fek) :is(#jobb,#bal,#left,#right)>:first-child,body:is(.allo,.fek) #tn>:is(small,h2){padding-right:46px}
+.lb-fel{position:fixed;z-index:8;display:none;left:8px;min-height:42px;padding:0 16px;border:0;border-radius:21px;background:#f2ca7b;color:#2b2208;font:800 16px/1 'Sofia Sans Condensed',sans-serif;box-shadow:0 4px 18px #0008;cursor:pointer}body.lebeg:is(.allo,.fek).lb-felad .lb-fel{display:block}
+body.lebeg:is(.allo,.fek).tn-le #tn{display:none}
+/* témasáv */
+body:is(.allo,.fek) #tn-temak,body:is(.allo,.fek).osztaly #temak{height:46px;padding:4px 8px 0;gap:6px;scrollbar-width:none}body:is(.allo,.fek) :is(#tn-temak,#temak) button{min-height:38px;height:38px;padding:0 11px;font-size:14px}body:is(.allo,.fek) :is(#tn-temak,#temak)::-webkit-scrollbar{display:none}
+/* álló: a panelek magassága */
+body.allo #tn{max-height:44vh;padding:12px 14px 16px;font-size:16px}body.allo #tn :is(h2){font-size:20px}body.allo #tn .kerd{font-size:17px}body.allo #tn .val{min-height:42px;margin-top:6px}
+body.allo.osztaly{--top:104px}body.fek #temak{top:40px}
+body.allo #app #tn,body.allo.gf #tn{bottom:0}
+/* fekvő: alacsony fejléc, benne a menü */
+body.fek{--top:40px}body.fek.osztaly{--top:86px}
+body.fek .top{height:40px;padding:0 8px;gap:4px}body.fek .top h1{font-size:17px;margin-right:0;white-space:nowrap}body.fek .top .cim{margin-right:0}body.fek .top>.b,body.fek .top #orsz,body.fek .top #ker{min-height:34px;height:34px;font-size:14px}body.fek .top>.b:not(#kiem){display:none}body.fek .top #ker{width:92px;margin-left:auto}body.fek .top #orsz{margin-left:auto;max-width:130px}body.fek .top #kiem{padding:0 10px}
+body.fek .mob:is(nav){inset:0 auto auto var(--mob-x,120px);height:40px;width:auto;display:flex;gap:2px;border:0;background:none;z-index:7}body.fek .mob:is(nav) .b{min-height:34px;margin:3px 0;padding:0 7px;font-size:14px}
+body.fek :is(#bal,#jobb,#tn){left:auto!important;right:0!important;top:40px!important;bottom:0!important;width:var(--pw)!important;height:auto!important;max-height:none!important;border-radius:12px 0 0 0!important;z-index:9;padding:12px 14px 20px;font-size:15px}
+body.fek #tn h2{font-size:19px}body.fek #tn .kerd{font-size:16px}body.fek #tn .val,body.fek #tn button{min-height:40px;margin-top:6px}body.fek #tn small{font-size:14px}body.fek #tn .sor2{margin-top:4px}
+body.fek:is(.lb-panel) :is(#tn-temak,#temak){right:var(--pw)}
+body.fek #jel{left:8px!important;right:auto!important;top:46px!important;bottom:auto!important;max-width:44vw!important;font-size:13px}body.fek #jel:not(.nyit){padding:4px 10px}body.fek.m-jel #also{left:8px;right:auto;top:46px;bottom:auto;max-width:52vw;max-height:calc(100% - 180px);overflow:auto}
+body.fek #ido{left:8px!important;right:calc(var(--lb-jobb,0px) + 8px)!important;top:calc(var(--top) + 6px)!important;padding:3px 10px!important;gap:4px 10px}body.fek #ido strong{font-size:19px;min-width:0}body.fek #ido .cs{min-height:34px;padding:2px 10px}body.fek #ido p{display:none}
+body.fek #lepes{left:8px;right:calc(var(--lb-jobb,0px) + 8px);top:calc(var(--top) + 6px)!important;bottom:auto!important;transform:none;max-width:none;width:auto}body.fek #lepes button{min-height:42px}
+body.fek :is(#szel,#foly,#abra){left:0!important;right:0!important;bottom:0!important;height:calc(100% - 100px)!important;z-index:8}body.fek #foly p{min-height:0;font-size:13.5px}
+body.fek #uz{top:calc(var(--top) + 6px)}body.fek.m-ker #ker{top:46px}body.fek #tal{top:44px}
+/* GeoFlow */
+body.gl.allo.osztaly #app{grid-template-rows:98px 1fr auto}body.gl.allo.osztaly #app #top{height:52px;align-self:start}
+body.gl.allo.gf.lb-panel #app{height:calc(100% - var(--lb-panelh,0px))}body.gl.allo.gf.lb-panel.lb-be #app{height:calc(100% - var(--lb-panelh,0px) - 46px)}
+body.gl.fek #app{grid-template:"top" 40px "map" 1fr "time" / 1fr!important}body.gl.fek.osztaly #app{grid-template-rows:86px 1fr auto!important}body.gl.fek #app #top{height:40px;align-self:start}body.gl.fek #app #top .btn{min-height:34px}
+body.gl.fek.lb-panel #app{width:calc(100% - var(--pw))}body.gl.fek #app :is(#left,#right).open{display:block;left:auto;right:0;top:0;bottom:0;width:var(--pw);max-height:none;border-radius:12px 0 0 0}
+body.gl.gf:is(.allo,.fek).lb-panel #time{display:none}body.gf.fek #tn{top:0!important}body.gl.fek #app #time{margin:0 6px 4px;padding:0 8px;min-height:0}
+/* a teljesen átlátszatlan, széles fejléc miatt a Chrome egyes esetekben a vászon alját is levágja: a minimális áttetszőség ezt elkerüli */
+body:is(.allo,.fek) :is(.top,#temak,#tn-temak,.mob){opacity:.999}
+/* tanári módban is nyíljon a rétegtár és az adatlap, a feladat ilyenkor félreáll */
+body.gl:is(.allo,.fek).osztaly:is(.m-bal,.fiok) #bal{display:block!important;box-shadow:none;z-index:10}body:is(.allo,.fek).osztaly:is(.m-bal,.m-jobb,.fiok) #tn{display:none!important}body:is(.allo,.fek).fiok #bal{box-shadow:none}
+body.gl.allo.osztaly :is(#bal,#jobb){top:auto!important}
+body.gf:is(.allo,.fek) :is(#left,#right)>:first-child{margin-right:46px;padding-right:0}
+/* nagy érintőképernyő: a térkép saját eszköztára mellett csak a mozgató nyilak kellenek */
+body.szeles .lb-pad{left:var(--lb-bal,10px)}body.szeles :is(.lb-osz,.lb-fo){right:var(--lb-jobb,10px)}body.szeles:not(.gf) .lb-osz,body.szeles .lb-osz [data-g=eszk]{display:none!important}

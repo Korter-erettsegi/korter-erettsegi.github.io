@@ -10,7 +10,7 @@ test('Terepasztal: minden program- és stílusfájl megvan, külső könyvtár n
   const html = olvas('index.html');
   assert.doesNotMatch(html, /(?:src|href)="https?:/);
   const fajlok = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map((m) => m[1]);
-  assert.equal(fajlok.length, 8);
+  assert.equal(fajlok.length, 10);
   for (const f of fajlok) assert.ok(existsSync(new URL(f, P)), f);
   for (const [, f] of olvas('font/font.css').matchAll(/url\(([^)]+)\)/g)) assert.ok(existsSync(new URL(f, new URL('font/', P))), f);
 });

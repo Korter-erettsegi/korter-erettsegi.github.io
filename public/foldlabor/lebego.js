@@ -14,11 +14,12 @@ function indul() {
   const kat = (q) => document.querySelector(q)?.click();
   const E = { alap: () => (TT ? (TT.st.orsz ? TT.kozelit(TT.st.orsz.g) : TT.alapnez()) : HU ? kat('#nesz') : kat('#tools [title^="Alapnézet"]')), sik: () => (TT ? TT.sikba() : HU ? kat('#nsik') : kat('#tools [title^="Felülnézet"]')) };
   if (GF && !TT && !HU) O.eszk = ['Térkép eszközei: földgömb, metszet, nevek, színezés', sv('M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6')], E.eszk = () => b.classList.toggle('lb-eszk');
+  if (!TT) O.abr = ['Tankönyvi ábrák, atlaszlapok', sv('M4 5h7v14H4zM13 5h7v14h-7zM6 9h3M15 9h3M15 13h3')], E.abr = () => window.ABRAK?.();
   const doboz = (cls, l, n) => { const d = Object.assign(document.createElement('div'), { className: cls }); d.setAttribute('role', 'group'); d.setAttribute('aria-label', n); d.innerHTML = Object.entries(l).map(([k, [c, i]]) => `<button type="button" data-g="${k}" aria-label="${c}" title="${c}">${i}</button>`).join(''); b.append(d); return d; };
   const pad = doboz('lb-pad', G, 'A térkép mozgatása'), osz = doboz('lb-osz', O, 'Nagyítás és forgatás');
   const fo = Object.assign(document.createElement('button'), { type: 'button', className: 'lb-fo' }); b.append(fo);
   // a panel becsukása: enélkül telefonon nem látszana, hogyan jutsz vissza a térképhez
-  const zar = Object.assign(document.createElement('button'), { type: 'button', className: 'lb-zar', textContent: 'Panel le' }); b.append(zar); zar.onclick = () => { b.classList.remove('m-jobb', 'm-bal'); dispatchEvent(new Event('resize')); };
+  const zar = Object.assign(document.createElement('button'), { type: 'button', className: 'lb-zar' }); b.append(zar);
   const be = (v) => { b.classList.toggle('lb-be', v); fo.textContent = v ? 'Gombok ki' : 'Irányítás'; fo.setAttribute('aria-expanded', v); try { localStorage.setItem('gf.lebego', v ? '1' : '0'); } catch { /* nem kötelező */ } };
   fo.onclick = () => be(!b.classList.contains('lb-be'));
   // nyomva tartva folyamatosan mozog
@@ -28,9 +29,42 @@ function indul() {
     for (const v of ['pointerup', 'pointercancel', 'lostpointercapture']) d.addEventListener(v, () => { k = null; });
     d.addEventListener('contextmenu', (e) => e.preventDefault()); d.addEventListener('click', (e) => { const g = e.target.closest('[data-g]')?.dataset.g; if (E[g]) E[g](); else if (T[g] && e.detail === 0) T[g](.25); });
   }
-  // az alsó sávok (menü, idősáv, tananyagléptető) fölé kerülnek a gombok
-  const helyez = () => { let a = 12; for (const q of ['.mob', '#time', '#lepes', '#also', '#abra', '#foly', '#szel', '#tn']) { const x = document.querySelector(q); if (!x) continue; const r = x.getBoundingClientRect(); if (r.height && r.width > innerWidth * .5 && r.bottom > innerHeight * .8) a = Math.max(a, innerHeight - r.top + 10); } const pn = document.querySelector(b.classList.contains('m-bal') ? '#bal' : '#jobb'), lp = document.querySelector('#lepes'); if (pn) { const t = lp && lp.offsetHeight ? Math.min(lp.getBoundingClientRect().top, pn.getBoundingClientRect().top) : pn.getBoundingClientRect().top; zar.style.bottom = `${innerHeight - t + 8}px`; } b.style.setProperty('--lb-also', `${Math.min(a, innerHeight * .55)}px`); };
-  const allit = () => { b.classList.toggle('lebeg', ERINT || innerWidth <= 860); helyez(); }; allit(); addEventListener('resize', allit); setInterval(helyez, 300); new MutationObserver(helyez).observe(b, { attributes: true, attributeFilter: ['class'] });
+  // telefon: álló (allo) vagy fekvő (fek) elrendezés; a panel és a sávok közti szabad térképrészt a motorok is innen kérdezik
+  if (GF) b.classList.add('gf'); osz.style.setProperty('--lb-k', Math.ceil(Object.keys(O).length / 2));
+  // a GeoFlow alapnézetének távolsága a térképkeret arányából; ha a tanuló már ráközelített, a nagyítás marad
+  const illo = () => Math.max(4.6, 8.25 / cam.aspect); let gfm = GF ? illo() : 0;
+  const lat = (q) => { const x = document.querySelector(q); if (!x || getComputedStyle(x).display === 'none') return null; const r = x.getBoundingClientRect(); return r.width && r.height ? r : null; };
+  const panel = () => { for (const q of ['#tn', '#left.open', '#right.open', '#bal', '#jobb']) { const r = lat(q); if (r) return [q, r]; } return null; };
+  const tel = () => b.classList.contains('allo') || b.classList.contains('fek');
+  window.SZABAD = () => {
+    const fek = b.classList.contains('fek'), z = { x0: 0, x1: innerWidth, y0: 0, y1: innerHeight }, p = panel();
+    for (const q of ['.top', '#top', '#tn-temak', '#temak', '#ido', ...(fek ? ['#lepes'] : [])]) { const r = lat(q); if (r && r.top < innerHeight / 2) z.y0 = Math.max(z.y0, r.bottom); }
+    if (p) fek ? (z.x1 = Math.min(z.x1, p[1].left)) : (z.y1 = Math.min(z.y1, p[1].top));
+    for (const q of ['.mob', '#time', '#abra', '#foly', '#szel', ...(fek ? [] : ['#lepes', '#also'])]) { const r = lat(q); if (r && r.top > innerHeight * .25 && r.width > innerWidth * .4) z.y1 = Math.min(z.y1, r.top); }
+    z.a = z.y1; if (!fek && b.classList.contains('lb-be')) z.y1 -= p ? 48 : 94; else if (fek && p && b.classList.contains('lb-be')) z.y1 -= 46; z.y1 = Math.max(z.y1, z.y0 + 60); return z;
+  };
+  const fel = Object.assign(document.createElement('button'), { type: 'button', className: 'lb-fel', textContent: 'Feladat' }); b.append(fel);
+  zar.setAttribute('aria-label', 'Panel bezárása'); zar.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  zar.onclick = () => { const p = panel()?.[0]; if (p === '#tn') b.classList.add('tn-le'); else if (p === '#left.open' || p === '#right.open') document.querySelector(p).classList.remove('open'); b.classList.remove('m-jobb', 'm-bal', 'fiok'); helyez(); };
+  fel.onclick = () => { b.classList.remove('tn-le', 'adatlap', 'm-bal', 'm-jobb', 'fiok'); document.querySelectorAll('#left.open,#right.open').forEach((x) => x.classList.remove('open')); if (TT) { TT.feladat(); b.classList.add('m-jobb'); } helyez(); };
+  // új témakör választásakor a feladat újra előjön
+  document.addEventListener('click', (e) => { if (e.target.closest('#tn-temak [data-i]')) b.classList.remove('tn-le', 'm-bal', 'm-jobb'); if (TT && tel() && e.target.closest('#temak [data-t]') && +e.target.closest('[data-t]').dataset.t >= 0) setTimeout(() => { b.classList.add('m-jobb'); helyez(); }); });
+  let elozo = '', all = ''; const tesz = (c, v) => { if (b.classList.contains(c) !== !!v) b.classList.toggle(c, !!v); }, val = (k, v) => { if (b.style.getPropertyValue(k) !== v) b.style.setProperty(k, v); };
+  const helyez = () => {
+    const w = innerWidth, h = innerHeight, fek = h <= 520 && w > h * 1.15, allo = !fek && w <= (GF ? 860 : 820); tesz('fek', fek); tesz('allo', allo);
+    if (!fek && !allo) { for (const c of ['lb-panel', 'lb-csuk', 'lb-szuk', 'lb-felad', 'tn-le']) tesz(c, 0);
+      // nagy érintőképernyő (tábla, táblagép): a gombok a panelek közé, a térkép fölé kerülnek
+      let x = 0, y = w, al = h; for (const q of ['#bal', '#left']) { const r = lat(q); if (r && r.left < w / 3) x = Math.max(x, r.right); } for (const q of ['#jobb', '#tn', '#right']) { const r = lat(q); if (r && r.right > w * .7) y = Math.min(y, r.left); } for (const q of ['#also', '#jel', '#time', '#abra', '#szel', '#foly']) { const r = lat(q); if (r && r.bottom > h * .8) al = Math.min(al, r.top); }
+      val('--lb-bal', `${Math.round(x + 10)}px`); val('--lb-jobb', `${Math.round(w - y + 10)}px`); val('--lb-also', `${Math.round(h - al + 10)}px`); tesz('szeles', 1); return; }
+    tesz('szeles', 0);
+    const p = panel(); tesz('lb-panel', p); tesz('lb-csuk', p); tesz('lb-felad', b.classList.contains('osztaly') && p?.[0] !== '#tn' && !(TT && p));
+    if (fek) { const c = lat('.top h1'); if (c) val('--mob-x', `${Math.round(c.right + 8)}px`); }
+    const z = window.SZABAD(), r = panel()?.[1]; val('--lb-also', `${Math.round(h - z.a + 5)}px`); val('--lb-jobb', `${fek ? Math.round(w - z.x1) : 0}px`); val('--lb-panelh', `${r && !fek ? Math.round(h - r.top) : 0}px`); tesz('lb-szuk', z.a - z.y0 < 105);
+    if (r) { zar.style.top = `${r.top + 6}px`; zar.style.bottom = 'auto'; } fel.style.top = `${z.y0 + 8}px`;
+    const m = [z.x0, z.x1, z.y0, z.y1].map(Math.round).join(), a = fek ? 'f' : 'a'; if (m !== elozo) { elozo = m; dispatchEvent(new Event('resize')); if (GF && !TT && !HU) meretez(); } if (a !== all) { if (all || !GF) setTimeout(() => E.alap(), 120); all = a; }
+  };
+  const meretez = () => setTimeout(() => { const u = illo(), v = cam.position.distanceTo(ctl.target) / gfm; if (Math.abs(u - gfm) > .1 && !golyo() && v > .8 && v < 1.25) lep((s) => { s.r = u; }); gfm = u; }, 80);
+  const allit = () => { b.classList.toggle('lebeg', ERINT || innerWidth <= 860 || innerHeight <= 520); helyez(); }; allit(); addEventListener('resize', allit); setInterval(helyez, 300); new MutationObserver(helyez).observe(b, { attributes: true, attributeFilter: ['class'] });
   document.querySelector('#jel')?.addEventListener('click', (e) => e.currentTarget.classList.toggle('nyit'));
   let v = '1'; try { v = localStorage.getItem('gf.lebego') ?? '1'; } catch { /* nem kötelező */ } be(v !== '0'); window.LEBEGO = { T, E, lep };
 }

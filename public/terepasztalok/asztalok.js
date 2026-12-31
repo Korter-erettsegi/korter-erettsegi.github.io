@@ -1,3 +1,4 @@
+import { UJ } from './vilagasztalok.js';
 // A terepasztalok tananyagtartalma. A tananyagszöveg a GeoFlow leckejegyzeteiből jön (orak), itt a térképi rétegek vannak.
 // cs: országcsoportok [név, szín, [országkódok], magyarázat]; r: rétegek {n, sz: szín, z: területek, p: pontok, v: vonalak}
 // feladat: [réteg, kérdés, segítség, jó válasz, rossz, rossz]
@@ -5,6 +6,16 @@ const EU27 = 'BEL FRA DEU ITA LUX NLD DNK IRL GRC ESP PRT AUT FIN SWE CYP CZE ES
 const w = (s) => s.split(' ');
 const SZERK = 'Szerkesztői besorolás a tananyag alapján, a határesetek vitathatók.';
 export const MUTATOK = {
+  energypc: ['Energia egy főre', 'Egy főre jutó energiafelhasználás', 'kWh/év', [3000, 10000, 20000, 40000, 70000], 'sarga', 'Our World in Data (Energy Institute, EIA)'],
+  fossil: ['Fosszilis energia', 'A fosszilis energiahordozók aránya az energiafelhasználásban', '%', [40, 60, 75, 85, 95], 'barna', 'Our World in Data (Energy Institute)'],
+  cereal: ['Gabona termésátlaga', 'Gabona termésátlaga', 't/ha', [1, 2, 3.5, 5, 7], 'zold', 'Világbank, FAO'],
+  youth: ['0–14 évesek', 'A 0–14 évesek aránya', '%', [15, 20, 27, 34, 41], 'lila', 'Világbank'],
+  old: ['65 év felettiek', 'A 65 éven felüliek aránya', '%', [4, 7, 12, 17, 22], 'lila', 'Világbank'],
+  migration: ['Vándorlási egyenleg', 'Vándorlási egyenleg, legutóbbi év', 'fő ezer lakosra', [-5, -1, 0, 1, 5], 'valt', 'Világbank'],
+  agriwater: ['Mezőgazdaság vízhasználata', 'A mezőgazdaság részesedése a vízkivételből', '%', [10, 30, 50, 70, 85], 'kek', 'FAO, Gapminder'],
+  sanitation: ['Alapvető higiénia', 'Legalább alapvető illemhelyhez jutók aránya', '%', [30, 50, 70, 85, 97], 'kek', 'WHO, UNICEF, Gapminder'],
+  internet: ['Internet', 'Az internetet használók aránya', '%', [25, 45, 65, 80, 92], 'kek', 'ITU, Gapminder'],
+  pm25: ['Szálló por (PM2,5)', 'A levegő átlagos PM2,5-szennyezettsége', 'µg/m³', [5, 10, 20, 35, 50], 'piros', 'Világbank'],
   gdppc: ['GDP egy főre', 'Egy főre jutó GDP, folyó áron', 'USD', [1500, 5000, 13000, 30000, 55000], 'zold', 'Világbank'],
   gdpppp: ['Fejlettség (GDP/fő, vásárlóerőn)', 'Egy főre jutó GDP vásárlóerő-paritáson', 'nemzetközi dollár', [4000, 12000, 25000, 42000, 62000], 'zold', 'Világbank'],
   hdi: ['HDI', 'Emberi fejlettség indexe (HDI)', '', [.55, .7, .8, .88, .93], 'zold', 'UNDP'],
@@ -163,4 +174,7 @@ felmelegedes: { cim: 'Globális felmelegedés', alcim: 'Az éghajlatváltozás a
     aram: { n: 'Tengeráramlás gyengülése', sz: '#6fc3ee', v: [{ n: 'Észak-atlanti-áramlás', x: 'Az édesvíz beáramlása gyengítheti az atlanti vízkörzést, ez Európa időjárását is átrendezné.', l: [[-79, 27], [-74, 35], [-60, 40], [-42, 46], [-25, 53], [-10, 60], [3, 66], [12, 71]] }] } },
   feladat: [['meleg', 'Hol a legerősebb a felmelegedés?', 'Állítsd 2023-ra a csúszkát, és nézd a legsötétebb színt.', 'Az Északi-sarkvidéken', 'Az Egyenlítő menti óceánokon', 'A Déli-óceán vizei fölött'], ['folyamat', 'Mi okozza a mai felmelegedés nagy részét?', 'Nézd végig az üvegházhatás ábráját.', 'Az emberi eredetű üvegházgázok', 'A Nap erősödő sugárzása', 'A Föld közeledése a Naphoz'], ['tenger', 'Miért emelkedik a tengerszint?', 'Két fő ok van.', 'Hőtágulás és a szárazföldi jég olvadása', 'A tengeri jég olvadása egymagában', 'A folyók növekvő hordaléka'], ['co2cum', 'Ki bocsátotta ki a legtöbb szén-dioxidot a történelem során?', 'Nézd meg a történelmi felelősség térképét.', 'Az Egyesült Államok', 'Kína', 'India'], ['co2', 'Ma melyik ország kibocsátása a legnagyobb?', 'Nézd meg az évi kibocsátást.', 'Kína', 'Oroszország', 'Németország']] },
 };
-export const SORREND = ['felmelegedes', 'vilag', 'eu', 'szomszedok', 'japan', 'kina', 'tigrisek', 'usa', 'latin', 'arab', 'afrika'];
+// különleges alapképek: a történelmi határok minden országos és térségi térképen bekapcsolhatók
+for (const [k, a] of Object.entries(ASZTALOK)) if (k !== 'felmelegedes') a.alapok = ['tort'];
+Object.assign(ASZTALOK, UJ);
+export const SORREND = ['termeszet', 'kihivas', 'felmelegedes', 'vilag', 'eu', 'szomszedok', 'japan', 'kina', 'tigrisek', 'usa', 'latin', 'arab', 'afrika'];

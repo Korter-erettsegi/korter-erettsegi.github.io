@@ -126,7 +126,7 @@ tv = [q for x in lak if x['geometry'] and x['properties']['scalerank'] <= 1 for 
 vr = [[p.get('NAME_HU') or p['NAME'], round(p['LONGITUDE'], 1), round(p['LATITUDE'], 1), int(p['POP_MAX']), int(p['ADM0CAP'] == 1), p['ADM0_A3']] for p in (x['properties'] for x in pp) if p['SCALERANK'] <= 1]
 ment('vilag', dict(box=(-180, -90, 180, 90), orszag=o, folyo=fl, to=tv, varos=vr, hely=helylista(box(-180, -90, 180, 90), 'vilag')))
 # érettségi fogalmak (részletes vizsgakövetelmény), témakör szerint
-ment('fogalmak', [dict(t=x['t'], x=x['x'], l='E' if x['l'] == 'emelt' else 'K', m=x['tm']) for x in LEX if x['c'] == 'fogalom' and x['tm'].startswith(('5.', 'Az 5.', '6.', 'A 6.', 'A 10.', 'Globális', '3.2.2', '3.2.6'))])
+ment('fogalmak', [dict(t=x['t'], x=x['x'], l='E' if x['l'] == 'emelt' else 'K', m=x['tm']) for x in LEX if x['c'] == 'fogalom' and x['tm'].startswith(('3.', '4.', '5.', 'A 3.', 'A 4.', 'Az 5.', '6.', 'A 6.', 'A 10.', 'Globális'))])
 n = netCDF4.Dataset(R / 'gt.nc'); ev = [int(v) for v in n['time'][:]]; t = np.ma.filled(n['tempanomaly'][:], np.nan)
 # 3 éves mozgóátlag nélkül, évenként egy 180x90-es kép, 12 oszlopos íven; érték = (px-1)*0.05-6, 0 = nincs adat
 q = np.where(np.isnan(t), 0, np.clip(np.round((t + 6) / .05) + 1, 1, 255)).astype('uint8')[:, ::-1, :]
