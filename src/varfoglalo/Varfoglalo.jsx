@@ -17,6 +17,11 @@ import KorValaszto, { useKor } from '../KorValaszto.jsx';
 import { KOR_URES, korJel, korJelbol } from '../kerdesKor.js';
 import './varfoglalo.css';
 import '../games/arculat/atlasz.css';
+import kepMagyar from '../games/arculat/atlasz_kep_magyar.webp';
+import kepEuropa from '../games/arculat/atlasz_kep_europa.webp';
+import kepVilag from '../games/arculat/atlasz_kep_vilag.webp';
+
+const KARTYA = { magyar: kepMagyar, europa: kepEuropa, vilag: kepVilag };
 
 export const KORSZAKOK = ['1. Az ókor', '2. A középkor', '3. A kora újkor', '4. Az újkor', '5. A világháborúk kora', '6. A hidegháború kora', '7. A jelenkor'];
 export const KOR_MIN = 8; // ennyi kérdés kell legalább egy választott körben
@@ -41,8 +46,8 @@ export default function Varfoglalo() {
   return (
     <div className="container page vf">
       <Fejlec><div><h1>Várfoglaló</h1><p className="lead">Terjeszd ki a birodalmadat a térképen! Minden ostromot egy történelmi kérdés dönt el: nincs dobókocka, a tudásod a sereged.</p></div></Fejlec>
-      <div className="atlasz-ter"><h2 className="vf-h">Válassz térképet!</h2>
-      <div className="vf-terkepek" role="group" aria-label="Térkép">{TERKEPEK.map(([id, n, d]) => <button key={id} type="button" className={b.terkep === id ? 'on' : ''} aria-pressed={b.terkep === id} onClick={() => mod({ terkep: id })}><Mini id={id} /><b>{n}</b><small>{d}</small></button>)}</div></div>
+      <div className="atlasz-tarto"><div className="atlasz-ter"><h2 className="vf-h"><b>Várfoglaló</b><span>Válassz térképet!</span></h2>
+      <div className="vf-terkepek" role="group" aria-label="Térkép">{TERKEPEK.map(([id, n, d]) => <button key={id} type="button" className={b.terkep === id ? 'on' : ''} aria-pressed={b.terkep === id} onClick={() => mod({ terkep: id })}><img className="atlasz-kep" src={KARTYA[id]} alt="" /><span className="atlasz-felir"><b>{n}</b><i aria-hidden="true" /><small>{d}</small></span></button>)}</div></div></div>
       <div className="row gap wrap mt"><button type="button" className="btn btn-primary btn-lg" disabled={!M || !lex.data || el0 < KOR_MIN} onClick={indit}>⚔️ Indul a hadjárat</button><Link className="btn btn-lg" to="/varfoglalo/osztaly">🏫 Osztálymód, QR-kóddal</Link></div>
       <details className="panel mt" open={!gyors}><summary><b>Beállítások</b> <span className="muted small">{HOSSZ.find(([k]) => k === b.hossz)?.[3]}, {b.gep} gépi birodalom</span></summary>
         <label className="field-label">Hány játékos ül a gépnél?</label><div className="seg wrap">{[1, 2, 3, 4].map((n) => <button key={n} type="button" className={b.en === n ? 'on' : ''} onClick={() => mod({ en: n, gep: n === 1 ? Math.max(1, b.gep) : Math.min(b.gep, 6 - n) })}>{n === 1 ? 'Egyedül' : `${n} csapat`}</button>)}</div>
@@ -68,7 +73,6 @@ export const Fejlec = ({ children }) => <div className={`vf-cim${TAJ ? ' kepes' 
 const KORONA = grafika('varfoglalo/jel-korona');
 const CIMERKEP = grafika('varfoglalo/cimer-varfoglalo');
 export const Cimer = () => CIMERKEP ? <img className="vf-cimer" src={CIMERKEP} alt="" /> : <svg className="vf-cimer" viewBox="0 0 64 72" aria-hidden="true"><path d="M4 4h56v34q0 22-28 32Q4 60 4 38Z" fill="#6d2a22" stroke="#d9b25f" strokeWidth="4" /><path d="M16 50V26h6v5h5v-5h10v5h5v-5h6v24Z" fill="#f3e4bd" /><path d="M28 50V42q4-6 8 0v8Z" fill="#6d2a22" /><path d="M32 24V12l10 4-10 4" fill="#d9b25f" stroke="#d9b25f" strokeWidth="1.5" /></svg>;
-function Mini({ id }) { const M = useTerkep(id); return <svg className="vf-mini" viewBox={M ? `0 0 ${M.w} ${M.h}` : '0 0 10 6'} aria-hidden="true">{M?.tiles.map((t) => <path key={t.id} d={t.d} fill={M.zones[t.z].szin} stroke="#3a2e1e" strokeWidth="2" />)}</svg>; }
 
 export const Allas = ({ M, S, soron = null }) => <ul className="vf-allas">{rangsor(M, S).map((x, i, l) => <li key={x.p} className={`${x.p === soron ? 'on' : ''}${x.db ? '' : ' ki'}`} style={{ '--c': x.szin }}><span aria-hidden="true"><Jel j={x.jel} /></span><b>{x.nev}{KORONA && i === 0 && x.pont > (l[1]?.pont ?? 0) && <img className="vf-korona" src={KORONA} alt=" (vezet)" />}</b><em>{x.db} terület</em><strong>{x.pont}</strong></li>)}</ul>;
 export function hir(M, S, h) {

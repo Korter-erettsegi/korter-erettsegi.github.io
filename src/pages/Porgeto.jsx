@@ -177,7 +177,7 @@ export default function Porgeto({ szett = null }) {
   );
 }
 
-const WHEEL_COLORS = { fogalom: '#16477b', 'évszám': '#b07f12', 'személy': '#1d6e47', 'topográfia': '#a83337' };
+const WHEEL_COLORS = { fogalom: '#0b2f8a', 'évszám': '#d99a0c', 'személy': '#0e7a38', 'topográfia': '#a80f1e' };
 
 // A kerék szeletei: a választott kategóriák ismételve, hogy legalább 8 szelet legyen
 function wheelSlices(cats) {
@@ -206,7 +206,7 @@ function Wheel({ cats, rot, spinning, landed, mp = 2.6 }) {
           if (deg > 90 && deg < 270) deg += 180; // a bal oldali feliratok ne álljanak fejjel lefelé
           return (
             <g key={k}>
-              <path d={d} fill={WHEEL_COLORS[c]} stroke="#f0cf8a" strokeWidth="2" opacity={landed && !spinning && landed.k !== k ? 0.45 : 1} />
+              <path d={d} fill={WHEEL_COLORS[c]} stroke="#f0cf8a" strokeWidth="2" opacity={landed && !spinning && landed.k !== k ? 0.8 : 1} />
               <text x={tx} y={ty} fill="#fff" fontSize="15" fontWeight="700" textAnchor="middle" dominantBaseline="middle"
                 transform={`rotate(${deg} ${tx} ${ty})`}>{CAT_LABEL[c]}</text>
             </g>
@@ -331,7 +331,7 @@ function Game({ game, setGame, onRestart, onVege, onLog }) {
 
   const a = game.answered;
   return (
-    <div className="container page narrow">
+    <div className="container page narrow kerek-lap">
       <div className="row space center-v">
         <span className="muted">{game.i + 1}. kérdés / {game.rounds}</span>
         <span className="score">{game.score} pont</span>
@@ -340,7 +340,8 @@ function Game({ game, setGame, onRestart, onVege, onLog }) {
       {game.rival && <p className="small muted">{botName(0, game.rival.lv)}: <b>{game.rival.score}</b> pont · {game.rival.right} helyes</p>}
 
       {game.phase === 'spin' && (
-        <div className="quiz-card center kerek-ter">
+        <div className="kerek-tarto"><div className="quiz-card center kerek-ter">
+          <p className="kerek-cim" aria-hidden="true">Korpörgető</p>
           <Wheel cats={game.cats} mp={mp} rot={game.rot} spinning={game.spinning} landed={game.landed} />
           {game.spinning ? (
             <p className="spin-msg">Pörög a kerék…</p>
@@ -348,7 +349,7 @@ function Game({ game, setGame, onRestart, onVege, onLog }) {
             <p className="spin-msg">A kerék kidobta: <b>{CAT_LABEL[game.landed.cat]}</b></p>
           ) : null}
           {!game.spinning && !game.auto && <button className="btn btn-primary btn-lg" onClick={spin}>🎡 Pörgetés</button>}
-        </div>
+        </div></div>
       )}
 
       {q && (

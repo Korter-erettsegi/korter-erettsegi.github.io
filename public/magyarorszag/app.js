@@ -83,7 +83,7 @@ const hol=(l,p)=>l.find(o=>{const b=kob(o);return p[0]>=b[0]&&p[0]<=b[2]&&p[1]>=
 let ren,scene,cam,ctl,tex,cv,cx,alapcv,shade,lcimg,hyp,mask,talaj,orsz,fal,godor,aljM,keret,egt,holoG,lineG,oszl,TW,TH,nx,nz,geo;
 const U={maskT:{value:null}};
 const fel=y=>y/1000*0.187*st.ex;
-function anyag(be){const m=new THREE.MeshLambertMaterial({map:tex});m.onBeforeCompile=s=>{s.uniforms.maskT=U.maskT;s.uniforms.be=be;s.fragmentShader='uniform sampler2D maskT;uniform float be;\n'+s.fragmentShader.replace('#include <map_fragment>','float mk=texture2D(maskT,vUv).r;if(be>1.5&&mk<.5)discard;if(be<.5&&mk>.5)discard;\n#include <map_fragment>')};m.customProgramCacheKey=()=>'hu';return m}
+function anyag(be){const m=new THREE.MeshLambertMaterial({map:tex});m.onBeforeCompile=s=>{s.uniforms.maskT=U.maskT;s.uniforms.be=be;s.uniforms.hat={value:new THREE.Color('#0c2229')};s.fragmentShader='uniform sampler2D maskT;uniform float be;uniform vec3 hat;\n'+s.fragmentShader.replace('#include <map_fragment>','float mk=texture2D(maskT,vUv).r;if(be>1.5&&mk<.5)discard;if(be<.5&&mk>.5)discard;\n#include <map_fragment>').replace('#include <dithering_fragment>','#include <dithering_fragment>\nif(mk<.5){vec2 sz=min(vUv,1.-vUv);gl_FragColor.rgb=mix(hat,gl_FragColor.rgb,smoothstep(.004,.075,sz.x)*smoothstep(.004,.11,sz.y));}')};m.customProgramCacheKey=()=>'hu';return m}
 const beT={value:1},beO={value:2};
 function epit(){
  ren=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});ren.setPixelRatio(Math.min(devicePixelRatio,mob?1.6:2));ren.outputEncoding=THREE.sRGBEncoding;
@@ -97,9 +97,8 @@ function epit(){
  const p=geo.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,hm(LON(p.getX(i)),LAT(p.getZ(i)))/1000);geo.computeVertexNormals();
  // a normálvektort a tényleges függőleges léptékhez a mesh skálája igazítja
  talaj=new THREE.Mesh(geo,anyag(beT));orsz=new THREE.Mesh(geo,anyag(beO));orsz.visible=false;scene.add(talaj,orsz);
- keret=new THREE.Group;const fa=new THREE.MeshLambertMaterial({color:'#4a3020'}),fd=new THREE.MeshLambertMaterial({color:'#0a1a20'}),hh=3.1*SZ;
- for(const[w,h,d,x,y,z]of[[104,7.6,2,0,-2.7,cy-hh/2-1],[104,7.6,2,0,-2.7,cy+hh/2+1],[2,7.6,hh+4,-51,-2.7,cy],[2,7.6,hh+4,51,-2.7,cy]]){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),fa);m.position.set(x,y,z);keret.add(m)}
- const al=new THREE.Mesh(new THREE.PlaneGeometry(100,hh),fd);al.rotation.x=-Math.PI/2;al.position.set(0,-6.45,cy);keret.add(al);scene.add(keret);
+ keret=new THREE.Group;const hh=3.1*SZ;
+ scene.add(keret);
  // medencealjzat a gödörben
  const ag=new THREE.PlaneGeometry(100,hh,281,123);ag.rotateX(-Math.PI/2);ag.translate(0,0,cy);const ap=ag.attributes.position,ac=[],c1=new THREE.Color;
  for(let i=0;i<ap.count;i++){const v=mz('aljzat',LON(ap.getX(i)),LAT(ap.getZ(i)));ap.setY(i,-.25-v*.00078);c1.set(szin('aljzat',v)).convertSRGBToLinear();ac.push(c1.r,c1.g,c1.b)}
@@ -116,8 +115,8 @@ function falEpit(){const P=[],M=[],A=[],I=[];for(const q of D.terkep.hu){const g
  for(let i=0;i<g.length-1;i++){const a=g[i],b=g[i+1],d=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.012));for(let t=0;t<d;t++)tesz(a[0]+(b[0]-a[0])*t/d,a[1]+(b[1]-a[1])*t/d)}tesz(g[0][0],g[0][1])}
  const G=fal.geometry;G.setIndex(I);G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('me',new THREE.Float32BufferAttribute(M,1));G.setAttribute('al',new THREE.Float32BufferAttribute(A,1));G.computeBoundingSphere()}
 function skala(){talaj.scale.y=orsz.scale.y=.187*st.ex}
-function meret0(){const kx=innerWidth>820?($('jobb').offsetWidth-$('bal').offsetWidth)/2:0;cam.setViewOffset(innerWidth,innerHeight,kx,innerWidth>820?($('foly').hidden&&$('szel').hidden?-18:innerHeight*.2):innerHeight*.15,innerWidth,innerHeight);valt=true}
-function meret(){ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=innerWidth<innerHeight?58:38;cam.updateProjectionMatrix();const kx=innerWidth>820?($('jobb').offsetWidth-$('bal').offsetWidth)/2:0;cam.setViewOffset(innerWidth,innerHeight,kx,innerWidth>820?($('foly').hidden&&$('szel').hidden?-18:innerHeight*.2):innerHeight*.15,innerWidth,innerHeight);valt=true;if(st.szpont.length>1)szelRajz()}
+function meret0(){const kx=innerWidth>820?($('jobb').offsetWidth-$('bal').offsetWidth+62)/2:0;cam.setViewOffset(innerWidth,innerHeight,kx,innerWidth>820?($('foly').hidden&&$('szel').hidden?-18:innerHeight*.2):innerHeight*.15,innerWidth,innerHeight);valt=true}
+function meret(){ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=innerWidth<innerHeight?58:38;cam.updateProjectionMatrix();const kx=innerWidth>820?($('jobb').offsetWidth-$('bal').offsetWidth+62)/2:0;cam.setViewOffset(innerWidth,innerHeight,kx,innerWidth>820?($('foly').hidden&&$('szel').hidden?-18:innerHeight*.2):innerHeight*.15,innerWidth,innerHeight);valt=true;if(st.szpont.length>1)szelRajz()}
 
 /* ---- textúra ---- */
 const px=l=>(l-W0)/7.05*TW,py=l=>(N0-l)/3.1*TH;
@@ -415,7 +414,21 @@ function szelRajz(){const c=$('szc'),r=c.getBoundingClientRect(),q=Math.min(2,de
  ;info('Földtani szelvény',[['Hossz',num(L)+' km'],['Legmagasabb pont',num(Math.max(...P.map(p=>p.z)))+' m'],['Legmélyebb aljzat','kb. '+num(Math.round(Math.max(...P.map(p=>p.al))/100)*100)+' m']],'Felül a mai felszín, valós domborzatból. Alul a medence feltöltése: az aljzatot a Pannon-tenger és a folyók üledéke borítja.','<p class="sz">Az aljzat mélysége és a rétegek vastagsága vázlatos, tanításra szánt modell, nem fúrási szelvény. A két léptékrész külön nagyítású.</p>');if(innerWidth<821)document.body.classList.remove('m-jobb')}
 
 /* ---- vezérlés ---- */
-let rep=null;const szabad=()=>innerWidth>820?innerWidth-$('bal').offsetWidth-$('jobb').offsetWidth-24:innerWidth;const repul=(p,t,egesz)=>{if(egesz){const v=p.map((q,i)=>q-t[i]),l=Math.hypot(...v),d=Math.min(205,Math.max(90,101/(2*Math.tan(cam.fov*Math.PI/360)*cam.aspect*szabad()/innerWidth)));p=v.map((q,i)=>t[i]+q/l*d)}if(nyug){cam.position.set(...p);ctl.target.set(...t);valt=true;return}rep={k:0,p0:cam.position.clone(),t0:ctl.target.clone(),p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)}};
+let sik=false,teljes=false,fg=0,ng=0;
+// sík nézetben a húzás mozgat, 3D-ben forgat; a jobb gomb és két ujj a másikat teszi
+function sikZar(){if(sik){ctl.minPolarAngle=ctl.maxPolarAngle=.02}ctl.mouseButtons={LEFT:sik?2:0,MIDDLE:1,RIGHT:sik?0:2};ctl.touches={ONE:sik?1:0,TWO:sik?3:2}}
+function sikba(be){sik=be;$('nsik').textContent=be?'3D':'2D';$('nsik').title=be?'Vissza a térbeli nézetre':'Sík felülnézet';$('nsik').setAttribute('aria-label',$('nsik').title);const t=ctl.target,l=Math.max(40,cam.position.distanceTo(t)),az=ctl.getAzimuthalAngle();const p=be?[t.x,t.y+l,t.z]:[t.x+l*.56*Math.sin(az),t.y+l*.83,t.z+l*.56*Math.cos(az)];sikZar();repul(p,[t.x,t.y,t.z])}
+function eszak(){repul(sik?[0,100,3]:[0,84,56],[0,0,3],1);if(rep){const l=rep.p.distanceTo(rep.t);if(sik)rep.p.set(0,rep.t.y+l,rep.t.z+l*.02)}else if(sik)cam.position.set(0,ctl.target.y+cam.position.distanceTo(ctl.target),ctl.target.z+2)}
+const TEL=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function teljesre(be){teljes=be;document.body.classList.toggle('teljes',be);document.body.classList.remove('panelek','m-bal','m-jobb');$('ntel').setAttribute('aria-pressed',be);$('ntel').title=be?'Kilépés a teljes képernyőből':'Teljes képernyő';$('ntel').setAttribute('aria-label',$('ntel').title);const e=document.documentElement;try{if(be&&!TEL())(e.requestFullscreen||e.webkitRequestFullscreen)?.call(e)?.catch?.(()=>{});if(!be&&TEL())(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(_){}meret();if(!st.kiv&&!st.szpont.length)eszak()}
+for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{if(!TEL()&&teljes)teljesre(false);else meret()});
+const forgat=r=>{rep=null;const v=cam.position.clone().sub(ctl.target).applyAxisAngle(new THREE.Vector3(0,1,0),r);cam.position.copy(ctl.target).add(v);valt=true},nagyit=k=>{rep=null;const v=cam.position.clone().sub(ctl.target);v.setLength(Math.min(ctl.maxDistance,Math.max(ctl.minDistance,v.length()*k)));cam.position.copy(ctl.target).add(v);valt=true};
+// nyomva tartva folyamatos, billentyűről vagy koppintásra egy lépés
+function tart(id,be,egy){const b=$(id);let t0=0;b.addEventListener('pointerdown',e=>{if(e.button)return;t0=performance.now();be(1);try{b.setPointerCapture(e.pointerId)}catch(_){}});for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,()=>be(0));b.addEventListener('click',e=>{if(!e.detail||performance.now()-t0<220)egy()})}
+tart('nbal',k=>fg=k,()=>forgat(.2));tart('njobb',k=>fg=-k,()=>forgat(-.2));tart('nplu',k=>ng=-k,()=>nagyit(.86));tart('nmin',k=>ng=k,()=>nagyit(1.16));
+$('nsik').onclick=()=>sikba(!sik);$('ntel').onclick=()=>teljesre(!teljes);$('nesz').onclick=eszak;$('npan').onclick=()=>{document.body.classList.toggle('panelek');$('npan').setAttribute('aria-pressed',document.body.classList.contains('panelek'));meret()};
+addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;const f={ArrowLeft:()=>forgat(.1),ArrowRight:()=>forgat(-.1),'+':()=>nagyit(.9),'-':()=>nagyit(1.1)}[e.key];if(f){e.preventDefault();f()}else if(e.key==='Escape'&&teljes&&!TEL())teljesre(false)});
+let rep=null;const szabad=()=>innerWidth>820?innerWidth-$('bal').offsetWidth-$('jobb').offsetWidth-90:innerWidth;const repul=(p,t,egesz)=>{if(sik){const l=Math.hypot(...p.map((q,i)=>q-t[i])),az=ctl.getAzimuthalAngle();p=[t[0]+l*.02*Math.sin(az),t[1]+l,t[2]+l*.02*Math.cos(az)]}ctl.minPolarAngle=0;ctl.maxPolarAngle=1.5;if(egesz){const v=p.map((q,i)=>q-t[i]),l=Math.hypot(...v),d=Math.min(205,Math.max(sik||teljes?100:90,(teljes?106:101)/(2*Math.tan(cam.fov*Math.PI/360)*cam.aspect*szabad()/innerWidth)));p=v.map((q,i)=>t[i]+q/l*d)}if(nyug){cam.position.set(...p);ctl.target.set(...t);sikZar();valt=true;return}rep={k:0,p0:cam.position.clone(),t0:ctl.target.clone(),p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)}};
 function kiemel(be){if(st.holo)holo(false);st.cel=be?11:0;if(nyug)st.lift=st.cel;gombok();jelm();if(be)repul([-6,66,64],[0,4,2],1)}
 function allapot(){const l=st.lift,f=l>.01&&!st.holo;beT.value=f?0:1;orsz.visible=fal.visible=godor.visible=aljM.visible=f;if(panM)panM.visible=!f&&!st.holo;orsz.position.y=fal.position.y=l}
 function talal(ev){const r=$('c').getBoundingClientRect(),m=new THREE.Vector2((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1),rc=new THREE.Raycaster;if(cam.view&&cam.view.enabled){}rc.setFromCamera(m,cam);const o=rc.ray.origin,d=rc.ray.direction;if(d.y>-.01)return null;
@@ -442,16 +455,16 @@ function telInfo(o){const t={g:{c:[o[1],o[2]]}};const k=hol(D.tajak.kis,[o[1],o[
 
 let elozo=0,kp=new THREE.Vector3,kq=new THREE.Vector3;
 function kor(t){requestAnimationFrame(kor);const dt=Math.min(.05,(t-elozo)/1000||0);elozo=t;let kell=valt;
- if(rep){rep.k=Math.min(1,rep.k+dt/1.3);const e=rep.k<.5?4*rep.k**3:1-(-2*rep.k+2)**3/2;cam.position.lerpVectors(rep.p0,rep.p,e);ctl.target.lerpVectors(rep.t0,rep.t,e);if(rep.k===1)rep=null;kell=true}
- ctl.update();if(Math.abs(st.lift-st.cel)>.005){st.lift+=(st.cel-st.lift)*Math.min(1,dt*3.2);if(Math.abs(st.lift-st.cel)<=.005)st.lift=st.cel;allapot();if(oszl&&oszl.visible)oszlopok();kell=true}else if(kell)allapot();
+ if(rep){rep.k=Math.min(1,rep.k+dt/1.3);const e=rep.k<.5?4*rep.k**3:1-(-2*rep.k+2)**3/2;cam.position.lerpVectors(rep.p0,rep.p,e);ctl.target.lerpVectors(rep.t0,rep.t,e);if(rep.k===1){rep=null;sikZar()}kell=true}
+ if(fg)forgat(fg*dt*.9);if(ng)nagyit(1+ng*dt*.9);ctl.update();if(Math.abs(st.lift-st.cel)>.005){st.lift+=(st.cel-st.lift)*Math.min(1,dt*3.2);if(Math.abs(st.lift-st.cel)<=.005)st.lift=st.cel;allapot();if(oszl&&oszl.visible)oszlopok();kell=true}else if(kell)allapot();
  if(kp.distanceToSquared(cam.position)>1e-6||kq.distanceToSquared(ctl.target)>1e-6)kell=true;kp.copy(cam.position);kq.copy(ctl.target);
  if(reszek&&!nyug&&!document.hidden){legkorLep(dt);kell=true}
  if(st.holo){hU.t.value+=nyug?0:dt;kell=true;for(const m of holoG.children)if(m.userData.fel){m.scale.y=.42*st.ex;m.position.y=hfent+.1+(m.userData.d||0)}}
- if(kell){ren.render(scene,cam);elhelyez();valt=false}}
+ if(kell){$('nesz').firstElementChild.style.transform=`rotate(${ctl.getAzimuthalAngle()}rad)`;ren.render(scene,cam);elhelyez();valt=false}}
 (async()=>{try{
  const[mg,ar,fl,mezok,terkep,tajak,tel,tn,kt]=await Promise.all([kep('magassag.png'),kep('arnyek.jpg'),kep('felszin.png'),js('mezok.json'),js('terkep.json'),js('tajak.json'),js('telepulesek.json'),js('tananyag.json'),js('kiterjedes.json')]);
  D={mezok,terkep,tajak,tel,tan:tn,kit:kt};tel.forEach(t=>T1[t[0]]=t);shade=ar;lcimg=fl;HW=mg.width;HH=mg.height;const c=vaszon(HW,HH),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(mg,0,0);const im=g.getImageData(0,0,HW,HH),d=im.data;H=new Float32Array(HW*HH);for(let i=0;i<H.length;i++){const h=H[i]=(d[i*4]*256+d[i*4+1])/4,s=ramp(h);d[i*4]=s[0];d[i*4+1]=s[1];d[i*4+2]=s[2];d[i*4+3]=255}
  g.putImageData(im,0,0);hyp=c;hU.ex.value=st.ex;lep('Rajzolás');$('szv').innerHTML=SZV.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');await document.fonts?.load('600 14px "Sofia Sans Condensed"').catch(()=>{});
- epit();balra();frissit();kezdo();repul([0,84,56],[0,0,3],1);if(rep){cam.position.copy(rep.p);ctl.target.copy(rep.t);rep=null}window.TEREP={helyInfo,folyRajz,benn,km,gyV,gyInd,gy,ren,scene,cam,st,alap,holo,kiemel,metszet,topoInfo,D,mutat,talal,geoK,hkoz,ido:()=>ido};$('boot').remove();requestAnimationFrame(kor)
+ epit();balra();frissit();kezdo();repul([0,84,56],[0,0,3],1);if(rep){cam.position.copy(rep.p);ctl.target.copy(rep.t);rep=null}window.TEREP={sikba,teljesre,forgat,ctl,helyInfo,folyRajz,benn,km,gyV,gyInd,gy,ren,scene,cam,st,alap,holo,kiemel,metszet,topoInfo,D,mutat,talal,geoK,hkoz,ido:()=>ido};$('boot').remove();requestAnimationFrame(kor)
 }catch(e){console.error(e);$('bm').textContent=/WebGL/i.test(e.message||'')?'Ehhez az oldalhoz WebGL-t támogató böngésző kell.':'A betöltés nem sikerült ('+(e.message||e)+'). Töltsd újra az oldalt.'}})();
 }

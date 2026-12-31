@@ -6,10 +6,10 @@ import { MOZGASBAN } from '../src/mozgasban.js';
 const olvas = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 
 test('Játékarculat: a stíluslapok minden képe megvan, és minden szabály a saját játékára szűkített', () => {
-  for (const [f, gyoker] of [['atlasz', '.atlasz-ter'], ['tudaskerek', '.kerek-'], ['vartorony', '.torony-ter']]) {
+  for (const [f, gyoker] of [['atlasz', /\.(atlasz-|vf-(jatek|host) )/], ['tudaskerek', /\.kerek-/], ['vartorony', /\.torony-/]]) {
     const css = olvas(`src/games/arculat/${f}.css`).replace(/\/\*[\s\S]*?\*\//g, '');
     for (const [, k] of css.matchAll(/url\('\.\/([^']+)'\)/g)) assert.ok(existsSync(new URL(`../src/games/arculat/${k}`, import.meta.url)), k);
-    for (const [, s] of css.replace(/@media[^{]*\{/g, '').matchAll(/([^{}]+)\{/g)) assert.ok(s.includes(gyoker), s.trim());
+    for (const [, s] of css.replace(/@media[^{]*\{/g, '').matchAll(/([^{}]+)\{/g)) for (const x of s.split(/,(?![^(]*\))/)) assert.match(x, gyoker);
   }
 });
 test('Animált leckék: minden kártyához tartozik lecke és kép', () => {

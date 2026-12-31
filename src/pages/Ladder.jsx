@@ -277,18 +277,19 @@ function Play({ game, setGame, rpc, isTeacher, onUj }) {
     } catch (e) { toast(e.message, 'bad'); }
   };
 
+  const hossz = Math.max(...q.o.map((o) => String(o).length)); // a hosszú válaszok kisebb betűt kapnak
   const res = game.res;
   const userK = res ? (res.status === 'won' ? 15 : res.ok ? (res.k ?? game.k + 1) : game.k) : game.k;
   return (
-    <div className="container page ladder-page">
-      <div className="ladder-play torony-ter">
+    <div className="container page ladder-page torony-lap">
+      <div className="torony-tarto"><div className="ladder-play torony-ter">
         <div className="ladder-stage">
           <div className="row space center-v">
             <span className="ladder-step">{game.k + 1}. emelet{game.gyors && !game.tovabb ? ` / ${GYORS_EMELET}` : ''} · {vals[Math.min(game.k, 14)]} pont</span>
             <span className="small muted">{q.src}</span>
           </div>
-          <div className="ladder-q">{q.q}</div>
-          <div className="ladder-opts">
+          <div className="ladder-q" data-h={q.q.length > 330 ? 2 : q.q.length > 200 ? 1 : 0}><span>{q.q}</span></div>
+          <div className="ladder-opts" data-h={hossz > 62 ? 2 : hossz > 34 ? 1 : 0}>
             {q.o.map((o, i) => {
               let cls = '';
               if (game.removed.includes(i)) cls = 'gone';
@@ -335,7 +336,7 @@ function Play({ game, setGame, rpc, isTeacher, onUj }) {
             </li>
           ))}
         </ol>
-      </div>
+      </div></div>
     </div>
   );
 }
