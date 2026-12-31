@@ -1,0 +1,19 @@
+/* Toronyroham, Vártorony arculat: csak kinézet, a pontokat és az állapotokat a Ladder.jsx adja */
+.ladder-play.torony-ter { color: #fff0d6; border: 2px solid #c99c53; background: linear-gradient(0deg, #0a142466, #0a142444), #101e31 url('./vartorony_hatter.webp') center / cover no-repeat; }
+.torony-ter .ladder-stage > .row:first-child { flex-wrap: nowrap; gap: 12px; padding: 8px 14px; background: linear-gradient(90deg, #4b1724f2, #15283bf0); border: 1px solid #c99c53; border-radius: 10px; }
+.torony-ter .ladder-step { flex: none; color: #ffdc91; } .torony-ter .ladder-stage > .row:first-child .small { text-align: right; color: #f2dec0; }
+.torony-ter .ladder-q { border-color: #c99c53; border-radius: 20px; background: linear-gradient(140deg, #142740f7, #080f22fa); overflow-wrap: anywhere; }
+.torony-ter .ladder-opt { border-color: #c99c53; } .torony-ter .ladder-opt:not(.pick, .ok, .bad) { background: linear-gradient(180deg, #223653, #101b31); } .torony-ter .ladder-opt:hover:not(:disabled) { background: linear-gradient(180deg, #334b6a, #17283d); }
+.torony-ter :is(.ladder-hint, .ladder-res) { background: #0d1728f5; } .torony-ter .ladder-lifes button { border-color: #c99c53; background: linear-gradient(180deg, #223653, #101b31); }
+.torony-ter :is(button, a):focus-visible { outline: 3px solid #fff3a7; outline-offset: 2px; }
+.torony-ter .ladder-steps { background: #211b18; border: 1px solid #906a40; } .torony-ter .ladder-steps::after { content: none; }
+.torony-ter .ladder-steps li { color: #fff0d2; background: linear-gradient(180deg, #463a2e, #2c251f); } .torony-ter .ladder-steps li.safe { background: #445364; }
+.torony-ter .ladder-steps li.done { color: #b9e6b5; } .torony-ter .ladder-steps li.now { color: #271507; background: linear-gradient(90deg, #fbd474, #c5862c); } .torony-ter .ladder-steps li span { opacity: 1; }
+@media (min-width: 861px) {
+  .ladder-play.torony-ter { grid-template-columns: minmax(0, 1fr) 236px; align-items: start; }
+  /* a kőkeret a lista köré kerül, a számok átlátszatlan panelen állnak */
+  .torony-ter .ladder-steps { box-sizing: border-box; width: 236px; height: 708px; margin: 0; padding: 86px 45px 74px; border: 0; border-radius: 0; box-shadow: none; background: url('./vartorony_keret.webp') center / 100% 100% no-repeat; gap: 2px; }
+  .torony-ter .ladder-steps::before { content: ''; position: absolute; inset: 80px 41px 68px; z-index: 0; height: auto; background: #211b18; border: 1px solid #906a40; border-radius: 6px; }
+  .torony-ter .ladder-steps li { position: relative; z-index: 1; flex: 1; min-height: 0; align-items: center; padding: 0 9px; font-size: .9rem; line-height: 1.1; }
+}
+@media (max-width: 860px) { .torony-ter .ladder-steps { margin-top: 8px; } .torony-ter .ladder-steps::before { content: none; } }

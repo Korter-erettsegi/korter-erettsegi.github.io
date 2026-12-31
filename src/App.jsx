@@ -49,6 +49,7 @@ const Foldgomb = lazy(() => import('./pages/Foldgomb.jsx'));
 const FoldTortenet = lazy(() => import('./pages/FoldTortenet.jsx'));
 const Geoflow = lazy(() => import('./pages/Geoflow.jsx'));
 const Magyarorszag = lazy(() => import('./pages/Magyarorszag.jsx'));
+const Mozgasban = lazy(() => import('./pages/Mozgasban.jsx'));
 const Modellek = lazy(() => import('./pages/Modellek.jsx'));
 const Animaciok = lazy(() => import('./pages/Animaciok.jsx'));
 const Uzenofal = lazy(() => import('./pages/Uzenofal.jsx'));
@@ -571,6 +572,8 @@ function AppRoutes() {
       <Route path="/geoflow" element={<Geoflow />} />
       <Route path="/geoflow/:cel" element={<Geoflow />} />
       <Route path="/magyarorszag" element={<Magyarorszag />} />
+      <Route path="/mozgasban" element={<Mozgasban />} />
+      <Route path="/mozgasban/:id" element={<Mozgasban />} />
       <Route path="/modellek" element={<Modellek />} />
       <Route path="/modellek/:id" element={<Modellek />} />
       <Route path="/terepasztal" element={<Modellek only={['terepasztal']} terep />} />

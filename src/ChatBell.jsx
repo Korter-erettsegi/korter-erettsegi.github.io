@@ -17,11 +17,13 @@ export function useChatUnread() {
     const check = async () => {
       if (document.visibilityState !== 'visible') return;
       if (isTeacher) {
-        const [{ data }, { data: fb }] = await Promise.all([supabase.rpc('chat_t_overview'), supabase.rpc('fb_t_new_count')]);
-        if (alive) setN((data || []).filter((c) => c.last_id && c.last_id > getSeen(seenKey(c.id))).length + (fb || 0));
+        const [{ data }, { data: fb }, { data: be }] = await Promise.all([supabase.rpc('chat_t_overview'), supabase.rpc('fb_t_new_count'), supabase.rpc('chat_t_inbox')]);
+        // a diákok új üzenetei (a tanárnak írtak és a hozzászólások) egy-egy jelzésnek számítanak
+        const uj = ['direct', 'reply'].filter((k) => (be?.[k] || 0) > getSeen(`kortar-chat-inbox-${k}`)).length;
+        if (alive) setN((data || []).filter((c) => c.last_id && c.last_id > getSeen(seenKey(c.id))).length + (fb || 0) + uj);
       } else {
         const { data } = await supabase.rpc('chat_unread', { p_token: student.token });
-        if (alive) setN(data && !data.off ? (data.class || 0) + (data.announce || 0) : -1);
+        if (alive) setN(data && !data.off ? (data.class || 0) + (data.announce || 0) + (data.direct || 0) + (data.reply || 0) : -1);
       }
     };
     check();

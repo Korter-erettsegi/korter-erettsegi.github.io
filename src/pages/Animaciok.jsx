@@ -6,6 +6,7 @@ import { useAsync } from '../useAsync.js';
 import FullscreenBox from '../FullscreenBox.jsx';
 import { useVisitReward } from '../hero.jsx';
 import LabTabs from '../models/LabTabs.jsx';
+import { MOZGASBAN } from '../mozgasban.js';
 
 function Media({ a, big }) {
   if (a.kind === 'p') {
@@ -57,6 +58,21 @@ export default function Animaciok() {
       <LabTabs />
       <h1>🎬 Animációk</h1>
       <p className="lead">Természetföldrajzi animációk, videók és szimulációk az internetről, a fogalomtár fogalmaihoz kötve. Kattints egy kártyára a nagy nézethez – teljes képernyőre is kiteheted.</p>
+      {!term && !q && (
+        <section className="mt" aria-labelledby="an-leckek">
+          <h2 className="m0" id="an-leckek">Animált leckék</h2>
+          <p className="small muted">Öt rövid lecke négy lépésben, magyar feliratokkal és ellenőrző kérdésekkel.</p>
+          <div className="an-grid">
+            {MOZGASBAN.map((m) => (
+              <Link key={m.id} to={`/mozgasban/${m.id}`} className="card an-card" style={{ textDecoration: 'none' }}>
+                <div className="an-media"><img className="an-thumb" src={`./mozgasban/assets/${m.id}.webp`} alt="" loading="lazy" /></div>
+                <b>{m.t}</b>
+                <span className="small muted">{m.d}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
       {term && byId.get(term) && (
         <div className="notice">Szűrés fogalomra: <b>{byId.get(term).t}</b> <button className="btn btn-sm" onClick={() => { const n = new URLSearchParams(sp); n.delete('fogalom'); setSp(n); }}>✕ Összes animáció</button></div>
       )}

@@ -5,3 +5,4 @@
 -- Kikapcsolás osztályonként: feature_classes sor 'nincs_chat' (a 🏫 Osztályok oldalon).
 -- Korlátok: 1–1000 karakter, diák legfeljebb 3 mp-enként és 10 percenként 40 üzenet; a törlés csak elrejt (deleted_at).
 -- A tanári üzenetek feladója: „Központ” (_chat_teacher_name).
+-- A 2.0-s bővítés (tárgy, kategória, időzítés, olvasottság, hozzászólás, üzenet a tanárnak): 113_uzenofal2.sql
