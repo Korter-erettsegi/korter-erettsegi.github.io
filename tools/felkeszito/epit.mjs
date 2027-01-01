@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const J = (f) => JSON.parse(readFileSync(`public/data/${f}.json`, 'utf8'));
 const bes = J('besorolas');
 const tiszta = (s) => s.replace('16-17.században', '16–17. században').replace('16- 17. század', '16–17. század').replace('1944 márciusig', '1944 márciusáig')
-  .replace('vármegyeszervezet', 'megyeszervezet').replaceAll(';', ',').replace(/\s+/g, ' ').trim().replace(/\.$/, '');
+  .replace('római építészet öröksége', 'római építészet').replace('vármegyeszervezet', 'megyeszervezet').replaceAll(';', ',').replace(/\s+/g, ' ').trim().replace(/\.$/, '');
 const R = J('esszek').filter((e) => e.id.startsWith('e')).map((e) => [e.id, bes.esszek[e.id][0][0], e.level, tiszta(e.req)]);
 const db = Object.fromEntries(bes.temak.filter((t) => t[3] === 't').map(([id]) => [id, [0, 0]]));
 for (const x of J('lexika')) if (x.s === 'tortenelem') db[bes.elemek[x.id][0][0]][x.l === 'emelt' ? 1 : 0] += 1;

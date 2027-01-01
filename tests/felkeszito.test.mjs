@@ -1,7 +1,7 @@
 // Érettségi felkészítő: minden hivatalos követelmény benne van, a beosztás a vizsgáig tart, a hivatkozások élnek.
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
 import { TEMAKOROK, SAVOK } from '../src/felkeszito/temak.js'; import { KOVETELMENY, LEXIKA_DB } from '../src/felkeszito/kovetelmeny.js';
-import { ALTALANOS, LEPESEK, VIZSGA, beosztas, csoportokra, haladas, hetfo, kovetelmenyek, kulonbseg, naptar, plusz, szobeliTerv, tol, emeltTetelek } from '../src/felkeszito/terv.js';
+import { ALTALANOS, LEPESEK, VIZSGA, VIZSGAMENET, beosztas, csoportokra, haladas, hetfo, kovetelmenyek, kulonbseg, naptar, plusz, szobeliTerv, tol, emeltTetelek } from '../src/felkeszito/terv.js';
 import { HOVA } from '../src/felkeszito/sajat.js'; import { atlaszCel, TEMASOR } from '../src/toriatlasz.js';
 const J = (f) => JSON.parse(readFileSync(`public/data/${f}.json`, 'utf8')); const bes = J('besorolas'); const app = readFileSync('src/App.jsx', 'utf8');
 
@@ -10,6 +10,9 @@ test('a 43 altéma mindegyike pontosan egy témakörben van, így egy követelm�
   const esszek = J('esszek').filter((e) => e.id.startsWith('e')); assert.deepEqual(KOVETELMENY.map((k) => [k[0], k[1], k[2]]), esszek.map((e) => [e.id, bes.esszek[e.id][0][0], e.level]));
   assert.equal(TEMAKOROK.reduce((n, t) => n + kovetelmenyek(t, 'emelt').length, 0), 113);
   for (const t of TEMAKOROK) { assert.ok(kovetelmenyek(t, 'kozep').length, t.id); assert.ok(kovetelmenyek(t, 'kozep').every((k) => k[2] === 'kozep')); assert.ok(SAVOK[t.sav] && t.lenyeg && t.e && t.k.length === 3, t.id); }
+});
+test('a szintek aránya a hivatalos dokumentum szerinti: 61 közép, 52 emelt', () => {
+  assert.equal(KOVETELMENY.filter((k) => k[2] === 'kozep').length, 61); assert.equal(KOVETELMENY.find((k) => k[0] === 'e005')[2], 'emelt'); assert.equal(KOVETELMENY.find((k) => k[0] === 'e004')[3], 'A görög és a római építészet');
 });
 test('a lexika darabszáma a valódi adatból való', () => {
   const db = {}; for (const x of J('lexika')) if (x.s === 'tortenelem') { const a = bes.elemek[x.id][0][0]; db[a] ||= [0, 0]; db[a][x.l === 'emelt' ? 1 : 0] += 1; } assert.deepEqual(LEXIKA_DB, { ...LEXIKA_DB, ...db });
@@ -43,4 +46,4 @@ test('szóbeli: mind a 30 emelt témakör sorra kerül, és mindegyik kapcsolód
 test('naptárfájl: minden hét és a két vizsga, 75 bájtnál nem hosszabb sorokkal', () => {
   const s = naptar(beosztas({}), 'kozep', 'https://pelda.hu/#/felkeszito'); assert.equal(s.split('BEGIN:VEVENT').length - 1, 19); assert.ok(s.split('\r\n').every((x) => Buffer.byteLength(x) <= 75)); assert.match(s, /DTSTART;VALUE=DATE:20270505/);
 });
-test('a szövegekben megye áll, nincs pontosvessző', () => { const s = JSON.stringify([TEMAKOROK, KOVETELMENY, LEPESEK, ALTALANOS]); assert.doesNotMatch(s, /vármegy|;/i); });
+test('a szövegekben megye áll, nincs pontosvessző', () => { const s = JSON.stringify([TEMAKOROK, KOVETELMENY, LEPESEK, ALTALANOS, VIZSGAMENET]); assert.doesNotMatch(s, /vármegy|;/i); });

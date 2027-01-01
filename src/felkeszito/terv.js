@@ -88,6 +88,17 @@ export function beosztas({ kezdet = ALAPKEZDET, szint = 'kozep', ritmus = 5, kes
   // ha a vizsgáig már nincs elég teljes hét, minden témakör kimaradna: ezt jelezni kell
   return { hetek, hetekSzama, kimarad: tanulo > 0 ? [] : marad.map((t) => t.id) };
 }
+// a vizsga menete a 2024-től érvényes hivatalos vizsgaleírás szerint
+export const VIZSGAMENET = {
+  kozep: [['Írásbeli', '180 perc, 100 pont. Az időt te osztod be.'], ['Rövid választ igénylő rész', '12 feladat, 50 pont. Az ókorból és a jelenkorból egy-egy, a többi korszakból két-két feladat. Legalább a fele magyar történelem.'],
+    ['Esszék', 'Négy feladatból kettőt választasz, 50 pont. Egy rövidet az egyetemes történelemből (100–130 szó) és egy hosszút a magyar történelemből (210–260 szó).'],
+    ['Választási szabály', 'Az egyik esszé az 1849-ig tartó, a másik az 1849 utáni korszakból való legyen. A választásodat jelöld a feladatlapon.'],
+    ['Atlasz', 'A teljes írásbelin használhatod a saját középiskolai történelmi atlaszodat. Évszámtáblázat nem lehet benne.'], ['Szóbeli', '15 perc, 50 pont. Egy tétel kifejtése 3–6 forrással, az atlaszt az iskola adja.']],
+  emelt: [['Írásbeli', '240 perc, 100 pont. Az I. feladatlapot 100 perc után beszedik, a II. részre 140 perced van.'], ['Rövid választ igénylő rész', '12 feladat, 50 pont. Az ókorból és a jelenkorból egy-egy, a többi korszakból két-két feladat. Legalább a fele magyar történelem.'],
+    ['Esszék', 'Hat feladatból hármat választasz, 50 pont. Egy rövidet az egyetemes (110–130 szó), egy hosszút a magyar történelemből (240–290 szó) és egy komplexet (290–340 szó).'],
+    ['Választási szabály', 'A rövid és a hosszú esszé közül az egyik az 1849-ig tartó, a másik az 1849 utáni korszakból való legyen. A választásodat jelöld a feladatlapon.'],
+    ['Atlasz', 'Csak a II. részben használhatod a saját középiskolai történelmi atlaszodat. Évszámtáblázat nem lehet benne.'], ['Szóbeli', '20 perc, 50 pont. Egy problémaközpontú tétel kifejtése forrásokkal, az atlaszt a helyszínen kapod.']],
+};
 // az általános teendők: [cím, mit csinálj, hová visz]
 export const ALTALANOS = {
   ismetles: ['Heti ismétlés', 'Tíz perc fogalomkártya az eddigi anyagból.', 'fogalmak'],
@@ -96,7 +107,7 @@ export const ALTALANOS = {
   esszeiras: ['Két esszé időre', 'Írj egy rövid és egy hosszú esszét, utána ellenőrizd a szempontokkal.', 'esszek'],
   hibak: ['Bizonytalan részek', 'Nyisd meg a be nem pipált lépéseket, és pótold a legfontosabbakat.', 'temak'],
   atnezes: ['Gyors átnézés', 'Évszámok, nevek, helyszínek. Új anyagba már ne kezdj.', 'fogalmak'],
-  pihenes: ['Készülődés és pihenés', 'Készítsd ki a személyidet és a tollakat, kérdezd meg az iskolát az atlaszról, és feküdj le időben.', null],
+  pihenes: ['Készülődés és pihenés', 'Készítsd ki a személyidet, a tollakat és a középiskolai történelmi atlaszt. Az atlaszt neked kell vinned, évszámtáblázat nélküli kiadás kell. Feküdj le időben.', null],
   iras: ['Történelem írásbeli, 9.00', 'Először azt a feladatot oldd meg, amelyikben biztos vagy. Hagyj időt az esszék átolvasására.', null],
 };
 

@@ -4,7 +4,7 @@ export const KOVETELMENY = [
   ["e001","T01_1","kozep","Az athéni államszervezet és működése a demokrácia virágkorában"],
   ["e002","T01_1","emelt","Köztársaságból egyeduralom: a római köztársaság működése, Caesar és Augustus"],
   ["e003","T01_1","emelt","A sztyeppei állam: a Hun Birodalom és hódításainak iránya"],
-  ["e004","T01_2","kozep","A görög és a római építészet öröksége"],
+  ["e004","T01_2","kozep","A görög és a római építészet"],
   ["e005","T01_2","emelt","Ókori írások, a görög filozófia, a római jog alapelvei"],
   ["e006","T01_2","emelt","A pénz megjelenése, formái és szerepe az ókori gazdaságban"],
   ["e007","T01_3","kozep","A zsidó monoteizmus"],

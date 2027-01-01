@@ -29,6 +29,7 @@
 .fk-page li label span { display: grid; } .fk-page li label em { font-style: normal; } .fk-page li label small { color: var(--muted); font-size: .9rem; } .fk-page li.kesz label b { text-decoration: line-through; color: var(--muted); }
 .fk-linkek { display: flex; flex-wrap: wrap; gap: 6px; } .fk-linkek a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); text-decoration: none; font-size: .92rem; } .fk-linkek a:hover { border-color: var(--gold); }
 .fk-gombok { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; } .fk-biztos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fk-tema.fk-menet { margin-bottom: 14px; } .fk-tema.fk-menet > summary { grid-template-columns: minmax(0, 1fr) auto; } .fk-menet dl { margin: 0; padding: 4px 16px 14px; border-top: 1px solid var(--border); } .fk-menet dl div { padding: 8px 0; } .fk-menet dt { font-weight: 700; } .fk-menet dd { margin: 2px 0 0; max-width: 70ch; }
 .fk-szuro { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .fk-tema { scroll-margin-top: calc(var(--nav-h, 70px) + 12px); } .fk-tema > summary { grid-template-columns: 40px minmax(0, 1fr) auto; }
 .fk-tema-n { font-family: var(--serif); font-size: 1.35rem; color: var(--gold); } .fk-tema.egyetemes .fk-tema-n { color: var(--teal); }

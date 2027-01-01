@@ -10,7 +10,7 @@ import { useVizsgaszint } from '../vizsgaszint.js';
 import { subtopicById } from '../graphics.js';
 import { TEMASOR } from '../toriatlasz.js';
 import { TEMAKOROK, SAVOK } from '../felkeszito/temak.js';
-import { ALAPKEZDET, ALTALANOS, LEPESEK, PERC, RITMUS, VIZSGA, NAPNEV, beosztas, emeltTetelek, haladas, helyiNap, kovetelmenyek, kulonbseg, nap, naptar, szobeliTerv, temaKesz, temakor, tol } from '../felkeszito/terv.js';
+import { ALAPKEZDET, ALTALANOS, LEPESEK, PERC, RITMUS, VIZSGA, VIZSGAMENET, NAPNEV, beosztas, emeltTetelek, haladas, helyiNap, kovetelmenyek, kulonbseg, nap, naptar, szobeliTerv, temaKesz, temakor, tol } from '../felkeszito/terv.js';
 import { ALKALMAZAS, HOVA, MEGJEGYZES, belepve, emeltUt } from '../felkeszito/sajat.js';
 import './felkeszito.css';
 
@@ -126,7 +126,7 @@ function Szobeli({ szint, emelt, hiba, ma }) {
       <ol className="fk-szobeli">{t.map((h) => (
         <li key={h.kezd} className={ma >= h.kezd && ma <= h.veg ? 'most' : ''}>
           <h3>{tol(h.kezd, h.veg)}</h3>
-          {h.ismetles ? <p>Ismétlés: mondd el hangosan a bizonytalan témaköröket, témánként 15 percben.</p> : szint === 'emelt'
+          {h.ismetles ? <p>Ismétlés: mondd el hangosan a bizonytalan témaköröket, témánként 20 percben.</p> : szint === 'emelt'
             ? <ul>{h.temak.map(([n, cim]) => <li key={n}><Link to={emeltUt(n)}>{n}. {cim.replace(/ \(.*$/, '')}</Link></li>)}</ul>
             : <ul>{h.temak.map((id) => <li key={id}><Link to={`${HOVA.temak}&tema=${id}`}>{temakor(id).cim}</Link></li>)}</ul>}
         </li>))}
@@ -186,6 +186,7 @@ export default function Felkeszito() {
 
       {ful === 'temak' && (
         <section>
+          <details className="fk-tema fk-menet"><summary><span className="fk-tema-c"><b>Így zajlik a vizsga</b><small>{szint === 'emelt' ? 'Emelt szint' : 'Középszint'}, a hivatalos vizsgaleírás szerint</small></span><span className="fk-het-db" aria-hidden="true" /></summary><dl>{VIZSGAMENET[szint].map(([c, l]) => <div key={c}><dt>{c}</dt><dd>{l}</dd></div>)}</dl></details>
           <div className="fk-szuro no-print" role="group" aria-label="Szűrés">{[['mind', 'Mind'], ['magyar', 'Magyar'], ['egyetemes', 'Egyetemes'], ['hatra', 'Még hátravan']].map(([v, l]) => <button key={v} type="button" className={szuro === v ? 'on' : ''} aria-pressed={szuro === v} onClick={() => setSzuro(v)}>{l}</button>)}</div>
           <div className="fk-temak">{TEMAKOROK.map((t, i) => [t, i + 1]).filter(([t]) => szuro === 'mind' || (szuro === 'hatra' ? !temaKesz(m.pipak, t) : t.sav === szuro || t.sav === 'vegyes'))
             .map(([t, n]) => <Tema key={t.id} t={t} n={n} szint={szint} pipak={m.pipak} onPipa={onPipa} nyitva={sp.get('tema') === t.id} mikor={mikor[t.id]} emelt={emelt} be={be} />)}</div>
