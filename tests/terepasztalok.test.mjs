@@ -114,3 +114,8 @@ test('Telefon: a közös álló és fekvő elrendezés mindhárom térképbe be 
   for (const x of ['geoflow', 'magyarorszag', 'terepasztalok']) assert.match(olvas(`${x}/index.html`), /\.\.\/foldlabor\/telefon\.css/);
   assert.match(olvas('foldlabor/lebego.js'), /window\.SZABAD = /); for (const x of ['magyarorszag', 'terepasztalok']) assert.match(olvas(`${x}/app.js`), /window\.SZABAD\(\)/);
 });
+
+test('Tanári mód: a feladat alapból csukva van, a témasáv „Feladat” gombja nyitja', () => {
+  for (const f of ['foldlabor/tanora.js', 'terepasztalok/app.js']) { const s = olvas(f); assert.match(s, /data-fe>Feladat</); assert.match(s, /classList\.add\('tn-le'\)/); }
+  assert.match(olvas('foldlabor/lebego.js'), /closest\('\[data-fe\]'\)/);
+});

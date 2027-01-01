@@ -32,19 +32,20 @@ function indul(HU) {
   };
   const rajz = () => {
     const f = L[st.i]; const t = fel.getBoundingClientRect(); sav.style.top = `${t.bottom}px`; p.style.top = `${t.bottom + 68}px`;
-    sav.innerHTML = `<button data-i="-1">Rétegtár</button>${L.map((x, i) => `<button data-i="${i}" aria-pressed="${i === st.i}">${esc(x[0])}</button>`).join('')}`;
+    sav.innerHTML = `<button data-i="-1">Rétegtár</button>${L.map((x, i) => `<button data-i="${i}" aria-pressed="${i === st.i}">${esc(x[0])}</button>`).join('')}<button class="fe" data-fe>Feladat</button>`;
     p.innerHTML = `<small>Tanórai feladat</small><h2>${esc(f[1])}</h2><p class="kerd">${esc(f[2])}</p><div class="sor2"><button data-k="seg">${st.seg ? 'Segítség elrejtése' : 'Segítség'}</button><button data-k="adat">Térkép adatai</button></div>${st.seg ? `<p class="seg">${esc(f[3])}</p>` : ''}${sor[st.i].map((o) => `<button class="val${st.v !== null && (o === 0 && st.v === 0 ? ' jo' : o === st.v ? ' nemjo' : '') || ''}" data-v="${o}">${esc(f[4][o])}</button>`).join('')}${st.v !== null ? `<p class="seg">${st.v === 0 ? 'Helyes válasz.' : 'Nem ez a helyes. Gondold át a segítség alapján, és próbáld újra.'}</p>` : ''}<div class="sor2"><button data-k="kov">Következő témakör</button></div>`;
   };
-  const tema = (i) => { Object.assign(st, { i, v: null, seg: 0 }); b.classList.remove('adatlap', 'fiok'); reteg(L[i][5]); rajz(); };
+  // a feladat csak a „Feladat” gombra jön elő (lebego.js), témaváltáskor a térkép marad szabadon
+  const tema = (i, marad) => { Object.assign(st, { i, v: null, seg: 0 }); b.classList.remove('adatlap', 'fiok'); if (!marad) b.classList.add('tn-le'); reteg(L[i][5]); rajz(); };
   const valt = (be) => { st.be = be; if (b.classList.contains('present')) document.querySelector('#b-present')?.click(); b.classList.toggle('osztaly', be); b.classList.remove('adatlap', 'fiok'); g.setAttribute('aria-pressed', be); g.querySelector('.txt').textContent = be ? 'Kilépés a tanári módból' : 'Tanári mód'; if (be) tema(st.i); dispatchEvent(new Event('resize')); setTimeout(() => dispatchEvent(new Event('resize')), 80); try { localStorage.setItem('gf.tanari', be ? '1' : ''); } catch { /* nem kötelező */ } };
   sav.onclick = (e) => { const i = e.target.dataset.i; if (i === undefined) return; +i < 0 ? b.classList.toggle('fiok') : tema(+i); };
-  p.onclick = (e) => { const d = e.target.dataset; if (d.v !== undefined) st.v = +d.v; else if (d.k === 'seg') st.seg ^= 1; else if (d.k === 'kov') return tema((st.i + 1) % L.length); else if (d.k === 'adat') return b.classList.add('adatlap'); else return; rajz(); };
+  p.onclick = (e) => { const d = e.target.dataset; if (d.v !== undefined) st.v = +d.v; else if (d.k === 'seg') st.seg ^= 1; else if (d.k === 'kov') return tema((st.i + 1) % L.length, 1); else if (d.k === 'adat') return b.classList.add('adatlap'); else return; rajz(); };
   // térképre kattintva a térkép saját adatlapja jön elő, a témagomb hozza vissza a feladatot
   let le = null; document.addEventListener('pointerdown', (e) => { le = e.target.tagName === 'CANVAS' ? [e.clientX, e.clientY] : null; if (le) b.classList.remove('fiok'); }, true); document.addEventListener('pointerup', (e) => { if (st.be && le && Math.hypot(e.clientX - le[0], e.clientY - le[1]) < 7) b.classList.add('adatlap'); }, true);
   const g = Object.assign(document.createElement('button'), { type: 'button', className: HU ? 'b' : 'btn desk' }); g.innerHTML = '<span class="txt">Tanári mód</span>'; g.setAttribute('aria-pressed', false); g.onclick = () => valt(!st.be);
   if (HU) fel.append(g); else { const r = document.querySelector('#b-present'); if (r) { for (const x of ['title', 'aria-label']) r.setAttribute(x, 'Kivetítő: panelek nélküli nézet'); const t = r.querySelector('.txt'); if (t) t.textContent = 'Kivetítő'; } fel.append(g); }
   addEventListener('resize', () => st.be && rajz());
-  const q = new URLSearchParams(location.search), r = q.get('r'); let t = 0; try { t = localStorage.getItem('gf.tanari') === '1'; } catch { /* nem kötelező */ } if (t) valt(true); if (HU && r) { b.classList.add('adatlap'); window.TEREP.mutat(r); }
+  const q = new URLSearchParams(location.search), r = q.get('r'); let t = 0; try { t = localStorage.getItem('gf.tanari') === '1'; } catch { /* nem kötelező */ } if (t) valt(true); if (HU && r) window.TEREP.mutat(r); if (HU) document.addEventListener('click', (e) => { if (st.be && e.target.closest('.top [data-m=tan],.top [data-m=gyak],.top [data-m=metszet]')) b.classList.add('adatlap'); });
   window.TANORA = { valt, tema, L };
 }
 document.body.classList.add('gl');
