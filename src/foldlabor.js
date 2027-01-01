@@ -2,14 +2,17 @@
 // Térkép: [azonosító, felirat]. A '' a GeoFlow világtérkép, a többi a public/magyarorszag és a public/terepasztalok alkalmazása.
 export const TERKEPEK = [
   ['', 'Világtérkép'], ['magyarorszag', 'Magyarország'], ['termeszet', 'Természetföldrajz'], ['kihivas', 'Globális kihívások'], ['felmelegedes', 'Felmelegedés'], ['vilag', 'Világgazdaság'], ['eu', 'Európai Unió'], ['szomszedok', 'Szomszédaink'],
-  ['japan', 'Japán'], ['kina', 'Kína'], ['tigrisek', 'Kistigrisek'], ['usa', 'USA'], ['latin', 'Latin-Amerika'], ['arab', 'Arab térség'], ['afrika', 'Fekete-Afrika'],
+  ['japan', 'Japán'], ['kina', 'Kína'], ['tigrisek', 'Kistigrisek'], ['usa', 'USA'], ['latin', 'Latin-Amerika'], ['arab', 'Arab térség'], ['afrika', 'Fekete-Afrika'], ['animaciok', 'Történelmi animációk'],
 ];
+// animációs történelmi térképek: [film, melyik terepasztalon fut] (public/terepasztalok/filmek.js)
+export const FILMEK = { tatarjaras: 'szomszedok' };
 const LECKE = /^(ora-\d{1,2}-\d{4}|csillagaszat)$/;
 // cél: 'kina', 'kina~r:ovezet' (térkép és réteg), 'eu~o:POL' (országnézet), 'ora-9-1054', 'csillagaszat'; ismeretlen célnál a világtérkép nyílik
 export function celBont(cel = '') {
   if (LECKE.test(cel)) return { id: '', src: `./geoflow/index.html#${cel}` };
   const [id, reteg = ''] = cel.split('~'); const jo = /^((r:|e:)?[a-z0-9_]{1,20}|o:[A-Z]{3})$/.test(reteg) ? reteg : '';
   if (!id || !TERKEPEK.some((t) => t[0] === id)) return { id: '', src: './geoflow/index.html' };
+  if (id === 'animaciok') { const f = FILMEK[reteg] ? reteg : Object.keys(FILMEK)[0]; return { id, src: `./terepasztalok/index.html?t=${FILMEK[f]}&film=${f}` }; }
   const r = jo ? encodeURIComponent(jo) : '';
   return id === 'magyarorszag' ? { id, src: `./magyarorszag/index.html${r ? `?r=${r}` : ''}` } : { id, src: `./terepasztalok/index.html?t=${id}${r ? `&r=${r}` : ''}` };
 }
@@ -48,6 +51,7 @@ export const TANMENET = [
     ['11.', 'Víz, hulladék, katasztrófák', [['Vízhiány', 'kihivas~r:viz'], ['Hulladék', 'kihivas~r:hulladek'], ['Katasztrófák', 'kihivas~r:katasztrofa'], ['Trópusi ciklonok', 'kihivas~r:ciklon']]] ] },
   { evf: 'Történelem', sor: [
     ['', 'Európa határai', [['100: Római Birodalom', 'eu~tort100'], ['800: Nagy Károly', 'eu~tort800'], ['1650: a vesztfáliai béke után', 'eu~tort1650'], ['1815: bécsi kongresszus', 'eu~tort1815'], ['1914', 'eu~tort1914'], ['1920', 'eu~tort1920'], ['1945', 'eu~tort1945']]],
+    ['', 'Animált térképek', [['1241–42: a tatárjárás', 'animaciok~tatarjaras']]],
     ['', 'A Kárpát-medence', [['1000', 'szomszedok~tort1000'], ['1492: Mátyás halála után', 'szomszedok~tort1492'], ['1880: a Monarchia', 'szomszedok~tort1880'], ['1920: Trianon', 'szomszedok~tort1920'], ['1938', 'szomszedok~tort1938']]],
     ['', 'A világ', [['1492: felfedezések', 'vilag~tort1492'], ['1880: gyarmatbirodalmak', 'vilag~tort1880'], ['1960: gyarmatok felszabadulása', 'vilag~tort1960']]] ] },
 ];
