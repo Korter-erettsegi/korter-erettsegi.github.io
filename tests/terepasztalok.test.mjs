@@ -178,3 +178,8 @@ test('történelmi atlasz: területek, idővonal, témák', () => {
   assert.deepEqual(TEMAK.filter((t) => !TOPOTEMA[t.id]?.length).map((t) => t.id), []); assert.deepEqual(Object.keys(TOPOTEMA).filter((k) => !TEMAK.some((t) => t.id === k)), []);
   assert.ok(!/vármegye/i.test(JSON.stringify(TEMAK) + JSON.stringify(KARPAT)));
 });
+
+test('az Antik mód színezése csak a történelmi atlasznál fut, a többi réteg ága ép marad', () => {
+  const s = readFileSync(new URL('../public/terepasztalok/app.js', import.meta.url), 'utf8');
+  assert.match(s, /if \(a === 'tort' && AT\) \{ maszkolt\(.*if \(an\) \{.*\} \}\n\s*else if \(a === 'tort'\)/);
+});
