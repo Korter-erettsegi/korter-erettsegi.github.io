@@ -101,3 +101,13 @@ body.atl #ker{min-width:210px}
 .at-kor{margin:6px 0}.at-kor summary{min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font:700 16px/1.15 var(--cond);cursor:pointer;list-style:none}.at-kor summary::-webkit-details-marker{display:none}.at-kor summary small{color:var(--soft);font-weight:600;font-size:14px;white-space:nowrap}.at-kor[open] summary{border-color:var(--acc);color:var(--acc)}.at-t small{text-align:right;white-space:nowrap}
 
 .at-sza{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}.at-sza button{flex:1 1 56px;min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:700 17px/1 var(--cond);text-align:center;padding:0 4px}.at-sza button[aria-pressed=true]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}body.atl #jobb .at-szc{margin:2px 0 4px;font-size:19px}.at-top i{border-radius:50%;background:#ffd65c;width:10px;height:10px}.at-top small{color:var(--soft);font-size:12.5px}
+
+/* történelmi atlasz: múzeumi arculat, sötétzöld és sárgaréz */
+@font-face{font-family:Cinzel;font-weight:600;font-display:swap;src:url(./font/cinzel-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Cinzel;font-weight:600;font-display:swap;src:url(./font/cinzel-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+body.muz{--bg:#0b211a;--pan:#123128;--pan2:#0e2a21;--line:#35594a;--ink:#f6efdd;--soft:#cdc3a6;--acc:#e3b959;--accbg:#3a3a1e;--map:#0a1c15;--onacc:#231806;--r:8px}
+body.muz :is(.cim h1,#jobb h2,#bal h2,.at-ev,.at-dat,#ido #at-ev,.at-szc){font-family:Cinzel,'Times New Roman',serif;font-weight:600}
+body.muz #jobb h2{font-size:21px;line-height:1.2}body.muz #jobb .at-ev{font-size:38px}body.muz .cim h1{color:var(--acc);letter-spacing:.02em}
+body.muz .p,body.muz #ido{border-color:#8a6a2c;box-shadow:inset 0 0 0 3px var(--pan2),inset 0 0 0 4px #b98a2f4d}
+body.muz .re input{background:#1a4034}body.muz .at-ter.at-mod{grid-template-columns:repeat(3,1fr)}
+body.muz{--lbz:#e3b959;--lbzi:#231806}

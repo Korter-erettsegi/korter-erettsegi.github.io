@@ -7,13 +7,13 @@ import { film } from './film.js';
 import { atlasz, evBe, TORTASZTAL } from './tortatlasz.js';
 import { CSOPORT, FOGALOM, keres, nevek, retegHozza } from './tananyag.js';
 const T3 = window.THREE, $ = (i) => document.getElementById(i), q = new URLSearchParams(location.search);
-const ID = ASZTALOK[q.get('t')] || TORTASZTAL[q.get('t')] ? q.get('t') : 'eu', A = ASZTALOK[ID] || TORTASZTAL[ID]; let AT = null; if (A.atlasz) document.body.classList.add('atl'); // AT: a digitális történelmi atlasz
+const ID = ASZTALOK[q.get('t')] || TORTASZTAL[q.get('t')] ? q.get('t') : 'eu', A = ASZTALOK[ID] || TORTASZTAL[ID]; let AT = null; if (A.atlasz) document.body.classList.add('atl', 'muz'); // AT: a digitális történelmi atlasz
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`), num = (v, d = 0) => Number(v).toLocaleString('hu-HU', { maximumFractionDigits: d });
 const TEL = () => innerWidth < 821 || (innerHeight <= 520 && innerWidth > innerHeight), SZAB = () => (window.SZABAD ? window.SZABAD() : { x0: 0, x1: innerWidth, y0: 58, y1: innerHeight - 58 });
 const mob = TEL() || matchMedia('(pointer:coarse)').matches, nyug = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const vaszon = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }), RAD = Math.PI / 180, norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const FM = FILMEK[q.get('film')]?.asztal === ID ? FILMEK[q.get('film')] : null; let FJ = null, FH = null; // animációs történelmi térkép: tartalom, lejátszó, országterület
-if (FM) { A.cim = FM.cim; A.alcim = FM.alcim; document.body.classList.add('film'); }
+if (FM) { A.cim = FM.cim; A.alcim = FM.alcim; document.body.classList.add('film', 'muz'); }
 document.title = `${A.cim}: terepasztal`; $('bc').textContent = $('cim').textContent = A.cim; $('alcim').textContent = A.alcim;
 const lep = () => { $('bp').value++; }, js = (u) => fetch(u).then((r) => { if (!r.ok) throw Error(u); return r.json(); }).then((d) => (lep(), d));
 const kep = (u) => new Promise((ok, er) => { const i = new Image(); i.onload = () => { lep(); ok(i); }; i.onerror = () => er(Error(u)); i.src = u; });
@@ -90,17 +90,17 @@ function rajzol() {
   c.drawImage(hypS, 0, 0, TW, TH); const dom = a === 'domborzat' || a === 'tenger', raszter = a === 'koppen' || a === 'csapadek' || a === 'film';
   if (a === 'meleg' || a === 'jovo') { c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(racsKep(a === 'meleg' ? melRacs(st.ev) : mintazat().map((v) => v * st.fok)), 0, 0, TW, TH); }
   else {
-    const mu = a === 'tort' && AT?.muhold(); if (mu) { const x = mu.width / 360, y = mu.height / 180; c.imageSmoothingQuality = 'high'; c.drawImage(mu, (W + 180) * x, (90 - N) * y, (E - W) * x, (N - S) * y, 0, 0, TW, TH); } else c.drawImage(szf, 0, 0);
+    const mu = a === 'tort' && AT?.muhold(), an = a === 'tort' && AT?.antik(); if (an) { c.globalCompositeOperation = 'saturation'; c.globalAlpha = .85; c.fillStyle = '#808080'; c.fillRect(0, 0, TW, TH); c.globalCompositeOperation = 'source-over'; c.globalAlpha = .7; c.fillStyle = '#9fbab6'; c.fillRect(0, 0, TW, TH); c.globalAlpha = 1; } if (mu) { const x = mu.width / 360, y = mu.height / 180; c.imageSmoothingQuality = 'high'; c.drawImage(mu, (W + 180) * x, (90 - N) * y, (E - W) * x, (N - S) * y, 0, 0, TW, TH); } else if (an) { const k = vaszon(TW, TH), g = k.getContext('2d'); g.drawImage(szf, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#5d4a2c'; g.fillRect(0, 0, TW, TH); c.save(); c.filter = `blur(${5 * e}px)`; c.globalAlpha = .6; c.drawImage(k, 0, 0); c.restore(); } else c.drawImage(szf, 0, 0);
     if (a === 'film') filmAlap(c, e);
     else if (raszter) { if (RK[a]) maszkolt((g) => { g.imageSmoothingEnabled = a === 'csapadek'; g.drawImage(RK[a], 0, 0, TW, TH); }); }
-    else if (a === 'tort' && AT) maszkolt((g) => AT.terulet(g, e), mu ? .56 : 1);
+    else if (a === 'tort' && AT) maszkolt((g) => AT.terulet(g, e), mu ? .56 : 1); if (an) { c.globalCompositeOperation = 'multiply'; c.fillStyle = '#f3e2bc'; c.fillRect(0, 0, TW, TH); c.globalCompositeOperation = 'source-over'; }
     else if (a === 'tort') { if (TORT) maszkolt((g) => { g.fillStyle = '#c9ccbf'; g.fillRect(0, 0, TW, TH); g.lineJoin = 'round'; for (const o of TORT.l) { ut(g, o.g); g.fillStyle = o.sz; g.fill('evenodd'); } g.strokeStyle = 'rgba(40,20,24,.85)'; g.lineWidth = (A.vilag ? 1 : 2) * e; for (const o of TORT.l) { ut(g, o.g); g.stroke(); } }); }
     else if (!dom) for (const [g, s] of kitolt(a)) { ut(c, g); c.fillStyle = s; c.fill('evenodd'); }
     else if (A.fokusz.length && !st.kiv && !st.orsz && !st.tema) { c.fillStyle = 'rgba(14,30,40,.4)'; for (const o of D.orszag) if (!A.fokusz.includes(o.a)) { ut(c, o.g); c.fill('evenodd'); } }
   }
   if (a === 'tenger') c.drawImage(tengerKep(), 0, 0, TW, TH);
-  c.globalCompositeOperation = 'multiply'; c.globalAlpha = dom ? .95 : a === 'tort' && AT?.muhold() ? .5 : .72; c.drawImage(shade, 0, 0, TW, TH); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
-  if (st.viz && a !== 'meleg' && a !== 'jovo') { c.fillStyle = '#3f8fc6'; ut(c, D.to); c.fill('evenodd'); c.strokeStyle = dom ? '#2f86c4' : 'rgba(40,110,165,.75)'; for (const [r, l] of D.folyo) { c.lineWidth = e * Math.max(.7, 3 - r * .32); von(c, l); c.stroke(); } }
+  c.globalCompositeOperation = 'multiply'; c.globalAlpha = dom ? .95 : a === 'tort' && AT?.muhold() ? .5 : a === 'tort' && AT?.antik() ? .6 : .72; c.drawImage(shade, 0, 0, TW, TH); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+  if (st.viz && a !== 'meleg' && a !== 'jovo') { const ak = a === 'tort' && AT?.antik(); c.fillStyle = ak ? '#a9ab90' : '#3f8fc6'; ut(c, D.to); c.fill('evenodd'); c.strokeStyle = dom ? '#2f86c4' : ak ? 'rgba(74,92,92,.7)' : 'rgba(40,110,165,.75)'; for (const [r, l] of D.folyo) { c.lineWidth = e * Math.max(.7, 3 - r * .32); von(c, l); c.stroke(); } }
   if (AT) AT.vonal(c, e);
   if (a.startsWith('e:') || (D.egyseg && dom)) { c.strokeStyle = a.startsWith('e:') ? 'rgba(20,32,40,.7)' : 'rgba(20,32,40,.35)'; c.lineWidth = 1 * e; for (const o of D.egyseg) { ut(c, o.g); c.stroke(); } }
   if (a !== 'tort' && a !== 'film') { c.strokeStyle = a === 'meleg' || a === 'jovo' ? 'rgba(20,26,32,.75)' : raszter ? 'rgba(20,26,32,.45)' : 'rgba(18,26,32,.82)'; c.lineWidth = (A.vilag ? .8 : 1.5) * e; for (const o of D.orszag) { ut(c, o.g); c.stroke(); } }
@@ -123,7 +123,7 @@ function kijelol() {
 /* ---- jelenet ---- */
 const TOMB = 2.4;
 function anyag(mod) { const m = new T3.MeshLambertMaterial({ map: tex }); m.onBeforeCompile = (s) => { s.uniforms.mk = maskT; s.uniforms.be = mod; s.uniforms.hat = { value: hatter }; s.fragmentShader = `uniform sampler2D mk;uniform float be;uniform vec3 hat;\n${s.fragmentShader.replace('#include <map_fragment>', 'float mm=texture2D(mk,vUv).r;if(be>1.5&&mm<.5)discard;if(be<.5&&mm>.5)discard;\n#include <map_fragment>').replace('#include <dithering_fragment>', `#include <dithering_fragment>\nvec2 sz=min(vUv,1.-vUv);${A.vilag ? '' : 'if(be<1.5)gl_FragColor.rgb=mix(hat,gl_FragColor.rgb,smoothstep(0.,.05,sz.x)*smoothstep(0.,.07,sz.y));'}`)}`; }; m.customProgramCacheKey = () => 'tt'; return m; }
-const hatter = new T3.Color('#071015'), beT = { value: 1 }, beO = { value: 2 }; maskT = { value: null };
+const hatter = new T3.Color(A.atlasz || FM ? '#0a1c15' : '#071015'), beT = { value: 1 }, beO = { value: 2 }; maskT = { value: null };
 const EX = () => (st.alap === 'foldtort' ? .015 : st.ex), fel = (h) => (h > 0 ? h : h * .12) * UY * EX();
 function epit() {
   ren = new T3.WebGLRenderer({ canvas: $('c'), antialias: true, powerPreference: 'high-performance' }); ren.setPixelRatio(Math.min(devicePixelRatio, mob ? 1.6 : 2)); ren.outputEncoding = T3.sRGBEncoding;

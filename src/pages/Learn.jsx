@@ -73,7 +73,7 @@ export default function Learn() {
     ['Tananyag', [g('/tanulas', geo ? 'Leckék témakörönként' : 'Leckék időrendben'), g('/konyv', 'Könyv'), g('/tananyagok', 'Tankönyvek'), g('/vazlat', 'Vázlatok'), g('/diasorok', 'Diasorok'), g('/tanulasi-ut', 'Tanulási út')]],
     ...(!geo && emeltOk ? [['Emelt szint', [g('/szobeli-emelt', 'Emelt szóbeli, 30 témakör')]]] : []),
     ['Jegyzet, fogalom', [g('/tanulas', 'Cornell-jegyzetek', 'cornell'), g('/tanulas', 'Gondolattérképek', 'terkep'), g('/tanulas', 'Tanulókártyák', 'fogalmak'), g('/kovetelmenyek', 'Fogalomtár'), !geo && g('/fogalomfejto', 'Fogalomfejtő'), !geo && g('/folyamatok', 'Nagy ívek')]],
-    ['Térkép, forrás', [g(geo ? '/foldtortenet' : '/foldgomb', 'Földgömb'), geo ? g('/abratar', 'Ábratár') : g('/forrasok', 'Forrásgyűjtemény'), geo && g('/geoflow', 'GeoFlow Földlabor'), geo && g('/magyarorszag', 'Magyarország terepasztal'), geo && g('/animaciok', 'Animált leckék'), geo && g('/modellek', 'Labor')]],
+    ['Térkép, forrás', [g(geo ? '/foldtortenet' : '/foldgomb', 'Földgömb'), !geo && g('/tori-atlasz', 'Történelmi atlasz'), geo ? g('/abratar', 'Ábratár') : g('/forrasok', 'Forrásgyűjtemény'), geo && g('/geoflow', 'GeoFlow Földlabor'), geo && g('/magyarorszag', 'Magyarország terepasztal'), geo && g('/animaciok', 'Animált leckék'), geo && g('/modellek', 'Labor')]],
     ['Felfedezés', [g('/csarnokok', 'Korszakok csarnokai'), g('/tanulj-tanulni', 'Tanulj tanulni'), !geo && savariaOk && g('/savaria', 'Savaria felkészülés')]],
     ['Témakör', topics.map((t) => g(`/temakor/${t.key}`, t.title))],
   ];
@@ -95,6 +95,8 @@ export default function Learn() {
             desc="Szintfelmérés, heti terv, hibák ismétlése, próbaérettségi és napi kvíz." />
           <LearningCard to="/konyv" icon="tankonyvek" title="Könyv"
             desc="Lapozható könyv a leckékből, atlaszoldalakkal és gyakorló feladatokkal, nyomtatható." />
+          {!geo && <LearningCard featured to="/tori-atlasz" img="./terepasztalok/ikon.webp" title="Történelmi atlasz"
+            desc="80 térkép az ókortól napjainkig, idővonallal, csatákkal és az érettségi topográfiával, 3D domborzaton." />}
           {geo && <LearningCard featured to="/geoflow" img="./geoflow/ikon.webp" title="GeoFlow Földlabor"
             desc="Világtérkép, Magyarország, az EU, Kína, az USA és más térségek terepasztala, globális felmelegedés, tanmenet szerint." />}
           {geo && <LearningCard featured to="/magyarorszag" img="./magyarorszag/ikon.webp" title="Magyarország terepasztal"

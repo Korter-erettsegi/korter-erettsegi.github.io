@@ -9,7 +9,8 @@ import { FILMEK } from '../public/terepasztalok/filmek.js';
 import { TOPOTEMA } from '../public/terepasztalok/torttopo.js';
 import { evBe, evHely, helyEv, KARPAT, karpatIdo, lapA, temaKor, TORTASZTAL } from '../public/terepasztalok/tortatlasz.js';
 import { FAJTA, HELY, TEMAK, szakasz } from '../public/terepasztalok/tortlapok.js';
-import { ATLASZ, FILMEK as FILMLAP, TANMENET, TERKEPEK, celBont } from '../src/foldlabor.js';
+import { TANMENET, TERKEPEK, celBont } from '../src/foldlabor.js';
+import { ATLASZ, FILMEK as FILMLAP, TEMASOR, atlaszCel } from '../src/toriatlasz.js';
 
 const P = new URL('../public/', import.meta.url), van = (f) => existsSync(new URL(f, P)), olvas = (f) => readFileSync(new URL(f, P), 'utf8'), json = (f) => JSON.parse(olvas(f));
 const jegyzet = Object.fromEntries(['9', '10', '11'].map((g) => [g, json(`geoflow/data/lessons/notes-${g}.json`)]));
@@ -36,11 +37,9 @@ test('Terepasztalok: minden lecke létezik, a szűrés után is marad tananyag, 
 
 test('Tanmenet: minden gomb létező térképre és rétegre mutat', () => {
   const hu = olvas('magyarorszag/app.js');
-  assert.equal(TERKEPEK.length, Object.keys(ASZTALOK).length + 4);
+  assert.equal(TERKEPEK.length, Object.keys(ASZTALOK).length + 2);
   for (const [, t, l] of TANMENET.flatMap((e) => e.sor)) for (const [, cel] of l) {
     const [id, r] = cel.split('~'), b = celBont(cel); assert.equal(b.id, id, `${t}: ${cel}`);
-    if (id === 'tortenelem') { const [hol, mi] = r.split('_'); assert.ok(TORTASZTAL[hol] && b.src.includes(`t=${hol}&`), cel); if (mi[0] === 'l') assert.ok(b.src.includes(`lap=${mi.slice(1)}`) && TEMAK.some((t) => t.id === mi.slice(1) && lapA(t) === hol), cel); else assert.ok(evBe(mi.replace('m', '-')) !== null, cel); continue; }
-    if (id === 'animaciok') { assert.ok(b.src.endsWith(`film=${r}`) && FILMEK[r], cel); continue; }
     if (r) { assert.ok(b.src.includes('r='), cel); assert.ok(id === 'magyarorszag' ? new RegExp(`[{,\\n]${r}:(\\{|\\[|mr\\()`).test(hu) : reteg(ASZTALOK[id], r), cel); }
   }
   assert.equal(celBont('ora-9-1054').src, './geoflow/index.html#ora-9-1054');
@@ -104,6 +103,21 @@ test('Természetföldrajz: a hely nélküli topográfiai nevek mind térképre k
   const h = json('terepasztalok/data/hely2.json'), a = ASZTALOK.termeszet, r = Object.values(a.r).flatMap((x) => [...(x.p || []).map((p) => [p[0], p[2]]), ...[...(x.z || []), ...(x.v || [])].map((z) => [z.n, z.x])]), nv = new Set(r.map((x) => x[0]));
   for (const x of Object.values(ASZTALOK)) for (const [o, k] of Object.entries(x.lecker || {})) assert.ok(x.orak.includes(o) && reteg(x, k), `${o}: ${k}`);
   for (const n of Object.keys(h)) assert.ok(nv.has(n), n); for (const [n, x] of r) assert.ok(x || h[n]?.[2], `${n}: nincs leírás`);
+});
+
+test('Történelmi atlasz oldal: saját útvonal a történelemnél, minden téma elérhető, a régi hivatkozások átirányítva', () => {
+  const src = (f) => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8'), celok = TEMASOR.flatMap(([, l]) => l.map((x) => x[1]));
+  for (const c of celok) {
+    const b = atlaszCel(c), f = /^film-(.+)$/.exec(c); if (f) { assert.ok(FILMEK[f[1]] && b.film === f[1], c); continue; }
+    const [hol, mi] = c.split('_'); assert.ok(TORTASZTAL[hol] && b.src.includes(`t=${hol}&`), c);
+    if (mi[0] === 'l') assert.ok(b.src.endsWith(`lap=${mi.slice(1)}`) && TEMAK.some((t) => t.id === mi.slice(1) && lapA(t) === hol), c); else assert.ok(evBe(mi.replace('m', '-')) !== null, c);
+  }
+  for (const t of TEMAK) assert.ok(celok.includes(`${lapA(t)}_l${t.id}`), `nincs a témaválasztóban: ${t.id}`);
+  assert.equal(atlaszCel('"><script>').src, './terepasztalok/index.html?t=karpat&ev=1526');
+  // a Földlaborban már nincs történelmi fül, a menüben a történelem jogosultsága nyitja
+  assert.ok(!TERKEPEK.some(([k]) => k === 'tortenelem' || k === 'animaciok')); assert.ok(!/"(tortenelem|animaciok)~/.test(JSON.stringify(TANMENET)));
+  assert.match(src('App.jsx'), /allowKey\.includes\('tortenelem'\) \? \[\['\/tori-atlasz'/); assert.match(src('App.jsx'), /path="\/tori-atlasz\/:cel"/); assert.match(src('pages/Learn.jsx'), /!geo && <LearningCard featured to="\/tori-atlasz"/);
+  assert.match(src('pages/Geoflow.jsx'), /regiCel\(cel\) \?/);
 });
 
 test('Tankönyvi ábrák, atlaszlapok: minden leckéhez, létező tételekre mutatva, a KorTér tárhelyéről', () => {

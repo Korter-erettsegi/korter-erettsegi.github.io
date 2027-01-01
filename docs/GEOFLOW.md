@@ -38,15 +38,18 @@ Tanári módban a feladat csak a témasáv „Feladat” gombjára (`data-fe`) n
 
 ## Animációs történelmi térképek
 
-`public/terepasztalok/filmek.js` a tartalom (lépések, útvonalak, helyek, kérdések), `film.js` a lejátszó. Új téma: új bejegyzés a `filmek.js` `FILMEK` listájában, és ugyanaz a kulcs a `src/foldlabor.js` `FILMEK` listájában, majd egy gomb a `TANMENET` „Animált térképek” sorában. Cím: `/geoflow/animaciok~tatarjaras`. A térképszövegek a KorTér kidolgozott tételeit követik.
+`public/terepasztalok/filmek.js` a tartalom (lépések, útvonalak, helyek, kérdések), `film.js` a lejátszó. Új téma: új bejegyzés a `filmek.js` `FILMEK` listájában, és ugyanaz a kulcs a `src/toriatlasz.js` `FILMEK` listájában, majd egy gomb a `TEMASOR` „Animált térképek” sorában. Cím: `/tori-atlasz/film-tatarjaras`. A térképszövegek a KorTér kidolgozott tételeit követik.
 
 ## Digitális történelmi atlasz
 
-- Két térképmód: Atlasz és Műhold (`mod()` a `tortatlasz.js`-ben, a választást a böngésző megjegyzi). A műholdkép: NASA Blue Marble Next Generation, 2004. július (közkincs), `data/muhold.webp`, 5400×2700.
+- Saját oldala van: `/tori-atlasz` (`src/pages/Toriatlasz.jsx`, `src/toriatlasz.js`), nem a Földlabor része. A felső menüben annak látszik, akinek a történelem engedélyezett, diáknak is. A régi `/geoflow/tortenelem~…` és `/geoflow/animaciok~…` hivatkozás átirányít.
+- `public/terepasztalok/kiadas.js`: a kiadás beállításai (név, eredeti atlaszlap gomb, alap térképmód). A TöriFlow ugyanezt a motort használja, saját `kiadas.js` fájllal és saját területekkel.
+- Arculat: sötétzöld és sárgaréz (`body.muz` az `app.css`-ben), a címek Cinzel betűvel (`public/terepasztalok/font`, OFL).
+- Három térképmód: Atlasz, Antik és Műhold (`mod()` a `tortatlasz.js`-ben, a választást a böngésző megjegyzi). A műholdkép: NASA Blue Marble Next Generation, 2004. július (közkincs), `data/muhold.webp`, 5400×2700.
 - 80 atlasztéma. Szakaszos témák (`sz`: [év, cím, szöveg, államcsoportok, nyilak, helyek, kivágat?]): `gy` gyarmatok, `v1`, `v2` világháborúk, `m45` Magyarország 1945 után. Önálló témák még: `kal`, `kv` (`sajat: 2`: nincs mögöttük atlaszlap).
 - Érettségi topográfia témánként: `torttopo.js` (`TOPOTEMA`). A teszt megköveteli, hogy a követelmény mind a 202 helye legalább egy témában szerepeljen.
 - A `sajat: 1` jelű témák (21b, 33a, 64a, 72a, 72b, 75a) és a 10c nem az eredeti lapról készültek, hanem általános történeti ismeretek alapján. Az 51c lapnak nincs külön képe az `abrak.json`-ban.
 - `public/terepasztalok/tortatlasz.js`: területválasztó, idővonal, államnézet, a Kárpát-medence felosztása 1527 és 1944 között (`KARPAT`), a témák korszakai (`TKOR`). `tortlapok.js`: az atlasztémák tartalma (területek, útvonalak, helyek) és a helynevek koordinátái (`HELY`). Új téma: új elem a `TEMAK` tömbben, a területei a `data/karpat.json` fájlban. Mezők: `asztal` (melyik térképen, alapból karpat), `all` (a határforrás államai csoportonként színezve), `von` (nyíl nélküli vonal, például front), `nk` (ne rajzolja a történelmi országhatárt), `src` (ha az eredeti lap jele eltér). Az útvonalban helynév és koordináta is állhat.
-- Cél: `/geoflow/tortenelem~karpat_1526` (terület és év), `tortenelem~teuropa_m323` (Kr. e.), `tortenelem~karpat_l30a` (atlasztéma). Területek: karpat, teuropa, tvilag, tazsia, tgorog, tokor, tkelet, tafrika, tamerika.
+- Cél: `/tori-atlasz/karpat_1526` (terület és év), `/tori-atlasz/teuropa_m323` (Kr. e.), `/tori-atlasz/karpat_l30a` (atlasztéma). Területek: karpat, teuropa, tvilag, tazsia, tgorog, tokor, tkelet, tafrika, tamerika.
 - `data/karpat.json`: leegyszerűsített, saját rajzolatú területek. Forrásuk az OH Történelmi atlasza (5, 6a, 6b, 8a, 8b, 8d, 9b, 11b, 12, 14a, 14b, 16a, 18b, 20a, 20c, 22b, 28b, 30a, 30b, 36a, 36b, 38b, 44b, 45a, 45b, 54a, 54b, 57a, 61a, 63a térkép). Az ország külső határa a mai határokhoz és a Kárpátok gerincéhez igazítva (Natural Earth), az 1606-os, 1848-as, 1910-es és 1921-es határ pedig a Cambridge Modern History Atlas (1912, közkincs) saját georeferálása. Az útvonalak valódi helykoordinátákra rajzolt, vázlatos főirányok.
 - A `teuropa`, `tazsia`, `tamerika` térkép adatai: `python tools/terepasztalok/epit.py <nyers-mappa> teuropa,tazsia,tamerika,tokor,tgorog`.
