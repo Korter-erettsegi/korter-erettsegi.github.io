@@ -24,7 +24,10 @@ import { HeroJourney } from './gameworld/Hos.jsx';
 import { useFeatures, useExamAccess, useSavariaAccess } from './features.js';
 import Landing from './pages/Landing.jsx';
 import { supabase, hasBackend } from './supabase.js';
-import Home from './pages/Home.jsx';
+import Home, { Szoba } from './pages/Home.jsx';
+import { KeresesGomb } from './diak/elemek.jsx';
+import { TanulokOldal } from './diak/Oldalak.jsx';
+import { useKeskeny } from './fejlecHely.jsx';
 import Materials from './pages/Materials.jsx';
 const MaterialDetail = lazy(() => import('./pages/MaterialDetail.jsx'));
 const CornellMaker = lazy(() => import('./pages/CornellMaker.jsx'));
@@ -253,7 +256,8 @@ function ProfileMenu({ onClose, sheet }) {
         </div>
       </div>
       {student && !isTeacher && <div className="ah-menu-row"><HeroBadge /></div>}
-      <div className="ah-menu-row"><span className="small muted">Tantárgy</span><SubjectSwitch /></div>
+      {ok.length > 1 && <div className="ah-menu-row"><span className="small muted">Tantárgy</span><SubjectSwitch /></div>}
+      {sheet && <div className="ah-menu-row"><span className="small muted">Világos vagy sötét</span><ThemeSwitcher /></div>}
       {oral && <Link role="menuitem" to="/szobeli" className="ah-menu-oral" onClick={() => { oral.go(); onClose(); }}><MenuIcon name="diasorok" /><span>Szóbeli témakörök<small>{oral.which}</small></span></Link>}
       {has('korszakok') && <Link role="menuitem" to="/korszakok" onClick={onClose}><MenuIcon name="tanulok" />Korszakok</Link>}
       <Link role="menuitem" to="/tanulasi-ut" onClick={onClose}><MenuIcon name="iranytu" />Tanulási út</Link>
@@ -262,6 +266,7 @@ function ProfileMenu({ onClose, sheet }) {
       {ok.includes('tortenelem') && <Link role="menuitem" to="/tori-atlasz" onClick={onClose}><MenuIcon name="terkep" />Történelmi atlasz</Link>}
       {geo && <Link role="menuitem" to="/geoflow" onClick={onClose}><MenuIcon name="foldgomb" />GeoFlow Földlabor</Link>}
       <Link role="menuitem" to="/haladasom" onClick={onClose}><MenuIcon name="haladas" />Haladásom</Link>
+      <Link role="menuitem" to="/szoba" onClick={onClose}><MenuIcon name="kezdolap" />A szobám</Link>
       <Link role="menuitem" to="/pontszamito" onClick={onClose}><MenuIcon name="szamologep" />Érettségi pontszámító</Link>
       <Link role="menuitem" to="/uzenofal" onClick={onClose}><MenuIcon name="uzenofal" />Üzenőfal</Link>
       {isTeacher && <Link role="menuitem" to="/tanar/osztalyok" onClick={onClose}><MenuIcon name="iskola" />Osztályok</Link>}
@@ -285,7 +290,7 @@ function useOralMenu() {
 }
 
 // a felső navigáció főmenüpontjai
-const MAIN = [['/', 'kezdolap', 'Kezdőlap'], ['/tanulok', 'tanulok', 'Tanulok'], ['/gyakorlok', 'gyakorlok', 'Gyakorlok'], ['/jatek', 'jatek', 'Játék']];
+const MAIN = [['/', 'kezdolap', 'Kezdőlap'], ['/tanulok', 'tanulok', 'Tanulok'], ['/gyakorlok', 'gyakorlok', 'Gyakorlok'], ['/erettsegi', 'erettsegi', 'Érettségi'], ['/jatek', 'jatek', 'Játékok']];
 
 function Header() {
   const { isTeacher, student, realTeacher, preview } = useAuth();
@@ -298,6 +303,7 @@ function Header() {
   useEffect(() => { setAllowed(allowKey.split(',')); }, [allowKey]);
   const [pv, setPv] = useState(false);
   const [menu, setMenu] = useState(false);
+  const keskeny = useKeskeny(900);
   const [fit, setFit] = useState(0);
   useEffect(() => { setMenu(false); }, [loc.pathname]);
   const unread = useChatUnread();
@@ -325,7 +331,7 @@ function Header() {
   }, []);
 
   return (
-    <header className={`app-header ah-fit${fit}`}>
+    <header className={`app-header ah-fit${fit}${inside ? ' dk-bent' : ''}${inside && !isTeacher ? ' dk-diak' : ''}`}>
       <div className="ah-inner">
         <Link to="/" className="ah-brand" aria-label="KorTér – kezdőlap">
           <img src="./logo-128.png" alt="" width="36" height="36" />
@@ -348,7 +354,9 @@ function Header() {
             </Link>
           )}
           {inside && <Link to="/pontszamito" className="kt-iconbtn ah-hide-s" title="Érettségi pontszámító" aria-label="Érettségi pontszámító"><MenuIcon name="szamologep" /></Link>}
-          <ThemeSwitcher />
+          {inside && <KeresesGomb />}
+          <span id="fejlec-gombok" className="ah-lebego" />
+          <ThemeSwitcher className="dk-tema" />
           {!inside && !loc.pathname.startsWith('/tanar') && <Link to="/tanar" className="ah-teacher-link">Tanári belépés</Link>}
           {realTeacher && !preview && <Link to="/tanar" className="ah-pill ah-hide-s" title="Tanári felület"><MenuIcon name="tanari" size={22} /><span>Tanári felület</span></Link>}
           {realTeacher && !preview && <button type="button" className="kt-iconbtn ah-hide-s" onClick={() => setPv(true)} title="Diáknézet – így látják a diákok" aria-label="Diáknézet"><MenuIcon name="diaknezet" /></button>}
@@ -356,9 +364,10 @@ function Header() {
           {inside && (
             <div className="ah-profile">
               <button type="button" className="kt-iconbtn ah-profile-btn" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(!menu)} title="Profil és beállítások" aria-label="Profil és beállítások">
-                <MenuIcon name="profil" />
+                <span className="dk-nagy"><MenuIcon name="profil" /></span><span className="dk-monogram" aria-hidden="true">{(student?.nickname || 'P').trim().charAt(0).toUpperCase()}</span>
               </button>
-              {menu && <ProfileMenu onClose={() => setMenu(false)} />}
+              {menu && !keskeny && <ProfileMenu onClose={() => setMenu(false)} />}
+              {menu && keskeny && createPortal(<ProfileMenu sheet onClose={() => setMenu(false)} />, document.body)}
             </div>
           )}
           {inside && logout && !preview && <button type="button" className="ah-teacher-link ah-kilepes ah-hide-s" onClick={logout.run}>{logout.label}</button>}
@@ -406,13 +415,13 @@ function doorOf(path) {
   const f = FEATURES.find(([, to]) => to !== '/' && (path === to || path.startsWith(`${to}/`)));
   if (f) return `/${f[0]}`;
   if (/^\/(tananyagok|tanulas|tanulj-tanulni|csarnokok|temakor|foldtortenet|terepasztal|animaciok)/.test(path)) return '/tanulok';
-  if (/^\/(szobeli|erettsegi)/.test(path)) return '/gyakorlok';
+  if (/^\/(szobeli|erettsegi|esszemuhely|pontszamito|felkeszito)/.test(path)) return '/erettsegi';
+  if (/^\/(tanulasi-ut|feladatok)/.test(path)) return '/gyakorlok';
   return '';
 }
 
-// MobileNavigation: telefonon alul a főmenü (Kezdőlap · Tanulok · Tanulási út · Gyakorlok · Játék · Profil)
-const UT = '/tanulasi-ut';
-const BOTTOM = [MAIN[0], MAIN[1], [UT, 'iranytu', 'Tanulási út'], MAIN[2], MAIN[3]];
+// MobileNavigation: telefonon alul a főmenü (Kezdőlap · Tanulok · Gyakorlok · Érettségi · Játékok). A Tanulási út a kezdőlapon egy koppintás.
+// A diák profilja a fejlécben van, a tanáré itt.
 function BottomBar() {
   const { isTeacher, student } = useAuth();
   const loc = useLocation();
@@ -420,19 +429,18 @@ function BottomBar() {
   useEffect(() => { setMenu(false); }, [loc.pathname]);
   if (!(isTeacher || student)) return null;
   return (
-    <nav className="mobile-nav" aria-label="Fő menü">
-      {BOTTOM.map(([to, ic, label]) => {
-        // a Tanulási útnak saját menüpontja van, ezért ott a Gyakorlok nem világít
-        const on = to === '/' ? loc.pathname === '/' : (loc.pathname.startsWith(to) || (loc.pathname !== UT && doorOf(loc.pathname) === to));
+    <nav className={`mobile-nav${isTeacher ? '' : ' ot'}`} aria-label="Fő menü">
+      {MAIN.map(([to, ic, label]) => {
+        const on = to === '/' ? loc.pathname === '/' : (doorOf(loc.pathname) || loc.pathname) === to;
         return (
           <NavLink key={to} to={to} end={to === '/'} className={on ? 'active' : ''} aria-current={on ? 'page' : undefined}>
             <MenuIcon name={ic} size={24} /><b>{label}</b>
           </NavLink>
         );
       })}
-      <button type="button" className={`ah-profile-btn${menu ? ' active' : ''}`} aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
+      {isTeacher && <button type="button" className={`ah-profile-btn${menu ? ' active' : ''}`} aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
         <MenuIcon name="profil" size={24} /><b>Profil</b>
-      </button>
+      </button>}
       {menu && <ProfileMenu sheet onClose={() => setMenu(false)} />}
     </nav>
   );
@@ -500,9 +508,9 @@ function Breadcrumb() {
   if (!(isTeacher || student) || loc.pathname === '/') return null;
   const seg = '/' + (loc.pathname.split('/')[1] || '');
   const label = seg === '/jatek' && loc.pathname !== '/jatek' ? null : CRUMB[seg]; // a küldetéseknél a kilépősáv vezet vissza
-  if (!label) return null;
+  if (!label || MAIN.some(([to]) => to === loc.pathname)) return null; // a gyűjtőoldalakon a menü mutatja, hol jár a diák
   const door = doorOf(loc.pathname);
-  const doorLabel = { '/tanulok': 'Tanulok', '/gyakorlok': 'Gyakorlok', '/jatek': 'Játék' }[door];
+  const doorLabel = { '/tanulok': 'Tanulok', '/gyakorlok': 'Gyakorlok', '/erettsegi': 'Érettségi', '/jatek': 'Játékok' }[door];
   return (
     <nav className="breadcrumb no-print" aria-label="Útvonaljelző">
       <Link to="/">Kezdőlap</Link>
@@ -515,7 +523,7 @@ function KeyboardNav() {
   const { isTeacher, student } = useAuth();
   useEffect(() => {
     if (!(isTeacher || student)) return undefined;
-    const targets = ['/', '/tanulok', '/gyakorlok', '/jatek', '/tanulasi-ut'];
+    const targets = ['/', '/tanulok', '/gyakorlok', '/jatek', '/tanulasi-ut', '/erettsegi'];
     const key = (e) => {
       if (!e.altKey || e.target.matches?.('input, textarea, select')) return;
       const n = Number(e.key);
@@ -547,7 +555,10 @@ function AppRoutes() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/tananyagok" element={<Materials />} />
-      <Route path="/tanulok" element={<Learn />} />
+      <Route path="/tanulok" element={/[?&]t=mi/.test(loc.search) ? <Navigate to="/tanulok/minden?t=mi" replace /> : <TanulokOldal />} />
+      <Route path="/tanulok/minden" element={<Learn />} />
+      <Route path="/szoba" element={<Szoba />} />
+      <Route path="/erettsegi" element={<Hub door="erettsegi" />} />
       <Route path="/gyakorlok" element={<Hub door="gyakorlok" />} />
       <Route path="/jatek" element={<Hub door="jatek" />} />
       <Route path="/tananyagok/:id" element={<MaterialDetail />} />

@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
 const DIR = new URL('../public/assets/korter/nyito/', import.meta.url);
-const home = readFileSync(new URL('../src/pages/Home.jsx', import.meta.url), 'utf8');
+// a kezdőlap két fájl: az oldal és az egységes első képernyő
+const home = ['pages/Home.jsx', 'diak/Kezdolap.jsx'].map((f) => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8')).join('\n');
 
 test('nyitóoldal: minden ikon és panoráma megvan, és könnyű', () => {
   for (const n of ['tortenelem', 'foldrajz', 'haladas', 'terkep-arena', 'gyakorlas', 'jatekter']) {
