@@ -79,7 +79,7 @@ function tengerKep() { const c = vaszon(HW, HH), g = c.getContext('2d'), d = g.c
 const kaszpi = (k) => { const l = W + (k % HW) / HW * 360, b = N - ((k / HW) | 0) / HH * 180; return l > 46 && l < 56 && b > 36 && b < 48; };
 const E_ = () => TW / (A.vilag ? 2000 : 1900);
 let TORT = null, FT = null, TA = null, FA = null, tmpc = null; const RK = {}, KD = {}; // betöltött történelmi, földtörténeti és raszteres adatok
-function maszkolt(f) { tmpc ??= vaszon(TW, TH); const g = tmpc.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, TW, TH); f(g); g.globalCompositeOperation = 'destination-in'; g.drawImage(szf, 0, 0); alapcv.getContext('2d').drawImage(tmpc, 0, 0); }
+function maszkolt(f, alfa = 1) { tmpc ??= vaszon(TW, TH); const g = tmpc.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, TW, TH); f(g); g.globalCompositeOperation = 'destination-in'; g.drawImage(szf, 0, 0); const k = alapcv.getContext('2d'); k.globalAlpha = alfa; k.drawImage(tmpc, 0, 0); k.globalAlpha = 1; }
 // a film háttere: az ország kiemelve, a mai határok nélkül, a lépés területével
 function filmAlap(c, e) { c.fillStyle = 'rgba(8,20,28,.42)'; c.beginPath(); c.rect(0, 0, TW, TH); for (const p of [...(FH?.g || []), ...FM.tobb.map((x) => [sima(x[1])])]) { const r = p[0]; r.forEach((v, i) => (i ? c.lineTo(px(v[0]), py(v[1])) : c.moveTo(px(v[0]), py(v[1])))); c.closePath(); } c.save(); c.globalCompositeOperation = 'source-atop'; c.fill('evenodd'); c.restore();
   for (const x of FM.tobb) { ut(c, [[sima(x[1])]]); c.setLineDash([10 * e, 7 * e]); c.strokeStyle = 'rgba(255,240,205,.8)'; c.lineWidth = 2.4 * e; c.stroke(); c.setLineDash([]); } if (FH) { ut(c, FH.g); c.strokeStyle = '#0b1c24'; c.lineWidth = 6 * e; c.stroke(); c.strokeStyle = '#ffeecb'; c.lineWidth = 3 * e; c.stroke(); }
@@ -90,16 +90,16 @@ function rajzol() {
   c.drawImage(hypS, 0, 0, TW, TH); const dom = a === 'domborzat' || a === 'tenger', raszter = a === 'koppen' || a === 'csapadek' || a === 'film';
   if (a === 'meleg' || a === 'jovo') { c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(racsKep(a === 'meleg' ? melRacs(st.ev) : mintazat().map((v) => v * st.fok)), 0, 0, TW, TH); }
   else {
-    c.drawImage(szf, 0, 0);
+    const mu = a === 'tort' && AT?.muhold(); if (mu) { const x = mu.width / 360, y = mu.height / 180; c.imageSmoothingQuality = 'high'; c.drawImage(mu, (W + 180) * x, (90 - N) * y, (E - W) * x, (N - S) * y, 0, 0, TW, TH); } else c.drawImage(szf, 0, 0);
     if (a === 'film') filmAlap(c, e);
     else if (raszter) { if (RK[a]) maszkolt((g) => { g.imageSmoothingEnabled = a === 'csapadek'; g.drawImage(RK[a], 0, 0, TW, TH); }); }
-    else if (a === 'tort' && AT) maszkolt((g) => AT.terulet(g, e));
+    else if (a === 'tort' && AT) maszkolt((g) => AT.terulet(g, e), mu ? .56 : 1);
     else if (a === 'tort') { if (TORT) maszkolt((g) => { g.fillStyle = '#c9ccbf'; g.fillRect(0, 0, TW, TH); g.lineJoin = 'round'; for (const o of TORT.l) { ut(g, o.g); g.fillStyle = o.sz; g.fill('evenodd'); } g.strokeStyle = 'rgba(40,20,24,.85)'; g.lineWidth = (A.vilag ? 1 : 2) * e; for (const o of TORT.l) { ut(g, o.g); g.stroke(); } }); }
     else if (!dom) for (const [g, s] of kitolt(a)) { ut(c, g); c.fillStyle = s; c.fill('evenodd'); }
     else if (A.fokusz.length && !st.kiv && !st.orsz && !st.tema) { c.fillStyle = 'rgba(14,30,40,.4)'; for (const o of D.orszag) if (!A.fokusz.includes(o.a)) { ut(c, o.g); c.fill('evenodd'); } }
   }
   if (a === 'tenger') c.drawImage(tengerKep(), 0, 0, TW, TH);
-  c.globalCompositeOperation = 'multiply'; c.globalAlpha = dom ? .95 : .72; c.drawImage(shade, 0, 0, TW, TH); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+  c.globalCompositeOperation = 'multiply'; c.globalAlpha = dom ? .95 : a === 'tort' && AT?.muhold() ? .5 : .72; c.drawImage(shade, 0, 0, TW, TH); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
   if (st.viz && a !== 'meleg' && a !== 'jovo') { c.fillStyle = '#3f8fc6'; ut(c, D.to); c.fill('evenodd'); c.strokeStyle = dom ? '#2f86c4' : 'rgba(40,110,165,.75)'; for (const [r, l] of D.folyo) { c.lineWidth = e * Math.max(.7, 3 - r * .32); von(c, l); c.stroke(); } }
   if (AT) AT.vonal(c, e);
   if (a.startsWith('e:') || (D.egyseg && dom)) { c.strokeStyle = a.startsWith('e:') ? 'rgba(20,32,40,.7)' : 'rgba(20,32,40,.35)'; c.lineWidth = 1 * e; for (const o of D.egyseg) { ut(c, o.g); c.stroke(); } }
