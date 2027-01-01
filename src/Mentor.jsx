@@ -1,3 +1,4 @@
+import FejlecbeVagyLebeg from './fejlecHely.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getSubject, useSubject } from './subject.jsx';
@@ -114,9 +115,9 @@ export default function Mentor() {
   return (
     <>
       {!open && (
-        <button className="mentor-fab" onClick={() => setOpen(true)} aria-label={`${persona.name}: kérdezz a tananyagról`}>
+        <FejlecbeVagyLebeg><button className="mentor-fab" onClick={() => setOpen(true)} aria-label={`${persona.name}: kérdezz a tananyagról`}>
           <span aria-hidden="true">{persona.icon}</span><b>{persona.name}</b>
-        </button>
+        </button></FejlecbeVagyLebeg>
       )}
       {open && (
         <section className="mentor-panel" aria-label="Mentor asszisztens">

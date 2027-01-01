@@ -21,14 +21,8 @@ export default function GombSor({ cim, sorok, className = '' }) {
   );
 }
 
-// a gyűjtőoldalak sorai: [sorcím, [útvonalak]] – a gomb felirata a funkció címe (Hub FEATURES), ha az látható
+// a játékok fajtái a Játékok oldal szűrőjéhez: [fajta, [útvonalak]]
 export const HUB_SOROK = {
-  gyakorlok: [
-    ['Tanulási út', ['/tanulasi-ut']],
-    ['Érettségi', ['/felkeszito', '/erettsegi-feladatok', '/esszemuhely', '/szobeli', '/szobeli-emelt']],
-    ['Térkép', ['/erettsegi-feladatok/topografia', '/topografia']],
-    ['Feladatok', ['/feladatok']],
-  ],
   jatek: [
     ['Tanóra', ['/osztalymod', '/varfoglalo/osztaly']],
     ['Kaland', ['/hos', '/hosproba', '/tarsas', '/szabaduloszoba']],

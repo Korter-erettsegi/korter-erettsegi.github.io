@@ -5,6 +5,8 @@ import { useAuth } from './App.jsx';
 import { useChatUnread } from './ChatBell.jsx';
 import { HELP, HELP_GROUPS } from './helpData.js';
 import { useSubject } from './subject.jsx';
+import { MenuIcon } from './ui/kit.jsx';
+import FejlecbeVagyLebeg from './fejlecHely.jsx';
 
 const StudentChat = lazy(() => import('./pages/Uzenofal.jsx').then((m) => ({ default: m.StudentChat })));
 const TeacherChat = lazy(() => import('./pages/Uzenofal.jsx').then((m) => ({ default: m.TeacherChat })));
@@ -76,10 +78,10 @@ export default function Dock() {
   return (
     <>
       {!open && (
-        <button className="dock-fab" onClick={() => setOpen(true)} title="Üzenőfal, visszajelzés, hibajelentés, súgó" aria-label="Üzenőfal és súgó">
-          <span>✉️</span><b>Üzenőfal</b>
+        <FejlecbeVagyLebeg><button className="dock-fab" onClick={() => setOpen(true)} title="Üzenőfal, visszajelzés, hibajelentés, súgó" aria-label="Üzenőfal és súgó">
+          <span className="dk-nagy">✉️</span><span className="dk-kis"><MenuIcon name="uzenofal" size={22} /></span><b><span className="dk-hosszu">Üzenőfal</span><span className="dk-rovid">Üzenet</span></b>
           {unread > 0 && <i className="chat-badge">{unread > 99 ? '99+' : unread}</i>}
-        </button>
+        </button></FejlecbeVagyLebeg>
       )}
       {open && (
         <div className="dock-panel" role="dialog" aria-label="Üzenőfal és súgó">

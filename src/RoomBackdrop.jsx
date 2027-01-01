@@ -6,6 +6,18 @@ import { useAuth } from './App.jsx';
 import { ALL_ERAS, T } from './roomEras.js';
 import { ROOM_DESK, deskUrls, roomUrls, useDeskMode, useRoomKey } from './EraDesk.jsx';
 import { useFeatures } from './features.js';
+import FejlecbeVagyLebeg from './fejlecHely.jsx';
+
+export function HatterValaszto() {
+  const [mode, setMode] = useDeskMode();
+  return (
+    <select className="input" value={mode} onChange={(e) => setMode(e.target.value)} aria-label="Háttér">
+      <option value="korszak">Tananyagnál: a korszakhoz illő asztal</option>
+      <option value="szoba">Tananyagnál is: a szobám asztala</option>
+      <option value="ki">Nincs háttér</option>
+    </select>
+  );
+}
 
 export default function RoomBackdrop() {
   const { pathname } = useLocation();
@@ -13,12 +25,13 @@ export default function RoomBackdrop() {
   const { isTeacher, student } = useAuth();
   const has = useFeatures();
   const room = useRoomKey();
-  const [mode, setMode] = useDeskMode();
+  const [mode] = useDeskMode();
   const [open, setOpen] = useState(false);
   useEffect(() => { setOpen(false); }, [pathname]);
   const era = ALL_ERAS.find((e) => e.key === room) || ALL_ERAS.find((e) => e.key === 'jelen');
   // a kezdőoldalon maga a szoba látszik, a kivetítős játéknézetben nincs háttér
-  const home = pathname === '/';
+  const home = pathname === '/' || pathname === '/szoba';
+  const sima = ['/tanulok', '/gyakorlok', '/erettsegi', '/jatek'].includes(pathname); // a gyűjtőoldalak nyugodt, sima háttéren vannak
   const hidden = /^\/(tanar\/jatek|jatek)\//.test(pathname) || !(isTeacher || student);
   if (hidden) return null;
   const desk = ROOM_DESK[era.key];
@@ -32,9 +45,9 @@ export default function RoomBackdrop() {
   };
   return (
     <>
-      {!home && mode !== 'ki' && <div className="room-backdrop" style={style} aria-hidden="true" />}
+      {!home && !sima && mode !== 'ki' && <div className="room-backdrop" style={style} aria-hidden="true" />}
       {!home && (
-        <div className="room-dock no-print">
+        <FejlecbeVagyLebeg><div className="room-dock no-print">
           {open && (
             <div className="room-dock-panel" role="dialog" aria-label="A szobám tárgyai">
               <div className="row space"><b>{era.icon} {era.short} – a szobám</b><button className="btn btn-sm" onClick={() => setOpen(false)} aria-label="Bezárás">✕</button></div>
@@ -48,12 +61,8 @@ export default function RoomBackdrop() {
                 ))}
               </div>
               <div className="row gap wrap mt-s">
-                <Link className="btn btn-sm" to="/">🚪 Vissza a szobába</Link>
-                <select className="input" value={mode} onChange={(e) => setMode(e.target.value)} aria-label="Háttér">
-                  <option value="korszak">📜 Tananyagnál: a korszakhoz illő asztal</option>
-                  <option value="szoba">🏛️ Tananyagnál is: a szobám asztala</option>
-                  <option value="ki">⬜ Nincs háttér</option>
-                </select>
+                <Link className="btn btn-sm" to="/szoba">🚪 Vissza a szobába</Link>
+                <HatterValaszto />
               </div>
             </div>
           )}
@@ -61,7 +70,7 @@ export default function RoomBackdrop() {
             <span className="rd-thumb" style={{ backgroundImage: `url(./szobak/${era.img}-kicsi.jpg)` }} />
             <span>{era.icon} Szobám</span>
           </button>
-        </div>
+        </div></FejlecbeVagyLebeg>
       )}
     </>
   );
