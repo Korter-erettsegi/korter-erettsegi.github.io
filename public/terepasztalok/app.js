@@ -86,7 +86,9 @@ const filmAll = (l) => (FHAT.get(evIndex(l.ev)) || []).map((o) => { const en = n
 function filmTer(c, e) {
   const l = FJ.lepes(), w = e * Math.max(.4, Math.min(1.6, (l.kam[2] - l.kam[0]) / (E - W) / .42));
   maszkolt((g) => { g.fillStyle = '#a9a58f'; g.fillRect(0, 0, TW, TH); g.lineJoin = 'round'; for (const o of filmAll(l)) { if (sajatH(l) && o.en === 'Hungary') continue; ut(g, o.g); if (o.cs) { g.fillStyle = o.cs[1]; g.fill('evenodd'); } g.strokeStyle = o.cs ? 'rgba(30,18,20,.8)' : A.vilag ? 'rgba(40,30,30,.22)' : 'rgba(40,30,30,.38)'; g.lineWidth = (o.cs ? 1.5 : 1) * w; g.stroke(); }
-    for (const [f, r, , sz] of l.kg) { ut(g, FKG[f][r]); g.fillStyle = sz; g.fill('evenodd'); g.strokeStyle = 'rgba(40,20,20,.85)'; g.lineWidth = 2.4 * w; g.stroke(); } }, .86);
+    // egy név több darabból: a darabok közti határ nem látszik, csak a külső
+    for (const n of new Set(l.kg.map((z) => z[2]))) { const d = l.kg.filter((z) => z[2] === n); if (d.length < 2) continue; g.strokeStyle = 'rgba(40,20,20,.85)'; g.lineWidth = 4.8 * w; for (const z of d) { ut(g, FKG[z[0]][z[1]]); g.stroke(); } for (const z of d) { ut(g, FKG[z[0]][z[1]]); g.fillStyle = g.strokeStyle = z[3]; g.fill('evenodd'); g.lineWidth = .9 * w; g.stroke(); } }
+    for (const [f, r, n, sz] of l.kg) { if (l.kg.filter((z) => z[2] === n).length > 1) continue; ut(g, FKG[f][r]); g.fillStyle = sz; g.fill('evenodd'); g.strokeStyle = 'rgba(40,20,20,.85)'; g.lineWidth = 2.4 * w; g.stroke(); } }, .86);
 }
 // a film háttere: az ország kiemelve, a mai határok nélkül, a lépés területével
 function filmAlap(c, e) { if (FJ?.lepes()?.ev) return filmTer(c, e); c.fillStyle = 'rgba(8,20,28,.42)'; c.beginPath(); c.rect(0, 0, TW, TH); for (const p of [...(FH?.g || []), ...FM.tobb.map((x) => [sima(x[1])])]) { const r = p[0]; r.forEach((v, i) => (i ? c.lineTo(px(v[0]), py(v[1])) : c.moveTo(px(v[0]), py(v[1])))); c.closePath(); } c.save(); c.globalCompositeOperation = 'source-atop'; c.fill('evenodd'); c.restore();
