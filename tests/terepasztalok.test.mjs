@@ -6,8 +6,9 @@ import { ASZTALOK, MUTATOK, SKALA } from '../public/terepasztalok/asztalok.js';
 import { EV, EVEK, evIndex, korban, kulsoRajz, OVEK, topo } from '../public/terepasztalok/idok.js';
 import { FOGALOM, keres, nevek, retegHozza } from '../public/terepasztalok/tananyag.js';
 import { FILMEK } from '../public/terepasztalok/filmek.js';
+import { TOPOTEMA } from '../public/terepasztalok/torttopo.js';
 import { evBe, evHely, helyEv, KARPAT, karpatIdo, lapA, temaKor, TORTASZTAL } from '../public/terepasztalok/tortatlasz.js';
-import { FAJTA, HELY, TEMAK } from '../public/terepasztalok/tortlapok.js';
+import { FAJTA, HELY, TEMAK, szakasz } from '../public/terepasztalok/tortlapok.js';
 import { ATLASZ, FILMEK as FILMLAP, TANMENET, TERKEPEK, celBont } from '../src/foldlabor.js';
 
 const P = new URL('../public/', import.meta.url), van = (f) => existsSync(new URL(f, P)), olvas = (f) => readFileSync(new URL(f, P), 'utf8'), json = (f) => JSON.parse(olvas(f));
@@ -147,14 +148,19 @@ test('történelmi atlasz: területek, idővonal, témák', () => {
   for (const k of KARPAT) for (const [f, r] of k[2]) assert.ok(K[f]?.[r]?.length, `${f} ${r}`);
   const AB = json('foldlabor/abrak.json');
   assert.equal(new Set(TEMAK.map((t) => t.id)).size, TEMAK.length);
-  for (const t of TEMAK) {
+  // a szakaszos témák minden szakasza külön is ellenőrzött
+  for (const t of TEMAK.flatMap((q) => (q.sz ? q.sz.map((z) => { const c = { ...q }; szakasz(c, z[0]); return { ...c, be: z[0] }; }) : [q]))) {
     assert.ok(t.be >= t.ev[0] && t.be <= t.ev[1] && t.x && t.pont.length, t.id);
     for (const [f, r] of t.ter) assert.ok(K[f]?.[r]?.length, `${t.id} ${f} ${r}`);
     const A = TORTASZTAL[lapA(t)], [w, d, k, e] = JSON.parse(readFileSync(new URL(`../public/terepasztalok/data/${A.adat}.json`, import.meta.url))).box, bent = (p) => p[0] >= w && p[0] <= k && p[1] >= d && p[1] <= e;
-    assert.ok(temaKor(t) >= 0 && bent(t.kam.slice(0, 2)) && bent(t.kam.slice(2)) && t.kam[0] < t.kam[2] && t.kam[1] < t.kam[3], t.id); assert.ok(t.id === '51c' || AB.tort.some((x) => x[1] === (t.src || t.id)), t.id);
+    assert.ok(temaKor(t) >= 0 && bent(t.kam.slice(0, 2)) && bent(t.kam.slice(2)) && t.kam[0] < t.kam[2] && t.kam[1] < t.kam[3], t.id); assert.ok(t.id === '51c' || t.sajat === 2 || AB.tort.some((x) => x[1] === (t.src || t.id)), t.id);
     const van_ = t.all ? new Set(topo(JSON.parse(readFileSync(new URL(`../public/data/hatarok/b_${EVEK[evIndex(t.be)]}.json`, import.meta.url))), [w, d, k, e], {}).map((o) => o.en).concat((karpatIdo(t.be)?.[2] || []).map((q) => q[3]))) : null; for (const a of t.all || []) assert.ok(a[0].some((n) => van_.has(n)), `${t.id} ${a[2]}`);
     for (const [o, , l] of [...t.nyil, ...(t.von || [])]) { assert.ok(t.old[o], t.id); for (const h of l.split(', ')) { const q = HELY[h] || h.split(' ').map(Number); assert.ok(q.length === 2 && q.every(Number.isFinite) && bent(q), `${t.id} ${h}`); } }
     for (const p of t.pont) { assert.ok(bent(HELY[p[0]] || [999, 0]), `${t.id} ${p[0]}`); assert.ok(HELY[p[0]] && FAJTA[p[1]] && p[3], `${t.id} ${p[0]}`); assert.ok(!p[4] || t.old[p[4]], `${t.id} ${p[0]}`); }
   }
+  // az érettségi topográfia minden helye szerepel legalább egy témában, és minden témának van topográfiája
+  const HE = json('terepasztalok/data/tortenelem.json').hely.map((h) => h[0]), HA = new Set(Object.values(TOPOTEMA).flat());
+  assert.deepEqual([...HA].filter((n) => !HE.includes(n)), []); assert.deepEqual(HE.filter((n) => !HA.has(n)), []);
+  assert.deepEqual(TEMAK.filter((t) => !TOPOTEMA[t.id]?.length).map((t) => t.id), []); assert.deepEqual(Object.keys(TOPOTEMA).filter((k) => !TEMAK.some((t) => t.id === k)), []);
   assert.ok(!/vármegye/i.test(JSON.stringify(TEMAK) + JSON.stringify(KARPAT)));
 });
