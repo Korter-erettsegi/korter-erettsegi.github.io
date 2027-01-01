@@ -1,5 +1,5 @@
 // Érettségi felkészítő: a történelem írásbeli anyaga 25 témakörben, a hivatalos követelményrendszer 43 altémájára építve.
-// Saját beosztás és saját szöveg. A két alkalmazásban (KorTér, TöriFlow) ez a fájl azonos.
+// Saját beosztás és saját szöveg. A földrajz külön fájlban van: temak-foldrajz.js.
 // alt: altémák (követelmény), terkep: a Történelmi atlasz témái, k: önellenőrző kérdések, e: emelt szintű kérdés
 export const TEMAKOROK = [
   { id: 'allamok', cim: 'Athén és Róma: állam és polgárok', ev: 'Kr. e. 8. század – Kr. u. 5. század', sav: 'egyetemes', alt: ['T01_1'], terkep: ['tgorog_l6b', 'tgorog_l7a', 'teuropa_l8d', 'teuropa_l9b', 'teuropa_l12'],

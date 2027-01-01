@@ -1,5 +1,5 @@
-// Érettségi felkészítő: heti és napi beosztás a történelem írásbeliig, a hivatalos követelményekkel, közép- és emelt szinten.
-// A haladás a diák eszközén marad. A két alkalmazásban (KorTér, TöriFlow) ez a fájl azonos, az eltérés a felkeszito/sajat.js.
+// Érettségi felkészítő történelemből és földrajzból: heti és napi beosztás az írásbeliig, a hivatalos követelményekkel, tankönyvi leckékkel
+// és atlasszal, közép- és emelt szinten. A haladás a diák eszközén marad, tantárgyanként külön.
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../App.jsx';
@@ -9,16 +9,23 @@ import { useAsync } from '../useAsync.js';
 import { useVizsgaszint } from '../vizsgaszint.js';
 import { subtopicById } from '../graphics.js';
 import { TEMASOR } from '../toriatlasz.js';
-import { TEMAKOROK, SAVOK } from '../felkeszito/temak.js';
-import { ALAPKEZDET, ALTALANOS, LEPESEK, PERC, RITMUS, VIZSGA, VIZSGAMENET, NAPNEV, beosztas, emeltTetelek, haladas, helyiNap, kovetelmenyek, kulonbseg, nap, naptar, szobeliTerv, temaKesz, temakor, tol } from '../felkeszito/terv.js';
+import { SAVOK } from '../felkeszito/temak.js';
+import { SAVOK_F } from '../felkeszito/temak-foldrajz.js';
+import { LEXIKA_DB_F } from '../felkeszito/kovetelmeny-foldrajz.js';
+import LeckeTar, { leckeCim, leckeUt, temaLeckei } from '../LeckeTar.jsx';
+import { useLessons } from '../lessonsData.js';
+import { useAllowed, useSubject } from '../subject.jsx';
+import { ALAPKEZDET, ALTALANOS, RITMUS, TARGYAK, VIZSGAMENET, VIZSGAMENET_F, NAPNEV, beosztas, emeltTetelek, haladas, helyiNap, kovetelmenyek, kulonbseg, nap, naptar, szobeliTerv, temaKesz, temakor, tol } from '../felkeszito/terv.js';
 import { ALKALMAZAS, HOVA, MEGJEGYZES, belepve, emeltUt } from '../felkeszito/sajat.js';
 import './felkeszito.css';
 
-const KULCS = 'tori-felkeszito';
-const olvas = () => { try { return { pipak: {}, ...(JSON.parse(localStorage.getItem(KULCS)) || {}) }; } catch { return { pipak: {} }; } };
+const KULCS = { tortenelem: 'tori-felkeszito', foldrajz: 'foldrajz-felkeszito' };
+const olvas = (targy) => { try { return { pipak: {}, ...(JSON.parse(localStorage.getItem(KULCS[targy])) || {}) }; } catch { return { pipak: {} }; } };
 const TERKEPNEV = Object.fromEntries(TEMASOR.flatMap(([, l]) => l.map(([cim, id]) => [id, cim])));
-const LEPES = Object.fromEntries(LEPESEK.map(([l, cim, mit]) => [l, { cim, mit }]));
-const KATEGORIA = [['fogalom', 'Fogalmak'], ['személy', 'Személyek'], ['évszám', 'Évszámok'], ['topográfia', 'Helyszínek']];
+const fold = (t) => t.alt[0][0] === 'F';
+const lepesei = (t) => TARGYAK[fold(t) ? 'foldrajz' : 'tortenelem'].lepesek;
+const LEPES = (t, l) => { const [, cim, mit] = lepesei(t).find(([k]) => k === l); return { cim, mit }; };
+const KATEGORIA = [['fogalom', 'Fogalmak'], ['személy', 'Személyek'], ['évszám', 'Évszámok'], ['topográfia', 'Topográfia']];
 const FULEK = [['terv', 'Heti beosztás'], ['temak', 'Követelmények'], ['szobeli', 'Szóbeli']];
 const napCim = (n) => `${NAPNEV[(new Date(`${n}T12:00:00Z`).getUTCDay() + 6) % 7]}, ${nap(n)}`;
 const alSzam = (a) => a.slice(1).split('_').map(Number).join('.'); // T04_3 → 4.3
@@ -29,16 +36,23 @@ function Szamlalo({ cim, ertek, alatta }) {
 }
 
 // egy témakör lépéséhez tartozó hivatkozások
+const vanKvizhez = (a) => a[0] !== 'F' || LEXIKA_DB_F[a][0] >= 8; // földrajznál nem minden altémához tartozik elég kérdés
+function LeckeLinkek({ t }) {
+  const { data } = useLessons(); const l = temaLeckei(data || [], t.alt);
+  if (l.length && l.length <= 6) return l.map((x) => <Link key={x.key} to={leckeUt(x)}>{leckeCim(x)}</Link>);
+  return <>{t.alt.map((a) => <Link key={a} to={alUt(a)}>{alSzam(a)} {subtopicById(a)?.title}</Link>)}{l.length > 0 && <Link to={`${HOVA.temak}&tema=${t.id}`}>{l.length} tankönyvi lecke</Link>}</>;
+}
 function Hivatkozasok({ t, lepes, szint }) {
-  if (lepes === 'lecke') return t.alt.map((a) => <Link key={a} to={alUt(a)}>{alSzam(a)} {subtopicById(a)?.title}</Link>);
-  if (lepes === 'terkep') return t.terkep.map((x) => <Link key={x} to={`/tori-atlasz/${x}`}>{x.startsWith('film-') ? '▶ ' : ''}{TERKEPNEV[x]}</Link>);
-  if (lepes === 'proba') return t.alt.map((a) => <Link key={a} to={`/jatek/villam?kor=erettsegi|${a}`}>Kvíz{t.alt.length > 1 ? `: ${subtopicById(a)?.title || a}` : ''}</Link>);
-  if (lepes === 'lexika') return t.alt.map((a) => <Link key={a} to={`${HOVA.fogalmak}?kor=erettsegi|${a}`}>Kártyák{t.alt.length > 1 ? `: ${subtopicById(a)?.title || a}` : ''}</Link>);
-  return <Link to={`${HOVA.temak}&tema=${t.id}`}>{kovetelmenyek(t, szint).length} követelmény és esszé</Link>;
+  if (lepes === 'lecke') return <LeckeLinkek t={t} />;
+  if (lepes === 'terkep' && t.labor) return <>{t.labor.map(([n, c]) => <Link key={c} to={`/geoflow/${c}`}>{n}</Link>)}<Link to={`${HOVA.temak}&tema=${t.id}`}>Atlaszlapok</Link></>;
+  if (lepes === 'terkep') return <>{t.terkep.map((x) => <Link key={x} to={`/tori-atlasz/${x}`}>{x.startsWith('film-') ? '▶ ' : ''}{TERKEPNEV[x]}</Link>)}<Link to={`${HOVA.temak}&tema=${t.id}`}>Atlaszlapok</Link></>;
+  if (lepes === 'proba') return t.alt.filter(vanKvizhez).map((a) => <Link key={a} to={`/jatek/villam?kor=erettsegi|${a}`}>Kvíz{t.alt.length > 1 ? `: ${subtopicById(a)?.title || a}` : ''}</Link>);
+  if (lepes === 'lexika') return t.alt.filter((a) => a[0] !== 'F' || LEXIKA_DB_F[a][0] + LEXIKA_DB_F[a][1] > 0).map((a) => <Link key={a} to={`${HOVA.fogalmak}?kor=erettsegi|${a}`}>Kártyák{t.alt.length > 1 ? `: ${subtopicById(a)?.title || a}` : ''}</Link>);
+  return <Link to={`${HOVA.temak}&tema=${t.id}`}>{kovetelmenyek(t, szint).length} követelmény{fold(t) ? '' : ' és esszé'}</Link>;
 }
 
 function Teendo({ x, szint, pipa, onPipa }) {
-  const t = x.tema && temakor(x.tema); const [cim, mit, hova] = t ? [LEPES[x.lepes].cim, LEPES[x.lepes].mit] : ALTALANOS[x.lepes];
+  const t = x.tema && temakor(x.tema); const [cim, mit, hova] = t ? [LEPES(t, x.lepes).cim, LEPES(t, x.lepes).mit] : ALTALANOS[x.lepes];
   return (
     <li className={pipa ? 'kesz' : ''}>
       <label><input type="checkbox" checked={Boolean(pipa)} onChange={(e) => onPipa(x.kulcs, e.target.checked)} /><span><b>{cim}</b>{t && <em>{t.cim}</em>}<small>{mit}</small></span></label>
@@ -69,7 +83,7 @@ function Het({ h, ma, szint, pipak, onPipa, nyitva }) {
 // a kötelező fogalmak, nevek, évszámok, helyszínek: rákattintva a magyarázat
 function Lexika({ t, szint, nyithato }) {
   const lex = useAsync(loadLexika, []); const bes = useAsync(loadBesorolas, []); const [nyit, setNyit] = useState('');
-  const l = useMemo(() => (!lex.data || !bes.data ? [] : lex.data.filter((i) => i.s === 'tortenelem' && (szint === 'emelt' || i.l === 'kozep') && t.alt.includes(bes.data.elemek[i.id]?.[0][0]))), [lex.data, bes.data, t, szint]);
+  const l = useMemo(() => (!lex.data || !bes.data ? [] : lex.data.filter((i) => i.s === (fold(t) ? 'foldrajz' : 'tortenelem') && (szint === 'emelt' || i.l === 'kozep') && t.alt.includes(bes.data.elemek[i.id]?.[0][0]))), [lex.data, bes.data, t, szint]);
   if (lex.error || bes.error) return <p className="notice error">A fogalomlista most nem tölthető be. Frissítsd az oldalt!</p>;
   if (!l.length) return <p className="muted">Betöltés…</p>;
   const k = l.find((i) => i.id === nyit);
@@ -84,21 +98,30 @@ function Lexika({ t, szint, nyithato }) {
   ); });
 }
 
+// földrajzból sok a követelmény, ezért altémánként, résztémánként csoportosítva
+function FoldKov({ kov }) {
+  const cs = []; for (const k of kov) { const c = `${alSzam(k[1])} ${k[4] || subtopicById(k[1])?.title}`; if (cs.at(-1)?.[0] !== c) cs.push([c, []]); cs.at(-1)[1].push(k); }
+  return cs.map(([c, l]) => <div key={c} className="fk-kovcs"><h4>{c}</h4><ul>{l.map(([id, , s, req]) => <li key={id}>{req}{s === 'emelt' && <em className="fk-emelt">emelt</em>}</li>)}</ul></div>);
+}
+
 function Tema({ t, n, szint, pipak, onPipa, nyitva, mikor, emelt, be }) {
   const [nyit, setNyit] = useState(nyitva); useEffect(() => { if (nyitva) { setNyit(true); document.getElementById(`tema-${t.id}`)?.scrollIntoView({ block: 'start' }); } }, [nyitva, t.id]);
-  const kov = kovetelmenyek(t, szint); const kesz = LEPESEK.filter(([l]) => pipak[`${t.id}.${l}`]).length; const tetelek = szint === 'emelt' ? emeltTetelek(t, emelt) : [];
+  const kov = kovetelmenyek(t, szint); const kesz = lepesei(t).filter(([l]) => pipak[`${t.id}.${l}`]).length; const tetelek = szint === 'emelt' && !fold(t) ? emeltTetelek(t, emelt) : [];
   return (
     <details id={`tema-${t.id}`} className={`fk-tema ${t.sav}`} open={nyit} onToggle={(e) => setNyit(e.currentTarget.open)}>
       <summary>
         <span className="fk-tema-n">{String(n).padStart(2, '0')}</span>
-        <span className="fk-tema-c"><b>{t.cim}</b><small>{t.ev} · {SAVOK[t.sav]}{mikor ? ` · ${mikor}` : ''}</small></span>
+        <span className="fk-tema-c"><b>{t.cim}</b><small>{t.ev} · {(fold(t) ? SAVOK_F : SAVOK)[t.sav]}{mikor ? ` · ${mikor}` : ''}</small></span>
         <span className="fk-het-db" aria-label={`${kesz} kész az 5 lépésből`}>{kesz}/5</span>
       </summary>
       {nyit && (
         <div className="fk-tema-t">
           <p>{t.lenyeg}</p>
           <h3>Mit kell tudnod a vizsgán?</h3>
-          <ul className="fk-kov">{kov.map(([id, , s, req]) => <li key={id}><span>{req}{s === 'emelt' && <em className="fk-emelt">emelt</em>}</span><Link className="no-print" to={`/esszemuhely/${id}`}>Esszé</Link></li>)}</ul>
+          {fold(t) ? <FoldKov kov={kov} /> : <ul className="fk-kov">{kov.map(([id, , s, req]) => <li key={id}><span>{req}{s === 'emelt' && <em className="fk-emelt">emelt</em>}</span><Link className="no-print" to={`/esszemuhely/${id}`}>Esszé</Link></li>)}</ul>}
+          <LeckeTar alt={t.alt} lapok={t.lap} />
+          <h3>{fold(t) ? 'Földlabor térképei' : 'Digitális történelmi atlasz'}</h3>
+          <div className="fk-linkek">{t.labor ? t.labor.map(([cim, c]) => <Link key={c} to={`/geoflow/${c}`}>{cim}</Link>) : t.terkep.map((x) => <Link key={x} to={`/tori-atlasz/${x}`}>{x.startsWith('film-') ? '▶ ' : ''}{TERKEPNEV[x]}</Link>)}</div>
           <h3>Kötelező fogalmak, nevek, évszámok, helyszínek</h3>
           {szint === 'emelt' && <p className="small muted">A zöld keretes elemek csak emelt szinten kellenek.</p>}
           <Lexika t={t} szint={szint} nyithato={be} />
@@ -106,53 +129,59 @@ function Tema({ t, n, szint, pipak, onPipa, nyitva, mikor, emelt, be }) {
           <ol className="fk-kerdes">{t.k.map((k) => <li key={k}>{k}</li>)}{szint === 'emelt' && <li>{t.e}<em className="fk-emelt">emelt</em></li>}</ol>
           {tetelek.length > 0 && <><h3>Kapcsolódó emelt szóbeli témakörök</h3><ul className="fk-tetelek">{tetelek.map(([s, cim]) => <li key={s}><Link to={emeltUt(s)}>{s}. {cim.replace(/ \(.*$/, '')}</Link></li>)}</ul></>}
           <h3>Lépések</h3>
-          <ul className="fk-lepesek">{LEPESEK.filter(([l]) => l !== 'esszek').map(([l]) => <Teendo key={l} x={{ kulcs: `${t.id}.${l}`, tema: t.id, lepes: l }} szint={szint} pipa={pipak[`${t.id}.${l}`]} onPipa={onPipa} />)}
-            <li className={pipak[`${t.id}.esszek`] ? 'kesz' : ''}><label><input type="checkbox" checked={Boolean(pipak[`${t.id}.esszek`])} onChange={(e) => onPipa(`${t.id}.esszek`, e.target.checked)} /><span><b>{LEPES.esszek.cim}</b><small>{LEPES.esszek.mit}</small></span></label></li></ul>
+          <ul className="fk-lepesek">{lepesei(t).filter(([l]) => l !== 'esszek').map(([l]) => <Teendo key={l} x={{ kulcs: `${t.id}.${l}`, tema: t.id, lepes: l }} szint={szint} pipa={pipak[`${t.id}.${l}`]} onPipa={onPipa} />)}
+            <li className={pipak[`${t.id}.esszek`] ? 'kesz' : ''}><label><input type="checkbox" checked={Boolean(pipak[`${t.id}.esszek`])} onChange={(e) => onPipa(`${t.id}.esszek`, e.target.checked)} /><span><b>{LEPES(t, 'esszek').cim}</b><small>{LEPES(t, 'esszek').mit}</small></span></label></li></ul>
         </div>
       )}
     </details>
   );
 }
 
-function Szobeli({ szint, emelt, hiba, ma }) {
-  const [a, b] = VIZSGA.szobeli[szint]; const t = szobeliTerv(szint, emelt);
+function Szobeli({ szint, emelt, hiba, ma, targy }) {
+  const F = targy === 'foldrajz'; const [a, b] = TARGYAK[targy].vizsga.szobeli[szint]; const t = szobeliTerv(szint, emelt, targy);
   return (
     <section>
       <h2>Szóbeli: {tol(a, b)}</h2>
-      <p>{szint === 'emelt'
+      <p>{F ? `Egy tételben egy természetföldrajzi és egy társadalomföldrajzi feladat vár, ${szint === 'emelt' ? '20' : '15'} perc alatt. A beosztás a teljes anyagot átismétli, közben gyakorold, hogy minden témakört a falitérképen vagy az atlaszban mutatva mondj el. ${szint === 'emelt' ? 'Az emelt szóbeli témaköreit az Oktatási Hivatal teszi közzé.' : 'A témaköröket az iskolád állítja össze, kérd el a listát.'}` : szint === 'emelt'
         ? 'Az emelt szóbeli 30 hivatalos témakörre épül. Az írásbeli után négy hét alatt mindet átveszed, az utolsó két nap ismétlés. Naponta egy vagy két témakör jut.'
         : 'A középszintű szóbeli témaköreit az iskolád állítja össze, ezért kérd el a listát. Ez a beosztás a teljes anyagot ismétli át öt hét alatt, a saját tételeidet ehhez igazítsd.'} A pontos vizsganapodat az {szint === 'emelt' ? 'értesítésben' : 'iskolában'} kapod meg.</p>
       {hiba && <p className="notice error">A témakörlista most nem tölthető be. Frissítsd az oldalt!</p>}
       <ol className="fk-szobeli">{t.map((h) => (
         <li key={h.kezd} className={ma >= h.kezd && ma <= h.veg ? 'most' : ''}>
           <h3>{tol(h.kezd, h.veg)}</h3>
-          {h.ismetles ? <p>Ismétlés: mondd el hangosan a bizonytalan témaköröket, témánként 20 percben.</p> : szint === 'emelt'
+          {h.ismetles ? <p>Ismétlés: mondd el hangosan a bizonytalan témaköröket, témánként 20 percben.</p> : szint === 'emelt' && !F
             ? <ul>{h.temak.map(([n, cim]) => <li key={n}><Link to={emeltUt(n)}>{n}. {cim.replace(/ \(.*$/, '')}</Link></li>)}</ul>
             : <ul>{h.temak.map((id) => <li key={id}><Link to={`${HOVA.temak}&tema=${id}`}>{temakor(id).cim}</Link></li>)}</ul>}
         </li>))}
       </ol>
-      <p className="no-print"><Link className="btn" to={szint === 'emelt' ? HOVA.emelt : HOVA.szobeli}>{szint === 'emelt' ? 'Emelt szóbeli témakörök' : 'Szóbeli gyakorlás'}</Link></p>
+      <p className="no-print" hidden={F}><Link className="btn" to={szint === 'emelt' ? HOVA.emelt : HOVA.szobeli}>{szint === 'emelt' ? 'Emelt szóbeli témakörök' : 'Szóbeli gyakorlás'}</Link></p>
     </section>
   );
 }
 
 export default function Felkeszito() {
+  const [valasztott, setTargy] = useSubject(); const szabad = useAllowed(); const targy = TARGYAK[valasztott] ? valasztott : 'tortenelem';
+  return <Lap key={targy} targy={targy} setTargy={setTargy} szabad={szabad} />;
+}
+
+function Lap({ targy, setTargy, szabad }) {
+  const T = TARGYAK[targy]; const { temak: TEMAKOROK, vizsga: VIZSGA, perc: PERC } = T; const F = targy === 'foldrajz';
   const auth = useAuth(); const be = belepve(auth); const [szint, setSzint] = useVizsgaszint(); const [sp, setSp] = useSearchParams(); const ful = FULEK.some(([f]) => f === sp.get('ful')) ? sp.get('ful') : 'terv';
-  const ma = helyiNap(); const [m, setM] = useState(olvas); const [szuro, setSzuro] = useState('mind'); const [biztos, setBiztos] = useState(false); const bes = useAsync(loadBesorolas, []);
-  const ment = (v) => { const uj = { ...olvas(), ...v }; setM(uj); try { localStorage.setItem(KULCS, JSON.stringify(uj)); } catch { /* nincs tárhely */ } };
+  const ma = helyiNap(); const [m, setM] = useState(() => olvas(targy)); const [szuro, setSzuro] = useState('mind'); const [biztos, setBiztos] = useState(false); const bes = useAsync(loadBesorolas, []);
+  const ment = (v) => { const uj = { ...olvas(targy), ...v }; setM(uj); try { localStorage.setItem(KULCS[targy], JSON.stringify(uj)); } catch { /* nincs tárhely */ } };
   const ritmus = RITMUS[m.ritmus] ? m.ritmus : 5; const kezdet = m.kezdet || (ma > ALAPKEZDET ? ma : ALAPKEZDET);
-  const terv = useMemo(() => beosztas({ kezdet, szint, ritmus, keszek: m.keszek || [] }), [kezdet, szint, ritmus, m.keszek]);
+  const terv = useMemo(() => beosztas({ kezdet, szint, ritmus, keszek: m.keszek || [], targy }), [targy, kezdet, szint, ritmus, m.keszek]);
   // az első pipánál rögzül a kezdőnap, hogy a beosztás ne csússzon naponta
-  const onPipa = (k, v) => ment({ pipak: { ...olvas().pipak, [k]: v }, kezdet: m.kezdet || kezdet });
+  const onPipa = (k, v) => ment({ pipak: { ...olvas(targy).pipak, [k]: v }, kezdet: m.kezdet || kezdet });
   const ujra = () => { ment({ kezdet: ma > ALAPKEZDET ? ma : ALAPKEZDET, keszek: TEMAKOROK.filter((t) => temaKesz(m.pipak, t)).map((t) => t.id) }); setBiztos(false); };
-  const h = haladas(m.pipak); const hatra = kulonbseg(ma, VIZSGA.irasbeli); const aktiv = terv.hetek.find((x) => ma <= x.veg); const mikor = Object.fromEntries(terv.hetek.filter((x) => x.tipus === 'tanulas').flatMap((x) => x.temak.map((t) => [t, `${x.sorszam}. hét, ${tol(x.kezd, x.veg)}`])));
-  const letolt = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([naptar(terv, szint, `${window.location.origin}${window.location.pathname}#/felkeszito`)], { type: 'text/calendar;charset=utf-8' })); a.download = `tori-erettsegi-${szint}.ics`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+  const h = haladas(m.pipak, TEMAKOROK); const hatra = kulonbseg(ma, VIZSGA.irasbeli); const aktiv = terv.hetek.find((x) => ma <= x.veg); const mikor = Object.fromEntries(terv.hetek.filter((x) => x.tipus === 'tanulas').flatMap((x) => x.temak.map((t) => [t, `${x.sorszam}. hét, ${tol(x.kezd, x.veg)}`])));
+  const letolt = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([naptar(terv, szint, `${window.location.origin}${window.location.pathname}#/felkeszito`, targy)], { type: 'text/calendar;charset=utf-8' })); a.download = `${F ? 'foldrajz' : 'tori'}-erettsegi-${szint}.ics`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
   const emelt = bes.data?.emelt || []; const db = TEMAKOROK.reduce((n, t) => n + kovetelmenyek(t, szint).length, 0);
   return (
     <div className="container page fk-page">
       <header className="fk-fej">
         <div>
-          <p className="fk-kis">Történelem érettségi, 2027. május 5.</p>
+          <p className="fk-kis">{T.nev} érettségi, 2027. {nap(VIZSGA.irasbeli)}</p>
           <h1>Érettségi felkészítő</h1>
           <p>{TEMAKOROK.length} témakör, {db} hivatalos követelmény, napokra beosztva a vizsgáig. Pipáld ki, amivel végeztél.</p>
         </div>
@@ -164,6 +193,7 @@ export default function Felkeszito() {
       </header>
 
       <div className="fk-beall no-print">
+        {szabad.length > 1 && <div role="group" aria-label="Tantárgy"><span>Tantárgy</span>{szabad.map((v) => <button key={v} type="button" className={targy === v ? 'on' : ''} aria-pressed={targy === v} onClick={() => setTargy(v)}>{TARGYAK[v].nev}</button>)}</div>}
         <div role="group" aria-label="Vizsgaszint"><span>Szint</span>{[['kozep', 'Középszint'], ['emelt', 'Emelt szint']].map(([v, l]) => <button key={v} type="button" className={szint === v ? 'on' : ''} aria-pressed={szint === v} onClick={() => setSzint(v)}>{l}</button>)}</div>
         <div role="group" aria-label="Heti tanulási napok"><span>Hetente</span>{[3, 5, 2].map((v) => <button key={v} type="button" className={ritmus === v ? 'on' : ''} aria-pressed={ritmus === v} onClick={() => ment({ ritmus: v })}>{RITMUS[v].nev}</button>)}</div>
       </div>
@@ -186,16 +216,16 @@ export default function Felkeszito() {
 
       {ful === 'temak' && (
         <section>
-          <details className="fk-tema fk-menet"><summary><span className="fk-tema-c"><b>Így zajlik a vizsga</b><small>{szint === 'emelt' ? 'Emelt szint' : 'Középszint'}, a hivatalos vizsgaleírás szerint</small></span><span className="fk-het-db" aria-hidden="true" /></summary><dl>{VIZSGAMENET[szint].map(([c, l]) => <div key={c}><dt>{c}</dt><dd>{l}</dd></div>)}</dl></details>
-          <div className="fk-szuro no-print" role="group" aria-label="Szűrés">{[['mind', 'Mind'], ['magyar', 'Magyar'], ['egyetemes', 'Egyetemes'], ['hatra', 'Még hátravan']].map(([v, l]) => <button key={v} type="button" className={szuro === v ? 'on' : ''} aria-pressed={szuro === v} onClick={() => setSzuro(v)}>{l}</button>)}</div>
+          <details className="fk-tema fk-menet"><summary><span className="fk-tema-c"><b>Így zajlik a vizsga</b><small>{szint === 'emelt' ? 'Emelt szint' : 'Középszint'}, a hivatalos vizsgaleírás szerint</small></span><span className="fk-het-db" aria-hidden="true" /></summary><dl>{(F ? VIZSGAMENET_F : VIZSGAMENET)[szint].map(([c, l]) => <div key={c}><dt>{c}</dt><dd>{l}</dd></div>)}</dl></details>
+          <div className="fk-szuro no-print" role="group" aria-label="Szűrés">{[['mind', 'Mind'], ...(F ? Object.entries(SAVOK_F) : [['magyar', 'Magyar'], ['egyetemes', 'Egyetemes']]), ['hatra', 'Még hátravan']].map(([v, l]) => <button key={v} type="button" className={szuro === v ? 'on' : ''} aria-pressed={szuro === v} onClick={() => setSzuro(v)}>{l}</button>)}</div>
           <div className="fk-temak">{TEMAKOROK.map((t, i) => [t, i + 1]).filter(([t]) => szuro === 'mind' || (szuro === 'hatra' ? !temaKesz(m.pipak, t) : t.sav === szuro || t.sav === 'vegyes'))
             .map(([t, n]) => <Tema key={t.id} t={t} n={n} szint={szint} pipak={m.pipak} onPipa={onPipa} nyitva={sp.get('tema') === t.id} mikor={mikor[t.id]} emelt={emelt} be={be} />)}</div>
         </section>
       )}
 
-      {ful === 'szobeli' && <Szobeli szint={szint} emelt={emelt} hiba={bes.error} ma={ma} />}
+      {ful === 'szobeli' && <Szobeli targy={targy} szint={szint} emelt={emelt} hiba={bes.error} ma={ma} />}
 
-      <p className="small muted fk-lab">{MEGJEGYZES} A haladásod ezen az eszközön marad. Az időpontok a 2026/2027-es tanév rendjét követik. {ALKALMAZAS}</p>
+      <p className="small muted fk-lab">{!F && `${MEGJEGYZES} `}A haladásod ezen az eszközön marad. Az időpontok a 2026/2027-es tanév rendjét követik. {ALKALMAZAS}</p>
     </div>
   );
 }

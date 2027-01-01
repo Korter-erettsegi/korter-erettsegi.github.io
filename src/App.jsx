@@ -257,7 +257,7 @@ function ProfileMenu({ onClose, sheet }) {
       {oral && <Link role="menuitem" to="/szobeli" className="ah-menu-oral" onClick={() => { oral.go(); onClose(); }}><MenuIcon name="diasorok" /><span>Szóbeli témakörök<small>{oral.which}</small></span></Link>}
       {has('korszakok') && <Link role="menuitem" to="/korszakok" onClick={onClose}><MenuIcon name="tanulok" />Korszakok</Link>}
       <Link role="menuitem" to="/tanulasi-ut" onClick={onClose}><MenuIcon name="iranytu" />Tanulási út</Link>
-      {ok.includes('tortenelem') && <Link role="menuitem" to="/felkeszito" onClick={onClose}><MenuIcon name="erettsegi" />Érettségi felkészítő</Link>}
+      <Link role="menuitem" to="/felkeszito" onClick={onClose}><MenuIcon name="gyakorlok" />Érettségi felkészítő</Link>
       {savaria && <Link role="menuitem" to="/savaria" onClick={onClose}><MenuIcon name="iskola" />Savaria felkészülés</Link>}
       {ok.includes('tortenelem') && <Link role="menuitem" to="/tori-atlasz" onClick={onClose}><MenuIcon name="terkep" />Történelmi atlasz</Link>}
       {geo && <Link role="menuitem" to="/geoflow" onClick={onClose}><MenuIcon name="foldgomb" />GeoFlow Földlabor</Link>}

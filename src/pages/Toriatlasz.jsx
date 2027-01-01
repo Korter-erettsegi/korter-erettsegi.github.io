@@ -6,6 +6,8 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import '@fontsource/cinzel/latin-600.css';
 import '@fontsource/cinzel/latin-ext-600.css';
 import { TEMASOR, atlaszCel } from '../toriatlasz.js';
+import { useAuth } from '../App.jsx';
+import TananyagPanel from '../TananyagPanel.jsx';
 import './toriatlasz.css';
 
 const MARKA = 'KorTér';
@@ -14,7 +16,7 @@ export default function Toriatlasz() {
   const { cel = '' } = useParams();
   const nav = useNavigate();
   const { film, src } = atlaszCel(cel);
-  const [panel, setPanel] = useState(false);
+  const [panel, setPanel] = useState(false); const [tananyag, setTananyag] = useState(false); const { isTeacher } = useAuth(); const keret = useRef(null);
   const gomb = useRef(null);
   // a térkép alatt ne görögjön az oldal
   useEffect(() => {
@@ -40,9 +42,10 @@ export default function Toriatlasz() {
           <button type="button" aria-current={film ? undefined : 'page'} onClick={() => film && megnyit('karpat_1526')}>Atlasz</button>
           <button type="button" aria-current={film ? 'page' : undefined} aria-expanded={panel} onClick={() => setPanel(!panel)}>Animált térképek</button>
         </nav>
+        {isTeacher && <button type="button" className="ta-tan" aria-expanded={tananyag} onClick={() => setTananyag(!tananyag)}>Tananyag</button>}
         <button ref={gomb} type="button" className="ta-tm" aria-expanded={panel} onClick={() => setPanel(!panel)}>Témák</button>
       </div>
-      <div className="ta-keret">
+      <div ref={keret} className={`ta-keret tp-tarto${tananyag ? ' nyitva' : ''}`}>
         <iframe key={src} src={src} title="Történelmi atlasz: interaktív 3D térkép" allow="fullscreen" allowFullScreen />
         {panel && (
           <section className="ta-temak" aria-label="Témák korszakonként">
@@ -52,6 +55,7 @@ export default function Toriatlasz() {
             ))}
           </section>
         )}
+        {tananyag && isTeacher && <TananyagPanel targy="tortenelem" keret={keret} film={film} magyar={!cel || cel.startsWith('karpat')} onClose={() => setTananyag(false)} />}
       </div>
     </main>,
     document.body,

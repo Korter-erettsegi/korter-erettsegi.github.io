@@ -5,6 +5,8 @@ import { createPortal } from 'react-dom';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { TANMENET, TERKEPEK, celBont } from '../foldlabor.js';
 import { RegiAtlasz, regiCel } from './Toriatlasz.jsx';
+import { useAuth } from '../App.jsx';
+import TananyagPanel from '../TananyagPanel.jsx';
 import './geoflow.css';
 
 export default function Geoflow({ alap = '' }) {
@@ -17,7 +19,7 @@ function Foldlabor({ cel }) {
   const { id, src } = celBont(cel);
   // legfeljebb két térkép marad életben, így visszaváltáskor nem kell újra betölteni, de a gép sem terhelődik túl
   const [nyitott, setNyitott] = useState([{ id, src }]);
-  const [panel, setPanel] = useState(false);
+  const [panel, setPanel] = useState(false); const [tananyag, setTananyag] = useState(false); const { isTeacher } = useAuth(); const keret = useRef(null);
   const fulek = useRef(null);
   useEffect(() => {
     setNyitott((l) => {
@@ -49,11 +51,12 @@ function Foldlabor({ cel }) {
         <Link to="/tanulok" aria-label="Vissza a KorTérbe">← <span>KorTér</span></Link>
         <h1>GeoFlow Földlabor: {cim}</h1>
         <button type="button" className="gf-tm" aria-expanded={panel} onClick={() => setPanel(!panel)}>Tanmenet</button>
+        {isTeacher && <button type="button" className="gf-tm" aria-expanded={tananyag} onClick={() => setTananyag(!tananyag)}>Tananyag</button>}
         <nav ref={fulek} aria-label="Térképek">
           {TERKEPEK.map(([k, n]) => <button key={k} type="button" aria-current={k === id ? 'page' : undefined} onClick={() => megnyit(k)}>{n}</button>)}
         </nav>
       </div>
-      <div className="gf-keret">
+      <div ref={keret} className={`gf-keret tp-tarto${tananyag ? ' nyitva' : ''}`}>
         {[...nyitott].sort((a, b) => a.id.localeCompare(b.id)).map((x) => (
           <iframe key={x.src} hidden={x.id !== id} src={x.src} title={`${TERKEPEK.find((t) => t[0] === x.id)[1]}: interaktív 3D térkép`} allow="fullscreen" allowFullScreen />
         ))}
@@ -71,6 +74,7 @@ function Foldlabor({ cel }) {
             ))}
           </section>
         )}
+        {tananyag && isTeacher && <TananyagPanel targy="foldrajz" keret={keret} id={id} onClose={() => setTananyag(false)} />}
       </div>
     </main>,
     document.body,

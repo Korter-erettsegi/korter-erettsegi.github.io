@@ -1,0 +1,14 @@
+/* Tankönyvi leckék a témakörnél */
+.lt-leckek { display: grid; gap: 6px; } .lt-lecke { border: 1px solid var(--border); border-radius: 10px; background: var(--card); } .lt-lecke > summary { cursor: pointer; padding: 10px 14px; min-height: 44px; } .lt-lecke > summary span { display: inline-grid; vertical-align: top; max-width: calc(100% - 24px); } .lt-lecke b { font-weight: 600; } .lt-lecke small { color: var(--muted); } .lt-benne { padding: 0 14px 14px; }
+/* Tanári tananyagpanel a térkép mellett */
+.tp-tarto { --tp: clamp(380px, 40vw, 760px); } .tp-tarto.nyitva iframe { width: calc(100% - var(--tp)) !important; }
+.tp-panel { position: absolute; top: 0; right: 0; bottom: 0; width: var(--tp); z-index: 5; display: flex; flex-direction: column; background: var(--bg); color: var(--fg); border-left: 1px solid var(--border); font-size: 16px; }
+.tp-panel header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--border); } .tp-panel header h2 { margin: 0 auto 0 0; font-size: 1.1rem; }
+.tp-panel header button, .tp-leckek button, .tp-leckek select, .tp-fulek button, .tp-fulek a { min-height: 40px; padding: 4px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--fg); font: inherit; font-size: 15px; cursor: pointer; text-align: left; } .tp-panel button:disabled { opacity: .45; cursor: default; }
+.tp-panel :is(header, .tp-leckek) button.on { background: var(--gold); border-color: var(--gold); color: var(--on-gold); } .tp-panel :focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; }
+.tp-leckek { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; max-height: 32%; overflow: auto; } .tp-leckek p { width: 100%; margin: 0; } .tp-leckek select { max-width: 100%; }
+.tp-fulek { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 12px; border-bottom: 1px solid var(--border); } .tp-fulek button { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--muted); font-weight: 600; } .tp-fulek button.on { color: var(--fg); border-bottom-color: var(--gold); } .tp-fulek a { margin-left: auto; border: 0; background: none; display: inline-flex; align-items: center; color: var(--gold); }
+.tp-test { flex: 1; min-height: 0; overflow: auto; padding: 12px 16px 40px; } .tp-test > h3 { margin: 0 0 10px; font-size: 1.25em; } .tp-panel > p { padding: 12px; }
+.tp-m0 .tp-test { zoom: .9; } .tp-m2 .tp-test { zoom: 1.2; } .tp-m3 .tp-test { zoom: 1.4; } .tp-m4 .tp-test { zoom: 1.7; }
+.pz { z-index: 4700; }
+@media (max-width: 860px) { .tp-tarto.nyitva iframe { width: 100% !important; height: 45% !important; } .tp-panel { top: 45%; left: 0; width: 100%; border-left: 0; border-top: 1px solid var(--border); } .tp-leckek { max-height: 26%; } }

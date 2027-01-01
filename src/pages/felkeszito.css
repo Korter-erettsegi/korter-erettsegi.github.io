@@ -36,6 +36,7 @@
 .fk-tema-c { display: grid; } .fk-tema-c b { font-size: 1.05rem; } .fk-tema-c small { color: var(--muted); font-size: .9rem; }
 .fk-tema-t { padding: 4px 16px 18px; border-top: 1px solid var(--border); } .fk-tema-t > p:first-child { max-width: 68ch; } .fk-tema-t h3 { font-size: 1.05rem; margin: 20px 0 8px; }
 .fk-kov li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border); } .fk-kov a { min-height: 40px; display: inline-flex; align-items: center; padding: 0 10px; }
+.fk-kovcs h4 { margin: 14px 0 4px; font: 600 1rem var(--sans); } .fk-kovcs ul { margin: 0; padding-left: 1.2em; } .fk-kovcs li { padding: 3px 0; max-width: 80ch; }
 .fk-emelt { font-style: normal; font-size: .78rem; font-weight: 700; color: var(--teal); border: 1px solid currentColor; border-radius: 6px; padding: 0 6px; margin-left: 8px; white-space: nowrap; }
 .fk-lex h4 { margin: 12px 0 6px; font-size: .95rem; font-family: var(--sans); } .fk-lex h4 small { color: var(--muted); font-weight: 400; }
 .fk-chipek { display: flex; flex-wrap: wrap; gap: 6px; } .fk-chip { font: inherit; font-size: .92rem; text-align: left; padding: 5px 10px; min-height: 34px; border: 1px solid var(--border); border-radius: 8px; background: var(--soft); color: var(--fg); overflow-wrap: anywhere; } button.fk-chip { cursor: pointer; } button.fk-chip:hover { border-color: var(--gold); } .fk-chip.emelt { border-color: var(--teal); } .fk-chip.on { background: var(--gold); color: var(--on-gold); }

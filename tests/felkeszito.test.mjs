@@ -2,6 +2,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
 import { TEMAKOROK, SAVOK } from '../src/felkeszito/temak.js'; import { KOVETELMENY, LEXIKA_DB } from '../src/felkeszito/kovetelmeny.js';
 import { ALTALANOS, LEPESEK, VIZSGA, VIZSGAMENET, beosztas, csoportokra, haladas, hetfo, kovetelmenyek, kulonbseg, naptar, plusz, szobeliTerv, tol, emeltTetelek } from '../src/felkeszito/terv.js';
+import { TEMAKOROK_F, SAVOK_F } from '../src/felkeszito/temak-foldrajz.js'; import { KOVETELMENY_F, LEXIKA_DB_F } from '../src/felkeszito/kovetelmeny-foldrajz.js'; import { LAPCIM } from '../src/foldAtlasz.js'; import { celBont } from '../src/foldlabor.js';
 import { HOVA } from '../src/felkeszito/sajat.js'; import { atlaszCel, TEMASOR } from '../src/toriatlasz.js';
 const J = (f) => JSON.parse(readFileSync(`public/data/${f}.json`, 'utf8')); const bes = J('besorolas'); const app = readFileSync('src/App.jsx', 'utf8');
 
@@ -46,4 +47,19 @@ test('szóbeli: mind a 30 emelt témakör sorra kerül, és mindegyik kapcsolód
 test('naptárfájl: minden hét és a két vizsga, 75 bájtnál nem hosszabb sorokkal', () => {
   const s = naptar(beosztas({}), 'kozep', 'https://pelda.hu/#/felkeszito'); assert.equal(s.split('BEGIN:VEVENT').length - 1, 19); assert.ok(s.split('\r\n').every((x) => Buffer.byteLength(x) <= 75)); assert.match(s, /DTSTART;VALUE=DATE:20270505/);
 });
-test('a szövegekben megye áll, nincs pontosvessző', () => { const s = JSON.stringify([TEMAKOROK, KOVETELMENY, LEPESEK, ALTALANOS, VIZSGAMENET]); assert.doesNotMatch(s, /vármegy|;/i); });
+test('a szövegekben megye áll, nincs pontosvessző', () => { const s = JSON.stringify([TEMAKOROK, KOVETELMENY, LEPESEK, ALTALANOS, VIZSGAMENET, TEMAKOROK_F, KOVETELMENY_F]); assert.doesNotMatch(s, /vármegy|;/i); });
+
+// ---------- földrajz ----------
+test('földrajz: a 48 altéma és mind a 647 követelmény benne van', () => {
+  assert.deepEqual(TEMAKOROK_F.flatMap((t) => t.alt).sort(), bes.temak.filter((t) => t[3] === 'f').map((t) => t[0]).sort()); assert.equal(TEMAKOROK_F.length, 25);
+  assert.deepEqual(['kozep', 'emelt'].map((s) => KOVETELMENY_F.filter((k) => k[2] === s).length), [412, 235]); assert.equal(TEMAKOROK_F.reduce((n, t) => n + kovetelmenyek(t, 'emelt').length, 0), 647);
+  for (const t of TEMAKOROK_F) { assert.ok(kovetelmenyek(t, 'kozep').length, t.id); assert.ok(SAVOK_F[t.sav] && t.lenyeg && t.e && t.k.length === 3, t.id); assert.ok(t.lap.every((o) => LAPCIM[o]), t.id); for (const [, c] of t.labor) assert.ok(c === 'csillagaszat' || (celBont(c).id && (!c.includes('~') || celBont(c).src.includes('r='))), c); }
+});
+test('földrajz: a topográfiai nevek a saját kontinensüknél vannak', () => {
+  const hol = (nev) => { const x = J('lexika').find((i) => i.s === 'foldrajz' && i.c === 'topográfia' && i.t === nev); return bes.elemek[x.id][0][0]; }; assert.equal(hol('Dél-Európa'), 'F08_1');
+  const db = {}; for (const x of J('lexika')) if (x.s === 'foldrajz') { const a = bes.elemek[x.id][0][0]; db[a] ||= [0, 0]; db[a][x.l === 'emelt' ? 1 : 0] += 1; } assert.deepEqual(LEXIKA_DB_F, { ...LEXIKA_DB_F, ...db });
+});
+for (const szint of ['kozep', 'emelt']) test(`földrajz: beosztás május 13-ig, ${szint}`, () => {
+  for (let k = '2026-12-28'; k <= '2027-05-13'; k = plusz(k, 1)) for (const ritmus of [2, 3, 5]) { const t = beosztas({ kezdet: k, szint, ritmus, targy: 'foldrajz' }); assert.deepEqual([...t.hetek.filter((h) => h.tipus === 'tanulas').flatMap((h) => h.temak), ...t.kimarad], TEMAKOROK_F.map((x) => x.id), k); assert.equal(t.hetek.at(-1).veg, '2027-05-13'); const n = t.hetek.flatMap((h) => h.napok.map((x) => x.nap)); assert.deepEqual(n, [...new Set(n)].sort(), k); }
+  assert.deepEqual(szobeliTerv(szint, [], 'foldrajz').flatMap((h) => h.temak), TEMAKOROK_F.map((t) => t.id)); assert.match(naptar(beosztas({ targy: 'foldrajz' }), szint, 'x', 'foldrajz'), /DATE:20270513[\s\S]*Földrajz érettségi/);
+});
