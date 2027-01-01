@@ -20,7 +20,9 @@ A = dict(
  kina=((72, 16.5, 136, 55), .03, 6, '10', 'CN'), japan=((127, 29.5, 147, 46.5), .01, 9, '10', 'JP'),
  tigrisek=((91, -11.5, 143, 44), .025, 6, '10', None), usa=((-127, 23.5, -65, 51), .02, 6, '10', 'US'),
  latin=((-118, -56, -33, 33.5), .045, 5, '10', None), arab=((24, 11, 65, 43), .025, 7, '10', None),
- afrika=((-20, -36, 54, 38), .04, 5, '10', None))
+ afrika=((-20, -36, 54, 38), .04, 5, '10', None),
+ teuropa=((-25, 22, 62, 72), .05, 5, '10', None), tazsia=((24, -11, 150, 62), .07, 4, '10', None), tamerika=((-170, -56, -30, 72), .09, 4, '10', None))
+CSAK = sys.argv[2].split(',') if len(sys.argv) > 2 else None  # például: teuropa,tazsia,tamerika
 kod = {'SDS': 'SSD', 'SAH': 'ESH', 'PSX': 'PSE', 'KOS': 'XKX'}
 orsz = {c['a']: c for c in J(G / 'stats/countries.json')}
 forr = {'10': [(f['properties']['ADM0_A3'], make_valid(shape(f['geometry']))) for f in J(R / 'c10.json')['features']]}
@@ -75,6 +77,7 @@ def helylista(bb, asz):
         ki.append({k: p[k] for k in ('n', 'x', 'k', 'p', 'r', 'f') if p.get(k)} | {'l': SZINT.get(p['n'], 'K')})
     return ki
 for nev, (b, t, rang, f, adm) in A.items():
+    if CSAK and nev not in CSAK: continue
     bb = box(*b); dem(b, nev); o = []
     for a, g in forr[f]:
         if not g.intersects(bb): continue
@@ -113,6 +116,7 @@ for nev, (b, t, rang, f, adm) in A.items():
             m = np.cos(np.radians(g.centroid.y)); km2 = abs(sum((q.area * np.cos(np.radians(q.centroid.y)) for q in getattr(g, 'geoms', [g])))) * 111.195 ** 2
             i = p['iso_3166_2']; d['egyseg'].append(dict(a=i, n='Washington (főváros)' if i == 'US-DC' else NEVFIX.get(i, p['name_hu']), km2=round(km2), c=[round(k.x, 2), round(k.y, 2)], g=y))
     ment(nev, d)
+if CSAK: sys.exit()
 # ---- világ és felmelegedés ----
 import netCDF4
 o = []

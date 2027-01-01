@@ -39,3 +39,10 @@ Tanári módban a feladat csak a témasáv „Feladat” gombjára (`data-fe`) n
 ## Animációs történelmi térképek
 
 `public/terepasztalok/filmek.js` a tartalom (lépések, útvonalak, helyek, kérdések), `film.js` a lejátszó. Új téma: új bejegyzés a `filmek.js` `FILMEK` listájában, és ugyanaz a kulcs a `src/foldlabor.js` `FILMEK` listájában, majd egy gomb a `TANMENET` „Animált térképek” sorában. Cím: `/geoflow/animaciok~tatarjaras`. A térképszövegek a KorTér kidolgozott tételeit követik.
+
+## Digitális történelmi atlasz
+
+- `public/terepasztalok/tortatlasz.js`: területválasztó, idővonal, államnézet, a Kárpát-medence felosztása 1527 és 1918 között (`KARPAT`). `tortlapok.js`: az atlasztémák tartalma (területek, útvonalak, helyek) és a helynevek koordinátái (`HELY`). Új téma: új elem a `TEMAK` tömbben, a területei a `data/karpat.json` fájlban.
+- Cél: `/geoflow/tortenelem~karpat_1526` (terület és év), `tortenelem~teuropa_m323` (Kr. e.), `tortenelem~karpat_l30a` (atlasztéma). Területek: karpat, teuropa, tvilag, tazsia, tkelet, tafrika, tamerika.
+- `data/karpat.json`: leegyszerűsített, saját rajzolatú területek. Forrásuk az OH Történelmi atlasza (28b, 30a, 30b, 36a, 36b, 38b, 44b, 45a, 45b térkép), az 1606-os, 1848-as, 1910-es és 1921-es határ pedig a Cambridge Modern History Atlas (1912, közkincs) saját georeferálása. Az útvonalak valódi helykoordinátákra rajzolt, vázlatos főirányok.
+- A `teuropa`, `tazsia`, `tamerika` térkép adatai: `python tools/terepasztalok/epit.py <nyers-mappa> teuropa,tazsia,tamerika`.
