@@ -4,10 +4,15 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { TANMENET, TERKEPEK, celBont } from '../foldlabor.js';
+import { RegiAtlasz, regiCel } from './Toriatlasz.jsx';
 import './geoflow.css';
 
 export default function Geoflow({ alap = '' }) {
   const { cel = alap } = useParams();
+  return regiCel(cel) ? <RegiAtlasz cel={cel} /> : <Foldlabor cel={cel} />;
+}
+
+function Foldlabor({ cel }) {
   const nav = useNavigate();
   const { id, src } = celBont(cel);
   // legfeljebb két térkép marad életben, így visszaváltáskor nem kell újra betölteni, de a gép sem terhelődik túl

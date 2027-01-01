@@ -48,6 +48,7 @@ const Szabaduloszoba = lazy(() => import('./pages/Szabaduloszoba.jsx'));
 const Foldgomb = lazy(() => import('./pages/Foldgomb.jsx'));
 const FoldTortenet = lazy(() => import('./pages/FoldTortenet.jsx'));
 const Geoflow = lazy(() => import('./pages/Geoflow.jsx'));
+const Toriatlasz = lazy(() => import('./pages/Toriatlasz.jsx'));
 const Magyarorszag = lazy(() => import('./pages/Magyarorszag.jsx'));
 const Mozgasban = lazy(() => import('./pages/Mozgasban.jsx'));
 const Modellek = lazy(() => import('./pages/Modellek.jsx'));
@@ -216,7 +217,7 @@ function AuthProvider({ children }) {
 // Profil és további beállítások (lenyíló menü; mobilon alulról felnyíló lap)
 // kilépés: a diák a kódos belépésből, a tanár a fiókjából; diáknézetben vissza a tanári nézetbe
 // szűk fejlécben (ikon fölött, felirat alatta) a hosszú menüpontok rövid felirata
-const ROVID = { '/geoflow': 'Földlabor', '/tanar/haladas': 'Haladás', '/tanar/statisztika': 'Statisztika', '/tanar/latogatottsag': 'Látogatók', '/szobeli': 'Szóbeli', '/tanar/eredmenyek': 'Eredmények' };
+const ROVID = { '/tori-atlasz': 'Atlasz', '/geoflow': 'Földlabor', '/tanar/haladas': 'Haladás', '/tanar/statisztika': 'Statisztika', '/tanar/latogatottsag': 'Látogatók', '/szobeli': 'Szóbeli', '/tanar/eredmenyek': 'Eredmények' };
 
 function useLogout() {
   const { isTeacher, student, logoutStudent, preview } = useAuth();
@@ -230,7 +231,7 @@ function ProfileMenu({ onClose, sheet }) {
   const out = useLogout();
   const has = useFeatures();
   const savaria = useSavariaAccess();
-  const geo = useAllowed().includes('foldrajz');
+  const ok = useAllowed(), geo = ok.includes('foldrajz');
   const oral = useOralMenu();
   const ref = useRef(null);
   useEffect(() => {
@@ -256,6 +257,7 @@ function ProfileMenu({ onClose, sheet }) {
       {has('korszakok') && <Link role="menuitem" to="/korszakok" onClick={onClose}><MenuIcon name="tanulok" />Korszakok</Link>}
       <Link role="menuitem" to="/tanulasi-ut" onClick={onClose}><MenuIcon name="iranytu" />Tanulási út</Link>
       {savaria && <Link role="menuitem" to="/savaria" onClick={onClose}><MenuIcon name="iskola" />Savaria felkészülés</Link>}
+      {ok.includes('tortenelem') && <Link role="menuitem" to="/tori-atlasz" onClick={onClose}><MenuIcon name="terkep" />Történelmi atlasz</Link>}
       {geo && <Link role="menuitem" to="/geoflow" onClick={onClose}><MenuIcon name="foldgomb" />GeoFlow Földlabor</Link>}
       <Link role="menuitem" to="/haladasom" onClick={onClose}><MenuIcon name="haladas" />Haladásom</Link>
       <Link role="menuitem" to="/pontszamito" onClick={onClose}><MenuIcon name="szamologep" />Érettségi pontszámító</Link>
@@ -299,8 +301,8 @@ function Header() {
   const unread = useChatUnread();
   const oral = useOralMenu();
   const savaria = useSavariaAccess();
-  // a Földlabor annak látszik, akinek a földrajz engedélyezett (a tanárnak mindig)
-  const items = [...MAIN, ...(allowKey.includes('foldrajz') ? [['/geoflow', 'foldgomb', 'GeoFlow Földlabor']] : []), ...(oral ? [['/szobeli', 'diasorok', <span key="o" className="ah-oral">Szóbeli témakörök<small>{oral.which}</small></span>, oral.go]] : []),
+  // a Történelmi atlasz annak látszik, akinek a történelem, a Földlabor annak, akinek a földrajz engedélyezett (a tanárnak mindkettő)
+  const items = [...MAIN, ...(allowKey.includes('tortenelem') ? [['/tori-atlasz', 'terkep', 'Történelmi atlasz']] : []), ...(allowKey.includes('foldrajz') ? [['/geoflow', 'foldgomb', 'GeoFlow Földlabor']] : []), ...(oral ? [['/szobeli', 'diasorok', <span key="o" className="ah-oral">Szóbeli témakörök<small>{oral.which}</small></span>, oral.go]] : []),
     ...(has('korszakok') ? [['/korszakok', 'tanulok', 'Korszakok']] : []),
     ...(savaria ? [['/savaria', 'tortenelem', 'Savaria']] : []),
     ...(isTeacher && !preview ? [['/tanar/eredmenyek', 'vazlatok', 'Eredmények'], ['/tanar/haladas', 'iskola', 'Diákjaim haladása'], ['/tanar/statisztika', 'haladas', 'Érettségi statisztika'], ['/tanar/latogatottsag', 'diaknezet', 'Látogatottság']] : [['/haladasom', 'haladas', 'Haladásom']])];
@@ -569,6 +571,8 @@ function AppRoutes() {
       <Route path="/szabaduloszoba/:id/:mode" element={<Szabaduloszoba />} />
       <Route path="/foldgomb" element={<Foldgomb />} />
       <Route path="/foldtortenet" element={<FoldTortenet />} />
+      <Route path="/tori-atlasz" element={<Toriatlasz />} />
+      <Route path="/tori-atlasz/:cel" element={<Toriatlasz />} />
       <Route path="/geoflow" element={<Geoflow />} />
       <Route path="/geoflow/:cel" element={<Geoflow />} />
       <Route path="/magyarorszag" element={<Magyarorszag />} />
