@@ -9,6 +9,7 @@ import { useAsync } from '../useAsync.js';
 import { useAuth } from '../App.jsx';
 import { supabase } from '../supabase.js';
 import { publicUrl } from '../upload.js';
+import { ATL_DIR, ROT, atlaszUt } from '../foldAtlasz.js';
 import { vodor } from '../fajlJegy.js';
 import { toast, useHero } from '../hero.jsx';
 
@@ -35,16 +36,12 @@ function atlasRef(atl, id) {
   const lap = [...(atl.lapok || [])].reverse().find(([s]) => s <= p);
   return { p, g: m[2].trim(), all: r.replace(' ~', ''), cim: lap ? lap[1].charAt(0) + lap[1].slice(1).toLowerCase() : '', approx: r.includes('~') };
 }
-// az atlasz oldalképei a tárhelyen: a nyomtatott oldalszám + 4 = a PDF oldala
-const ATL_DIR = 'atlasz/oh-kozep';
 const ATL_PAGES = 111;
-const atlImg = (pdf) => publicUrl(`${ATL_DIR}/p-${String(pdf).padStart(3, '0')}.jpg`);
+const atlImg = (pdf) => publicUrl(atlaszUt(pdf));
 const ATL_SRC = 'Forrás: Földrajzi atlasz középiskolásoknak, Oktatási Hivatal (hivatalosan, szabadon letölthető kiadvány)';
 const Atl = ({ a, open }) => (a ? <span className={`topo-atl${open ? ' link' : ''}`} title={`Földrajzi atlasz középiskolásoknak (OH): ${a.cim}${open ? ' – kattints a megnyitáshoz' : ''}`} onClick={open ? (e) => { e.preventDefault(); e.stopPropagation(); open(a); } : undefined}>📘 {a.p}. o.{a.g ? ` ${a.g}` : ''}</span> : null);
 
 // oldalanként megjegyzett elforgatás (fok): az alapértelmezést a ROT adja, a néző a gombbal forgathatja
-// a fekvő (oldalra nyomtatott) térképlapok – a feliratok irányából megállapítva – 90°-kal jobbra forgatva jelennek meg
-const ROT = Object.fromEntries([11, 18, 19, 20, 21, 22, 23, 25, 26, 27, 36, 37, 41, 48, 49, 50, 51, 52, 53, 64, 65, 70, 71, 72, 73, 90, 91, 98].map((p) => [p, 90]));
 const ROT_KEY = 'kortar-atlasz-forgatas';
 const loadRot = () => { try { return JSON.parse(localStorage.getItem(ROT_KEY) || '{}'); } catch { return {}; } };
 

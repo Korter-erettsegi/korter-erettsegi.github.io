@@ -141,7 +141,7 @@ export function lessonsFromMaterials(mats) {
         const num = s.num || '';
         out.push({
           key: `${m.id}:${idx}`, mid: m.id, idx, num, label: s.label || '', subject: m.subject === 'foldrajz' ? 'foldrajz' : 'tortenelem',
-          to: `/tanulas/${m.id}/${c.idx}?al=${k}`, mat: m.title, subs: subtopicsOfLesson(num, s.label),
+          to: `/tanulas/${m.id}/${c.idx}?al=${k}`, mat: m.title, subs: subtopicsOfLesson(num, s.label), s, // s: a kivonat sora (tankönyvi oldalak, atlaszlapok, korszak)
         });
       });
     }

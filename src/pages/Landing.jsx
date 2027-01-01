@@ -36,6 +36,7 @@ const Arrow = () => (
 // előnézeti kártyák: belépés után a kiválasztott részre visznek
 const PREVIEW = [
   ['/tanulasi-ut', 'Tanulási út', 'Szintfelmérő, heti terv, napi kvíz', 'Indulás →', 'a Tanulási útra'],
+  ['/felkeszito', 'Érettségi felkészítő', 'Heti beosztás a vizsgáig', 'Megnyitás →', 'az érettségi felkészítőhöz'],
   ['/tanulas', 'Leckék időrendben', 'Egyetemes és magyar sáv', 'Megnézem →', 'a leckékhez'],
   ['/tanulasi-ut?resz=szimulacio', 'Érettségi szimuláció', 'Időzítve, pontszámmal', 'Próba →', 'az érettségi szimulációhoz'],
 ];

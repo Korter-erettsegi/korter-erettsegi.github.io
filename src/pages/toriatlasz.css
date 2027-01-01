@@ -9,6 +9,7 @@
 .ta-sav button { min-height: 40px; padding: 0 14px; border: 1px solid transparent; border-radius: 6px; background: none; color: #d9cfb4; font: inherit; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; }
 .ta-sav button:hover { border-color: #b98a2f; color: #fffdf7; }
 .ta-sav button[aria-current] { background: #1a4034; border-color: #2c6b52; color: #e8c873; }
+.ta-sav .ta-tan { margin-left: auto; border-color: #b98a2f; color: #e8c873; } .ta-sav .ta-tan[aria-expanded='true'] { background: #1a4034; } .ta-sav .ta-tan + .ta-tm { margin-left: 0; }
 .ta-sav .ta-tm { margin-left: auto; border-color: #b98a2f; background: #e3b959; color: #231806; }
 .ta-sav .ta-tm:hover { background: #f0cd78; color: #231806; }
 .ta-keret { position: relative; flex: 1; min-height: 0; }

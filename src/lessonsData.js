@@ -5,6 +5,7 @@ import { supabase } from './supabase.js';
 import { useAuth } from './App.jsx';
 import { lessonsFromMaterials, lessonsOfSub, progressOf, subtopicForLesson } from './altemak.js';
 import { isDemikMat, DEMIK_MID } from './subject.jsx';
+import { leckeExtras, withExtras } from './leckeExtra.js';
 
 let cache = null;
 let anyagok = [];
@@ -14,11 +15,12 @@ async function load() {
   if (!supabase) return [];
   if (!pending) {
     pending = (async () => {
-      const [{ data: mats }, { data: digs }] = await Promise.all([
+      const [{ data: mats }, { data: digs }, extra] = await Promise.all([
         supabase.from('materials').select('id,title,subject,level,folder,status').eq('status', 'published'),
         supabase.from('material_digests').select('material_id,data'),
+        leckeExtras(),
       ]);
-      const dmap = Object.fromEntries((digs || []).map((d) => [d.material_id, d.data]));
+      const dmap = Object.fromEntries((digs || []).map((d) => [d.material_id, withExtras(d.data, d.material_id, extra)]));
       // az Emelt szóbeli 2027 tételsor nem tankönyvi lecke: csak a Tanulás fülön, megosztás után látszik
       // a DEMIK-tananyag sem az (a 6.2, 8.3 számozása egybeesne a tankönyvével)
       const list = (mats || []).filter((m) => dmap[m.id] && !isDemikMat(m) && !/^szóbeli/i.test(m.folder || '') && !/^emelt szóbeli/i.test(m.title || '') && m.folder !== 'Illusztrált tanulólapok' && m.folder !== 'Archív')
