@@ -199,3 +199,13 @@ html[data-theme='dark']:has(.app-header.dk-bent) { --bg: #0b211a; --nav: #0e2a21
   .mobile-nav .ah-menu.sheet a, .mobile-nav .ah-menu.sheet > button, .mobile-nav .ah-menu.sheet .ah-menu-install { min-width: 0; line-height: 1.2; overflow-wrap: anywhere; }
   .ah-menu.sheet > .ah-menu-oral { grid-column: 1 / -1; }
 }
+
+/* ---------- a lecke fölötti sor: emelt szint jelzése, nyomtatás ---------- */
+.ln-sor { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
+.ln-sor p { margin: 0; font-size: .88rem; line-height: 1.4; color: var(--muted); }
+.ln-nyomtat { flex: none; min-height: 44px; padding: 0 16px; border: 1px solid var(--border); border-radius: 99px; background: var(--card); color: var(--fg); font: 600 .9rem var(--sans); cursor: pointer; } .ln-nyomtat:hover { background: var(--card-hi); }
+@media print {
+  .ln, .ln-sor, .fulltext > p.small.muted { display: none !important; }
+  .fulltext :is(h2, h3, h4), .tt-sec :is(h2, h3, h4) { break-after: avoid !important; break-inside: avoid; }
+  .tt-sec, .ft-sec { break-inside: auto; }
+}

@@ -25,6 +25,9 @@ import Skyline from '../Skyline.jsx';
 import { MaterialFigures } from '../FigureGallery.jsx';
 import { pageRange } from '../figures.js';
 import { leckeSzoveg, secsText } from '../leckeSzoveg.js';
+import { leckeEssze } from '../leckeEssze.js';
+import { szovegSzinten } from '../leckeSzint.js';
+import { useVizsgaszint } from '../vizsgaszint.js';
 import { UNIVERSAL, HUNGARIAN, tpos, TICKS, yearLabel } from '../studyEras.js';
 import { subtopicsOfLesson } from '../altemak.js';
 import { subtopicById, topicByKey } from '../graphics.js';
@@ -32,6 +35,8 @@ import { cimSorszam } from '../cimJavitas.js';
 import { TopicBanner } from '../ui/kit.jsx';
 import GombSor from '../ui/GombSor.jsx';
 import LeckeNezetek from '../diak/LeckeNezetek.jsx';
+import TananyagSzoveg from '../TananyagSzoveg.jsx';
+import LeckeSor from '../diak/LeckeSor.jsx';
 import { TimeBands, LessonGrid, GeoBoard } from './TimelineViews.jsx';
 
 const MAT_COLORS = ['#b5651d', '#2e86ab', '#7b4b94', '#2a9d8f', '#c8553d', '#5f7a2b', '#8d5a97', '#d17a22', '#3d5a80', '#9c6644', '#457b9d', '#6a4c93', '#588157'];
@@ -311,11 +316,14 @@ function StudyChapterInner() {
   const [err, setErr] = useState('');
   // a választott fül a címben marad, így a forrásból visszalépve ugyanott folytatható a tanulás
   const [sp2, setSp2] = useSearchParams();
-  const tab = TABS.some(([k]) => k === sp2.get('ful')) ? sp2.get('ful') : (ch ? 'vazlat' : 'teljes');
+  const [essze, setEssze] = useState(null); // a lecke összefüggő szövege, ahol már elkészült
+  const [szint] = useVizsgaszint(); const [tkNyitva, setTkNyitva] = useState(false);
+  const tab = TABS.some(([k]) => k === sp2.get('ful')) ? sp2.get('ful') : (ch && !essze ? 'vazlat' : 'teljes');
   // alfejezet (?al=k): a tankönyv x.y.z pontja; a Mentor és a haladás saját sorszámot kap
   const alRaw = sp2.get('al');
   const al = alRaw != null && alRaw !== '' && Number.isFinite(Number(alRaw)) ? Number(alRaw) : null;
   const key = al != null ? 1000 + i * 50 + al : i;
+  useEffect(() => { let el = true; setEssze(null); leckeEssze(mid, key).then((t) => { if (el) setEssze(t); }); return () => { el = false; }; }, [mid, key]);
   const setTab = (k) => setSp2((p) => { const n = new URLSearchParams(p); n.set('ful', k); return n; }, { replace: true });
   // a Tanulok oldal „Cornell-jegyzetek / Gondolattérképek / Tanulókártyák” kártyájáról érkezve az a fül nyílik meg
   useEffect(() => { try { const f = sessionStorage.getItem('kortar-next-ful'); if (f && !sp2.get('ful') && TABS.some(([k]) => k === f)) setTab(f); sessionStorage.removeItem('kortar-next-ful'); } catch { /* nincs */ } }, []);
@@ -430,11 +438,14 @@ function StudyChapterInner() {
               {ch && <Link to={`/kivagyoken?lecke=${mid}:${i}${al != null ? `:${al}` : ''}`}>Álarc mögött</Link>}
               {mat?.subject === 'tortenelem' && mat?.level !== 'alt' && <button type="button" onClick={() => document.querySelector('.fgy-practice')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>Érettségi feladatok</button>}
           </LeckeNezetek>
+          <LeckeSor tab={tab} emeltVan={tab === 'teljes' ? /Emelt szint/i.test(essze || '') || Boolean(sub0?.emelt?.length) : /Emelt szint/i.test(JSON.stringify(ch?.outline || ''))} />
           <FullscreenBox className="panel study-panel">
             {!ch && tab !== 'teljes' && tab !== 'dontes' && tab !== 'tankonyv' && !(tab === 'cornell' && ready) && !(tab === 'forrasok' && mat?.subject === 'tortenelem') && <div className="study-loading"><span className="spinner" /> A Mentor még dolgozik ezen a részen – addig olvasd a „Tananyag” fület!</div>}
             {tab === 'dontes' && <Suspense fallback={<span className="spinner" />}><LeckeDontes mid={mid} idx={key} notes={ready} meta={meta} /></Suspense>}
             {tab === 'tankonyv' && <TkPages tk={sub0?.tk} />}
-            {tab === 'teljes' && <FullText key={`${mid}-${i}-${al}`} tk={sub0?.tk} pageImgs={sub0?.imgs} pdfUrl={full.pdfLinks?.find((l) => !l.url.includes('#page='))?.url} secs={full.secs} from={full.from} images={full.images} body={full.body} loading={full.loading} error={full.error} subject={mat?.subject} era={meta} emelt={sub0?.emelt} fajta={isDemikMat(mat) ? 'egyetem' : mat?.level === 'alt' ? 'alt' : 'erettsegi'} />}
+            {tab === 'teljes' && essze && <div className="fulltext"><p className="small muted no-print">Olvasd végig a lecke magyarázó szövegét. Ismétléshez a Vázlat és a Cornell-jegyzet segít.</p><TananyagSzoveg body={szovegSzinten(essze, szint)} subject={mat?.subject} from={meta?.from} to={meta?.to} emelt={sub0?.emelt} /></div>}
+            {tab === 'teljes' && essze && <details className="no-print mt" onToggle={(e) => setTkNyitva(e.currentTarget.open)}><summary>A tankönyv szövege</summary>{tkNyitva && <FullText key={`${mid}-${i}-${al}`} tk={sub0?.tk} pageImgs={sub0?.imgs} pdfUrl={full.pdfLinks?.find((l) => !l.url.includes('#page='))?.url} secs={full.secs} from={full.from} images={full.images} body={full.body} loading={full.loading} error={full.error} subject={mat?.subject} era={meta} emelt={sub0?.emelt} fajta={isDemikMat(mat) ? 'egyetem' : mat?.level === 'alt' ? 'alt' : 'erettsegi'} />}</details>}
+            {tab === 'teljes' && !essze && <FullText key={`${mid}-${i}-${al}`} tk={sub0?.tk} pageImgs={sub0?.imgs} pdfUrl={full.pdfLinks?.find((l) => !l.url.includes('#page='))?.url} secs={full.secs} from={full.from} images={full.images} body={full.body} loading={full.loading} error={full.error} subject={mat?.subject} era={meta} emelt={sub0?.emelt} fajta={isDemikMat(mat) ? 'egyetem' : mat?.level === 'alt' ? 'alt' : 'erettsegi'} />}
             {ch && tab === 'vazlat' && <Timeline periods={periodsOf(ch, meta)} />}
             {ch && tab === 'vazlat' && (
               <div className="study-outline">

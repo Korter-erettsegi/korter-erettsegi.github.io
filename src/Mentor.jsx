@@ -44,12 +44,16 @@ function chapterLink(s) {
 // a válaszban lévő [1] hivatkozások felső indexként jelennek meg
 const withCites = (html) => html.replace(/\[(\d{1,2})\]/g, '<sup class="mentor-cite">$1</sup>');
 
-const STARTERS = [
-  'Mi az a hűbériség? Magyarázd el egyszerűen!',
-  'Miért szakadt három részre Magyarország?',
-  'Hogyan alakul ki a monszun?',
-  'Mi a különbség az időjárás és az éghajlat között?',
-];
+const STARTERS = {
+  tortenelem: [
+    'Mi az a hűbériség? Magyarázd el egyszerűen!',
+    'Miért szakadt három részre Magyarország?',
+  ],
+  foldrajz: [
+    'Hogyan alakul ki a monszun?',
+    'Mi a különbség az időjárás és az éghajlat között?',
+  ],
+};
 
 const ICONS = ['🦉', '🧙', '🤖', '🦊', '🐉', '👑', '📜', '🌍'];
 function loadPersona() {
@@ -147,7 +151,7 @@ export default function Mentor() {
               <div className="mentor-hello">
                 <p>Szia! Kérdezz bármit, amit nem értesz a tananyagból: egy fogalmat, egy eseményt vagy egy folyamatot. A tankönyvi fejezetekre és a Követelmények szócikkeire építve válaszolok, és megmutatom, melyik fejezetben olvashatsz róla.</p>
                 <div className="mentor-starters">
-                  {STARTERS.map((s) => <button key={s} className="chip" onClick={() => send(s)}>{s}</button>)}
+                  {(STARTERS[subj] || STARTERS.tortenelem).map((s) => <button key={s} className="chip" onClick={() => send(s)}>{s}</button>)}
                 </div>
               </div>
             )}

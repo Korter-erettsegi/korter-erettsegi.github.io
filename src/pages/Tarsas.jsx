@@ -326,7 +326,7 @@ export default function Tarsas() {
         <div className="iv-printcards" aria-hidden="true">
           {Array.from({ length: Math.ceil(printTeams / 3) }, (_, o) => (
             <div key={o} className="iv-sheet">
-              {Array.from({ length: 9 }, (_, i) => { const t = o * 3 + 1 + Math.floor(i / 3); return t <= printTeams ? <div key={i} className="iv-pcard">{LETTERS[i % 3]}<span>Idővándor · {t}. csapat</span></div> : <div key={i} />; })}
+              {Array.from({ length: 9 }, (_, i) => { const t = o * 3 + 1 + Math.floor(i / 3); return t <= printTeams ? <div key={i} className="iv-pcard">{LETTERS[i % 3]}<span>Idővándor · {t}. csapat<small>TöriFlow · toriflow.hu</small></span></div> : <div key={i} />; })}
             </div>
           ))}
         </div>,

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import './diak.css';
 
 export const NEZETEK = [
-  ['tananyag', 'Tananyag', [['vazlat', 'Vázlat'], ['teljes', 'Teljes szöveg'], ['tankonyv', 'Tankönyv oldalai']]],
+  ['tananyag', 'Tananyag', [['teljes', 'Teljes szöveg'], ['vazlat', 'Vázlat'], ['tankonyv', 'Tankönyv oldalai']]],
   ['jegyzet', 'Jegyzet', [['cornell', 'Cornell-jegyzet'], ['terkep', 'Gondolattérkép']]],
   ['gyakorlas', 'Gyakorlás', [['lepesek', 'Lépésről lépésre'], ['fogalmak', 'Tanulókártyák'], ['dontes', 'Döntések, fogalmak']]],
 ];
