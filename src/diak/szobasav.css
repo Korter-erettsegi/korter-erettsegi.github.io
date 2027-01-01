@@ -1,0 +1,53 @@
+/* A választott szoba a kezdőlap tetején látszik, a belső felület a szoba kiemelőszínét kapja. Az alap világos marad. Kikapcsolható: szobaKinezet.jsx */
+html[data-szoba='oskor'] { --sz-mely: #7a4420; --sz-szin: #8a4a1f; --sz-halk: #f3e6d8; --sz-bg: #faf7f3; }
+html[data-szoba='egyiptom'] { --sz-mely: #17545c; --sz-szin: #1b6670; --sz-halk: #dceef0; --sz-bg: #f5f9f9; }
+html[data-szoba='maja'] { --sz-mely: #17604e; --sz-szin: #1a6f58; --sz-halk: #dcf0ea; --sz-bg: #f4f9f7; }
+html[data-szoba='inka'] { --sz-mely: #86341f; --sz-szin: #9a3a22; --sz-halk: #f7e3dc; --sz-bg: #fbf7f5; }
+html[data-szoba='aztek'] { --sz-mely: #135f56; --sz-szin: #156b61; --sz-halk: #daf0ed; --sz-bg: #f4f9f8; }
+html[data-szoba='kozepkor'] { --sz-mely: #6d221c; --sz-szin: #862a22; --sz-halk: #f6e1de; --sz-bg: #fbf7f6; }
+html[data-szoba='felfedezesek'] { --sz-mely: #1f4a63; --sz-szin: #295f7e; --sz-halk: #deeaf2; --sz-bg: #f5f8fa; }
+html[data-szoba='felvilagosodas'] { --sz-mely: #2b5670; --sz-szin: #2f6483; --sz-halk: #dfebf3; --sz-bg: #f5f8fb; }
+html[data-szoba='jelen'] { --sz-mely: #124f53; --sz-szin: #18646a; --sz-halk: #dbeeee; --sz-bg: #f4f8f8; }
+html[data-szoba='vilaghaboruk'] { --sz-mely: #3c4f29; --sz-szin: #4a6232; --sz-halk: #e6eddd; --sz-bg: #f7f9f4; }
+html[data-szoba='jovo'] { --sz-mely: #0e5a66; --sz-szin: #0f6b79; --sz-halk: #d9f0f3; --sz-bg: #f4fafb; }
+html[data-szoba]:not([data-theme='dark']):has(.app-header.dk-bent) { --bg: var(--sz-bg); --teal: var(--sz-szin); --primary: var(--sz-szin); --primary-fg: #ffffff; --dk-mely: var(--sz-mely); --dk-szin: var(--sz-szin); --dk-halk: var(--sz-halk); --brand-teal: var(--sz-mely); --brand-teal-light: var(--sz-szin); --accent: var(--sz-halk); --accent-fg: var(--sz-mely); }
+html[data-szoba]:not([data-theme='dark']) .app-header.dk-bent .ah-bar { background: var(--sz-szin); }
+html[data-szoba]:not([data-theme='dark']) :is(.dk-oldal .dk-felirat, .dk-oldal .dk-mind) { color: var(--sz-szin); }
+html[data-szoba]:not([data-theme='dark']) .dk-folytat .dk-felirat { color: #f0d79a; }
+html[data-szoba][data-theme='dark'] .dk-folytat { background: var(--sz-mely); border-color: var(--sz-mely); }
+
+.szs { position: relative; height: 300px; margin-bottom: -58px; overflow: hidden; background: var(--sz-mely); }
+.szs > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.szs::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 14 20 / .66), rgb(10 14 20 / .24) 45%, transparent 70%); }
+.szs-t { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; box-sizing: border-box; max-width: 980px; margin: 0 auto; padding: 0 16px 58px; color: #fff; text-shadow: 0 1px 8px rgb(0 0 0 / .6); }
+.szs-t p { margin: 0; font-size: 1rem; } .szs-t h1 { margin: 0; color: #fff; font-size: 2.4rem; line-height: 1.15; }
+.szs-t a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; padding: 0 18px; border-radius: 99px; background: #fff; color: #1c2733; font: 600 .95rem var(--sans); text-decoration: none; text-shadow: none; }
+.szs-t a:hover { background: #f1f4f7; color: #1c2733; }
+.szs + .dk-oldal { position: relative; z-index: 2; padding-top: 0; }
+.szs-sor { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 54px; }
+.szs-sor .dk-szeles { margin-left: auto; }
+.szs-sor .dk-valto { flex: 0 1 460px; box-shadow: 0 6px 18px rgb(15 25 40 / .14); }
+.szs + .dk-oldal .dk-csempek.egy { grid-template-columns: minmax(0, 1fr); } .dk-csempek.egy .dk-csempe { flex-direction: row; justify-content: flex-start; align-items: center; gap: 14px; min-height: 64px; }
+@media (max-width: 760px) {
+  .szs { height: 190px; margin-bottom: -40px; } .szs > img { object-position: 50% 40%; } .szs::after { background: linear-gradient(0deg, rgb(10 14 20 / .7), rgb(10 14 20 / .08) 75%); }
+  .szs-t { justify-content: flex-end; gap: 2px; padding-bottom: 50px; } .szs-t h1 { font-size: 1.7rem; } .szs-t p { font-size: .92rem; }
+  .szs-t a { position: absolute; top: 10px; right: 10px; margin: 0; padding: 0 14px; font-size: .86rem; } .szs-sor { min-height: 0; } .szs-sor .dk-valto { flex: 1; }
+}
+@media print { .szs { display: none; } }
+
+.szk { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; width: 100%; cursor: pointer; }
+.szk input { appearance: none; flex: none; position: relative; width: 46px; height: 26px; margin: 0; border: 1px solid var(--muted); border-radius: 99px; background: var(--soft); cursor: pointer; }
+.szk input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--muted); transition: transform .15s; }
+.szk input:checked { border-color: var(--teal); background: var(--teal); } .szk input:checked::after { background: var(--card); transform: translateX(20px); }
+.szk input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.dk-szoba-hatter .szk { width: auto; } @media (prefers-reduced-motion: reduce) { .szk input::after { transition: none; } }
+
+/* gépen a „Szobám” gomb a fejlécben van, így nem takarja a szöveget */
+@media (min-width: 901px) {
+  .ah-lebego:has(.room-dock) { display: inline-flex; align-items: center; }
+  .ah-lebego .room-dock { position: static; transform: none !important; opacity: 1 !important; pointer-events: auto !important; }
+  .ah-lebego .room-dock-btn { position: static !important; transform: none !important; justify-content: center; width: 44px; height: 44px; padding: 2px; border-width: 1px; box-shadow: none; } .ah-lebego .room-dock-btn > span:last-child { display: none; }
+  .ah-lebego .room-dock-panel { position: fixed; top: calc(var(--nav-h) + 6px); right: 14px; left: auto; max-height: calc(100dvh - var(--nav-h) - 24px); z-index: 90; }
+}
+html[data-szoba]:not([data-theme='dark']) .kv-modok button.on { border-color: var(--sz-szin); background: var(--sz-szin); color: #fff; }
+.ah-menu-row:has(.subj-switch) { flex-wrap: wrap; }

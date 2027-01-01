@@ -18,6 +18,7 @@ import { ALL_ERAS } from '../roomEras.js';
 import Kereso from '../Kereso.jsx';
 import { MenuIcon } from '../ui/kit.jsx';
 import { TargyValto } from './elemek.jsx';
+import { SzobaSav, useSzobaKinezet } from './szobaKinezet.jsx';
 
 function Folytatas({ subj }) {
   const { data: lessons } = useLessons();
@@ -104,22 +105,27 @@ function SzobaKartya() {
 export default function Kezdolap({ nev, fent = null }) {
   const { isTeacher, student } = useAuth();
   const [subj] = useSubject();
+  const [szobaBe] = useSzobaKinezet(); const sav = szobaBe && Boolean(student || isTeacher);
   return (
+    <>
+    {sav && <SzobaSav nev={nev}><Link to="/szoba">Belépek a szobámba</Link></SzobaSav>}
     <div className="dk-oldal dk-kezdo">
-      <div className="dk-udv"><div>{nev && <p>Szia, {nev}!</p>}<h1 className="dk-cim">Mit tanulsz ma?</h1></div><div className="dk-szeles"><Kereso compact /></div></div>
+      {!sav && <div className="dk-udv"><div>{nev && <p>Szia, {nev}!</p>}<h1 className="dk-cim">Mit tanulsz ma?</h1></div><div className="dk-szeles"><Kereso compact /></div></div>}
+      {sav && <div className="szs-sor"><TargyValto /><div className="dk-szeles"><Kereso compact /></div></div>}
       {fent}
-      <TargyValto />
+      {!sav && <TargyValto />}
       <IskolaiTeendo subj={subj} />
       <div className="dk-ket">
         <Folytatas key={subj} subj={subj} />
         <MaiFeladatok subj={subj} />
       </div>
-      <div className="dk-csempek">
+      <div className={`dk-csempek${sav && (student || isTeacher) ? ' egy' : ''}`}>
         <Link to="/tanulasi-ut" className="dk-csempe"><MenuIcon name="iranytu" size={30} /><span><b>Tanulási út</b><small>Szintem és heti tervem</small></span></Link>
         {(student || isTeacher)
-          ? <SzobaKartya />
+          ? !sav && <SzobaKartya />
           : <Link to="/hos" className="dk-csempe"><MenuIcon name="profil" size={30} /><span><b>A hősöm</b><small>Szint, széria, jelvények</small></span></Link>}
       </div>
     </div>
+    </>
   );
 }

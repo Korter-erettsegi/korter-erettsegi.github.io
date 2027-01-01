@@ -9,9 +9,9 @@ export function useKeskeny(px) {
   return k;
 }
 
-export default function FejlecbeVagyLebeg({ children }) {
+export default function FejlecbeVagyLebeg({ children, mindig = false }) {
   const keskeny = useKeskeny(900);
   const [hely, setHely] = useState(null);
-  useEffect(() => { setHely(keskeny ? document.getElementById('fejlec-gombok') : null); }, [keskeny]);
-  return hely ? createPortal(children, hely) : children;
+  useEffect(() => { setHely(keskeny || mindig ? document.getElementById('fejlec-gombok') : null); }, [keskeny, mindig]);
+  return hely ? createPortal(children, hely) : mindig ? null : children;
 }

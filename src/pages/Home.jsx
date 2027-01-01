@@ -7,6 +7,7 @@ import Room from '../Room.jsx';
 import Kezdolap from '../diak/Kezdolap.jsx';
 import { Lenyilo } from '../diak/elemek.jsx';
 import { HatterValaszto } from '../RoomBackdrop.jsx';
+import { SzobaKapcsolo } from '../diak/szobaKinezet.jsx';
 import { MenuIcon } from '../ui/kit.jsx';
 import EmeltCard from '../EmeltCard.jsx';
 
@@ -88,6 +89,7 @@ export function Szoba() {
       <h1 className="sr-only">A szobám</h1>
       <Room greeting={null} />
       <div className="dk-szoba-hatter"><b>Háttér a tananyagnál</b><HatterValaszto /></div>
+      <div className="dk-szoba-hatter"><SzobaKapcsolo /></div>
     </div>
   );
 }

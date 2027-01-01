@@ -17,6 +17,7 @@ import { getStudent, clearStudent, checkStudent } from './student.js';
 import { HeroProvider, HeroBadge, Toasts } from './hero.jsx';
 import Dock from './Dock.jsx';
 import RoomBackdrop from './RoomBackdrop.jsx';
+import { SzobaKapcsolo } from './diak/szobaKinezet.jsx';
 import BackButton from './BackButton.jsx';
 import GameExit from './GameExit.jsx';
 import { GameWorldProvider, GameFrame, QuickChallenge, Classroom } from './gameworld/World.jsx';
@@ -258,6 +259,7 @@ function ProfileMenu({ onClose, sheet }) {
       {student && !isTeacher && <div className="ah-menu-row"><HeroBadge /></div>}
       {ok.length > 1 && <div className="ah-menu-row"><span className="small muted">Tantárgy</span><SubjectSwitch /></div>}
       {sheet && <div className="ah-menu-row"><span className="small muted">Világos vagy sötét</span><ThemeSwitcher /></div>}
+      <div className="ah-menu-row"><SzobaKapcsolo /></div>
       {oral && <Link role="menuitem" to="/szobeli" className="ah-menu-oral" onClick={() => { oral.go(); onClose(); }}><MenuIcon name="diasorok" /><span>Szóbeli témakörök<small>{oral.which}</small></span></Link>}
       {has('korszakok') && <Link role="menuitem" to="/korszakok" onClick={onClose}><MenuIcon name="tanulok" />Korszakok</Link>}
       <Link role="menuitem" to="/tanulasi-ut" onClick={onClose}><MenuIcon name="iranytu" />Tanulási út</Link>

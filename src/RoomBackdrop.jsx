@@ -1,11 +1,12 @@
-// A választott szoba minden oldalon: háttérként a szoba asztala, és a „🏛️ Szobám” gombbal
+// A választott szoba minden oldalon: a szoba színe, és a „🏛️ Szobám” gombbal
 // a szoba tárgyai (polc, asztal, ablak…) bárhonnan elérhetők, ugyanazzal a funkcióval, mint a szobában.
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from './App.jsx';
 import { ALL_ERAS, T } from './roomEras.js';
-import { ROOM_DESK, deskUrls, roomUrls, useDeskMode, useRoomKey } from './EraDesk.jsx';
+import { useDeskMode, useRoomKey } from './EraDesk.jsx';
 import { useFeatures } from './features.js';
+import { useSzobaKinezet, useSzobaKor } from './diak/szobaKinezet.jsx';
 import FejlecbeVagyLebeg from './fejlecHely.jsx';
 
 export function HatterValaszto() {
@@ -25,18 +26,17 @@ export default function RoomBackdrop() {
   const { isTeacher, student } = useAuth();
   const has = useFeatures();
   const room = useRoomKey();
-  const [mode] = useDeskMode();
+  const [szobaBe] = useSzobaKinezet(); const kor = useSzobaKor();
   const [open, setOpen] = useState(false);
   useEffect(() => { setOpen(false); }, [pathname]);
   const era = ALL_ERAS.find((e) => e.key === room) || ALL_ERAS.find((e) => e.key === 'jelen');
   // a kezdőoldalon maga a szoba látszik, a kivetítős játéknézetben nincs háttér
   const home = pathname === '/' || pathname === '/szoba';
-  const sima = ['/tanulok', '/gyakorlok', '/erettsegi', '/jatek'].includes(pathname); // a gyűjtőoldalak nyugodt, sima háttéren vannak
   const hidden = /^\/(tanar\/jatek|jatek)\//.test(pathname) || !(isTeacher || student);
+  // a választott szoba színe a belső felületen. A tanári oldalak és a kivetítős játéknézet a megszokott színű marad.
+  const szin = szobaBe && (isTeacher || student) && !/^\/(tanar|jatek\/)/.test(pathname) ? kor.key : '';
+  useEffect(() => { const h = document.documentElement; if (szin) h.dataset.szoba = szin; return () => { delete h.dataset.szoba; }; }, [szin]);
   if (hidden) return null;
-  const desk = ROOM_DESK[era.key];
-  // minden oldalon a szoba képe az asztalokkal; a tanulófelületeken közelebb hajolunk: az asztal a lappal
-  const style = !era.pending ? roomUrls(era.img) : deskUrls(desk || 'jelenkor');
   const spots = era.spots.filter((s) => s[0] !== 'ul' && T[s[0]] && (s[0] !== 'szobeli' || has('szobeli')) && (s[0] !== 'tanar' || isTeacher));
   const go = (k) => {
     const t = T[k]; setOpen(false);
@@ -45,9 +45,8 @@ export default function RoomBackdrop() {
   };
   return (
     <>
-      {!home && !sima && mode !== 'ki' && <div className="room-backdrop" style={style} aria-hidden="true" />}
       {!home && (
-        <FejlecbeVagyLebeg><div className="room-dock no-print">
+        <FejlecbeVagyLebeg mindig><div className="room-dock no-print">
           {open && (
             <div className="room-dock-panel" role="dialog" aria-label="A szobám tárgyai">
               <div className="row space"><b>{era.icon} {era.short} – a szobám</b><button className="btn btn-sm" onClick={() => setOpen(false)} aria-label="Bezárás">✕</button></div>
