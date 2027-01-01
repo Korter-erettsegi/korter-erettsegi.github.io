@@ -3,16 +3,17 @@ import { ASZTALOK, MUTATOK, SKALA } from './asztalok.js';
 import { csapJel, csapKep, EV, evIndex, evNev, foldAdat, foldHu, foldKep, hatarok, koppenKep, korban, kulso, megj, kulsoRajz, OVEK, topo, tortAdat } from './idok.js';
 import { abraT, adat as abraAdat, LAPOK, lapT, nezo, tortT } from '../foldlabor/abrak.js';
 import { FILMEK } from './filmek.js';
+import { belso } from './filmgyar.js';
 import { film } from './film.js';
-import { atlasz, evBe, TORTASZTAL } from './tortatlasz.js';
+import { atlasz, evBe, nevJav, nrm, TORTASZTAL } from './tortatlasz.js';
 import { CSOPORT, FOGALOM, keres, nevek, retegHozza } from './tananyag.js';
 const T3 = window.THREE, $ = (i) => document.getElementById(i), q = new URLSearchParams(location.search);
-const ID = ASZTALOK[q.get('t')] || TORTASZTAL[q.get('t')] ? q.get('t') : 'eu', A = ASZTALOK[ID] || TORTASZTAL[ID]; let AT = null; if (A.atlasz) document.body.classList.add('atl', 'muz'); // AT: a digitális történelmi atlasz
+const ID = ASZTALOK[q.get('t')] || TORTASZTAL[q.get('t')] ? q.get('t') : 'eu', FM = FILMEK[q.get('film')]?.asztal === ID ? FILMEK[q.get('film')] : null, A = FM && TORTASZTAL[ID] ? { ...TORTASZTAL[ID], atlasz: 0 } : ASZTALOK[ID] || TORTASZTAL[ID]; let AT = null; if (A.atlasz) document.body.classList.add('atl', 'muz'); // AT: a digitális történelmi atlasz
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`), num = (v, d = 0) => Number(v).toLocaleString('hu-HU', { maximumFractionDigits: d });
 const TEL = () => innerWidth < 821 || (innerHeight <= 520 && innerWidth > innerHeight), SZAB = () => (window.SZABAD ? window.SZABAD() : { x0: 0, x1: innerWidth, y0: 58, y1: innerHeight - 58 });
 const mob = TEL() || matchMedia('(pointer:coarse)').matches, nyug = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const vaszon = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }), RAD = Math.PI / 180, norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const FM = FILMEK[q.get('film')]?.asztal === ID ? FILMEK[q.get('film')] : null; let FJ = null, FH = null; // animációs történelmi térkép: tartalom, lejátszó, országterület
+let FJ = null, FH = null, FKG = null, regicv = null, tunik = 1; const FHAT = new Map(); // animált térkép (FM a tartalma): lejátszó, országterület, területrajzok, az előző lépés képe, határok évenként
 if (FM) { A.cim = FM.cim; A.alcim = FM.alcim; document.body.classList.add('film', 'muz'); }
 document.title = `${A.cim}: terepasztal`; $('bc').textContent = $('cim').textContent = A.cim; $('alcim').textContent = A.alcim;
 const lep = () => { $('bp').value++; }, js = (u) => fetch(u).then((r) => { if (!r.ok) throw Error(u); return r.json(); }).then((d) => (lep(), d));
@@ -80,8 +81,15 @@ const kaszpi = (k) => { const l = W + (k % HW) / HW * 360, b = N - ((k / HW) | 0
 const E_ = () => TW / (A.vilag ? 2000 : 1900);
 let TORT = null, FT = null, TA = null, FA = null, tmpc = null; const RK = {}, KD = {}; // betöltött történelmi, földtörténeti és raszteres adatok
 function maszkolt(f, alfa = 1) { tmpc ??= vaszon(TW, TH); const g = tmpc.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, TW, TH); f(g); g.globalCompositeOperation = 'destination-in'; g.drawImage(szf, 0, 0); const k = alapcv.getContext('2d'); k.globalAlpha = alfa; k.drawImage(tmpc, 0, 0); k.globalAlpha = 1; }
+// az atlasz témáiból készült film háttere: az adott év államai, a szövetségek és a birtokok színezve
+const filmAll = (l) => (FHAT.get(evIndex(l.ev)) || []).map((o) => { const en = nrm(o.en); return { ...o, en, n: nevJav(en, l.ev) ?? o.n, cs: l.all.find((a) => a[0].some((n) => nrm(n) === en)) }; }), sajatH = (l) => l.kg.length;
+function filmTer(c, e) {
+  const l = FJ.lepes(), w = e * Math.max(.4, Math.min(1.6, (l.kam[2] - l.kam[0]) / (E - W) / .42));
+  maszkolt((g) => { g.fillStyle = '#a9a58f'; g.fillRect(0, 0, TW, TH); g.lineJoin = 'round'; for (const o of filmAll(l)) { if (sajatH(l) && o.en === 'Hungary') continue; ut(g, o.g); if (o.cs) { g.fillStyle = o.cs[1]; g.fill('evenodd'); } g.strokeStyle = o.cs ? 'rgba(30,18,20,.8)' : A.vilag ? 'rgba(40,30,30,.22)' : 'rgba(40,30,30,.38)'; g.lineWidth = (o.cs ? 1.5 : 1) * w; g.stroke(); }
+    for (const [f, r, , sz] of l.kg) { ut(g, FKG[f][r]); g.fillStyle = sz; g.fill('evenodd'); g.strokeStyle = 'rgba(40,20,20,.85)'; g.lineWidth = 2.4 * w; g.stroke(); } }, .86);
+}
 // a film háttere: az ország kiemelve, a mai határok nélkül, a lépés területével
-function filmAlap(c, e) { c.fillStyle = 'rgba(8,20,28,.42)'; c.beginPath(); c.rect(0, 0, TW, TH); for (const p of [...(FH?.g || []), ...FM.tobb.map((x) => [sima(x[1])])]) { const r = p[0]; r.forEach((v, i) => (i ? c.lineTo(px(v[0]), py(v[1])) : c.moveTo(px(v[0]), py(v[1])))); c.closePath(); } c.save(); c.globalCompositeOperation = 'source-atop'; c.fill('evenodd'); c.restore();
+function filmAlap(c, e) { if (FJ?.lepes()?.ev) return filmTer(c, e); c.fillStyle = 'rgba(8,20,28,.42)'; c.beginPath(); c.rect(0, 0, TW, TH); for (const p of [...(FH?.g || []), ...FM.tobb.map((x) => [sima(x[1])])]) { const r = p[0]; r.forEach((v, i) => (i ? c.lineTo(px(v[0]), py(v[1])) : c.moveTo(px(v[0]), py(v[1])))); c.closePath(); } c.save(); c.globalCompositeOperation = 'source-atop'; c.fill('evenodd'); c.restore();
   for (const x of FM.tobb) { ut(c, [[sima(x[1])]]); c.setLineDash([10 * e, 7 * e]); c.strokeStyle = 'rgba(255,240,205,.8)'; c.lineWidth = 2.4 * e; c.stroke(); c.setLineDash([]); } if (FH) { ut(c, FH.g); c.strokeStyle = '#0b1c24'; c.lineWidth = 6 * e; c.stroke(); c.strokeStyle = '#ffeecb'; c.lineWidth = 3 * e; c.stroke(); }
   for (const z of FJ?.ter() || []) { ut(c, [[sima(z[2])]]); c.fillStyle = z[1]; c.globalAlpha = .4; c.fill(); c.globalAlpha = 1; } }
 function rajzol() {
@@ -114,7 +122,7 @@ function rajzol() {
 function nyil(c, l, sz, e) { const b = l[l.length - 1], a = sima(l, 1).slice(-5)[0], x = px(b[0]), y = py(b[1]), f = Math.atan2(y - py(a[1]), x - px(a[0])), r = 15 * e; c.beginPath(); c.moveTo(x + Math.cos(f) * r, y + Math.sin(f) * r); for (const k of [2.35, -2.35]) c.lineTo(x + Math.cos(f + k) * r, y + Math.sin(f + k) * r); c.closePath(); c.fillStyle = sz; c.fill(); c.lineWidth = 1.6 * e; c.strokeStyle = '#0c1d26'; c.stroke(); }
 function sima(g, nyitott) { const n = g.length, o = []; for (let i = 0; i < (nyitott ? n - 1 : n); i++) { const p = (k) => (nyitott ? g[Math.max(0, Math.min(n - 1, k))] : g[(k + n) % n]), [a, b, c, d] = [p(i - 1), p(i), p(i + 1), p(i + 2)]; for (let t = 0; t < 1; t += .125) o.push([0, 1].map((k) => .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3))); } if (nyitott) o.push(g[n - 1]); return o; }
 function kijelol() {
-  cx.drawImage(alapcv, 0, 0); const e = E_(), k = st.kiv; cx.lineJoin = 'round';
+  cx.globalAlpha = 1; if (regicv && tunik < 1) { cx.drawImage(regicv, 0, 0); cx.globalAlpha = tunik; } cx.drawImage(alapcv, 0, 0); cx.globalAlpha = 1; const e = E_(), k = st.kiv; cx.lineJoin = 'round';
   if (k && k.g) { ut(cx, k.g); cx.strokeStyle = '#0b1c24'; cx.lineWidth = 7 * e; cx.stroke(); cx.strokeStyle = '#ffe28a'; cx.lineWidth = 3.4 * e; cx.stroke(); }
   if (st.vonal.length) { cx.strokeStyle = '#0b1c24'; cx.lineWidth = 7 * e; von(cx, [st.vonal]); cx.stroke(); cx.strokeStyle = '#ffe28a'; cx.lineWidth = 3.6 * e; cx.stroke(); for (const p of st.vonal) { cx.beginPath(); cx.arc(px(p[0]), py(p[1]), 7 * e, 0, 7); cx.fillStyle = '#ffe28a'; cx.fill(); cx.stroke(); } }
   tex.needsUpdate = true; valt = 1;
@@ -127,7 +135,7 @@ const hatter = new T3.Color(A.atlasz || FM ? '#0a1c15' : '#071015'), beT = { val
 const EX = () => (st.alap === 'foldtort' ? .015 : st.ex), fel = (h) => (h > 0 ? h : h * .12) * UY * EX();
 function epit() {
   ren = new T3.WebGLRenderer({ canvas: $('c'), antialias: true, powerPreference: 'high-performance' }); ren.setPixelRatio(Math.min(devicePixelRatio, mob ? 1.6 : 2)); ren.outputEncoding = T3.sRGBEncoding;
-  scene = new T3.Scene(); scene.background = hatter; cam = new T3.PerspectiveCamera(36, 1, .5, 900); ctl = new T3.OrbitControls(cam, $('c')); Object.assign(ctl, { enableDamping: true, dampingFactor: .09, minDistance: 8, maxDistance: 260, maxPolarAngle: 1.45, mouseButtons: { LEFT: 2, MIDDLE: 1, RIGHT: 0 }, touches: { ONE: 1, TWO: 2 }, screenSpacePanning: false }); ctl.addEventListener('change', () => { valt = 1; });
+  scene = new T3.Scene(); scene.background = hatter; cam = new T3.PerspectiveCamera(36, 1, .5, 900); ctl = new T3.OrbitControls(cam, $('c')); Object.assign(ctl, { enableDamping: true, dampingFactor: .09, minDistance: 8, maxDistance: FM ? 430 : 260, maxPolarAngle: 1.45, mouseButtons: { LEFT: 2, MIDDLE: 1, RIGHT: 0 }, touches: { ONE: 1, TWO: 2 }, screenSpacePanning: false }); ctl.addEventListener('change', () => { valt = 1; });
   scene.add(new T3.AmbientLight(0xffffff, .82)); const n = new T3.DirectionalLight(0xfff4e0, .4); n.position.set(-50, 80, -45); scene.add(n);
   tex = new T3.CanvasTexture(cv); tex.encoding = T3.sRGBEncoding; tex.anisotropy = Math.min(8, ren.capabilities.getMaxAnisotropy());
   maskc = vaszon(Math.round(TW / 2), Math.round(TH / 2)); maskT.value = new T3.CanvasTexture(maskc); maskT.value.generateMipmaps = false; maskT.value.minFilter = T3.LinearFilter;
@@ -169,7 +177,9 @@ function feliratok() {
   const el = $('lab'); el.textContent = ''; L = []; const uj = (cls, n, p, pr, o = {}) => { const b = document.createElement(o.f ? 'button' : 'div'); b.className = `l ${cls}`; if (o.f) { b.type = 'button'; b.innerHTML = `<i style="--k:${o.k}"></i>${esc(n)}`; b.onclick = o.f; } else b.textContent = n; el.append(b); L.push({ b, p: P(...p), h: fel(hm(...p)), ll: p, pr, f: o.f, kz: !o.f, w: 0 }); return b; };
   const volt = new Set(); if (st.tema) for (const h of st.tema.h) { volt.add(h.n); uj('t', h.n, h.c, -1, { k: '#ffd65c', f: () => refInfo(h) }); }
   if (st.mod === 'kov') for (const h of kovLista()) if (!volt.has(h.n)) { volt.add(h.n); uj(h.l === 'E' ? 'em' : 'ko', h.n, h.p, h.k === 'ország' ? 2.2 : 3 - Math.min(.9, (h.r || 0) / 900), { k: h.l === 'E' ? '#f2a53c' : '#38c9a4', f: () => helyInfo(h) }); }
-  if (FJ) { for (const x of FJ.L()) { uj(x.cls, x.n, x.p, x.pr, x.x ? { k: '#fff', f: () => FJ.pont(x.x) } : {}); if (x.k) L[L.length - 1].b.style.setProperty('--k', x.k); } uj('o', FM.orszagn, [20.3, 46.35], 2); for (const x of FM.tobb) uj('o', x[0], sulypont(x[1]), 3); L.sort((a, b) => a.pr - b.pr); valt = 1; return; }
+  if (FJ) { for (const x of FJ.L()) { uj(x.cls, x.n, x.p, x.pr, x.x ? { k: '#fff', f: () => FJ.pont(x.x) } : {}); if (x.k) L[L.length - 1].b.style.setProperty('--k', x.k); } if (FM.orszagn) uj('o', FM.orszagn, [20.3, 46.35], 2); const l = FJ.lepes();
+    if (l?.ev) { const hatar_ = (l.kam[2] - l.kam[0]) * (l.kam[3] - l.kam[1]) / 260; for (const o of filmAll(l)) if (o.cs && o.n && o.t > hatar_ && !(sajatH(l) && o.en === 'Hungary')) uj('o', o.n, o.c, 3 - Math.min(.9, o.t / 2000)); for (const [f, r, n] of l.kg.filter((z, j) => l.kg.findIndex((y) => y[2] === z[2]) === j)) uj('o', n.split(',')[0], belso(`${f}/${r}`, FKG[f][r], benn), 2); }
+    for (const x of FM.tobb) uj('o', x[0], sulypont(x[1]), 3); L.sort((a, b) => a.pr - b.pr); valt = 1; return; }
   if (st.alap === 'foldtort') { if (FT) { for (const g of FA.esem) if (g.k === FA.kep[st.fi][0]) for (const p of g.p) uj('ko', p[2], [p[0], p[1]], 0, { k: '#ffb03a', f: () => foldInfo(g) }); if (FT.hu) uj('ko', 'Magyarország mai területe', FT.hu, 1, { k: '#f2689f', f: () => uzen('Itt volt akkor a mai Magyarország területe.') }); } L.sort((a, b) => a.pr - b.pr); valt = 1; return; }
   if (AT) { AT.cimke(uj); L.sort((a, b) => a.pr - b.pr); valt = 1; return; }
   if (st.alap === 'tort') { if (TORT) { for (const [x, i] of tortEsem()) uj(x[3] === 'E' ? 'em' : 'ko', `${x[0]}: ${x[1]}`, [x[4], x[5]], .5, { k: x[3] === 'E' ? '#f2a53c' : '#38c9a4', f: () => esemInfo(i) }); for (const h of tortHely()) uj('', h[0], [h[3], h[4]], 2.5, { k: '#ffffff', f: () => tortHelyInfo(h) }); if (st.nev) for (const o of TORT.l) if (o.n && o.t > (E - W) * (N - S) / 2500) uj('o', o.n, o.c, 1.5 - Math.min(.9, o.t / 900)); } L.sort((a, b) => a.pr - b.pr); valt = 1; return; }
@@ -278,7 +288,7 @@ async function tananyag() {
   try { const l = await temak(); let e = ''; jobb(`<h2>Tananyag</h2>${FUL('tan')}<p class="sz">Nyomd meg a „Térképen” gombot, és a térkép megmutatja, miről szól a rész. A színes nevekre is kattinthatsz.</p><div class="gombok"><button class="cs fo" data-t="0">Végigvezetés a térképen</button></div>${l.map((t, i) => { const f = t.ora.id !== e ? `${e ? '</div>' : ''}<div class="ora"><h3>${esc(t.ora.id.split('-')[0])}. évfolyam: ${esc(t.ora.t)}</h3>${abraGomb(t.ora.id)}` : ''; e = t.ora.id; return `${f}<details><summary>${esc(t.k)}</summary>${t.h.length || t.o.length || t.r ? `<button class="cs fo" data-t="${i}">Térképen</button>` : ''}<ul>${t.p.map((p) => `<li>${link(p)}</li>`).join('')}</ul></details>`; }).join('')}</div>${vissza}`); } catch (x) { console.error(x); hiba('Tananyag'); }
 }
 function temaKeret(t) { const l = [...t.h.map((h) => [[[h.c, h.c]]]), ...(t.o.length < 9 || !t.h.length ? t.o.map((o) => o.g) : [])]; if (!l.length) return alapnez(); const b = l.map(hatar).reduce((a, c) => [Math.min(a[0], c[0]), Math.min(a[1], c[1]), Math.max(a[2], c[2]), Math.max(a[3], c[3])]); keretre(b, 1.2, 16); }
-function keretre([a, b, c, d], k, min) { const f = Math.tan(cam.fov * RAD / 2) * 2, v = tavlat(), r = Math.min(230, Math.max(min, Math.max((c - a) / v.w, (d - b) / v.h) / f * k + 4)), x = (a + c) / 2, z = (b + d) / 2; repul([x, r * .84, z + r * .54], [x, 0, z]); }
+function keretre([a, b, c, d], k, min, max = 230) { const f = Math.tan(cam.fov * RAD / 2) * 2, v = tavlat(), r = Math.min(max, Math.max(min, Math.max((c - a) / v.w, (d - b) / v.h) / f * k + 4)), x = (a + c) / 2, z = (b + d) / 2; repul([x, r * .84, z + r * .54], [x, 0, z]); }
 async function temaMutat(i) {
   const l = await temak(); i = (i + l.length) % l.length; const t = l[i]; if (st.mod !== 'tan') modki('tan'); kiemel(false); st.kiv = null; st.tema = { ...t, i }; st.be.clear(); abraBe(); const ab = t.r === 'folyamat' || t.r === 'gorbe'; st.alap = t.r && !t.r.startsWith('r:') && !ab ? t.r : 'domborzat'; if (t.r.startsWith('r:')) st.be.add(t.r.slice(2)); tolt(); HIV = [];
   jobb(`<p class="sz">${esc(t.ora.id.split('-')[0])}. évfolyam: ${esc(t.ora.t)}</p><h2>${esc(t.k)}</h2><ul class="pontok">${t.p.map((p) => `<li>${link(p)}</li>`).join('')}</ul>${t.r ? `<p class="sz">Réteg a térképen: ${esc(NEV(t.r))}</p>` : ''}${abraGomb(t.ora.id)}<div class="gombok"><button class="cs" data-tb="tan">Összes rész</button></div>`, mob ? 0 : 1); if (TEL()) document.body.classList.remove('m-jobb');
@@ -417,13 +427,16 @@ let elozo = 0, evT = 0; function kor_(t) { requestAnimationFrame(kor_); const dt
   if (Math.abs(st.lift - st.cel) > .01) { st.lift += (st.cel - st.lift) * Math.min(1, dt * 3.2); if (Math.abs(st.lift - st.cel) < .02) st.lift = st.cel; for (const l of L) l.em = undefined; valt = 1; }
   if (fut && st.alap === 'meleg') { evT += dt; if (evT > .11) { evT = 0; if (st.ev < KL.ev1) { st.ev++; evre(); } else { fut = 0; $('ij').textContent = 'Lejátszás'; } } valt = 1; }
   if (fut && (st.alap === 'tort' || st.alap === 'foldtort')) { evT += dt; const t = st.alap === 'tort'; if (evT > (t ? 1.8 : .7)) { evT = 0; const v = (t ? st.ti : st.fi) + 1; if (v < (t ? EV.length : FA.kep.length)) idore(v); else { fut = 0; idoKi(); } } }
-  if (FJ && FJ.tick(dt)) valt = 1; if (AT) AT.tick(dt);
+  if (FJ && FJ.tick(dt)) valt = 1; if (FJ && tunik < 1) { tunik = Math.min(1, tunik + Math.max(.07, dt / .8)); kijelol(); } if (AT) AT.tick(dt);
   if (st.ab === 'folyamat') folyamat(dt); if (st.holo) { holoM.material.uniforms.t.value += dt; valt = 1; } if (!valt) return; valt = 0; allapot(); cam.updateMatrixWorld(); cimkek(); ren.render(scene, cam); }
 
 async function filmIndul() {
   const e = Object.assign(document.createElement('button'), { className: 'b ker', textContent: 'Kilépés az animációból', id: 'filmki' }); e.dataset.film = 'x'; document.querySelector('.top').append(e); st.alap = 'film'; st.be.clear(); AB = await abraAdat().catch(() => null);
-  FH = topo(await fetch(`../data/hatarok/b_${FM.hatar}.json`).then((r) => r.json()), D.box, {}).find((o) => o.en === FM.orszag);
-  FJ = film(FM, { P, hm, fel, scene, cam, ctl, sima, sulypont, jobb, $, TEL, nyug, frissit: () => { rajzol(); }, tovabb: feliratok, keret: ([w, s, k, n]) => { const c = [[w, s], [w, n], [k, s], [k, n], [(w + k) / 2, s], [(w + k) / 2, n]].map((q_) => P(...q_)); meret(); keretre([Math.min(...c.map((v) => v[0])), Math.min(...c.map((v) => v[1])), Math.max(...c.map((v) => v[0])), Math.max(...c.map((v) => v[1]))], 1.02, 12); }, nezoAtlasz: (r) => { const x = AB?.tort.find((t) => t[1] === r); x ? nezo([tortT(x)]) : uzen('Az atlaszlap nem töltődött be.'); }, kilep: () => { const c = `${ID}~tort${FM.hatar}`; if (parent !== window) parent.postMessage({ foldlabor: c }, location.origin); else location.href = `?t=${ID}&r=tort${FM.hatar}`; } });
+  if (FM.hatar) FH = topo(await fetch(`../data/hatarok/b_${FM.hatar}.json`).then((r) => r.json()), D.box, {}).find((o) => o.en === FM.orszag);
+  else { // a lépések éveinek határai: az első induláskor kell, a többi a háttérben töltődik
+    FKG = await js('data/karpat.json'); const ev = [...new Set(FM.lepes.map((l) => evIndex(l.ev)))], be = (i) => hatarok(i, D.box).then((l) => { FHAT.set(i, l); }); await be(ev[0]); Promise.all(ev.slice(1).map((i) => be(i).then(() => { if (FJ && evIndex(FJ.lepes()?.ev) === i) { rajzol(); feliratok(); } }))).catch(() => uzen('Néhány határvonal nem töltődött be. Ellenőrizd az internetkapcsolatot.'));
+  }
+  FJ = film(FM, { P, hm, fel, scene, cam, ctl, sima, sulypont, jobb, $, TEL, nyug, frissit: () => { if (!FM.hatar && !nyug && FJ?.all().volt) { regicv ??= vaszon(TW, TH); regicv.getContext('2d').drawImage(alapcv, 0, 0); tunik = .07; } rajzol(); }, tovabb: feliratok, keret: ([w, s, k, n]) => { const c = [[w, s], [w, n], [k, s], [k, n], [(w + k) / 2, s], [(w + k) / 2, n]].map((q_) => P(...q_)); meret(); keretre([Math.min(...c.map((v) => v[0])), Math.min(...c.map((v) => v[1])), Math.max(...c.map((v) => v[0])), Math.max(...c.map((v) => v[1]))], FM.hatar ? 1.02 : 1.12, 12, FM.hatar ? 230 : 420); }, nezoAtlasz: (r) => { const x = AB?.tort.find((t) => t[1] === r); x ? nezo([tortT(x)]) : uzen('Az atlaszlap nem töltődött be.'); }, kilep: () => { if (parent !== window) return parent.postMessage({ atlaszcel: FM.cel }, location.origin); const [t, c] = FM.cel.split('_'); location.href = `?t=${t}&${c[0] === 'l' ? `lap=${c.slice(1)}` : `ev=${c}`}`; } });
   FJ.ugrik(0, true);
 }
 async function atlaszIndul() {

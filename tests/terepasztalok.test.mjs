@@ -7,7 +7,7 @@ import { EV, EVEK, evIndex, korban, kulsoRajz, OVEK, topo } from '../public/tere
 import { FOGALOM, keres, nevek, retegHozza } from '../public/terepasztalok/tananyag.js';
 import { FILMEK } from '../public/terepasztalok/filmek.js';
 import { TOPOTEMA } from '../public/terepasztalok/torttopo.js';
-import { evBe, evHely, helyEv, KARPAT, karpatIdo, lapA, temaKor, TORTASZTAL } from '../public/terepasztalok/tortatlasz.js';
+import { nevJav, evBe, evHely, helyEv, KARPAT, karpatIdo, lapA, temaKor, TORTASZTAL } from '../public/terepasztalok/tortatlasz.js';
 import { FAJTA, HELY, TEMAK, szakasz } from '../public/terepasztalok/tortlapok.js';
 import { TANMENET, TERKEPEK, celBont } from '../src/foldlabor.js';
 import { ATLASZ, FILMEK as FILMLAP, TEMASOR, atlaszCel } from '../src/toriatlasz.js';
@@ -142,12 +142,20 @@ test('Tanári mód: a feladat alapból csukva van, a témasáv „Feladat” gom
 
 test('Animációs történelmi térképek: minden útvonal, hely és kivágat a térképen belül van, a határ és az atlaszlap létezik', () => {
   assert.deepEqual(Object.fromEntries(Object.entries(FILMEK).map(([k, f]) => [k, f.asztal])), FILMLAP); const ab = json('foldlabor/abrak.json');
+  const KG = json('terepasztalok/data/karpat.json');
   for (const [id, f] of Object.entries(FILMEK)) {
-    const [w, s, k, n] = json(`terepasztalok/data/${f.asztal}.json`).box, bent = ([x, y]) => x >= w && x <= k && y >= s && y <= n;
-    assert.ok(topo(json(`data/hatarok/b_${f.hatar}.json`), [w, s, k, n], {}).some((o) => o.en === f.orszag), id); assert.ok(ab.tort.some((t) => t[1] === f.atlasz), id);
-    for (const l of f.lepes) { assert.ok(l.d && l.c && l.x.length > 80 && l.x.length < 480, l.c); assert.ok(bent(l.kam.slice(0, 2)) && bent(l.kam.slice(2)) && l.kam[0] < l.kam[2] && l.kam[1] < l.kam[3], l.c); for (const y of l.nyil) { assert.ok(f.oldal[y.o] && y.a < y.b && y.l.every(bent), l.c); } for (const p of l.pont || []) assert.ok(bent(p[1]) && ['csata', 'varos', 'var'].includes(p[2]) && p[3], p[0]); for (const z of l.ter || []) assert.ok(z[2].every(bent)); }
-    for (const q of f.kerdes) assert.equal(new Set(q).size, 4); assert.doesNotMatch(JSON.stringify(f), /vármegy/i);
+    const A = TORTASZTAL[f.asztal], [w, s, k, n] = json(`terepasztalok/data/${A?.adat || f.asztal}.json`).box, bent = ([x, y]) => x >= w && x <= k && y >= s && y <= n;
+    if (f.hatar) { assert.ok(topo(json(`data/hatarok/b_${f.hatar}.json`), [w, s, k, n], {}).some((o) => o.en === f.orszag), id); assert.ok(ab.tort.some((t) => t[1] === f.atlasz), id); } else assert.match(atlaszCel(f.cel).src, /lap=/, id);
+    for (const l of f.lepes) { assert.ok(l.d && l.c && l.x.length > 80 && l.x.length < 480, l.c); assert.doesNotMatch(l.x, /;/, l.c); assert.ok(bent(l.kam.slice(0, 2)) && bent(l.kam.slice(2)) && l.kam[0] < l.kam[2] && l.kam[1] < l.kam[3], l.c); assert.ok(l.nyil.length + (l.pont || []).length, l.c);
+      for (const y of l.nyil) { assert.ok(f.oldal[y.o] && y.a < y.b && y.l.length > 1 && y.l.every(bent), `${id} ${l.c} ${y.n}`); } for (const p of l.pont || []) { assert.ok(bent(p[1]) && ['csata', 'varos', 'var', 'gyules', 'beke'].includes(p[2]) && p[3] && p[4] > 0, p[0]); if (l.ev) assert.ok(p[1][0] > l.kam[0] && p[1][0] < l.kam[2] && p[1][1] > l.kam[1] && p[1][1] < l.kam[3], `${id} ${l.c}: ${p[0]} a kivágaton kívül`); }
+      for (const z of l.ter || []) assert.ok(z[2].every(bent)); for (const z of l.kg || []) assert.ok(KG[z[0]]?.[z[1]]?.length && z[2] && z[3], `${id} ${l.c} ${z[1]}`); }
+    assert.ok(f.kerdes.length >= 4); for (const q of f.kerdes) assert.equal(new Set(q).size, 4); assert.doesNotMatch(JSON.stringify(f), /vármegy/i);
   }
+});
+
+test('a határforrás nevei az évhez igazodnak, az atlaszban és az animált térképeken is', () => {
+  assert.match(nevJav('Israel', 1939), /Palesztina/); assert.equal(nevJav('Israel', 1960), null); assert.match(nevJav('Luisiana', 1783), /spanyol/); assert.equal(nevJav('Georgia', 1939), '');
+  assert.match(olvas('terepasztalok/app.js'), /nevJav\(en, l\.ev\)/);
 });
 
 test('történelmi atlasz: területek, idővonal, témák', () => {
