@@ -1,4 +1,5 @@
 // Tanulás: a lektorált tananyagok fejezetei idővonalon (egyetemes és magyar sáv), és fejezetenkénti feldolgozás a Mentorral
+import { leckeOsszefoglalo } from '../leckeOsszefoglalo.js';
 import FgyPractice from '../FgyPractice.jsx';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { LessonSources } from '../ValogatottForrasok.jsx';
@@ -278,7 +279,7 @@ function KnowBox({ ch }) {
   const cons = (ch.concepts || []).slice(0, 6);
   if (!heads.length && !dates.length && !cons.length) return null;
   return (
-    <details className="know-box" open>
+    <details className="know-box">
       <summary>🎯 Ezt kell tudnod</summary>
       {heads.length > 0 && <ol>{heads.map((h, k) => <li key={k}>{h}</li>)}</ol>}
       {dates.length > 0 && <p className="know-chips">📅 {dates.map((d, k) => <span key={k}><b>{d.when}</b> {d.e}</span>)}</p>}
@@ -365,7 +366,7 @@ function StudyChapterInner() {
   }, [mid, i, al]);
 
   const sub0 = al != null ? dig?.chapters?.[i]?.subs?.[al] : null;
-  const meta = sub0 ? { ...dig.chapters[i], title: sub0.label, from: sub0.from, to: sub0.to, scope: sub0.scope } : dig?.chapters?.[i];
+  const meta = sub0 ? { ...dig.chapters[i], title: sub0.label, from: sub0.from, to: sub0.to, scope: sub0.scope, summary: leckeOsszefoglalo({ jegyzet: ready, sub: sub0, chapter: dig.chapters[i] }) } : dig?.chapters?.[i];
   // a követelményrendszer altémája (fejléc, morzsamenü) – csak az érettségi szintű tankönyvi leckéknél
   const subT = mat && mat.level !== 'alt' && !isDemikMat(mat) && sub0 ? subtopicById(subtopicsOfLesson(sub0.num, sub0.label)[0]) : null;
   const topT = subT ? topicByKey(subT.key) : null;
@@ -413,40 +414,14 @@ function StudyChapterInner() {
           <h1>{meta ? (sub0 ? meta.title : `${i + 1}. ${meta.title}`) : 'Fejezet'}</h1>
         </>
       )}
-      {meta && (meta.from != null || meta.summary) && <p className="muted">{meta.from != null ? `${yearLabel(meta.from)} – ${yearLabel(meta.to)}` : ''}{meta.from != null && meta.summary ? ' · ' : ''}{meta.summary || ''}</p>}
+      {meta?.from != null && <p className="lecke-ido">🕰️ {yearLabel(meta.from)} – {yearLabel(meta.to)}</p>}
 
-      {dig && (
-        <div className="study-chapnav">
-          {(dig.chapters || []).flatMap((c) => (c.subs?.length
-            // sok lecke (pl. az Emelt szóbeli 30 témaköre): a többi egység csak egy gombbal, a sajátja leckénként
-            ? (c.idx !== i && (dig.chapters || []).reduce((n, x) => n + (x.subs?.length || 0), 0) > 18
-              ? [<Link key={c.idx} to={`/tanulas/${mid}/${c.idx}?al=0`} className="study-chip study-chip-unit" title={c.title}>{c.title} ▸</Link>]
-              : c.subs.map((s2, k2) => <Link key={`${c.idx}-${k2}`} to={`/tanulas/${mid}/${c.idx}?al=${k2}`} className={`study-chip${c.idx === i && k2 === al ? ' active' : ''}`} title={s2.label}>{s2.label}</Link>))
-            : [<Link key={c.idx} to={`/tanulas/${mid}/${c.idx}`} className={`study-chip${c.idx === i ? ' active' : ''}`}>{c.idx + 1}. {c.title}</Link>]))}
-        </div>
-      )}
-
-      <AtlasMaps maps={sub0?.maps} />
       {err && <p className="error">{err}</p>}
       {!ch && !ready && !err && !full.secs?.length && <div className="study-loading"><span className="spinner" /> A Mentor feldolgozza a fejezetet (először 20–60 másodperc, utána azonnal betölt)…</div>}
 
       {(ch || ready || full.secs?.length) && (
         <>
           {ch && <KnowBox ch={ch} />}
-          <GombSor cim="Mit csinálnál ebben a fejezetben?" className="lecke-gombsor" sorok={(() => {
-            const sima = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-            const t = (k, label) => ({ label, active: tab === k, onClick: () => { setTab(k); requestAnimationFrame(() => document.querySelector('.study-panel')?.scrollIntoView({ block: 'start', behavior: sima })); } });
-            const lecke = `${mid}:${i}${al != null ? `:${al}` : ''}`;
-            const tori = mat?.subject === 'tortenelem';
-            return [
-              ['Olvasd el', [t('teljes', 'Tananyag'), t('vazlat', 'Vázlat'), t('terkep', 'Gondolattérkép'), sub0?.tk?.length && t('tankonyv', 'Tankönyv oldalai')]],
-              ['Tanuld meg', [t('cornell', 'Cornell-jegyzet'), t('fogalmak', 'Tanulókártyák'), t('evszamok', 'Évszámok'), t('szemelyek', 'Személyek és helyek')]],
-              ['Gyakorold', [t('lepesek', 'Gyakorlás'), t('ok', 'Ok és okozat'), tori && t('dontes', 'Döntések, fogalmak'),
-                tori && mat?.level !== 'alt' && { label: 'Érettségi feladatok', onClick: () => document.querySelector('.fgy-practice')?.scrollIntoView({ behavior: sima }) }]],
-              ['Játssz vele', ch ? [{ to: `/porgeto?lecke=${lecke}`, label: 'Korpörgető' }, { to: `/toronyostrom?anyag=${mid}&fejezet=${key}`, label: 'Toronyroham' }, { to: `/idoutazo?lecke=${lecke}`, label: 'Időzavar' }, { to: `/kivagyoken?lecke=${lecke}`, label: 'Álarc mögött' }] : []],
-              ['Kérdezz', [t('forrasok', 'Források'), t('kerdezz', 'Kérdezz a Mentortól'), t('video', 'Videók')]],
-            ];
-          })()} />
           <div className="study-tabs kt-lessontabs" role="tablist" aria-label="A lecke részei">
             {LESSON_TABS.filter(([k]) => k !== 'dontes' || mat?.subject === 'tortenelem').map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
             <button type="button" role="tab" aria-selected={EXTRA_TABS.some(([k]) => k === tab)} aria-expanded={more || EXTRA_TABS.some(([k]) => k === tab)} className={EXTRA_TABS.some(([k]) => k === tab) ? 'active' : ''} onClick={() => setMore(!more)}>Továbbiak ▾</button>
@@ -511,6 +486,7 @@ function StudyChapterInner() {
               </div>
             )}
           </FullscreenBox>
+          <AtlasMaps maps={sub0?.maps} />
           <KorabeliFotok lessonKey={`${mid}:${key}`} />
           {mat?.subject === 'tortenelem' && mat?.level !== 'alt' && meta && <FgyPractice meta={meta} />}
           <div className="row gap wrap mt">
@@ -529,7 +505,33 @@ function StudyChapterInner() {
             }}>↻ Fejezet újrafeldolgozása</button>}
           </div>
           {mat?.subject === 'foldrajz' && pageRange(meta?.pages) && <MaterialFigures material={mat} pages={pageRange(meta.pages)} title="🗺️ A fejezet ábrái, térképei, képei" />}
+          {/* a lecke után: minden további lehetőség és a tananyag többi leckéje */}
+          <GombSor cim="Hogyan folytatod ezt a leckét?" className="lecke-gombsor" sorok={(() => {
+            const sima = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+            const t = (k, label) => ({ label, active: tab === k, onClick: () => { setTab(k); requestAnimationFrame(() => document.querySelector('.study-panel')?.scrollIntoView({ block: 'start', behavior: sima })); } });
+            const lecke = `${mid}:${i}${al != null ? `:${al}` : ''}`;
+            const tori = mat?.subject === 'tortenelem';
+            return [
+              ['Olvasd el', [t('teljes', 'Tananyag'), t('vazlat', 'Vázlat'), t('terkep', 'Gondolattérkép'), sub0?.tk?.length && t('tankonyv', 'Tankönyv oldalai')]],
+              ['Tanuld meg', [t('cornell', 'Cornell-jegyzet'), t('fogalmak', 'Tanulókártyák'), t('evszamok', 'Évszámok'), t('szemelyek', 'Személyek és helyek')]],
+              ['Gyakorold', [t('lepesek', 'Gyakorlás'), t('ok', 'Ok és okozat'), tori && t('dontes', 'Döntések, fogalmak'),
+                tori && mat?.level !== 'alt' && { label: 'Érettségi feladatok', onClick: () => document.querySelector('.fgy-practice')?.scrollIntoView({ behavior: sima }) }]],
+              ['Játssz vele', ch ? [{ to: `/porgeto?lecke=${lecke}`, label: 'Korpörgető' }, { to: `/toronyostrom?anyag=${mid}&fejezet=${key}`, label: 'Toronyroham' }, { to: `/idoutazo?lecke=${lecke}`, label: 'Időzavar' }, { to: `/kivagyoken?lecke=${lecke}`, label: 'Álarc mögött' }] : []],
+              ['Kérdezz', [t('forrasok', 'Források'), t('kerdezz', 'Kérdezz a Mentortól'), t('video', 'Videók')]],
+            ];
+          })()} />
         </>
+      )}
+      {dig && <h2 className="h3 lecke-tobbi">A tananyag többi leckéje</h2>}
+      {dig && (
+        <div className="study-chapnav">
+          {(dig.chapters || []).flatMap((c) => (c.subs?.length
+            // sok lecke (pl. az Emelt szóbeli 30 témaköre): a többi egység csak egy gombbal, a sajátja leckénként
+            ? (c.idx !== i && (dig.chapters || []).reduce((n, x) => n + (x.subs?.length || 0), 0) > 18
+              ? [<Link key={c.idx} to={`/tanulas/${mid}/${c.idx}?al=0`} className="study-chip study-chip-unit" title={c.title}>{c.title} ▸</Link>]
+              : c.subs.map((s2, k2) => <Link key={`${c.idx}-${k2}`} to={`/tanulas/${mid}/${c.idx}?al=${k2}`} className={`study-chip${c.idx === i && k2 === al ? ' active' : ''}`} title={s2.label}>{s2.label}</Link>))
+            : [<Link key={c.idx} to={`/tanulas/${mid}/${c.idx}`} className={`study-chip${c.idx === i ? ' active' : ''}`}>{c.idx + 1}. {c.title}</Link>]))}
+        </div>
       )}
       </EraDesk>
     </div>

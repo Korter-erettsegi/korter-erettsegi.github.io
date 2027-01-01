@@ -1,6 +1,7 @@
 // KorTér digitális könyv: lapozható fejezetek a leckékből, Cornell-jegyzettel, atlaszoldalakkal és gyakorló feladatokkal.
 // Két kötet: a tankönyvi leckék, és (akivel a tanár megosztotta) az emelt szóbeli témakörök (?kotet=emelt).
 // A fejezet szövegét ugyanaz a betöltő adja, mint a leckeoldalon (leckeSzoveg.js), a kiemelés a TananyagSzoveg rendszere.
+import { leckeOsszefoglalo } from '../leckeOsszefoglalo.js';
 import { lapCim } from '../fajlJegy.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -108,7 +109,7 @@ function Fejezet({ lap, mats, subj, kotet, nyitva, setNyitva, onNagyit }) {
   // a feladatok a fejezet szövegéből és jegyzetéből készülnek; középszinten a követelménylista szűri őket
   const anyag = useMemo(() => (full && jegyzet !== undefined ? [kesz?.text || full.body || '', ...(s?.emelt || []).map((e) => (szint === 'emelt' ? e.szoveg : '')), ...(jegyzet?.rows || []).flatMap((r) => r.notes), jegyzet?.summary || ''].join('\n').replace(/\*/g, '') : ''), [full, kesz, jegyzet, szint]);
   const cim = fejezetCim(lesson.label);
-  const osszefoglalo = s?.summary || adat?.chapter?.summary;
+  const osszefoglalo = leckeOsszefoglalo({ jegyzet, sub: s, chapter: adat?.chapter, level: szint });
   const szoveg = kesz || full?.body;
   const jegyzetLap = <KonyvJegyzet jegyzet={jegyzet} lesson={lesson} cim={cim} meta={s ? { ...adat.chapter, title: s.label, summary: s.summary, from: s.from, to: s.to, scope: s.scope } : adat?.chapter} subject={subj} szint={kotet === 'emelt' ? 'emelt' : undefined} nyitva={nyitva} setNyitva={setNyitva} />;
   return (
