@@ -10,7 +10,7 @@ import './emelt-szobeli.css';
 
 export const EMELT_MID = '110f7d2d-ced5-4158-94e4-4d0280dbddfe';
 
-// a témakör 15 perces feleletének címe (EmeltTetel.jsx)
+// a témakör 20 perces feleletének címe (EmeltTetel.jsx)
 const tetelId = (num) => `emelt-2027-${String(num).padStart(2, '0')}`;
 
 export default function EmeltSzobeli() {
@@ -35,7 +35,7 @@ function EmeltList() {
       <p className="muted">
         A hivatalos 2027-es tematika 30 témaköre hat egységben. Mindegyik egy lecke: a teljes kidolgozás a „Tananyag” fülön,
         mellette Cornell-jegyzet, a témához illő tankönyvi oldalak és atlasztérképek. Az emelt szintű szóbeli feleletre
-        kb. 15 perc jut, a témakört a vizsgán egy forrás alapján kell kifejteni.
+        20 perc jut, a témakört a vizsgán egy forrás alapján kell kifejteni.
       </p>
       <div className="row gap wrap center-v">
         <button type="button" className="btn btn-primary" onClick={() => nav(`/szobeli-emelt/${tetelId(1 + Math.floor(Math.random() * 30))}?mod=vizsga`)}>🎲 Tételhúzás – vizsgaszimuláció</button>
@@ -57,7 +57,7 @@ function EmeltList() {
                 <span className="small muted">{s.scope === 'magyar' ? 'Magyar' : 'Egyetemes'} történelem · {s.from < 0 ? `Kr. e. ${-s.from}` : s.from}–{s.to}</span>
               </Link>
               <div className="emelt-cell-row">
-                <Link className="btn btn-sm" to={`/szobeli-emelt/${tetelId(s.num)}`}>⏱️ 15 perces felelet</Link>
+                <Link className="btn btn-sm" to={`/szobeli-emelt/${tetelId(s.num)}`}>⏱️ 20 perces felelet</Link>
                 <Link className="btn btn-sm" to={`/szobeli-emelt/${tetelId(s.num)}?mod=vizsga`}>Vizsgamód</Link>
                 {done.includes(tetelId(s.num)) && <span className="small">✓ Megtanultam</span>}
               </div>

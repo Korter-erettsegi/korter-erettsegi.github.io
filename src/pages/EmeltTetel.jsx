@@ -1,4 +1,4 @@
-// Emelt szóbeli 2027: egy témakör 15 perces felelete – vázlat, időbeosztás, gyakorló időzítő, forráskérdések, vizsgamód.
+// Emelt szóbeli 2027: egy témakör 20 perces felelete – vázlat, időbeosztás, gyakorló időzítő, forráskérdések, vizsgamód.
 // Adat: src/emeltSzobeli.js. Csak az látja, akinek a tanár megosztotta (useEmeltAccess, osztályonként vagy diákonként).
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
@@ -8,7 +8,7 @@ import { EMELT_MID } from '../subject.jsx';
 import { loadDone, saveDone } from '../emeltDone.js';
 import './emelt-szobeli.css';
 
-const FELELET_PERC = 15;
+const FELELET_PERC = 20;
 // a témakör leckéje az „Emelt szóbeli 2027” tananyagban, a Cornell-jegyzet fülön
 function cornellTo(t) {
   const units = [...new Set(EMELT_TETELEK.map((x) => x.egyseg))];
@@ -34,7 +34,7 @@ function formatIdo(sec) {
   return `${String(p).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
 }
 
-// 15 perces gyakorló időzítő. A szakaszjelzés az időbeosztás alapján mutatja,
+// 20 perces gyakorló időzítő. A szakaszjelzés az időbeosztás alapján mutatja,
 // éppen melyik feleletszakaszban jár a diák.
 function FeleletIdozito({ idobeosztas }) {
   const osszes = FELELET_PERC * 60;
@@ -67,7 +67,7 @@ function FeleletIdozito({ idobeosztas }) {
 
   return (
     <section className="panel emelt-timer no-print">
-      <h2>⏱️ 15 perces felelet – gyakorló időzítő</h2>
+      <h2>⏱️ 20 perces felelet – gyakorló időzítő</h2>
       <div className="emelt-timer-row">
         <div className={`emelt-clock${hatra === 0 ? ' vege' : ''}${hatra <= 60 && hatra > 0 ? ' utolso-perc' : ''}`}>{formatIdo(hatra)}</div>
         <div className="emelt-timer-info">
@@ -85,7 +85,7 @@ function FeleletIdozito({ idobeosztas }) {
             </button>
             <button type="button" className="btn btn-sm" onClick={() => { setFut(false); setHatra(osszes); }}>Újraindítás</button>
           </div>
-          {hatra === 0 && <p className="small">Lejárt a 15 perc. Nézd meg, melyik szakasz csúszott túl, és gyakorold újra a vázlat időkereteivel.</p>}
+          {hatra === 0 && <p className="small">Lejárt a 20 perc. Nézd meg, melyik szakasz csúszott túl, és gyakorold újra a vázlat időkereteivel.</p>}
         </div>
       </div>
     </section>
@@ -94,7 +94,7 @@ function FeleletIdozito({ idobeosztas }) {
 
 function TetelView({ tetel: t, exam }) {
   const [revealed, setRevealed] = useState(!exam);
-  const [tizenotMod, setTizenotMod] = useState(false);
+  const [feleletMod, setFeleletMod] = useState(false);
   const [done, setDone] = useState(loadDone);
   const isDone = done.includes(t.id);
   const toggleDone = () => {
@@ -119,8 +119,8 @@ function TetelView({ tetel: t, exam }) {
           <Link className="btn btn-sm" to={cornellTo(t)}>📓 Cornell-jegyzet</Link>
           <button type="button" className="btn btn-sm" onClick={() => window.print()}>🖨️ Nyomtatás</button>
           <button type="button" className="btn btn-sm" onClick={toggleDone}>{isDone ? '✓ Megtanultam' : 'Megtanultam'}</button>
-          <button type="button" className={`btn btn-sm${tizenotMod ? ' btn-primary' : ''}`} onClick={() => setTizenotMod((v) => !v)}>
-            ⏱️ 15 perces felelet mód {tizenotMod ? 'bekapcsolva' : ''}
+          <button type="button" className={`btn btn-sm${feleletMod ? ' btn-primary' : ''}`} onClick={() => setFeleletMod((v) => !v)}>
+            ⏱️ 20 perces felelet mód {feleletMod ? 'bekapcsolva' : ''}
           </button>
           {exam && !revealed && <button type="button" className="btn btn-primary btn-sm" onClick={() => setRevealed(true)}>Vázlat megmutatása</button>}
         </div>
@@ -129,7 +129,7 @@ function TetelView({ tetel: t, exam }) {
       {exam && !revealed && (
         <div className="panel emelt-exam">
           <h2>🎲 Vizsgamód</h2>
-          <p>Mondd el a tételt hangosan, 15 percben, a vázlat nélkül! Az időzítő segít tartani az időbeosztást. A forráskérdéseket lent találod, a vizsgán a forrás elemzése kötelező elem. Ha végeztél, mutasd meg a vázlatot, és ellenőrizd, mi maradt ki.</p>
+          <p>Mondd el a tételt hangosan, 20 percben, a vázlat nélkül! Az időzítő segít tartani az időbeosztást. A forráskérdéseket lent találod, a vizsgán a forrás elemzése kötelező elem. Ha végeztél, mutasd meg a vázlatot, és ellenőrizd, mi maradt ki.</p>
         </div>
       )}
 
@@ -156,7 +156,7 @@ function TetelView({ tetel: t, exam }) {
 
       {t.idobeosztas?.length > 0 && (
         <section className="panel">
-          <h2>🕒 Időbeosztás a 15 perces felelethez</h2>
+          <h2>🕒 Időbeosztás a 20 perces felelethez</h2>
           <table className="emelt-ido-table">
             <thead><tr><th>Szakasz</th><th>Idő</th><th>Mit csinálj</th></tr></thead>
             <tbody>
@@ -182,19 +182,19 @@ function TetelView({ tetel: t, exam }) {
       {revealed && (
         <>
           <section className="panel">
-            <h2>🎤 Szóbeli vázlat{tizenotMod ? ' időkeretekkel' : ''}</h2>
-            <h3>Bevezetés{tizenotMod ? ' · kb. 2 perc' : ''}</h3>
+            <h2>🎤 Szóbeli vázlat{feleletMod ? ' időkeretekkel' : ''}</h2>
+            <h3>Bevezetés{feleletMod ? ` · kb. ${t.idobeosztas[0].perc} perc` : ''}</h3>
             <p>{t.bevezetes}</p>
             {t.targyalas.map((s, i) => (
-              <div key={i} className={tizenotMod ? 'emelt-szakasz-ido' : undefined}>
+              <div key={i} className={feleletMod ? 'emelt-szakasz-ido' : undefined}>
                 <h3>
                   {i + 1}. {s.cim}
-                  {tizenotMod && s.perc ? <span className="emelt-perc-badge">kb. {s.perc} perc</span> : null}
+                  {feleletMod && s.perc ? <span className="emelt-perc-badge">kb. {s.perc} perc</span> : null}
                 </h3>
                 <ul>{s.pontok.map((p, j) => <li key={j}>{p}</li>)}</ul>
               </div>
             ))}
-            <h3>Következtetés{tizenotMod ? ' · kb. 1 perc' : ''}</h3>
+            <h3>Következtetés{feleletMod ? ` · kb. ${t.idobeosztas.at(-1).perc} perc` : ''}</h3>
             <p>{t.kovetkeztetes}</p>
           </section>
 

@@ -1,5 +1,5 @@
 // Emelt szintű szóbeli érettségi témakörök: a hivatalos 2027-es tematika
-// 30 témaköre hat egységben, 15 perces felelethez kidolgozva.
+// 30 témaköre hat egységben, 20 perces felelethez kidolgozva.
 // A témakörcímek forrása: Oktatási Hivatal, 2027. tavaszi vizsgaidőszak
 // nyilvános anyagai (közzétéve 2026. december 17.).
 // A kidolgozások saját megfogalmazásúak, a források a KorTér
@@ -39,7 +39,7 @@ export const EMELT_TETELEK = [
   "targyalas": [
    {
     "cim": "Az uradalom és a középkori mezőgazdaság rendje",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A kora középkori gazdaság alapja az uradalom volt, amely a földesúr majorságából és a jobbágyok által művelt telkekből állt. A jobbágy a föld használatáért robottal, terményjáradékkal és később pénzjáradékkal tartozott, emellett a földesúr bíráskodása alá tartozott. Ez a rendszer a termelés és a fogyasztás nagy részét helyi keretek között tartotta, ezért a távolsági kereskedelem szerepe sokáig korlátozott maradt. A majorság és a jobbágytelek aránya vidékenként eltért, ezért az uradalmi rend egységes képként nem kezelhető, ahogyan azt a korabeli uradalmi összeírások és a szolgáltatások rendje is mutatja.",
      "A termelés színvonalát a technika szabta meg, ezért a 10. és 11. századi újítások döntő jelentőségűek voltak. A nehézeke mélyebben forgatta a kötött talajt, a szügyhám és a patkó növelte a lovak vonóerejét, a vízimalom pedig az emberi és állati munkát tehermentesítette. Ezek együtt emelték a termelékenységet, és lehetővé tették, hogy kevesebb ember munkája több élelmiszert állítson elő. A malmok és az igásállatok elterjedése a falusi munka szervezetét is átalakította, miközben a szerszámok készítése a falusi kovácsok munkáját is igényelte.",
@@ -72,7 +72,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A kora újkor fordulata és a világgazdaság születése",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A 15. század végén a portugál és spanyol expedíciók új tengeri utakat nyitottak, Dias 1488-ban megkerülte Afrika déli csúcsát, Kolumbusz 1492-ben Amerikába jutott, Vasco da Gama 1498-ban tengeri úton érte el Indiát. A felfedezések mögött a fűszerkereskedelem közvetítőinek kikerülése, a nemesfémhiány és a központosuló államok bevételigénye állt. A karavella, az iránytű és a térképezés fejlődése adta meg a technikai lehetőséget. A tengeri utak a fűszerek árát csökkentették, ami a fogyasztást bővítette, ami az európai mezőgazdaság szerkezetét hosszú távon is átalakította.",
      "Az új útvonalak a kereskedelem súlypontját a Földközi-tengerről az Atlanti-óceán partjaira helyezték át. Antwerpen, Amszterdam és London kikötői felvirágoztak, Velence és Genova szerepe viszont visszaszorult. A gyarmatokról érkező ezüst, cukor, dohány és fűszerek olyan mennyiségben áramlottak Európába, amely korábban elképzelhetetlen volt. A kikötővárosok raktárai és hajógyárai a kereskedelem infrastruktúráját adták, ahogyan a királyi pénzverés bővülése a forgalom növekedését követte.",
@@ -83,7 +83,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Árforradalom, munkamegosztás és Kelet-Európa helye",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A 16. században az amerikai ezüst beáramlása, különösen Potosí 1545-ben feltárt bányáinak termelése tartós áremelkedést, árforradalmat okozott. A pénzmennyiség növekedése mellett a népesség növekedése és a pénzrontás is hozzájárult az árak emelkedéséhez. A fix jövedelmű rétegek, köztük sok földesúr és bérből élő veszített, a kereskedők és a piacra termelő gazdák viszont nyerhettek. A nemesfém mennyisége a pénzverést is bővítette, ami a forgalmat élénkítette, ahol a közös munkák rendje a faluközösség összetartását is erősítette.",
      "A világgazdaság kialakulásával centrum és periféria viszonya is megszilárdult. A nyugati centrum feldolgozott termékeket, posztót és fémárukat szállított, a periféria nyersanyagot és élelmiszert adott cserébe. Ez a munkamegosztás a periféria számára jövedelmet is hozhatott, de hosszú távon a feldolgozóipar fejlődését nehezítette, mert a haszon jelentős része a kereskedelmi központokban csapódott le. A periféria országai a feldolgozóipar fejlesztésében is hátrányba kerültek, miközben a városi rendeletek a mindennapi élet szabályait is rögzítették.",
@@ -268,17 +268,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 10,
+    "perc": 13,
     "leiras": "Az uradalom és a mezőgazdasági technika, a városi ipar és a céhek, a kereskedelmi hálózatok, a felfedezések és a világgazdaság, végül az árforradalom és a munkamegosztás kifejtése."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 2,
+    "perc": 3,
     "leiras": "A Capitulare de villis és a Kolumbusz-levél értelmezése szerző, cél és hitelesség szerint."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A fő következtetés összefoglalása és a tétel megválaszolása egy rövid zárógondolattal."
    }
   ]
@@ -315,7 +315,7 @@ export const EMELT_TETELEK = [
   "targyalas": [
    {
     "cim": "Károly Róbert hatalomépítése és a királyi bevételek helyreállítása",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Az Árpád-ház kihalása után tartományurak, köztük Csák Máté uralták az ország jelentős részét, a királyi birtokok és jövedelmek nagy része kicsúszott a korona kezéből. Károly Róbert évtizedes küzdelemben törte meg a tartományurakat, és visszaszerezte a királyi várakat, birtokokat és jövedelemforrásokat. A politikai hatalom helyreállítása ezért egyben pénzügyi helyreállítás is volt, mert birtok nélkül a király sem udvart, sem hadsereget nem tarthatott fenn. A várak visszavétele a királyi birtokállomány helyreállítását is jelentette, ahogyan azt a királyi birtokok visszavételének üteme is mutatja.",
      "A reformok középpontjában a regálék, vagyis a királyt illető jövedelmek álltak. A bányamonopólium és az urbura, a kibányászott nemesfém után fizetett királyi részesedés Magyarország aranytermelését a korona bevételévé tette. Az ország ekkor Európa egyik legjelentősebb aranytermelője volt, ezért a bányajövedelem a királyi gazdaságpolitika egyik legerősebb pillére lett. Az aranytermelés a királyi pénzverés alapanyagát biztosította, miközben a bányavárosok termelése a kincstár mozgásterét is bővítette.",
@@ -337,7 +337,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Az 1351. évi törvények és a társadalmi rend gazdasági következményei",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "I. Lajos 1351. évi törvényei az ősiség elvével rögzítették, hogy a nemesi birtok csak a nemzetség örököseire szállhat és nem idegeníthető el szabadon. Ez a nemesi birtokállomány védelmét szolgálta, ugyanakkor nehezítette a birtokok forgalmát és a hitelrendszer fejlődését. A törvény tehát a nemesi rend gazdasági biztonságát erősítette, de a gazdasági mozgékonyságot korlátozta. Az ősiség a nemesi családok birtokállományát nemzedékeken át őrizte, ami a király és a nemesség közötti együttműködés alapját is adta.",
      "A kilenced egységesítése a jobbágy földesúrnak fizetett terményadóját a termés egykilencedében rögzítette. A rendelkezés a földesúri jövedelmek egységességét növelte, és megakadályozta, hogy egyes urak alacsonyabb terhekkel csábítsák át mások jobbágyait. A jobbágyság számára ez kiszámíthatóságot jelentett, de a teher mértéke nem csökkent, és a tizeddel együtt jelentős elvonást alkotott. A kilenced beszedése a földesúri adminisztrációt is erősítette, és a hadjáratok zsákmánya a kiadásokat csak részben fedezte.",
@@ -359,7 +359,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Mátyás központosítása, bevételei és a rendszer korlátai",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Hunyadi Mátyás 1458 és 1490 közötti uralkodása a királyi hatalom központosítására épült. A Fekete Sereg állandó zsoldoshadsereg volt, amelynek fenntartása rendszeres és jelentős pénzbevételeket igényelt. Mátyás ezért hatékonyabban szedte be a regálékat, és rendkívüli adókat is kivetett, amelyek a nemesség ellenállását váltották ki. A zsoldoshadsereg fegyverzete a kor színvonalát képviselte, ahol az udvar fogyasztása a kézművesek megélhetését is biztosította.",
      "A királyi bevételek szerkezete Mátyás alatt a pénzben fizetett adók felé tolódott el. A kapuadó mellett a rendkívüli hadiadó és a városok adói növelték a korona mozgásterét, a bányajövedelmek továbbra is fontosak maradtak. A pénzben történő adózás a jobbágyokat a piacra kényszerítette, mert terményüket el kellett adniuk az adó előteremtéséhez. A pénzadók a jobbágyi gazdálkodás piaci kapcsolatait erősítették, miközben a vámhelyek hálózata a kereskedelem útjait is kijelölte.",
@@ -544,17 +544,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 10,
+    "perc": 13,
     "leiras": "Károly Róbert reformjai, az aranyforint és a kereskedelem, az 1351. évi törvények, a védelem költségei, végül Mátyás központosítása és korlátai."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 2,
+    "perc": 3,
     "leiras": "A visegrádi és az 1351. évi források valamint a jövedelemjegyzék értelmezése."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A fő következtetés összefoglalása és a tétel megválaszolása egy rövid zárógondolattal."
    }
   ]
@@ -591,7 +591,7 @@ export const EMELT_TETELEK = [
   "targyalas": [
    {
     "cim": "A válság okai az Egyesült Államokban és a tőzsdekrach",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Az 1920-as évek amerikai fellendülése a tömegtermelésre, az autóiparra és az elektromos háztartási cikkek terjedésére épült. A termelés azonban gyorsabban nőtt, mint a vásárlóképes kereslet, mert a bérek emelkedése elmaradt a termelékenység növekedésétől. A túltermelés készletek felhalmozódásához vezetett, különösen a mezőgazdaságban, ahol az árak már a válság előtt estek. A fogyasztási cikkek piaca a jövedelmek egyenlőtlensége miatt szűk maradt, ahogyan azt a készletek felhalmozódása és az árak esése is mutatta. A folyamat megértése a későbbi összehasonlítás alapját adja, mert a válság okai és a politikai válaszok együtt magyarázzák a két ország eltérő útját.",
      "A fellendülést hitel tartotta fenn, a részletvásárlás és a banki kölcsönök a fogyasztást és a beruházást egyaránt fűtötték. A tőzsdén sokan hitelre vásároltak részvényt, abban bízva, hogy az árfolyamok emelkedése fedezi a kölcsönt. Ez a spekuláció a részvényárakat a vállalatok tényleges értékétől elszakította, és a rendszer egészét sebezhetővé tette. A részvénypiaci buborék a bankok mérlegét is terhelte, miközben a bankok hitelezése a tőzsdei forgalmat is táplálta.",
@@ -624,7 +624,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Németország útja a válságtól a diktatúráig",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A Brüning-kormány 1930-tól takarékossági politikával, bérek és kiadások csökkentésével igyekezett a költségvetést egyensúlyba hozni és a jóvátétel fizetőképességét bizonyítani. Ez a politika a keresletet tovább csökkentette, a munkanélküliséget növelte, és a köztársaság támogatottságát aláásta. A rendeleti kormányzás a parlament szerepét is gyengítette, ami a demokratikus intézmények tekintélyét rombolta. A takarékossági politika a középosztály elégedetlenségét is növelte, és a haditermelés a gazdaság szerkezetét is átalakította.",
      "A nemzetiszocialisták a válságot politikai tőkévé fordították. Propagandájuk a munkanélkülieknek munkát, a középosztálynak rendet, a nemzeti sérelmekre pedig a versailles-i béke felülvizsgálatát ígérte. A párt szavazataránya 1932-re a legnagyobbá nőtt, bár abszolút többséget szabad választáson nem szerzett. A náci párt a gazdasági ígéreteket nemzeti jelszavakkal kapcsolta össze, ahogyan a két ország intézményi múltja a válaszokat is formálta.",
@@ -635,7 +635,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Összehasonlítás, két válasz ugyanarra a válságra",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Mindkét országban az állam szerepe nőtt a válság idején, de a cél és a keret alapvetően különbözött. Az Egyesült Államokban az állami beavatkozás a demokrácia megőrzését és a piaci rendszer reformját szolgálta, Németországban a beavatkozás a diktatúra kiépítéséhez és a háborús felkészüléshez kapcsolódott. Az állami szerepvállalás mértéke önmagában tehát nem dönti el a rendszer jellegét. Az állami beavatkozás célja a két országban alapvetően eltért, ahol a farmerek eladósodása a vidéki társadalmat is megrendítette.",
      "A két ország kiinduló helyzete is eltért, az Egyesült Államok győztes nagyhatalom volt jóvátételi teher nélkül, Németország vereség, jóvátétel és politikai instabilitás terhével küzdött. A weimari köztársaság intézményei fiatalok és vitatottak voltak, az amerikai alkotmányos rend viszont folytonos maradt. A válság politikai következményeit ezért a gazdasági mellett intézményi és történelmi tényezők is magyarázzák. Az intézményi folytonosság az amerikai válságkezelést segítette, miközben a bankválság a vállalatok fizetőképességét is tönkretette.",
@@ -820,17 +820,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 10,
+    "perc": 13,
     "leiras": "A válság okai, az átterjedés mechanizmusa, a New Deal, a német út a diktatúráig, végül az összehasonlítás."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 2,
+    "perc": 3,
     "leiras": "A New Deal forrásainak és a nürnbergi törvényeknek az értelmezése."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A fő következtetés összefoglalása és a tétel megválaszolása egy rövid zárógondolattal."
    }
   ]
@@ -874,7 +874,7 @@ export const EMELT_TETELEK = [
   "targyalas": [
    {
     "cim": "Gazdasági változások a dualizmus korában",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Az 1867. évi XII. törvénycikk a külügyet, a hadügyet és az ezekre vonatkozó pénzügyet közös ügyként rögzítette, Magyarország belső önállóságot, parlamentet és saját költségvetést kapott. A közös vámterület és a közös pénz a Monarchia egész piacát nyitotta meg a magyar termékek előtt. A mezőgazdasági kivitel az osztrák és cseh iparvidékek élelmiszerigényére épülhetett, ami a termelés bővülését ösztönözte. A közös pénz a kereskedelmi elszámolást is megkönnyítette, ahogyan azt a törvénycikk közös ügyekről szóló rendelkezései is rögzítették.",
      "A vasútépítés a korszak gazdasági átalakulásának motorja volt, a hálózat a mezőgazdasági térségeket a piacokkal és Budapesttel kötötte össze. A hitelrendszer és a bankok fejlődése a beruházásokat finanszírozta, a malomipar és az élelmiszer-feldolgozás a fővárost gazdasági központtá tette. Budapest 1873-ban Pest, Buda és Óbuda egyesítésével jött létre, és a századfordulóra világvárossá fejlődött. A vasúti tarifák a mezőgazdasági kivitel versenyképességét befolyásolták, miközben a vasúti hálózat a belső piac egységét is megteremtette.",
@@ -885,7 +885,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A trianoni béke gazdasági hatásai",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Az 1920. június 4-én aláírt trianoni békeszerződés Magyarország területét Horvátország nélkül számítva mintegy 283 ezer négyzetkilométerről 93 ezer négyzetkilométerre csökkentette, a lakosság 18,2 millióról 7,6 millióra apadt. Mintegy 3,3 millió magyar került kisebbségi sorba a szomszédos államokban, százezrek menekültek a megmaradt országba. A területi veszteség gazdasági következményei a nyersanyagforrások és piacok elvesztésében jelentkeztek. A menekültek ellátása az állami költségvetést terhelte, miközben az új vámhatárok a hagyományos piacokat is elvágták.",
      "Az ország elveszítette faanyagának, érceinek és sójának jelentős részét, a vasúthálózat a határok mentén szétszakadt, Budapest központi szerepe csonka hálózatra korlátozódott. A tengeri kijárat megszűnt, a folyami és vasúti kapcsolatok az új államok vámhatáraiba ütköztek. A Monarchia egységes piaca helyett kis, egymással versengő nemzetgazdaságok jöttek létre, amelyek vámokkal védték saját termelésüket. A vámhatárok a hagyományos kereskedelmi kapcsolatokat szakították meg, ami az ipar nyersanyagellátását is megnehezítette.",
@@ -927,7 +927,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Gazdasági rendszerváltoztatás és az átmenet költségei",
-    "perc": 1,
+    "perc": 2,
     "pontok": [
      "1989-ben tárgyalásos átmenettel született meg a demokratikus jogállam, 1990-ben szabad választásokkal alakult meg az első demokratikusan választott kormány. A gazdasági rendszerváltoztatás a tervgazdaságot piacgazdasággal váltotta fel, a privatizáció az állami vállalatok magántulajdonba adását jelentette. Az árak felszabadítása és a külkereskedelem átrendeződése a szovjet piac összeomlásával egyszerre következett be. A privatizáció a tulajdonviszonyokat gyökeresen átalakította, és a hiány a társadalmi kapcsolatok szerepét is erősítette.",
      "Az átmenet súlyos társadalmi költségekkel járt, a munkanélküliség megjelenése, a termelés visszaesése és a vagyonvesztés sokakat érintett. A szerkezetváltás nyertesei és vesztesei közötti különbség a demokratikus rend támogatottságát is befolyásolta. A NATO és az Európai Unió csatlakozása a nyugati integrációt rögzítette, a gazdasági felzárkózás azonban hosszú folyamat maradt, amelynek értékelése ma is viták tárgya. Az átmenet veszteseinek helyzete a társadalmi viták középpontjába került, ahogyan a háztáji gazdaságok a jövedelmeket is kiegészítették.",
@@ -1127,17 +1127,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 10,
+    "perc": 13,
     "leiras": "A dualizmus, a trianoni hatások, a konszolidáció és válság, a Rákosi és Kádár-korszak, végül a rendszerváltoztatás kifejtése a bontás sorrendjében."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 2,
+    "perc": 3,
     "leiras": "Az 1867. évi törvénycikk, a trianoni szerződés és a kádári alku forrásainak értelmezése."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A fő következtetés összefoglalása és a tétel megválaszolása egy rövid zárógondolattal."
    }
   ]
@@ -1174,7 +1174,7 @@ export const EMELT_TETELEK = [
   "targyalas": [
    {
     "cim": "A fejedelemség kialakulása a három részre szakadt országban",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Az 1526-os mohácsi vereség és II. Lajos halála után kettős királyválasztás következett, Szapolyai János és Habsburg Ferdinánd egyaránt igényt tartott a magyar koronára. A belső megosztottság megkönnyítette az oszmán előrenyomulást, Buda 1541-es elfoglalásával pedig az ország három részre szakadása véglegessé vált. A keleti országrész Szapolyai fia, János Zsigmond uralma alatt külön útra lépett, és ebből alakult ki fokozatosan az Erdélyi Fejedelemség. A három országrész eltérő fejlődése ezért nem pusztán politikai, hanem társadalmi és vallási szempontból is hosszú távú következményekkel járt, és a fejedelemség története a magyar történelem folytonosságának fontos láncszeme, amely a megosztottság korában is állami keretet biztosított.",
      "A fejedelemség jogi helyzetét az 1570-es speyeri szerződés rendezte, amelyben János Zsigmond lemondott a királyi címről, és Erdély fejedelmeként ismerte el a Habsburg uralkodó felsőbbségét. Erdély ugyanakkor az Oszmán Birodalom vazallusává is vált, éves adót fizetett a Portának, és külpolitikáját erősen korlátozta a szultáni befolyás. Ez a kettős függés sajátos mozgásteret adott, mert a fejedelem a két nagyhatalom ellentétét kihasználva őrizhette meg belső önállóságát. A fejedelemség fennmaradása azt bizonyította, hogy a két birodalom közötti térben is lehetséges volt működő magyar állam fenntartása, és az etnikai és vallási viszonyok ismerete nélkül a fejedelemség politikai működése sem érthető meg.",
@@ -1184,7 +1184,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Etnikai helyzet és a rendi nemzetek rendszere",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Erdély népessége etnikailag rendkívül sokszínű volt, magyarok, székelyek, szászok, románok és kisebb számban más népcsoportok éltek egymás mellett. A magyarság elsősorban a vármegyékben és a városokban, a székelység a keleti határvidéken, a szászság a dél-erdélyi királyföldön alkotott összefüggő tömböket. A román lakosság főként a hegyvidéki területeken és a déli térségekben élt, aránya a korszakban folyamatosan növekedett. A népesség számának ingadozását a járványok és a háborús pusztítások is befolyásolták, a békés évtizedekben viszont növekedés indult, és az államszervezet működése a rendi szabadság és a fejedelmi hatalom egyensúlyára épült.",
      "A politikai jogokat nem az etnikai hovatartozás önmagában, hanem a rendi státusz határozta meg, ezért alakult ki a három rendi nemzet rendszere. A magyar nemesség, a székelyek és a szászok alkották a három politikai nemzetet, amelyek az 1437-es kápolnai unió óta együtt vettek részt az országgyűlésen. A románság ezzel szemben nem rendelkezett rendi képviselettel, közösségei főként jobbágyi és pásztorkodó rétegekből álltak, ami tartós társadalmi feszültség forrása lett. A rendi nemzetek együttműködése a törvényhozásban és az adózásban is megmutatkozott, a közös országgyűlés a fejedelemség egységét tartotta fenn, és Erdély kulturális teljesítménye a politikai önállóság társadalmi hátterét is erősítette.",
@@ -1214,7 +1214,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Erdély szerepe és a fejedelemség vége",
-    "perc": 1,
+    "perc": 2,
     "pontok": [
      "Erdély történelmi jelentősége abban állt, hogy a három részre szakadt országban megőrizte a magyar államiság folytonosságát, saját uralkodóval, országgyűléssel, törvényhozással és diplomáciával rendelkezett. A fejedelemség menedéket adott a Habsburg területekről menekülő protestánsoknak és a nemzeti ellenállás szervezőinek, Bocskai és Bethlen hadjáratai a rendi szabadságok védelmét szolgálták. A magyar kultúra szempontjából Erdély a könyvnyomtatás, az iskoláztatás és a magyar nyelvű irodalom egyik legfontosabb központjává vált. A fejedelemség emlékezete a magyar nemzeti történetírásban a szabadság és a türelem példájaként maradt fenn.",
      "A fejedelemség hanyatlása a 17. század közepén gyorsult fel, II. Rákóczi György szerencsétlen lengyelországi hadjárata 1657-ben súlyos vereséggel és török megtorlással járt, Várad 1660-as eleste pedig megnyitotta az utat a további oszmán nyomás előtt. A Habsburgok a török háborúk során fokozatosan terjesztették ki befolyásukat, az 1691-es Diploma Leopoldinum Erdélyt külön tartományként csatolta a birodalomhoz. A fejedelemség megszűnése után Erdély rendi és vallási sajátosságai tovább éltek, de önálló államisága nem állt helyre. A megszűnés után Erdély társadalmi szerkezete lassan változott, a rendi és vallási viszonyok még évtizedekig meghatározók maradtak.",
@@ -1389,17 +1389,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 9,
+    "perc": 12,
     "leiras": "A bontás minden szempontjának kifejtése adatokkal, okokkal és következményekkel, a szakaszok sorrendjében haladva."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 3,
+    "perc": 4,
     "leiras": "A kiválasztott forráskártyák rövid értelmezése és összekapcsolása a kifejtett szempontokkal."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "Összegzés, a fő kérdés megválaszolása és a hosszabb távú következmények megnevezése."
    }
   ]
@@ -1440,7 +1440,7 @@ export const EMELT_TETELEK = [
   "targyalas": [
    {
     "cim": "Népességpusztulás és újjáépülés a 18. században",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A török hódoltság és a felszabadító háborúk idején Magyarország népessége jelentősen visszaesett, a 16. század eleji mintegy három és fél milliós lakosság a 18. század elejére alig haladta meg a két és fél milliót, Erdéllyel együtt is csak körülbelül négy millió főt tett ki. A pusztulás különösen a középső és déli területeket sújtotta, az Alföld nagy része elnéptelenedett, falvak százai tűntek el, a megművelt föld aránya drámaian csökkent. A népességhiány a gazdaság helyreállításának legnagyobb akadályává vált, mert munkaerő nélkül a birtokok nem termeltek jövedelmet. A népességhiány a hadsereg utánpótlását és az adóbevételeket is érintette, ezért az újranépesítés állami érdek volt.",
      "Az újranépesítés két formában zajlott, a belső vándorlás során a sűrűbben lakott északi és nyugati területekről költöztek családok az üres alföldi térségekbe, a külső betelepítés pedig külföldről hozott új lakosokat. A földesurak és a kincstár adókedvezményekkel, ingyen földdel és házépítési támogatással csábították a telepeseket, mert minden új jobbágycsalád adót és munkát jelentett. A Rákóczi-szabadságharcot lezáró 1711-es szatmári béke után a viszonylagos béke lehetővé tette, hogy a telepítések évtizedeken át folyamatosan zajljanak. A telepítések sikere a föld minősége és a piacok közelsége szerint eltért, egyes falvak gyorsan megerősödtek, mások elnéptelenedtek.",
@@ -1460,7 +1460,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Népességnövekedés és városiasodás a dualizmus korában",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A dualizmus fél évszázada alatt Magyarország népessége látványosan növekedett, az 1869-es népszámláláskor mintegy tizenöt és fél millió, az 1910-es népszámláláskor már több mint húsz millió fő élt a Magyar Királyság területén Horvátország nélkül. A növekedés oka a halálozás csökkenése volt, a közegészségügy fejlődése, a járványok visszaszorítása és az élelmezés javulása miatt egyre több gyermek érte meg a felnőttkort. A születési arány eközben lassan csökkenni kezdett, de a természetes szaporodás még évtizedekig magas maradt. A közegészségügy fejlődése, a védőoltások és a kórházak bővülése a halálozás csökkenésének fontos tényezője volt.",
      "A népességnövekedés legfontosabb társadalmi következménye a városiasodás volt, a gyáripar és a közlekedés fejlődése tömegeket vonzott a városokba, különösen Budapestre, amely 1873-as egyesítése után Európa egyik leggyorsabban növekvő fővárosává vált. Budapest lakossága 1910-re meghaladta az egymillió főt, a városi lakosság aránya országosan is jelentősen emelkedett. A városba költözés belső vándorlást indított el, a falusi fiatalok a gyárakban, az építőiparban és a szolgáltatásokban kerestek munkát, ami a hagyományos közösségek felbomlásával járt. A városba költözés a családok szerkezetét is átalakította, a többgenerációs háztartások helyét a kisebb családok vették át.",
@@ -1470,7 +1470,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Etnikai viszonyok és a nemzetiségi kérdés",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Az 1910-es népszámlálás szerint a Magyar Királyság lakosságának mintegy ötvennégy százaléka vallotta magát magyar anyanyelvűnek, a többi nemzetiség közül a románok aránya közel tizenhat, a szlovákoké tíz, a németeké tíz százalékot tett ki, a szerbek, ruszinok és horvátok kisebb arányban voltak jelen. A magyarság arányának növekedése a természetes szaporodás mellett az asszimilációval is magyarázható, a városi környezetben, az iskolákban és a hivatalokban sok német, szlovák és zsidó származású lakos vált magyarrá. Az asszimiláció azonban nem volt egyirányú folyamat, a nemzetiségi vidékeken a magyar kisebbség helyenként beolvadt a többségi közösségekbe. A népszámlálások adatai a korabeli állam számára a tervezés alapjává váltak, a statisztika a kormányzás eszközévé lett.",
      "Az 1868-as nemzetiségi törvény a nemzetiségek számára nyelvhasználati jogokat biztosított a közigazgatásban, az oktatásban és a bíróságok előtt, a gyakorlatban azonban ezeket a jogokat gyakran korlátozták. A magyar kormányok a nemzeti egység erősítésére törekedtek, az oktatáspolitikában a magyar nyelv terjesztése került előtérbe, amit a nemzetiségek a magyarosítás eszközeként éltek meg. A nemzetiségi politikusok, így a román, szlovák és szerb vezetők, egyre határozottabban követelték a kulturális és politikai jogok bővítését, sőt egyesek területi autonómiát is felvetettek. A nemzetiségi törvény végrehajtásának hiányosságai a nemzetiségi politikusok bizalmatlanságát erősítették.",
@@ -1665,17 +1665,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 10,
+    "perc": 13,
     "leiras": "A bontás minden szempontjának kifejtése adatokkal, okokkal és következményekkel, a szakaszok sorrendjében haladva."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 2,
+    "perc": 3,
     "leiras": "A kiválasztott forráskártyák rövid értelmezése és összekapcsolása a kifejtett szempontokkal."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "Összegzés, a fő kérdés megválaszolása és a hosszabb távú következmények megnevezése."
    }
   ]
@@ -1715,7 +1715,7 @@ export const EMELT_TETELEK = [
   "targyalas": [
    {
     "cim": "Társadalmi előfeltételek és az első hullám Angliában",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Az ipari forradalom Angliában azért indulhatott el a 18. század második felében, mert ott alakultak ki először a szükséges társadalmi és gazdasági feltételek, a tőkefelhalmozás, a szabad munkaerő és a piac bővülése. A mezőgazdaság átalakulása, a bekerítések és a termelékenység növekedése felszabadította a falusi munkaerő egy részét, amely a városokban keresett megélhetést. A gyarmati kereskedelem és a tengeri szállítás nyeresége tőkét biztosított a vállalkozásokhoz, a parlamentáris rendszer pedig a magántulajdon biztonságát garantálta. A tőkefelhalmozás és a piac bővülése nélkül a technikai újítások elterjedése sem lett volna lehetséges, és az ipari forradalom társadalmi háttere a polgári átalakulás folyamatával fonódott össze.",
      "A technikai újítások a textiliparban kezdődtek, a fonó- és szövőgépek megsokszorozták a termelékenységet, James Watt 1769-ben szabadalmaztatott gőzgépe pedig függetlenítette a termelést a vízfolyásoktól és az állati erőtől. A gőzgép a bányászatban, a gyárakban és a közlekedésben egyaránt alkalmazhatóvá vált, a vasút megjelenése, az 1825-ben megnyílt Stockton és Darlington közötti vonal, új korszakot nyitott a szállításban. A találmányok egymást erősítették, a vasút keresletet teremtett a szén és az acél iránt, a gőzhajó pedig a világkereskedelmet gyorsította fel. A gőzgép alkalmazása a termelést a városokba összpontosította, a szénbányák közelsége az ipari központok helyét is meghatározta, és a gyári rendszer elterjedése a munka és a szabadidő viszonyát is átalakította.",
@@ -1735,7 +1735,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A második ipari forradalom és Magyarország",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A 19. század utolsó harmadában kibontakozó második ipari forradalom új technikai alapokra helyezte a termelést, az elektromosság, a belső égésű motor, a vegyipar és az acélgyártás fejlődése új iparágakat hozott létre. Edison 1879-es izzólámpája és a villamosenergia elosztása a világítást és a hajtást is átalakította, a távíró és a telefon a kommunikációt gyorsította fel. A tudományos kutatás és az ipar kapcsolata szorosabbá vált, a nagyvállalatok laboratóriumokat tartottak fenn, a találmányok egyre inkább tervezett fejlesztés eredményei lettek. A villamosenergia elterjedése a háztartások életét is átalakította, a világítás és a közlekedés új lehetőségeket nyitott, és Magyarország példája a felzárkózás lehetőségeit és korlátait egyaránt mutatja.",
      "A második hullám társadalmi hatása a nagyüzemi termelés és a tőkekoncentráció erősödése volt, a kartellek és trösztök a piacok ellenőrzésére törekedtek, a bankok és az ipar összefonódása a pénzügyi tőke szerepét növelte. A közlekedés fejlődése, a vasúthálózat kiépülése és a gőzhajózás a világpiacot egységessé tette, az olcsó szállítás a mezőgazdasági termékek árait is befolyásolta. Az ipari államok a nyersanyagok és a piacok megszerzéséért gyarmati terjeszkedésbe kezdtek, az 1884 és 1885 közötti berlini konferencia Afrika felosztását rögzítette, ami az imperializmus korszakának kezdetét jelezte. A világpiac egységesülése a mezőgazdasági termelők helyzetét is befolyásolta, az olcsó import versenye új kihívásokat jelentett, és az iparosodás értékelése a jólét és a társadalmi igazságosság együttes mérlegelését igényli.",
@@ -1755,7 +1755,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Hosszú távú következmények és értékelés",
-    "perc": 1,
+    "perc": 2,
     "pontok": [
      "Az ipari forradalmak hosszú távú hatása a modern társadalom minden területére kiterjedt, a termelékenység növekedése az életszínvonal emelkedését, a népesség növekedését és a várható élettartam meghosszabbodását tette lehetővé. A városiasodás, az oktatás bővülése és a tömegkommunikáció a társadalmi mobilitást növelte, a születési előjogok helyét egyre inkább a képzettség és a teljesítmény vette át. Ugyanakkor a környezetszennyezés, a természeti erőforrások kimerítése és a társadalmi egyenlőtlenségek új formái is az iparosodás örökségéhez tartoznak. A környezeti terhelés felismerése csak a 20. század második felében vált társadalmi üggyé.",
      "Az ipari forradalmak értékelésében fontos különbséget tenni a folyamat két oldala között, a technikai fejlődés önmagában nem jelentett társadalmi haladást, a javulást a politikai küzdelmek és a reformok hozták el. A gyári rendszer termelékenysége és a munkások szervezkedése együtt alakította ki azt a modern társadalmat, amelyben a szociális jogok és a demokratikus részvétel fokozatosan bővültek. Magyarország példája azt mutatja, hogy az iparosodás üteme és társadalmi következményei az ország politikai és gazdasági helyzetétől függtek, a felzárkózás részleges maradt. Az iparosodás öröksége a mai társadalmak szerkezetében, a városokban és a munka világában is tovább él.",
@@ -1943,17 +1943,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 9,
+    "perc": 12,
     "leiras": "A bontás minden szempontjának kifejtése adatokkal, okokkal és következményekkel, a szakaszok sorrendjében haladva."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 3,
+    "perc": 4,
     "leiras": "A kiválasztott forráskártyák rövid értelmezése és összekapcsolása a kifejtett szempontokkal."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "Összegzés, a fő kérdés megválaszolása és a hosszabb távú következmények megnevezése."
    }
   ]
@@ -1990,7 +1990,7 @@ export const EMELT_TETELEK = [
   "targyalas": [
    {
     "cim": "A Rákosi-korszak keretei, terror és társadalmi átalakulás",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "1948 után, a fordulat évét követően Magyarországon a szovjet modell átvételével pártállam épült ki, a Magyar Dolgozók Pártja Rákosi Mátyás vezetésével a politikai hatalmat, a gazdaságot és a társadalmi életet egyaránt ellenőrzése alá vonta. Az 1949-es alkotmány a Magyar Népköztársaságot hirdette ki, a választások és a tömegszervezetek a hatalom díszleteivé váltak, a valódi döntések a pártvezetésben születtek. A rendszer a személyi kultuszra, a propaganda állandó jelenlétére és az ellenségkép folyamatos fenntartására épített. A pártállam intézményei a társadalom minden területén jelen voltak, a munkahelytől az iskoláig a politikai ellenőrzés érvényesült.",
      "A terror a mindennapok részévé vált, a koncepciós perek, köztük Rajk László 1949-es pere, az internálások, a kitelepítések és az Államvédelmi Hatóság megfigyelései félelmet keltettek a társadalom széles rétegeiben. Az egyházak üldözése, Mindszenty József bíboros elítélése és a szerzetesrendek feloszlatása a vallásos közösségeket sújtotta, a kuláknak nyilvánított parasztcsaládokat pedig gazdasági és adminisztratív eszközökkel tették tönkre. A félelem légköre a nyilvános beszédet öncenzúrára kényszerítette, a bizalom a munkahelyeken és a lakóközösségekben is megingott. A terror emléke a társadalom magatartását évtizedekre meghatározta, a nyílt véleménynyilvánítás kockázata tudatosult.",
@@ -2010,7 +2010,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A kádári alku és az életmód változása",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "1956 leverése után Kádár János kormánya a megtorlás évei után konszolidációra törekedett, a hatvanas évek elejére kialakult a kádári alku, amely a politikai engedelmességért cserébe viszonylagos életszínvonal-növekedést és magánéleti szabadságot kínált. A rendszer lemondott a mindennapok totális ellenőrzéséről, a vallásgyakorlat, a magánélet és a fogyasztás terén engedményeket tett, cserébe a nyilvános politizálás tilalma érvényben maradt. A jelszó szerint aki nincs ellenünk, az velünk van, ami a társadalom széles rétegei számára elfogadható keretet teremtett. A konszolidáció a társadalom számára kiszámíthatóságot jelentett, a mindennapok biztonsága a rendszer elfogadását segítette.",
      "Az életszínvonal a hatvanas és hetvenes években érezhetően emelkedett, a reálbérek nőttek, a fogyasztási cikkek kínálata bővült, a televízió, a hűtőszekrény és a mosógép a háztartások megszokott tartozékává vált. Az 1968-as új gazdasági mechanizmus a vállalatok önállóságát növelte és a piac szerepét részben visszaállította, ami a kínálat javulásához vezetett. A családok életcélja a lakás, az autó és a nyaraló megszerzése lett, a fogyasztás a társadalmi státusz kifejezőjévé vált. A fogyasztás bővülése a családok életcéljait is átrendezte, az anyagi javak megszerzése központi törekvéssé vált.",
@@ -2030,7 +2030,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A rendszer kimerülése és a korszak mérlege",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A hetvenes évek második felétől a gazdasági növekedés lelassult, az olajválság és a világgazdasági változások a magyar gazdaságot is elérték, az eladósodás növekedett, a fogyasztás bővülése megállt. A nyolcvanas években a reálbérek stagnáltak, az árak emelkedtek, a hiány és a sorban állás újra erősödött, a családok a második gazdaságban végzett többletmunkával pótolták a kieső jövedelmet. A kádári alku alapja, az életszínvonal folyamatos emelkedése, megrendült, ami a rendszer társadalmi elfogadottságát is aláásta. A gazdasági nehézségek a családok mindennapjaiban is megjelentek, a többletmunka a megélhetés feltételévé vált.",
      "A társadalmi közérzet változását a demográfiai folyamatok is jelezték, a születések száma csökkent, a válások aránya emelkedett, az öngyilkosságok és az alkoholizmus mutatói nemzetközi összehasonlításban is kedvezőtlenek voltak. A fiatalok körében a rendszer iránti közöny és a nyugati életmód iránti vonzódás erősödött, a szamizdat irodalom és az ellenzéki mozgalmak a nyilvánosság alternatív tereit teremtették meg. A lakiteleki nyilatkozat 1987-ben a társadalmi elégedetlenség nyílt megfogalmazásává vált. A társadalmi közérzet változása a politikai változások előjele volt, a rendszer elfogadottsága fokozatosan csökkent.",
@@ -2202,17 +2202,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 10,
+    "perc": 13,
     "leiras": "A bontás minden szempontjának kifejtése adatokkal, okokkal és következményekkel, a szakaszok sorrendjében haladva."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 2,
+    "perc": 3,
     "leiras": "A kiválasztott forráskártyák rövid értelmezése és összekapcsolása a kifejtett szempontokkal."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "Összegzés, a fő kérdés megválaszolása és a hosszabb távú következmények megnevezése."
    }
   ]
@@ -2252,7 +2252,7 @@ export const EMELT_TETELEK = [
   "targyalas": [
    {
     "cim": "A világ népességének növekedése és a demográfiai átmenet",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "1945-ben a Föld lakossága mintegy két és fél milliárd fő volt, a 20. század végére meghaladta a hat milliárdot, napjainkban pedig a nyolc milliárdot is túllépte, vagyis a népesség kevesebb mint nyolcvan év alatt több mint háromszorosára nőtt. A növekedés fő oka a halálozás gyors csökkenése volt, az orvostudomány fejlődése, az antibiotikumok, az oltások és a közegészségügy javulása különösen a fejlődő országokban csökkentette a csecsemőhalandóságot. A születések száma eközben még magas maradt, ezért a természetes szaporodás üteme felgyorsult, ezt a jelenséget nevezzük népességrobbanásnak. A népességrobbanás a fejlődő országokban az oktatás és az egészségügy bővítését tette sürgető feladattá, és a demográfiai folyamatok a társadalmak alkalmazkodóképességét teszik próbára.",
      "A demográfiai átmenet elmélete szerint a társadalmak a magas születési és halálozási arányok korszakából a halálozás csökkenésén át jutnak el az alacsony születési és halálozási arányok egyensúlyáig. Európában ez a folyamat a 19. és 20. században zajlott le, a fejlődő országokban a 20. század második felében indult el, ezért a népességnövekedés súlypontja Ázsiába és Afrikába helyeződött át. Napjainkban a világ népességnövekedésének üteme lassul, a születési arány a legtöbb országban csökken, a növekedés azonban a fiatal korösszetétel miatt még évtizedekig folytatódik. A demográfiai átmenet üteme a társadalmi fejlődés szintjétől függ, a nők oktatása a születések csökkenésének fontos tényezője, és a vándorlás iránya a gazdasági és politikai viszonyok változását követi.",
@@ -2262,7 +2262,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A nemzetközi vándorlás irányai és okai",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A nemzetközi vándorlás 1945 után új lendületet kapott, a háború utáni újjáépítés Európában munkaerőt igényelt, ezért vendégmunkások érkeztek Törökországból, Jugoszláviából és Észak-Afrikából a német, francia és holland iparba. A gyarmati birodalmak felbomlása szintén népmozgást indított el, a volt gyarmatok lakói az anyaországokba, különösen Nagy-Britanniába és Franciaországba vándoroltak. A vándorlás fő iránya ekkor a szegényebb térségekből a gazdagabb ipari országok felé mutatott, a gazdasági okok mellett a családegyesítés is egyre fontosabbá vált. A vendégmunkások jelenléte a befogadó társadalmak kultúráját is gazdagította, a multikulturális városok kialakulásához vezetett, és a településszerkezet változása a gazdasági térszerkezet átalakulását tükrözi.",
      "A hidegháború idején a politikai okokból történő menekülés is jelentős volt, a szovjet blokk országaiból, köztük Magyarországról 1956-ban, emberek százezrei távoztak nyugatra, a menekültek befogadása a nyugati országok számára politikai és humanitárius kérdés volt. A hetvenes és nyolcvanas években a közel-keleti és ázsiai konfliktusok, az afganisztáni háború és az iráni forradalom új menekülthullámokat indítottak el. A vándorlás tehát gazdasági és politikai okok együtteséből táplálkozott, a két ok a gyakorlatban gyakran összefonódott. A menekültügy nemzetközi együttműködést igényel, az ENSZ és a humanitárius szervezetek szerepe felértékelődött, és a demográfiai adatok értelmezése a történelmi gondolkodás része.",
@@ -2272,7 +2272,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Magyarország népességének alakulása 1945 után",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Magyarország népessége a második világháború után mintegy kilenc millió fő volt, a háborús veszteségek, a holokauszt áldozatai, a Szovjetunióba deportáltak és a kitelepítések, köztük a német lakosság kitelepítése, súlyos demográfiai terhet jelentettek. A hatvanas évekre a népesség meghaladta a tíz milliót, a születések száma az ötvenes évek elején, a Ratkó-korszak gyermekvállalást ösztönző intézkedései idején különösen magas volt. A népességnövekedés üteme azonban már ekkor lassult, a családok mérete fokozatosan csökkent. A háború utáni népességveszteségek emlékezete a magyar társadalom demográfiai tudatában is nyomot hagyott, és a jövő demográfiai folyamatai a mai társadalmi döntésektől is függenek.",
      "Magyarország népessége 1980 körül érte el csúcspontját, mintegy tíz millió hétszázezer fővel, azóta folyamatosan csökken, napjainkban mintegy kilenc és fél millió főt tesz ki. A csökkenés fő oka a születések számának visszaesése, az évenkénti születések száma a hetvenes években még meghaladta a százötvenezer főt, napjainkban kilencvenezer körül mozog, a teljes termékenységi arányszám a reprodukcióhoz szükséges szint alatt maradt. A halálozások száma évtizedek óta meghaladja a születésekét, a természetes fogyást a bevándorlás csak részben ellensúlyozza. A születések csökkenése a családok életformájának változásával, a nők munkavállalásával és az urbanizációval függött össze, és a demográfiai átmenet ismerete a világ folyamatainak megértését segíti.",
@@ -2472,17 +2472,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 9,
+    "perc": 12,
     "leiras": "A bontás minden szempontjának kifejtése adatokkal, okokkal és következményekkel, a szakaszok sorrendjében haladva."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 3,
+    "perc": 4,
     "leiras": "A kiválasztott forráskártyák rövid értelmezése és összekapcsolása a kifejtett szempontokkal."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "Összegzés, a fő kérdés megválaszolása és a hosszabb távú következmények megnevezése."
    }
   ]
@@ -2522,7 +2522,7 @@ export const EMELT_TETELEK = [
   "targyalas": [
    {
     "cim": "A hűbériség kialakulása és működése",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A Nyugatrómai Birodalom 476-os bukása után a központi hatalom szétesett, a közbiztonság megszűnt, a pénzforgalom és a kereskedelem visszaesett. Az emberek védelmet kerestek, ezért a földbirtokos előkelők köré szerveződtek, akik fegyveres kíséretet tartottak fenn. Ebből a szükséghelyzetből nőtt ki a hűbériség, amelyben a védelem és a szolgálat személyes kapcsolaton alapult, nem pedig modern értelemben vett állami intézményeken. A folyamatot a Frank Birodalomban a 8. századtól figyelhetjük meg intézményes formában.",
      "A hűbéri kapcsolat lényege a hűbérúr és a hűbéres közötti kölcsönös kötelezettség volt. A hűbéres hűségesküt tett, katonai szolgálatot és tanácsot vállalt, a hűbérúr cserébe földbirtokot, vagyis hűbérbirtokot adományozott neki használatra. A birtok eredetileg csak a szolgálat idejére szólt, később azonban örökölhetővé vált, és ezzel a hűbéres családok tartós hatalmat szereztek. A 9. és 10. századra a hűbérbirtokok öröklődése a királyi hatalom szétaprózódásához vezetett.",
@@ -2533,7 +2533,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A jobbágyság és az uradalmi gazdálkodás",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A középkori társadalom legnagyobb csoportját a parasztság alkotta, amelynek tagjai jobbágyként a földesúr földjén éltek és dolgoztak. A jobbágy személyében függött a földesúrtól, nem költözhetett szabadon, házasságához és örökléséhez gyakran engedély kellett. Cserébe a földesúr védelmet és földhasználatot biztosított neki, a jobbágytelken gazdálkodhatott a családjával. A függés mértéke vidékenként eltért, a nyugati területeken a 12. századtól sok helyen enyhült a pénzjáradék terjedésével.",
      "Az uradalom a földesúri majorgazdaságból és a jobbágytelkekből állt, a kettőt a szolgáltatások rendszere kapcsolta össze. A jobbágy robottal dolgozott a földesúr földjén, terményjáradékot adott a termésből, és pénzjáradékot is fizetett, emellett ajándékokkal és rendkívüli szolgáltatásokkal tartozott. A földesúr malmot, kemencét és italmérést tartott fenn kötelező használattal, ami további bevételt jelentett. A földesúri bíráskodás révén a jobbágy peres ügyei is az úr udvarába kerültek.",
@@ -2566,7 +2566,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A rendiség és a rendi monarchia",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A rendiség akkor alakult ki, amikor az azonos jogállású csoportok szervezett közösségként léptek fel érdekeik védelmében. A rendek rendszerint a papságot, a nemességet és a polgárságot foglalták magukba, a parasztság kimaradt a politikai képviseletből. A rendek közös ismertetője a kiváltság volt, amelyet írásos oklevelek rögzítettek. A rendi szerveződés a királyi hatalom központosítási törekvéseire adott válasz volt, mert a király adói és törvényei minden csoportot érintettek.",
      "A rendi gyűlések a 13. századtól terjedtek el Nyugat-Európában, Angliában a parlament, Franciaországban a rendi gyűlés, Spanyolországban a cortes formájában. A király a rendek beleegyezését kérte az új adókhoz és a rendkívüli kiadásokhoz, cserébe a rendek sérelmeiket terjesztették elő. A gyűléseken a rendek külön üléseztek, és csak az elfogadott döntések váltak kötelezővé. Ez a gyakorlat korlátozta a király önkényes adóztatását, és a kormányzás együttműködésre kényszerítette a feleket.",
@@ -2760,17 +2760,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 10,
+    "perc": 13,
     "leiras": "A hűbériség, a jobbágyság, a nemesség, a polgárság, a rendiség és a rendi monarchia kifejtése adatokkal és ok-okozati kapcsolatokkal."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 2,
+    "perc": 3,
     "leiras": "A Capitulare de villis és a Magna Carta értelmezése, szerző, cél és hitelesség vizsgálatával."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A fejlődés ívének összegzése a hűbériségtől a rendi monarchiáig, a modern állam előzményeinek kiemelésével."
    }
   ]
@@ -2808,7 +2808,7 @@ export const EMELT_TETELEK = [
   "targyalas": [
    {
     "cim": "Őstörténet és vándorlás",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A magyar nyelv az uráli nyelvcsalád finnugor ágához tartozik, rokonságát a nyelvtudomány a szókincs és a nyelvtani szerkezet összehasonlításával bizonyítja. Az őshaza helyét a kutatás Nyugat-Szibéria és az Urál térségére teszi, ahol az előmagyarok halászattal, vadászattal és kezdetleges állattartással foglalkoztak. A nyelvrokonság nem jelent egyben népességi azonosságot is, ezért az őstörténet kérdéseit a nyelvészet, a régészet és a történeti források együttesével kell vizsgálni. A bizonytalan részleteket a feleletben is érdemes annak nevezni.",
      "Az előmagyarok az időszámításunk előtti első évezred végétől fokozatosan délnyugat felé vándoroltak, és a sztyeppe nomád népeivel kerültek kapcsolatba. A bolgár-török és más török népekkel való együttélés során a magyarság lovas nomád életmódot vett fel, és számos török eredetű szót vett át, például az állattartás és a földművelés köréből. A 9. században a magyar törzsek Levédiában, majd Etelközben éltek, a Kazár Birodalom és a Kijevi Rusz szomszédságában. A törzsek szövetségét a vérszerződés hagyománya őrizte meg, amelyet Anonymus jegyzett le évszázadokkal később.",
@@ -2819,7 +2819,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A honfoglalás és a letelepedés",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A honfoglalás közvetlen kiváltó oka a besenyők támadása volt, amely Etelközben érte a magyarokat, miközben a fősereg hadjáraton tartózkodott. A besenyő nyomás és a bolgár-bizánci konfliktusba való beavatkozás kudarca arra kényszerítette a törzseket, hogy nyugat felé vonuljanak. A Kárpát-medence ekkor politikailag megosztott volt, a Frank Birodalom, a Morva Fejedelemség és a bolgárok osztoztak rajta, ezért a terület elfoglalható volt. A honfoglalás 895 és 896 körül több hullámban ment végbe, a Vereckei-hágón és a déli szorosokon át.",
      "A letelepedés során a magyarok a folyók mentén, a síkságokon és a dombvidékeken szállták meg a területet, a törzsek szállásterületei később a vármegyék előzményeivé váltak. A Kárpát-medence lakossága szláv, avar maradék és frank telepes elemekből állt, akiket a magyarok nem irtottak ki, hanem részben beolvasztottak. A honfoglaló társadalom élén a fejedelem és a törzsfők álltak, alattuk a szabad harcosok és a szolgáló népesség helyezkedett el. Az életmód továbbra is a lovas állattartásra épült, de a földművelés szerepe fokozatosan nőtt.",
@@ -2841,7 +2841,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Az Árpád-kor fénykora és a 13. századi válság",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Szent László és Könyves Kálmán uralkodása a 11. század végén és a 12. század elején megszilárdította a királyságot. László törvényei a tulajdon védelmét és a közrendet szolgálták, Horvátország elfoglalásával pedig a királyság területe is bővült. Kálmán törvényei már enyhébb büntetéseket alkalmaztak, és a boszorkányüldözést is korlátozták, ami a társadalom békésebb állapotát jelzi. 1083-ban Istvánt, Imrét és Gellértet szentté avatták, amivel az Árpád-ház keresztény legitimációja teljessé vált.",
      "III. Béla uralkodása alatt a 12. század végén a királyi jövedelmek jegyzéke a rendezett pénzügyeket bizonyítja. A királyi kancellária írásbelisége fejlődött, a bizánci udvarral való kapcsolatok a műveltséget is gazdagították. A 12. században a királyi birtokok mellett a magánbirtokok súlya növekedni kezdett, a várjobbágyok és serviensek rétege pedig nemesi szabadságjogokat követelt. Ez a folyamat a 13. századra a királyi hatalom meggyengüléséhez vezetett.",
@@ -3050,17 +3050,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 10,
+    "perc": 13,
     "leiras": "Az őstörténet és vándorlás, a honfoglalás, az államalapítás és az Árpád-kor kifejtése forráskritikai megjegyzésekkel."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 2,
+    "perc": 3,
     "leiras": "Anonymus és az Intelmek értelmezése, a keletkezési idő és a szerzői szándék vizsgálatával."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A korszak mérlegének összegzése, az intézmények tartósságának és a rendi fejlődés előkészítésének kiemelésével."
    }
   ]
@@ -3097,7 +3097,7 @@ export const EMELT_TETELEK = [
   "targyalas": [
    {
     "cim": "Az Aranybulla születése és előzményei",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A 13. század elejére a királyi birtokok aránya jelentősen csökkent, mert a királyok szolgálataikért egyre több földet adományoztak el a főuraknak. A királyi jövedelmek visszaesése a várispánságok szervezetét is meggyengítette, a várjobbágyok helyzete bizonytalanná vált. A serviensek, a király fegyveres szolgálatában álló réteg tagjai, a főurak magánhatalmától tartottak, ezért jogaik írásos rögzítését követelték. A feszültség II. András uralkodása alatt vált nyílt mozgalommá.",
      "II. András hadjáratai és udvartartásának költségei a kincstárat kiürítették, ezért a király újabb birtokadományokkal és a regálék bérbeadásával igyekezett bevételhez jutni. A zsidó és szaracén pénzemberek szerepe a pénzügyekben a keresztény nemesség és az egyház ellenérzését is kiváltotta. A serviensek 1222-ben fegyveresen vonultak a király elé, és kiváltságaik megerősítését kényszerítették ki. Az Aranybulla tehát nem királyi reform volt, hanem a nemesség érdekérvényesítésének eredménye.",
@@ -3119,7 +3119,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Az Anjou-kor és az 1351. évi törvények",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Az Árpád-ház kihalása után a tartományurak az ország nagy részét uralták, Károly Róbert csak hosszú küzdelem után állította helyre a királyi hatalmat. Reformjai a regálékra épültek, a bányamonopólium, az urbura és a kapuadó rendszeres bevételt biztosított a kincstárnak. 1325-ben bevezette az aranyforintot, amely a kereskedelemben is elfogadott fizetőeszközzé vált. A király a bárók helyett saját híveire, a királyi tisztségviselőkre támaszkodott, és a nemességgel is kiegyezett.",
      "I. Lajos uralkodása alatt a királyság európai nagyhatalommá vált, Lengyelország trónját is megszerezte. A nemességgel való együttműködést az 1351. évi törvények rögzítették, amelyek az Aranybulla megerősítésével kezdődtek. A törvények az ősiséget vezették be, amely szerint a nemesi birtok nem volt eladható, hanem a család tulajdonában maradt, magszakadás esetén a koronára szállt. Az ősiség a nemesi családok birtokait védte, ugyanakkor a birtokforgalmat is korlátozta évszázadokon át.",
@@ -3141,7 +3141,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Mátyás központosított rendi állama",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Hunyadi Mátyás 1458 és 1490 között uralkodott, és a királyi hatalmat a rendekkel való együttműködés mellett a központi intézmények erősítésével építette ki. A Fekete Sereg állandó zsoldoshadseregként a király közvetlen rendelkezésére állt, fenntartását rendkívüli adók és a regálék hatékony beszedése biztosította. A királyi kancellária és a kincstár szakértő tisztségviselőkre épült, akik gyakran polgári vagy köznemesi származásúak voltak. Mátyás a bárók hatalmát korlátozta, de a köznemességgel és a városokkal szövetséget kötött.",
      "Az 1486. évi törvénykönyv a jogrend egységesítését szolgálta, a királyi bíróságok szerepét erősítette, és a megyei bíráskodást is rendezte. A törvénykönyv a rendek közreműködésével született, ezért nem tekinthető a rendiség felszámolásának. Mátyás az országgyűléseket rendszeresen összehívta, és az adók megszavazását a rendekkel alkudta ki. A központosítás tehát a rendi kereteken belül valósult meg, a király a rendeket nem kikapcsolta, hanem a kormányzásba bevonta.",
@@ -3339,17 +3339,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 10,
+    "perc": 13,
     "leiras": "Az Aranybulla, az 1351. évi törvények, a 15. századi rendi állam és Mátyás központosításának kifejtése adatokkal."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 2,
+    "perc": 3,
     "leiras": "Az Aranybulla és a Magna Carta összevetése, a kikényszerítés körülményeinek és a rendi logikának az elemzésével."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A rendi fejlődés ívének összegzése, a rendi állam mint a hatalomgyakorlás keretének kiemelésével."
    }
   ]
@@ -3387,7 +3387,7 @@ export const EMELT_TETELEK = [
   "targyalas": [
    {
     "cim": "A középkori művelődés keretei",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A középkori művelődés legfontosabb intézménye az egyház volt, amely az írásbeliséget, az oktatást és a könyvmásolást fenntartotta. A kolostorokban Szent Benedek regulája szerint ima és munka váltotta egymást, a szerzetesek kódexeket másoltak és a mezőgazdasági ismereteket is megőrizték. A püspöki székhelyeken káptalani iskolák működtek, ahol a latin nyelv és a teológia oktatása folyt. A műveltség nyelve a latin volt, a népnyelvek irodalma csak a 12. századtól erősödött meg.",
      "A 12. és 13. században egyetemek alakultak, Bolognában a jog, Párizsban a teológia, Oxfordban a természettudományok oktatása vált híressé. Az egyetemek a városi fejlődéssel és az értelmiség felemelkedésével függtek össze, hallgatóik Európa minden részéről érkeztek. A skolasztika módszere a hit és az ész összeegyeztetésére törekedett, Aquinói Szent Tamás munkássága ennek csúcspontja volt. Magyarországon az első egyetemalapítási kísérletek a 14. és 15. században történtek, a magyar diákok főként külföldi egyetemeket látogattak.",
@@ -3420,7 +3420,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A reneszánsz és a humanizmus",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A reneszánsz a 14. században Itáliában alakult ki, és az antik kultúra újjászületését hirdette. A humanizmus az ember méltóságát és a klasszikus műveltséget állította középpontba, Petrarca és a firenzei humanisták az ókori szövegek tanulmányozását szorgalmazták. A reneszánsz építészet a szimmetriát, az arányokat és az antik formákat, az oszloprendeket és a kupolát alkalmazta. Filippo Brunelleschi firenzei kupolája a kor mérnöki tudásának csúcspontja volt.",
      "A reneszánsz művészet a természet megfigyelésére és a perspektíva törvényeire épült, Leonardo da Vinci és Michelangelo munkássága a korszak csúcsát jelentette. A könyvnyomtatás feltalálása Gutenberg által a 15. század közepén a könyvek olcsóbbá válását és a műveltség terjedését hozta. A nyomtatás a reformáció eszméinek terjedését is segítette, mert a vitairatok és a Biblia fordításai gyorsan eljutottak az olvasókhoz. A reneszánsz kultúra a városi polgárság és a fejedelmi udvarok támogatásával fejlődött.",
@@ -3431,7 +3431,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A barokk kultúra és a vallási megújulás",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A barokk a 17. században alakult ki, és a katolikus megújulás, az ellenreformáció művészeti eszközévé vált. Jellemzői a mozgalmasság, a gazdag díszítés, a fény és árnyék ellentéte és a tér illúziója voltak. A barokk templomok a hívők érzelmeire hatottak, a festmények és szobrok a szentek életét drámai jelenetekben mutatták be. A jezsuita rend iskolái és templomai a barokk kultúra terjesztésének központjai voltak Európában és a missziókban is.",
      "A barokk a fejedelmi abszolutizmus reprezentációját is szolgálta, XIV. Lajos versailles-i palotája a királyi hatalom dicsőítésének példája. A barokk zene, Bach és Händel munkássága, az udvari és egyházi kultúra csúcspontját jelentette. Az irodalomban a barokk a mulandóság és a földi dicsőség hiábavalóságának témáit dolgozta fel. A stílus a 18. században a rokokó felé fejlődött, de hatása a későbbi korokban is érezhető maradt.",
@@ -3629,17 +3629,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 10,
+    "perc": 13,
     "leiras": "A művelődés kereteinek, a román, gótikus, reneszánsz és barokk stílusnak a kifejtése európai és magyar példákkal."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 2,
+    "perc": 3,
     "leiras": "Benedek regulájának és Luther tételeinek értelmezése, a művelődésre gyakorolt hatásuk vizsgálatával."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A stílusok fejlődésének összegzése, a kultúra és a társadalom kapcsolatának kiemelésével."
    }
   ]
@@ -3689,7 +3689,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Abszolutista kísérletek és rendi ellenállás a 17. század második felében",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A vasvári béke 1664-ben a törökökkel kötött megállapodásként a magyar rendek csalódását váltotta ki, mert a Habsburgok a győzelmek ellenére is békét kötöttek. A rendek úgy érezték, Bécs a törökkel való egyezkedést fontosabbnak tartja Magyarország felszabadításánál. A Wesselényi-féle összeesküvés 1666 és 1671 között a főurak szervezkedése volt a Habsburg uralom ellen, amelyben Zrínyi Péter és Frangepán Ferenc is részt vett. Az összeesküvés leleplezése után az udvar kivégzésekkel és birtokelkobzásokkal válaszolt.",
      "Az 1670-es években a Habsburg udvar abszolutista kormányzást vezetett be Magyarországon, az országgyűlést nem hívták össze, a nádori tisztséget nem töltötték be. A protestáns lelkészek üldözése és a gályarabok sorsa a vallási elnyomás jelképévé vált, a rendek ellenállása bujdosó mozgalommá alakult. Thököly Imre a bujdosók élén 1678-tól sikeres hadjáratokat vezetett, és Felső-Magyarország nagy részét elfoglalta. A török szövetség Thökölyt fejedelemmé tette, de a Porta céljai a magyar függetlenséggel szemben álltak.",
@@ -3700,7 +3700,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A Rákóczi-szabadságharc és a szatmári béke",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A Rákóczi-szabadságharc 1703-ban tört ki, okai között a Habsburg abszolutista kormányzás, a súlyos adók és a jobbágyság terhei szerepeltek. II. Rákóczi Ferenc erdélyi fejedelemként a rendi jogok helyreállítását és Magyarország függetlenségét tűzte ki célul. A felkelés társadalmi bázisa széles volt, a nemesség, a hajdúk, a városok és a jobbágyok is támogatták, a kuruc seregek az ország nagy részét elfoglalták. Az 1705-ös szécsényi országgyűlés a konföderációt hozta létre, Rákóczit vezérlő fejedelemmé választották.",
      "Az 1707-es ónodi országgyűlés kimondta a Habsburg-ház trónfosztását, ami a szabadságharc legmerészebb politikai lépése volt. A döntés a rendek egységét mutatta, ugyanakkor a nemzetközi támogatás megszerzését is nehezítette, mert a európai hatalmak a Habsburgok ellen nem akartak végleges szakítást. A kuruc állam pénzügyi és katonai nehézségekkel küzdött, a rézpénz értékvesztése és a pestisjárvány a hadsereget is gyengítette. A trencséni vereség 1708-ban a szabadságharc fordulópontja volt, a császári csapatok fokozatosan visszaszorították a kurucokat.",
@@ -3722,7 +3722,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Felvilágosult abszolutizmus és rendi ellenállás",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Mária Terézia uralkodása alatt a Monarchia modernizálása a rendi keretek között valósult meg, a pénzügyi és katonai reformok a Poroszországgal való verseny miatt váltak szükségessé. Az 1767-es úrbéri rendelet a jobbágyok terheit szabályozta, a földesúri visszaéléseket korlátozta, és a jobbágytelkek nagyságát is rögzítette. A rendelet az állam bevételét is szolgálta, mert a jobbágy adóalapját védte a földesúri túlkapásoktól. A Ratio Educationis 1777-ben az oktatás állami rendezését hozta, az iskolák fenntartását is szabályozta.",
      "II. József 1780-tól rendeletekkel kormányzott, az országgyűlést nem hívta össze, és a Monarchia egységesítésére törekedett. A türelmi rendelet 1781-ben a protestánsoknak és ortodoxoknak polgári jogokat adott, a jobbágyrendelet a költözési tilalmat enyhítette. A német hivatali nyelv bevezetése és az adóösszeírás a nemesi kiváltságokat sértette, a vármegyei önkormányzat korlátozása a rendi ellenállást váltotta ki. A reformok felvilágosult célokat szolgáltak, de módszereik a rendi alkotmányosságot megkerülték.",
@@ -3928,17 +3928,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 10,
+    "perc": 13,
     "leiras": "A 17. századi rendi küzdelmek, a Rákóczi-szabadságharc, a 18. századi együttműködés és a felvilágosult abszolutizmus kifejtése."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 2,
+    "perc": 3,
     "leiras": "A bécsi és a szatmári béke, valamint a Pragmatica Sanctio értelmezése, a kompromisszumok logikájának elemzésével."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A korszak mérlegének összegzése, a rendi alkotmányosság fennmaradásának és a reformok tanulságának kiemelésével."
    }
   ]
@@ -3975,7 +3975,7 @@ export const EMELT_TETELEK = [
   "targyalas": [
    {
     "cim": "Az angol út kezdete, a királyi hatalom korlátai",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Angliában a hatalom korlátozásának hagyománya a középkorra nyúlt vissza, a Magna Carta 1215-ben a bárók jogait rögzítette, később pedig a parlament adó megszavazási joga vált a legfontosabb fegyverré. A király csak a parlament beleegyezésével vethetett ki rendkívüli adókat, ezért minden pénzügyi igény tárgyalásra kényszerítette az udvart. Ez a gyakorlat tette a parlamentet a politikai élet megkerülhetetlen szereplőjévé, szemben a kontinens több államával, ahol a rendi gyűlések hosszú időre háttérbe szorultak.",
      "A Stuart uralkodók, I. Jakab és I. Károly az isteni jogra hivatkozva próbálták növelni hatalmukat, a parlament viszont a Petition of Right 1628-as benyújtásával a törvénytelen adók és letartóztatások ellen tiltakozott. A konfliktus polgárháborúhoz vezetett 1642 és 1649 között, amelynek végén I. Károlyt kivégezték, Anglia pedig köztársasággá vált Oliver Cromwell vezetésével. A háború azt bizonyította, hogy a királyi önkény fegyveres ellenállást szül, ugyanakkor a köztársasági kísérlet katonai diktatúrába torkollott, ezért a társadalom jelentős része a rendezett monarchiát kívánta vissza.",
@@ -3997,7 +3997,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Az amerikai függetlenség és az alkotmányozás",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Az észak amerikai gyarmatok lakói magukat angol alattvalónak tekintették, saját gyűléseik adót szavaztak meg, és a közös jog hagyományára hivatkoztak a londoni kormányzat intézkedéseivel szemben. A bélyegtörvény 1765-ben és a bostoni teadélután 1773-ban a képviselet nélküli adóztatás elleni tiltakozás jelképévé vált, a vitát pedig nem pusztán gazdasági, hanem alkotmányos kérdésként értelmezték. Amikor London fegyverrel próbálta érvényesíteni akaratát, a gyarmatok 1776. július 4-én a Függetlenségi Nyilatkozatban mondták ki elszakadásukat, Thomas Jefferson megfogalmazásában az emberek egyenlőségére és elidegeníthetetlen jogaira hivatkozva.",
      "A függetlenségi háború után az új államok laza konföderációban egyesültek, a központi kongresszus azonban nem szedhetett adót, nem szabályozhatta hatékonyan a kereskedelmet, és a tagállamok egymással is vitatkoztak. A gyenge központ veszélyeztette a függetlenség vívmányait, ezért 1787-ben Philadelphiában alkotmányozó gyűlés ült össze George Washington elnökletével. James Madison és Alexander Hamilton a Föderalista írásokban érveltek amellett, hogy az erős, de megosztott hatalom védi meg egyszerre a rendet és a szabadságot.",
@@ -4019,7 +4019,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A demokrácia határai és történelmi mérleg",
-    "perc": 1,
+    "perc": 2,
     "pontok": [
      "Mindkét rendszer a politikai jogokat a felnőtt férfiak szűkebb körére korlátozta, Angliában a vagyoni cenzus és a körzeti beosztás, Amerikában a rabszolgaság és az állami választójogi korlátok szűkítették a részvételt. Az amerikai alkotmány a rabszolgák számát a képviselet szempontjából háromötöd arányban számította be, ezzel a déli államoknak kedvezett, a nők pedig mindkét országban ki voltak zárva a szavazásból. A modern demokrácia gyökerei tehát egyenlőtlen társadalmakban eredtek, és a jogkiterjesztés csak a 19. és 20. században vált általánossá.",
      "Az athéni demokrácia ókori példája a közvetlen részvétel erejét mutatta meg, a 17. és 18. századi rendszerek viszont a képviseletet és a jogi korlátokat helyezték előtérbe, mert nagy területű államokban a közvetlen népgyűlés nem működhetett. A haladás abban állt, hogy a hatalom elszámoltathatóvá vált, a törvény előtti egyenlőség elve pedig hivatkozási alapot adott azoknak is, akiket a gyakorlat még kizárt. A rabszolgaság eltörlése Amerikában 1865-ben, a nők választójoga 1920-ban éppen az alkotmányos elvekre hivatkozva vált lehetségessé.",
@@ -4216,17 +4216,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 9,
+    "perc": 12,
     "leiras": "Az angol alkotmányos fejlődés, a parlamenti kormányzás, az amerikai alkotmányozás, a fékek rendszere és a demokrácia határai."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 3,
+    "perc": 4,
     "leiras": "A Magna Carta és a jognyilatkozatok összevetése, a szerzői szándék és a hitelesség vizsgálata."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A két modell közös tanulságának és nyitott ígéreteinek összefoglalása."
    }
   ]
@@ -4288,7 +4288,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Széchenyi és Kossuth programja és vitája",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Széchenyi István a Hitel című művében 1830-ban azt bizonyította, hogy a nemesség saját érdeke is a reform, mert hitel és modern gazdálkodás nélkül birtokai versenyképtelenné válnak. Programja a gazdasági modernizációt helyezte előtérbe, a Lánchíd, a gőzhajózás, a folyószabályozás és a hitelintézetek ügyét, a társadalmi átalakulást pedig fokozatosnak képzelte, a nemesség vezetésével. Széchenyi a Habsburg Birodalom keretei között gondolkodott, a forradalmi szakítást veszélyesnek tartotta, és a műveltség emelését a politikai jogkiterjesztés feltételének tekintette.",
      "Kossuth Lajos a Pesti Hírlap 1841-es indulásától a politikai átalakulást állította középpontba, a felelős kormányt, a sajtószabadságot, a közteherviselést és a jobbágyfelszabadítást követelte. Az érdekegyesítés eszméje szerint a nemesség és a jobbágyság érdekei a reformban találkoznak, a nemességnek önként kell lemondania kiváltságairól, hogy a nemzet egysége létrejöjjön. Kossuth a nyilvánosságra és a tömegek mozgósítására épített, újságírói stílusa és szónoklatai a reformmozgalmat országos politikai erővé tették, 1844-ben a Védegylettel a hazai ipar támogatását is megszervezte.",
@@ -4299,7 +4299,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A pesti forradalom és az áprilisi törvények",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "1848 februárjában Párizsban forradalom döntötte meg a királyságot, a hír Magyarországon is felgyorsította az eseményeket, Kossuth március 3-án az országgyűlésen felelős kormányt és alkotmányt követelt az egész birodalom számára. Március 13-án Bécsben is kitört a forradalom, Metternich lemondott, március 15-én pedig Pesten a Pilvax kávéház fiataljai, Petőfi Sándor és társai, a 12 pontban foglalták össze követeléseiket. A sajtószabadságot, a felelős kormányt, a közteherviselést és a jobbágyfelszabadítást követelő pontokat a tömeg elfogadta, Táncsics Mihályt kiszabadították a börtönből, a cenzúra pedig ténylegesen megszűnt.",
      "A pesti események és a bécsi forradalom hatására V. Ferdinánd Batthyány Lajost nevezte ki miniszterelnöknek, az országgyűlés pedig április 11-én szentesített törvényekben rögzítette az átalakulást. Az áprilisi törvények eltörölték a jobbágyterheket állami kárpótlás mellett, kimondták a közteherviselést, a törvény előtti egyenlőséget és a népképviseleti országgyűlést. Létrejött a felelős magyar kormány, Erdély uniója törvénybe került, a nemzetőrség szervezése pedig az ország védelmét szolgálta, Magyarország ezzel polgári állammá vált a birodalom keretei között.",
@@ -4310,7 +4310,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A szabadságharc politikai eseményei és mérlege",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Jelačić horvát serege 1848 szeptemberében átlépte a Drávát, a magyar honvédsereg azonban szeptember 29-én Pákozdnál megállította a támadást, az országgyűlés pedig Kossuth vezetésével az Országos Honvédelmi Bizottmányt állította a kormányzás élére. A honvédség megszervezése, a hadianyag gyártása és a pénzügyek rendezése azt mutatta, hogy az ország állami apparátusa háborús körülmények között is működőképes maradt. A politikai vezetés egysége azonban törékeny volt, a békepárt és a radikálisok vitája a háború céljáról végigkísérte a szabadságharcot.",
      "1848 decemberében az osztrák főerők elfoglalták Pestet, a kormány Debrecenbe költözött, a tavaszi hadjárat 1849-ben azonban Görgei Artúr vezetésével sorra aratta győzelmeit, és felszabadította az ország nagy részét. A katonai sikerek politikai döntéshez vezettek, április 14-én Debrecenben az országgyűlés elfogadta a Függetlenségi Nyilatkozatot, amely a Habsburg házat trónfosztottnak nyilvánította, Kossuthot pedig kormányzó elnökké választotta. A nyilatkozat a teljes függetlenséget hirdette meg, de elidegenítette a tárgyalásra kész erőket, és a külföldi elismerés elmaradása miatt az ország elszigetelt maradt.",
@@ -4512,17 +4512,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 10,
+    "perc": 13,
     "leiras": "A reformkor kérdései, az intézmények, Széchenyi és Kossuth vitája, a pesti forradalom és a szabadságharc politikai eseményei."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 2,
+    "perc": 3,
     "leiras": "A Hitel és a Függetlenségi Nyilatkozat összevetése, a szerzői szándék és a hitelesség vizsgálata."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A polgári átalakulás és a nemzeti önállóság összefüggésének összefoglalása."
    }
   ]
@@ -4572,7 +4572,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Németország, az egyesítés felülről",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A német egység nem forradalmi úton, hanem Poroszország vezetésével, három háború eredményeként valósult meg, 1864-ben Dánia, 1866-ban Ausztria, 1870 és 1871 között Franciaország legyőzésével. Otto von Bismarck kancellár a diplomáciát és a hadsereget egyaránt az egyesítés szolgálatába állította, a német államok szövetsége pedig 1871 januárjában Versailles-ban császársággá alakult I. Vilmos császárral az élén. A felülről irányított egyesítés következménye az volt, hogy a porosz katonai és hivatalnoki hagyományok az új állam szerkezetét is meghatározták.",
      "Az 1871-es alkotmány szövetségi államot hozott létre, a tagállamok megtartották saját kormányukat, a birodalmi gyűlés, a Reichstag képviselőit pedig általános és egyenlő férfi választójog alapján választották, ami Európában ekkor haladó megoldásnak számított. A végrehajtó hatalom azonban nem a parlamentnek felelt, a kancellárt a császár nevezte ki és csak neki tartozott felelősséggel, a hadsereg pedig a császár személyes irányítása alatt állt. A német alkotmányosság tehát a képviselet és a tekintélyuralmi végrehajtás keveréke volt, a parlament törvényeket alkothatott, de a kormányt nem buktathatta meg.",
@@ -4594,7 +4594,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Magyarország, polgári állam a dualizmus keretei között",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Magyarország polgári átalakulásának jogi alapjait az 1848-as áprilisi törvények teremtették meg, a jobbágyfelszabadítás, a közteherviselés és a felelős kormány a nemzetállam intézményeit hozta létre. A szabadságharc veresége után az abszolutizmus időszaka következett, a kiegyezés 1867-ben, az 1867. évi XII. törvénycikkel rendezte Magyarország viszonyát Ausztriához. A közös uralkodó, a közös külügy, hadügy és pénzügy mellett Magyarország belső önállóságot kapott, saját parlamenttel és kormánnyal, a szuverenitás azonban a közös ügyek miatt korlátozott maradt.",
      "A dualizmus évtizedeiben a polgári állam intézményei kiépültek, az igazságszolgáltatás elvált a közigazgatástól, a bíróságok függetlenségét törvény rögzítette, Eötvös József népoktatási törvénye 1868-ban a tankötelezettséget vezette be. Az 1867. évi XVII. törvénycikk a zsidók emancipációját mondta ki, teljes polgári és politikai jogegyenlőséget adva, a kereskedelem és az ipar szabadsága pedig a gazdasági fejlődést segítette. Budapest 1873-as egyesítésével világvárossá fejlődött, a vasúthálózat és a hitelrendszer az egységes belső piacot erősítette, Magyarország a Monarchia élelmiszer és nyersanyag szállítójából egyre inkább iparosodó országgá vált.",
@@ -4605,7 +4605,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Összehasonlítás és mérleg",
-    "perc": 1,
+    "perc": 2,
     "pontok": [
      "A három ország közös vonása a polgári jogrend kiépülése volt, alkotmány, népképviseleti parlament, egységes jog és belső piac jellemezte mindegyiket, a rendi kiváltságok mindenhol megszűntek. Különbségük a hatalom ellenőrzésében állt, Amerikában a bíróságok és a föderatív szerkezet erősen korlátozták a kormányt, Németországban a végrehajtó hatalom a parlament felett állt, Magyarországon pedig a közös ügyek korlátozták a szuverenitást. A választójog Amerikában és Németországban a férfiak számára általánossá vált, Magyarországon a cenzus miatt szűk maradt, a nők jogai mindenhol csak a 20. században rendeződtek.",
      "A jogegyenlőség gyakorlata mindhárom országban elmaradt az elvektől, Amerikában a faji elkülönítés, Németországban a kisebbségek germanizálása és az antiszemitizmus, Magyarországon a nemzetiségek jogainak korlátozása mutatta a nemzetállam árnyoldalát. A nemzeti egység eszméje összetartó erő volt, de a többség államává tette az országokat, a kisebbségek védelme csak a 20. században vált nemzetközi normává. A polgári nemzetállam történeti jelentősége mégis abban áll, hogy a jogegyenlőség elvét kimondta és intézményesítette, így a kizárt csoportok később erre az elvre hivatkozva követelhették jogaikat.",
@@ -4802,17 +4802,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 9,
+    "perc": 12,
     "leiras": "A nemzetállam jellemzői, a német, az amerikai és a magyar út, végül az összehasonlító mérleg."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 3,
+    "perc": 4,
     "leiras": "A kiegyezési és a nemzetiségi törvények összevetése, a szerzői szándék és a gyakorlat vizsgálata."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A jogegyenlőség vívmányainak és befejezetlen ígéreteinek összefoglalása."
    }
   ]
@@ -4859,7 +4859,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Az egységes piactól az Európai Unióig",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Az 1980-as években az integráció új lendületet kapott, az Egységes Európai Okmány 1986-ban az egységes belső piac megteremtését tűzte ki célul 1992-ig, Jacques Delors bizottsági elnöksége alatt. A belső piac a vámok eltörlésén túl a technikai akadályok, a közbeszerzési korlátok és a szolgáltatások korlátozásainak lebontását jelentette, a minősített többségű szavazás kiterjesztése pedig a döntéshozatalt gyorsította. Spanyolország és Portugália 1986-os csatlakozásával a közösség tizenkét tagúvá vált, a déli bővítés a demokratizálódást is támogatta.",
      "A hidegháború vége és Németország újraegyesítése 1990-ben új helyzetet teremtett, a maastrichti szerződés 1992-ben létrehozta az Európai Uniót, és a gazdasági együttműködés mellé a közös kül és biztonságpolitikát, valamint a bel és igazságügyi együttműködést állította. A szerződés bevezette az uniós polgárságot, amely a tagállami állampolgárságot egészíti ki szabad mozgási és választási jogokkal, és a gazdasági és pénzügyi unió menetrendjét is rögzítette. Az euró 1999-ben számlapénzként, 2002-ben készpénzként jelent meg, a közös pénz a belső piac betetőzését jelentette az azt vállaló tagállamok számára.",
@@ -4881,7 +4881,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Magyarország az Európai Unióban",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Magyarország a rendszerváltoztatás után az európai integrációt tekintette külpolitikai céljának, az Európai Megállapodást 1991-ben írta alá, tagsági kérelmét 1994-ben nyújtotta be, a csatlakozási tárgyalások 1998-ban kezdődtek. A tárgyalások a joganyag átvételét, a piacgazdaság működését és az intézményi reformokat vizsgálták, a koppenhágai kritériumok teljesítése a demokratikus intézmények stabilitását is megkövetelte. A csatlakozásról 2003. április 12-én népszavazás döntött, a résztvevők nagy többsége támogatta a tagságot, Magyarország 2004. május 1-jén kilenc másik országgal együtt az Európai Unió tagjává vált.",
      "A tagság gazdasági hatásai a piacnyitásban, a külföldi beruházások növekedésében és az uniós támogatásokban mutatkoztak meg, a kohéziós alapok az infrastruktúra, az oktatás és a környezetvédelem fejlesztését szolgálták. A közös agrárpolitika a magyar mezőgazdaság számára piaci lehetőségeket és támogatásokat adott, az ipari termelés pedig az európai értékláncokba kapcsolódott, különösen az autóiparban. A szabad munkavállalás lehetőséget teremtett a külföldi munkavállalásra, amely jövedelmeket hozott, ugyanakkor a képzett munkaerő elvándorlásának kérdését is felvetette.",
@@ -4892,7 +4892,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Az integráció vitái és jövője",
-    "perc": 1,
+    "perc": 2,
     "pontok": [
      "Az integráció történetét válságok kísérték, a 2008-as pénzügyi válság és az euróválság a közös pénz szabályainak hiányosságait mutatta meg, a mentőcsomagok és a bankunió lépései a szolidaritás és a felelősség egyensúlyát keresték. A 2015-ös migrációs válság a közös menekültpolitika hiányát tárta fel, a tagállamok eltérő válaszai a szuverenitás és a közös cselekvés feszültségét erősítették. A koronavírus járvány idején közös hitelfelvétellel finanszírozott helyreállítási alap született, amely az integráció mélyülésének új lépését jelentette, a klímavédelem pedig közös célként került a politika középpontjába.",
      "A bővítés kérdése a nyugat balkáni országok és Ukrajna kapcsán újra napirendre került, a csatlakozási feltételek teljesítése és az Unió befogadóképessége egyaránt vitatott. A külpolitikai egység hiánya, az energiapolitika eltérő érdekei és a jogállamisági eljárások azt mutatják, hogy az Unió működése a tagállamok egyetértésére épül, és ez az egyetértés nem magától értetődő. A jövő kérdése az, hogyan lehet a döntéshozatalt hatékonyabbá tenni a demokratikus legitimáció megőrzése mellett, és hogyan oszlanak meg a terhek a tagállamok között.",
@@ -5085,17 +5085,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 9,
+    "perc": 12,
     "leiras": "Az integráció lépései, az intézmények és döntéshozatal, Magyarország tagsága és az integráció vitái."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 3,
+    "perc": 4,
     "leiras": "A nemzetközi együttműködés és az Alaptörvény uniós rendelkezéseinek összevetése, a hitelesség vizsgálata."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A béke, az együttműködés és a szuverenitás egyensúlyának összefoglalása."
    }
   ]
@@ -5156,7 +5156,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Töredékszavazatok, győzteskompenzáció és bejutási küszöb",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Töredékszavazatnak minősül minden olyan egyéni szavazat, amely nem eredményezett mandátumot, vagyis a vesztes jelöltekre leadott összes szavazat a jelölt pártjának listájához adódik. A vesztes kompenzáció célja, hogy az egyéni versenyben alulmaradt pártok szavazói se maradjanak képviselet nélkül, a listás mandátumok elosztásánál ezek a szavazatok a listás szavazatokkal azonos súllyal számítanak. A töredékszavazatok rendszere a vegyes rendszer arányosító eleme, nélkülük az egyéni ág torzító hatása jóval erősebb lenne.",
      "A győzteskompenzáció a rendszer sajátos eleme, a győztes jelölt szavazataiból a mandátum megszerzéséhez szükséges mennyiség feletti rész szintén töredékszavazattá válik. A számítás szerint a győztes szavazataiból levonják a második helyezett szavazatait és további egy szavazatot, a maradék a győztes párt listáját erősíti. A győzteskompenzációt azzal indokolják, hogy a győztes párt szavazóinak egy része is képviselet nélkül maradna a listás ágon, a bírálók szerint viszont a legerősebb párt előnyét növeli, mert a győztes körzetekben szerzett többlet a listás mandátumok számát is emeli.",
@@ -5167,7 +5167,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Nemzetiségi képviselet és a határon túli szavazás",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Magyarországon tizenhárom elismert nemzetiség él, a német, a roma, a szlovák, a horvát, a román, az ukrán, a szerb, a szlovén, a lengyel, a görög, a bolgár, az örmény és a ruszin közösség. A nemzetiségi választópolgár kérheti felvételét a nemzetiségi névjegyzékbe, ezután az országgyűlési választáson az egyéni jelölt mellett pártlista helyett nemzetiségi listára szavazhat. A nemzetiségi listát az országos nemzetiségi önkormányzat állítja, a listaállítás feltétele a nemzetiségi választópolgárok meghatározott arányának ajánlása, a rendszer célja a nemzetiségek parlamenti jelenlétének biztosítása.",
      "A nemzetiségi lista kedvezményes mandátumot szerezhet, ha szavazatainak száma eléri a kedvezményes kvótát, amely a rendes listás mandátumszerzéshez szükséges szavazatszám negyede alapján számítható. Ha a lista nem éri el a kvótát, a nemzetiség szószólót küldhet az Országgyűlésbe, a szószóló a nemzetiséget érintő ügyekben felszólalhat és javaslatot tehet, szavazati joga azonban nincs. A kedvezményes mandátum a 93 listás mandátum keretét csökkenti, a nemzetiségi képviselet így nem a pártok mandátumain felül, hanem azok rovására valósul meg.",
@@ -5178,7 +5178,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A rendszer értékelése, arányosság és kormányozhatóság",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A választási rendszerek értékelésének két fő szempontja az arányosság és a kormányozhatóság, az arányosság azt méri, mennyire felel meg a mandátumarány a szavazataránynak, a kormányozhatóság pedig azt, hogy a választás eredményeként stabil többség alakulhat e ki. A tisztán arányos rendszerek a szavazatarányt pontosan követik, de gyakran koalíciós kormányzást eredményeznek, a tisztán többségi rendszerek stabil kormányt adnak, de sok szavazat képviselet nélkül marad. A magyar vegyes rendszer a két szempont egyensúlyát keresi, a gyakorlatban azonban a többségi elem súlya erősebb, mert a 106 egyéni mandátum aránya meghaladja a listás mandátumokét.",
      "A rendszer támogatói a kormányozhatóságot, az egyfordulós verseny átláthatóságát és a személyes képviselet erősségét hangsúlyozzák, szerintük a győzteskompenzáció a győztes párt szavazóinak egyenlő kezelését szolgálja. A bírálók a felülreprezentáltságot, a közös listák magasabb küszöbét és a választókerületek határainak politikai kialakítását kifogásolják, szerintük a rendszer a legnagyobb pártnak kedvez. A vita lényege nem technikai, hanem politikai, arról szól, milyen mértékű torzítás fogadható el a stabil kormányzás érdekében, és hogyan biztosítható a kisebbségi vélemények képviselete.",
@@ -5368,17 +5368,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 10,
+    "perc": 13,
     "leiras": "A rendszer szerkezete, a körzetek és a lista, a töredékszavazatok és a küszöb, a nemzetiségi képviselet és az értékelés."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 2,
+    "perc": 3,
     "leiras": "Az Alaptörvény és a nemzetiségi forrás összevetése, a jogi szöveg és a gyakorlat vizsgálata."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "Az arányosság és a kormányozhatóság egyensúlyának összefoglalása."
    }
   ]
@@ -5426,7 +5426,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A periklészi demokrácia működése és korlátai",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A demokrácia virágkorában az ekklészia, vagyis a polgárok népgyűlése döntött a háborúról, a törvényekről és a fontos tisztségekről. A gyűlésen minden polgár felszólalhatott és szavazhatott, a döntések tehát nem képviselőkre, hanem közvetlenül a jelenlévőkre épültek. Ez a közvetlenség erős közösségi felelősséget adott, ugyanakkor a szónokok meggyőző ereje könnyen befolyásolhatta a tömeget. A népgyűlés döntései a polgárok jelenlétén alapultak, ezért a részvétel szokása a demokratikus rend legfontosabb támaszává vált.",
      "A részvétel intézményeit a sorsolás tette általánossá. A bulé tagjait és a legtöbb tisztségviselőt sorsolással választották, a héliaia bíróságai pedig több száz polgárból álltak össze. A napidíj, a miszthosz, azt szolgálta, hogy a szegényebb polgár se maradjon ki a közéletből pusztán azért, mert nem engedheti meg magának a kiesett munkanapot. A sztratégoszokat ezzel szemben választották, mert a hadvezetés szakértelmet kívánt.",
@@ -5437,7 +5437,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Róma köztársasága és válsága",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Róma Kr. e. 509-től köztársaságként működött, amelyben a szenátus, a választott konzulok és a néptribunusok egymást ellenőrizték. A rend nem egyetlen uralkodóra, hanem tisztségek és hagyományok egyensúlyára épült. A plebejusok hosszú küzdelemben harcolták ki politikai jogaikat, a Tizenkét táblás törvények pedig írásba foglalták a jogot. Ez a berendezkedés egy városállam méreteire szabva működött jól, és a római rend erejét az adta, hogy a tisztségek rövid időre szóltak, és a hatalom birtokosai egymást ellenőrizték.",
      "A pun háborúk és a keleti hódítások birodalommá tették Rómát, de a győzelmek társadalmi ára magas volt. A hadizsákmány és az olcsó rabszolgamunka a nagybirtokokat, a latifundiumokat erősítette, miközben a hadban szolgáló kisbirtokosok földjei tönkrementek. A földjét vesztett paraszt Rómába áramlott, és a városi tömeg politikai súlya megnőtt. A hódítás tehát éppen azt a polgári réteget ásta alá, amelyre a köztársaság hadserege és rendje épült.",
@@ -5459,7 +5459,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Augustus principátusa és öröksége",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Octavianus Kr. e. 27-ben Augustus néven rendezte hatalmát, és princepsként, vagyis első polgárként állt az állam élére. A szenátus és a köztársasági tisztségek formálisan megmaradtak, miközben a hadsereg főparancsnoksága, a tartományok jelentős része és a törvénykezdeményezés ténylegesen nála összpontosult. Ez a principátus a köztársasági látszat és az egyeduralmi valóság összekapcsolására épült. A principátus elfogadását az is segítette, hogy Augustus a szenátorok méltóságát tiszteletben tartotta, és a hagyományos tisztségeket nem szüntette meg.",
      "Augustus legitimitását több forrásból merítette. A polgárháborúk lezárásával békét hozott, a Pax Romana évei alatt a határok védelme és a tartományi igazgatás kiszámíthatóbbá vált. Propagandája a hagyományok helyreállítójaként mutatta be, építkezései Rómát márványvárossá tették, a császárkultusz pedig a birodalom távoli részein is lojalitást teremtett. Önéletrajza, a Res Gestae, saját teljesítményét örökítette meg, ezért forrásként elfogult, mégis árulkodó.",
@@ -5648,17 +5648,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 10,
+    "perc": 13,
     "leiras": "Athén reformjai és működése, Róma válsága, Caesar kísérlete és Augustus principátusa öt szakaszban."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 2,
+    "perc": 3,
     "leiras": "Periklész gyászbeszédének és Augustus önéletrajzának forráskritikai összevetése."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A két örökség értékelése a részvétel és a birodalmi kormányzás szempontjából."
    }
   ]
@@ -5730,7 +5730,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Az iszlám kialakulása és az arab hódítás",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Mohamed a 7. század elején, az Arab-félsziget kereskedővárosában, Mekkában kezdte hirdetni tanítását. Az iszlám egyetlen Isten, Allah tiszteletét tanítja, Mohamedet pedig prófétaként tiszteli, akinek kinyilatkoztatásait a Korán őrzi. A tanítás a törzsi megosztottság helyett a hívők közösségét, az ummát állította középpontba. A vallás öt pillére, köztük az ima, az adakozás és a böjt, a mindennapi élet rendjét is szabályozta, és a Korán rögzítése a közösség egységét szolgálta, mert a szóbeli hagyomány eltéréseit az írott szöveg rendezte.",
      "Mohamed 622-ben Medinába költözött, ez a hidzsra az iszlám időszámítás kezdete. Medinában vallási vezetőből politikai közösség szervezőjévé vált, és a hívők egysége a törzsi ellentéteket is felülírta. Halála után utódai, a kalifák vezették a közösséget. A vallás és a politikai hatalom összekapcsolódása az iszlám terjedésének egyik legfontosabb jellemzője maradt.",
@@ -5741,7 +5741,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A három vallás összehasonlítása",
-    "perc": 1,
+    "perc": 3,
     "pontok": [
      "A három vallás közös gyökere Ábrahám hagyománya és az egyetlen Isten tisztelete, ezért Ábrahám-vallásoknak is nevezik őket. Mindhárom írott kinyilatkoztatásra hivatkozik, és erkölcsi törvényt kapcsol a hithez. A különbség a közösség határaiban mutatkozik meg, mert a zsidó vallás a szövetség népéhez kötődik, a kereszténység és az iszlám viszont minden embert megszólít. Ez a nyitottság magyarázza a két világvallás gyors terjedését, és a három vallás közös erkölcsi öröksége a tízparancsolat hagyományában is megmutatkozik, amely mindhárom közösség életét formálta.",
      "A terjedés útja is eltért, mert a kereszténység üldözésen és misszión át jutott államvallási rangra, az iszlám pedig hódító állammal együtt terjeszkedett. A zsidó vallás állam nélkül, diaszpóraközösségekben maradt fenn, ami a szöveg és a hagyomány erejét bizonyítja. Mindhárom vallás képes volt civilizációt formálni, mert intézményeket, jogot és mindennapi erkölcsöt adott közösségeinek. A monoteizmus történelmi hatása ezért messze túlmutat a hitéleten.",
@@ -5930,17 +5930,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 10,
+    "perc": 13,
     "leiras": "A zsidó monoteizmus, a kereszténység kialakulása és államvallássá válása, az iszlám és az arab hódítás, végül az összehasonlítás."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 2,
+    "perc": 3,
     "leiras": "Az apostolok cselekedetei, a milánói rendelet és a Korán részleteinek értelmezése."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A vallások közösségformáló erejének és terjedési feltételeinek összegzése."
    }
   ]
@@ -5978,7 +5978,7 @@ export const EMELT_TETELEK = [
   "targyalas": [
    {
     "cim": "A reformáció okai és Luther fellépése",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A 16. század elején a katolikus egyház tekintélyét több válságjelenség is aláásta. A búcsúcédulák árusítása, az egyházi hivatalok halmozása és a papság egy részének fényűző életmódja sokakban azt az érzést keltette, hogy az egyház eltávolodott eredeti küldetésétől. A humanizmus bibliai szövegkritikája és a könyvnyomtatás terjedése pedig lehetővé tette, hogy a hívek a tanítást közvetlenül is megismerjék. A kritika így már nem maradt a tudósok szűk körében.",
      "Luther Márton 1517-ben 95 tételében a búcsúkereskedelem teológiai alapjait támadta. Tanításának középpontjában az állt, hogy az ember üdvössége nem cselekedetekkel vagy vásárolt búcsúval, hanem egyedül hit által érhető el. A Biblia tekintélyét minden egyházi hagyomány fölé helyezte, ezért elutasította a pápa tévedhetetlenségét és több szentséget is. A wormsi birodalmi gyűlésen nem vonta vissza tanait, ezért birodalmi átok alá került, de a szász választófejedelem védelmet adott neki, és Luther tanainak terjedését a német nyelvű nyomtatványok gyorsasága segítette, mert az üzenet hetek alatt eljutott a városokba.",
@@ -5989,7 +5989,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Felekezeti megosztottság és vallásháborúk Európában",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A reformáció elterjedése Európa vallási térképét tartósan megosztotta. Észak-Európa és Németország jelentős része protestánssá vált, Franciaországban a hugenották kisebbségben maradtak, Angliában pedig VIII. Henrik egyházszakítása teremtett sajátos nemzeti egyházat. A felekezeti hovatartozás politikai lojalitássá is vált, ezért a vallási vita könnyen háborúba fordult. A 16. század második felét vallásháborúk sora kísérte, és a felekezeti térkép kialakulása a későbbi európai politika tartós adottságává vált, mert a vallási határok a politikai szövetségeket is befolyásolták.",
      "A német területeken az augsburgi vallásbéke 1555-ben rögzítette az elvet, hogy a fejedelem vallása határozza meg alattvalói vallását. Ez a rendezés békét hozott, de az egyéni vallásszabadságot nem ismerte el, és a református irányzatot sem foglalta magába. Franciaországban a nantes-i ediktum 1598-ban korlátozott jogokat adott a hugenottáknak. A felekezeti együttélés jogi rendezése tehát lépésről lépésre, kényszerű kompromisszumokkal haladt előre.",
@@ -6022,7 +6022,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Katolikus megújulás és felekezeti küzdelem Magyarországon",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A katolikus megújulás magyarországi vezéralakja Pázmány Péter volt, aki esztergomi érsekként iskolákat alapított, vitairatokat írt, és a főnemesség egy részét visszanyerte a katolikus egyháznak. Nagyszombati egyeteme 1635-ben a katolikus értelmiség képzését szolgálta. Pázmány munkája azt mutatja, hogy a megújulás Magyarországon is oktatásra és meggyőzésre épített, nem csupán hatalmi eszközökre. A barokk építészet és művészet a katolikus térnyerést tette láthatóvá.",
      "A felekezeti küzdelem a 17. században politikai konfliktusokkal fonódott össze. A Habsburg udvar központosító törekvései és az erőszakos ellenreformáció kísérletei a protestáns rendek ellenállását váltották ki. Bocskai István felkelése után az 1606-os bécsi béke biztosította a protestánsok vallásszabadságát és a rendi jogokat. A béke azt bizonyítja, hogy a vallási kérdés Magyarországon a rendi alkotmányosság védelmével kapcsolódott össze, és a bécsi béke rendelkezései a rendi alkotmányosság védelmét is szolgálták, ezért a vallási kérdés a politikai szabadsággal kapcsolódott össze.",
@@ -6216,17 +6216,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 10,
+    "perc": 13,
     "leiras": "Az európai reformáció és vallásháborúk, a katolikus megújulás, majd a magyarországi folyamatok öt szakaszban."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 2,
+    "perc": 3,
     "leiras": "Luther tételeinek, a tordai határozatnak és a bécsi békének értelmezése."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A felekezeti megosztottság és a türelem jogi rendezésének értékelése."
    }
   ]
@@ -6275,7 +6275,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Az Emberi és polgári jogok nyilatkozata",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Az Emberi és polgári jogok nyilatkozatát a nemzetgyűlés 1789. augusztus 26-án fogadta el. A dokumentum kimondta, hogy az emberek szabadnak és jogokban egyenlőnek születnek, a hatalom forrása pedig a nemzet. A szabadság, a tulajdon, a biztonság és az elnyomással szembeni ellenállás joga a polgári rend alapelveivé vált. A nyilatkozat ezzel a rendi kiváltságok helyébe az egyéni jogok rendszerét állította, és a nyilatkozat nyelvezete az egyetemes emberi jogok igényét fejezte ki, ezért hatása a francia határokon messze túlmutatott.",
      "A nyilatkozat a hatalommegosztás elvét is rögzítette, mert a törvényhozás, a végrehajtás és a bíráskodás szétválasztását követelte. A törvény előtti egyenlőség és a hivatalviselés nyitottsága a tehetség és az érdem elvét emelte a születési előjogok helyébe. A szólás és a vallás szabadsága szintén helyet kapott az elvek között. Ezek az elvek a felvilágosodás gondolkodóinak, köztük Locke és Montesquieu hatását tükrözték, és a törvény előtti egyenlőség elve a rendi bíráskodás felszámolását is jelentette, és az egységes jogrend kialakulását segítette.",
@@ -6286,7 +6286,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A jakobinus diktatúra és a terror",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A köztársaság kikiáltása után Franciaország háborúba keveredett Európa monarchiáival, miközben a vidéken ellenforradalmi felkelések robbantak ki. A háborús veszély és a gazdasági nyomor a forradalom radikálisait erősítette. A jakobinusok Robespierre vezetésével a nép nevében követelték a hatalom összpontosítását. XVI. Lajos kivégzése 1793-ban végleg szakított a monarchiával, és a forradalom sorsát a háború kimeneteléhez kötötte, és a háborús veszély a forradalom védelmét nemzeti üggyé tette, és a hadsereg tömeges mozgósítását is lehetővé tette.",
      "A jakobinus diktatúra intézménye a Közjóléti Bizottság volt, amely rendkívüli hatalmat gyakorolt. A terror rendszere a forradalmi törvényszékeken és a gyanúsakról szóló törvényen alapult, amely alapján ezreket végeztek ki. A diktatúra ár- és bérszabályozással, valamint a hadsereg tömeges mozgósításával próbálta megmenteni a köztársaságot. A keresztény vallás visszaszorítása és az ész kultuszának bevezetése a forradalom ideológiai igényét mutatta, és a terror rendszere a forradalom ellenségeinek körét egyre szélesebben határozta meg, ezért az erőszak végül a forradalom saját híveit is elérte.",
@@ -6308,7 +6308,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A napóleoni háborúk és a bécsi kongresszus",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A napóleoni háborúk Európa térképét többször átrajzolták. Napóleon győzelmei nyomán Franciaország befolyása a kontinens nagy részére kiterjedt, a meghódított területeken pedig a Code civil és a jogegyenlőség eszméi terjedtek. A kontinentális zárlat Anglia gazdasági megtörését célozta, de a kereskedelmi korlátozások a szövetségeseket is sújtották. A hódítások ellenállást szültek, és a nemzeti érzés erősödése végül Napóleon ellen fordult, és a napóleoni háborúk a nemzeti érzés erősödését is elősegítették, mert a megszállás ellenállást szült a meghódított népek körében.",
      "A fordulatot az 1812-es oroszországi hadjárat kudarca hozta, amelyben a francia hadsereg jelentős része elpusztult. A lipcsei népek csatája 1813-ban a szövetségesek győzelmével végződött, Napóleon 1814-ben lemondott, majd a waterlooi vereség 1815-ben végleg lezárta uralmát. A háborúk tanulsága az volt, hogy a forradalmi eszméket hordozó birodalom sem tudta tartósan legyőzni a nemzeti ellenállást és a koalíciók erejét.",
@@ -6493,17 +6493,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 10,
+    "perc": 13,
     "leiras": "Az okok, a nyilatkozat, a jakobinus diktatúra, Napóleon rendszere és a bécsi rendezés öt szakaszban."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 2,
+    "perc": 3,
     "leiras": "A nyilatkozat, a Code civil és a bécsi záróokmány összevetése."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A forradalom kettős örökségének értékelése."
    }
   ]
@@ -6565,7 +6565,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A nacionalizmus kettős arca",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A nacionalizmus a nemzetet tekintette a politikai közösség alapjának, és a nemzeti önrendelkezést követelte. A közös nyelv, kultúra és történelem tudata a napóleoni háborúk ellenállásában erősödött meg Európa-szerte. A nacionalizmus a 19. században államalkotó erővé vált, mert Németország és Olaszország egyesülése a nemzeti egység eszméjére épült. A nemzeti érzés a tömegek politikai mozgósításának is eszközévé vált, és a nemzeti egység eszméje a széttagolt német és olasz területeken különösen erős vonzerőt gyakorolt, mert a politikai egység gazdasági előnyöket is ígért.",
      "A nacionalizmus felszabadító arcát a birodalmak elnyomása elleni küzdelmek mutatják. A magyar reformkor és az 1848-as forradalom a nemzeti önállóságot a polgári átalakulással kapcsolta össze. A balkáni népek függetlenségi mozgalmai szintén a nemzeti önrendelkezés igényéből táplálkoztak. Ezekben az esetekben a nacionalizmus a szabadság és az alkotmányosság szövetségese volt.",
@@ -6576,7 +6576,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A konzervativizmus válasza",
-    "perc": 1,
+    "perc": 2,
     "pontok": [
      "A konzervativizmus a francia forradalom tapasztalataira válaszul született. Burke érvelése szerint a társadalom nem tervezőasztalon születik, hanem nemzedékek tapasztalatából nő ki, ezért a hagyomány és a fokozatos változás értékesebb a gyökeres átalakításnál. A konzervatívok a rendet, a tekintélyt és az egyház szerepét védték, de a reformot nem vetették el teljesen. Számukra a változás akkor elfogadható, ha a közösség folytonosságát nem szakítja meg, és burke érvelése a francia forradalom erőszakának tapasztalatára épült, és a fokozatos reform híveinek alapművévé vált.",
      "A konzervativizmus a 19. században a monarchiák és az arisztokrácia politikai támaszává vált, de alkalmazkodni is tudott. Bismarck szociális törvényei azt mutatják, hogy a konzervatív állam a munkáskérdésre is választ keresett a rend fenntartása érdekében. A konzervatív gondolkodás tartós kérdése az maradt, hogyan őrizhető meg a társadalmi stabilitás a gyors változások korában. Ez a kérdés a liberalizmus szabadságigényével állandó feszültségben állt.",
@@ -6587,7 +6587,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A szocializmus és a keresztény társadalmi válasz",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Az ipari forradalom új társadalmi ellentmondásokat teremtett. A gyári munkások hosszú munkaidővel, alacsony bérekkel és bizonytalan megélhetéssel küzdöttek, a városi nyomor pedig szembetűnővé vált. A liberalizmus szabad versenye ezekre a kérdésekre nem adott választ. A szocialista gondolkodók ezért a termelési eszközök közösségi tulajdonát és a társadalmi egyenlőséget követelték, és a városi nyomor látványa a közvéleményt is megérintette, és a szociális kérdés a politika napirendjére került.",
      "Marx és Engels Kommunista kiáltványa 1848-ban az osztályharc elméletére építette a történelem magyarázatát. Érvelésük szerint a kapitalizmus belső ellentmondásai szükségszerűen vezetnek a munkásosztály győzelméhez és az osztály nélküli társadalomhoz. A szocialista mozgalom pártokba és szakszervezetekbe szerveződött, és a választójog kiterjesztésével parlamenti befolyást is szerzett. A mozgalom irányzatai között a forradalmi és a reformista út hívei vitáztak egymással, és a Kommunista kiáltvány nyelvezete a munkásmozgalom mozgósítását szolgálta, és a szöveg a mozgalom jelképévé vált.",
@@ -6777,17 +6777,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 10,
+    "perc": 13,
     "leiras": "A felvilágosodás államelméletei, majd a liberalizmus, a nacionalizmus, a konzervativizmus és a szocializmus öt szakaszban."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 2,
+    "perc": 3,
     "leiras": "A Kommunista kiáltvány, a Rerum Novarum, a nyilatkozat és a Hitel értelmezése."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "Az eszmék örökségének és egymáshoz való viszonyának értékelése."
    }
   ]
@@ -6834,7 +6834,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A sztálini diktatúra működése",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Sztálin az 1920-as évek végétől erőltetett iparosítást és kollektivizálást hajtott végre. Az ötéves tervek a nehézipar fejlesztését szolgálták, a parasztokat pedig erőszakkal termelőszövetkezetekbe kényszerítették. A kollektivizálás ellenállást és éhínséget okozott, különösen Ukrajnában, ahol milliók haltak éhen. A gazdasági átalakítás ára így emberi katasztrófa volt, miközben az ipari teljesítmény valóban növekedett, és a kollektivizálás erőszakossága a parasztság ellenállását váltotta ki, és a mezőgazdasági termelés visszaeséséhez vezetett.",
      "A terror a sztálini rendszer állandó eszközévé vált. A Gulag táborrendszere milliókat tartott fogva, a nagy terror éveiben pedig pártvezetőket, katonatiszteket és egyszerű állampolgárokat végeztek ki koncepciós perekben. Az 1936-os alkotmány széles jogokat hirdetett, a gyakorlat azonban ennek ellentéte volt, ezért a forráskritika a szöveg és a valóság közötti szakadékot mutatja. A személyi kultusz Sztálint tévedhetetlen vezetőként ünnepelte, és a társadalom minden területét áthatotta a propaganda, és a nagy terror a hadsereg vezetését is megtizedelte, és ezzel a Szovjetunió katonai erejét a világháború előtt gyengítette.",
@@ -6845,7 +6845,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Az olasz fasizmus",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Olaszország az első világháború után politikai és gazdasági válságba került. A győzelem ellenére az ország területi követelései részben teljesületlenek maradtak, a társadalmi feszültségek pedig sztrájkokban és földfoglalásokban nyilvánultak meg. A parlamenti rendszer gyenge kormányai nem tudták kezelni a válságot. Benito Mussolini fasiszta mozgalma a rend helyreállítását és a nemzeti nagyság ígéretét hirdette, és a középosztály, valamint a földbirtokosok támogatását is megszerezte, és a fasiszta mozgalom a szocialista szervezetek elleni erőszakkal szerezte meg a tulajdonosok támogatását, és ezzel társadalmi bázisát szélesítette.",
      "Mussolini 1922-ben a római meneteléssel kényszerítette ki miniszterelnöki kinevezését. A fasiszta diktatúra fokozatosan épült ki, a pártok betiltása és a sajtó ellenőrzése után 1929-ben a lateráni egyezmény a katolikus egyházzal is rendezte a viszonyt. A fasizmus ideológiája az államot állította mindenek fölé, a vezér, a duce kultusza pedig a társadalom egységét hirdette. A korporatív állam a munkaadókat és a munkavállalókat állami szervezetekbe fogta össze, de a gyakorlatban a hatalom érdekeit szolgálta.",
@@ -6867,7 +6867,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A diktatúrák összehasonlítása",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A három diktatúra közös vonása a pártállam és a vezérkultusz volt. Mindhárom rendszer a társadalom minden területét ellenőrizni kívánta, a sajtót cenzúrázta, az ellenfeleket pedig üldözte. A propaganda és a tömegszervezetek a lojalitás megteremtését szolgálták. A terror mértéke és célpontjai eltértek, de az erőszak mindhárom rendszerben a hatalom fenntartásának eszköze volt, és ezek a közös vonások indokolják a totalitarizmus fogalmának használatát, és a propaganda mindhárom rendszerben a tömegbefolyásolás modern eszközeit alkalmazta, és a rádió, valamint a film szerepe különösen megnőtt.",
      "A különbségek az ideológiákban és a társadalom átalakításának igényében mutatkoztak meg. A szovjet rendszer a magántulajdon felszámolásával a társadalmi szerkezetet gyökeresen átalakította, a fasizmus és a nemzetiszocializmus viszont a magántulajdont megtartotta, és a meglévő elitekkel együttműködött. A náci ideológia faji alapú volt, ezért a megsemmisítés politikájához vezetett, a szovjet terror pedig elsősorban osztály- és politikai alapon válogatta áldozatait. Az olasz fasizmus kevésbé volt ideológiailag zárt, és a királyság intézményét is megtartotta.",
@@ -7057,17 +7057,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 10,
+    "perc": 13,
     "leiras": "A Szovjetunió kialakulása és sztálini működése, az olasz fasizmus, a náci Németország, végül az összehasonlítás öt szakaszban."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 2,
+    "perc": 3,
     "leiras": "A szovjet források, a nürnbergi törvények és a fasizmus doktrínájának értelmezése."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A diktatúrák közös vonásainak és a demokrácia sebezhetőségének értékelése."
    }
   ]
@@ -7119,7 +7119,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Hunyadi János és Mátyás törökellenes politikája",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Hunyadi János a végvárakra, a mozgékony seregre és a balkáni szövetségesekre építve érte el sikereit. Az 1443–1444-es hosszú hadjárat megmutatta, hogy az oszmán sereget hazai területen is meg lehet verni, az 1444-es várnai vereség viszont azt is jelezte, hogy a keresztes hadjárat nyugati támogatása bizonytalan. Hunyadi ereje a hadvezetés mellett abban rejlett, hogy kormányzóként királyi jövedelmekkel és saját birtokaival is rendelkezett. A hadjáratok ellátását a Duna menti raktárak és a várak élelmiszerkészlete biztosította, ezért a logisztika a hadvezetés része volt.",
      "Az 1456-os nándorfehérvári győzelem a magyar védekezés jelképévé vált, mert a vár felmentése évtizedekre megállította a szultán dunai előrenyomulását. A győzelemben Hunyadi serege és Kapisztrán János keresztes népfelkelése együtt játszott szerepet, ezért társadalmi mozgósítás is állt mögötte. A siker mégis átmeneti volt, mert Nándorfehérvár megtartása nem szüntette meg az oszmán túlerőt, csak időt nyert Magyarország számára.",
@@ -7141,7 +7141,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Várháborúk, végvári élet és Erdély szerepe",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Az 1541 és 1568 közötti várháborúkban a török sorra foglalta el a fontos várakat, de Eger 1552-es sikeres védelme Dobó István vezetésével megmutatta, hogy jól ellátott vár ellenállhat az ostromnak. Szigetvár 1566-ban Zrínyi Miklós hősi védelme ellenére elesett, Szulejmán halála azonban megállította a hadjáratot. Az 1568-as drinápolyi béke rögzítette az erőviszonyokat, a határvidék pedig a béke éveiben is portyák színtere maradt. A várháborúk idején a diplomácia sem szünetelt, a követjárások és a fegyverszünetek a hadműveletek ütemét is befolyásolták.",
      "A végvári vitézek élete a zsold, a zsákmány és a portyázás köré szerveződött, miközben a zsoldelmaradás gyakran rablásra kényszerítette őket. A határvidék társadalma nemesekből, hajdúkból és szegénylegényekből állt, akik a nemesség és a jobbágyság között helyezkedtek el. A végvárrendszer ezért katonai intézmény mellett sajátos életforma is volt, amely a háború állandósulására épült.",
@@ -7152,7 +7152,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A 17. századi fordulatok és a török kiűzése",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Az 1593 és 1606 közötti hosszú háború megmutatta, hogy a Habsburgok sem tudják egyedül kiűzni a törököt, a háború pedig a magyar rendek ellenállását is kiváltotta. Bocskai István szabadságharca a Habsburg ellenreformáció és központosítás ellen indult, és az 1606-os bécsi béke a rendi jogok és a vallásszabadság megerősítésével zárult. A zsitvatoroki béke ugyanabban az évben a törökkel való erőegyensúlyt rögzítette. A hosszú háború költségeit a magyar rendek és a Habsburg tartományok egyaránt viselték, ezért a háború lezárása mindkét fél érdeke volt.",
      "A 17. század közepén Erdély ereje meggyengült, II. Rákóczi György 1657-es lengyel hadjárata katasztrófával végződött, Várad 1660-ban török kézre került. Zrínyi Miklós költő és hadvezér téli hadjárata 1664-ben katonai sikert hozott, a vasvári béke azonban a magyar rendek számára kedvezőtlennek tűnt. A csalódottság a Wesselényi-összeesküvéshez és a kuruc mozgalmakhoz vezetett, így a török kérdés a Habsburg-ellenes küzdelemmel fonódott össze.",
@@ -7354,17 +7354,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 10,
+    "perc": 13,
     "leiras": "A végvárrendszer kialakulása, a Hunyadiak politikája, Mohács és a három rész, a várháborúk és Erdély, majd a török kiűzése kifejtve."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 2,
+    "perc": 3,
     "leiras": "A nándorfehérvári, mohácsi és egri források értelmezése, valamint Erdély helyzetének bemutatása a tordai és bécsi forrás alapján."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A fő okok és következmények összefoglalása, az értékelés lezárása."
    }
   ]
@@ -7421,7 +7421,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A trianoni béke és következményei",
-    "perc": 1,
+    "perc": 2,
     "pontok": [
      "A trianoni békeszerződést 1920. június 4-én írták alá, miután a magyar békedelegáció Apponyi Albert vezetésével érvelt a feltételek ellen, de azokat lényegében készen kapta. A háborús vereség, a Monarchia felbomlása, a nemzetiségi mozgalmak és az 1919-es belső válság együtt alakította ki a béke feltételeit. A Tanácsköztársaság bukása és a román megszállás tovább gyengítette Magyarország helyzetét a párizsi békekonferencián.",
      "A veszteségek mérlege súlyos volt, mert Horvátország nélkül számítva az ország területe mintegy 283 ezer négyzetkilométerről 93 ezer négyzetkilométerre, lakossága pedig 18,2 millióról 7,6 millióra csökkent. Mintegy 3,3 millió magyar került kisebbségi sorba Romániában, Csehszlovákiában és Jugoszláviában, százezrek pedig a megmaradt országba menekültek. A hadsereget 35 ezer főre korlátozták, az országot jóvátételre kötelezték, a nyersanyagforrások, a vasúthálózat és a piaci kapcsolatok pedig szétszakadtak.",
@@ -7452,7 +7452,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Német megszállás, nyilas diktatúra és a hadszíntérré vált ország",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Németország 1944. március 19-én a Margarethe hadművelet keretében megszállta Magyarországot, hogy megakadályozza a kiugrást és biztosítsa a hadi erőforrásokat. Horthy Miklós kormányzó a helyén maradt, de a Sztójay Döme vezette kormány a német követeléseknek engedelmeskedett, a Gestapo pedig letartóztatta az ellenzék vezetőit. A megszállás után a magyar közigazgatás és csendőrség közreműködésével 1944 májusa és júliusa között mintegy 437 ezer zsidót deportáltak, túlnyomó többségüket Auschwitz-Birkenauba.",
      "Horthy 1944 júliusában leállíttatta a deportálásokat, augusztus végén pedig Lakatos Géza kormányával próbálta visszaszerezni a mozgásteret. Október 15-én fegyverszüneti proklamációval kísérletezett a kiugrásra, a németek azonban puccsal megakadályozták, Horthyt lemondatták, és Szálasi Ferenc nyilas kormányát juttatták hatalomra. A nyilas diktatúra terrorja a zsidók és a politikai ellenfelek ellen újabb ezrek életét követelte, budapesti zsidók tízezreit hajtották halálmenetekben nyugat felé.",
@@ -7463,7 +7463,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Deportálások a Szovjetunióba és a háború mérlege",
-    "perc": 1,
+    "perc": 2,
     "pontok": [
      "A szovjet hadsereg bevonulásával a náci megszállás véget ért, ugyanakkor szovjet megszállás és tömeges elhurcolások kezdődtek. Hadifoglyok százezrei kerültek szovjet táborokba, mellettük civileket is elvittek málenkij robotra, vagyis rövidnek mondott munkára, amely valójában éveken át tartó kényszermunkát jelentett. A német nemzetiségű lakosság egy részét 1944 decemberétől szintén a Szovjetunióba deportálták, a deportáltak pontos száma a források eltérése miatt vitatott.",
      "A deportáltak közül sokan a táborok körülményei, az éhezés és a betegségek miatt haltak meg, a túlélők hazatérése pedig évekig elhúzódott. A szovjet deportálások emlékezete évtizedekig elhallgatott téma maradt, mert a hivatalos emlékezet a felszabadulás fogalmát hangsúlyozta. A háború mérlegében ezért a náci megszállás vége és a szovjet megszállás kezdete egyszerre van jelen, a kettő együtt adja a korszak tapasztalatát.",
@@ -7669,17 +7669,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 10,
+    "perc": 13,
     "leiras": "Az első világháború, Trianon, a revízió és a hadba lépés, az 1944 márciusáig tartó részvétel, a megszállás és a nyilas diktatúra, végül a szovjet deportálások kifejtve."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 2,
+    "perc": 3,
     "leiras": "Wilson pontjainak, a trianoni szerződésnek és a bécsi döntéseknek az értelmezése a revízió és a hatalmi függés kapcsolatára összpontosítva."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A fő okok és következmények összefoglalása, az értékelés lezárása."
    }
   ]
@@ -7731,7 +7731,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A náci népirtás rendszere Európában",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A második világháború kitörése után a megszállt Lengyelországban a zsidókat gettókba zárták, ahol éhezés, betegség és erőszak tizedelte őket. A gettósítás célja az elkülönítés és a későbbi elszállítás előkészítése volt, a varsói gettó felkelése 1943-ban a kétségbeesett ellenállás jelképévé vált. A gettók rendszere megmutatta, hogy a népirtás közigazgatási és logisztikai szervezést igényelt, nem csupán gyűlöletet. A gettókban a zsidó tanácsok kényszerűen közreműködtek az adminisztrációban, helyzetük a náci kényszer és a közösség védelme közötti feszültséget mutatta.",
      "A Szovjetunió elleni támadás után, 1941-től az Einsatzgruppen nevű különítmények a megszállt keleti területeken tömegesen gyilkolták meg a zsidó lakosságot, gyakran a helyi lakosság közreműködésével. Az 1942. januári wannseei konferencián a náci vezetés a zsidókérdés végső megoldásának, vagyis az európai zsidóság megsemmisítésének megszervezését egyeztette. A haláltáborok, köztük Auschwitz-Birkenau, Treblinka és Sobibór, ipari méretekben gyilkolták az áldozatokat, akiket vonatokkal szállítottak oda Európa minden részéből.",
@@ -7764,7 +7764,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Mentés, ellenállás, felelősség és emlékezet",
-    "perc": 1,
+    "perc": 3,
     "pontok": [
      "A mentésben nemzetközi szereplők és magyar embermentők egyaránt részt vettek, Raoul Wallenberg svéd diplomata védőútlevelekkel és menedékházakkal ezreket mentett meg Budapesten. Carl Lutz svájci diplomata, Sztehlo Gábor evangélikus lelkész és számos egyházi, valamint magánszemély bújtatott és segített zsidókat, gyakran saját életét kockáztatva. A mentés lehetőségei korlátozottak voltak, mert a terror és a közöny a társadalom nagy részét megbénította, a segítő kezek mégis életeket mentettek. A mentők tevékenysége gyakran a diplomáciai mentesség és a hamis iratok felhasználásával történt, ezért a mentés szervezett formákat is öltött.",
      "A felelősség kérdésében a történeti kutatás egyértelmű, a népirtás a náci Németország bűne volt, a magyarországi végrehajtásban azonban a hazai kormányzat, a közigazgatás és a fegyveres szervek közreműködése is bizonyított tény. A holokauszt emlékezete a tények pontos ismeretét és az áldozatok méltóságának tiszteletét követeli meg, a tagadás pedig a források sokféleségével szemben tarthatatlan. Az emlékezet feladata az, hogy a jogfosztás lépéseinek felismerése a jelenben is a kirekesztés elleni védelem része legyen.",
@@ -7970,17 +7970,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 9,
+    "perc": 12,
     "leiras": "Az európai előzmények, a népirtás rendszere, a magyarországi jogfosztás lépései, az 1944-es deportálások, végül a mentés és a felelősség kifejtve."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 3,
+    "perc": 4,
     "leiras": "Az 1938-as törvény, a nürnbergi törvények és a numerus clausus forrásainak értelmezése, a jogfosztás folyamatára és a bizonyítás forrásaira összpontosítva."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A fő okok és következmények összefoglalása, az értékelés lezárása."
    }
   ]
@@ -8020,7 +8020,7 @@ export const EMELT_TETELEK = [
   "targyalas": [
    {
     "cim": "A kétpólusú világrend kialakulása",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A második világháború végén a szövetségesek 1945-ben létrehozták az Egyesült Nemzetek Szervezetét a béke fenntartására és a konfliktusok tárgyalásos rendezésére. A Biztonsági Tanács öt állandó tagjának vétójoga egyszerre tükrözte a nagyhatalmak különleges felelősségét és korlátozta a szervezet cselekvőképességét. A jaltai és potsdami döntések Németország megszállási övezetekre osztását és Európa befolyási övezeteinek kialakulását készítették elő. Az ENSZ létrehozása a háború tapasztalataiból fakadt, a szervezet célja az újabb világháború megelőzése volt.",
      "A háborús együttműködés hamar felbomlott, mert a Szovjetunió biztonsági övezetet akart létrehozni Kelet-Európában, az Egyesült Államok pedig a kommunizmus terjedését kívánta megakadályozni. Az 1947-es Truman-doktrína bejelentette, hogy Amerika támogatja azokat az országokat, amelyeket külső nyomás vagy fegyveres kisebbségek fenyegetnek. A Marshall-terv gazdasági segéllyel erősítette Nyugat-Európa újjáépítését és politikai stabilitását, miközben Moszkva saját befolyási övezetében elutasította azt.",
@@ -8042,7 +8042,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A két blokk berendezkedése",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "A nyugati blokk berendezkedése piacgazdaságra, többpárti demokráciára és jogállami intézményekre épült, bár az egyes országok politikai rendszere eltérő volt. A jóléti állam kiépülése és a gazdasági növekedés a háború utáni évtizedekben széles társadalmi rétegek életszínvonalát emelte. Nyugat-Európában megkezdődött az európai integráció folyamata, amely a gazdasági együttműködésen keresztül a béke fenntartását is szolgálta. A nyugati blokkban a szakszervezetek és a politikai pártok szabad működése a társadalmi érdekegyeztetést is lehetővé tette.",
      "A keleti blokk berendezkedése pártállami rendszerre épült, amelyben egyetlen párt uralta az államot, a gazdaságot és a társadalmi életet. A tervgazdaság központi előírások alapján működött, a KGST pedig a szovjet blokk gazdasági együttműködését szervezte, de a piac szerepét nem pótolta. A szabadságjogok korlátozása, a cenzúra és az állambiztonsági ellenőrzés a rendszer állandó jellemzője volt, az életszínvonal pedig elmaradt a nyugati országokétól. A keleti blokkban a párt a társadalmi szervezeteket is irányította, ezért az önálló érdekérvényesítés lehetőségei korlátozottak voltak.",
@@ -8053,7 +8053,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "Konfliktusok a hidegháború idején",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Az 1948–1949-es berlini blokád során a Szovjetunió lezárta a nyugati szövetségesek szárazföldi útvonalait Nyugat-Berlin felé, a nyugatiak légi híddal látták el a várost. A blokád kudarca megmutatta, hogy a megosztott város státusza erőpróba is volt, a közvetlen háborút azonban mindkét fél elkerülte. Az 1961-ben felépített berlini fal a megosztottságot fizikailag is rögzítette, és a keletnémet menekülés megakadályozását szolgálta. A berlini válságok kezelése a tárgyalás és az erődemonstráció együttesét mutatta a hidegháború gyakorlatában.",
      "Az 1950–1953-as koreai háborúban a két tábor közvetett módon ütközött, az északi kommunista és a déli, amerikai támogatással harcoló erők között. A fegyverszünet a félsziget megosztottságát rögzítette, a konfliktus pedig megmutatta a korlátozott háború logikáját. 1956-ban a szuezi válság a gyarmati hatalmak hanyatlását jelezte, a magyar forradalom leverése pedig a szovjet övezet határait mutatta meg, mert a nyugati hatalmak katonailag nem avatkoztak be. A koreai háború tapasztalata a korlátozott háború elméletét is alakította, mert a felek a konfliktus eszkalációját el kívánták kerülni.",
@@ -8266,17 +8266,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 10,
+    "perc": 13,
     "leiras": "A kialakulás, a jellemzők, a két blokk berendezkedése, a konfliktusok és a felbomlás kifejtve, a bontás minden szempontjára kitérve."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 2,
+    "perc": 3,
     "leiras": "A Truman-doktrína, az ENSZ Alapokmánya és a berlini fal megnyitásáról szóló forrás értelmezése."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A fő okok és következmények összefoglalása, az értékelés lezárása."
    }
   ]
@@ -8315,7 +8315,7 @@ export const EMELT_TETELEK = [
   "targyalas": [
    {
     "cim": "A Rákosi-diktatúra válsága és a forradalom előzményei",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Az 1948-as fordulat éve után a Magyar Dolgozók Pártja egyeduralma, az államosítás és az 1949-es alkotmány szovjet típusú pártállamot hozott létre. Az ÁVH, a koncepciós perek, az internálások és a kitelepítések a félelem eszközével tartották fenn a rendet, Rajk László 1949-es pere és kivégzése a rendszer belső terrorját mutatta. Az egyházüldözés és Mindszenty József bebörtönzése a társadalom jelentős részét fordította szembe a rendszerrel. A pártállam a társadalmi szervezeteket is irányította, ezért az önálló közösségi élet lehetőségei megszűntek.",
      "A tervgazdaság a nehézipar erőltetett fejlesztésére összpontosított, miközben a mezőgazdaság kollektivizálása és a beszolgáltatás súlyos ellátási gondokat okozott. A propaganda a szocialista jövő ígéretével igyekezett legitimálni a rendszert, a valóságban azonban hiány, alacsony életszínvonal és a szabadságjogok elnyomása jellemezte a mindennapokat. A nemzeti függetlenség hiánya, a szovjet csapatok jelenléte és a Rákosi személyi kultusza együtt mélyítette a válságot.",
@@ -8337,7 +8337,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A forradalom menete és a kormánypolitika változásai",
-    "perc": 2,
+    "perc": 3,
     "pontok": [
      "Nagy Imrét október 24-én miniszterelnöknek nevezték ki, első nyilatkozata azonban a felkelést még elítélte, és a szovjet csapatok bevonulását nem akadályozta meg. A kormánypolitika a forradalmi nyomás hatására változott, október 28-án Nagy Imre tűzszünetet hirdetett, a felkelést nemzeti demokratikus mozgalomnak ismerte el, és az ÁVH feloszlatását ígérte. Október 30-án bejelentette a többpártrendszer visszaállítását, a koalíciós kormány megalakulását és a politikai foglyok szabadon bocsátását, Mindszenty József is kiszabadult. A kormány változásai a rádióban elhangzott nyilatkozatokban is követhetők, ezért a források a döntések sorrendjét is rögzítik.",
      "A forradalmi tanácsok, a munkástanácsok és a nemzetőrség a helyi önigazgatás és a rend fenntartásának kísérletei voltak az ország egész területén. A munkástanácsok a gyárak irányítását követelték, a forradalmi bizottságok a helyi közigazgatást szervezték, a nemzetőrség pedig a fegyveres felkelők egy részét fogta össze. Ezek a szervezetek megmutatták, hogy a forradalom nem csupán utcai harc volt, hanem a társadalom önigazgatási kísérlete is. A munkástanácsok követelései között a bérek emelése és a gyárak önigazgatása is szerepelt, ezért a forradalom társadalmi programja is kirajzolódott.",
@@ -8359,7 +8359,7 @@ export const EMELT_TETELEK = [
    },
    {
     "cim": "A megtorlás és a forradalom emlékezete",
-    "perc": 1,
+    "perc": 2,
     "pontok": [
      "A megtorlás során több száz embert végeztek ki, ezreket börtönöztek be, és tízezreket érintett a munkahelyi vagy tanulmányi hátrány. Nagy Imrét és társait 1958-ban titkos perben halálra ítélték és kivégezték, Maléter Pál honvédelmi miniszter is az áldozatok között volt. A perek és kivégzések évekig folytatódtak, ezért a megtorlás nem azonosítható a harcok lezárásával, a rendszer bosszúja hosszú ideig tartott. A kivégzettek között fiatal felkelők és a forradalmi kormány tagjai egyaránt voltak, ezért a megtorlás a társadalom széles rétegeit érintette.",
      "A hivatalos emlékezet évtizedekig ellenforradalomról beszélt, miközben a társadalmi emlékezet a forradalom és szabadságharc értelmezését őrizte a családokban és a közösségekben. 1956 tapasztalata a későbbi Kádár-rendszer óvatosabb, életszínvonalra építő politikáját is befolyásolta, mert a hatalom a társadalmi béke megvásárlásával próbálta elkerülni az újabb felkelést. Nagy Imre és társai 1989. június 16-i újratemetése a rendszerváltoztatás jelképévé vált, és a forradalom értékelése a demokratikus rend legitimációjának részévé vált.",
@@ -8561,17 +8561,17 @@ export const EMELT_TETELEK = [
    },
    {
     "szakasz": "Fő szempontok kifejtése",
-    "perc": 9,
+    "perc": 12,
     "leiras": "A Rákosi-rendszer válsága, a kitörés és a követelések, a kormánypolitika változásai, a szabadságharc és a beavatkozás, végül a megtorlás és az emlékezet kifejtve."
    },
    {
     "szakasz": "Forrásértelmezés",
-    "perc": 3,
+    "perc": 4,
     "leiras": "A 16 pont és az 1949-es alkotmány összevetése, valamint az ENSZ elveinek és a kádári alku forrásának értelmezése."
    },
    {
     "szakasz": "Következtetés",
-    "perc": 1,
+    "perc": 2,
     "leiras": "A fő okok és következmények összefoglalása, az értékelés lezárása."
    }
   ]

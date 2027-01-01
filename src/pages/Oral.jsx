@@ -91,7 +91,7 @@ function TopicList({ all, isTeacher, onChange }) {
       {emeltOk && cur === 'tortenelem' && (
         <section className="panel" style={{ padding: 16, marginTop: 14 }}>
           <h2 style={{ marginTop: 0 }}>🎓 Emelt szóbeli 2027</h2>
-          <p>A hivatalos 2027-es emelt tematika 30 témaköre kidolgozva, 15 perces feleletre méretezve, Cornell-jegyzetekkel és gyakorló időzítővel.</p>
+          <p>A hivatalos 2027-es emelt tematika 30 témaköre kidolgozva, 20 perces feleletre méretezve, Cornell-jegyzetekkel és gyakorló időzítővel.</p>
           <Link className="btn btn-primary" to="/szobeli-emelt">Emelt témakörök megnyitása</Link>
         </section>
       )}
