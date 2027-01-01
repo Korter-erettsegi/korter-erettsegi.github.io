@@ -2,7 +2,7 @@
 // a történelmi atlasz területei (public/terepasztalok/tortatlasz.js)
 export const ATLASZ = ['karpat', 'teuropa', 'tvilag', 'tazsia', 'tgorog', 'tokor', 'tkelet', 'tafrika', 'tamerika'];
 // animációs történelmi térképek: [film, melyik terepasztalon fut] (public/terepasztalok/filmek.js)
-export const FILMEK = { tatarjaras: 'szomszedok', honfoglalas: 'teuropa', torokkor: 'karpat', rakoczi: 'karpat', szabadsagharc: 'karpat', trianon: 'karpat', magyarvilaghaboru: 'karpat', gyarmatositas: 'tvilag', gyarmatokvege: 'tvilag', elsovilaghaboru: 'tvilag', masodikvilaghaboru: 'tvilag' };
+export const FILMEK = { tatarjaras: 'szomszedok', honfoglalas: 'teuropa', arpadkor: 'karpat', matyas: 'karpat', reformkor: 'karpat', otvenhat: 'karpat', rendszervaltas: 'teuropa', torokkor: 'karpat', rakoczi: 'karpat', szabadsagharc: 'karpat', trianon: 'karpat', magyarvilaghaboru: 'karpat', gyarmatositas: 'tvilag', gyarmatokvege: 'tvilag', elsovilaghaboru: 'tvilag', masodikvilaghaboru: 'tvilag' };
 // cél: 'karpat_1526' (terület és év, Kr. e. 'm323'), 'karpat_l30a' (atlasztéma), 'film-tatarjaras'; ismeretlen célnál a Kárpát-medence nyílik
 export function atlaszCel(cel = '') {
   const f = /^film-([a-z]+)$/.exec(cel); if (f && FILMEK[f[1]]) return { film: f[1], src: `./terepasztalok/index.html?t=${FILMEK[f[1]]}&film=${f[1]}` };
@@ -11,7 +11,7 @@ export function atlaszCel(cel = '') {
 }
 // [témakör, [[felirat, cél], ...]]
 export const TEMASOR = [
-  ['Animált térképek: magyar történelem', [['Honfoglalás, kalandozások', 'film-honfoglalas'], ['1241–42: a tatárjárás', 'film-tatarjaras'], ['Harc a török ellen', 'film-torokkor'], ['Rákóczi-szabadságharc', 'film-rakoczi'], ['1848–49', 'film-szabadsagharc'], ['1918–21: Trianon', 'film-trianon'], ['Magyarország, 1938–45', 'film-magyarvilaghaboru']]],
+  ['Animált térképek: magyar történelem', [['Honfoglalás, kalandozások', 'film-honfoglalas'], ['Az Árpád-kor', 'film-arpadkor'], ['1241–42: a tatárjárás', 'film-tatarjaras'], ['Hunyadi Mátyás', 'film-matyas'], ['Harc a török ellen', 'film-torokkor'], ['Rákóczi-szabadságharc', 'film-rakoczi'], ['A reformkor', 'film-reformkor'], ['1848–49', 'film-szabadsagharc'], ['1918–21: Trianon', 'film-trianon'], ['Magyarország, 1938–45', 'film-magyarvilaghaboru'], ['1956', 'film-otvenhat'], ['A rendszerváltás', 'film-rendszervaltas']]],
   ['Animált térképek: a világ', [['A gyarmatosítás', 'film-gyarmatositas'], ['A gyarmatok felbomlása', 'film-gyarmatokvege'], ['Az I. világháború', 'film-elsovilaghaboru'], ['A II. világháború', 'film-masodikvilaghaboru']]],
   ['Ókor', [['Ókori Kelet', 'tkelet_l5'], ['Perzsa Birodalom', 'tokor_l6a'], ['Hellász', 'tgorog_l6b'], ['Görög–perzsa háborúk', 'tgorog_l7a'], ['Nagy Sándor', 'tokor_l7b'], ['Itália', 'tgorog_l8a'], ['Pun háborúk', 'teuropa_l8b'], ['Róma hódításai', 'teuropa_l8d'], ['Római Birodalom', 'teuropa_l9b'], ['Pannonia, Dacia', 'karpat_l11b'], ['Hunok', 'teuropa_l12'], ['Népvándorlás', 'teuropa_l11a'], ['Kereszténység', 'teuropa_l10c']]],
   ['Magyar középkor', [['Vándorlás', 'teuropa_l14a'], ['Honfoglalás', 'karpat_l14b'], ['Kalandozások', 'teuropa_lkal'], ['Szent István', 'karpat_l16a'], ['Tatárjárás', 'karpat_l18b'], ['Tartományurak', 'karpat_l20a'], ['Nagy Lajos', 'teuropa_l20b'], ['Zsigmond', 'karpat_l20c'], ['Hunyadi János', 'karpat_l22a'], ['Mátyás', 'karpat_l22b']]],
