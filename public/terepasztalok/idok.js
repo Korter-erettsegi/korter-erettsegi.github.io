@@ -13,7 +13,7 @@ export const megj = (y) => MEGJ.find((m) => y >= m[0] && y <= m[1])?.[2] || '';
 const jsn = (u) => fetch(u).then((r) => { if (!r.ok) throw Error(u); return r.json(); });
 const mem = new Map(), egyszer = (k, f) => { if (!mem.has(k)) mem.set(k, f().catch((e) => { mem.delete(k); throw e; })); return mem.get(k); };
 const SZ = ['#e3a587', '#b7cc85', '#e8d083', '#94c2c0', '#d69fae', '#b6a8d6', '#a3c6a2', '#e2b56a', '#9fb6dc', '#cfa98a', '#c7d6a0', '#d78f7e'];
-const szin = (s) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return SZ[h % SZ.length]; };
+export const szin = (s) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return SZ[h % SZ.length]; };
 // TopoJSON -> [{n, en, g, sz, c, t}] csak a térképre eső területek
 export function topo(t, box, nevek) {
   const { scale: [kx, ky], translate: [tx, ty] } = t.transform, iv = t.arcs.map((a) => { let x = 0, y = 0; return a.map((p) => [(x += p[0]) * kx + tx, (y += p[1]) * ky + ty]); });
@@ -29,6 +29,8 @@ export function topo(t, box, nevek) {
 function vag(g, [W, S, E, N]) { let l = g; for (const [k, h, j] of [[0, W, 1], [0, E, -1], [1, S, 1], [1, N, -1]]) { const o = []; for (let i = 0; i < l.length; i++) { const a = l[i], b = l[(i + 1) % l.length], x = (a[k] - h) * j >= 0, y = (b[k] - h) * j >= 0; if (x) o.push(a); if (x !== y) { const t = (h - a[k]) / (b[k] - a[k]); o.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } } l = o; } return l; }
 export const tortAdat = () => egyszer('tort', () => jsn('data/tortenelem.json'));
 export const hatarok = (i, box) => egyszer(`h${i}`, async () => topo(await jsn(`../data/hatarok/b_${EVEK[i]}.json`), box, (await tortAdat()).nevek));
+// egy határtérkép államainak neve, a területek felépítése nélkül (gyors keresés több időpontban)
+export const nevei = (i) => egyszer(`n${i}`, async () => new Set(Object.values((await jsn(`../data/hatarok/b_${EVEK[i]}.json`)).objects)[0].geometries.filter((g) => g.arcs).map((g) => (g.properties?.NAME || '').trim())));
 export const foldAdat = () => egyszer('fold', () => jsn('data/foldtort.json'));
 const kepBe = (u) => new Promise((ok, er) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => er(Error(u)); i.src = u; });
 export const foldKep = (k) => egyszer(`f${k}`, () => kepBe(`../foldtortenet/tex/${k === 'd000' ? 'd000hi' : k}.webp`));

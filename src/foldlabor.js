@@ -2,14 +2,21 @@
 // Térkép: [azonosító, felirat]. A '' a GeoFlow világtérkép, a többi a public/magyarorszag és a public/terepasztalok alkalmazása.
 export const TERKEPEK = [
   ['', 'Világtérkép'], ['magyarorszag', 'Magyarország'], ['termeszet', 'Természetföldrajz'], ['kihivas', 'Globális kihívások'], ['felmelegedes', 'Felmelegedés'], ['vilag', 'Világgazdaság'], ['eu', 'Európai Unió'], ['szomszedok', 'Szomszédaink'],
-  ['japan', 'Japán'], ['kina', 'Kína'], ['tigrisek', 'Kistigrisek'], ['usa', 'USA'], ['latin', 'Latin-Amerika'], ['arab', 'Arab térség'], ['afrika', 'Fekete-Afrika'],
+  ['japan', 'Japán'], ['kina', 'Kína'], ['tigrisek', 'Kistigrisek'], ['usa', 'USA'], ['latin', 'Latin-Amerika'], ['arab', 'Arab térség'], ['afrika', 'Fekete-Afrika'], ['tortenelem', 'Történelmi atlasz'], ['animaciok', 'Történelmi animációk'],
 ];
+// animációs történelmi térképek: [film, melyik terepasztalon fut] (public/terepasztalok/filmek.js)
+export const FILMEK = { tatarjaras: 'szomszedok' };
+// a történelmi atlasz területei (public/terepasztalok/tortatlasz.js)
+export const ATLASZ = ['karpat', 'teuropa', 'tvilag', 'tazsia', 'tkelet', 'tafrika', 'tamerika'];
 const LECKE = /^(ora-\d{1,2}-\d{4}|csillagaszat)$/;
 // cél: 'kina', 'kina~r:ovezet' (térkép és réteg), 'eu~o:POL' (országnézet), 'ora-9-1054', 'csillagaszat'; ismeretlen célnál a világtérkép nyílik
 export function celBont(cel = '') {
   if (LECKE.test(cel)) return { id: '', src: `./geoflow/index.html#${cel}` };
   const [id, reteg = ''] = cel.split('~'); const jo = /^((r:|e:)?[a-z0-9_]{1,20}|o:[A-Z]{3})$/.test(reteg) ? reteg : '';
   if (!id || !TERKEPEK.some((t) => t[0] === id)) return { id: '', src: './geoflow/index.html' };
+  if (id === 'animaciok') { const f = FILMEK[reteg] ? reteg : Object.keys(FILMEK)[0]; return { id, src: `./terepasztalok/index.html?t=${FILMEK[f]}&film=${f}` }; }
+  // történelmi atlasz: 'tortenelem~karpat_1526' (terület és év, Kr. e. 'm323'), 'tortenelem~karpat_l30a' (atlasztéma)
+  if (id === 'tortenelem') { const m = /^([a-z]+)_(?:l(\d{2}[ab])|(m?\d{1,4}))$/.exec(reteg), t = m && ATLASZ.includes(m[1]) ? m : null; return { id, src: `./terepasztalok/index.html?t=${t ? t[1] : 'karpat'}${t?.[2] ? `&lap=${t[2]}` : `&ev=${t ? t[3] : 1526}`}` }; }
   const r = jo ? encodeURIComponent(jo) : '';
   return id === 'magyarorszag' ? { id, src: `./magyarorszag/index.html${r ? `?r=${r}` : ''}` } : { id, src: `./terepasztalok/index.html?t=${id}${r ? `&r=${r}` : ''}` };
 }
@@ -47,7 +54,11 @@ export const TANMENET = [
     ['11.', 'Népesség, szolgáltatások', [['Vándorlás', 'kihivas~r:vandor'], ['Népességgondok', 'kihivas~r:nepes'], ['Hajóutak', 'kihivas~r:hajo'], ['Turizmus', 'kihivas~r:turizmus']]],
     ['11.', 'Víz, hulladék, katasztrófák', [['Vízhiány', 'kihivas~r:viz'], ['Hulladék', 'kihivas~r:hulladek'], ['Katasztrófák', 'kihivas~r:katasztrofa'], ['Trópusi ciklonok', 'kihivas~r:ciklon']]] ] },
   { evf: 'Történelem', sor: [
+    ['', 'Atlasz: török kor', [['1526: Mohács', 'tortenelem~karpat_l26b'], ['Két király', 'tortenelem~karpat_l28a'], ['Várháborúk', 'tortenelem~karpat_l28b'], ['Három részre szakadva', 'tortenelem~karpat_l30a'], ['Vallások', 'tortenelem~karpat_l30b'], ['Erdélyi fejedelmek', 'tortenelem~karpat_l32b'], ['A török kiűzése', 'tortenelem~karpat_l36a']]],
+    ['', 'Atlasz: szabadságharcok', [['Rákóczi', 'tortenelem~karpat_l36b'], ['Népek, 1787', 'tortenelem~karpat_l38b'], ['1848 nyár–ősz', 'tortenelem~karpat_l44a'], ['1848–49 tele', 'tortenelem~karpat_l44b'], ['1849 tavasz', 'tortenelem~karpat_l45a'], ['1849 nyár', 'tortenelem~karpat_l45b']]],
+    ['', 'Atlasz: a világ az időben', [['Ókori Kelet', 'tortenelem~tkelet_m1500'], ['Nagy Sándor', 'tortenelem~teuropa_m323'], ['Római Birodalom', 'tortenelem~teuropa_100'], ['Mongol Birodalom', 'tortenelem~tazsia_1279'], ['Amerika, 1492', 'tortenelem~tamerika_1492'], ['Gyarmatok, 1914', 'tortenelem~tvilag_1914'], ['Afrika, 1960', 'tortenelem~tafrika_1960']]],
     ['', 'Európa határai', [['100: Római Birodalom', 'eu~tort100'], ['800: Nagy Károly', 'eu~tort800'], ['1650: a vesztfáliai béke után', 'eu~tort1650'], ['1815: bécsi kongresszus', 'eu~tort1815'], ['1914', 'eu~tort1914'], ['1920', 'eu~tort1920'], ['1945', 'eu~tort1945']]],
+    ['', 'Animált térképek', [['1241–42: a tatárjárás', 'animaciok~tatarjaras']]],
     ['', 'A Kárpát-medence', [['1000', 'szomszedok~tort1000'], ['1492: Mátyás halála után', 'szomszedok~tort1492'], ['1880: a Monarchia', 'szomszedok~tort1880'], ['1920: Trianon', 'szomszedok~tort1920'], ['1938', 'szomszedok~tort1938']]],
     ['', 'A világ', [['1492: felfedezések', 'vilag~tort1492'], ['1880: gyarmatbirodalmak', 'vilag~tort1880'], ['1960: gyarmatok felszabadulása', 'vilag~tort1960']]] ] },
 ];
