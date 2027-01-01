@@ -1,6 +1,8 @@
 // Animációs történelmi térképek. Egy film lépésekből áll; a tartalom a KorTér kidolgozott tételeiből és a követelményből való.
 // oldal: [szín, név]; nyil: {o: oldal, n: felirat, l: útvonal [hossz., szél.], a, b: mettől meddig mozog a lépésen belül (másodperc)}
 // pont: [név, [hossz., szél.], fajta (csata, varos, var), szöveg, mikor jelenjen meg]; ter: terület [név, szín, körvonal]; kam: kivágat [nyugat, dél, kelet, észak]
+import { filmbol } from './filmgyar.js';
+import { ATLASZFILM } from './atlaszfilmek.js';
 export const FILMEK = {
 tatarjaras: { asztal: 'szomszedok', cim: 'A tatárjárás', alcim: '1241–1242, animált térkép', hatar: 1200, orszag: 'Hungary', orszagn: 'Magyar Királyság', atlasz: '18b',
   tobb: [['Horvátország', [[16.4, 46.2], [15.4, 45.7], [14.5, 45.25], [14.9, 44.6], [15.5, 43.95], [16.4, 43.45], [17.3, 43.3], [17.3, 44.2], [16.9, 44.9], [17.6, 45.3], [17.2, 45.9]]]],
@@ -41,3 +43,5 @@ tatarjaras: { asztal: 'szomszedok', cim: 'A tatárjárás', alcim: '1241–1242,
     ['Mi vezetett a muhi vereséghez?', 'A szűk tábort bekerítették, és nyílzáporral támadták', 'A magyar sereg nem érkezett meg a csatába', 'A Sajó áradása elvitte a magyar tábort'],
     ['Mit tanult IV. Béla a tatárjárásból?', 'Kővárakat kell építeni', 'Meg kell szüntetni a lovagi sereget', 'A fővárost Erdélybe kell költöztetni'] ] },
 };
+// az atlasz témáiból összeállított filmek
+for (const [id, f] of Object.entries(ATLASZFILM)) FILMEK[id] = filmbol(f);

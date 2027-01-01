@@ -26,7 +26,7 @@ export default function Toriatlasz() {
   }, []);
   // az animáció „Vissza a térképhez” gombja az atlasz azonos évére vált
   useEffect(() => {
-    const uz = (e) => { const c = e.origin === location.origin && /~tort(m?\d{1,4})$/.exec(e.data?.foldlabor || ''); if (c) nav(`/tori-atlasz/karpat_${c[1]}`); };
+    const uz = (e) => { const c = e.origin === location.origin && /~tort(m?\d{1,4})$/.exec(e.data?.foldlabor || ''); if (c) nav(`/tori-atlasz/karpat_${c[1]}`); const a = e.origin === location.origin && e.data?.atlaszcel; if (typeof a === 'string') nav(`/tori-atlasz/${a}`); };
     addEventListener('message', uz);
     return () => removeEventListener('message', uz);
   }, [nav]);
@@ -38,7 +38,7 @@ export default function Toriatlasz() {
         <h1>Történelmi atlasz</h1>
         <nav aria-label="Nézetek">
           <button type="button" aria-current={film ? undefined : 'page'} onClick={() => film && megnyit('karpat_1526')}>Atlasz</button>
-          <button type="button" aria-current={film ? 'page' : undefined} onClick={() => !film && megnyit('film-tatarjaras')}>Animált térkép</button>
+          <button type="button" aria-current={film ? 'page' : undefined} aria-expanded={panel} onClick={() => setPanel(!panel)}>Animált térképek</button>
         </nav>
         <button ref={gomb} type="button" className="ta-tm" aria-expanded={panel} onClick={() => setPanel(!panel)}>Témák</button>
       </div>
