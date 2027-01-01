@@ -33,3 +33,5 @@ Kivétel: a fenti fájlok és a két útvonal és a menüpontok (`src/App.jsx`),
 ## Telefon
 
 `public/foldlabor/telefon.css` és a `lebego.js` közösen adják a telefonos elrendezést. `body.allo`: álló (panel alul, gombok sorban), `body.fek`: fekvő (panel jobb oldalt, menü a fejlécben), `body.szeles`: tábla, táblagép. A térképmotorok a `window.SZABAD()` hívással kérdezik le a panelek és sávok közti szabad területet.
+
+Tanári módban a feladat csak a témasáv „Feladat” gombjára (`data-fe`) nyílik. A `tn-le` osztály jelzi, hogy csukva van, ilyenkor a térképé a teljes szélesség.

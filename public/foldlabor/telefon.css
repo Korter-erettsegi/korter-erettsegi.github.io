@@ -19,7 +19,6 @@ body.lebeg:is(.allo,.fek).lb-szuk :is(.lb-pad,.lb-osz,.lb-fo){display:none!impor
 /* panel bezárása és a tanári feladat visszahozása */
 body:is(.allo,.fek) .lb-zar{display:none!important}body.lebeg:is(.allo,.fek).lb-csuk .lb-zar{display:grid!important;place-items:center;width:42px;min-height:42px;padding:0;border-radius:50%;font-size:0;z-index:12;box-shadow:0 2px 10px #0007}.lb-zar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;pointer-events:none}
 body:is(.allo,.fek) :is(#jobb,#bal,#left,#right)>:first-child,body:is(.allo,.fek) #tn>:is(small,h2){padding-right:46px}
-.lb-fel{position:fixed;z-index:8;display:none;left:8px;min-height:42px;padding:0 16px;border:0;border-radius:21px;background:#f2ca7b;color:#2b2208;font:800 16px/1 'Sofia Sans Condensed',sans-serif;box-shadow:0 4px 18px #0008;cursor:pointer}body.lebeg:is(.allo,.fek).lb-felad .lb-fel{display:block}
 body.lebeg:is(.allo,.fek).tn-le #tn{display:none}
 /* témasáv */
 body:is(.allo,.fek) #tn-temak,body:is(.allo,.fek).osztaly #temak{height:46px;padding:4px 8px 0;gap:6px;scrollbar-width:none}body:is(.allo,.fek) :is(#tn-temak,#temak) button{min-height:38px;height:38px;padding:0 11px;font-size:14px}body:is(.allo,.fek) :is(#tn-temak,#temak)::-webkit-scrollbar{display:none}
@@ -53,3 +52,10 @@ body.gl.allo.osztaly :is(#bal,#jobb){top:auto!important}
 body.gf:is(.allo,.fek) :is(#left,#right)>:first-child{margin-right:46px;padding-right:0}
 /* nagy érintőképernyő: a térkép saját eszköztára mellett csak a mozgató nyilak kellenek */
 body.szeles .lb-pad{left:var(--lb-bal,10px)}body.szeles :is(.lb-osz,.lb-fo){right:var(--lb-jobb,10px)}body.szeles:not(.gf) .lb-osz,body.szeles .lb-osz [data-g=eszk]{display:none!important}
+/* tanári mód: a „Feladat” gomb a témasáv végén, mindig látható; csukott feladatnál a térképé a teljes szélesség */
+:is(#temak,#tn-temak) .fe{position:sticky;right:0;flex:0 0 auto!important;background:var(--gl-acc,var(--acc))!important;border-color:var(--gl-acc,var(--acc))!important;color:var(--gl-on,var(--onacc))!important;font-weight:800!important;box-shadow:-12px 0 12px -4px #14232e,10px 0 0 0 #14232e}body #temak,body #tn-temak{padding-right:0!important}:is(#temak,#tn-temak) .fe{margin-right:8px}:is(#temak,#tn-temak) .fe[aria-pressed=true]{background:var(--gl-accbg,var(--accbg))!important;color:var(--gl-acc,var(--acc))!important}
+body.osztaly.tn-le:not(.adatlap) #tn{display:none}
+body:not(.allo):not(.fek).osztaly.tn-le:not(.adatlap):not(.gl){--jobb:-12px}body:not(.allo):not(.fek).osztaly.tn-le:not(.adatlap) #jobb{display:none}
+body.gl:not(.allo):not(.fek).osztaly.tn-le:not(.adatlap) #nez{right:12px}body.gl:not(.allo):not(.fek).osztaly.tn-le:not(.adatlap) :is(#szel,#foly,#ido){right:76px}body.gl:not(.allo):not(.fek).osztaly.tn-le:not(.adatlap) #jel{max-width:calc(100vw - 100px)}
+body.gl.gf:not(.allo):not(.fek).osztaly.tn-le:not(.adatlap) #app{grid-template-columns:0 1fr 0!important}body.gl.gf:not(.allo):not(.fek).osztaly.tn-le:not(.adatlap) #app #right{display:none}
+body.szeles.lb-csuk .lb-zar{display:grid;place-items:center;width:42px;min-height:42px;padding:0;border-radius:50%;font-size:0;z-index:12;box-shadow:0 2px 10px #0007}body.szeles.osztaly :is(#jobb,#right)>:first-child,body.szeles #tn>:is(small,h2){padding-right:46px}
