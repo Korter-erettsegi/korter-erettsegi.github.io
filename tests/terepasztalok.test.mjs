@@ -6,7 +6,7 @@ import { ASZTALOK, MUTATOK, SKALA } from '../public/terepasztalok/asztalok.js';
 import { EV, EVEK, evIndex, korban, kulsoRajz, OVEK, topo } from '../public/terepasztalok/idok.js';
 import { FOGALOM, keres, nevek, retegHozza } from '../public/terepasztalok/tananyag.js';
 import { FILMEK } from '../public/terepasztalok/filmek.js';
-import { evBe, evHely, helyEv, KARPAT, karpatIdo, TORTASZTAL } from '../public/terepasztalok/tortatlasz.js';
+import { evBe, evHely, helyEv, KARPAT, karpatIdo, lapA, temaKor, TORTASZTAL } from '../public/terepasztalok/tortatlasz.js';
 import { FAJTA, HELY, TEMAK } from '../public/terepasztalok/tortlapok.js';
 import { ATLASZ, FILMEK as FILMLAP, TANMENET, TERKEPEK, celBont } from '../src/foldlabor.js';
 
@@ -38,7 +38,7 @@ test('Tanmenet: minden gomb létező térképre és rétegre mutat', () => {
   assert.equal(TERKEPEK.length, Object.keys(ASZTALOK).length + 4);
   for (const [, t, l] of TANMENET.flatMap((e) => e.sor)) for (const [, cel] of l) {
     const [id, r] = cel.split('~'), b = celBont(cel); assert.equal(b.id, id, `${t}: ${cel}`);
-    if (id === 'tortenelem') { const [hol, mi] = r.split('_'); assert.ok(TORTASZTAL[hol] && b.src.includes(`t=${hol}&`), cel); if (mi[0] === 'l') assert.ok(TEMAK.some((t) => t.id === mi.slice(1)), cel); else assert.ok(evBe(mi.replace('m', '-')) !== null, cel); continue; }
+    if (id === 'tortenelem') { const [hol, mi] = r.split('_'); assert.ok(TORTASZTAL[hol] && b.src.includes(`t=${hol}&`), cel); if (mi[0] === 'l') assert.ok(b.src.includes(`lap=${mi.slice(1)}`) && TEMAK.some((t) => t.id === mi.slice(1) && lapA(t) === hol), cel); else assert.ok(evBe(mi.replace('m', '-')) !== null, cel); continue; }
     if (id === 'animaciok') { assert.ok(b.src.endsWith(`film=${r}`) && FILMEK[r], cel); continue; }
     if (r) { assert.ok(b.src.includes('r='), cel); assert.ok(id === 'magyarorszag' ? new RegExp(`[{,\\n]${r}:(\\{|\\[|mr\\()`).test(hu) : reteg(ASZTALOK[id], r), cel); }
   }
@@ -142,14 +142,19 @@ test('történelmi atlasz: területek, idővonal, témák', () => {
   for (const y of [-3000, -490, 1, 476, 1000, 1526, 1849, 1914, 2010]) assert.ok(Math.abs(helyEv(evHely(y)) - y) <= 1, y);
   assert.equal(evBe('Kr. e. 490'), -490); assert.equal(evBe('1526'), 1526); assert.equal(evBe('alma'), null); assert.equal(evBe('0'), null);
   // 1527 és 1918 között minden évnek pontosan egy felosztása van, létező területekkel
-  for (let y = 1527; y <= 1918; y++) assert.equal(KARPAT.filter((k) => y >= k[0] && y <= k[1]).length, 1, y);
+  for (let y = 1527; y <= 1944; y++) if (y !== 1919) assert.equal(KARPAT.filter((k) => y >= k[0] && y <= k[1]).length, 1, y);
   assert.equal(karpatIdo(1526), undefined);
   for (const k of KARPAT) for (const [f, r] of k[2]) assert.ok(K[f]?.[r]?.length, `${f} ${r}`);
+  const AB = json('foldlabor/abrak.json');
+  assert.equal(new Set(TEMAK.map((t) => t.id)).size, TEMAK.length);
   for (const t of TEMAK) {
     assert.ok(t.be >= t.ev[0] && t.be <= t.ev[1] && t.x && t.pont.length, t.id);
     for (const [f, r] of t.ter) assert.ok(K[f]?.[r]?.length, `${t.id} ${f} ${r}`);
-    for (const [o, , l] of t.nyil) { assert.ok(t.old[o], t.id); for (const h of l.split(', ')) assert.ok(HELY[h], `${t.id} ${h}`); }
-    for (const p of t.pont) { assert.ok(HELY[p[0]] && FAJTA[p[1]] && p[3], `${t.id} ${p[0]}`); assert.ok(!p[4] || t.old[p[4]], `${t.id} ${p[0]}`); }
+    const A = TORTASZTAL[lapA(t)], [w, d, k, e] = JSON.parse(readFileSync(new URL(`../public/terepasztalok/data/${A.adat}.json`, import.meta.url))).box, bent = (p) => p[0] >= w && p[0] <= k && p[1] >= d && p[1] <= e;
+    assert.ok(temaKor(t) >= 0 && bent(t.kam.slice(0, 2)) && bent(t.kam.slice(2)) && t.kam[0] < t.kam[2] && t.kam[1] < t.kam[3], t.id); assert.ok(AB.tort.some((x) => x[1] === (t.src || t.id)), t.id);
+    const van_ = t.all ? new Set(topo(JSON.parse(readFileSync(new URL(`../public/data/hatarok/b_${EVEK[evIndex(t.be)]}.json`, import.meta.url))), [w, d, k, e], {}).map((o) => o.en)) : null; for (const a of t.all || []) assert.ok(a[0].some((n) => van_.has(n)), `${t.id} ${a[2]}`);
+    for (const [o, , l] of [...t.nyil, ...(t.von || [])]) { assert.ok(t.old[o], t.id); for (const h of l.split(', ')) { const q = HELY[h] || h.split(' ').map(Number); assert.ok(q.length === 2 && q.every(Number.isFinite) && bent(q), `${t.id} ${h}`); } }
+    for (const p of t.pont) { assert.ok(bent(HELY[p[0]] || [999, 0]), `${t.id} ${p[0]}`); assert.ok(HELY[p[0]] && FAJTA[p[1]] && p[3], `${t.id} ${p[0]}`); assert.ok(!p[4] || t.old[p[4]], `${t.id} ${p[0]}`); }
   }
   assert.ok(!/vármegye/i.test(JSON.stringify(TEMAK) + JSON.stringify(KARPAT)));
 });
