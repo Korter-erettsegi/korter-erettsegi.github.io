@@ -21,8 +21,9 @@ A = dict(
  tigrisek=((91, -11.5, 143, 44), .025, 6, '10', None), usa=((-127, 23.5, -65, 51), .02, 6, '10', 'US'),
  latin=((-118, -56, -33, 33.5), .045, 5, '10', None), arab=((24, 11, 65, 43), .025, 7, '10', None),
  afrika=((-20, -36, 54, 38), .04, 5, '10', None),
- teuropa=((-25, 22, 62, 72), .05, 5, '10', None), tazsia=((24, -11, 150, 62), .07, 4, '10', None), tamerika=((-170, -56, -30, 72), .09, 4, '10', None))
-CSAK = sys.argv[2].split(',') if len(sys.argv) > 2 else None  # például: teuropa,tazsia,tamerika
+ teuropa=((-25, 22, 62, 72), .05, 5, '10', None), tazsia=((24, -11, 150, 62), .07, 4, '10', None), tamerika=((-170, -56, -30, 72), .09, 4, '10', None),
+ tokor=((16, 12, 80, 50), .05, 5, '10', None), tgorog=((6, 33, 33, 47), .012, 7, '10', None))
+CSAK = sys.argv[2].split(',') if len(sys.argv) > 2 else None  # például: teuropa,tazsia,tamerika,tokor,tgorog
 kod = {'SDS': 'SSD', 'SAH': 'ESH', 'PSX': 'PSE', 'KOS': 'XKX'}
 orsz = {c['a']: c for c in J(G / 'stats/countries.json')}
 forr = {'10': [(f['properties']['ADM0_A3'], make_valid(shape(f['geometry']))) for f in J(R / 'c10.json')['features']]}
