@@ -25,7 +25,7 @@ export default function GombSor({ cim, sorok, className = '' }) {
 export const HUB_SOROK = {
   gyakorlok: [
     ['Tanulási út', ['/tanulasi-ut']],
-    ['Érettségi', ['/erettsegi-feladatok', '/esszemuhely', '/szobeli', '/szobeli-emelt']],
+    ['Érettségi', ['/felkeszito', '/erettsegi-feladatok', '/esszemuhely', '/szobeli', '/szobeli-emelt']],
     ['Térkép', ['/erettsegi-feladatok/topografia', '/topografia']],
     ['Feladatok', ['/feladatok']],
   ],

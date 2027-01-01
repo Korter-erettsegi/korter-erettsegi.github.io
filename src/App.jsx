@@ -96,6 +96,7 @@ const TopicPage = lazy(() => import('./pages/Topics.jsx').then((m) => ({ default
 const SubtopicPage = lazy(() => import('./pages/Topics.jsx').then((m) => ({ default: m.SubtopicPage })));
 const MyProgress = lazy(() => import('./pages/MyProgress.jsx'));
 const TanulasiUt = lazy(() => import('./pages/TanulasiUt.jsx'));
+const Felkeszito = lazy(() => import('./pages/Felkeszito.jsx'));
 const ErettsegiStat = lazy(() => import('./pages/ErettsegiStat.jsx'));
 const Latogatottsag = lazy(() => import('./pages/Latogatottsag.jsx'));
 const Konyv = lazy(() => import('./pages/Konyv.jsx'));
@@ -256,6 +257,7 @@ function ProfileMenu({ onClose, sheet }) {
       {oral && <Link role="menuitem" to="/szobeli" className="ah-menu-oral" onClick={() => { oral.go(); onClose(); }}><MenuIcon name="diasorok" /><span>Szóbeli témakörök<small>{oral.which}</small></span></Link>}
       {has('korszakok') && <Link role="menuitem" to="/korszakok" onClick={onClose}><MenuIcon name="tanulok" />Korszakok</Link>}
       <Link role="menuitem" to="/tanulasi-ut" onClick={onClose}><MenuIcon name="iranytu" />Tanulási út</Link>
+      {ok.includes('tortenelem') && <Link role="menuitem" to="/felkeszito" onClick={onClose}><MenuIcon name="erettsegi" />Érettségi felkészítő</Link>}
       {savaria && <Link role="menuitem" to="/savaria" onClick={onClose}><MenuIcon name="iskola" />Savaria felkészülés</Link>}
       {ok.includes('tortenelem') && <Link role="menuitem" to="/tori-atlasz" onClick={onClose}><MenuIcon name="terkep" />Történelmi atlasz</Link>}
       {geo && <Link role="menuitem" to="/geoflow" onClick={onClose}><MenuIcon name="foldgomb" />GeoFlow Földlabor</Link>}
@@ -491,7 +493,7 @@ function NotFound() {
 }
 
 // Útvonaljelző és billentyűzetes irányítás (Alt+1..5 a főmenühöz)
-const CRUMB = { '/tanulok': 'Tanulok', '/gyakorlok': 'Gyakorlok', '/jatek': 'Játék', '/tanulasi-ut': 'Tanulási út', '/haladasom': 'Haladásom', '/tananyagok': 'Tananyagok', '/konyv': 'Könyv', '/tanulas': 'Leckék', '/esszemuhely': 'Esszéműhely', '/szobeli': 'Szóbeli témakörök', '/korszakok': 'Korszakok', '/erettsegi-fogalmak': 'Érettségi fogalmak', '/erettsegi-feladatok': 'Érettségi feladatok', '/pontszamito': 'Pontszámító', '/uzenofal': 'Üzenőfal' };
+const CRUMB = { '/tanulok': 'Tanulok', '/gyakorlok': 'Gyakorlok', '/jatek': 'Játék', '/tanulasi-ut': 'Tanulási út', '/felkeszito': 'Érettségi felkészítő', '/haladasom': 'Haladásom', '/tananyagok': 'Tananyagok', '/konyv': 'Könyv', '/tanulas': 'Leckék', '/esszemuhely': 'Esszéműhely', '/szobeli': 'Szóbeli témakörök', '/korszakok': 'Korszakok', '/erettsegi-fogalmak': 'Érettségi fogalmak', '/erettsegi-feladatok': 'Érettségi feladatok', '/pontszamito': 'Pontszámító', '/uzenofal': 'Üzenőfal' };
 function Breadcrumb() {
   const { isTeacher, student } = useAuth();
   const loc = useLocation();
@@ -637,6 +639,7 @@ function AppRoutes() {
       <Route path="/temakor/:key/:sub" element={<SubtopicPage />} />
       <Route path="/haladasom" element={<MyProgress />} />
       <Route path="/tanulasi-ut" element={<TanulasiUt />} />
+      <Route path="/felkeszito" element={<Felkeszito />} />
       <Route path="/konyv" element={<Konyv />} />
       <Route path="/sugo" element={<Sugo />} />
       <Route path="/tanulj-tanulni" element={<LearnToLearn />} />
