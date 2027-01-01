@@ -2645,7 +2645,7 @@ html:has(.room-backdrop) { background: var(--bg); }
   body.iv-printing .iv-printcards { display: block; }
   .iv-sheet { display: grid; grid-template-columns: repeat(3, 1fr); break-after: page; } .iv-sheet:last-child { break-after: auto; }
   .iv-pcard { height: 87mm; border: 1px dashed #666; text-align: center; font: bold 85pt/1.6 Georgia, serif; color: #000; }
-  .iv-pcard span { display: block; font: 14pt system-ui, sans-serif; }
+  .iv-pcard span { display: block; font: 14pt system-ui, sans-serif; } .iv-pcard small { display: block; margin-top: 2mm; font-size: 8pt; color: #555; }
 }
 .arena-bots { margin: 8px 0; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--card, #fff) 80%, #2f5d9b 20%); }
 .arena-pl-x { margin-left: 6px; border: 0; background: transparent; color: inherit; cursor: pointer; font-weight: 700; }

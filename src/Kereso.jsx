@@ -1,5 +1,5 @@
 // Egy kereső mindenhez: leckék, fogalmak (lexikon), szóbeli tételek, érettségi feladatok, topográfia.
-// A diák témát keres (pl. „Anjou”, „monszun”, „1848”), nem menüpontot – a találatok csoportosítva jönnek.
+// A diák témát keres (pl. „Anjou”, „1848”), nem menüpontot – a találatok csoportosítva jönnek.
 import { lapCim } from './fajlJegy.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -7,7 +7,7 @@ import { supabase } from './supabase.js';
 import { loadLexikaAll, normalize } from './data.js';
 import { useAuth } from './App.jsx';
 import { useFeatures, useEmeltAccess, useDemikAccess } from './features.js';
-import { useAllowed } from './subject.jsx';
+import { useAllowed, useSubject } from './subject.jsx';
 import { EMELT_MID, DEMIK_MID } from './subject.jsx';
 
 const abs = lapCim;
@@ -50,6 +50,9 @@ export default function Kereso({ autoFocus = false, compact = false, elore = '' 
   const { isTeacher, student } = useAuth();
   const has = useFeatures();
   const ok = useAllowed();
+  // mindig csak a kiválasztott tantárgyban keres
+  const [valasztott] = useSubject();
+  const targy = ok.includes(valasztott) ? valasztott : ok[0] || 'tortenelem';
   const [q, setQ] = useState('');
   const [idx, setIdx] = useState(null);
   const [open, setOpen] = useState(false);
@@ -68,24 +71,24 @@ export default function Kereso({ autoFocus = false, compact = false, elore = '' 
     const nq = normalize(q.trim());
     if (!idx || nq.length < 2) return [];
     const words = nq.split(/\s+/).filter(Boolean);
-    const hits = idx.filter((r) => (!r.s || ok.includes(r.s)) && words.every((w) => r.n.includes(w)));
+    const hits = idx.filter((r) => (!r.s || r.s === targy) && words.every((w) => r.n.includes(w)));
     // a címben (elején) talált előrébb
     const score = (r) => { const t = normalize(r.t); return (elore && r.to.includes(elore) ? -10 : 0) + (t.startsWith(words[0]) ? 0 : t.includes(words[0]) ? 1 : 2); };
     const by = {};
     hits.sort((a, b) => score(a) - score(b)).forEach((r) => { (by[r.g] ||= []).push(r); });
     return Object.keys(GROUPS).filter((g) => by[g]).map((g) => [g, by[g]]);
-  }, [q, idx, ok, elore]);
+  }, [q, idx, targy, elore]);
   const first = res[0]?.[1]?.[0];
   return (
     <div className={`kereso${compact ? ' compact' : ''}`} ref={box}>
-      <input type="search" value={q} autoFocus={autoFocus} placeholder={elore ? '🔍 Mit keresel? (pl. prompt, PRISMA, szerzői jog)' : '🔍 Mit keresel? (pl. Anjou, monszun, 1848, korfa)'}
+      <input type="search" value={q} autoFocus={autoFocus} placeholder={elore ? '🔍 Mit keresel? (pl. prompt, PRISMA, szerzői jog)' : (targy === 'foldrajz' ? '🔍 Mit keresel? (pl. monszun, korfa, Duna)' : '🔍 Mit keresel? (pl. Anjou, 1848, reformáció)')}
         onFocus={() => { load(); setOpen(true); }} onChange={(e) => { setQ(e.target.value); setOpen(true); load(); }}
         onKeyDown={(e) => { if (e.key === 'Enter' && first) { setOpen(false); nav(first.to); } if (e.key === 'Escape') setOpen(false); }}
         aria-label="Keresés a KorTérben" />
       {open && q.trim().length >= 2 && (
         <div className="kereso-res" role="listbox">
           {!idx && <p className="muted">Keresés előkészítése…</p>}
-          {idx && !res.length && <p className="muted">Nincs találat. Próbálj rövidebb szót (pl. „Anjou” az „Anjou-kor” helyett).</p>}
+          {idx && !res.length && <p className="muted">{targy === 'foldrajz' ? 'Nincs találat a földrajzban. Próbálj rövidebb szót.' : 'Nincs találat a történelemben. Próbálj rövidebb szót (pl. „Anjou” az „Anjou-kor” helyett).'}</p>}
           {res.map(([g, list]) => (
             <div key={g} className="kereso-g">
               <b>{GROUPS[g]} <span className="muted">({list.length})</span></b>
