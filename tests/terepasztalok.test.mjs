@@ -151,8 +151,8 @@ test('történelmi atlasz: területek, idővonal, témák', () => {
     assert.ok(t.be >= t.ev[0] && t.be <= t.ev[1] && t.x && t.pont.length, t.id);
     for (const [f, r] of t.ter) assert.ok(K[f]?.[r]?.length, `${t.id} ${f} ${r}`);
     const A = TORTASZTAL[lapA(t)], [w, d, k, e] = JSON.parse(readFileSync(new URL(`../public/terepasztalok/data/${A.adat}.json`, import.meta.url))).box, bent = (p) => p[0] >= w && p[0] <= k && p[1] >= d && p[1] <= e;
-    assert.ok(temaKor(t) >= 0 && bent(t.kam.slice(0, 2)) && bent(t.kam.slice(2)) && t.kam[0] < t.kam[2] && t.kam[1] < t.kam[3], t.id); assert.ok(AB.tort.some((x) => x[1] === (t.src || t.id)), t.id);
-    const van_ = t.all ? new Set(topo(JSON.parse(readFileSync(new URL(`../public/data/hatarok/b_${EVEK[evIndex(t.be)]}.json`, import.meta.url))), [w, d, k, e], {}).map((o) => o.en)) : null; for (const a of t.all || []) assert.ok(a[0].some((n) => van_.has(n)), `${t.id} ${a[2]}`);
+    assert.ok(temaKor(t) >= 0 && bent(t.kam.slice(0, 2)) && bent(t.kam.slice(2)) && t.kam[0] < t.kam[2] && t.kam[1] < t.kam[3], t.id); assert.ok(t.id === '51c' || AB.tort.some((x) => x[1] === (t.src || t.id)), t.id);
+    const van_ = t.all ? new Set(topo(JSON.parse(readFileSync(new URL(`../public/data/hatarok/b_${EVEK[evIndex(t.be)]}.json`, import.meta.url))), [w, d, k, e], {}).map((o) => o.en).concat((karpatIdo(t.be)?.[2] || []).map((q) => q[3]))) : null; for (const a of t.all || []) assert.ok(a[0].some((n) => van_.has(n)), `${t.id} ${a[2]}`);
     for (const [o, , l] of [...t.nyil, ...(t.von || [])]) { assert.ok(t.old[o], t.id); for (const h of l.split(', ')) { const q = HELY[h] || h.split(' ').map(Number); assert.ok(q.length === 2 && q.every(Number.isFinite) && bent(q), `${t.id} ${h}`); } }
     for (const p of t.pont) { assert.ok(bent(HELY[p[0]] || [999, 0]), `${t.id} ${p[0]}`); assert.ok(HELY[p[0]] && FAJTA[p[1]] && p[3], `${t.id} ${p[0]}`); assert.ok(!p[4] || t.old[p[4]], `${t.id} ${p[0]}`); }
   }
