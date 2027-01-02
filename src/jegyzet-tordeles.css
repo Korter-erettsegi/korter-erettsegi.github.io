@@ -1,0 +1,14 @@
+/* Cornell-jegyzet: balra zárt sorok, a szavakat nem választja el, az évszámok és dátumok egyben maradnak. A két alkalmazásban azonos. */
+html body .cornell.cn2-sheet :is(.cornell-cue, .cornell-notes, .cn2-sum) :is(p, li, blockquote, div, b, span),
+html body .cornell.cn2-sheet :is(.cornell-cue, .cornell-notes, .cn2-sum),
+html body .cn2-cards :is(.cn2-front, .cn2-backside, .cn2-backside li) {
+  -webkit-hyphens: none;
+  hyphens: none;
+  overflow-wrap: break-word; /* csak a sornál is hosszabb szó törhet meg */
+}
+html body .cornell.cn2-sheet :is(.cornell-notes, .cn2-sum) :is(p, li, blockquote, .cn2-cell) {
+  text-align: left;
+  text-align-last: auto;
+  text-wrap: pretty; /* ne maradjon egyetlen szó az utolsó sorban */
+}
+html body .cornell.cn2-sheet strong.req-evszam { white-space: nowrap; }

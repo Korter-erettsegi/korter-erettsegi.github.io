@@ -5,6 +5,7 @@ import App from './App.jsx';
 import './styles.css';
 import { lablecIndit } from './nyomtatas/lablec.js';
 import './ui/ui.css';
+import './jegyzet-tordeles.css';
 import './nyitooldal.css';
 import './fabAutoHide.js';
 import { initSentry } from './sentry.js';

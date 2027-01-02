@@ -46,7 +46,7 @@
 .tb-shell .tb-cards:has(.tb-card:hover) .tb-card:not(:hover) { opacity: .45; }
 .tb-shell .tb-num { font-size: 10.5px; font-weight: 600; color: #7C869A; line-height: 1.1; letter-spacing: .02em; }
 .tb-shell .tb-card.done .tb-num { color: #34D399; }
-.tb-shell .tb-title { font-size: 12.5px; font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tb-shell .tb-title { font-size: 12.5px; font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* lebegő súgó: teljes cím, évszámok, korszak, érettségi témakör */
 .tb-shell .tb-tip { position: fixed; z-index: 1000; max-width: 320px; padding: 10px 12px; background: #1B2130; color: #E6EAF2; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; box-shadow: 0 12px 32px rgb(0 0 0 / .5); font: 13px/1.4 var(--sans); pointer-events: none; }
@@ -110,3 +110,31 @@
 .tb-shell .timebands-wrap.tb-grabbing, .tb-shell .timebands-wrap.tb-grabbing * { cursor: grabbing !important; }
 .tb-shell .timebands-wrap.tb-grabbing .tb-card { transform: none; pointer-events: none; }
 .tb-shell .timebands-wrap .tb-card { cursor: pointer; }
+
+/* korszaknézet és lista: nagy betű, teljes címek, belső görgetés nélkül */
+.tb-shell .ke { color: var(--fg); font-family: var(--sans); }
+.tb-shell .ke :is(ul) { list-style: none; margin: 0; padding: 0; }
+.tb-shell .ke :is(h3, h4) { margin: 0 0 10px; color: var(--fg); font-family: var(--sans); text-align: left; }
+.tb-shell .ke h3 { font-size: 1.3rem; padding-left: 10px; border-left: 5px solid var(--acc); }
+.tb-shell .ke h4 { font-size: 1.05rem; }
+.tb-shell .ke-sav { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 18px; }
+.tb-shell .ke-sav button { display: grid; gap: 2px; min-height: 60px; padding: 10px 14px; text-align: left; font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-top: 5px solid var(--acc); border-radius: 10px; cursor: pointer; }
+.tb-shell .ke-sav button b { font-size: 1.05rem; } .tb-shell .ke-sav button small { font-size: .85rem; color: var(--muted); }
+.tb-shell .ke-sav button.on { outline: 3px solid var(--acc); outline-offset: -1px; }
+.tb-shell .ke-korszak { margin-bottom: 24px; }
+.tb-shell .ke-oszlopok { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 22px; align-items: start; }
+.tb-shell .ke-oszlopok ul { display: grid; gap: 10px; }
+.tb-shell .ke-lecke { display: grid; gap: 3px; padding: 12px 16px; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--acc); border-radius: 10px; text-decoration: none; }
+.tb-shell .ke-lecke b { font-size: 1.08rem; font-weight: 600; line-height: 1.4; } .tb-shell .ke small { font-size: .88rem; color: var(--muted); }
+.tb-shell .ke a:is(:hover, :focus-visible) b { text-decoration: underline; text-underline-offset: 3px; }
+.tb-shell .ke :is(a, button):focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+.tb-shell .kl section { margin-bottom: 24px; } .tb-shell .kl li { border-bottom: 1px solid var(--border); }
+.tb-shell .kl-sor { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 18px; padding: 12px 4px; color: var(--fg); text-decoration: none; }
+.tb-shell .kl-sor b { flex: 1 1 320px; min-width: 0; font-size: 1.05rem; font-weight: 600; line-height: 1.4; }
+.tb-shell.tb-full .ke { flex: 1; min-height: 0; overflow: auto; padding: 14px; background: var(--bg); border-radius: 12px; }
+
+/* az idővonalon kiválasztott lecke ablaka */
+.tb-shell .ka-hatter { position: fixed; inset: 0; z-index: 4200; display: grid; place-items: center; padding: 16px; background: rgb(0 0 0 / .55); }
+.tb-shell .ka { box-sizing: border-box; width: min(560px, 100%); max-height: 86vh; overflow: auto; padding: 20px 22px; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-top: 6px solid var(--acc); border-radius: 14px; font-family: var(--sans); }
+.tb-shell .ka small { font-size: .9rem; color: var(--muted); } .tb-shell .ka h3 { margin: 6px 0 10px; font-size: 1.35rem; line-height: 1.35; color: var(--fg); text-align: left; }
+.tb-shell .ka p { margin: 0 0 14px; line-height: 1.5; } .tb-shell .ka-gombok { display: flex; flex-wrap: wrap; gap: 10px; }

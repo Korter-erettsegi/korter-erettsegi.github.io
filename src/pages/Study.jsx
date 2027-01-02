@@ -177,7 +177,7 @@ export function StudyHome() {
             </select>
           );
         })()}
-        <span className="small muted">{subj === 'foldrajz' ? '✓ = már feldolgoztad.' : 'Görgesd az idővonalat, vagy tedd teljes képernyőre. ✓ = már feldolgoztad.'}</span>
+        <span className="small muted">{subj === 'foldrajz' ? '✓ = már feldolgoztad.' : alt ? '✓ = már feldolgoztad.' : 'Nézd korszakonként, listában vagy idővonalon. ✓ = már feldolgoztad.'}</span>
       </div>
 
       {mats && subj === 'tortenelem' && !alt && <TimeBands chapters={shown} done={done} />}

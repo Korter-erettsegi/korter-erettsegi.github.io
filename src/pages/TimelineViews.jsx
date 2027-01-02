@@ -1,5 +1,5 @@
 // Tanulás – a tananyag áttekintő nézetei egységes, sötét, letisztult megjelenéssel:
-//  - TimeBands: történelem (érettségi) – időskálás idővonal, egyetemes és magyar sáv
+//  - TimeBands: történelem (érettségi) – három nézet: korszakonként, listában vagy időskálás idővonalon
 //  - LessonGrid: történelem 5–8. és földrajz 9–11. – témakör-oszlopok, sávonként a leckék
 //  - GeoBoard: földrajz 5–8. – témakör-kártyák a fejezetekkel
 // Mindegyikben: szűrők, kereső (címre, sorszámra és érettségi témakörre), nagyítás, teljes képernyő, súgóbuborék.
@@ -9,6 +9,9 @@ import { UNIVERSAL, HUNGARIAN, tpos, TICKS, yearLabel } from '../studyEras.js';
 import { subtopicsOfLesson } from '../altemak.js';
 import { subtopicById, topicByKey } from '../graphics.js';
 import { useFullscreen } from '../FullscreenBox.jsx';
+import { useVizsgaszint } from '../vizsgaszint.js';
+import { isEmeltMat } from '../subject.jsx';
+import { szintSzuro, korszakCsoportok } from '../idovonalNezet.js';
 import './timeline.css';
 
 // ---------- közös ----------
@@ -72,12 +75,12 @@ function useDragPan(ref) {
 }
 
 // a kártya: halvány sorszám, alatta a cím legfeljebb két sorban; bal oldali színcsík
-function Card({ v, acc, done, extra, num, title, tipData, to, style }) {
+function Card({ v, acc, done, extra, num, title, tipData, to, style, onOpen }) {
   const nav = useNavigate();
-  const go = (e) => { if (e?.currentTarget?.closest('.timebands-wrap')?.dataset.dragged === '1') return; nav(to); };
+  const go = (e) => { if (e?.currentTarget?.closest('.timebands-wrap')?.dataset.dragged === '1') return; if (onOpen) { v.setTip(null); onOpen(); } else nav(to); };
   const show = (e) => v.setTip({ ...tipData, x: e.clientX, y: e.clientY });
   return (
-    <div className={`tb-card${done ? ' done' : ''}${extra ? ' extra' : ''}`} style={{ '--acc': acc, ...style }} role="link" tabIndex={0}
+    <div className={`tb-card${done ? ' done' : ''}${extra ? ' extra' : ''}`} style={{ '--acc': acc, ...style }} role={onOpen ? 'button' : 'link'} tabIndex={0}
       aria-label={`${num} ${title}`}
       onClick={go} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }}
       onMouseEnter={show} onMouseMove={show} onMouseLeave={() => v.setTip(null)}
@@ -100,9 +103,10 @@ function Tip({ tip }) {
   );
 }
 
-function Toolbar({ v, lanes, req, zoom = true, legend, placeholder }) {
+function Toolbar({ v, lanes, req, zoom = true, legend, placeholder, children }) {
   return (
     <div className="tb-toolbar" role="toolbar" aria-label="Szűrés és nézet">
+      {children}
       {(lanes || req) && <div className="tb-seg" role="group" aria-label="Szűrő">
         {lanes && [['all', 'Összes'], ...lanes].map(([k, t]) => (
           <button key={k} className={v.lane === k ? 'on' : ''} aria-pressed={v.lane === k} onClick={() => v.setLane(k)}>{t}</button>
@@ -211,19 +215,154 @@ function Scrubber({ wrapRef, W, PAD, dep, onRange }) {
   );
 }
 
-// ---------- történelem (érettségi): időskálás idővonal ----------
+// ---------- történelem (érettségi): korszakok, lista és időskálás idővonal ----------
+const leckeUt = (c) => `/tanulas/${c.mat.id}/${c.idx}${c.subK != null ? `?al=${c.subK}` : ''}`;
+const leckeKulcs = (c) => `${c.mat.id}:${c.key ?? c.idx}`;
+const evek = (c) => `${yearLabel(c.from)}${c.to !== c.from ? ` – ${c.to >= 2026 ? 'ma' : yearLabel(c.to)}` : ''}`;
+const SAVOK = { egyetemes: 'Egyetemes', magyar: 'Magyar', vegyes: 'Egyetemes és magyar' };
+const NEZETEK = [['korszak', 'Korszakok'], ['lista', 'Lista'], ['ido', 'Idővonal']];
+
+// korszakonként nagy, teljes című kártyák, az egyetemes és a magyar leckék egymás mellett
+function KorszakNezet({ csoportok, lane, done, keres }) {
+  const [valasztott, setValasztott] = useState(() => getStore('kortar-tb-korszak', ERAS[0][2]));
+  const van = csoportok.some((g) => g.nev === valasztott) ? valasztott : csoportok[0]?.nev;
+  const valt = (n) => { setValasztott(n); setStore('kortar-tb-korszak', n); };
+  // keresés közben minden korszak találata látszik
+  const lathato = keres ? csoportok : csoportok.filter((g) => g.nev === van);
+  const oszlopok = [['uni', 'Egyetemes történelem', (c) => c.scope !== 'magyar'], ['hun', 'Magyar történelem', (c) => c.scope !== 'egyetemes']].filter(([k]) => lane === 'all' || lane === k);
+  return (
+    <div className="ke">
+      {!keres && <div className="ke-sav" role="group" aria-label="Korszak">
+        {csoportok.map((g) => (
+          <button key={g.nev} type="button" className={g.nev === van ? 'on' : ''} aria-pressed={g.nev === van} style={{ '--acc': g.szin }} onClick={() => valt(g.nev)}>
+            <b>{g.nev}</b><small>{g.leckek.filter((c) => done.has(leckeKulcs(c))).length} / {g.leckek.length} kész</small>
+          </button>
+        ))}
+      </div>}
+      {lathato.map((g) => (
+        <section key={g.nev} className="ke-korszak" style={{ '--acc': g.szin }} aria-label={g.nev}>
+          {keres && <h3>{g.nev}</h3>}
+          <div className="ke-oszlopok">
+            {oszlopok.map(([k, cim, jo]) => {
+              const l = g.leckek.filter(jo);
+              return l.length > 0 && (
+                <div key={k}>
+                  <h4>{cim}</h4>
+                  <ul>{l.map((c) => (
+                    <li key={leckeKulcs(c)}><Link className="ke-lecke" to={leckeUt(c)}>
+                      <small>{done.has(leckeKulcs(c)) ? '✓ ' : ''}{c.numTxt ? `${c.numTxt} · ` : ''}{evek(c)}</small>
+                      <b>{c.titleTxt}</b>
+                    </Link></li>
+                  ))}</ul>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+// minden lecke egymás alatt, időrendben, teljes címmel
+function ListaNezet({ csoportok, done }) {
+  return (
+    <div className="ke kl">
+      {csoportok.map((g) => (
+        <section key={g.nev} style={{ '--acc': g.szin }} aria-label={g.nev}>
+          <h3>{g.nev}</h3>
+          <ul>{g.leckek.map((c) => (
+            <li key={leckeKulcs(c)}><Link className="kl-sor" to={leckeUt(c)}>
+              <b>{done.has(leckeKulcs(c)) ? '✓ ' : ''}{c.numTxt} {c.titleTxt}</b>
+              <small>{evek(c)} · {SAVOK[c.scope]}</small>
+            </Link></li>
+          ))}</ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+// az idővonalon kiválasztott lecke teljes címmel, innen nyílik meg
+function LeckeAblak({ c, done, onClose }) {
+  const gomb = useRef(null);
+  useEffect(() => {
+    const elozo = document.activeElement;
+    gomb.current?.focus();
+    return () => elozo?.focus?.({ preventScroll: true });
+  }, []);
+  // az Esc csak ezt az ablakot zárja be, a fókusz az ablakon belül marad
+  const key = (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); onClose(); }
+    if (e.key === 'Tab') {
+      const l = [...e.currentTarget.querySelectorAll('a, button')]; const i = l.indexOf(document.activeElement);
+      e.preventDefault(); l[(i + (e.shiftKey ? -1 : 1) + l.length) % l.length]?.focus();
+    }
+  };
+  const [, acc, era] = eraOfYear(c.from);
+  return (
+    <div className="ka-hatter" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="ka" role="dialog" aria-modal="true" aria-labelledby="ka-cim" style={{ '--acc': acc }} onKeyDown={key}>
+        <small>{done.has(leckeKulcs(c)) ? '✓ ' : ''}{c.numTxt ? `${c.numTxt} · ` : ''}{evek(c)} · {era}</small>
+        <h3 id="ka-cim">{c.titleTxt}</h3>
+        {c.topics.length > 0 && <p>Érettségi témakör: {c.topics.join(' · ')}</p>}
+        <div className="ka-gombok">
+          <Link ref={gomb} className="btn btn-primary" to={leckeUt(c)}>Lecke megnyitása</Link>
+          <button type="button" className="btn" onClick={onClose}>Bezárás</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function TimeBands({ chapters, done }) {
   const v = useView('tb', 1.3);
-  const wrapRef = useRef(null);
-  useDragPan(wrapRef);
+  const [nezet, setNezet] = useState(() => { const n = getStore('kortar-tb-nezet', 'korszak'); return NEZETEK.some(([k]) => k === n) ? n : 'korszak'; });
+  const [szint, setSzint] = useVizsgaszint();
+  const [nyitott, setNyitott] = useState(null);
+  const valt = (n) => { setNezet(n); setStore('kortar-tb-nezet', n); v.setTip(null); setNyitott(null); };
   const all = useMemo(() => chapters.map((c) => {
     const [num, title] = splitNum(c.title, c.num);
     const topics = c.num ? topicsOf(c.num, c.title) : [];
     return { ...c, numTxt: num, titleTxt: title, topics, hay: norm(`${c.title} ${c.num || ''} ${c.mat.title} ${topics.join(' ')}`) };
   }), [chapters]);
   const ws = words(v.q);
-  const list = all.filter((c) => (!v.reqOnly || c.topics.length) && ws.every((w) => c.hay.includes(w)));
+  const list = szintSzuro(all, szint, (c) => isEmeltMat(c.mat)).filter((c) => (!v.reqOnly || c.topics.length) && ws.every((w) => c.hay.includes(w)));
+  const other = list.filter((c) => c.scope === 'egyeb');
+  const savban = list.filter((c) => c.scope !== 'egyeb' && (v.lane === 'all' || c.scope === 'vegyes' || c.scope === (v.lane === 'uni' ? 'egyetemes' : 'magyar')));
+  const csoportok = korszakCsoportok(savban, ERAS);
+  const ido = nezet === 'ido';
 
+  return (
+    <div className={shellClass(v)} ref={v.fs.ref}>
+      <Toolbar v={v} lanes={[['uni', 'Egyetemes'], ['hun', 'Magyar']]} req zoom={ido} legend={ido ? ERAS.map(([, c, n]) => [c, n]) : null} placeholder="Keresés: lecke, sorszám vagy téma (pl. reformáció, 1.5.1)">
+        <div className="tb-seg" role="group" aria-label="Nézet">
+          {NEZETEK.map(([k, t]) => <button key={k} className={nezet === k ? 'on' : ''} aria-pressed={nezet === k} onClick={() => valt(k)}>{t}</button>)}
+        </div>
+        <div className="tb-seg" role="group" aria-label="Vizsgaszint">
+          {[['kozep', 'Középszint'], ['emelt', 'Emelt szint']].map(([k, t]) => <button key={k} className={szint === k ? 'on' : ''} aria-pressed={szint === k} onClick={() => setSzint(k)}>{t}</button>)}
+        </div>
+      </Toolbar>
+      <Count v={v} n={savban.length + other.length} />
+      {nezet === 'korszak' && <KorszakNezet csoportok={csoportok} lane={v.lane} done={done} keres={!!v.q} />}
+      {nezet === 'lista' && <ListaNezet csoportok={csoportok} done={done} />}
+      {ido && <IdoSav v={v} list={list} done={done} onOpen={setNyitott} />}
+      <Tip tip={v.tip} />
+      {nyitott && <LeckeAblak c={nyitott} done={done} onClose={() => setNyitott(null)} />}
+      {other.length > 0 && (
+        <div className="study-chips" style={{ marginTop: 8 }}>
+          <span className="small muted">Korszakhoz nem köthető fejezetek:</span>
+          {other.map((c) => <Link key={`${c.mat.id}-${c.idx}`} className="study-chip" to={`/tanulas/${c.mat.id}/${c.idx}`}>{c.title}</Link>)}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// az időskálás idővonal két sávval
+function IdoSav({ v, list, done, onOpen }) {
+  const wrapRef = useRef(null);
+  useDragPan(wrapRef);
   const [cw, setCw] = useState(0);
   useEffect(() => {
     const el = wrapRef.current; if (!el) return undefined;
@@ -247,7 +386,7 @@ export function TimeBands({ chapters, done }) {
     const el = wrapRef.current;
     if (el && pending.current != null) { el.scrollLeft = pending.current * (W - PAD - 30); pending.current = null; }
   }, [W]);
-  const CARD_H = 54, GAP = 10, RH = CARD_H + GAP, CARD_MIN = 230;
+  const CARD_H = 70, GAP = 10, RH = CARD_H + GAP, CARD_MIN = 230;
   const rows = (src) => {
     const ends = [];
     return [...src].sort((a, b) => a.from - b.from).map((c) => {
@@ -261,7 +400,6 @@ export function TimeBands({ chapters, done }) {
   const showU = v.lane !== 'hun', showH = v.lane !== 'uni';
   const uni = showU ? rows(list.filter((c) => c.scope === 'egyetemes' || c.scope === 'vegyes')) : [];
   const hun = showH ? rows(list.filter((c) => c.scope === 'magyar' || c.scope === 'vegyes')) : [];
-  const other = list.filter((c) => c.scope === 'egyeb');
   const nRows = (l) => Math.max(1, ...l.map((c) => c.r + 1));
 
   // korszaknevek és jelzések szintekre bontva
@@ -323,17 +461,14 @@ export function TimeBands({ chapters, done }) {
     const [, acc, era] = eraOfYear(c.from);
     return (
       <foreignObject key={`${key}-${y0}`} x={c.x0} y={y0 + L.head + c.r * RH} width={c.x1 - c.x0} height={CARD_H} className="tb-fo">
-        <Card v={v} acc={acc} done={done.has(key)} num={c.numTxt} title={c.titleTxt}
-          to={`/tanulas/${c.mat.id}/${c.idx}${c.subK != null ? `?al=${c.subK}` : ''}`}
+        <Card v={v} acc={acc} done={done.has(key)} num={c.numTxt} title={c.titleTxt} to={leckeUt(c)} onOpen={() => onOpen(c)}
           tipData={{ title: c.title, acc, sub: `${yearLabel(c.from)}${c.to !== c.from ? ` – ${yearLabel(c.to)}` : ''} · ${era}`, topics: c.topics, mat: c.mat.title }} />
       </foreignObject>
     );
   });
 
   return (
-    <div className={shellClass(v)} ref={v.fs.ref}>
-      <Toolbar v={v} lanes={[['uni', 'Csak egyetemes'], ['hun', 'Csak magyar']]} req legend={ERAS.map(([, c, n]) => [c, n])} placeholder="Keresés: lecke, sorszám vagy téma (pl. reformáció, 1.5.1)" />
-      <Count v={v} n={list.length} />
+    <>
       <Scrubber wrapRef={wrapRef} W={W} PAD={PAD} dep={v.fs.on} onRange={onRange} />
       <div className="timebands-wrap" ref={wrapRef}>
         <div className="tb-inner" style={{ width: W, height: H }}>
@@ -355,14 +490,7 @@ export function TimeBands({ chapters, done }) {
           </svg>
         </div>
       </div>
-      <Tip tip={v.tip} />
-      {other.length > 0 && (
-        <div className="study-chips" style={{ marginTop: 8 }}>
-          <span className="small muted">Korszakhoz nem köthető fejezetek:</span>
-          {other.map((c) => <Link key={`${c.mat.id}-${c.idx}`} className="study-chip" to={`/tanulas/${c.mat.id}/${c.idx}`}>{c.title}</Link>)}
-        </div>
-      )}
-    </div>
+    </>
   );
 }
 
