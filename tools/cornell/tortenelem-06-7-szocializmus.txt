@@ -1,0 +1,43 @@
+@ df58b809-b365-4a86-96f1-a0133156b17d
+# 1300
+= A szocializmus születése: a munkáskérdés
+? Miért jelent meg a szocialista gondolkodás a 19. században?
+? Mit állít a szocializmus a társadalom középpontjába?
+- Az ipari forradalom gyáraiban a munkások hosszú munkaidővel, alacsony bérrel és bizonytalan megélhetéssel dolgoztak. A gépek mellett gyermekeket és nőket is alkalmaztak, a balesetek gyakoriak voltak.
+- A szabad verseny elvét hirdető liberális gazdaságpolitika szerint az államnak nem szabad beavatkoznia a piac működésébe. A munkások kiszolgáltatottsága mégis egyre több gondolkodót foglalkoztatott.
+- A szocializmus olyan eszmerendszer, amely a magántulajdonra épülő társadalom igazságtalanságait kívánja megszüntetni, és a közösségi tulajdont, az egyenlőséget állítja a középpontba.
+- A szocialista gondolkodás a 19. század első felében jelent meg, válaszként az ipari társadalom ellentmondásaira.
+= Az utópista szocialisták
+? Miben különböztek az utópisták a későbbi marxistáktól?
+? Milyen gyakorlati lépéseket tett Robert Owen?
+- Az utópista szocialisták eszményi, igazságos társadalmat képzeltek el, amelyet békés úton, jó példával akartak megvalósítani. Nevüket az utópia, a megvalósíthatatlan eszménykép szóból kapták.
+- Saint-Simon francia gróf szerint a társadalmat a termelőknek, a tudósoknak és a művészeknek kellene vezetniük, nem a születési előjogokkal rendelkezőknek.
+- Fourier falanszternek nevezett közös lakó- és termelőegységekben képzelte el a jövő társadalmát, ahol a munka vonzó, változatos tevékenység.
+- Robert Owen angol gyáros saját üzemében rövidebb munkaidőt, jobb lakásokat és iskolát biztosított munkásainak, és közösségi tulajdonú telepeket is alapított.
+- Az utópisták kísérletei rövid életűek voltak, de kérdéseik – a munkaidő, a gyermekmunka, a szociális ellátás – napirendre kerültek.
+= Marx és Engels: a tudományos szocializmus
+? Mit állít a történelmi materializmus?
+? Hogyan képzelte Marx a kapitalizmus megdöntését?
+- Karl Marx német filozófus és Friedrich Engels a szocializmust tudományos alapokra kívánta helyezni: elméletüket marxizmusnak nevezzük.
+- 1848-ban Londonban jelent meg a Kommunista kiáltvány. Híres nyitómondata szerint minden eddigi társadalom története osztályharcok története.
+- A történelmi materializmus szerint a történelem mozgatórugója a termelés módja: a termelőeszközök fejlődése új társadalmi osztályokat és ellentéteket szül.
+- A kapitalizmusban a burzsoázia (a termelőeszközök tulajdonosai) és a proletariátus (a bérmunkások) áll szemben egymással. Marx szerint a proletariátus forradalommal dönti meg a tőkés rendet.
+- A forradalom után átmeneti időszak, majd az osztályok nélküli kommunista társadalom következne, ahol a termelőeszközök közösségi tulajdonban vannak.
+- Emelt szint: A tőke (1867) című művében Marx az értéktöbblet elméletét fejtette ki: a munkás több értéket termel, mint amennyi bért kap, a különbözet a tőkés profitja.
+= A munkásmozgalom szerveződése
+? Milyen szervezetekbe tömörültek a munkások?
+? Milyen eredményeket ért el a munkásmozgalom 1914-ig?
+- A munkások először önsegélyező egyletekbe, majd szakszervezetekbe tömörültek, hogy közösen lépjenek fel a magasabb bérért és a rövidebb munkaidőért. Legerősebb fegyverük a sztrájk volt.
+- 1864-ben Londonban alakult meg az I. Internacionálé, a munkáspártok és szakszervezetek nemzetközi szervezete. 1871-ben Párizsban a munkások rövid időre hatalomra jutottak: ez volt a Párizsi Kommün.
+- 1889-ben Párizsban alakult meg a II. Internacionálé. A szociáldemokrata pártok parlamenti úton is képviselték a munkásokat, és elérték a választójog kiterjesztését több országban.
+- A mozgalom eredményei közé tartozott a gyermekmunka korlátozása, a munkaidő fokozatos csökkentése és a társadalombiztosítás kezdetei.
+- Magyarországon 1890-ben alakult meg a Magyarországi Szociáldemokrata Párt (MSZDP), és a szakszervezetek is megerősödtek.
+= Irányzatok és viták a szocializmuson belül
+? Miben tért el a szociáldemokrácia a forradalmi irányzattól?
+? Hogyan válaszolt a katolikus egyház a munkáskérdésre?
+- A szociáldemokrácia a munkásérdekek parlamenti, reformok útján történő képviseletét vállalta, és elutasította az erőszakos forradalmat.
+- Eduard Bernstein revizionista irányzata szerint Marx jóslatai nem igazolódtak, a kapitalizmus megreformálható, ezért a mozgalomnak a fokozatos reformokra kell összpontosítania.
+- Az anarchisták, élükön Bakunyinnal, minden állami hatalmat elvetettek, és a társadalmat szabad közösségek szövetségeként képzelték el.
+- A keresztényszocializmus a katolikus egyház válasza volt a munkáskérdésre: XIII. Leó pápa Rerum Novarum kezdetű enciklikája (1891) elítélte a munkások kizsákmányolását, de a magántulajdont meg kívánta őrizni.
+- 1914-re a szocialista pártok Európa több országában jelentős politikai erővé váltak, de az első világháború kitörése megosztotta a nemzetközi mozgalmat.
+S A szocializmus az ipari társadalom igazságtalanságaira adott válaszként született. Az utópista szocialisták békés példával akartak igazságos társadalmat építeni, Marx és Engels viszont tudományos elméletet dolgozott ki az osztályharcról és a kapitalizmus megdöntéséről. A munkások szakszervezetekbe, pártokba és nemzetközi szervezetekbe tömörültek, és reformokkal vagy forradalommal kívántak javítani helyzetükön.
