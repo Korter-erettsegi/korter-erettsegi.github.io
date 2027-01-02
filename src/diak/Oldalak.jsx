@@ -1,8 +1,8 @@
 // A Tanulok, a Gyakorlok és az Érettségi gyűjtőoldal. Egy oldalon minden funkció egyszer szerepel.
 import { useMemo, useState } from 'react';
 import { useAuth } from '../App.jsx';
-import { useSubject } from '../subject.jsx';
-import { useDemikAccess, useEmeltAccess, useSavariaAccess } from '../features.js';
+import { useAllowed, useSubject } from '../subject.jsx';
+import { useDemikAccess, useEmeltAccess, useFoldlaborAccess, useSavariaAccess } from '../features.js';
 import { useVisibleFeatures } from '../pages/Hub.jsx';
 import { topicsOf } from '../graphics.js';
 import { progressOf } from '../altemak.js';
@@ -53,6 +53,8 @@ export function TanulokOldal() {
   const geo = subj === 'foldrajz';
   const mi = useDemikAccess();
   const savaria = useSavariaAccess();
+  const flOk = useFoldlaborAccess(); const targyak = useAllowed();
+  const foldlabor = flOk && !targyak.includes('foldrajz'); // földrajz nélkül, külön megosztva
   const emelt = useEmeltAccess();
   return (
     <Oldal cim="Tanulok">
@@ -75,7 +77,7 @@ export function TanulokOldal() {
           geo ? s('/abratar', 'haladas', 'Ábratár') : s('/forrasok', 'forrasgyujtemeny', 'Forrásgyűjtemény'),
           !geo && s('/tori-atlasz', 'terkep', 'Történelmi atlasz'),
           s(geo ? '/foldtortenet' : '/foldgomb', 'foldgomb', 'Földgömb'),
-          geo && s('/geoflow', 'terkep', 'GeoFlow Földlabor', 'Terepasztalok a világ térségeiről'),
+          (geo || foldlabor) && s('/geoflow', 'terkep', 'GeoFlow Földlabor', 'Terepasztalok a világ térségeiről'),
           geo && s('/magyarorszag', 'iranytu', 'Magyarország terepasztal', 'Domborzat, éghajlat, népesség, gazdaság'),
           geo && s('/modellek', 'foldrajz', 'Labor', 'Modellek, terepasztal, animációk'),
         ]} />

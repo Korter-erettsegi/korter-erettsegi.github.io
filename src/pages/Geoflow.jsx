@@ -7,6 +7,8 @@ import { TANMENET, TERKEPEK, celBont } from '../foldlabor.js';
 import { RegiAtlasz, regiCel } from './Toriatlasz.jsx';
 import { useAuth } from '../App.jsx';
 import TananyagPanel from '../TananyagPanel.jsx';
+import { SharePicker } from '../EmeltCard.jsx';
+import { FOLDLABOR_FEATURE } from '../features.js';
 import './geoflow.css';
 
 export default function Geoflow({ alap = '' }) {
@@ -20,6 +22,7 @@ function Foldlabor({ cel }) {
   // legfeljebb két térkép marad életben, így visszaváltáskor nem kell újra betölteni, de a gép sem terhelődik túl
   const [nyitott, setNyitott] = useState([{ id, src }]);
   const [panel, setPanel] = useState(false); const [tananyag, setTananyag] = useState(false); const { isTeacher } = useAuth(); const keret = useRef(null);
+  const [kik, setKik] = useState(false);
   const fulek = useRef(null);
   useEffect(() => {
     setNyitott((l) => {
@@ -52,6 +55,7 @@ function Foldlabor({ cel }) {
         <h1>GeoFlow Földlabor: {cim}</h1>
         <button type="button" className="gf-tm" aria-expanded={panel} onClick={() => setPanel(!panel)}>Tanmenet</button>
         {isTeacher && <button type="button" className="gf-tm" aria-expanded={tananyag} onClick={() => setTananyag(!tananyag)}>Tananyag</button>}
+        {isTeacher && <button type="button" className="gf-tm" aria-haspopup="dialog" onClick={() => setKik(true)}>Megosztás</button>}
         <nav ref={fulek} aria-label="Térképek">
           {TERKEPEK.map(([k, n]) => <button key={k} type="button" aria-current={k === id ? 'page' : undefined} onClick={() => megnyit(k)}>{n}</button>)}
         </nav>
@@ -76,6 +80,8 @@ function Foldlabor({ cel }) {
         )}
         {tananyag && isTeacher && <TananyagPanel targy="foldrajz" keret={keret} id={id} onClose={() => setTananyag(false)} />}
       </div>
+      {kik && <SharePicker feature={FOLDLABOR_FEATURE} rejto="nincs_foldrajz" cim="Ki láthatja a Földlabort?" link={`${location.href.split(/[?#]/)[0]}#/geoflow${cel ? `/${cel}` : ''}`}
+        leiras="Válassz osztályt, és pipáld ki a diákot. Neki a következő oldalbetöltéskor megjelenik a menüben a Földlabor, a földrajz többi része rejtve marad. A lenti link a most megnyitott térképre visz." onClose={() => setKik(false)} />}
     </main>,
     document.body,
   );

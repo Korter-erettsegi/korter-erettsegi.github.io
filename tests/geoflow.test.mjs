@@ -20,5 +20,12 @@ test('GeoFlow: útvonal és menüpont az App-ban, belépési pont a földrajzos 
   const src = (f) => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8');
   assert.match(src('App.jsx'), /path="\/geoflow"/);
   assert.match(src('App.jsx'), /\['\/geoflow', 'foldgomb', 'GeoFlow Földlabor'\]/);
-  assert.match(src('pages/Learn.jsx'), /\{geo && <LearningCard featured to="\/geoflow"/);
+  assert.match(src('pages/Learn.jsx'), /\{\(geo \|\| foldlabor\) && <LearningCard featured to="\/geoflow"/);
+});
+
+test('GeoFlow: a tanár diákonként is megoszthatja, ahol a földrajz rejtett', () => {
+  const src = (f) => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8');
+  assert.match(src('features.js'), /FOLDLABOR_FEATURE\}:\$\{student\.memberId\}/);
+  assert.match(src('pages/Geoflow.jsx'), /isTeacher && <button[^\n]*Megosztás/);
+  assert.match(src('pages/Geoflow.jsx'), /<SharePicker feature=\{FOLDLABOR_FEATURE\} rejto="nincs_foldrajz"/);
 });

@@ -22,7 +22,7 @@ import BackButton from './BackButton.jsx';
 import GameExit from './GameExit.jsx';
 import { GameWorldProvider, GameFrame, QuickChallenge, Classroom } from './gameworld/World.jsx';
 import { HeroJourney } from './gameworld/Hos.jsx';
-import { useFeatures, useExamAccess, useSavariaAccess } from './features.js';
+import { useFeatures, useExamAccess, useSavariaAccess, useFoldlaborAccess } from './features.js';
 import Landing from './pages/Landing.jsx';
 import { supabase, hasBackend } from './supabase.js';
 import Home, { Szoba } from './pages/Home.jsx';
@@ -236,7 +236,8 @@ function ProfileMenu({ onClose, sheet }) {
   const out = useLogout();
   const has = useFeatures();
   const savaria = useSavariaAccess();
-  const ok = useAllowed(), geo = ok.includes('foldrajz');
+  const ok = useAllowed();
+  const foldlabor = useFoldlaborAccess();
   const oral = useOralMenu();
   const ref = useRef(null);
   useEffect(() => {
@@ -266,7 +267,7 @@ function ProfileMenu({ onClose, sheet }) {
       <Link role="menuitem" to="/felkeszito" onClick={onClose}><MenuIcon name="gyakorlok" />Érettségi felkészítő</Link>
       {savaria && <Link role="menuitem" to="/savaria" onClick={onClose}><MenuIcon name="iskola" />Savaria felkészülés</Link>}
       {ok.includes('tortenelem') && <Link role="menuitem" to="/tori-atlasz" onClick={onClose}><MenuIcon name="terkep" />Történelmi atlasz</Link>}
-      {geo && <Link role="menuitem" to="/geoflow" onClick={onClose}><MenuIcon name="foldgomb" />GeoFlow Földlabor</Link>}
+      {foldlabor && <Link role="menuitem" to="/geoflow" onClick={onClose}><MenuIcon name="foldgomb" />GeoFlow Földlabor</Link>}
       <Link role="menuitem" to="/haladasom" onClick={onClose}><MenuIcon name="haladas" />Haladásom</Link>
       <Link role="menuitem" to="/szoba" onClick={onClose}><MenuIcon name="kezdolap" />A szobám</Link>
       <Link role="menuitem" to="/pontszamito" onClick={onClose}><MenuIcon name="szamologep" />Érettségi pontszámító</Link>
@@ -311,8 +312,9 @@ function Header() {
   const unread = useChatUnread();
   const oral = useOralMenu();
   const savaria = useSavariaAccess();
-  // a Történelmi atlasz annak látszik, akinek a történelem, a Földlabor annak, akinek a földrajz engedélyezett (a tanárnak mindkettő)
-  const items = [...MAIN, ...(allowKey.includes('tortenelem') ? [['/tori-atlasz', 'terkep', 'Történelmi atlasz']] : []), ...(allowKey.includes('foldrajz') ? [['/geoflow', 'foldgomb', 'GeoFlow Földlabor']] : []), ...(oral ? [['/szobeli', 'diasorok', <span key="o" className="ah-oral">Szóbeli témakörök<small>{oral.which}</small></span>, oral.go]] : []),
+  const foldlabor = useFoldlaborAccess();
+  // a Történelmi atlasz annak látszik, akinek a történelem, a Földlabor annak, akinek a földrajz engedélyezett vagy a tanár megosztotta (a tanárnak mindkettő)
+  const items = [...MAIN, ...(allowKey.includes('tortenelem') ? [['/tori-atlasz', 'terkep', 'Történelmi atlasz']] : []), ...(foldlabor ? [['/geoflow', 'foldgomb', 'GeoFlow Földlabor']] : []), ...(oral ? [['/szobeli', 'diasorok', <span key="o" className="ah-oral">Szóbeli témakörök<small>{oral.which}</small></span>, oral.go]] : []),
     ...(has('korszakok') ? [['/korszakok', 'tanulok', 'Korszakok']] : []),
     ...(savaria ? [['/savaria', 'tortenelem', 'Savaria']] : []),
     ...(isTeacher && !preview ? [['/tanar/eredmenyek', 'vazlatok', 'Eredmények'], ['/tanar/haladas', 'iskola', 'Diákjaim haladása'], ['/tanar/statisztika', 'haladas', 'Érettségi statisztika'], ['/tanar/latogatottsag', 'diaknezet', 'Látogatottság']] : [['/haladasom', 'haladas', 'Haladásom']])];

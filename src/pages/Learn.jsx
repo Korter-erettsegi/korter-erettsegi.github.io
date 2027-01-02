@@ -2,8 +2,8 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../App.jsx';
-import { useSubject, DEMIK_MID } from '../subject.jsx';
-import { useDemikAccess, useEmeltAccess, useSavariaAccess } from '../features.js';
+import { useAllowed, useSubject, DEMIK_MID } from '../subject.jsx';
+import { useDemikAccess, useEmeltAccess, useFoldlaborAccess, useSavariaAccess } from '../features.js';
 import LearnMi from './LearnMi.jsx';
 import GombSor from '../ui/GombSor.jsx';
 import Kereso from '../Kereso.jsx';
@@ -23,6 +23,8 @@ export default function Learn() {
   const miOk = useDemikAccess();
   const emeltOk = useEmeltAccess();
   const savariaOk = useSavariaAccess();
+  const flOk = useFoldlaborAccess(); const targyak = useAllowed();
+  const foldlabor = flOk && !targyak.includes('foldrajz'); // földrajz nélkül, külön megosztva
   const [sp, setSp] = useSearchParams();
   const mi = miOk && (sp.has('t') ? sp.get('t') === 'mi' : savedMi());
   const setMi = (on) => {
@@ -73,7 +75,7 @@ export default function Learn() {
     ['Tananyag', [g('/tanulas', geo ? 'Leckék témakörönként' : 'Leckék időrendben'), g('/konyv', 'Könyv'), g('/tananyagok', 'Tankönyvek'), g('/vazlat', 'Vázlatok'), g('/diasorok', 'Diasorok'), g('/tanulasi-ut', 'Tanulási út')]],
     ...(!geo && emeltOk ? [['Emelt szint', [g('/szobeli-emelt', 'Emelt szóbeli, 30 témakör')]]] : []),
     ['Jegyzet, fogalom', [g('/tanulas', 'Cornell-jegyzetek', 'cornell'), g('/tanulas', 'Gondolattérképek', 'terkep'), g('/tanulas', 'Tanulókártyák', 'fogalmak'), g('/kovetelmenyek', 'Fogalomtár'), !geo && g('/fogalomfejto', 'Fogalomfejtő'), !geo && g('/folyamatok', 'Nagy ívek')]],
-    ['Térkép, forrás', [g(geo ? '/foldtortenet' : '/foldgomb', 'Földgömb'), !geo && g('/tori-atlasz', 'Történelmi atlasz'), geo ? g('/abratar', 'Ábratár') : g('/forrasok', 'Forrásgyűjtemény'), geo && g('/geoflow', 'GeoFlow Földlabor'), geo && g('/magyarorszag', 'Magyarország terepasztal'), geo && g('/animaciok', 'Animált leckék'), geo && g('/modellek', 'Labor')]],
+    ['Térkép, forrás', [g(geo ? '/foldtortenet' : '/foldgomb', 'Földgömb'), !geo && g('/tori-atlasz', 'Történelmi atlasz'), geo ? g('/abratar', 'Ábratár') : g('/forrasok', 'Forrásgyűjtemény'), (geo || foldlabor) && g('/geoflow', 'GeoFlow Földlabor'), geo && g('/magyarorszag', 'Magyarország terepasztal'), geo && g('/animaciok', 'Animált leckék'), geo && g('/modellek', 'Labor')]],
     ['Felfedezés', [g('/csarnokok', 'Korszakok csarnokai'), g('/tanulj-tanulni', 'Tanulj tanulni'), !geo && savariaOk && g('/savaria', 'Savaria felkészülés')]],
     ['Témakör', topics.map((t) => g(`/temakor/${t.key}`, t.title))],
   ];
@@ -97,7 +99,7 @@ export default function Learn() {
             desc="Lapozható könyv a leckékből, atlaszoldalakkal és gyakorló feladatokkal, nyomtatható." />
           {!geo && <LearningCard featured to="/tori-atlasz" img="./terepasztalok/ikon.webp" title="Történelmi atlasz"
             desc="80 térkép az ókortól napjainkig, idővonallal, csatákkal és az érettségi topográfiával, 3D domborzaton." />}
-          {geo && <LearningCard featured to="/geoflow" img="./geoflow/ikon.webp" title="GeoFlow Földlabor"
+          {(geo || foldlabor) && <LearningCard featured to="/geoflow" img="./geoflow/ikon.webp" title="GeoFlow Földlabor"
             desc="Világtérkép, Magyarország, az EU, Kína, az USA és más térségek terepasztala, globális felmelegedés, tanmenet szerint." />}
           {geo && <LearningCard featured to="/magyarorszag" img="./magyarorszag/ikon.webp" title="Magyarország terepasztal"
             desc="Magyarország domborzata, földtana, éghajlata, népessége és gazdasága egy kiemelhető terepasztalon, élő időképpel." />}

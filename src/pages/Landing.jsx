@@ -53,7 +53,7 @@ export default function Landing() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
 
-  const backTo = PREVIEW.find(([to]) => to === back)?.[4];
+  const backTo = PREVIEW.find(([to]) => to === back)?.[4] || (/^\/geoflow(\/|$)/.test(back || '') ? 'a Földlaborba' : undefined);
   const backFunkcio = !backTo && FUNKCIOK.find((f) => f.ut === back)?.cim;
   const previewUrl = (to) => `/?${new URLSearchParams({ ...(linkCode ? { kod: linkCode } : {}), vissza: to })}`;
   const toLogin = () => {

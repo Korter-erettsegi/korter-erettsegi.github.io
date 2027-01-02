@@ -9,11 +9,14 @@ import { toast } from './hero.jsx';
 import { MenuIcon } from './ui/kit.jsx';
 
 // „Ki láthatja?” választó: osztályonként vagy diákonként kapcsol egy funkciót (feature_classes)
-export function SharePicker({ onClose, feature = EMELT_FEATURE, cim = 'Ki láthatja az Emelt szóbeli témaköröket?', leiras = 'Akit kipipálsz, annak a kezdőlapján és a Tanulás fülön megjelenik a 30 emelt szóbeli témakör, és a leckékből játszhat is. A többiek nem látják.' }) {
+// rejto: ha meg van adva, csak ott kell megosztani, ahol ez a sor megvan (például nincs_foldrajz), máshol mindenki látja; link: másolható hivatkozás
+export function SharePicker({ onClose, feature = EMELT_FEATURE, cim = 'Ki láthatja az Emelt szóbeli témaköröket?', leiras = 'Akit kipipálsz, annak a kezdőlapján és a Tanulás fülön megjelenik a 30 emelt szóbeli témakör, és a leckékből játszhat is. A többiek nem látják.', rejto = '', link = '' }) {
   const [classes, setClasses] = useState([]);
   const [cls, setCls] = useState('');
   const [students, setStudents] = useState(null);
   const [on, setOn] = useState(new Set()); // a megosztás kulcsai ebben az osztályban
+  const [alapbol, setAlapbol] = useState(false); // ebben az osztályban megosztás nélkül is mindenki látja
+  const [masolva, setMasolva] = useState(false);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -27,14 +30,16 @@ export function SharePicker({ onClose, feature = EMELT_FEATURE, cim = 'Ki látha
     let off = false;
     setStudents(null);
     (async () => {
-      const [{ data: st, error }, { data: f }] = await Promise.all([
+      const [{ data: st, error }, { data: f }, { data: rej, error: rejHiba }] = await Promise.all([
         supabase.rpc('teacher_progress', { p_class: cls }),
         supabase.from('feature_classes').select('feature').eq('class_id', cls).like('feature', `${feature}%`),
+        rejto ? supabase.from('feature_classes').select('feature').eq('class_id', cls).eq('feature', rejto) : { data: null },
       ]);
       if (off) return;
       if (error) toast(error.message, 'bad');
       setStudents([...(st || [])].sort((a, b) => String(a.nickname).localeCompare(String(b.nickname), 'hu')));
       setOn(new Set((f || []).map((x) => x.feature)));
+      setAlapbol(Boolean(rejto && !rejHiba && !rej?.length));
     })();
     return () => { off = true; };
   }, [cls]);
@@ -59,6 +64,9 @@ export function SharePicker({ onClose, feature = EMELT_FEATURE, cim = 'Ki látha
   const setAll = async (want) => {
     for (const s of students || []) { if (on.has(key(s.id)) !== want) { if (!(await set(key(s.id), want))) return; } }
   };
+  const masol = async () => {
+    try { await navigator.clipboard.writeText(link); setMasolva(true); setTimeout(() => setMasolva(false), 1800); } catch { /* nincs vágólap, a mezőből kimásolható */ }
+  };
   const n = (students || []).filter((s) => whole || on.has(key(s.id))).length;
 
   return (
@@ -67,7 +75,9 @@ export function SharePicker({ onClose, feature = EMELT_FEATURE, cim = 'Ki látha
         <div className="row space center-v"><h2 className="m0">Ki láthatja?</h2><button className="btn btn-sm" onClick={onClose}>✕</button></div>
         <p className="small muted">{leiras}</p>
         <div className="seg wrap">{classes.map((c) => <button key={c.id} className={cls === c.id ? 'on' : ''} onClick={() => setCls(c.id)}>{c.name}</button>)}</div>
-        {students === null ? <p className="muted">Betöltés…</p> : (
+        {students === null ? <p className="muted">Betöltés…</p> : alapbol ? (
+          <p className="notice">Ebben az osztályban a földrajz be van kapcsolva, ezért itt minden diák látja. Nem kell külön megosztani.</p>
+        ) : (
           <>
             <label className="check emelt-whole"><input type="checkbox" checked={whole} disabled={busy} onChange={(e) => set(feature, e.target.checked)} /> <b>Az egész osztály</b> (az új diákok is)</label>
             {!whole && (
@@ -83,6 +93,12 @@ export function SharePicker({ onClose, feature = EMELT_FEATURE, cim = 'Ki látha
             )}
             <p className="small"><b>{n}</b> / {students.length} diák látja ebben az osztályban.</p>
           </>
+        )}
+        {link && (
+          <div className="row gap mt-s">
+            <input className="input grow small" readOnly value={link} aria-label="Link a diáknak" onFocus={(e) => e.target.select()} />
+            <button type="button" className="btn btn-primary" onClick={masol}>{masolva ? 'Másolva ✓' : 'Link másolása'}</button>
+          </div>
         )}
       </div>
     </div>

@@ -48,3 +48,12 @@ export function useSavariaAccess() {
   const { student } = useAuth();
   return has(SAVARIA_FEATURE) || Boolean(student?.memberId && has(`${SAVARIA_FEATURE}:${student.memberId}`));
 }
+
+// GeoFlow Földlabor: akinek a földrajz engedélyezett, az mindig látja. Ahol a földrajz rejtett, ott a tanár
+// egész osztálynak ('foldlabor') vagy diákonként ('foldlabor:<diák azonosító>') osztja meg.
+export const FOLDLABOR_FEATURE = 'foldlabor';
+export function useFoldlaborAccess() {
+  const has = useFeatures();
+  const { student } = useAuth();
+  return !has('nincs_foldrajz') || has(FOLDLABOR_FEATURE) || Boolean(student?.memberId && has(`${FOLDLABOR_FEATURE}:${student.memberId}`));
+}
