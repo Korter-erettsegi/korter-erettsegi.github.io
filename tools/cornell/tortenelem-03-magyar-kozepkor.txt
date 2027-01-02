@@ -163,7 +163,7 @@ S A honfoglaló magyarság törzsekből és nemzetségekből állt, élén az Á
 ? Mire szolgáltak a várbirtokok és az udvarbirtokok?
 - István az ország földjének nagy részét, kb. kétharmadát megszerezte: a királyi hatalom a földbirtokon nyugodott.
 - A vármegye vár köré szervezett, területi alapú közigazgatási egység. Élén a király által kinevezett ispán állt.
-- Az ispán bíráskodott, vezette a megye katonaságát, és beszedte a király jövedelmeit, amelyek harmadát megtarthatta.
+- Az ispán bíráskodott, vezette a vármegye katonaságát, és beszedte a király jövedelmeit, amelyek harmadát megtarthatta.
 - Emelt szint: a királyi vármegye működése a királyi birtokokra épült. Benne egyházi és magánbirtokok is voltak.
 - A várbirtok a várkatonaságot látta el: a várjobbágyok a tisztek, a várnépek a dolgozók voltak. Az udvarbirtok a királyi udvart tartotta el.
 - A király helyettese a nádor, döntéseiben a főpapokból és ispánokból álló királyi tanács segítette.
@@ -409,7 +409,7 @@ S A nyugati típusú városok Magyarországon a 13. századtól, IV. Béla idej�
 ? Kiket jelképezett a korona a 15. században?
 - Zsigmond halála után a trónharcok miatt erősödött a rendek szava. Az 1440-es évektől rendszeresen tartottak országgyűlést.
 - A rendi monarchia olyan államforma, amelyben a király a rendekkel együtt hoz törvényt és szavaztat meg adót.
-- A bárók és főpapok a királyi tanácsban, a köznemesek személyesen vagy megyei követekkel, a városok követekkel vettek részt.
+- A bárók és főpapok a királyi tanácsban, a köznemesek személyesen vagy vármegyei követekkel, a városok követekkel vettek részt.
 - A Szent Korona-tan szerint az államhatalom nem csak a királyé: a korona a királyt és az ország rendjeit együtt jelképezi.
 - Zsigmond után veje, Habsburg Albert (1437–1439) következett. Halála után I. (Jagelló) Ulászló (1440–1444) és a csecsemő V. László hívei harcoltak. Lászlót anyja a Szent Koronával együtt III. Frigyeshez vitte.
 = Hunyadi János felemelkedése

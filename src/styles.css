@@ -3195,3 +3195,6 @@ body.fabs-hide :is(.back-btn, .room-dock:not(:has(.room-dock-panel))) { transfor
 .game-exit-inner .back-btn.back-sor { margin: 0 0 0 auto; min-width: 0; flex: 0 1 auto; }
 @media (max-width: 480px) { .game-exit-inner .back-btn.back-sor span { display: none; } }
 @media (max-width: 480px) { .ladder-steps li { padding: 3px 6px; gap: 5px; font-size: .84rem; } .ladder-steps li.safe b::after { content: ''; } }
+
+/* a „Teljes képernyő” gomb telefonon ne takarja a lecke első sorát */
+@media (max-width: 760px) { .study-panel:not(.fs-on) { padding-top: 54px; } }

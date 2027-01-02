@@ -8,7 +8,7 @@
 - A reform békés, törvényes úton végrehajtott átalakítás. A magyar nemesség országgyűlési törvényekkel akart változást elérni.
 - Gazdasági ok: a napóleoni háborúk után (1815) megszűnt a hadsereg nagy élelmiszer-kereslete, a földből élő nemesek bevétele visszaesett.
 - Nemzeti ok: Herder német filozófus azt jósolta, hogy a magyarság beolvad a környező szláv és német népekbe.
-- Társadalmi ok: az 1831-es kolerajárvány idején az északkeleti megyékben parasztfelkelés tört ki. Ez megmutatta, milyen veszélyes a jobbágykérdés.
+- Társadalmi ok: az 1831-es kolerajárvány idején az északkeleti vármegyékben parasztfelkelés tört ki. Ez megmutatta, milyen veszélyes a jobbágykérdés.
 - A korszak jelszavát Kölcsey Ferenc fogalmazta meg: haza és haladás, vagyis nemzeti önállóság és polgárosodás együtt.
 = Magyarország helye a birodalomban
 ? Miben tért el a bécsi udvar és a magyar nemesség felfogása?
@@ -22,10 +22,10 @@
 ? Kik vettek részt a két tábla munkájában?
 ? Hogyan lett egy javaslatból törvény?
 - A vármegye a nemesi önkormányzat és az ellenállás fő színtere volt, a törvénysértőnek tartott királyi rendeletek végrehajtását is késleltethette.
-- Emelt szint: a megye élén a király által kinevezett főispán állt, de a mindennapi ügyeket a nemesek által választott alispán vezette.
-- Emelt szint: a vármegyei közgyűlés minden helyi nemes fóruma volt. Itt választották a tisztviselőket és megyénként a két országgyűlési követet.
-- Emelt szint: a követutasítás a megye kötelező megbízása volt, a követ nem térhetett el tőle. Kölcsey Ferenc azért mondott le, mert megváltoztatták az utasítását.
-- Az országgyűlés (diéta) Pozsonyban ülésezett. Az alsótábla tagjai főleg a megyei követek voltak; a szabad királyi városoknak együtt egyetlen szavazatuk volt.
+- Emelt szint: a vármegye élén a király által kinevezett főispán állt, de a mindennapi ügyeket a nemesek által választott alispán vezette.
+- Emelt szint: a vármegyei közgyűlés minden helyi nemes fóruma volt. Itt választották a tisztviselőket és vármegyénként a két országgyűlési követet.
+- Emelt szint: a követutasítás a vármegye kötelező megbízása volt, a követ nem térhetett el tőle. Kölcsey Ferenc azért mondott le, mert megváltoztatták az utasítását.
+- Az országgyűlés (diéta) Pozsonyban ülésezett. Az alsótábla tagjai főleg a vármegyei követek voltak; a szabad királyi városoknak együtt egyetlen szavazatuk volt.
 - A felsőtábla a főpapokból, főnemesekből és országos méltóságokból állt, elnöke a nádor volt, és többnyire az udvart támogatta.
 - Törvény akkor született, ha mindkét tábla elfogadta, és a király szentesítette.
 = A társadalom és a reformok
@@ -85,7 +85,7 @@ S A reformkor (1830–1848) a polgári átalakulás programjának korszaka. Kiv�
 ? Hogyan kerülte meg Kossuth a cenzúrát?
 ? Miért bukott el az udvar megfélemlítő politikája?
 - Kossuth Lajos (1802–1894) Monokon született kisnemesi családban, ügyvédként kezdte pályáját.
-- Az 1832–36-os országgyűlésről kézzel másolt leveleket küldött szét (Országgyűlési Tudósítások), mert a magánlevelet nem cenzúrázták. Később a megyegyűlésekről is írt.
+- Az 1832–36-os országgyűlésről kézzel másolt leveleket küldött szét (Országgyűlési Tudósítások), mert a magánlevelet nem cenzúrázták. Később a vármegyegyűlésekről is írt.
 - Az udvar 1836 után bebörtönöztette Kossuthot, Wesselényi Miklóst és az országgyűlési ifjak vezetőjét, Lovassy Lászlót.
 - A perek felháborodást keltettek. Az 1839–40-es országgyűlésen Deák Ferenc vezetésével az ellenzék kiharcolta a politikai foglyok kegyelmét.
 - Deák Ferenc zalai birtokos, kiváló jogász volt, az ellenzék megfontolt vezetője. Később a „haza bölcsének” nevezték.
@@ -110,7 +110,7 @@ S A reformkor (1830–1848) a polgári átalakulás programjának korszaka. Kiv�
 ? Mit akartak a centralisták?
 ? Mit tartalmazott az Ellenzéki nyilatkozat?
 - Az értelmiségi centralisták (Eötvös József, Szalay László, Trefort Ágoston) erős központi kormányt akartak a nehézkes rendi vármegyék helyett.
-- Az udvar adminisztrátorokat állított az ellenzéki megyék élére. Hívei 1846-ban megalapították a Konzervatív Pártot, amely csak óvatos gazdasági újításokat támogatott.
+- Az udvar adminisztrátorokat állított az ellenzéki vármegyék élére. Hívei 1846-ban megalapították a Konzervatív Pártot, amely csak óvatos gazdasági újításokat támogatott.
 - 1847-ben megalakult az Ellenzéki Párt, elnöke Batthyány Lajos lett.
 - Az Ellenzéki nyilatkozat (1847) Kossuth és Deák munkája. Követelései: közteherviselés, kötelező örökváltság, népképviselet, felelős kormány, jogegyenlőség, az ősiség eltörlése.
 S Széchenyi a Hitel, a Világ és a Stádium című műveiben dolgozta ki programját, gyakorlati alkotásai közül a Lánchíd és a gőzhajózás a legismertebb. Fokozatos változást akart az arisztokrácia vezetésével, az udvarral együttműködve. Kossuth a köznemességre támaszkodott, gyors és átfogó reformot sürgetett, és a Pesti Hírlappal megteremtette a politikai nyilvánosságot. A reformerők 1847-ben az Ellenzéki Pártban egyesültek. Az Ellenzéki nyilatkozat lett az 1848-as átalakulás alapja.
@@ -379,7 +379,7 @@ S Az olmützi alkotmány 1849 márciusában Magyarországot beolvasztotta volna 
 ? Hogyan tagolták fel az országot?
 - 1849 után Ferenc József alkotmány nélkül kormányzott. A korszakot neoabszolutizmusnak, belügyminiszteréről, Alexander Bachról Bach-rendszernek nevezzük.
 - A szilveszteri pátens (1851) az olmützi alkotmányt is eltörölte, minden hatalom a császár kezébe került.
-- Erdélyt, Horvátországot, a Határőrvidéket és a Szerb Vajdaság–Temesi Bánságot leválasztották. A többi részt öt kerületre osztották, a megyei önkormányzatot megszüntették.
+- Erdélyt, Horvátországot, a Határőrvidéket és a Szerb Vajdaság–Temesi Bánságot leválasztották. A többi részt öt kerületre osztották, a vármegyei önkormányzatot megszüntették.
 - A hivatal nyelve a német lett, és újra szigorú volt a cenzúra.
 - A „Bach-huszárok” a rendszer hivatalnokai voltak. A kutatások szerint nagyjából egynegyedük jött a Lajtán túlról, a többség hazai volt.
 = Az önkényuralom gazdasági intézkedései
@@ -408,7 +408,7 @@ S Az olmützi alkotmány 1849 márciusában Magyarországot beolvasztotta volna 
 ? Miben tért el az októberi diploma és a februári pátens?
 ? Mi volt a felirati és a határozati párt vitája?
 - 1859-ben Solferinónál a francia–szárd hadsereg legyőzte Ausztriát. Ferenc József menesztette Bachot, és engedni kényszerült.
-- Októberi diploma (1860): visszaállította a kancelláriát, a Helytartótanácsot és a megyéket, de a döntés az uralkodónál maradt.
+- Októberi diploma (1860): visszaállította a kancelláriát, a Helytartótanácsot és a vármegyéket, de a döntés az uralkodónál maradt.
 - Februári pátens (1861): közös birodalmi parlamentet írt elő, ahol a magyarok kisebbségben lettek volna.
 - Az 1861-es országgyűlés az 1848-as törvényeket követelte. Deák felirati pártja feliratban fordult volna a királyhoz, Teleki László határozati pártja nem ismerte el őt törvényes uralkodónak.
 - Teleki öngyilkos lett, a felirat mellett döntöttek. Ferenc József feloszlatta az országgyűlést, és visszatért az önkényuralomhoz (provizórium, 1861–1865).
@@ -621,7 +621,7 @@ S Budapest 1873-ban Pest, Buda és Óbuda egyesítésével jött létre, és né
 = A középrétegek
 ? Kik voltak a dzsentrik?
 ? Kikből állt a középosztály?
-- Dzsentri: birtokát részben vagy egészben elvesztett nemes, aki állami vagy megyei hivatalban keresett megélhetést, de megőrizte úri szokásait.
+- Dzsentri: birtokát részben vagy egészben elvesztett nemes, aki állami vagy vármegyei hivatalban keresett megélhetést, de megőrizte úri szokásait.
 - Az úri középosztály a dzsentriből, a tisztviselőkből és az értelmiségiekből állt. Viselkedésük mintát adott a polgárságnak is.
 - A középpolgárság létszáma nőtt: orvosok, mérnökök, ügyvédek, vállalkozók tartoztak ide.
 - A kispolgárság kisiparosokból, kiskereskedőkből és kisebb közalkalmazottakból, például vasutasokból és postásokból állt.
